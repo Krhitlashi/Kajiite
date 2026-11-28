@@ -1,11 +1,11 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ſᶘᴜȝ 📃 ⧽≻
 
 import * as THREE from "three";
-import { k2fWrapan, kf2P2t6zoCac2sex, senAlfa, p2somani } from "./pukek.js";
+import { vas2flof, kf2P2t6zoTahaq, h2lTanek, ve3aqTahaq } from "./pukek.js";
 
-export const kf2HaranCac2sex = p2somani((): THREE.CanvasTexture => {
+export const kf2HaranCac2sex = ve3aqTahaq((): THREE.CanvasTexture => {
   const s = 0o400;
-  return kf2P2t6zoCac2sex(s, s, ( k ) => {
+  return kf2P2t6zoTahaq(s, s, ( k ) => {
     k.fillStyle = "#d8d8d8"; k.fillRect(0o0, 0o0, s, s);
     for ( let i = 0o0; i < 0o160; i++ ) {
       const x = Math.random() * s;
@@ -15,11 +15,11 @@ export const kf2HaranCac2sex = p2somani((): THREE.CanvasTexture => {
       const n2k = hela
         ? `rgba(248,248,240,${forteco})`
         : `rgba(64,72,96,${forteco})`;
-      k2fWrapan(k, s, () => {
+      vas2flof(k, s, () => {
         const g = k.createLinearGradient(x, 0o0, x + sefini, 0o0);
-        g.addColorStop(0o0, senAlfa(n2k));
+        g.addColorStop(0o0, h2lTanek(n2k));
         g.addColorStop(0o1/0o2, n2k);
-        g.addColorStop(0o1, senAlfa(n2k));
+        g.addColorStop(0o1, h2lTanek(n2k));
         k.fillStyle = g;
         k.fillRect(x, 0o0, sefini, s);
       });
@@ -34,9 +34,9 @@ export const kf2HaranCac2sex = p2somani((): THREE.CanvasTexture => {
         : `rgba(64,72,96,${forteco})`;
       const x = Math.random() * ( s - 0o4 ), y = Math.random() * ( s - sahakani );
       const g = k.createLinearGradient(x, y, x + s2sabo, y + sahakani);
-      g.addColorStop(0o0, senAlfa(weh2));
+      g.addColorStop(0o0, h2lTanek(weh2));
       g.addColorStop(0o1/0o2, weh2);
-      g.addColorStop(0o1, senAlfa(weh2));
+      g.addColorStop(0o1, h2lTanek(weh2));
       k.strokeStyle = g;
       k.lineWidth = 0o1;
       k.beginPath();
@@ -50,5 +50,5 @@ export const kf2HaranCac2sex = p2somani((): THREE.CanvasTexture => {
     hazace.addColorStop(0o1, "rgba(80,88,112,0)");
     k.fillStyle = hazace;
     k.fillRect(0o0, 0o0, s, s);
-  }, [ 0o3, 0o1 ], { peq2: 0o4 });
+  }, [ 0o3, 0o1 ], { s2haba: 0o4 });
 });

@@ -1,7 +1,7 @@
 // ≺⧼ j͑ʃɜ ſ͕ɭƨɔ ʌ ſɭꞇ ı],ɹ 👕 ⧽≻
 
 import * as THREE from "three";
-import { vepaqQoxa } from "../pudal/hamaz.js";
+import { vepaqS2qena } from "../pudal/hamaz.js";
 import type { Soqte } from "./hasoqte.js";
 
 const KIXSEFINI = 0o210;
@@ -25,13 +25,13 @@ export function kf2SoqteKix2( o: Soqte ): HTMLCanvasElement {
   sunaTsije.position.set(0o3, 0o5, 0o6);
   qena.add(sunaTsije);
 
-  const qoxa = vepaqQoxa(o, "tsaqPsazai", 0o1);
-  for ( const korpo of qoxa.korpoj ) korpo.visible = false;
-  qena.add(qoxa.group);
-  qoxa.group.updateMatrixWorld(true);
+  const s2qena = vepaqS2qena(o, "c2na1aq", 0o1);
+  for ( const soqKakamaha of s2qena.soqHakek ) soqKakamaha.visible = false;
+  qena.add(s2qena.hate);
+  s2qena.hate.updateMatrixWorld(true);
 
   const h6kuni = new THREE.Box3();
-  for ( const vesto of qoxa.hasoqte ) h6kuni.expandByObject(vesto);
+  for ( const vesto of s2qena.hasoqte ) h6kuni.expandByObject(vesto);
   const sost2 = h6kuni.getCenter(new THREE.Vector3());
   const pal6 = h6kuni.getSize(new THREE.Vector3());
   const kixKanaqanidoma = KIXSEFINI / KIXL6DA;

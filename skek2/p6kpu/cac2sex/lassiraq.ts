@@ -1,11 +1,11 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ j͐ʃᴜɔ˞ ſȷɔ˞ꞇ ɽ͑ʃ'ᴜȝ 📃 ⧽≻
 
 import * as THREE from "three";
-import { k2fVas2lasajnF2m2jn, k2fWrapan, kf2P2t6zoCac2sex, p2somani } from "./pukek.js";
+import { zezDakaq, vas2flof, kf2P2t6zoTahaq, ve3aqTahaq } from "./pukek.js";
 
-export const kf2SxtofanBumpanCac2sex = p2somani((): THREE.CanvasTexture => {
+export const kf2SxtofanBumpanCac2sex = ve3aqTahaq((): THREE.CanvasTexture => {
   const s = 0o400;
-  return kf2P2t6zoCac2sex(s, s, ( kuns2bana ) => {
+  return kf2P2t6zoTahaq(s, s, ( kuns2bana ) => {
     kuns2bana.fillStyle = "#808080";
     kuns2bana.fillRect(0o0, 0o0, s, s);
     const vepat6ni = 0o10, fadeno = 0o2;
@@ -20,13 +20,13 @@ export const kf2SxtofanBumpanCac2sex = p2somani((): THREE.CanvasTexture => {
       const w = 0o1 + ( ( Math.random() * 0o3 ) | 0o0 ), h = 0o1 + ( ( Math.random() * 0o3 ) | 0o0 );
       const x = ( Math.random() * s ) | 0o0, y = ( Math.random() * s ) | 0o0;
       const griz = Math.random() < 0o1/0o2 ? "rgba(200,200,200,0.14)" : "rgba(64,64,64,0.13)";
-      k2fWrapan(kuns2bana, s, () => {
+      vas2flof(kuns2bana, s, () => {
         kuns2bana.fillStyle = griz;
         kuns2bana.fillRect(x, y, w, h);
       });
     }
-    k2fVas2lasajnF2m2jn(kuns2bana, s, s, 0o20,
+    zezDakaq(kuns2bana, s, s, 0o20,
       [ "rgba(224,224,224,0.10)", "rgba(64,64,64,0.12)", "rgba(136,136,136,0.10)" ],
       0o4/0o100, 0o10/0o100);
-  }, [ 0o1, 0o1 ], { sRGB: false, peq2: 0o10 });
+  }, [ 0o1, 0o1 ], { sRGB: false, s2haba: 0o10 });
 });

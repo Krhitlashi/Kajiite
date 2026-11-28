@@ -1,17 +1,17 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ɭʃȝɹ ᶅſᴜ ʌ ſɟɔȝ 📃 ⧽≻
 
-import { kf2P2t6zoCac2sex } from "./pukek.js";
+import { kf2P2t6zoTahaq } from "./pukek.js";
 import * as THREE from "three";
 
-interface Tq2waCeqMarkoj {
-  sahakani: number; kapoZ: number; t2banuFlanko: number; t2banuZ: number;
+interface Tq2waCeqN2k {
+  sahakani: number; qan2kZKef: number; t2banuKox2q: number; t2banuQan2kZ: number;
 }
 
-export function kf2Tq2waCeqCac2sex( hasiitas: Tq2waCeqMarkoj ): THREE.CanvasTexture {
-  const { sahakani, kapoZ, t2banuFlanko, t2banuZ } = hasiitas;
-  const w = 0o400, h = 0o1000;
-  return kf2P2t6zoCac2sex(w, h, ( kuns2bana ) => {
-    const ar2ha = kuns2bana.createLinearGradient(0o0, 0o0, w, 0o0);
+export function kf2Tq2waCeqCac2sex( tafkaqCeq: Tq2waCeqN2k ): THREE.CanvasTexture {
+  const { sahakani, qan2kZKef, t2banuKox2q, t2banuQan2kZ } = tafkaqCeq;
+  const pal6W = 0o400, pal6H = 0o1000;
+  return kf2P2t6zoTahaq(pal6W, pal6H, ( kuns2bana ) => {
+    const ar2ha = kuns2bana.createLinearGradient(0o0, 0o0, pal6W, 0o0);
     ar2ha.addColorStop(0o0, "#90a8b0");
     ar2ha.addColorStop(0o14/0o100, "#688890");
     ar2ha.addColorStop(0o25/0o100, "#385060");
@@ -21,73 +21,73 @@ export function kf2Tq2waCeqCac2sex( hasiitas: Tq2waCeqMarkoj ): THREE.CanvasText
     ar2ha.addColorStop(0o4/0o5, "#c0d8d8");
     ar2ha.addColorStop(0o1, "#90a8b0");
     kuns2bana.fillStyle = ar2ha;
-    kuns2bana.fillRect(0o0, 0o0, w, h);
-    const dorsoKek = ( x: number ): number =>
-      ( 0o1 + Math.cos(( x / w - 0o25/0o100 ) * Math.PI * 0o2)) * 0o1/0o2;
-    const makulon = ( x: number, y: number, r: number, c2q: number,
-      alfa: number, weh2: string ): void => {
-      for ( const dx of [ -w, 0o0, w ] ) {
-        const g = kuns2bana.createRadialGradient(x + dx, y, 0o0, x + dx, y, r);
-        g.addColorStop(0o0, "rgba(" + weh2 + "," + alfa + ")");
-        g.addColorStop(0o1, "rgba(" + weh2 + ",0)");
-        kuns2bana.fillStyle = g;
+    kuns2bana.fillRect(0o0, 0o0, pal6W, pal6H);
+    const tsokosainiVap6zuk = ( qan2kX: number ): number =>
+      ( 0o1 + Math.cos(( qan2kX / pal6W - 0o25/0o100 ) * Math.PI * 0o2)) * 0o1/0o2;
+    const k2fXeta = ( qan2kX: number, qan2kY: number, ka5ik: number, x6mi: number,
+      t6fani: number, weh2: string ): void => {
+      for ( const qan2kXOfseto of [ -pal6W, 0o0, pal6W ] ) {
+        const weh2C2w2q = kuns2bana.createRadialGradient(qan2kX + qan2kXOfseto, qan2kY, 0o0, qan2kX + qan2kXOfseto, qan2kY, ka5ik);
+        weh2C2w2q.addColorStop(0o0, "rgba(" + weh2 + "," + t6fani + ")");
+        weh2C2w2q.addColorStop(0o1, "rgba(" + weh2 + ",0)");
+        kuns2bana.fillStyle = weh2C2w2q;
         kuns2bana.beginPath();
-        kuns2bana.ellipse(x + dx, y, r, r * c2q, 0o0, 0o0, Math.PI * 0o2);
+        kuns2bana.ellipse(qan2kX + qan2kXOfseto, qan2kY, ka5ik, ka5ik * x6mi, 0o0, 0o0, Math.PI * 0o2);
         kuns2bana.fill();
       }
     };
-    for ( let i = 0o0; i < 0o360; i++ ) {
-      const x = w * ( 0o25/0o100 + ( Math.random() - 0o1/0o2 ) * 0o7/0o10 );
-      const y = Math.random() * h;
-      const r = w * ( 0o25/0o1000 + Math.random() * 0o75/0o1000 );
-      makulon(x, y, r, 0o6/0o10,
-        ( 0o1/0o12 + Math.random() * 0o1/0o7 ) * dorsoKek(x), "64,90,106");
+    for ( let vek2fe = 0o0; vek2fe < 0o360; vek2fe++ ) {
+      const qan2kX = pal6W * ( 0o25/0o100 + ( Math.random() - 0o1/0o2 ) * 0o7/0o10 );
+      const qan2kY = Math.random() * pal6H;
+      const ka5ik = pal6W * ( 0o25/0o1000 + Math.random() * 0o75/0o1000 );
+      k2fXeta(qan2kX, qan2kY, ka5ik, 0o6/0o10,
+        ( 0o1/0o12 + Math.random() * 0o1/0o7 ) * tsokosainiVap6zuk(qan2kX), "64,90,106");
     }
-    for ( let i = 0o0; i < 0o1000; i++ ) {
-      const x = Math.random() * w, y = Math.random() * h;
-      const r = w * ( 0o5/0o1000 + Math.random() * 0o15/0o1000 );
-      makulon(x, y, r, 0o1,
-        ( 0o10/0o100 + Math.random() * 0o16/0o100 ) * dorsoKek(x), "72,96,110");
+    for ( let vek2fe = 0o0; vek2fe < 0o1000; vek2fe++ ) {
+      const qan2kX = Math.random() * pal6W, qan2kY = Math.random() * pal6H;
+      const ka5ik = pal6W * ( 0o5/0o1000 + Math.random() * 0o15/0o1000 );
+      k2fXeta(qan2kX, qan2kY, ka5ik, 0o1,
+        ( 0o10/0o100 + Math.random() * 0o16/0o100 ) * tsokosainiVap6zuk(qan2kX), "72,96,110");
     }
     kuns2bana.strokeStyle = "rgba(96,120,136,0.09)";
     kuns2bana.lineWidth = 0o1;
-    for ( let y = h * 0o12/0o100; y < h * 0o6/0o7; y += h * 0o22/0o1000 ) {
+    for ( let qan2kY = pal6H * 0o12/0o100; qan2kY < pal6H * 0o6/0o7; qan2kY += pal6H * 0o22/0o1000 ) {
       kuns2bana.beginPath();
-      kuns2bana.moveTo(0o0, y);
-      kuns2bana.lineTo(w, y + h * 0o1/0o30);
+      kuns2bana.moveTo(0o0, qan2kY);
+      kuns2bana.lineTo(pal6W, qan2kY + pal6H * 0o1/0o30);
       kuns2bana.stroke();
     }
-    for ( let i = 0o0; i < 0o36; i++ ) {
-      const x = w * ( 0o25/0o100 + ( Math.random() - 0o1/0o2 ) * 0o4/0o10 );
-      const y = h * ( 0o1/0o12 + Math.random() * 0o7/0o10 );
-      const r = w * ( 0o2/0o100 + Math.random() * 0o5/0o100 );
-      makulon(x, y, r, 0o7/0o10,
-        ( 0o16/0o100 + Math.random() * 0o1/0o6 ) * dorsoKek(x), "44,64,80");
+    for ( let vek2fe = 0o0; vek2fe < 0o36; vek2fe++ ) {
+      const qan2kX = pal6W * ( 0o25/0o100 + ( Math.random() - 0o1/0o2 ) * 0o4/0o10 );
+      const qan2kY = pal6H * ( 0o1/0o12 + Math.random() * 0o7/0o10 );
+      const ka5ik = pal6W * ( 0o2/0o100 + Math.random() * 0o5/0o100 );
+      k2fXeta(qan2kX, qan2kY, ka5ik, 0o7/0o10,
+        ( 0o16/0o100 + Math.random() * 0o1/0o6 ) * tsokosainiVap6zuk(qan2kX), "44,64,80");
     }
-    const yDe = ( v: number ): number => ( 0o1 - v ) * h;
+    const qan2kY = ( vem2: number ): number => ( 0o1 - vem2 ) * pal6H;
     kuns2bana.fillStyle = "rgba(56,72,88,0.30)";
-    kuns2bana.fillRect(0o0, yDe(0o5/0o100), w, h * 0o35/0o1000);
-    const brankV = -kapoZ / sahakani;
-    const brankY = yDe(brankV);
-    const brankaBando = kuns2bana.createLinearGradient(
-      0o0, brankY + h * 0o12/0o100, 0o0, brankY - h * 0o12/0o100);
-    brankaBando.addColorStop(0o0, "rgba(48,64,80,0)");
-    brankaBando.addColorStop(0o5/0o10, "rgba(40,56,72,0.42)");
-    brankaBando.addColorStop(0o1, "rgba(48,64,80,0)");
-    kuns2bana.fillStyle = brankaBando;
-    kuns2bana.fillRect(0o0, brankY - h * 0o12/0o100, w, h * 0o24/0o100);
+    kuns2bana.fillRect(0o0, qan2kY(0o5/0o100), pal6W, pal6H * 0o35/0o1000);
+    const s212Vem2 = -qan2kZKef / sahakani;
+    const s212Qan2kY = qan2kY(s212Vem2);
+    const s212Weh2C2w2q = kuns2bana.createLinearGradient(
+      0o0, s212Qan2kY + pal6H * 0o12/0o100, 0o0, s212Qan2kY - pal6H * 0o12/0o100);
+    s212Weh2C2w2q.addColorStop(0o0, "rgba(48,64,80,0)");
+    s212Weh2C2w2q.addColorStop(0o5/0o10, "rgba(40,56,72,0.42)");
+    s212Weh2C2w2q.addColorStop(0o1, "rgba(48,64,80,0)");
+    kuns2bana.fillStyle = s212Weh2C2w2q;
+    kuns2bana.fillRect(0o0, s212Qan2kY - pal6H * 0o12/0o100, pal6W, pal6H * 0o24/0o100);
     kuns2bana.fillStyle = "rgba(32,48,64,0.40)";
-    kuns2bana.fillRect(0o0, yDe(brankV + 0o3/0o100) - 0o1, w, 0o2);
-    const t2banuU = Math.acos(t2banuFlanko) / ( Math.PI * 0o2 );
-    const t2banuV = -t2banuZ / sahakani;
-    for ( const t2banuX of [ t2banuU, 0o5/0o10 - t2banuU ] ) {
-      makulon(t2banuX * w, yDe(t2banuV), w * 0o6/0o100, 0o4/0o5, 0o7/0o20, "38,56,70");
+    kuns2bana.fillRect(0o0, qan2kY(s212Vem2 + 0o3/0o100) - 0o1, pal6W, 0o2);
+    const t2banuQan2kX = Math.acos(t2banuKox2q) / ( Math.PI * 0o2 );
+    const t2banuQan2kY = -t2banuQan2kZ / sahakani;
+    for ( const t2banuX of [ t2banuQan2kX, 0o5/0o10 - t2banuQan2kX ] ) {
+      k2fXeta(t2banuX * pal6W, qan2kY(t2banuQan2kY), pal6W * 0o6/0o100, 0o4/0o5, 0o7/0o20, "38,56,70");
     }
     kuns2bana.fillStyle = "rgba(96,128,144,0.40)";
-    for ( const flanka of [ 0o0, w / 0o2 ] ) {
-      for ( let v = 0o32/0o100; v < 0o12/0o13; v += 0o1/0o100 ) {
-        kuns2bana.fillRect(flanka - 0o1, yDe(v), 0o2, 0o3);
+    for ( const kox2q of [ 0o0, pal6W / 0o2 ] ) {
+      for ( let vem2 = 0o32/0o100; vem2 < 0o12/0o13; vem2 += 0o1/0o100 ) {
+        kuns2bana.fillRect(kox2q - 0o1, qan2kY(vem2), 0o2, 0o3);
       }
     }
-  }, [ 0o1, 0o1 ], { peq2: 0o4 });
+  }, [ 0o1, 0o1 ], { s2haba: 0o4 });
 }

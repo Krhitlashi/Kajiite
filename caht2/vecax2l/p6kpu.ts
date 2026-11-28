@@ -3,13 +3,13 @@
 import * as THREE from "three";
 import { l6da, tsasaVem2 } from "../../kanta/nala/mut6q-soza.js";
 import { tikHak6h6, tikHaqakaj2, tikHakaxte } from "../../kanta/mut6q-havop2/3ohk2ni52sai.js";
-import { vepaqQox2n2kKaxten } from "../../kanta/nala/kaxte/qox2n2k-kaxte.js";
+import { vepaqQox2n2kNalaKanta } from "../../kanta/nala/kaxte/qox2n2k-kaxte.js";
 import type { Knat6keqanuK6h6N2k } from "../../kanta/nala/kaxte/hahunaq.js";
-import { gluiK6h6tlakakn } from "../../skek2/qa12ke/hak6h6/scac6.js";
-import { troviK6h6RetajnHaveb6kekn, tamc2kHakneceElHak6h6, type K6h6CaxlefkakaiVeb6kek,
+import { scac6K6h6Tlakak } from "../../skek2/qa12ke/hak6h6/scac6.js";
+import { t2bakanoK6h6Veb6kek, tamc2kHakneceElHak6h6, type K6h6CaxlefkakaiVeb6kek,
   type K6h6CaxlefkakaiK6h6 } from "../../skek2/qa12ke/k6h6-caxlefkakai.js";
 import type { K6h6N2k } from "../../skek2/qa12ke/k6h6-caxlefkakai/hahunaq.js";
-import { kf2BazanK6h6L6dan, kf2K6h6L6dan } from "../../skek2/qa12ke/hak6h6/l6da.js";
+import { kf2KozuK6h6L6da, kf2Veb6kekK6h6L6da } from "../../skek2/qa12ke/hak6h6/l6da.js";
 import { kf2NivelanS2qena, type NivelaVeb6kek,
   type NivelaS2qena } from "../../skek2/qa12ke/hak6h6/havem2.js";
 import { k6h6Teru as k6h6TeruBaza, k6h6TeruDeVeb6kek } from "../../skek2/qa12ke/hak6h6/haqoxa.js";
@@ -124,7 +124,7 @@ export function kf2Vecax2lanNala( kunKradaj: boolean = true ): Vecax2laNala {
     const hakaxte = tikHakaxte().length ? tikHakaxte()
       : [ { ksaka: "Geles", ptaluPal6: 0o3, k6liqPal6: "vakox2qita", ofsX: 0o0, ofsZ: 0o0 } ];
     for ( const u of hakaxte ) {
-      const kaxte = vepaqQox2n2kKaxten(qena,
+      const kaxte = vepaqQox2n2kNalaKanta(qena,
         { ptaluPal6: u.ptaluPal6, k6liqPal6: u.k6liqPal6 as never,
           kekufxeso: false, hahufwuk2: false },
         [ u.ofsX, u.ofsZ ], oro, ( u as { tlunakHak6liq?: never[] } ).tlunakHak6liq ?? []);
@@ -143,17 +143,17 @@ export function kf2Vecax2lanNala( kunKradaj: boolean = true ): Vecax2laNala {
       z: d.z + Math.cos(r) * ( d.jufu / 0o2 ) };
   });
   const hacaxlefkakai: K6h6CaxlefkakaiK6h6[] = hak6h6.map(v => ( { n2k: v.n2k, sefini: v.sefini } ));
-  const antauxaj = troviK6h6RetajnHaveb6kekn(hacaxlefkakai, haqakaj2);
+  const antauxaj = t2bakanoK6h6Veb6kek(hacaxlefkakai, haqakaj2);
   const hakxawaGluaj: [ number, number ][] =
     [ ...qox2n2kHaveb6kek, ...antauxaj.map(k => [ k.x, k.z ] as [ number, number ]) ];
-  const hascac6 = hak6h6.map((v, i) => gluiK6h6tlakakn(v.n2k, hakxawaGluaj, hat6lima,
+  const hascac6 = hak6h6.map((v, i) => scac6K6h6Tlakak(v.n2k, hakxawaGluaj, hat6lima,
     [ ...qox2n2kHan2k, ...hak6h6.filter(( _, j) => j !== i).map(o => o.n2k) ]));
-  const haveb6kek = troviK6h6RetajnHaveb6kekn(
+  const haveb6kek = t2bakanoK6h6Veb6kek(
     hak6h6.map((v, i) => ( { n2k: hascac6[ i ], sefini: v.sefini } )), haqakaj2);
 
   const k21eHaveb6kek: [ number, number ][] =
     [ ...qox2n2kHaveb6kek, ...haveb6kek.map(k => [ k.x, k.z ] as [ number, number ]) ];
-  const kozunuK6h6L6da = kf2BazanK6h6L6dan(l6da);
+  const kozunuK6h6L6da = kf2KozuK6h6L6da(l6da);
 
   const k21eHacaxlefkakaiHak6h6: K6h6CaxlefkakaiK6h6[] = [
     ...qox2n2kHacaxlefkakaiHak6h6,
@@ -169,7 +169,7 @@ export function kf2Vecax2lanNala( kunKradaj: boolean = true ): Vecax2laNala {
   }
 
   const tamc2kHap2somani = new Map<string, number>(haveb6kek.map(k => [ k.x + "," + k.z, k.p2somani ]));
-  const k6h6L6da = kf2K6h6L6dan(l6da, k21eHaveb6kek.map(([ x, z ]) =>
+  const k6h6L6da = kf2Veb6kekK6h6L6da(l6da, k21eHaveb6kek.map(([ x, z ]) =>
     ( { x, z, c2w2qa: haksan2Haknece.get(x + "," + z) ?? [],
       p2somani: tamc2kHap2somani.get(x + "," + z) ?? K6H6ADIORITAP2SOMANI } )), tsasatlakak);
 

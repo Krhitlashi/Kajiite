@@ -3,135 +3,133 @@
 import { tbo, HEKE } from "../k2fe/s2cax2l.js";
 
 export interface STIH2HASUKF2QANI {
-  malmultekosta?: boolean;
-  saxeP6zuk?: number;
+  cak2p2Kufu?: boolean;
+  p6zukPuf2?: number;
 }
 
-export interface Rultif {
-  bildigu( cal: number ): boolean;
-  restarigi(): void;
-  catsaraFokuson( ksabita: boolean ): void;
+export interface Catu5ek3oheni {
+  tsekeK2fCafas( stih2: number ): boolean;
+  s2tosax(): void;
+  catsaraKsaba( ksaba: boolean ): void;
   readonly p6zukani: number;
-  readonly celaTahaqSapse1i: number;
-  readonly habilde: number;
-  readonly preterpasitaj: number;
-  readonly mezaTahaqSapse1i: number;
+  readonly celaTifSapse1i: number;
+  readonly k2feN2k: number;
+  readonly tifKufuN2k: number;
+  readonly tifSapse1i: number;
 }
 
-const AMALTAHAQSAPSE1I = HEKE / 0o74;
-const VAHASATAHAQSAPSE1I = HEKE / 0o36;
-const QUN2KSABATAHAQSAPSE1I = HEKE / 0o30;
-const TAHAQPLOSTEQ = tbo(0o1 / 0o4);
-const MUQVEM2 = 0o5 / 0o4;
-const SEHEVEM2 = 0o11 / 0o10;
-const KAFS2JHATAHAQ = 0o10;
-const MUQJHATAHAQ = 0o10;
+const SAPSE1ITIF = HEKE / 0o74;
+const SAPSE1ITIFL6DA = HEKE / 0o36;
+const SAPSE1ITIFKOL2 = HEKE / 0o30;
+const TIFPLOSTEQ = tbo(0o1 / 0o4);
+const TIFL6DAVEM2 = 0o5 / 0o4;
+const TIFPUF2VEM2 = 0o11 / 0o10;
+const K2FETIFN2K = 0o10;
+const TIFL6DAN2K = 0o10;
+const TIFPUF2N2K = 0o1000;
+const P6ZUKPAL6 = 0o1 / 0o10;
+const P6ZUKPUF2 = 0o1 / 0o2;
+const P6ZUKSOST2 = 0o1 / 0o10;
+const TIFQA3AKAKVEM2 = 0o10;
 
-const SEHEJHATAHAQ = 0o1000;
-const PAL6TBO = 0o1 / 0o10;
-const SAXEPAL6MIN = 0o1 / 0o2;
-const SOST2VEM2 = 0o1 / 0o10;
-const TAHAQ3AKAKVEM2 = 0o10;
+export function kf2Catu5ek3oheni( hasukf2qani: STIH2HASUKF2QANI = {} ): Catu5ek3oheni {
+  const cak2p2Kufu = hasukf2qani.cak2p2Kufu ?? false;
+  const p6zukPuf2 = Math.max( 0o1 / 0o4,
+    Math.min( 0o1, hasukf2qani.p6zukPuf2 ?? P6ZUKPUF2 ) );
+  let ksaba = true;
+  let p6zuk = 0o1;
+  let tifK2fe = -Infinity;
+  let tifXaqadi = -Infinity;
+  let k2feTifN2k = K2FETIFN2K;
+  let tifL6daN2k = 0o0;
+  let tifPuf2N2k = 0o0;
+  let k2feN2k = 0o0;
+  let tifKufuN2k = 0o0;
+  let tifSapse1i = cak2p2Kufu
+    ? SAPSE1ITIFL6DA
+    : SAPSE1ITIF;
 
-export function kf2Rultemon( hasukf2qani: STIH2HASUKF2QANI = {} ): Rultif {
-  const malmultekosta = hasukf2qani.malmultekosta ?? false;
-  const saxeP6zuk = Math.max( 0o1 / 0o4,
-    Math.min( 0o1, hasukf2qani.saxeP6zuk ?? SAXEPAL6MIN ) );
-  let ksabita = true;
-  let sakP6zuk = 0o1;
-  let sakTahaq = -Infinity;
-  let xaqadiTahaq = -Infinity;
-  let kafs2jTahaqVek2fe = KAFS2JHATAHAQ;
-  let muqjTahaqVek2fe = 0o0;
-  let sehejTahaqVek2fe = 0o0;
-  let habilde = 0o0;
-  let preterpasitaj = 0o0;
-  let mezaTahaqSapse1i = malmultekosta
-    ? VAHASATAHAQSAPSE1I
-    : AMALTAHAQSAPSE1I;
-
-  function celaTahaqSapse1i(): number {
-    if ( !ksabita ) return QUN2KSABATAHAQSAPSE1I;
-    return malmultekosta ? VAHASATAHAQSAPSE1I : AMALTAHAQSAPSE1I;
+  function celaTifSapse1i(): number {
+    if ( !ksaba ) return SAPSE1ITIFKOL2;
+    return cak2p2Kufu ? SAPSE1ITIFL6DA : SAPSE1ITIF;
   }
 
-  function restarigi(): void {
-    sakTahaq = -Infinity;
-    xaqadiTahaq = -Infinity;
-    kafs2jTahaqVek2fe = KAFS2JHATAHAQ;
-    muqjTahaqVek2fe = 0o0;
-    sehejTahaqVek2fe = 0o0;
-    mezaTahaqSapse1i = celaTahaqSapse1i();
+  function s2tosax(): void {
+    tifK2fe = -Infinity;
+    tifXaqadi = -Infinity;
+    k2feTifN2k = K2FETIFN2K;
+    tifL6daN2k = 0o0;
+    tifPuf2N2k = 0o0;
+    tifSapse1i = celaTifSapse1i();
   }
 
-  function catsaraFokuson( ksaba2s2: boolean ): void {
-    if ( ksabita === ksaba2s2 ) return;
-    ksabita = ksaba2s2;
-    restarigi();
+  function catsaraKsaba( ksabaXaqadi: boolean ): void {
+    if ( ksaba === ksabaXaqadi ) return;
+    ksaba = ksabaXaqadi;
+    s2tosax();
   }
 
-  function xesaka( sapse1i: number, interlota: number ): void {
-
-    if ( sapse1i > interlota * TAHAQ3AKAKVEM2 ) {
-      muqjTahaqVek2fe = 0o0;
-      sehejTahaqVek2fe = 0o0;
-      mezaTahaqSapse1i = interlota;
+  function tlak2P6zuk( sapse1i: number, tifVahakani: number ): void {
+    if ( sapse1i > tifVahakani * TIFQA3AKAKVEM2 ) {
+      tifL6daN2k = 0o0;
+      tifPuf2N2k = 0o0;
+      tifSapse1i = tifVahakani;
       return;
     }
-    mezaTahaqSapse1i += ( sapse1i - mezaTahaqSapse1i ) * SOST2VEM2;
-    if ( kafs2jTahaqVek2fe > 0o0 ) {
-      kafs2jTahaqVek2fe--;
+    tifSapse1i += ( sapse1i - tifSapse1i ) * P6ZUKSOST2;
+    if ( k2feTifN2k > 0o0 ) {
+      k2feTifN2k--;
       return;
     }
 
-    if ( mezaTahaqSapse1i > interlota * MUQVEM2 ) {
-      muqjTahaqVek2fe++;
-      sehejTahaqVek2fe = 0o0;
-    } else if ( mezaTahaqSapse1i < interlota * SEHEVEM2 ) {
-      sehejTahaqVek2fe++;
-      muqjTahaqVek2fe = 0o0;
+    if ( tifSapse1i > tifVahakani * TIFL6DAVEM2 ) {
+      tifL6daN2k++;
+      tifPuf2N2k = 0o0;
+    } else if ( tifSapse1i < tifVahakani * TIFPUF2VEM2 ) {
+      tifPuf2N2k++;
+      tifL6daN2k = 0o0;
     } else {
-      muqjTahaqVek2fe = 0o0;
-      sehejTahaqVek2fe = 0o0;
+      tifL6daN2k = 0o0;
+      tifPuf2N2k = 0o0;
     }
-    if ( muqjTahaqVek2fe >= MUQJHATAHAQ && sakP6zuk > saxeP6zuk ) {
-      sakP6zuk = Math.max( saxeP6zuk, sakP6zuk - PAL6TBO );
-      muqjTahaqVek2fe = 0o0;
-    } else if ( sehejTahaqVek2fe >= SEHEJHATAHAQ && sakP6zuk < 0o1 ) {
-      sakP6zuk = Math.min( 0o1, sakP6zuk + PAL6TBO );
-      sehejTahaqVek2fe = 0o0;
+    if ( tifL6daN2k >= TIFL6DAN2K && p6zuk > p6zukPuf2 ) {
+      p6zuk = Math.max( p6zukPuf2, p6zuk - P6ZUKPAL6 );
+      tifL6daN2k = 0o0;
+    } else if ( tifPuf2N2k >= TIFPUF2N2K && p6zuk < 0o1 ) {
+      p6zuk = Math.min( 0o1, p6zuk + P6ZUKPAL6 );
+      tifPuf2N2k = 0o0;
     }
   }
 
-  function bildigu( cal: number ): boolean {
-    const interlota = celaTahaqSapse1i();
-    if ( cal + TAHAQPLOSTEQ < sakTahaq ) {
-      preterpasitaj++;
+  function tsekeK2fCafas( stih2: number ): boolean {
+    const tifVahakani = celaTifSapse1i();
+    if ( stih2 + TIFPLOSTEQ < tifK2fe ) {
+      tifKufuN2k++;
       return false;
     }
-    if ( sakTahaq === -Infinity ) sakTahaq = cal;
-    const stih2P2sa = cal - sakTahaq;
+    if ( tifK2fe === -Infinity ) tifK2fe = stih2;
+    const stih2Xaqadi = stih2 - tifK2fe;
 
-    sakTahaq = stih2P2sa >= interlota
-      ? cal + interlota
-      : sakTahaq + interlota;
-    const sapse1i = xaqadiTahaq === -Infinity
-      ? interlota
-      : Math.max( 0o0, cal - xaqadiTahaq );
-    xaqadiTahaq = cal;
-    habilde++;
-    xesaka( sapse1i, interlota );
+    tifK2fe = stih2Xaqadi >= tifVahakani
+      ? stih2 + tifVahakani
+      : tifK2fe + tifVahakani;
+    const sapse1i = tifXaqadi === -Infinity
+      ? tifVahakani
+      : Math.max( 0o0, stih2 - tifXaqadi );
+    tifXaqadi = stih2;
+    k2feN2k++;
+    tlak2P6zuk( sapse1i, tifVahakani );
     return true;
   }
 
   return {
-    bildigu,
-    restarigi,
-    catsaraFokuson,
-    get p6zukani() { return sakP6zuk; },
-    get celaTahaqSapse1i() { return celaTahaqSapse1i(); },
-    get habilde() { return habilde; },
-    get preterpasitaj() { return preterpasitaj; },
-    get mezaTahaqSapse1i() { return mezaTahaqSapse1i; },
+    tsekeK2fCafas,
+    s2tosax,
+    catsaraKsaba,
+    get p6zukani() { return p6zuk; },
+    get celaTifSapse1i() { return celaTifSapse1i(); },
+    get k2feN2k() { return k2feN2k; },
+    get tifKufuN2k() { return tifKufuN2k; },
+    get tifSapse1i() { return tifSapse1i; },
   };
 }

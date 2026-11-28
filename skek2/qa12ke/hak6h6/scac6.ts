@@ -4,7 +4,7 @@ export const GLUADISTO = 0o6;
 
 export const GLUATLOHK2 = 0o3;
 
-export function gluiK6h6tlakakn(
+export function scac6K6h6Tlakak(
   n2k: readonly ( readonly [ number, number ] )[],
   hakxawa: readonly ( readonly [ number, number ] )[],
   hakotaraqasai: readonly { x: number; z: number }[] = [],

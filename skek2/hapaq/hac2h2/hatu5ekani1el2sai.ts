@@ -27,13 +27,13 @@ export function vepaqTu5ekani1el2saiKunPilolaTruo(
   hate2.rotation.y = s2sabo;
   g.add(hate2);
 
-  const tlunakBlokon = ( lokalX: number, lokalY: number, sefini: number, l6da: number ) => {
+  const tlunakKuba = ( lokalX: number, lokalY: number, sefini: number, l6da: number ) => {
     if ( sefini <= 0o0 || l6da <= 0o0 ) return;
     const b = new THREE.Mesh(new THREE.BoxGeometry(sefini, l6da, kof), pukek);
     b.position.set(lokalX + sefini / 0o2, lokalY + l6da / 0o2, 0o0);
     hate2.add(b);
   };
-  const tlunakAngulon = ( qoxa: THREE.Shape, cxLoka: number, cyLoka: number ) => {
+  const tlunakTsiitani = ( qoxa: THREE.Shape, cxLoka: number, cyLoka: number ) => {
     const geo = new THREE.ExtrudeGeometry(qoxa, { depth: kof, bevelEnabled: false, curveSegments: 0o20 });
     geo.translate(0o0, 0o0, -kof / 0o2);
     const m = new THREE.Mesh(geo, pukek);
@@ -42,11 +42,11 @@ export function vepaqTu5ekani1el2saiKunPilolaTruo(
   };
 
   if ( segSefini > 0o0 ) {
-    tlunakBlokon(-tap2Sefini, 0o0, segSefini, l6da);
-    tlunakBlokon(wc, 0o0, segSefini, l6da);
+    tlunakKuba(-tap2Sefini, 0o0, segSefini, l6da);
+    tlunakKuba(wc, 0o0, segSefini, l6da);
   }
-  if ( fenLokY > 0o0 ) tlunakBlokon(-wc, 0o0, ww, fenLokY);
-  if ( segL6da > 0o0 ) tlunakBlokon(-wc, fenLokY + hh, ww, segL6da);
+  if ( fenLokY > 0o0 ) tlunakKuba(-wc, 0o0, ww, fenLokY);
+  if ( segL6da > 0o0 ) tlunakKuba(-wc, fenLokY + hh, ww, segL6da);
 
   const r = hh / 0o2;
   const cyArk = fenLokY + r;
@@ -56,28 +56,28 @@ export function vepaqTu5ekani1el2saiKunPilolaTruo(
   tr.lineTo(-r / 0o2, r / 0o2);
   tr.absarc(-r / 0o2, -r / 0o2, r, Math.PI / 0o2, 0o0, true);
   tr.closePath();
-  tlunakAngulon(tr, wc - r / 0o2, cyArk + r / 0o2);
+  tlunakTsiitani(tr, wc - r / 0o2, cyArk + r / 0o2);
   const br = new THREE.Shape();
   br.moveTo(r / 0o2, r / 0o2);
   br.lineTo(r / 0o2, -r / 0o2);
   br.lineTo(-r / 0o2, -r / 0o2);
   br.absarc(-r / 0o2, r / 0o2, r, -Math.PI / 0o2, 0o0, false);
   br.closePath();
-  tlunakAngulon(br, wc - r / 0o2, cyArk - r / 0o2);
+  tlunakTsiitani(br, wc - r / 0o2, cyArk - r / 0o2);
   const tl = new THREE.Shape();
   tl.moveTo(-r / 0o2, -r / 0o2);
   tl.lineTo(-r / 0o2, r / 0o2);
   tl.lineTo(r / 0o2, r / 0o2);
   tl.absarc(r / 0o2, -r / 0o2, r, Math.PI / 0o2, Math.PI, false);
   tl.closePath();
-  tlunakAngulon(tl, -( wc - r / 0o2 ), cyArk + r / 0o2);
+  tlunakTsiitani(tl, -( wc - r / 0o2 ), cyArk + r / 0o2);
   const bl = new THREE.Shape();
   bl.moveTo(-r / 0o2, r / 0o2);
   bl.lineTo(-r / 0o2, -r / 0o2);
   bl.lineTo(r / 0o2, -r / 0o2);
   bl.absarc(r / 0o2, r / 0o2, r, -Math.PI / 0o2, -Math.PI, true);
   bl.closePath();
-  tlunakAngulon(bl, -( wc - r / 0o2 ), cyArk - r / 0o2);
+  tlunakTsiitani(bl, -( wc - r / 0o2 ), cyArk - r / 0o2);
 }
 
 export function tlunakSahakananCah6k6(

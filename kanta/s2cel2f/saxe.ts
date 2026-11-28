@@ -2,16 +2,16 @@
 
 import { skakef } from "../gawe/baskakefani.js";
 import { hazardaRuva, ruvaEnBazo8 } from "../nala/ruva.js";
-import type { NalaRecordo } from "./nala.js";
+import type { Nala } from "./nala.js";
 import {
   catsaraAktivanNala, certigiCxefanNala, duobligiNala,
   h2liNala, kf2Nala, vefalHanala, laqaziKsaka,
 } from "./nala.js";
 
 import "./lafe.js";
-import { kf2S2k61o, pukxeiCa1arajnVulajn } from "./vula.js";
+import { kf2S2k61o, pukxeiCa1araVula } from "./vula.js";
 import { bole } from "./bole.js";
-import { laqaziSargxanTlohk2nik2p2 } from "../tahaq/scena/3ohk2nik2p2.js";
+import { laqaziSargxaTlohk2nik2p2 } from "../tahaq/scena/3ohk2nik2p2.js";
 
 // ⟪ ſɭʞɔ }ʃꞇ 📃 ⟫
 const vulaSaxe = document.getElementById("saxeo")!;
@@ -35,7 +35,7 @@ function kf2Ca12na( ksakaCa12na: string, ksakaAria: string, ksakaJaqaz: string, 
   return ca12na;
 }
 
-function kf2Jaqaz( nala: NalaRecordo ): HTMLElement {
+function kf2Jaqaz( nala: Nala ): HTMLElement {
   const ceme = document.createElement("ciihii");
   const ksaka = document.createElement("p");
   ksaka.textContent = laqaziKsaka(nala);
@@ -61,14 +61,14 @@ function k2fCa1ara(): void {
   for ( const nala of ca1araHanala ) mondCa1ara.appendChild(kf2Jaqaz(nala));
 }
 
-function bokNala( nala: NalaRecordo ): void {
+function bokNala( nala: Nala ): void {
   if ( k2feKanta ) return;
   k2feKanta = true;
   catsaraAktivanNala(nala.id);
   vulaSaxe.classList.add("finita");
-  pukxeiCa1arajnVulajn();
+  pukxeiCa1araVula();
   import("../sax2z/kewe.js").catch(( tlohk2nik2p2: unknown ) => {
-    laqaziSargxanTlohk2nik2p2(document.getElementById("b6tem2")!, tlohk2nik2p2);
+    laqaziSargxaTlohk2nik2p2(document.getElementById("b6tem2")!, tlohk2nik2p2);
   });
 }
 
@@ -111,7 +111,7 @@ mondCa1ara.addEventListener("click", ( e ) => {
 });
 
 // ⟪ ſ͔ɭᴜ ᶅſɔ 📃 ⟫
-window.addEventListener("lingvovasaka", k2fCa1ara);
+window.addEventListener("gaweVasaka", k2fCa1ara);
 
 const agordVula = kf2S2k61o("agordPagho", () => {
   bole().k2fCa12na();

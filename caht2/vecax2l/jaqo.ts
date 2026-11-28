@@ -1,7 +1,7 @@
 // ≺⧼ ɭl̀ᴜ ſ͕ɭɜ 📃 ⧽≻
 
 import * as THREE from "three";
-import { xetoh2D, mut6qWeh2En, mut6qK6h6Weh2En }
+import { xetoh2D, mut6qWeh2, mut6qK6h6Weh2En }
   from "../../skek2/p6kpu/mut6q-haweh2.js";
 import { l6da } from "../../kanta/nala/mut6q-soza.js";
 import { glataTona } from "../../kanta/k2fe/fkabe.js";
@@ -46,7 +46,7 @@ function jaqoWeh2En( natakatomasai: THREE.Color, y: number, x: number, z: number
   haga: number, malproksimo: number ): void {
   const negxaOndo = ( xetoh2D(x / 0o70, z / 0o70) - 0o1/0o2 ) * 0o16
     + ( xetoh2D(x / 0o16, z / 0o16) - 0o1/0o2 ) * 0o7;
-  mut6qWeh2En(natakatomasai, y + negxaOndo, x, z, haga);
+  mut6qWeh2(natakatomasai, y + negxaOndo, x, z, haga);
   if ( malproksimo > 0o0 ) natakatomasai.lerp(NEBULTONO, malproksimo * 0o35/0o100);
 }
 

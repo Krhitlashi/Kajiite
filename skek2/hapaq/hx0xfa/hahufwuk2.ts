@@ -3,13 +3,13 @@
 import * as THREE from "three";
 import { kf2T6g6Cac2sex } from "../../p6kpu/cac2sex/t6g6.js";
 import { kf2F2kQan2k } from "../../p6kpu/haqoxa.js";
-import { vakox2qQoxaKefoujn } from "../../p6kpu/hakox2q.js";
+import { vakox2qKefoHakek } from "../../p6kpu/hakox2q.js";
 import { PATSIIL6DA, kf2K6xafQoxaKefoun, SLALL6DA } from "./cat6h6kk6xafai.js";
 import { kf2Falekon } from "./faleko.js";
 import { veb6qaiWeh2, veb6qaiW2d2 } from "../../p6kpu/haweh2.js";
 import { HUFWUK2TSIJE } from "../../p6kpu/so3akak.js";
 import type { HxeuxfaRaqa, HxeuxfaKanta } from "./hahunaq.js";
-export function vepaqHxeuxfojn(qena: THREE.Scene,
+export function vepaqHxeuxfoHatoxemani(qena: THREE.Scene,
   hxeuxfaRaqa: HxeuxfaRaqa[],
   t6g6Pukek: THREE.MeshStandardMaterial,
   kuhalPukek: THREE.MeshStandardMaterial
@@ -75,14 +75,14 @@ export function vepaqHxeuxfojn(qena: THREE.Scene,
     k6xafRaqa.push(new THREE.Vector3(raqa.x, raqa.y + 0o155/0o40 + PATSIIL6DA * 0o2, raqa.z));
   }
 
-  const hacel2nu = new THREE.Mesh(vakox2qQoxaKefoujn(cel2nuHavecax2lani), hxeuxfaPukek);
+  const hacel2nu = new THREE.Mesh(vakox2qKefoHakek(cel2nuHavecax2lani), hxeuxfaPukek);
   hacel2nu.castShadow = true;
   qena.add(hacel2nu);
 
-  const hab6qaiQafej2 = new THREE.Mesh(vakox2qQoxaKefoujn(pa12Havecax2lani), hxeuxfaPukek);
+  const hab6qaiQafej2 = new THREE.Mesh(vakox2qKefoHakek(pa12Havecax2lani), hxeuxfaPukek);
   qena.add(hab6qaiQafej2);
 
-  const kuhalHakek = new THREE.Mesh(vakox2qQoxaKefoujn(kuhalHavecax2lani), kuhalPukek);
+  const kuhalHakek = new THREE.Mesh(vakox2qKefoHakek(kuhalHavecax2lani), kuhalPukek);
   qena.add(kuhalHakek);
 
   const k6xafK2fe = k6xafRaqa.length;
@@ -117,9 +117,9 @@ export function vepaqHxeuxfojn(qena: THREE.Scene,
   const slalHakozunu: THREE.Vector3[] = [];
   const slalXafanitapu: number[] = [];
   k6xafRaqa.forEach(() => {
-    const b6n = Math.random() * Math.PI * 0o2;
+    const tafkaq = Math.random() * Math.PI * 0o2;
     for ( let slalKek = 0o0; slalKek < slalK2fe; slalKek++ ) {
-      const s2sabo = b6n + slalKek / slalK2fe * Math.PI * 0o2 + ( Math.random() - 0o5/0o10 ) * 0o5/0o10;
+      const s2sabo = tafkaq + slalKek / slalK2fe * Math.PI * 0o2 + ( Math.random() - 0o5/0o10 ) * 0o5/0o10;
       const h6kuni = 0o5/0o100 + Math.random() * 0o4/0o100;
       slalHakozunu.push(new THREE.Vector3(Math.cos(s2sabo) * h6kuni, Math.sin(s2sabo) * h6kuni,
         0o7/0o10 + Math.random() * 0o5/0o10));
@@ -127,22 +127,22 @@ export function vepaqHxeuxfojn(qena: THREE.Scene,
     }
   });
 
-  const gXekuxa = new Float32Array(k6xafK2fe * 0o3);
-  const gRuva = new Float32Array(k6xafK2fe);
-  const gGpukaz = new Float32Array(k6xafK2fe);
+  const n2kVop2 = new Float32Array(k6xafK2fe * 0o3);
+  const xafanitapuVop2 = new Float32Array(k6xafK2fe);
+  const pal6Vop2 = new Float32Array(k6xafK2fe);
   const xafanitapu: number[] = [];
 
   k6xafRaqa.forEach(( raqa, kek ) => {
-    gXekuxa.set([ raqa.x, raqa.y + 0o15/0o100, raqa.z ], kek * 0o3);
-    gRuva[kek] = Math.random() * 0o140;
-    gGpukaz[kek] = 0o12 + Math.random() * 0o6;
+    n2kVop2.set([ raqa.x, raqa.y + 0o15/0o100, raqa.z ], kek * 0o3);
+    xafanitapuVop2[kek] = Math.random() * 0o140;
+    pal6Vop2[kek] = 0o12 + Math.random() * 0o6;
     xafanitapu.push(Math.random() * Math.PI * 0o2);
   });
 
-  const zace = new THREE.BufferGeometry();
-  zace.setAttribute("position", new THREE.BufferAttribute(gXekuxa, 0o3));
-  zace.setAttribute("ruva", new THREE.BufferAttribute(gRuva, 0o1));
-  zace.setAttribute("aSize", new THREE.BufferAttribute(gGpukaz, 0o1));
+  const xekanta = new THREE.BufferGeometry();
+  xekanta.setAttribute("position", new THREE.BufferAttribute(n2kVop2, 0o3));
+  xekanta.setAttribute("xafanitapu", new THREE.BufferAttribute(xafanitapuVop2, 0o1));
+  xekanta.setAttribute("pal6", new THREE.BufferAttribute(pal6Vop2, 0o1));
 
   const t6fPukek = new THREE.ShaderMaterial({
     transparent: true,
@@ -150,47 +150,47 @@ export function vepaqHxeuxfojn(qena: THREE.Scene,
     blending: THREE.AdditiveBlending,
     uniforms: {
       uTime: { value: 0o0 },
-      uOp: { value: veb6qaiW2d2(0o6/0o40) },
-      uCol: { value: new THREE.Color(veb6qaiWeh2(0xf8b058)) },
-      uPR: { value: 0o1 },
+      vem2: { value: veb6qaiW2d2(0o6/0o40) },
+      weh2: { value: new THREE.Color(veb6qaiWeh2(0xf8b058)) },
+      kanaqanidoma: { value: 0o1 },
     },
     vertexShader: `
-      attribute float tk2ni; attribute float aSize;
-      uniform float uTime, uPR;
-      varying float vA;
+      attribute float xafanitapu; attribute float pal6;
+      uniform float uTime, kanaqanidoma;
+      varying float t6fani;
       void main() {
-        vA = 0.75 + 0.25 * sin(uTime * 9.0 + tk2ni * 7.0);
-        vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        gl_PointSize = aSize * uPR * (160.0 / -mv.z);
-        gl_Position = projectionMatrix * mv;
+        t6fani = 0.75 + 0.25 * sin(uTime * 9.0 + xafanitapu * 7.0);
+        vec4 catahaqN2k = modelViewMatrix * vec4(position, 1.0);
+        gl_PointSize = pal6 * kanaqanidoma * (160.0 / -catahaqN2k.z);
+        gl_Position = projectionMatrix * catahaqN2k;
       }
     `,
     fragmentShader: `
-      uniform vec3 uCol; uniform float uOp;
-      varying float vA;
+      uniform vec3 weh2; uniform float vem2;
+      varying float t6fani;
       void main() {
-        vec2 p = ( gl_PointCoord - vec2( 0.5 ) ) * 2.0;
-        float r = length( p );
-        float ang = atan( p.y, p.x );
-        // ⟪ ɭ(ᴜ̭ꞇ ʌ ⺓ ʌ ֭ſɭᴜ }ʃɹƽ ⟅ 📃 ⟫
-        float f = abs( mod( ang + 0.7853982, 1.5707963 ) - 0.7853982 );
-        float soq = pow( pow( cos( f ), 0.6 ) + pow( sin( f ), 0.6 ), -1.6667 );
-        float R = soq;
-        float sexi = 1.0 - smoothstep( R - 0.3, R, r );
-        float vetem2 = 0.25 + 0.75 * ( 1.0 - smoothstep( 0.0, R, r ) );
-        float lowak = 1.0 - smoothstep( 0.0, 0.3, r );
-        gl_FragColor = vec4( uCol, max( sexi * vetem2, lowak * 0.85 ) * uOp * vA );
+        vec2 n2k = ( gl_PointCoord - vec2( 0.5 ) ) * 2.0;
+        float ka5ik = length( n2k );
+        float tafkaq = atan( n2k.y, n2k.x );
+        // ⟪ ſᶘꞇ ɭl̀ɔ ʌ }ʃɹƽ 📃 ⟫
+        float nenllani = abs( mod( tafkaq + 0.7853982, 1.5707963 ) - 0.7853982 );
+        float qoxaKa5ik = pow( pow( cos( nenllani ), 0.6 ) + pow( sin( nenllani ), 0.6 ), -1.6667 );
+        float tu5ekani = qoxaKa5ik;
+        float qoxaT6fani = 1.0 - smoothstep( tu5ekani - 0.3, tu5ekani, ka5ik );
+        float sost2T6fani = 0.25 + 0.75 * ( 1.0 - smoothstep( 0.0, tu5ekani, ka5ik ) );
+        float tsije = 1.0 - smoothstep( 0.0, 0.3, ka5ik );
+        gl_FragColor = vec4( weh2, max( qoxaT6fani * sost2T6fani, tsije * 0.85 ) * vem2 * t6fani );
       }
     `,
   });
 
-  const t6fHan2k = new THREE.Points(zace, t6fPukek);
+  const t6fHan2k = new THREE.Points(xekanta, t6fPukek);
   t6fHan2k.frustumCulled = false;
   qena.add(t6fHan2k);
   const tsijeK2fe = Math.min(0o4, k6xafRaqa.length);
   const n2kTsije: THREE.PointLight[] = [];
   const tsijeHavecax2l: number[] = [];
-  const tsijeH6kunij = new Float32Array(tsijeK2fe);
+  const tsijeH6kuni = new Float32Array(tsijeK2fe);
   for ( let kek = 0o0; kek < tsijeK2fe; kek++ ) {
     const tsije = new THREE.PointLight( HUFWUK2TSIJE.weh2, HUFWUK2TSIJE.tlohe,
       HUFWUK2TSIJE.h6kuni, HUFWUK2TSIJE.so3akak );
@@ -199,23 +199,23 @@ export function vepaqHxeuxfojn(qena: THREE.Scene,
     tsijeHavecax2l.push(kek);
   }
 
-  let tsijeSost2X = NaN, tsijeSost2Z = NaN;
-  function panaiTsijen( xekuxaX: number, xekuxaZ: number ): void {
+  let panaiN2kX = NaN, panaiN2kZ = NaN;
+  function panaiTsije( n2kX: number, n2kZ: number ): void {
     if ( tsijeK2fe === 0o0 ) return;
-    if ( Math.abs(xekuxaX - tsijeSost2X) < 0o2 && Math.abs(xekuxaZ - tsijeSost2Z) < 0o2 ) return;
-    tsijeSost2X = xekuxaX; tsijeSost2Z = xekuxaZ;
-    for ( let kek = 0o0; kek < tsijeK2fe; kek++ ) tsijeH6kunij[kek] = Infinity;
+    if ( Math.abs(n2kX - panaiN2kX) < 0o2 && Math.abs(n2kZ - panaiN2kZ) < 0o2 ) return;
+    panaiN2kX = n2kX; panaiN2kZ = n2kZ;
+    for ( let kek = 0o0; kek < tsijeK2fe; kek++ ) tsijeH6kuni[kek] = Infinity;
     for ( let kek = 0o0; kek < k6xafRaqa.length; kek++ ) {
       const raqa = k6xafRaqa[kek];
-      const sxovX = raqa.x - xekuxaX, sxovZ = raqa.z - xekuxaZ;
-      const sxovH6kuni = sxovX * sxovX + sxovZ * sxovZ;
-      let kmaMaltsiike = 0o0;
+      const nenllaniX = raqa.x - n2kX, nenllaniZ = raqa.z - n2kZ;
+      const nenllaniH6kuni = nenllaniX * nenllaniX + nenllaniZ * nenllaniZ;
+      let bahaskek2 = 0o0;
       for ( let tsijeKek = 0o1; tsijeKek < tsijeK2fe; tsijeKek++ ) {
-        if ( tsijeH6kunij[tsijeKek] > tsijeH6kunij[kmaMaltsiike] ) kmaMaltsiike = tsijeKek;
+        if ( tsijeH6kuni[tsijeKek] > tsijeH6kuni[bahaskek2] ) bahaskek2 = tsijeKek;
       }
-      if ( sxovH6kuni < tsijeH6kunij[kmaMaltsiike] ) {
-        tsijeH6kunij[kmaMaltsiike] = sxovH6kuni;
-        tsijeHavecax2l[kmaMaltsiike] = kek;
+      if ( nenllaniH6kuni < tsijeH6kuni[bahaskek2] ) {
+        tsijeH6kuni[bahaskek2] = nenllaniH6kuni;
+        tsijeHavecax2l[bahaskek2] = kek;
       }
     }
     for ( let kek = 0o0; kek < tsijeK2fe; kek++ ) {
@@ -223,7 +223,7 @@ export function vepaqHxeuxfojn(qena: THREE.Scene,
       n2kTsije[kek].position.set(raqa.x, raqa.y + 0o23/0o100, raqa.z);
     }
   }
-  panaiTsijen(0o0, 0o0);
+  panaiTsije(0o0, 0o0);
 
   const cax2l = new THREE.Matrix4();
   k6xafRaqa.forEach(( raqa, kek ) => {
@@ -242,5 +242,5 @@ export function vepaqHxeuxfojn(qena: THREE.Scene,
 
   return { k6xafP6sca, k6xafSost2, k6xafLowak, k6xafSlal, slalK2fe,
     slalHakozunu, slalXafanitapu, t6fHan2k, t6fPukek, n2kTsije,
-    tsijeHavecax2l, k6xafRaqa, xafanitapu, panaiTsijen };
+    tsijeHavecax2l, k6xafRaqa, xafanitapu, panaiTsije };
 }

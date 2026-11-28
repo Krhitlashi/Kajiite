@@ -1,16 +1,16 @@
-// ≺⧼ ֭ſɭᴜ ᶅſɔ ֭ſɭɹ ʌ ֭ſɭᴜ ᶅſɔ ֭ſɭɹ ʌ ſɟᴜ ı],ɹ j͐ʃɜᴎ 🎨 ⧽≻
+// ≺⧼ ᶅſɔ ֭ſɭɹ ʌ ſ͕ɭɔ }ʃᴜ 🎨 ⧽≻
 import * as THREE from "three";
 import type { Vet6lima, Vet6Kcakca } from "./hahunaq.js";
 
 export const MAHAVEM2 = 0o5/0o400;
 export const HATAVEM2 = 0o3/0o200;
-export const MAHAVEM2MIN = Math.min(MAHAVEM2, HATAVEM2);
+export const MAHAVEM2BA = Math.min(MAHAVEM2, HATAVEM2);
 
 export function mahaH6kuni( vem2: number, kobeso = 0o3776/0o4000 ): number {
   return Math.sqrt(-Math.log(0o1 - kobeso)) / vem2;
 }
 
-export function kf2Haweh2Cax2lojn(): Record<Vet6lima, Vet6Kcakca> {
+export function kf2Haweh2(): Record<Vet6lima, Vet6Kcakca> {
   return {
     nebula: {
       h2hafaf2: {

@@ -10405,7 +10405,7 @@ function qacepu01(v) {
 }
 new Color(11059368), new Color(11581608), new Color(4743248), new Color(12634296), new Color(7901312), new Color(10004632);
 new Color().setRGB(36 / 64, 40 / 64, 38 / 64);
-function mut6qWeh2En(natakatomasai, h, x, z, haga, vem2Fn) {
+function mut6qWeh2(natakatomasai, h, x, z, haga, vem2Fn) {
 	const P = T6LIMAHAWEH2;
 	const xet7 = 2 * xetoh2D(x / 45, z / 45) - 1;
 	const xet72 = 2 * xetoh2D(x / 11, z / 11) - 1;
@@ -10556,10 +10556,10 @@ vecax2l("px01oX2pa2", 262144, () => {
 	return s;
 });
 const weh2 = new Color();
-vecax2l("mut6qWeh2En", 65536, () => {
+vecax2l("mut6qWeh2", 65536, () => {
 	let s = 0;
 	for (let i = 0; i < 65536; i++) {
-		mut6qWeh2En(weh2, i % 128 - 64, i % 512 - 320, i % 511 - 256, 1 / 4);
+		mut6qWeh2(weh2, i % 128 - 64, i % 512 - 320, i % 511 - 256, 1 / 4);
 		s += weh2.r;
 	}
 	return s;

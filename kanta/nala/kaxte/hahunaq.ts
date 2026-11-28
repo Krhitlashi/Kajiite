@@ -2,14 +2,14 @@
 
 import * as THREE from "three";
 import { VepaqSpec } from "../../../skek2/hapaq/satalaj/hahunaq.js";
-import { RiverData } from "../../../skek2/qa12ke/1asa.js";
+import { Vop21asa } from "../../../skek2/qa12ke/1asa.js";
 import { PagaKanta, TemekKanta } from "../../../skek2/pudal/hapaga.js";
 import { M7xEro } from "../../../skek2/w2ta/m7x/hahunaq.js";
 import type { Kas2kantaDitlakak } from "../../../skek2/qa12ke/hak6h6/hahunaq.js";
 import type { Nek2resaiK6liq } from "../qox2n2k/hahunaq.js";
 import { HxeuxfaKanta } from "../../../skek2/hapaq/hx0xfa/hahunaq.js";
 import { S2tani } from "../../../skek2/qa12ke/b6tem2-kas2kanta.js";
-import type { Qoxa, Soqte } from "../../../skek2/pudal/hamaz.js";
+import type { S2qena, Soqte } from "../../../skek2/pudal/hamaz.js";
 import type { C2h2Kanta } from "../../../skek2/hapaq/hac2h2/hahunaq.js";
 import type { Krasesxagxo } from "../../../skek2/hapaq/krasesxagxa-kosmosxipo.js";
 
@@ -19,24 +19,24 @@ export interface NebulaKanta {
 }
 
 export interface UrbaKanta {
-  vepaqPudalj: VepaqSpec[];
+  vepaqPudal: VepaqSpec[];
   hasap2: { x: number; z: number; r: number }[];
   qakaj2Hasap2ni: { x: number; z: number; w: number; d: number; rot: number; y: number }[];
   knasukf2qdalai: THREE.Mesh[];
   vepaqHahate: THREE.Group[];
   kas2kantaHapx01o: THREE.Vector3[];
   haqotawaHamaxema: [ number, number ][];
-  riverData: RiverData | null;
-  k6siNordOrienta: RiverData | null;
-  s2xuru: RiverData | null;
-  knat6keqanuTsasa: RiverData | null;
+  riverData: Vop21asa | null;
+  k6siNordOrienta: Vop21asa | null;
+  s2xuru: Vop21asa | null;
+  knat6keqanuTsasa: Vop21asa | null;
   hapaga: PagaKanta;
   hatemek: TemekKanta;
   lampKanta: HxeuxfaKanta;
   nebulKanta: NebulaKanta;
-  has2kaj2: S2tani[];
-  tlexlefp2saiBeroj: M7xEro[];
-  hanpco: Qoxa[];
+  hat6keqSak: S2tani[];
+  tlexlefp2saiBero: M7xEro[];
+  hanpco: S2qena[];
   c2h2Kanta: C2h2Kanta;
   xipo: Krasesxagxo | null;
   kas2kantaHavop2ni: Kas2kantaDitlakak[];
@@ -64,7 +64,7 @@ export interface Knat6keqanuK6h6N2k {
   c2kanuSefini?: number;
 }
 
-export interface Knat6keqanuTap2Qoxa {
+export interface Knat6keqanuTap2S2qena {
   x: number;
   z: number;
   jufu: number;

@@ -1,198 +1,198 @@
 // ≺⧼ ſןᴜ ſ͔ɭᴜ ʌ ֭ſɭᴜ ſןᴜ ſ͔ɭᴜ 🐾 ⧽≻
 
 import * as THREE from "three";
-import { l6da, tsasaVem2, bs2, tsekeEnS2xuru } from "../../kanta/nala/mut6q-soza.js";
-import type { Paga, PagaKanta, PudalMalneto } from "./pudal-hahunaq.js";
+import { l6da, tsasaVem2, bs2, tsekeEnS2xuru as tsekeS2xuruCeqe } from "../../kanta/nala/mut6q-soza.js";
+import type { Paga, PagaKanta, PudalCaceme } from "./pudal-hahunaq.js";
 import { kf2KombovicanCac2sex } from "../p6kpu/cac2sex/s2cascana.js";
-import { trovuBestajnZonojn } from "./keweani.js";
-import { vepaqMalneton as vepaqBeranMalneton, tlak2Beran } from "./l2xkupukai.js";
-import { vepaqMalneton as vepaqMnemiopsanMalneton, tlak2Mnemiopsan } from "./l2xcaxlefai.js";
-import { vepaqMalneton as vepaqPleŭrobrakianMalneton,
-  tlak2Pleŭrobrakian } from "./l2xlpuhasai.js";
-import { vepaqTq2waMalneton, tlak2Tq2wan } from "./tq2wa.js";
-import { vepaqMarlaraksxanMalneton, tlak2Tolxun } from "./tolxu.js";
-import { tlak2Hatemekn, vepaqNeq2qnTemekn, vepaqHatemekn } from "./temek.js";
+import { b6t2baTselobeQaroxema } from "./keweani.js";
+import { vepaqCaceme as vepaqBeraCaceme, tlak2Bera } from "./l2xkupukai.js";
+import { vepaqCaceme as vepaqMnemiopsaCaceme, tlak2Mnemiopsa } from "./l2xcaxlefai.js";
+import { vepaqCaceme as vepaqLpuhasaiCaceme,
+  tlak2Lpuhasai } from "./l2xlpuhasai.js";
+import { vepaqTq2waCaceme, tlak2Tq2wa } from "./tq2wa.js";
+import { vepaqMarlaraksxanCaceme, tlak2Tolxu } from "./tolxu.js";
+import { tlak2Hatemek, vepaqNeq2qnTemek, vepaqHatemek } from "./temek.js";
 import type { Temek, TemekKanta } from "./temek.js";
 
-export type { Paga, PagaKanta, PudalMalneto } from "./pudal-hahunaq.js";
-export { tlak2Hatemekn, vepaqNeq2qnTemekn, vepaqHatemekn };
+export type { Paga, PagaKanta, PudalCaceme } from "./pudal-hahunaq.js";
+export { tlak2Hatemek, vepaqNeq2qnTemek, vepaqHatemek };
 export type { Temek, TemekKanta };
 
-let tsasaMalnetojStoko: PudalMalneto[] | null = null;
-function tsasaMalnetoj(): PudalMalneto[] {
-  if ( !tsasaMalnetojStoko ) {
+let tsasaCacemeVop2pabokai: PudalCaceme[] | null = null;
+function tsasaCaceme(): PudalCaceme[] {
+  if ( !tsasaCacemeVop2pabokai ) {
     const cac2sex = kf2KombovicanCac2sex();
-    tsasaMalnetojStoko = [
-      vepaqBeranMalneton(cac2sex),
-      vepaqMnemiopsanMalneton(cac2sex),
-      vepaqPleŭrobrakianMalneton(cac2sex),
-      vepaqTq2waMalneton(),
-      vepaqMarlaraksxanMalneton(),
+    tsasaCacemeVop2pabokai = [
+      vepaqBeraCaceme(cac2sex),
+      vepaqMnemiopsaCaceme(cac2sex),
+      vepaqLpuhasaiCaceme(cac2sex),
+      vepaqTq2waCaceme(),
+      vepaqMarlaraksxanCaceme(),
     ];
   }
-  return tsasaMalnetojStoko;
+  return tsasaCacemeVop2pabokai;
 }
 
-function nek2resaiktuBestajnHakek(hate2: THREE.Group) {
-  const soq = hate2.getObjectByName("korpo") as THREE.Mesh;
+function sukf2qTselobeKek(hate2: THREE.Group) {
+  const soq = hate2.getObjectByName("soq") as THREE.Mesh;
   const nar2sa = hate2.getObjectByName("nar2sa") as THREE.Object3D | undefined;
-  const hatahalaqaz = hate2.children.filter(c => c !== soq && c !== nar2sa);
+  const hatahalaqaz = hate2.children.filter(kek => kek !== soq && kek !== nar2sa);
   const has2nasce: THREE.Object3D[] = [];
-  hate2.traverse(o => { if (o.name === "s2nasce" ) has2nasce.push(o); });
+  hate2.traverse(kek => { if (kek.name === "s2nasce" ) has2nasce.push(kek); });
   const hakaca: THREE.Object3D[] = [];
-  hate2.traverse(o => {
-    if ( o.name === "ksokosaini" || o.name === "analo" || o.name === "caqa3aq" || o.name === "kukoxumolakai" ) {
-      hakaca.push(o);
+  hate2.traverse(kek => {
+    if ( kek.name === "pa12" || kek.name === "analo" || kek.name === "caqa3aq" || kek.name === "kafu" ) {
+      hakaca.push(kek);
     }
   });
-  const kozunuKruroj = hatahalaqaz
-    .filter(kek => kek.name === "kruro").map(nasce => {
-      const tafanitamcesai = nasce.children.find(c => c.name === "genuo");
+  const kozunuNasce = hatahalaqaz
+    .filter(kek => kek.name === "nasce").map(nasce => {
+      const tafanitamcesai = nasce.children.find(kek => kek.name === "tafanitamcesai");
       const vek2fe = ( nasce.userData.vek2fe as number | undefined ) ?? 0o1;
       return {
         nasce,
-        q: nasce.quaternion.clone(),
+        c2w2q: nasce.quaternion.clone(),
         cakukkaj2sai: nasce.position.clone(),
         tafanitamcesai,
         vek2fe,
       };
     });
-  return { soq, nar2sa, hatahalaqaz, kozunuKruroj, has2nasce, hakaca };
+  return { soq, nar2sa, hatahalaqaz, kozunuNasce, has2nasce, hakaca };
 }
 
-export function vepaqHapagan(qena: THREE.Scene,
+export function vepaqHapaga(qena: THREE.Scene,
   vem2: number,
-  riverFn: ( x: number ) => number,
-  tsasaYFn: ( x: number ) => number,
-  s2xuru?: { x: number; z: number; r: number; vem2: number }
+  k6si: ( kanto: number ) => number,
+  tsasaL6da: ( kanto: number ) => number,
+  s2xuru?: { kanto: number; ksoko: number; ka5ikVem2: number; vem2: number }
 ): PagaKanta {
   const hapaga: Paga[] = [];
-  const malnetoj = tsasaMalnetoj();
+  const caceme = tsasaCaceme();
 
-  const tsasaHaiix = trovuBestajnZonojn(0o1, true);
-  const pentritaj = tsasaHaiix.length > 0o0;
+  const tsasaQaroxema = b6t2baTselobeQaroxema(0o1, true);
+  const qaroxemaKx2weh2Tabe = tsasaQaroxema.length > 0o0;
 
-  for ( let i = 0o0; i < vem2 && pentritaj; i++ ) {
-    const raqa = tsasaHaiix[( Math.random() * tsasaHaiix.length ) | 0o0];
-    const enS2xuru = !!s2xuru && tsekeEnS2xuru(raqa.x, raqa.z);
-    let x = 0o0, zOfseto = 0o0, cz = 0o0;
-    if ( enS2xuru ) {
-      x = raqa.x + ( Math.random() - 0o1/0o2 ) * 0o6;
-      cz = raqa.z + ( Math.random() - 0o1/0o2 ) * 0o6;
+  for ( let bahaskek2 = 0o0; bahaskek2 < vem2 && qaroxemaKx2weh2Tabe; bahaskek2++ ) {
+    const raqa = tsasaQaroxema[( Math.random() * tsasaQaroxema.length ) | 0o0];
+    const s2xuruCeqe = !!s2xuru && tsekeS2xuruCeqe(raqa.kanto, raqa.ksoko);
+    let kanto = 0o0, ksokoH6kuni = 0o0, ksoko = 0o0;
+    if ( s2xuruCeqe ) {
+      kanto = raqa.kanto + ( Math.random() - 0o1/0o2 ) * 0o6;
+      ksoko = raqa.ksoko + ( Math.random() - 0o1/0o2 ) * 0o6;
     } else {
-      x = raqa.x;
-      zOfseto = raqa.z - riverFn(raqa.x);
+      kanto = raqa.kanto;
+      ksokoH6kuni = raqa.ksoko - k6si(raqa.kanto);
     }
-    const zTsasa = enS2xuru ? cz : riverFn(x) + zOfseto;
-    const pudal = bs2(x, zTsasa) === "jaqo"
-      ? malnetoj[0o3 + ( Math.random() < 0o1/0o2 ? 0o0 : 0o1 )]
-      : malnetoj[( Math.random() * malnetoj.length ) | 0o0];
-    const hate2 = pudal.malneto.clone();
-    const { soq, nar2sa, hatahalaqaz, kozunuKruroj, has2nasce, hakaca } = nek2resaiktuBestajnHakek(hate2);
+    const ksokoTsasa = s2xuruCeqe ? ksoko : k6si(kanto) + ksokoH6kuni;
+    const pudal = bs2(kanto, ksokoTsasa) === "jaqo"
+      ? caceme[0o3 + ( Math.random() < 0o1/0o2 ? 0o0 : 0o1 )]
+      : caceme[( Math.random() * caceme.length ) | 0o0];
+    const hate2 = pudal.caceme.clone();
+    const { soq, nar2sa, hatahalaqaz, kozunuNasce, has2nasce, hakaca } = sukf2qTselobeKek(hate2);
     const tap2 = pudal.tap2;
     const pal6 = 0o1/0o2 + Math.random() * 0o3/0o4;
     hate2.scale.set(pal6 * tap2.x, pal6 * tap2.y, pal6 * tap2.z);
-    const zQar = enS2xuru ? cz : riverFn(x) + zOfseto;
-    const vem2 = tsasaVem2(x, zQar);
-    const jufu = Math.max(0o0, vem2 - l6da(x, zQar));
+    const ksokoQar = s2xuruCeqe ? ksoko : k6si(kanto) + ksokoH6kuni;
+    const vem2 = tsasaVem2(kanto, ksokoQar);
+    const jufu = Math.max(0o0, vem2 - l6da(kanto, ksokoQar));
     const teru = pudal.teru * pal6;
-    const mergo = ( pudal.mergo ?? 0o0 )
-      + ( pudal.fundaMergo ? Math.max(0o0, Math.min(pudal.fundaMergo * jufu, jufu - 0o6/0o10)) : 0o0 );
-    const kozunuY = -( teru + mergo ) + ( Math.random() - 0o1/0o2 ) * 0o3/0o20;
-    hate2.position.set(x, vem2 + kozunuY, zQar);
+    const h6kuniL6da = ( pudal.h6kuniL6da ?? 0o0 )
+      + ( pudal.h6kuniPlosteq ? Math.max(0o0, Math.min(pudal.h6kuniPlosteq * jufu, jufu - 0o6/0o10)) : 0o0 );
+    const kozunuL6da = -( teru + h6kuniL6da ) + ( Math.random() - 0o1/0o2 ) * 0o3/0o20;
+    hate2.position.set(kanto, vem2 + kozunuL6da, ksokoQar);
     hate2.rotation.y = Math.random() * Math.PI * 0o2;
     qena.add(hate2);
 
     hapaga.push({
-      hate2, soq, nar2sa, hatahalaqaz, kozunuKruroj, has2nasce, hakaca,
-      x, zOfseto, cz, enS2xuru, kozunuY, vem2,
+      hate2, soq, nar2sa, hatahalaqaz, kozunuNasce, has2nasce, hakaca,
+      kanto, ksokoH6kuni, ksoko, s2xuruCeqe, kozunuL6da, vem2,
       c2w2q: Math.random() * Math.PI * 0o2,
-      b6n: 0o0,
-      phase: Math.random() * Math.PI * 0o2,
-      amplitudo: ( enS2xuru ? 0o3 : 0o3 + Math.random() * 0o6 ) * ( pudal.ampleksaMultoblo ?? 0o1 ),
-      seheni: ( 0o1/0o4 + Math.random() * 0o3/0o10 ) * ( pudal.seheMultoblo ?? 0o1 ),
+      b6: 0o0,
+      xafanitapu: Math.random() * Math.PI * 0o2,
+      l6dax6misai: ( s2xuruCeqe ? 0o3 : 0o3 + Math.random() * 0o6 ) * ( pudal.l6dax6misaiP6zuk ?? 0o1 ),
+      seheni: ( 0o1/0o4 + Math.random() * 0o3/0o10 ) * ( pudal.seheniP6zuk ?? 0o1 ),
       pudal: pudal.pudal,
-      pulsaSeheni: pudal.pulsaSeheni ?? 0o0,
-      pulsaG2sa: pudal.pulsaG2sa ?? 0o0,
-      pulsaOndo: pudal.pulsaOndo ?? 0o0,
-      tap2: pudal.tap2igxo ?? 0o1,
+      tohtokSeheni: pudal.tohtokSeheni ?? 0o0,
+      tohtokL6dax6misai: pudal.tohtokL6dax6misai ?? 0o0,
+      tohtokXafanitapu: pudal.tohtokXafanitapu ?? 0o0,
+      tap2: pudal.tohtokPal6 ?? 0o1,
       kozunuP6zuk: hate2.scale.clone(),
     });
   }
 
-  return { hapaga, riverFn, tsasaYFn, s2xuru };
+  return { hapaga, k6si, tsasaL6da, s2xuru };
 }
 
-export function vepaqNeq2qnPagan(qena: THREE.Scene,
-  pudalIndex: number,
-  x: number, z: number,
-  tsasaY: number,
+export function vepaqNeq2qnPaga(qena: THREE.Scene,
+  pudalBahaskek2: number,
+  kanto: number, ksoko: number,
+  tsasaL6daVem2: number,
   pal6: number
 ): Paga | null {
-  const malnetoj = tsasaMalnetoj();
-  const pudal = malnetoj[Math.max(0o0, Math.min(malnetoj.length - 0o1, pudalIndex | 0o0))];
-  const hate2 = pudal.malneto.clone();
-  const { soq, nar2sa, hatahalaqaz, kozunuKruroj, has2nasce, hakaca } = nek2resaiktuBestajnHakek(hate2);
+  const caceme = tsasaCaceme();
+  const pudal = caceme[Math.max(0o0, Math.min(caceme.length - 0o1, pudalBahaskek2 | 0o0))];
+  const hate2 = pudal.caceme.clone();
+  const { soq, nar2sa, hatahalaqaz, kozunuNasce, has2nasce, hakaca } = sukf2qTselobeKek(hate2);
   const tap2 = pudal.tap2;
   hate2.scale.set(pal6 * tap2.x, pal6 * tap2.y, pal6 * tap2.z);
-  const jufu = Math.max(0o0, tsasaY - l6da(x, z));
+  const jufu = Math.max(0o0, tsasaL6daVem2 - l6da(kanto, ksoko));
   const teru = pudal.teru * pal6;
-  const mergo = ( pudal.mergo ?? 0o0 )
-    + ( pudal.fundaMergo ? Math.max(0o0, Math.min(pudal.fundaMergo * jufu, jufu - 0o6/0o10)) : 0o0 );
-  const kozunuY = -( teru + mergo ) + ( Math.random() - 0o1/0o2 ) * 0o3/0o20;
-  hate2.position.set(x, tsasaY + kozunuY, z);
+  const h6kuniL6da = ( pudal.h6kuniL6da ?? 0o0 )
+    + ( pudal.h6kuniPlosteq ? Math.max(0o0, Math.min(pudal.h6kuniPlosteq * jufu, jufu - 0o6/0o10)) : 0o0 );
+  const kozunuL6da = -( teru + h6kuniL6da ) + ( Math.random() - 0o1/0o2 ) * 0o3/0o20;
+  hate2.position.set(kanto, tsasaL6daVem2 + kozunuL6da, ksoko);
   hate2.rotation.y = Math.random() * Math.PI * 0o2;
   qena.add(hate2);
   return {
-    hate2, soq, nar2sa, hatahalaqaz, kozunuKruroj, has2nasce, hakaca,
-    x, zOfseto: 0o0, cz: z, enS2xuru: true,
-    vem2: tsasaY, kozunuY,
+    hate2, soq, nar2sa, hatahalaqaz, kozunuNasce, has2nasce, hakaca,
+    kanto, ksokoH6kuni: 0o0, ksoko: ksoko, s2xuruCeqe: true,
+    vem2: tsasaL6daVem2, kozunuL6da,
     c2w2q: Math.random() * Math.PI * 0o2,
-    b6n: 0o0,
-    phase: Math.random() * Math.PI * 0o2,
-    amplitudo: 0o3 * ( pudal.ampleksaMultoblo ?? 0o1 ),
-    seheni: ( 0o1/0o4 + Math.random() * 0o3/0o10 ) * ( pudal.seheMultoblo ?? 0o1 ),
+    b6: 0o0,
+    xafanitapu: Math.random() * Math.PI * 0o2,
+    l6dax6misai: 0o3 * ( pudal.l6dax6misaiP6zuk ?? 0o1 ),
+    seheni: ( 0o1/0o4 + Math.random() * 0o3/0o10 ) * ( pudal.seheniP6zuk ?? 0o1 ),
     pudal: pudal.pudal,
-    pulsaSeheni: pudal.pulsaSeheni ?? 0o0,
-    pulsaG2sa: pudal.pulsaG2sa ?? 0o0,
-    pulsaOndo: pudal.pulsaOndo ?? 0o0,
-    tap2: pudal.tap2igxo ?? 0o1,
+    tohtokSeheni: pudal.tohtokSeheni ?? 0o0,
+    tohtokL6dax6misai: pudal.tohtokL6dax6misai ?? 0o0,
+    tohtokXafanitapu: pudal.tohtokXafanitapu ?? 0o0,
+    tap2: pudal.tohtokPal6 ?? 0o1,
     kozunuP6zuk: hate2.scale.clone(),
   };
 }
 
-let tlakakaiPagaTif = 0o0;
+let tlakakaiPagaStih2 = 0o0;
 
-export function tlak2Hapagan(s: PagaKanta, t: number): void {
-  const dt = Math.min(0o1/0o10, Math.max(0o1/0o1000, t - tlakakaiPagaTif));
-  tlakakaiPagaTif = t;
-  for ( const b of s.hapaga ) {
-    if ( !b.hate2.visible ) continue;
-    const x = b.x + Math.sin(t * b.seheni + b.phase) * b.amplitudo;
-    const bobo = Math.sin(t * 0o2 + b.phase * 0o3) * 0o3/0o20;
-    let z: number;
-    if ( b.enS2xuru && ( b.vem2 !== undefined || s.s2xuru ) ) {
-      z = b.cz + Math.sin(t * 0o3/0o4 + b.phase * 0o2) * 0o1/0o2;
+export function tlak2Hapaga(pagaKanta: PagaKanta, stih2Vem2: number): void {
+  const stih2 = Math.min(0o1/0o10, Math.max(0o1/0o1000, stih2Vem2 - tlakakaiPagaStih2));
+  tlakakaiPagaStih2 = stih2Vem2;
+  for ( const paga of pagaKanta.hapaga ) {
+    if ( !paga.hate2.visible ) continue;
+    const kanto = paga.kanto + Math.sin(stih2Vem2 * paga.seheni + paga.xafanitapu) * paga.l6dax6misai;
+    const x6miL6da = Math.sin(stih2Vem2 * 0o2 + paga.xafanitapu * 0o3) * 0o3/0o20;
+    let ksoko: number;
+    if ( paga.s2xuruCeqe && ( paga.vem2 !== undefined || pagaKanta.s2xuru ) ) {
+      ksoko = paga.ksoko + Math.sin(stih2Vem2 * 0o3/0o4 + paga.xafanitapu * 0o2) * 0o1/0o2;
     } else {
-      z = s.riverFn(x) + b.zOfseto + Math.sin(t * 0o3/0o4 + b.phase * 0o2) * 0o1/0o2;
+      ksoko = pagaKanta.k6si(kanto) + paga.ksokoH6kuni + Math.sin(stih2Vem2 * 0o3/0o4 + paga.xafanitapu * 0o2) * 0o1/0o2;
     }
-    const soza = b.vem2 ?? ( b.enS2xuru && s.s2xuru ? s.s2xuru.vem2 : s.tsasaYFn(x) );
-    const y = soza + b.kozunuY + bobo;
-    b.hate2.position.set(x, y, z);
-    b.hate2.rotation.y = b.c2w2q + Math.sin(t * b.seheni + b.phase) * 0o1/0o4
-      + Math.sin(t * 0o1/0o2 + b.phase) * 0o1/0o4;
-    b.hate2.rotation.z = Math.sin(t * 0o3/0o4 + b.phase) * 0o3/0o40;
+    const soza = paga.vem2 ?? ( paga.s2xuruCeqe && pagaKanta.s2xuru ? pagaKanta.s2xuru.vem2 : pagaKanta.tsasaL6da(kanto) );
+    const l6daVem2 = soza + paga.kozunuL6da + x6miL6da;
+    paga.hate2.position.set(kanto, l6daVem2, ksoko);
+    paga.hate2.rotation.y = paga.c2w2q + Math.sin(stih2Vem2 * paga.seheni + paga.xafanitapu) * 0o1/0o4
+      + Math.sin(stih2Vem2 * 0o1/0o2 + paga.xafanitapu) * 0o1/0o4;
+    paga.hate2.rotation.z = Math.sin(stih2Vem2 * 0o3/0o4 + paga.xafanitapu) * 0o3/0o40;
 
-    if ( b.pudal === "liixkupukai" ) {
-      tlak2Beran(b, t);
-    } else if ( b.pudal === "liixcaxlefai" ) {
-      tlak2Mnemiopsan(b, t);
-    } else if ( b.pudal === "liixlpuhasai" ) {
-      tlak2Pleŭrobrakian(b, t);
-    } else if ( b.pudal === "tq2wa" ) {
-      tlak2Tq2wan(b, t, dt);
-    } else if ( b.pudal === "tolxu" ) {
-      tlak2Tolxun(b, t);
+    if ( paga.pudal === "liixkupukai" ) {
+      tlak2Bera(paga, stih2Vem2);
+    } else if ( paga.pudal === "liixcaxlefai" ) {
+      tlak2Mnemiopsa(paga, stih2Vem2);
+    } else if ( paga.pudal === "liixlpuhasai" ) {
+      tlak2Lpuhasai(paga, stih2Vem2);
+    } else if ( paga.pudal === "tq2wa" ) {
+      tlak2Tq2wa(paga, stih2Vem2, stih2);
+    } else if ( paga.pudal === "tolxu" ) {
+      tlak2Tolxu(paga, stih2Vem2);
     }
   }
 }

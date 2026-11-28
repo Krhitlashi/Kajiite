@@ -1,29 +1,29 @@
 // ≺⧼ ſ͕ɭɜ ı],ɹ }ʃɹƽ 📃 ⧽≻
 
 import * as THREE from "three";
-import { vepaqQox2n2kKaxten } from "../../kanta/nala/kaxte/qox2n2k-kaxte.js";
+import { vepaqQox2n2kNalaKanta } from "../../kanta/nala/kaxte/qox2n2k-kaxte.js";
 import { tikHaqakaj2 } from "../../kanta/mut6q-havop2/3ohk2ni52sai.js";
 import { l6da } from "../../kanta/nala/mut6q-soza.js";
-import { kf2K6h6L6dan } from "../../skek2/qa12ke/hak6h6/l6da.js";
+import { kf2Veb6kekK6h6L6da } from "../../skek2/qa12ke/hak6h6/l6da.js";
 import { kf2NivelanS2qena } from "../../skek2/qa12ke/hak6h6/havem2.js";
 import { kf2Haknece, tamc2kTap2L6da } from "../../skek2/qa12ke/hak6h6/hapa12.js";
 import { tsasatlakak, n2kJe as n2kJeBaza } from "./p6kpu.js";
 import type { AltaVeb6kek } from "../../skek2/qa12ke/hak6h6/l6da.js";
 import { tikHak6h6 } from "../../kanta/mut6q-havop2/3ohk2ni52sai.js";
-import { troviK6h6RetajnHaveb6kekn } from "../../skek2/qa12ke/k6h6-caxlefkakai.js";
+import { t2bakanoK6h6Veb6kek } from "../../skek2/qa12ke/k6h6-caxlefkakai.js";
 
 const qena = new THREE.Scene();
 const pukek = new THREE.MeshStandardMaterial();
-const kaxte = vepaqQox2n2kKaxten(qena, { ptaluPal6: 0o3, k6liqPal6: "vakox2qita" },
+const kaxte = vepaqQox2n2kNalaKanta(qena, { ptaluPal6: 0o3, k6liqPal6: "vakox2qita" },
   [ 0o0, 0o0 ], pukek);
 const havop2ni = kaxte.kas2kantaHavop2ni;
 const haveb6kek: AltaVeb6kek[] = [ ...kaxte.tamc2kHan2k.map(([ x, z ]) => {
   const pukxe = kaxte.tamc2kHanece3e.get(x + "," + z);
   return { x, z, c2w2qa: pukxe ? [ pukxe ] : [] };
-}), ...troviK6h6RetajnHaveb6kekn(
+}), ...t2bakanoK6h6Veb6kek(
   tikHak6h6().filter(v => v.n2k.length >= 0o2)
     .map(v => ({ n2k: v.n2k, sefini: v.sefini })), tikHaqakaj2()) ];
-const k6h6L6da = kf2K6h6L6dan(l6da, haveb6kek);
+const k6h6L6da = kf2Veb6kekK6h6L6da(l6da, haveb6kek);
 
 const hab6qaiQafej2 = new Map<string, number>();
 const pa12Je = ( x: number, z: number ): number => {

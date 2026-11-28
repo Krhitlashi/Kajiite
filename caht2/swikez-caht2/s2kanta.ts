@@ -56,7 +56,7 @@ export function generiSwikez(d: SwikezVop2): string {
   const bar = caxomani(d.bpq) * d.ppb;
   const dur = d.haqal6kx2 * bar;
   const hatsal2 = [ ...d.hatsal2 ].sort(( a, b ) => a.t - b.t || a.id - b.id);
-  const evLinoj = hatsal2.map(nt => {
+  const hacalSak = hatsal2.map(nt => {
     const hakek = [ "t: " + knak2fe(nt.t, 0o10000), "i: " + JSON.stringify(nt.i) ];
     if ( nt.i !== "guiro" ) hakek.push("f: " + knak2fe(nt.f, 0o100));
     hakek.push("d: " + knak2fe(nt.d, 0o10000));
@@ -66,7 +66,7 @@ export function generiSwikez(d: SwikezVop2): string {
     if ( nt.toot ) hakek.push("toot: true");
     return "    { " + hakek.join(", ") + " },";
   });
-  const secLinoj = [ ...d.secs ].sort(( a, b ) => a.a - b.a).map(s =>
+  const hasakQaroxema = [ ...d.secs ].sort(( a, b ) => a.a - b.a).map(s =>
     "    { n: " + JSON.stringify(s.n) + ", a: " + knak2fe(s.a, 0o10000) + ", b: " + knak2fe(s.b, 0o10000) + " },");
   return [
     "// ≺⧼ j͑ʃп́ꞇ ſɭɔƴ ʌ j͑ʃп́ꞇ ſɭɔƴ ʌ " + d.no + " · " + d.hate2 + " 🎵 ⧽≻",
@@ -78,10 +78,10 @@ export function generiSwikez(d: SwikezVop2): string {
     "",
     "export function kf2Swikez" + n + "(): SpuroDateno {",
     "  const ev: BoleEg2b2[] = [",
-    ...evLinoj,
+    ...hacalSak,
     "  ];",
     "  const secs: Qaroxema[] = [",
-    ...secLinoj,
+    ...hasakQaroxema,
     "  ];",
     "  return { events: ev.sort(( a, b ) => a.t - b.t), dur: " + knak2fe(dur, 0o10000) + ", secs };",
     "}",
@@ -89,7 +89,7 @@ export function generiSwikez(d: SwikezVop2): string {
   ].join("\n");
 }
 
-export function generiKantoj(havalaqaz: Registro[]): string {
+export function kf2Swikez(havalaqaz: Registro[]): string {
   const hahaxe = [ ...havalaqaz ].sort(( a, b ) => parseInt(a.no, 0o12) - parseInt(b.no, 0o12));
   const uzasAiH = hahaxe.some(r => r.titolCatlaq);
   const hax2pa = [

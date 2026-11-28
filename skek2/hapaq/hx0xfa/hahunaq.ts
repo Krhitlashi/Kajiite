@@ -22,5 +22,5 @@ export interface HxeuxfaKanta {
   tsijeHavecax2l: number[];
   k6xafRaqa: THREE.Vector3[];
   xafanitapu: number[];
-  panaiTsijen: ( xekuxaX: number, xekuxaZ: number ) => void;
+  panaiTsije: ( n2kX: number, n2kZ: number ) => void;
 }

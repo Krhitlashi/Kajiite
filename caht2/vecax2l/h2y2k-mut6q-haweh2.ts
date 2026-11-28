@@ -112,7 +112,7 @@ export function mut6qK6h6Weh2En(natakatomasai: THREE.Color, y: number, surfY: nu
   return natakatomasai;
 }
 
-export function mut6qWeh2En(natakatomasai: THREE.Color, h: number, x: number, z: number,
+export function mut6qWeh2(natakatomasai: THREE.Color, h: number, x: number, z: number,
   haga: number, vem2Fn?: ( x: number, z: number ) => number ): THREE.Color {
 
   const xet7 = 0o2 * xetoh2D(x / 0o55, z / 0o55) - 0o1;

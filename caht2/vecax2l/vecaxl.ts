@@ -1,7 +1,7 @@
 // ≺⧼ j͑ʃ'ɔ ſɟᴜᶗ‹ͷ̗ 📃 ⧽≻
 
-import { generiT6liman } from "../../kanta/nala/casacakakcasai.js";
-import { SKULPTAN, SKULPTAPASO, SKULPTAORIGINO, SKULPTAAKVANIVELO }
+import { vepaqNalaKozu } from "../../kanta/nala/csararuvasai.js";
+import { SKULPTA, SKULPTAPASO, SKULPTAORIGINO, SKULPTAAKVANIVELO }
   from "../../kanta/mut6q-havop2/kxe.js";
 import { bsej2kuqQoxa } from "../../skek2/p6kpu/mapqoxa.js";
 import { kxeBal2 } from "../../kanta/mut6q-havop2/bal2-s2kanta.js";
@@ -12,7 +12,7 @@ const NOMBRODAJXUROJ = 0o11;
 let kamasumo = 0o0;
 
 function kuri(): number {
-  const mut6q = generiT6liman(0o1234567, SKULPTAN, SKULPTAPASO,
+  const mut6q = vepaqNalaKozu(0o1234567, SKULPTA, SKULPTAPASO,
     SKULPTAORIGINO as [ number, number ], SKULPTAAKVANIVELO,
     ( x, z ) => bsej2kuqQoxa(bal2.qoxa, bal2.pal6, x, z));
   let tlunakani = 0o0;

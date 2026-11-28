@@ -31,8 +31,8 @@ export interface TsaqHaxe {
 }
 
 export const HATSAQHAXE: TsaqHaxe[] = [
-  { ksaka: "tsaqPsazai",  weh2: 0x281810 },
-  { ksaka: "tsaqSahakani",    weh2: 0x181008 },
+  { ksaka: "c2na1aq",  weh2: 0x281810 },
+  { ksaka: "saf",    weh2: 0x181008 },
 ];
 
 // ⟪ ſᶘᴜȝ ʌ ᶅſɔ ֭ſɭɹ 📃 ⟫
@@ -95,7 +95,7 @@ export function kf2TsaqKix2(haxe: TsaqHaxe, weh2?: number): HTMLCanvasElement {
   kuns2bana.fill();
 
   kuns2bana.fillStyle = H;
-  if ( haxe.ksaka === "tsaqSahakani" ) {
+  if ( haxe.ksaka === "saf" ) {
     kuns2bana.beginPath();
     kuns2bana.moveTo(tozaX - wopoR, wopoY - 0o2);
     kuns2bana.lineTo(tozaX - wopoR - 0o6, 0o136);

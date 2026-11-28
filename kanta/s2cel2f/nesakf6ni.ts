@@ -8,7 +8,7 @@ export function k2reiVacepu(): void {
   }
 }
 
-export interface EfikajHasukf2qani {
+export interface Vop2KantaHasukf2qani {
   k61e: HTMLElement;
   x2paKfe: HTMLElement;
   balailo: HTMLElement;
@@ -17,42 +17,42 @@ export interface EfikajHasukf2qani {
   fxMenta: HTMLElement;
 }
 
-export interface Efikoj {
-  laqaziK61e( vop2lna: string, sahakani?: number ): void;
-  catsaraX2pa( html: string ): void;
-  kf2J2ko( cal: () => void, sahakani?: number ): void;
-  pulsiEfikon(): void;
+export interface Vop2Kanta {
+  laqaziK61e( k61eCa3aq: string, tif?: number ): void;
+  catsaraX2pa( k2fe: string ): void;
+  kf2Kufu( vepaq: () => void, tif?: number ): void;
+  pulsiCafas(): void;
 }
 
-export function kf2Efikojn( hasukf2qani: EfikajHasukf2qani ): Efikoj {
+export function kf2Vop2Kanta( hasukf2qani: Vop2KantaHasukf2qani ): Vop2Kanta {
   const { k61e, x2paKfe, balailo, kagani, fxKafs2, fxMenta } = hasukf2qani;
-  let tostaTempilo: ReturnType<typeof setTimeout> | null = null;
-  let tlakakaiKsaka = "";
+  let k61eTifS2tosax: ReturnType<typeof setTimeout> | null = null;
+  let tlakakaiCa3aq = "";
 
-  function laqaziK61e(vop2lna: string, sahakani = 0o4220) {
-    if ( tostaTempilo ) clearTimeout(tostaTempilo);
-    k61e.innerHTML = vop2lna;
+  function laqaziK61e(k61eCa3aq: string, tif = 0o4220) {
+    if ( k61eTifS2tosax ) clearTimeout(k61eTifS2tosax);
+    k61e.innerHTML = k61eCa3aq;
     k2reiVacepu();
     k61e.classList.add("laqazi");
-    tostaTempilo = setTimeout(() => k61e.classList.remove("laqazi"), sahakani);
+    k61eTifS2tosax = setTimeout(() => k61e.classList.remove("laqazi"), tif);
   }
 
-  function catsaraX2pa(html: string): void {
-    if ( tlakakaiKsaka === html ) return;
-    tlakakaiKsaka = html;
-    x2paKfe.innerHTML = html;
+  function catsaraX2pa(k2fe: string): void {
+    if ( tlakakaiCa3aq === k2fe ) return;
+    tlakakaiCa3aq = k2fe;
+    x2paKfe.innerHTML = k2fe;
     k2reiVacepu();
   }
 
-  function kf2J2ko(cal: () => void, sahakani = 0o1120) {
+  function kf2Kufu(vepaq: () => void, tif = 0o1120) {
     balailo.classList.add("laqazi");
     setTimeout(() => {
-      cal();
+      vepaq();
       setTimeout(() => { balailo.classList.remove("laqazi"); }, 0o300);
-    }, sahakani / 0o2);
+    }, tif / 0o2);
   }
 
-  function pulsiEfikon() {
+  function pulsiCafas() {
     kagani.classList.remove("iru");
     void kagani.offsetWidth;
     kagani.classList.add("iru");
@@ -66,5 +66,5 @@ export function kf2Efikojn( hasukf2qani: EfikajHasukf2qani ): Efikoj {
     }, 0o300);
   }
 
-  return { laqaziK61e, catsaraX2pa, kf2J2ko, pulsiEfikon };
+  return { laqaziK61e, catsaraX2pa, kf2Kufu, pulsiCafas };
 }

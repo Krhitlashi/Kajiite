@@ -1,7 +1,7 @@
 // ≺⧼ j͑ʃп́ꞇ ſɭɔƴ ʌ ſɟᴜ j͑ʃп́ꞇ ſɭɔƴ 🎵 ⧽≻
 
 import { HASWIKEZ } from "../../skek2/bole/swikez/s2kanta.js";
-import { iniciati, veqapahakani, halti, b6tem2Swikez, cutluSwikez, tsekeVeqapahakani, progreso, puha, catsaraAŭtomatan, cutlujInstrumentoj } from "../../skek2/bole/swikez/cagaqi.js";
+import { iniciati, veqapahakani, halti, b6tem2Swikez, cutluSwikez, tsekeVeqapahakani, vekumu, puha, k6reK6h6, hatVesax2z } from "../../skek2/bole/swikez/cagaqi.js";
 import { AIH } from "../../kanta/gawe/baskakefani/aih.js";
 import { kfe } from "../cas2tas/dom.js";
 import { HE } from "../../skek2/bole/swikez/habal/tif.js";
@@ -16,7 +16,7 @@ const volumo = kfe<HTMLInputElement>("volumo");
 const volVal = kfe<HTMLOutputElement>("volVal");
 const kxeKsaka = kfe("kxeKsaka");
 const nunaInstrs = kfe("nunaInstrs");
-const progresoEl = kfe<HTMLInputElement>("progreso");
+const vekumuEl = kfe<HTMLInputElement>("progreso");
 const tempo = kfe("tempo");
 const qaroxema = kfe("qaroxema");
 const trakCatsara = kfe("trakCatsara");
@@ -26,7 +26,7 @@ let AC: AudioContext | null = null;
 let master: GainNode | null = null;
 
 const sonHacatsiina: { i: string; but: HTMLButtonElement }[] = [];
-let instrSpanoj: { i: string; el: HTMLSpanElement }[] = [];
+let hatVop2: { i: string; el: HTMLSpanElement }[] = [];
 let lastInstrSwikez = -0o1;
 
 function ensureAudio(): void {
@@ -47,7 +47,7 @@ function ksakaDeSwikez( i: number ): string {
   return AIH["swikez" + i] ?? HASWIKEZ[i].title;
 }
 
-catsaraAŭtomatan(false);
+k6reK6h6(false);
 
 const hacatsiina: HTMLButtonElement[] = [];
 HASWIKEZ.forEach(( k, i ) => {
@@ -81,8 +81,8 @@ interface BoleTsaletsa {
 const SONPROK6H6: BoleTsaletsa[] = [
   { ksaka: "siku", cal: { t: 0o0, i: "siku", f: F(0o100), d: 0o35/0o100, v: 0o6/0o10 } },
   { ksaka: "ocarina", cal: { t: 0o0, i: "ocarina", f: F(0o105), d: 0o35/0o100, v: 0o6/0o10 } },
-  { ksaka: "didj", cal: { t: 0o0, i: "didj", f: 0o4425/0o40, d: 0o150/0o100, v: 0o6/0o10 } },
-  { ksaka: "didj · ʃɜ j͐ʃɔ", cal: { t: 0o0, i: "didj", f: 0o4425/0o40, d: 0o25/0o100, v: 0o6/0o10, toot: true } },
+  { ksaka: "kar7z", cal: { t: 0o0, i: "kar7z", f: 0o4425/0o40, d: 0o150/0o100, v: 0o6/0o10 } },
+  { ksaka: "kar7z · ʃɜ j͐ʃɔ", cal: { t: 0o0, i: "kar7z", f: 0o4425/0o40, d: 0o25/0o100, v: 0o6/0o10, toot: true } },
   { ksaka: "guiro", cal: { t: 0o0, i: "guiro", f: 0o0, d: 0o100/0o100, v: 0o6/0o10, cresc: 0o1 } },
   { ksaka: "tjurunga", cal: { t: 0o0, i: "tjurunga", f: 0o334, d: 0o6/0o10, v: 0o6/0o10 } },
   { ksaka: "slenthem", cal: { t: 0o0, i: "slenthem", f: F(0o67), d: 0o2/0o10, v: 0o6/0o10 } },
@@ -127,25 +127,25 @@ function alSek( he: number ): number {
 
 let trenas = false;
 
-progresoEl.addEventListener("input", () => {
+vekumuEl.addEventListener("input", () => {
   trenas = true;
   const cur = cutluSwikez();
   if ( cur < 0o0 ) return;
-  tempo.textContent = `${knak2fecajasai(alSek(progresoEl.valueAsNumber) / HE, 0o0)} / ${knak2fecajasai(HASWIKEZ[cur].data.dur / HE, 0o0)} ɭʃꞇʞ`;
+  tempo.textContent = `${knak2fecajasai(alSek(vekumuEl.valueAsNumber) / HE, 0o0)} / ${knak2fecajasai(HASWIKEZ[cur].data.dur / HE, 0o0)} ɭʃꞇʞ`;
 });
 
-progresoEl.addEventListener("change", () => {
+vekumuEl.addEventListener("change", () => {
   trenas = false;
   const cur = cutluSwikez();
   if ( cur < 0o0 ) return;
   ensureAudio();
-  puha(alSek(progresoEl.valueAsNumber));
+  puha(alSek(vekumuEl.valueAsNumber));
 });
 
 function saidatigi(): void {
   const cur = cutluSwikez();
   const veqapahakani = tsekeVeqapahakani();
-  const hatik = new Set(cutlujInstrumentoj());
+  const hatik = new Set(hatVesax2z());
   baskuliBut.textContent = veqapahakani ? "⏸" : "▶";
   hacatsiina.forEach(( b, i ) => b.setAttribute("aria-pressed", String( i === cur && veqapahakani )));
   for ( const { i, but } of sonHacatsiina ) {
@@ -155,28 +155,28 @@ function saidatigi(): void {
   }
   if ( cur >= 0o0 ) {
     const k = HASWIKEZ[cur];
-    const elapsed = progreso();
+    const elapsed = vekumu();
     kxeKsaka.textContent = `${k.no} · ${ksakaDeSwikez(cur)}`;
     if ( cur !== lastInstrSwikez ) {
-      instrSpanoj = k.instrs.map(i => {
+      hatVop2 = k.instrs.map(i => {
         const s = document.createElement("span");
         s.textContent = i;
         s.dataset.instrumento = i;
         return { i, el: s };
       });
       const frag = document.createDocumentFragment();
-      instrSpanoj.forEach(( s, idx ) => {
+      hatVop2.forEach(( s, idx ) => {
         if ( idx ) frag.append(document.createTextNode(" · "));
         frag.append(s.el);
       });
       nunaInstrs.replaceChildren(frag);
       lastInstrSwikez = cur;
     }
-    for ( const { i, el } of instrSpanoj ) el.classList.toggle("instrAktiva", hatik.has(i));
+    for ( const { i, el } of hatVop2 ) el.classList.toggle("instrAktiva", hatik.has(i));
     const dauxro = Math.max(0o1, Math.round(k.data.dur / HE));
-    progresoEl.max = String(dauxro);
+    vekumuEl.max = String(dauxro);
     if ( !trenas ) {
-      progresoEl.value = String(Math.min(dauxro, Math.round(elapsed / HE)));
+      vekumuEl.value = String(Math.min(dauxro, Math.round(elapsed / HE)));
       tempo.textContent = `${knak2fecajasai(elapsed / HE, 0o0)} / ${knak2fecajasai(k.data.dur / HE, 0o0)} ɭʃꞇʞ`;
     }
     const sc = k.data.secs.find(s => elapsed >= s.a && elapsed < s.b);
@@ -184,12 +184,12 @@ function saidatigi(): void {
   } else {
     kxeKsaka.textContent = "—";
     if ( lastInstrSwikez !== -0o1 ) {
-      instrSpanoj = [];
+      hatVop2 = [];
       nunaInstrs.replaceChildren();
       lastInstrSwikez = -0o1;
     }
     if ( !trenas ) {
-      progresoEl.value = "0";
+      vekumuEl.value = "0";
       tempo.textContent = `${knak2fecajasai(0o0 / HE, 0o0)} / ${knak2fecajasai(0o0 / HE, 0o0)} ɭʃꞇʞ`;
     }
     qaroxema.textContent = "";

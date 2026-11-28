@@ -4,374 +4,376 @@ import { HATSAQHAXE } from "../hasoqte/hasoqte.js";
 import type { Soqte, TsaqHaxe } from "../hasoqte/hasoqte.js";
 
 export type { Soqte };
-import { figurajQoxaKefoujn } from "./hamaz/qoxa-kef7j.js";
-import { HAROY, haraPukek, harWeh2, harWeh2A, harWeh2B, haranQoxaKefoun } from "./hamaz/1aq.js";
-import { ceqaPukek, ledajHapukek, ungaPukek, vestajHapukek } from "./hamaz/pukek.js";
-import { HL6DAGAMO, C2H2PIVOTOY, KOLOY, KUBUTOY, MALEOLOY, SASAY } from "./hamaz/havecax2l.js";
-import { T2BANUJSUKF2QOJ, PALPEBRADAURO, PALPEBRAPUKXEO, PALPEBRAINTERVALO, t2banuPukek } from "./hamaz/t2banu.js";
-import { palpebraPivoto } from "./hamaz/tez.js";
+import { s2qenaKefoHakek } from "./hamaz/s2qena-kefo.js";
+import { N2K1AQL6DA, n2k1aqPukek, n2k1aqWeh2, n2k1aqWeh2Saxe, n2k1aqWeh23akak,
+  kf2N2k1aqS2qenaCeq } from "./hamaz/1aq.js";
+import { kf2CeqPukek, pat6Hapukek, ungaPukek, soqteHapukek } from "./hamaz/pukek.js";
+import { HL6DAGAMO, C2H2N2KL6DA, LAZL6DA, TAFANITAMCESAIL6DA, KUKO1UL6DA, SASAY } from "./hamaz/havecax2l.js";
+import { T2BANUSUKF2QO, TU5EKANIT2BANUSAIK6H6SAHAK, TU5EKANIT2BANUSAIFATA,
+  TU5EKANIT2BANUSAIK6H6H6TUNI, t2banuPukek } from "./hamaz/t2banu.js";
+import { tu5ekanit2banusaiN2k } from "./hamaz/tez.js";
 
-const HARAJNUANCOJ = 0o20;
+const N2K1AQVEK2FE = 0o20;
 
-export interface Qoxa {
-  group: THREE.Group;
-  catsaraSoqte: ( o: Soqte ) => void;
+export interface S2qena {
+  hate: THREE.Group;
+  catsaraSoqte: ( soqteHaxe: Soqte ) => void;
   catsaraTsaqHaxe: ( haxe: TsaqHaxe ) => void;
-  catsaraHaranWeh2n: ( weh2: number ) => void;
-  hejmo: THREE.Vector3;
+  catsara1aqWeh2: ( weh2: number ) => void;
+  kap2: THREE.Vector3;
   natakatomasai: THREE.Vector3;
-  atendo: number;
+  kol2: number;
   seheni: number;
 
   l6da: number;
-  marsoFazo: number;
-  movoVap6zukani: number;
+  kataK6h6: number;
+  kataVap6zukani: number;
 
-  grundaY: number;
+  kozuL6da: number;
 
-  palpebraFazo: number;
+  tu5ekanit2banusaiK6h6: number;
   hatu5ekanit2banusai: THREE.Object3D;
   hanasce: [ THREE.Object3D, THREE.Object3D ];
   haknece: [ THREE.Object3D, THREE.Object3D ];
 
   hatafanitamcesai: [ THREE.Object3D, THREE.Object3D ];
-  kubutoj: [ THREE.Object3D, THREE.Object3D ];
+  tafanitamcesaiHateCa1ara: [ THREE.Object3D, THREE.Object3D ];
 
-  roboHate: THREE.Object3D;
-  kapoHate: THREE.Object3D;
+  musoteHate: THREE.Object3D;
+  wepoHate: THREE.Object3D;
 
-  torsoHate: THREE.Object3D;
+  soqCeqHate: THREE.Object3D;
   hapat6te: [ THREE.Object3D, THREE.Object3D ];
   tsaqHate: THREE.Object3D;
-  hatkom2qtesai: THREE.Object3D[];
+  tamasoqtesaiCtaHakek: THREE.Object3D[];
 
   c2h2Hate: THREE.Object3D;
 
-  korpoj: THREE.Object3D[];
+  soqHakek: THREE.Object3D[];
   hasoqte: THREE.Object3D[];
 }
 
-export function vepaqQoxa(o: Soqte, tsaqCatlaq = "tsaqPsazai",
-  l6da?: number): Qoxa {
-  const g = new THREE.Group();
+export function vepaqS2qena(soqteHaxe: Soqte, tsaqCatlaq = "c2na1aq",
+  l6da?: number): S2qena {
+  const s2qenaHate = new THREE.Group();
 
   const l6daVap6zukani = l6da ?? ( 0o1 + ( Math.random() * 0o2 - 0o1 ) * HL6DAGAMO );
-  g.scale.setScalar(l6daVap6zukani);
-  const G = figurajQoxaKefoujn();
-  const ceqo = ceqaPukek();
-  const torso = new THREE.Mesh(G.soq, ceqo);
-  const wopo = new THREE.Mesh(G.kapa, ceqo);
+  s2qenaHate.scale.setScalar(l6daVap6zukani);
+  const s2qenaHavecax2lani = s2qenaKefoHakek();
+  const ceqPukek = kf2CeqPukek();
+  const soqCeq = new THREE.Mesh(s2qenaHavecax2lani.soq, ceqPukek);
+  const wepo = new THREE.Mesh(s2qenaHavecax2lani.wepo, ceqPukek);
 
-  const tez = new THREE.Mesh(G.tez,
-    t2banuPukek(T2BANUJSUKF2QOJ[Math.floor(Math.random() * T2BANUJSUKF2QOJ.length)]));
+  const tez = new THREE.Mesh(s2qenaHavecax2lani.tez,
+    t2banuPukek(T2BANUSUKF2QO[Math.floor(Math.random() * T2BANUSUKF2QO.length)]));
 
-  harWeh2.lerpColors(harWeh2A, harWeh2B,
-    Math.floor(Math.random() * HARAJNUANCOJ) / ( HARAJNUANCOJ - 0o1 ));
-  const tsaqM = haraPukek(harWeh2.getHex());
+  n2k1aqWeh2.lerpColors(n2k1aqWeh2Saxe, n2k1aqWeh23akak,
+    Math.floor(Math.random() * N2K1AQVEK2FE) / ( N2K1AQVEK2FE - 0o1 ));
+  const tsaqPukek = n2k1aqPukek(n2k1aqWeh2.getHex());
 
-  const strikoj = new THREE.Mesh(G.tezjStrikoj, tsaqM);
-  strikoj.position.y = -KOLOY;
+  const tezSak = new THREE.Mesh(s2qenaHavecax2lani.tezSakCa1ara, tsaqPukek);
+  tezSak.position.y = -LAZL6DA;
 
-  const hatu5ekanit2banusai = new THREE.Mesh(G.hatu5ekanit2banusai, ceqo);
-  hatu5ekanit2banusai.position.y = palpebraPivoto();
+  const hatu5ekanit2banusai = new THREE.Mesh(s2qenaHavecax2lani.hatu5ekanit2banusai, ceqPukek);
+  hatu5ekanit2banusai.position.y = tu5ekanit2banusaiN2k();
 
-  const { c2h2M, eksteraM, pantalonoM, manikoM } = vestajHapukek(o);
-  const { botoM, akcentaM } = ledajHapukek(o);
+  const { c2h2Pukek, sozaPukek, nascetePukek, tamasoqtesaiPukek } = soqteHapukek(soqteHaxe);
+  const { pat6Pukek, tokhaxPukek } = pat6Hapukek(soqteHaxe);
 
-  const c2h2 = new THREE.Mesh(G.c2h2, c2h2M);
-  c2h2.position.y = -C2H2PIVOTOY;
-  const p6sca = new THREE.Mesh(G.roba, eksteraM);
+  const c2h2 = new THREE.Mesh(s2qenaHavecax2lani.c2h2, c2h2Pukek);
+  c2h2.position.y = -C2H2N2KL6DA;
+  const p6sca = new THREE.Mesh(s2qenaHavecax2lani.musote, sozaPukek);
   p6sca.position.y = -SASAY;
 
-  const roboHate = new THREE.Group();
-  roboHate.position.y = SASAY;
+  const musoteHate = new THREE.Group();
+  musoteHate.position.y = SASAY;
   const c2h2Hate = new THREE.Group();
-  c2h2Hate.position.y = C2H2PIVOTOY - SASAY;
+  c2h2Hate.position.y = C2H2N2KL6DA - SASAY;
   c2h2Hate.add(c2h2);
-  roboHate.add(c2h2Hate, p6sca);
+  musoteHate.add(c2h2Hate, p6sca);
 
-  const koksoY = 0o167/0o200;
-  const genuoKompenso = -0o67/0o200;
-  const kruroL = new THREE.Group(); kruroL.position.y = koksoY;
-  const kruroR = new THREE.Group(); kruroR.position.y = koksoY;
+  const ktop2L6da = 0o167/0o200;
+  const tafanitamcesaiH6tuni = -0o67/0o200;
+  const nasceCta = new THREE.Group(); nasceCta.position.y = ktop2L6da;
+  const nascePta = new THREE.Group(); nascePta.position.y = ktop2L6da;
 
-  const pL = new THREE.Mesh(G.pantalonaTeru, pantalonoM); pL.position.set(-0o3/0o40, genuoKompenso, 0o0);
-  const pR = new THREE.Mesh(G.pantalonaTeru, pantalonoM); pR.position.set(0o3/0o40, genuoKompenso, 0o0);
+  const nasceteCta = new THREE.Mesh(s2qenaHavecax2lani.nasceteTeru, nascetePukek); nasceteCta.position.set(-0o3/0o40, tafanitamcesaiH6tuni, 0o0);
+  const nascetePta = new THREE.Mesh(s2qenaHavecax2lani.nasceteTeru, nascetePukek); nascetePta.position.set(0o3/0o40, tafanitamcesaiH6tuni, 0o0);
 
-  const korpoL = new THREE.Mesh(G.kruroTeru, ceqo); korpoL.position.set(-0o3/0o40, genuoKompenso, 0o0);
-  const korpoR = new THREE.Mesh(G.kruroTeru, ceqo); korpoR.position.set(0o3/0o40, genuoKompenso, 0o0);
+  const soqNasceCta = new THREE.Mesh(s2qenaHavecax2lani.nasceTeru, ceqPukek); soqNasceCta.position.set(-0o3/0o40, tafanitamcesaiH6tuni, 0o0);
+  const soqNascePta = new THREE.Mesh(s2qenaHavecax2lani.nasceTeru, ceqPukek); soqNascePta.position.set(0o3/0o40, tafanitamcesaiH6tuni, 0o0);
 
-  const genuoL = new THREE.Group(); genuoL.position.y = genuoKompenso;
-  const genuoR = new THREE.Group(); genuoR.position.y = genuoKompenso;
-  const pSubL = new THREE.Mesh(G.pantalonaMaltik, pantalonoM);
-  const pSubR = new THREE.Mesh(G.pantalonaMaltik, pantalonoM);
-  const kSubL = new THREE.Mesh(G.kruroMaltik, ceqo);
-  const kSubR = new THREE.Mesh(G.kruroMaltik, ceqo);
-  pSubL.position.set(-0o3/0o40, 0o0, 0o0); pSubR.position.set(0o3/0o40, 0o0, 0o0);
-  kSubL.position.set(-0o3/0o40, 0o0, 0o0); kSubR.position.set(0o3/0o40, 0o0, 0o0);
+  const tafanitamcesaiCta = new THREE.Group(); tafanitamcesaiCta.position.y = tafanitamcesaiH6tuni;
+  const tafanitamcesaiPta = new THREE.Group(); tafanitamcesaiPta.position.y = tafanitamcesaiH6tuni;
+  const nasceteKotoCta = new THREE.Mesh(s2qenaHavecax2lani.nasceteMaltik, nascetePukek);
+  const nasceteKotoPta = new THREE.Mesh(s2qenaHavecax2lani.nasceteMaltik, nascetePukek);
+  const nasceKotoCta = new THREE.Mesh(s2qenaHavecax2lani.nasceMaltik, ceqPukek);
+  const nasceKotoPta = new THREE.Mesh(s2qenaHavecax2lani.nasceMaltik, ceqPukek);
+  nasceteKotoCta.position.set(-0o3/0o40, 0o0, 0o0); nasceteKotoPta.position.set(0o3/0o40, 0o0, 0o0);
+  nasceKotoCta.position.set(-0o3/0o40, 0o0, 0o0); nasceKotoPta.position.set(0o3/0o40, 0o0, 0o0);
 
-  const korpaPiedoL = new THREE.Mesh(G.korpaPiedo, ceqo);
-  const korpaPiedoR = new THREE.Mesh(G.korpaPiedo, ceqo);
-  korpaPiedoL.position.set(-0o3/0o40, -MALEOLOY, 0o0);
-  korpaPiedoR.position.set(0o3/0o40, -MALEOLOY, 0o0);
+  const soqPat6Cta = new THREE.Mesh(s2qenaHavecax2lani.soqPat6, ceqPukek);
+  const soqPat6Pta = new THREE.Mesh(s2qenaHavecax2lani.soqPat6, ceqPukek);
+  soqPat6Cta.position.set(-0o3/0o40, -KUKO1UL6DA, 0o0);
+  soqPat6Pta.position.set(0o3/0o40, -KUKO1UL6DA, 0o0);
 
-  const sxuoL = new THREE.Group(); sxuoL.position.y = MALEOLOY;
-  const sxuoR = new THREE.Group(); sxuoR.position.y = MALEOLOY;
-  const bL = new THREE.Mesh(G.boto, botoM);
-  const bR = new THREE.Mesh(G.boto, botoM);
-  const akcL = new THREE.Mesh(G.akcenta, akcentaM);
-  const akcR = new THREE.Mesh(G.akcenta, akcentaM);
-  bL.position.set(-0o3/0o40, -MALEOLOY, 0o0);
-  bR.position.set(0o3/0o40, -MALEOLOY, 0o0);
-  akcL.position.set(-0o3/0o40, -MALEOLOY, 0o0);
-  akcR.position.set(0o3/0o40, -MALEOLOY, 0o0);
-  sxuoL.add(bL, akcL, korpaPiedoL);
-  sxuoR.add(bR, akcR, korpaPiedoR);
-  genuoL.add(pSubL, kSubL, sxuoL);
-  genuoR.add(pSubR, kSubR, sxuoR);
-  kruroL.add(pL, korpoL, genuoL);
-  kruroR.add(pR, korpoR, genuoR);
+  const kuko1uCta = new THREE.Group(); kuko1uCta.position.y = KUKO1UL6DA;
+  const kuko1uPta = new THREE.Group(); kuko1uPta.position.y = KUKO1UL6DA;
+  const pat6Cta = new THREE.Mesh(s2qenaHavecax2lani.pat6, pat6Pukek);
+  const pat6Pta = new THREE.Mesh(s2qenaHavecax2lani.pat6, pat6Pukek);
+  const tokhaxPat6Cta = new THREE.Mesh(s2qenaHavecax2lani.tokhaxHakek, tokhaxPukek);
+  const tokhaxPat6Pta = new THREE.Mesh(s2qenaHavecax2lani.tokhaxHakek, tokhaxPukek);
+  pat6Cta.position.set(-0o3/0o40, -KUKO1UL6DA, 0o0);
+  pat6Pta.position.set(0o3/0o40, -KUKO1UL6DA, 0o0);
+  tokhaxPat6Cta.position.set(-0o3/0o40, -KUKO1UL6DA, 0o0);
+  tokhaxPat6Pta.position.set(0o3/0o40, -KUKO1UL6DA, 0o0);
+  kuko1uCta.add(pat6Cta, tokhaxPat6Cta, soqPat6Cta);
+  kuko1uPta.add(pat6Pta, tokhaxPat6Pta, soqPat6Pta);
+  tafanitamcesaiCta.add(nasceteKotoCta, nasceKotoCta, kuko1uCta);
+  tafanitamcesaiPta.add(nasceteKotoPta, nasceKotoPta, kuko1uPta);
+  nasceCta.add(nasceteCta, soqNasceCta, tafanitamcesaiCta);
+  nascePta.add(nascetePta, soqNascePta, tafanitamcesaiPta);
 
-  const brakoL = new THREE.Group(); brakoL.position.set(-0o70/0o400, 0o265/0o200, 0o0);
-  const brakoR = new THREE.Group(); brakoR.position.set(0o70/0o400, 0o265/0o200, 0o0);
-  const hatkom2qtesai: THREE.Mesh[] = [];
-  const manikajHacakamaha: THREE.Mesh[] = [];
+  const kneceCta = new THREE.Group(); kneceCta.position.set(-0o70/0o400, 0o265/0o200, 0o0);
+  const knecePta = new THREE.Group(); knecePta.position.set(0o70/0o400, 0o265/0o200, 0o0);
+  const tamasoqtesaiCtaHakek: THREE.Mesh[] = [];
+  const tamasoqtesaiHakek: THREE.Mesh[] = [];
   const hatama: THREE.Mesh[] = [];
   const hacavaxaha: THREE.Mesh[] = [];
   const haknece: THREE.Mesh[] = [];
-  const kubutajHahate: THREE.Group[] = [];
-  for ( const [ knece, dir ] of [ [ brakoL, -0o1 ], [ brakoR, 0o1 ] ] as [ THREE.Group, number ][] ) {
+  const tafanitamcesaiHateCa1ara: THREE.Group[] = [];
+  for ( const [ knece, c2w2q ] of [ [ kneceCta, -0o1 ], [ knecePta, 0o1 ] ] as [ THREE.Group, number ][] ) {
     const s2sabo = new THREE.Group();
 
-    s2sabo.rotation.z = dir * 0o27/0o1000;
-    const tkom2qtesai = new THREE.Mesh(G.manikaTeru, manikoM);
-    const manikoSub = new THREE.Mesh(G.manikaMaltik, manikoM);
-    const ceqaBrakо = new THREE.Mesh(G.brakoTeru, ceqo);
-    const ceqaBrakоSub = new THREE.Mesh(G.brakoMaltik, ceqo);
-    const tama = new THREE.Mesh(G.tama, ceqo);
+    s2sabo.rotation.z = c2w2q * 0o27/0o1000;
+    const tamasoqtesai = new THREE.Mesh(s2qenaHavecax2lani.tamasoqtesaiTeru, tamasoqtesaiPukek);
+    const tamasoqtesaiKoto = new THREE.Mesh(s2qenaHavecax2lani.tamasoqtesaiMaltik, tamasoqtesaiPukek);
+    const ceqKnece = new THREE.Mesh(s2qenaHavecax2lani.kneceTeru, ceqPukek);
+    const ceqKneceKoto = new THREE.Mesh(s2qenaHavecax2lani.kneceMaltik, ceqPukek);
+    const tama = new THREE.Mesh(s2qenaHavecax2lani.tama, ceqPukek);
 
-    ceqaBrakо.scale.x = dir;
-    ceqaBrakоSub.scale.x = dir;
+    ceqKnece.scale.x = c2w2q;
+    ceqKneceKoto.scale.x = c2w2q;
 
-    tama.scale.x = dir;
+    tama.scale.x = c2w2q;
 
-    tama.rotation.y = -dir * Math.PI / 0o2;
+    tama.rotation.y = -c2w2q * Math.PI / 0o2;
 
-    const cavaxaha = new THREE.Mesh(G.hacavaxaha, ungaPukek());
+    const cavaxaha = new THREE.Mesh(s2qenaHavecax2lani.hacavaxaha, ungaPukek());
     cavaxaha.castShadow = false;
     tama.add(cavaxaha);
     hacavaxaha.push(cavaxaha);
     hatama.push(tama);
-    haknece.push(ceqaBrakо, ceqaBrakоSub);
+    haknece.push(ceqKnece, ceqKneceKoto);
 
     const tafanitamcesai = new THREE.Group();
-    tafanitamcesai.position.y = KUBUTOY;
-    tama.position.y = -0o36/0o64 - KUBUTOY;
-    tafanitamcesai.add(ceqaBrakоSub, manikoSub, tama);
-    kubutajHahate.push(tafanitamcesai);
-    s2sabo.add(ceqaBrakо, tkom2qtesai, tafanitamcesai);
-    hatkom2qtesai.push(tkom2qtesai);
-    manikajHacakamaha.push(tkom2qtesai, manikoSub);
+    tafanitamcesai.position.y = TAFANITAMCESAIL6DA;
+    tama.position.y = -0o36/0o64 - TAFANITAMCESAIL6DA;
+    tafanitamcesai.add(ceqKneceKoto, tamasoqtesaiKoto, tama);
+    tafanitamcesaiHateCa1ara.push(tafanitamcesai);
+    s2sabo.add(ceqKnece, tamasoqtesai, tafanitamcesai);
+    tamasoqtesaiCtaHakek.push(tamasoqtesai);
+    tamasoqtesaiHakek.push(tamasoqtesai, tamasoqtesaiKoto);
     knece.add(s2sabo);
   }
 
   const tsaqHacakamaha = new Map<string, THREE.Mesh>();
-  for ( const haxe of HATSAQHAXE ) tsaqHacakamaha.set(haxe.ksaka, new THREE.Mesh(haranQoxaKefoun(haxe), tsaqM));
-  const tikHaro = tsaqHacakamaha.has(tsaqCatlaq) ? tsaqCatlaq : "tsaqPsazai";
+  for ( const haxe of HATSAQHAXE ) tsaqHacakamaha.set(haxe.ksaka, new THREE.Mesh(kf2N2k1aqS2qenaCeq(haxe), tsaqPukek));
+  const tsaqCa3aq = tsaqHacakamaha.has(tsaqCatlaq) ? tsaqCatlaq : "c2na1aq";
 
-  const kapoHate = new THREE.Group();
-  kapoHate.position.y = KOLOY;
-  wopo.position.y = -KOLOY;
-  tez.position.y = -KOLOY;
-  kapoHate.add(wopo, tez, strikoj, hatu5ekanit2banusai);
+  const wepoHate = new THREE.Group();
+  wepoHate.position.y = LAZL6DA;
+  wepo.position.y = -LAZL6DA;
+  tez.position.y = -LAZL6DA;
+  wepoHate.add(wepo, tez, tezSak, hatu5ekanit2banusai);
 
   const tsaqHate = new THREE.Group();
-  tsaqHate.position.set(0o0, HAROY - KOLOY, -0o3/0o40);
-  kapoHate.add(tsaqHate);
+  tsaqHate.position.set(0o0, N2K1AQL6DA - LAZL6DA, -0o3/0o40);
+  wepoHate.add(tsaqHate);
   for ( const [ ca3aq, cakamaha ] of tsaqHacakamaha ) {
-    cakamaha.visible = ca3aq === tikHaro;
-    cakamaha.position.set(0o0, -HAROY, 0o3/0o40);
+    cakamaha.visible = ca3aq === tsaqCa3aq;
+    cakamaha.position.set(0o0, -N2K1AQL6DA, 0o3/0o40);
     tsaqHate.add(cakamaha);
   }
 
-  const torsoHate = new THREE.Group();
-  torsoHate.position.y = SASAY;
-  roboHate.position.y = 0o0;
-  torso.position.y = -SASAY;
-  kapoHate.position.y = KOLOY - SASAY;
-  brakoL.position.y = 0o133/0o100 - SASAY;
-  brakoR.position.y = 0o133/0o100 - SASAY;
-  torsoHate.add(roboHate, torso, kapoHate, brakoL, brakoR);
+  const soqCeqHate = new THREE.Group();
+  soqCeqHate.position.y = SASAY;
+  musoteHate.position.y = 0o0;
+  soqCeq.position.y = -SASAY;
+  wepoHate.position.y = LAZL6DA - SASAY;
+  kneceCta.position.y = 0o133/0o100 - SASAY;
+  knecePta.position.y = 0o133/0o100 - SASAY;
+  soqCeqHate.add(musoteHate, soqCeq, wepoHate, kneceCta, knecePta);
 
-  const korpoj: THREE.Mesh[] = [ wopo, tez, strikoj, hatu5ekanit2banusai, torso, korpoL, korpoR,
-    kSubL, kSubR, korpaPiedoL, korpaPiedoR, ...haknece, hatama[0o0], hatama[0o1], ...hacavaxaha,
+  const soqHakek: THREE.Mesh[] = [ wepo, tez, tezSak, hatu5ekanit2banusai, soqCeq, soqNasceCta, soqNascePta,
+    nasceKotoCta, nasceKotoPta, soqPat6Cta, soqPat6Pta, ...haknece, hatama[0o0], hatama[0o1], ...hacavaxaha,
     ...tsaqHacakamaha.values() ];
-  const hasoqte: THREE.Mesh[] = [ c2h2, p6sca, pL, pR, pSubL, pSubR,
-    bL, bR, akcL, akcR, ...manikajHacakamaha ];
-  for ( const m of korpoj ) m.userData.pudal = "korpo";
-  for ( const m of hasoqte ) m.userData.pudal = "soqte";
+  const hasoqte: THREE.Mesh[] = [ c2h2, p6sca, nasceteCta, nascetePta, nasceteKotoCta, nasceteKotoPta,
+    pat6Cta, pat6Pta, tokhaxPat6Cta, tokhaxPat6Pta, ...tamasoqtesaiHakek ];
+  for ( const cakamaha of soqHakek ) cakamaha.userData.pudal = "soq";
+  for ( const cakamaha of hasoqte ) cakamaha.userData.pudal = "soqte";
 
-  g.add(torsoHate, kruroL, kruroR);
-  g.traverse(m => { if ( ( m as THREE.Mesh ).isMesh ) (m as THREE.Mesh).castShadow = true; });
+  s2qenaHate.add(soqCeqHate, nasceCta, nascePta);
+  s2qenaHate.traverse(cakamaha => { if ( ( cakamaha as THREE.Mesh ).isMesh ) (cakamaha as THREE.Mesh).castShadow = true; });
 
-  torso.castShadow = false;
-  korpoL.castShadow = false;
-  korpoR.castShadow = false;
-  kSubL.castShadow = false;
-  kSubR.castShadow = false;
-  korpaPiedoL.castShadow = false;
-  korpaPiedoR.castShadow = false;
-  for ( const b of haknece ) b.castShadow = false;
+  soqCeq.castShadow = false;
+  soqNasceCta.castShadow = false;
+  soqNascePta.castShadow = false;
+  nasceKotoCta.castShadow = false;
+  nasceKotoPta.castShadow = false;
+  soqPat6Cta.castShadow = false;
+  soqPat6Pta.castShadow = false;
+  for ( const kneceHac2q of haknece ) kneceHac2q.castShadow = false;
   hatama[0o0].castShadow = false;
   hatama[0o1].castShadow = false;
   for ( const cavaxaha of hacavaxaha ) cavaxaha.castShadow = false;
 
-  const fig: Qoxa = {
-    group: g,
+  const s2qena: S2qena = {
+    hate: s2qenaHate,
     l6da: l6daVap6zukani,
-    hejmo: new THREE.Vector3(),
+    kap2: new THREE.Vector3(),
     natakatomasai: new THREE.Vector3(),
-    atendo: 0o0, seheni: 0o63/0o100,
-    marsoFazo: Math.random() * Math.PI * 0o2,
-    movoVap6zukani: 0o0,
-    grundaY: Number.NaN,
-    palpebraFazo: Math.random() * PALPEBRAINTERVALO,
+    kol2: 0o0, seheni: 0o63/0o100,
+    kataK6h6: Math.random() * Math.PI * 0o2,
+    kataVap6zukani: 0o0,
+    kozuL6da: Number.NaN,
+    tu5ekanit2banusaiK6h6: Math.random() * TU5EKANIT2BANUSAIK6H6H6TUNI,
     hatu5ekanit2banusai,
-    hanasce: [ kruroL, kruroR ],
-    haknece: [ brakoL, brakoR ],
-    hatafanitamcesai: [ genuoL, genuoR ],
-    kubutoj: [ kubutajHahate[0o0], kubutajHahate[0o1] ],
-    roboHate,
-    kapoHate,
-    torsoHate,
-    hapat6te: [ sxuoL, sxuoR ],
+    hanasce: [ nasceCta, nascePta ],
+    haknece: [ kneceCta, knecePta ],
+    hatafanitamcesai: [ tafanitamcesaiCta, tafanitamcesaiPta ],
+    tafanitamcesaiHateCa1ara: [ tafanitamcesaiHateCa1ara[0o0], tafanitamcesaiHateCa1ara[0o1] ],
+    musoteHate,
+    wepoHate,
+    soqCeqHate,
+    hapat6te: [ kuko1uCta, kuko1uPta ],
     tsaqHate,
-    hatkom2qtesai,
+    tamasoqtesaiCtaHakek,
     c2h2Hate,
-    korpoj,
+    soqHakek,
     hasoqte,
-    catsaraSoqte(sef4: Soqte) {
-      const sef4Vesta = vestajHapukek(sef4);
-      c2h2.material = sef4Vesta.c2h2M;
-      p6sca.material = sef4Vesta.eksteraM;
-      pL.material = sef4Vesta.pantalonoM;
-      pR.material = sef4Vesta.pantalonoM;
-      for ( const tkom2qtesai of manikajHacakamaha ) tkom2qtesai.material = sef4Vesta.manikoM;
-      const sef4Ledo = ledajHapukek(sef4);
-      bL.material = sef4Ledo.botoM; bR.material = sef4Ledo.botoM;
-      akcL.material = sef4Ledo.akcentaM; akcR.material = sef4Ledo.akcentaM;
+    catsaraSoqte(vem2: Soqte) {
+      const soqteHapukekHakek = soqteHapukek(vem2);
+      c2h2.material = soqteHapukekHakek.c2h2Pukek;
+      p6sca.material = soqteHapukekHakek.sozaPukek;
+      nasceteCta.material = soqteHapukekHakek.nascetePukek;
+      nascetePta.material = soqteHapukekHakek.nascetePukek;
+      for ( const tamasoqtesai of tamasoqtesaiHakek ) tamasoqtesai.material = soqteHapukekHakek.tamasoqtesaiPukek;
+      const pat6HapukekHakek = pat6Hapukek(vem2);
+      pat6Cta.material = pat6HapukekHakek.pat6Pukek; pat6Pta.material = pat6HapukekHakek.pat6Pukek;
+      tokhaxPat6Cta.material = pat6HapukekHakek.tokhaxPukek; tokhaxPat6Pta.material = pat6HapukekHakek.tokhaxPukek;
     },
     catsaraTsaqHaxe(haxe: TsaqHaxe) {
-      const kxe = tsaqHacakamaha.has(haxe.ksaka) ? haxe.ksaka : "tsaqPsazai";
-      for ( const [ ca3aq, cakamaha ] of tsaqHacakamaha ) cakamaha.visible = ca3aq === kxe;
+      const tsaqCa3aq = tsaqHacakamaha.has(haxe.ksaka) ? haxe.ksaka : "c2na1aq";
+      for ( const [ ca3aq, cakamaha ] of tsaqHacakamaha ) cakamaha.visible = ca3aq === tsaqCa3aq;
     },
-    catsaraHaranWeh2n(weh2: number) {
-      const sef4 = haraPukek(weh2);
-      for ( const cakamaha of tsaqHacakamaha.values() ) cakamaha.material = sef4;
+    catsara1aqWeh2(weh2: number) {
+      const vem2 = n2k1aqPukek(weh2);
+      for ( const cakamaha of tsaqHacakamaha.values() ) cakamaha.material = vem2;
 
-      strikoj.material = sef4;
+      tezSak.material = vem2;
     },
   };
-  return fig;
+  return s2qena;
 }
 
-export function kataCab6ka(
-  fig: Pick<Qoxa, "group" | "hanasce" | "haknece" | "hatafanitamcesai" | "kubutoj"
-    | "roboHate" | "kapoHate" | "c2h2Hate"
-    | "torsoHate" | "hapat6te" | "tsaqHate" | "hatkom2qtesai" | "hatu5ekanit2banusai" | "palpebraFazo">,
-  xafanitapu: number, mov: number, deltaTif = 0o1/0o60
+export function kataTahalaqaz(
+  s2qena: Pick<S2qena, "hate" | "hanasce" | "haknece" | "hatafanitamcesai" | "tafanitamcesaiHateCa1ara"
+    | "musoteHate" | "wepoHate" | "c2h2Hate"
+    | "soqCeqHate" | "hapat6te" | "tsaqHate" | "tamasoqtesaiCtaHakek" | "hatu5ekanit2banusai" | "tu5ekanit2banusaiK6h6">,
+  xafanitapu: number, kataVap6zukani: number, stih2H6tuni = 0o1/0o60
 ): void {
 
-  const vepat6ni = Math.sin(xafanitapu);
-  const duobla = Math.sin(xafanitapu * 0o2);
+  const vepat6Vem2 = Math.sin(xafanitapu);
+  const vepat6Fkabe = Math.sin(xafanitapu * 0o2);
 
-  const svingoKruro = 0o3/0o20 * mov * vepat6ni;
-  fig.hanasce[0o0].rotation.x = -svingoKruro;
-  fig.hanasce[0o1].rotation.x = svingoKruro;
+  const nasceCab6ta = 0o3/0o20 * kataVap6zukani * vepat6Vem2;
+  s2qena.hanasce[0o0].rotation.x = -nasceCab6ta;
+  s2qena.hanasce[0o1].rotation.x = nasceCab6ta;
 
-  const fleksoGenuo = ( p: number ) =>
-    ( 0o1/0o20 + 0o13/0o40 * Math.max(0o0, -Math.sin(p - 0o3/0o10)) ) * mov;
-  fig.hatafanitamcesai[0o0].rotation.x = fleksoGenuo(xafanitapu);
-  fig.hatafanitamcesai[0o1].rotation.x = fleksoGenuo(xafanitapu + Math.PI);
+  const tafanitamcesaiFlak = ( tafkaq: number ) =>
+    ( 0o1/0o20 + 0o13/0o40 * Math.max(0o0, -Math.sin(tafkaq - 0o3/0o10)) ) * kataVap6zukani;
+  s2qena.hatafanitamcesai[0o0].rotation.x = tafanitamcesaiFlak(xafanitapu);
+  s2qena.hatafanitamcesai[0o1].rotation.x = tafanitamcesaiFlak(xafanitapu + Math.PI);
 
-  const maleolo = 0o5/0o200 * mov * Math.sin(xafanitapu - 0o7/0o10);
-  fig.hapat6te[0o0].rotation.x = -maleolo;
-  fig.hapat6te[0o1].rotation.x = maleolo;
+  const kuko1uK6h6 = 0o5/0o200 * kataVap6zukani * Math.sin(xafanitapu - 0o7/0o10);
+  s2qena.hapat6te[0o0].rotation.x = -kuko1uK6h6;
+  s2qena.hapat6te[0o1].rotation.x = kuko1uK6h6;
 
-  fig.group.position.y += ( 0o7/0o1000 + 0o7/0o1000 * Math.cos(xafanitapu * 0o2) ) * mov;
+  s2qena.hate.position.y += ( 0o7/0o1000 + 0o7/0o1000 * Math.cos(xafanitapu * 0o2) ) * kataVap6zukani;
 
-  const svingoBrako = 0o4/0o100 * mov * vepat6ni;
-  fig.haknece[0o0].rotation.x = svingoBrako;
-  fig.haknece[0o1].rotation.x = -svingoBrako;
+  const kneceCab6ta = 0o4/0o100 * kataVap6zukani * vepat6Vem2;
+  s2qena.haknece[0o0].rotation.x = kneceCab6ta;
+  s2qena.haknece[0o1].rotation.x = -kneceCab6ta;
 
-  const fleksoKubuto = ( p: number ) => -( 0o1/0o25
-    + 0o1/0o50 * mov * ( 0o1/0o2 + 0o1/0o2 * Math.sin(p) ) );
-  fig.hatafanitamcesai[0o0].rotation.x = fleksoKubuto(xafanitapu);
-  fig.hatafanitamcesai[0o1].rotation.x = fleksoKubuto(xafanitapu + Math.PI);
+  const kneceTafanitamcesaiFlak = ( tafkaq: number ) => -( 0o1/0o25
+    + 0o1/0o50 * kataVap6zukani * ( 0o1/0o2 + 0o1/0o2 * Math.sin(tafkaq) ) );
+  s2qena.hatafanitamcesai[0o0].rotation.x = kneceTafanitamcesaiFlak(xafanitapu);
+  s2qena.hatafanitamcesai[0o1].rotation.x = kneceTafanitamcesaiFlak(xafanitapu + Math.PI);
 
-  fig.torsoHate.rotation.y = -0o4/0o100 * mov * vepat6ni;
-  fig.torsoHate.rotation.x = 0o5/0o100 * mov - 0o1/0o100 * mov * duobla;
-  fig.torsoHate.rotation.z = -0o3/0o100 * mov * vepat6ni;
+  s2qena.soqCeqHate.rotation.y = -0o4/0o100 * kataVap6zukani * vepat6Vem2;
+  s2qena.soqCeqHate.rotation.x = 0o5/0o100 * kataVap6zukani - 0o1/0o100 * kataVap6zukani * vepat6Fkabe;
+  s2qena.soqCeqHate.rotation.z = -0o3/0o100 * kataVap6zukani * vepat6Vem2;
 
-  fig.roboHate.rotation.z = 0o4/0o200 * mov * Math.sin(xafanitapu - 0o5/0o10)
-    - 0o1/0o2 * fig.torsoHate.rotation.z;
-  fig.roboHate.rotation.x = 0o5/0o200 * mov * Math.sin(xafanitapu * 0o2 - 0o5/0o10)
-    - 0o1/0o2 * fig.torsoHate.rotation.x;
-  fig.roboHate.rotation.y = 0o5/0o200 * mov * Math.sin(xafanitapu - 0o6/0o10);
+  s2qena.musoteHate.rotation.z = 0o4/0o200 * kataVap6zukani * Math.sin(xafanitapu - 0o5/0o10)
+    - 0o1/0o2 * s2qena.soqCeqHate.rotation.z;
+  s2qena.musoteHate.rotation.x = 0o5/0o200 * kataVap6zukani * Math.sin(xafanitapu * 0o2 - 0o5/0o10)
+    - 0o1/0o2 * s2qena.soqCeqHate.rotation.x;
+  s2qena.musoteHate.rotation.y = 0o5/0o200 * kataVap6zukani * Math.sin(xafanitapu - 0o6/0o10);
 
-  fig.c2h2Hate.rotation.y = 0o5/0o100 * mov * vepat6ni;
+  s2qena.c2h2Hate.rotation.y = 0o5/0o100 * kataVap6zukani * vepat6Vem2;
 
-  fig.c2h2Hate.rotation.x = -0o1/0o10 * fig.torsoHate.rotation.x;
-  fig.c2h2Hate.rotation.z = 0o3/0o10 * fig.torsoHate.rotation.z;
+  s2qena.c2h2Hate.rotation.x = -0o1/0o10 * s2qena.soqCeqHate.rotation.x;
+  s2qena.c2h2Hate.rotation.z = 0o3/0o10 * s2qena.soqCeqHate.rotation.z;
 
-  fig.hatkom2qtesai[0o0].rotation.x = -0o1/0o40 * mov * Math.sin(xafanitapu - 0o5/0o10);
-  fig.hatkom2qtesai[0o1].rotation.x = 0o1/0o40 * mov * Math.sin(xafanitapu - 0o5/0o10);
+  s2qena.tamasoqtesaiCtaHakek[0o0].rotation.x = -0o1/0o40 * kataVap6zukani * Math.sin(xafanitapu - 0o5/0o10);
+  s2qena.tamasoqtesaiCtaHakek[0o1].rotation.x = 0o1/0o40 * kataVap6zukani * Math.sin(xafanitapu - 0o5/0o10);
 
-  fig.kapoHate.rotation.x = 0o1/0o100 * mov * duobla + 0o1/0o100 * mov;
-  fig.kapoHate.rotation.z = -0o1/0o100 * mov * vepat6ni;
+  s2qena.wepoHate.rotation.x = 0o1/0o100 * kataVap6zukani * vepat6Fkabe + 0o1/0o100 * kataVap6zukani;
+  s2qena.wepoHate.rotation.z = -0o1/0o100 * kataVap6zukani * vepat6Vem2;
 
-  fig.tsaqHate.rotation.x = -0o4/0o100 * mov * Math.sin(xafanitapu * 0o2 - 0o7/0o10);
-  fig.tsaqHate.rotation.z = 0o3/0o100 * mov * Math.sin(xafanitapu - 0o7/0o10);
+  s2qena.tsaqHate.rotation.x = -0o4/0o100 * kataVap6zukani * Math.sin(xafanitapu * 0o2 - 0o7/0o10);
+  s2qena.tsaqHate.rotation.z = 0o3/0o100 * kataVap6zukani * Math.sin(xafanitapu - 0o7/0o10);
 
-  fig.palpebraFazo += deltaTif;
-  const palpebraCiklo = fig.palpebraFazo % PALPEBRAINTERVALO;
-  const pukxeiteco = palpebraCiklo < PALPEBRADAURO
-    ? Math.sin(palpebraCiklo / PALPEBRADAURO * Math.PI) : 0o0;
-  fig.hatu5ekanit2banusai.scale.y = PALPEBRAPUKXEO + ( 0o1 - PALPEBRAPUKXEO ) * pukxeiteco;
+  s2qena.tu5ekanit2banusaiK6h6 += stih2H6tuni;
+  const tu5ekanit2banusaiPabok = s2qena.tu5ekanit2banusaiK6h6 % TU5EKANIT2BANUSAIK6H6H6TUNI;
+  const fataVem2 = tu5ekanit2banusaiPabok < TU5EKANIT2BANUSAIK6H6SAHAK
+    ? Math.sin(tu5ekanit2banusaiPabok / TU5EKANIT2BANUSAIK6H6SAHAK * Math.PI) : 0o0;
+  s2qena.hatu5ekanit2banusai.scale.y = TU5EKANIT2BANUSAIFATA + ( 0o1 - TU5EKANIT2BANUSAIFATA ) * fataVem2;
 }
 
-export function tlak2Npc(fig: Qoxa, deltaTif: number, t: number,
-  l6da: ( x: number, z: number ) => number,
-  soza?: ( x: number, z: number ) => number): void {
-  fig.atendo -= deltaTif;
-  if ( fig.atendo <= 0o0 ) {
-    const a = Math.random() * Math.PI * 0o2, sakxoKa5ik = Math.random() * 0o4;
-    const cx = fig.hejmo.x + Math.sin(a) * sakxoKa5ik, cz = fig.hejmo.z + Math.cos(a) * sakxoKa5ik;
-    const cy = soza ? soza(cx, cz) : l6da(cx, cz);
-    fig.natakatomasai.set(cx, Number.isFinite(cy) ? Math.max(cy, l6da(cx, cz)) : l6da(cx, cz), cz);
-    fig.atendo = 0o3 + Math.random() * 0o4;
+export function kataMah2ksaba(s2qena: S2qena, stih2H6tuni: number, stih2: number,
+  kozuL6da: ( sefi: number, jufu: number ) => number,
+  soza?: ( sefi: number, jufu: number ) => number): void {
+  s2qena.kol2 -= stih2H6tuni;
+  if ( s2qena.kol2 <= 0o0 ) {
+    const tafkaq = Math.random() * Math.PI * 0o2, kataH6tuni = Math.random() * 0o4;
+    const n2kSefi = s2qena.kap2.x + Math.sin(tafkaq) * kataH6tuni, n2kJufu = s2qena.kap2.z + Math.cos(tafkaq) * kataH6tuni;
+    const n2kL6da = soza ? soza(n2kSefi, n2kJufu) : kozuL6da(n2kSefi, n2kJufu);
+    s2qena.natakatomasai.set(n2kSefi, Number.isFinite(n2kL6da) ? Math.max(n2kL6da, kozuL6da(n2kSefi, n2kJufu)) : kozuL6da(n2kSefi, n2kJufu), n2kJufu);
+    s2qena.kol2 = 0o3 + Math.random() * 0o4;
   }
 
-  if ( Number.isNaN(fig.grundaY) ) fig.grundaY = fig.group.position.y;
-  const difX = fig.natakatomasai.x - fig.group.position.x, difZ = fig.natakatomasai.z - fig.group.position.z;
-  const d = Math.hypot(difX, difZ);
-  const movas = d > 0o23/0o100;
-  fig.movoVap6zukani += ( ( movas ? 0o1 : 0o0 ) - fig.movoVap6zukani ) * Math.min(0o1, deltaTif * 0o10);
-  const mov = fig.movoVap6zukani;
-  fig.marsoFazo += deltaTif * fig.seheni * 0o4 * mov;
-  if ( movas ) {
-    fig.group.position.x += difX / d * fig.seheni * deltaTif;
-    fig.group.position.z += difZ / d * fig.seheni * deltaTif;
-    const mut6qY = l6da(fig.group.position.x, fig.group.position.z);
-    const celoY = soza ? Math.max(mut6qY, soza(fig.group.position.x, fig.group.position.z)) : mut6qY;
+  if ( Number.isNaN(s2qena.kozuL6da) ) s2qena.kozuL6da = s2qena.hate.position.y;
+  const sefiH6tuni = s2qena.natakatomasai.x - s2qena.hate.position.x, jufuH6tuni = s2qena.natakatomasai.z - s2qena.hate.position.z;
+  const h6tuni = Math.hypot(sefiH6tuni, jufuH6tuni);
+  const kataVem2 = h6tuni > 0o23/0o100;
+  s2qena.kataVap6zukani += ( ( kataVem2 ? 0o1 : 0o0 ) - s2qena.kataVap6zukani ) * Math.min(0o1, stih2H6tuni * 0o10);
+  const kataVap6zukani = s2qena.kataVap6zukani;
+  s2qena.kataK6h6 += stih2H6tuni * s2qena.seheni * 0o4 * kataVap6zukani;
+  if ( kataVem2 ) {
+    s2qena.hate.position.x += sefiH6tuni / h6tuni * s2qena.seheni * stih2H6tuni;
+    s2qena.hate.position.z += jufuH6tuni / h6tuni * s2qena.seheni * stih2H6tuni;
+    const kozuL6daKozunu = kozuL6da(s2qena.hate.position.x, s2qena.hate.position.z);
+    const kozuL6daKoto = soza ? Math.max(kozuL6daKozunu, soza(s2qena.hate.position.x, s2qena.hate.position.z)) : kozuL6daKozunu;
 
-    fig.grundaY = fig.grundaY + ( celoY - fig.grundaY ) * 0o15/0o100;
-    fig.group.rotation.y = Math.atan2(difX, difZ);
+    s2qena.kozuL6da = s2qena.kozuL6da + ( kozuL6daKoto - s2qena.kozuL6da ) * 0o15/0o100;
+    s2qena.hate.rotation.y = Math.atan2(sefiH6tuni, jufuH6tuni);
   }
-  fig.group.position.y = fig.grundaY;
-  fig.group.rotation.z = Math.sin(t * 0o115/0o100 + fig.hejmo.x) * 0o1/0o100 * ( 0o1 - mov );
-  const idlaBrako = Math.sin(t * 0o7 + fig.hejmo.z) * 0o2/0o100 * ( 0o1 - mov );
-  kataCab6ka(fig, fig.marsoFazo, mov, deltaTif);
-  fig.haknece[0o0].rotation.x += idlaBrako;
-  fig.haknece[0o1].rotation.x -= idlaBrako;
+  s2qena.hate.position.y = s2qena.kozuL6da;
+  s2qena.hate.rotation.z = Math.sin(stih2 * 0o115/0o100 + s2qena.kap2.x) * 0o1/0o100 * ( 0o1 - kataVap6zukani );
+  const kneceK6h6 = Math.sin(stih2 * 0o7 + s2qena.kap2.z) * 0o2/0o100 * ( 0o1 - kataVap6zukani );
+  kataTahalaqaz(s2qena, s2qena.kataK6h6, kataVap6zukani, stih2H6tuni);
+  s2qena.haknece[0o0].rotation.x += kneceK6h6;
+  s2qena.haknece[0o1].rotation.x -= kneceK6h6;
 }

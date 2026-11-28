@@ -2,9 +2,9 @@
 
 import * as THREE from "three";
 import { tikHak6h6, tikHaqakaj2, tikHakaxte } from "../../kanta/mut6q-havop2/3ohk2ni52sai.js";
-import { vepaqQox2n2kKaxten } from "../../kanta/nala/kaxte/qox2n2k-kaxte.js";
-import { gluiK6h6tlakakn } from "../../skek2/qa12ke/hak6h6/scac6.js";
-import { troviK6h6RetajnHaveb6kekn } from "../../skek2/qa12ke/k6h6-caxlefkakai.js";
+import { vepaqQox2n2kNalaKanta } from "../../kanta/nala/kaxte/qox2n2k-kaxte.js";
+import { scac6K6h6Tlakak } from "../../skek2/qa12ke/hak6h6/scac6.js";
+import { t2bakanoK6h6Veb6kek } from "../../skek2/qa12ke/k6h6-caxlefkakai.js";
 import { kf2T6g6Pukek, kf2T6hnaPukek, kf2KuhalPukek } from "../../skek2/p6kpu/pukek.js";
 import { K6H6AEKSTERAP2SOMANI, K6H6ABORDASEFINI } from "../../skek2/qa12ke/hak6h6/havecax2l.js";
 
@@ -20,7 +20,7 @@ const oro = kf2KuhalPukek( 0xd8b058 );
 const qox2n2kHak6h6: [ number, number ][][] = [];
 const qox2n2kHaveb6kek: [ number, number ][] = [];
 for ( const u of HAKAXTE ) {
-  const kaxte = vepaqQox2n2kKaxten( qena,
+  const kaxte = vepaqQox2n2kNalaKanta( qena,
     { ptaluPal6: u.ptaluPal6, k6liqPal6: u.k6liqPal6, kekufxeso: false, hahufwuk2: false },
     [ u.ofsX, u.ofsZ ], oro, u.tlunakHak6liq ?? [] );
   for ( const d of kaxte.kas2kantaHavop2ni ) qox2n2kHak6h6.push(d.pts);
@@ -28,7 +28,7 @@ for ( const u of HAKAXTE ) {
 }
 
 const hacaxlefkakai = HAKAS2KANTA.filter( v => v.n2k.length >= 0o2 ).map( v => ({ n2k: v.n2k, sefini: v.sefini }) );
-const ne3ak2Haveb6kek = troviK6h6RetajnHaveb6kekn(hacaxlefkakai, HAQAKAJ2);
+const ne3ak2Haveb6kek = t2bakanoK6h6Veb6kek(hacaxlefkakai, HAQAKAJ2);
 const hakxawa: [ number, number ][] = [ ...qox2n2kHaveb6kek,
   ...ne3ak2Haveb6kek.map( k => [ k.x, k.z ] as [ number, number ] ) ];
 const hat6lima = HAQAKAJ2.map( d => {
@@ -62,7 +62,7 @@ let ne3ak2 = 0o0, kvoz = 0o0;
 const k21e = HAKAS2KANTA.filter( v => v.n2k.length >= 0o2 );
 for ( let vi = 0o0; vi < k21e.length; vi++ ) {
   const xaqadi = k21e[vi].n2k;
-  const hascac6 = gluiK6h6tlakakn(xaqadi, hakxawa, hat6lima);
+  const hascac6 = scac6K6h6Tlakak(xaqadi, hakxawa, hat6lima);
   const has2tonome = [ ...qox2n2kHak6h6, ...k21e.map( v => v.n2k ) ];
   for ( const [ tlakak, i ] of [ [ true, xaqadi.length - 0o1 ], [ false, 0o0 ] ] as const ) {
     const e = xaqadi[i];

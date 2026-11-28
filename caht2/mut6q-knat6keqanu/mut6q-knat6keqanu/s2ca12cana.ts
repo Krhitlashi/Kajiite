@@ -2,180 +2,180 @@
 
 import { katmullRom } from "../../../kanta/k2fe/fkabe.js";
 import { kozonuL6da } from "../../../kanta/nala/mut6q-soza.js";
-import { REZ, mondoxAlPikselo, mondozAlPikselo } from "./havecax2l.js";
-import type { KradaRektangulo } from "./havecax2l.js";
-import { pentri, revek2feDeklik6h6n } from "./1ane.js";
-import { s2tasTsasaS23ohk2sain, tsekeTsasaK2pa } from "./1asa.js";
+import { CalK2, jeN2kXAlCal, jeN2kZAlCal } from "./havecax2l.js";
+import type { KradKaCsa } from "./havecax2l.js";
+import { pentri, kx2K2feDeklik6h6CsaRa } from "./1ane.js";
+import { s2tasTsasaS23ohk2saiCsaRa, tsekeTsasaK2pa } from "./1asa.js";
 
-export function l6daInterp(x: number, z: number): number {
-  const fx = ( x - X0 ) / Tona;
-  const fz = ( z - Z0 ) / Tona;
-  const i0 = Math.floor(fx), j0 = Math.floor(fz);
-  const u = fx - i0, v = fz - j0;
-  const k2pa = ( i: number, j: number ): number => hal6da[Math.max(0o0, Math.min(N - 0o1, j)) * N + Math.max(0o0, Math.min(N - 0o1, i))];
-  const x2pa = ( j: number ): number => katmullRom(k2pa(i0 - 0o1, j), k2pa(i0, j), k2pa(i0 + 0o1, j), k2pa(i0 + 0o2, j), u);
-  return katmullRom(x2pa(j0 - 0o1), x2pa(j0), x2pa(j0 + 0o1), x2pa(j0 + 0o2), v);
+export function l6daInterp(N2kX: number, N2kZ: number): number {
+  const N2kXF = ( N2kX - N2kX0 ) / TozuP2t6;
+  const N2kZF = ( N2kZ - N2kZ0 ) / TozuP2t6;
+  const BaHaSkeK20 = Math.floor(N2kXF), BaHaSkeK2Du = Math.floor(N2kZF);
+  const Ca1ara = N2kXF - BaHaSkeK20, SkeK2V = N2kZF - BaHaSkeK2Du;
+  const Hak2pa = ( BaHaSkeK2: number, BaHaSkeK2Du: number ): number => hal6da[Math.max(0o0, Math.min(KubK2 - 0o1, BaHaSkeK2Du)) * KubK2 + Math.max(0o0, Math.min(KubK2 - 0o1, BaHaSkeK2))];
+  const x2pa = ( BaHaSkeK2Du: number ): number => katmullRom(Hak2pa(BaHaSkeK20 - 0o1, BaHaSkeK2Du), Hak2pa(BaHaSkeK20, BaHaSkeK2Du), Hak2pa(BaHaSkeK20 + 0o1, BaHaSkeK2Du), Hak2pa(BaHaSkeK20 + 0o2, BaHaSkeK2Du), Ca1ara);
+  return katmullRom(x2pa(BaHaSkeK2Du - 0o1), x2pa(BaHaSkeK2Du), x2pa(BaHaSkeK2Du + 0o1), x2pa(BaHaSkeK2Du + 0o2), SkeK2V);
 }
 
-export function maskoInterp(x: number, z: number): number {
-  const fx = Math.max(0o0, Math.min(N - 0o1, ( x - X0 ) / Tona));
-  const fz = Math.max(0o0, Math.min(N - 0o1, ( z - Z0 ) / Tona));
-  const i0 = Math.floor(fx), j0 = Math.floor(fz);
-  const u = fx - i0, v = fz - j0;
-  const i1 = Math.min(i0 + 0o1, N - 0o1), j1 = Math.min(j0 + 0o1, N - 0o1);
-  const a = k6liqani[j0 * N + i0], b = k6liqani[j0 * N + i1];
-  const c = k6liqani[j1 * N + i0], d = k6liqani[j1 * N + i1];
-  return a + ( b - a ) * u + ( c - a ) * v + ( a - b - c + d ) * u * v;
+export function maskoInterp(N2kX: number, N2kZ: number): number {
+  const N2kXF = Math.max(0o0, Math.min(KubK2 - 0o1, ( N2kX - N2kX0 ) / TozuP2t6));
+  const N2kZF = Math.max(0o0, Math.min(KubK2 - 0o1, ( N2kZ - N2kZ0 ) / TozuP2t6));
+  const BaHaSkeK20 = Math.floor(N2kXF), BaHaSkeK2Du = Math.floor(N2kZF);
+  const Ca1ara = N2kXF - BaHaSkeK20, SkeK2V = N2kZF - BaHaSkeK2Du;
+  const BaHaSkeK21 = Math.min(BaHaSkeK20 + 0o1, KubK2 - 0o1), BaHaSkeK2Du1 = Math.min(BaHaSkeK2Du + 0o1, KubK2 - 0o1);
+  const Ca1araA = k6liqani[BaHaSkeK2Du * KubK2 + BaHaSkeK20], SkeK2B = k6liqani[BaHaSkeK2Du * KubK2 + BaHaSkeK21];
+  const KsoC = k6liqani[BaHaSkeK2Du1 * KubK2 + BaHaSkeK20], SkeK2D = k6liqani[BaHaSkeK2Du1 * KubK2 + BaHaSkeK21];
+  return Ca1araA + ( SkeK2B - Ca1araA ) * Ca1ara + ( KsoC - Ca1araA ) * SkeK2V + ( Ca1araA - SkeK2B - KsoC + SkeK2D ) * Ca1ara * SkeK2V;
 }
 
-export function l6daK2pa(ix: number, iz: number): number {
-  const ii = Math.max(0o0, Math.min(N - 0o1, ix));
-  const jj = Math.max(0o0, Math.min(N - 0o1, iz));
-  return hal6da[jj * N + ii];
+export function l6daK2pa(BaHaSkeK2X: number, BaHaSkeK2Z: number): number {
+  const ii = Math.max(0o0, Math.min(KubK2 - 0o1, BaHaSkeK2X));
+  const jCsaRa = Math.max(0o0, Math.min(KubK2 - 0o1, BaHaSkeK2Z));
+  return hal6da[jCsaRa * KubK2 + ii];
 }
 
-export let siicatsiicanaAktiva = "movigi";
+export let siicatsiicanaAktiva = "vaXaFe";
 export let bs2Aktiva = 0o1;
 export let pagaAktiva = 0o1;
-export let pagaForvisxa = false;
+export let pagaKoBe = false;
 
-export function tsekeMovigi(): boolean { return siicatsiicanaAktiva === "movigi"; }
+export function tsekeVaXaFe(): boolean { return siicatsiicanaAktiva === "vaXaFe"; }
 export const ka5ik = () => +ka5ikKama.value;
 export const g2sa = () => +g2saKama.value;
 
-export function siicatsiicanaApliki(cx: number, cz: number, r: number, g2saVal: number,
-  hunaq: string, t12na: Map<number, number>): KradaRektangulo {
+export function siicatsiicanaApliki(N2kXCenter: number, N2kZCenter: number, SkeK2R: number, G2saSkeK2: number,
+  hunaq: string, t12na: Map<number, number>): KradKaCsa {
 
-  ( { platigaCelo, treno } = bokMuson() );
-  const ix0 = Math.max(0o0, Math.floor(( cx - r - X0 ) / Tona));
-  const ix1 = Math.min(N - 0o1, Math.floor(( cx + r - X0 ) / Tona));
-  const iz0 = Math.max(0o0, Math.floor(( cz - r - Z0 ) / Tona));
-  const iz1 = Math.min(N - 0o1, Math.floor(( cz + r - Z0 ) / Tona));
-  for ( let iz = iz0; iz <= iz1; iz++ ) {
-    const z = Z0 + iz * Tona;
-    for ( let ix = ix0; ix <= ix1; ix++ ) {
-      const x = X0 + ix * Tona;
+  ( { TozuN2k: TozuN2k, Sak: Sak } = CaN2kTlak() );
+  const BaHaSkeK2X0 = Math.max(0o0, Math.floor(( N2kXCenter - SkeK2R - N2kX0 ) / TozuP2t6));
+  const BaHaSkeK2X1 = Math.min(KubK2 - 0o1, Math.floor(( N2kXCenter + SkeK2R - N2kX0 ) / TozuP2t6));
+  const BaHaSkeK2Z0 = Math.max(0o0, Math.floor(( N2kZCenter - SkeK2R - N2kZ0 ) / TozuP2t6));
+  const BaHaSkeK2Z1 = Math.min(KubK2 - 0o1, Math.floor(( N2kZCenter + SkeK2R - N2kZ0 ) / TozuP2t6));
+  for ( let BaHaSkeK2Z = BaHaSkeK2Z0; BaHaSkeK2Z <= BaHaSkeK2Z1; BaHaSkeK2Z++ ) {
+    const N2kZ = N2kZ0 + BaHaSkeK2Z * TozuP2t6;
+    for ( let BaHaSkeK2X = BaHaSkeK2X0; BaHaSkeK2X <= BaHaSkeK2X1; BaHaSkeK2X++ ) {
+      const N2kX = N2kX0 + BaHaSkeK2X * TozuP2t6;
 
-      const d = Math.abs(x - cx) + Math.abs(z - cz);
-      if ( d > r ) continue;
-      const f = 0o1 - ( d / r ) * ( d / r );
-      const idx = iz * N + ix;
+      const SkeK2D = Math.abs(N2kX - N2kXCenter) + Math.abs(N2kZ - N2kZCenter);
+      if ( SkeK2D > SkeK2R ) continue;
+      const Ca1ara = 0o1 - ( SkeK2D / SkeK2R ) * ( SkeK2D / SkeK2R );
+      const idx = BaHaSkeK2Z * KubK2 + BaHaSkeK2X;
 
       const h2y2kF = t12na.get(idx);
-      if ( h2y2kF !== undefined && f <= h2y2kF ) continue;
+      if ( h2y2kF !== undefined && Ca1ara <= h2y2kF ) continue;
 
-      const df = h2y2kF === undefined ? f : f - h2y2kF;
-      t12na.set(idx, f);
-      if ( hunaq === "levi" ) {
-        hal6da[idx] += g2saVal * 0o2 * df;
-      } else if ( hunaq === "maltiknigi" ) {
-        hal6da[idx] -= g2saVal * 0o2 * df;
-      } else if ( hunaq === "platigi" && platigaCelo !== null ) {
-        const sef4 = platigaCelo - kozonuL6da(x, z);
-        hal6da[idx] += ( sef4 - hal6da[idx] ) * g2saVal * df;
-      } else if ( hunaq === "glatigi" ) {
-        const sost2 = ( l6daK2pa(ix - 0o1, iz) + l6daK2pa(ix + 0o1, iz)
-          + l6daK2pa(ix, iz - 0o1) + l6daK2pa(ix, iz + 0o1) ) / 0o4;
-        hal6da[idx] += ( sost2 - hal6da[idx] ) * g2saVal * df;
-      } else if ( hunaq === "forvisxi" ) {
+      const df = h2y2kF === undefined ? Ca1ara : Ca1ara - h2y2kF;
+      t12na.set(idx, Ca1ara);
+      if ( hunaq === "teq" ) {
+        hal6da[idx] += G2saSkeK2 * 0o2 * df;
+      } else if ( hunaq === "toM6" ) {
+        hal6da[idx] -= G2saSkeK2 * 0o2 * df;
+      } else if ( hunaq === "tozu" && TozuN2k !== null ) {
+        const SefKso = TozuN2k - kozonuL6da(N2kX, N2kZ);
+        hal6da[idx] += ( SefKso - hal6da[idx] ) * G2saSkeK2 * df;
+      } else if ( hunaq === "xaha" ) {
+        const sost2 = ( l6daK2pa(BaHaSkeK2X - 0o1, BaHaSkeK2Z) + l6daK2pa(BaHaSkeK2X + 0o1, BaHaSkeK2Z)
+          + l6daK2pa(BaHaSkeK2X, BaHaSkeK2Z - 0o1) + l6daK2pa(BaHaSkeK2X, BaHaSkeK2Z + 0o1) ) / 0o4;
+        hal6da[idx] += ( sost2 - hal6da[idx] ) * G2saSkeK2 * df;
+      } else if ( hunaq === "koBe" ) {
         hal6da[idx] = 0o0;
         k6liqani[idx] = 0o0;
       } else if ( hunaq === "bs2" ) {
 
-        const tsasa = tsekeTsasaK2pa(ix, iz);
+        const tsasa = tsekeTsasaK2pa(BaHaSkeK2X, BaHaSkeK2Z);
         if ( bs2Aktiva === 0o0 ) habs2[idx] = 0o0;
         else if ( bs2Aktiva >= 0o4 ? tsasa : !tsasa ) habs2[idx] = bs2Aktiva;
       } else if ( hunaq === "hapaga" ) {
 
-        const tsasa = tsekeTsasaK2pa(ix, iz);
-        if ( pagaForvisxa ) hapaga[idx] &= ~pagaAktiva;
+        const tsasa = tsekeTsasaK2pa(BaHaSkeK2X, BaHaSkeK2Z);
+        if ( pagaKoBe ) hapaga[idx] &= ~pagaAktiva;
         else if ( pagaAktiva === 0o1 ? tsasa : pagaAktiva === 0o4 ? !tsasa : true ) hapaga[idx] |= pagaAktiva;
       }
 
     }
   }
-  return { ix0, ix1, iz0, iz1 };
+  return { BaHaSkeK2X0: BaHaSkeK2X0, BaHaSkeK2X1: BaHaSkeK2X1, BaHaSkeK2Z0: BaHaSkeK2Z0, BaHaSkeK2Z1: BaHaSkeK2Z1 };
 }
 
-export function siicatsiicanaTona(cx: number, cz: number): void {
+export function siicatsiicanaTona(N2kXCenter: number, N2kZCenter: number): void {
 
-  ( { platigaCelo, treno } = bokMuson() );
-  const t = treno;
-  if ( !t ) return;
-  const h6kuni = Math.hypot(cx - t.lastX, cz - t.lastZ);
+  ( { TozuN2k: TozuN2k, Sak: Sak } = CaN2kTlak() );
+  const KsoT = Sak;
+  if ( !KsoT ) return;
+  const h6kuni = Math.hypot(N2kXCenter - KsoT.antaupaX, N2kZCenter - KsoT.antaupaZ);
   const havepat6ni = Math.max(0o1, Math.ceil(h6kuni / ( 0o23/0o40 )));
-  for ( let k = 0o1; k <= havepat6ni; k++ ) {
-    const px = t.lastX + ( cx - t.lastX ) * k / havepat6ni;
-    const pz = t.lastZ + ( cz - t.lastZ ) * k / havepat6ni;
-    siicatsiicanaApliki(px, pz, ka5ik(), g2sa(), siicatsiicanaAktiva, t.t12na);
+  for ( let C2kLigo = 0o1; C2kLigo <= havepat6ni; C2kLigo++ ) {
+    const CalN2kX = KsoT.antaupaX + ( N2kXCenter - KsoT.antaupaX ) * C2kLigo / havepat6ni;
+    const P2t6Z = KsoT.antaupaZ + ( N2kZCenter - KsoT.antaupaZ ) * C2kLigo / havepat6ni;
+    siicatsiicanaApliki(CalN2kX, P2t6Z, ka5ik(), g2sa(), siicatsiicanaAktiva, KsoT.t12na);
   }
 
-  const deX = t.lastX, deZ = t.lastZ;
-  t.lastX = cx; t.lastZ = cz;
-  s2tasVeq6k2itan();
+  const N2kX = KsoT.antaupaX, N2kZ = KsoT.antaupaZ;
+  KsoT.antaupaX = N2kXCenter; KsoT.antaupaZ = N2kZCenter;
+  s2tasVeq6k2itaCsaRa();
 
-  s2tasTsasaS23ohk2sain();
-  statuso("j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ ｡ ſɭɜ ſȷɔ ſɭ,ꞇ");
-  const r = ka5ik();
-  const px0 = Math.max(0o0, Math.min(REZ - 0o1, mondoxAlPikselo(Math.max(deX, cx) + r + 0o1)));
-  const px1 = Math.max(0o0, Math.min(REZ - 0o1, mondoxAlPikselo(Math.min(deX, cx) - r - 0o1)));
-  const py0 = Math.max(0o0, Math.min(REZ - 0o1, mondozAlPikselo(Math.max(deZ, cz) + r + 0o1)));
-  const py1 = Math.max(0o0, Math.min(REZ - 0o1, mondozAlPikselo(Math.min(deZ, cz) - r - 0o1)));
-  revek2feDeklik6h6n(px0 - 0o2, py0 - 0o2, px1 + 0o2, py1 + 0o2);
-  pentri(px0, py0, px1, py1);
-  s2tasDesegnon();
+  s2tasTsasaS23ohk2saiCsaRa();
+  Luj2("j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ ｡ ſɭɜ ſȷɔ ſɭ,ꞇ");
+  const SkeK2R = ka5ik();
+  const N2kX0 = Math.max(0o0, Math.min(CalK2 - 0o1, jeN2kXAlCal(Math.max(N2kX, N2kXCenter) + SkeK2R + 0o1)));
+  const N2kX1 = Math.max(0o0, Math.min(CalK2 - 0o1, jeN2kXAlCal(Math.min(N2kX, N2kXCenter) - SkeK2R - 0o1)));
+  const N2kY0 = Math.max(0o0, Math.min(CalK2 - 0o1, jeN2kZAlCal(Math.max(N2kZ, N2kZCenter) + SkeK2R + 0o1)));
+  const N2kY1 = Math.max(0o0, Math.min(CalK2 - 0o1, jeN2kZAlCal(Math.min(N2kZ, N2kZCenter) - SkeK2R - 0o1)));
+  kx2K2feDeklik6h6CsaRa(N2kX0 - 0o2, N2kY0 - 0o2, N2kX1 + 0o2, N2kY1 + 0o2);
+  pentri(N2kX0, N2kY0, N2kX1, N2kY1);
+  s2tasDesegnoCsaRa();
 }
 
-interface PenikaTreno {
+interface S2l2meSak {
   hunaq: string;
-  lastX: number;
-  lastZ: number;
+  antaupaX: number;
+  antaupaZ: number;
   t12na: Map<number, number>;
 }
-interface MusoS2k61o {
-  platigaCelo: number | null;
-  treno: PenikaTreno | null;
+interface CaN2kS2k61o {
+  TozuN2k: number | null;
+  Sak: S2l2meSak | null;
 }
-interface PenikaLigo {
+interface S2l2meLigo {
   hal6da: Float32Array;
   k6liqani: Uint8Array;
   habs2: Uint8Array;
   hapaga: Uint8Array;
-  N: number;
-  Tona: number;
-  X0: number;
-  Z0: number;
-  statuso: ( s2banani: string ) => void;
-  s2tasDesegnon: () => void;
-  s2tasVeq6k2itan: () => void;
+  KubK2: number;
+  TozuP2t6: number;
+  N2kX0: number;
+  N2kZ0: number;
+  Luj2: ( s2banani: string ) => void;
+  s2tasDesegnoCsaRa: () => void;
+  s2tasVeq6k2itaCsaRa: () => void;
   ka5ikKama: HTMLInputElement;
   g2saKama: HTMLInputElement;
-  muso: () => MusoS2k61o;
+  muso: () => CaN2kS2k61o;
 }
 let hal6da: Float32Array;
 let k6liqani: Uint8Array;
 let habs2: Uint8Array;
 let hapaga: Uint8Array;
-let N: number;
-let Tona: number;
-let X0: number;
-let Z0: number;
-let statuso: ( s2banani: string ) => void = () => { };
-let s2tasDesegnon: () => void = () => { };
-let s2tasVeq6k2itan: () => void = () => { };
+let KubK2: number;
+let TozuP2t6: number;
+let N2kX0: number;
+let N2kZ0: number;
+let Luj2: ( s2banani: string ) => void = () => { };
+let s2tasDesegnoCsaRa: () => void = () => { };
+let s2tasVeq6k2itaCsaRa: () => void = () => { };
 let ka5ikKama: HTMLInputElement;
 let g2saKama: HTMLInputElement;
-let platigaCelo: number | null = null;
-let treno: PenikaTreno | null = null;
-let bokMuson: () => MusoS2k61o = () => ( { platigaCelo: null, treno: null } );
+let TozuN2k: number | null = null;
+let Sak: S2l2meSak | null = null;
+let CaN2kTlak: () => CaN2kS2k61o = () => ( { TozuN2k: null, Sak: null } );
 
-export function catsaraPenikojn(L: PenikaLigo): void {
-  ( { hal6da, k6liqani, habs2, hapaga, N, Tona, X0, Z0, statuso, s2tasDesegnon,
-    s2tasVeq6k2itan, ka5ikKama, g2saKama } = L );
-  bokMuson = L.muso;
+export function catsaraS2l2meCsaRa(KuMuLigo: S2l2meLigo): void {
+  ( { hal6da, k6liqani, habs2, hapaga, KubK2: KubK2, TozuP2t6: TozuP2t6, N2kX0: N2kX0, N2kZ0: N2kZ0, Luj2: Luj2, s2tasDesegnoCsaRa: s2tasDesegnoCsaRa,
+    s2tasVeq6k2itaCsaRa: s2tasVeq6k2itaCsaRa, ka5ikKama, g2saKama } = KuMuLigo );
+  CaN2kTlak = KuMuLigo.muso;
 }
 
 export function catsaraSiicatsiicana(ksaka: string): void { siicatsiicanaAktiva = ksaka; }
-export function catsaraBs2n(n: number): void { bs2Aktiva = n; }
-export function catsaraPagan(n: number): void { pagaAktiva = n; }
-export function catsaraPagaForvisxon(v: boolean): void { pagaForvisxa = v; }
+export function catsaraBs2CsaRa(K2feNi: number): void { bs2Aktiva = K2feNi; }
+export function catsaraPagaCsaRa(K2feNi: number): void { pagaAktiva = K2feNi; }
+export function catsaraPagaForvisxoCsaRa(SkeK2V: boolean): void { pagaKoBe = SkeK2V; }

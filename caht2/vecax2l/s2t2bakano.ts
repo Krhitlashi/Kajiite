@@ -3,12 +3,12 @@
 import * as THREE from "three";
 import { bs2, l6da, tsasaVem2, tsasaVem2Tsiike }
   from "../../kanta/nala/mut6q-soza.js";
-import { mut6qWeh2En } from "../../skek2/p6kpu/mut6q-haweh2.js";
-import { SKULPTAN, SKULPTAPASO, SKULPTAORIGINO } from "../../kanta/mut6q-havop2/kxe.js";
+import { mut6qWeh2 } from "../../skek2/p6kpu/mut6q-haweh2.js";
+import { SKULPTA, SKULPTAPASO, SKULPTAORIGINO } from "../../kanta/mut6q-havop2/kxe.js";
 import { tbo, knak2fecajasai } from "../../kanta/k2fe/s2cax2l.js";
 
 const CXELO = 0o2;
-const amplexo = SKULPTAN * SKULPTAPASO;
+const amplexo = SKULPTA * SKULPTAPASO;
 const hacax2l = Math.ceil(amplexo / 0o100);
 const qox2n2k = Math.round(0o100 / CXELO);
 const N = hacax2l * hacax2l * qox2n2k * qox2n2k;
@@ -91,4 +91,4 @@ vecax2l("bs2", (x, z) => biomo[bs2(x, z)] ?? 0o0);
 vecax2l("l6da", l6da);
 vecax2l("tsasaVem2", tsasaVem2);
 vecax2l("tsasaVem2Tsiike", tsasaVem2Tsiike);
-vecax2l("mut6qWeh2En", (x, z) => mut6qWeh2En(WEH2, l6da(x, z), x, z, 0o1/0o4).r);
+vecax2l("mut6qWeh2", (x, z) => mut6qWeh2(WEH2, l6da(x, z), x, z, 0o1/0o4).r);

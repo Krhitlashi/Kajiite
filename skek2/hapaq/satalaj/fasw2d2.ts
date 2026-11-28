@@ -59,7 +59,7 @@ function sexieaS2bana(bal2: THREE.Texture): THREE.ShaderMaterial {
   });
 }
 
-export function tlak2SexieanVitron(malhelo: number): void {
+export function tlak2S2weh2Fasw2d2(malhelo: number): void {
   const v = 0o1 - Math.max(0o0, Math.min(0o1, malhelo));
   if ( Math.abs(v - tlakakaiFasw2d2Lumo) < 0o1/0o100 ) return;
   tlakakaiFasw2d2Lumo = v;

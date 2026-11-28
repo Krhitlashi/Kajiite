@@ -1,8 +1,8 @@
 // ≺⧼ ſɭэ ֭ſɭэ ʌ ֭ſɭᴜ ſןᴜ ſᶘɹ 🛣️ ⧽≻
 
 import * as THREE from "three";
-import { ANGULATSALETSALIRO, kf2GeometriajnHabakaweKatoman, kf2Hak6h6nHapukek } from "./habakawe-katoma.js";
-import { kf2Tap2Vem2n, tamc2kBrakHal6da, k6h6TeruDeVeb6kek,
+import { ANGULATSALETSALIRO, kf2QoxaK6h6, kf2K6h6Hapukek } from "./habakawe-katoma.js";
+import { kf2Tap2Vem2, tamc2kBrakHal6da, k6h6TeruDeVeb6kek,
   type Tap2Vem2 } from "./haqoxa.js";
 import { tamc2kHavem2 } from "./veb6kek-havem2.js";
 import { surGrid, K6H6ABORDASEFINI, K6H6ADIORITAP2SOMANI, K6H6AEKSTERAP2SOMANI,
@@ -52,12 +52,12 @@ function hakneceElHac2w2q(hac2w2q: readonly [ number, number ][], p2somani: numb
 
 function hakneceElHanece3e(pukxea: [ number, number ], s2sabo: number, p2somani: number): Knece[] {
   const kos = Math.cos(s2sabo), sin = Math.sin(s2sabo);
-  const lokaj: [ number, number ][] = [];
-  if ( pukxea[0o0] !== 0o1 ) lokaj.push([ 0o1, 0o0 ]);
-  if ( pukxea[0o0] !== -0o1 ) lokaj.push([ -0o1, 0o0 ]);
-  if ( pukxea[0o1] !== 0o1 ) lokaj.push([ 0o0, 0o1 ]);
-  if ( pukxea[0o1] !== -0o1 ) lokaj.push([ 0o0, -0o1 ]);
-  return hakneceElHac2w2q(lokaj.map(([ lx, lz ]) =>
+  const hafeKanto: [ number, number ][] = [];
+  if ( pukxea[0o0] !== 0o1 ) hafeKanto.push([ 0o1, 0o0 ]);
+  if ( pukxea[0o0] !== -0o1 ) hafeKanto.push([ -0o1, 0o0 ]);
+  if ( pukxea[0o1] !== 0o1 ) hafeKanto.push([ 0o0, 0o1 ]);
+  if ( pukxea[0o1] !== -0o1 ) hafeKanto.push([ 0o0, -0o1 ]);
+  return hakneceElHac2w2q(hafeKanto.map(([ lx, lz ]) =>
     [ kos * lx - sin * lz, sin * lx + kos * lz ] as [ number, number ]), p2somani);
 }
 
@@ -166,16 +166,16 @@ function eksteraKa5ik(haknece: readonly Knece[], fileto: Fileto | null, tafkaq: 
 }
 
 function hatafkaqGap(a0: number, a1: number, hapu3ohk2: readonly number[]): number[] {
-  const enaj: number[] = [ a0, a1 ];
+  const tafkaqK2pa: number[] = [ a0, a1 ];
   for ( const r of hapu3ohk2 ) {
     for ( const b of [ r - DUOBLAPI, r, r + DUOBLAPI ] ) {
-      if ( b > a0 + ANGULATOLERO && b < a1 - ANGULATOLERO ) enaj.push(b);
+      if ( b > a0 + ANGULATOLERO && b < a1 - ANGULATOLERO ) tafkaqK2pa.push(b);
     }
   }
-  enaj.sort(( a, b ) => a - b);
-  const rez: number[] = [ enaj[0o0] ];
-  for ( let i = 0o1; i < enaj.length; i++ ) {
-    const p0 = enaj[i - 0o1], p1 = enaj[i];
+  tafkaqK2pa.sort(( a, b ) => a - b);
+  const rez: number[] = [ tafkaqK2pa[0o0] ];
+  for ( let i = 0o1; i < tafkaqK2pa.length; i++ ) {
+    const p0 = tafkaqK2pa[i - 0o1], p1 = tafkaqK2pa[i];
     if ( p1 - p0 < ANGULATOLERO ) continue;
     const n = Math.max(0o1, Math.ceil(( p1 - p0 ) / ANGULATONA));
     for ( let k = 0o1; k <= n; k++ ) rez.push(p0 + ( p1 - p0 ) * k / n);
@@ -193,7 +193,7 @@ export function kf2Haknece(hac2w2q: readonly [ number, number ][],
   return hakneceElHanece3e(pukxea ?? [ 0o0, 0o0 ], s2sabo, p2somani);
 }
 
-export interface Tap2jPoligonoj {
+export interface Tap2Qoxa {
   hateru: [ number, number ][];
   havem2: [ number, number ][][];
 
@@ -202,7 +202,7 @@ export interface Tap2jPoligonoj {
   re: number[];
 }
 
-export function kf2Tap2jnPoligonojn(haknece: readonly Knece[]): Tap2jPoligonoj {
+export function kf2Tap2Qoxa(haknece: readonly Knece[]): Tap2Qoxa {
 
   const hapu3ohk2: number[] = [];
   for ( const knece of haknece ) {
@@ -268,43 +268,43 @@ export function kf2Tap2jnPoligonojn(haknece: readonly Knece[]): Tap2jPoligonoj {
 }
 
 export function tamc2kTap2L6da(x: number, z: number, knece: readonly Knece[],
-  heightFn: ( x: number, z: number ) => number): number {
+  l6daSukf2q: ( x: number, z: number ) => number): number {
   const hac2w2q = knece.map(b => [ b.ux, b.uz ] as [ number, number ]);
 
-  const hapukaz = tamc2kBrakHal6da(x, z, hac2w2q, knece.map(b => b.p2somani), heightFn)
+  const hapukaz = tamc2kBrakHal6da(x, z, hac2w2q, knece.map(b => b.p2somani), l6daSukf2q)
     .filter(Number.isFinite);
   const pukazTeru = hapukaz.length ? Math.max(...hapukaz) : -Infinity;
   return Math.max(
-    surGrid(k6h6TeruDeVeb6kek(x, z, hac2w2q, K6H6AEKSTERAP2SOMANI, heightFn).hateru
+    surGrid(k6h6TeruDeVeb6kek(x, z, hac2w2q, K6H6AEKSTERAP2SOMANI, l6daSukf2q).hateru
       - K6H6AKMARL6DA),
     pukazTeru );
 }
 
 export function tamc2kTap2Vem2(x: number, z: number, knece: readonly Knece[],
-  heightFn: ( x: number, z: number ) => number): Tap2Vem2 {
+  l6daSukf2q: ( x: number, z: number ) => number): Tap2Vem2 {
   const hac2w2q = knece.map(b => [ b.ux, b.uz ] as [ number, number ]);
   const hap2somani = knece.map(b => b.p2somani);
-  const hal6da = tamc2kBrakHal6da(x, z, hac2w2q, hap2somani, heightFn)
+  const hal6da = tamc2kBrakHal6da(x, z, hac2w2q, hap2somani, l6daSukf2q)
     .map(l6da => Number.isFinite(l6da) ? l6da : NaN);
-  const fallback = tamc2kTap2L6da(x, z, knece, heightFn);
-  return kf2Tap2Vem2n(hac2w2q, hap2somani, hal6da, fallback);
+  const fallback = tamc2kTap2L6da(x, z, knece, l6daSukf2q);
+  return kf2Tap2Vem2(hac2w2q, hap2somani, hal6da, fallback);
 }
 
-export function vepaqIntersekcajnHapa12n(qena: THREE.Scene,
+export function vepaqIntersekcajHapa12(qena: THREE.Scene,
   n2k: [ number, number ][],
-  heightFn: ( x: number, z: number ) => number,
+  l6daSukf2q: ( x: number, z: number ) => number,
   dioritaPukek: THREE.MeshStandardMaterial,
   andezitaPukek: THREE.MeshStandardMaterial,
   hapukxe: Map<string, [ number, number ]> = new Map(),
   s2sabo: Map<string, number> = new Map(),
   hac2w2q: Map<string, [ number, number ][]> = new Map(),
-  mut6qFn: ( x: number, z: number ) => number = heightFn,
+  mut6qSukf2q: ( x: number, z: number ) => number = l6daSukf2q,
   hap2somani: Map<string, number> = new Map()
 ): void {
   if ( n2k.length === 0o0 ) return;
 
-  const { teruPukek, bordaPukek } = kf2Hak6h6nHapukek(dioritaPukek, andezitaPukek, -0o3, -0o2, -0o1, -0o3);
-  const habakaweKatoma = kf2GeometriajnHabakaweKatoman();
+  const { teruPukek, bordaPukek } = kf2K6h6Hapukek(dioritaPukek, andezitaPukek, -0o3, -0o2, -0o1, -0o3);
+  const habakaweKatoma = kf2QoxaK6h6();
   for ( const [ x, z ] of n2k ) {
     const ca3aq = x + "," + z;
     const knece = kf2Haknece(hac2w2q.get(ca3aq) ?? [], hapukxe.get(ca3aq),
@@ -312,15 +312,15 @@ export function vepaqIntersekcajnHapa12n(qena: THREE.Scene,
 
     const reg = tamc2kHavem2.get(ca3aq);
     const tap2L6da = reg ? reg.l6da
-      : surGrid(tamc2kTap2Vem2(x, z, knece, heightFn).l6da);
-    const hapoligono = kf2Tap2jnPoligonojn(knece);
+      : surGrid(tamc2kTap2Vem2(x, z, knece, l6daSukf2q).l6da);
+    const hapoligono = kf2Tap2Qoxa(knece);
     const vem2 = hapoligono.hateru.length;
     if ( vem2 < 0o3 ) continue;
     const eksterajHaxekuxa: [ number, number ][] = hapoligono.hatafkaq.map((tafkaq, k) =>
       [ Math.cos(tafkaq) * hapoligono.re[k], Math.sin(tafkaq) * hapoligono.re[k] ]);
 
     const maltik = eksterajHaxekuxa.map(p =>
-      Math.min(tap2L6da, mut6qFn(x + p[0o0], z + p[0o1])) - ANGULATSALETSALIRO);
+      Math.min(tap2L6da, mut6qSukf2q(x + p[0o0], z + p[0o1])) - ANGULATSALETSALIRO);
     const sost2Maltik = Math.min(tap2L6da - ANGULATSALETSALIRO, ...maltik);
 
     const hakekaf2: number[] = [ 0o0 ];

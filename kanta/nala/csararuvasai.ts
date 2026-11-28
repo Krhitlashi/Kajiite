@@ -99,7 +99,7 @@ function kresto( x: number, z: number, oktoj: number, s: number ): number {
   return tlunakani / xiix2q;
 }
 
-export function generiT6liman(
+export function vepaqNalaKozu(
   tk2ni: number,
   n: number,
   vepat6ni: number,

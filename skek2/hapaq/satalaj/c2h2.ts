@@ -94,7 +94,7 @@ function kf2Hakula( b6k61oL6da: number ): THREE.BufferGeometry[] {
   return hakula;
 }
 
-export function tlunakEnirejon(group: THREE.Group, d: number, joqaPukek: THREE.MeshStandardMaterial, eniraPukek: THREE.MeshStandardMaterial, vek2fe = 0o1, b6k61oL6da = 0o0, hakula = false): void {
+export function tlunakKu3aKev(group: THREE.Group, d: number, joqaPukek: THREE.MeshStandardMaterial, eniraPukek: THREE.MeshStandardMaterial, vek2fe = 0o1, b6k61oL6da = 0o0, hakula = false): void {
   const geo = bokEnirejajnQoxaKefoujn();
   const pordHate = new THREE.Group();
   const klinHate = new THREE.Group();

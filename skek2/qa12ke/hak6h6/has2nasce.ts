@@ -1,8 +1,8 @@
 // ≺⧼ ſɭэ ֭ſɭэ ʌ ֭ſɭᴜ j͑ʃɹ }ʃᴜ j͑ʃᴜ̭ɔ 🛣️ ⧽≻
 
 import * as THREE from "three";
-import { matricoPor, ANGULATSALETSALIRO, type Kas2kantaSiitsii, type Kas2kantaGeometriajHabakaweKatoma } from "./habakawe-katoma.js";
-import { kf2SegmentQoxaKefoun } from "./haqoxa.js";
+import { matricoPor, ANGULATSALETSALIRO, type Kas2kantaSiitsii, type Kas2kantaQoxaK6h6 } from "./habakawe-katoma.js";
+import { kf2Sakp6scasaiQoxaKefo } from "./haqoxa.js";
 import { type UnuformaTreado } from "./havem2.js";
 import { rampaKuro, K6H6AEKSTERAP2SOMANI, K6H6AVEB6KEKAKMAERPONO, K6H6AKMARL6DA,
   K6H6ATRUAP2SOMANI } from "./havecax2l.js";
@@ -14,7 +14,7 @@ export interface SegmentaTseuni {
 }
 
 function hatafkaqDeTreado(l6daA: number, l6daB: number, ax: number, az: number, bx: number, bz: number,
-  latX: number, latZ: number, mut6qFn: ( x: number, z: number ) => number,
+  latX: number, latZ: number, mut6qSukf2q: ( x: number, z: number ) => number,
   kofBaza: number
 ): { hateru: [ number, number, number, number ]; hapsaz: [ number, number, number, number ] } {
   const hateru: [ number, number, number, number ] = [ l6daA, l6daA, l6daB, l6daB ];
@@ -22,7 +22,7 @@ function hatafkaqDeTreado(l6daA: number, l6daB: number, ax: number, az: number, 
   const hatafkaq: [ number, number ][] = [ [ ax - latX, az - latZ ], [ ax + latX, az + latZ ],
     [ bx + latX, bz + latZ ], [ bx - latX, bz - latZ ] ];
   for ( let i = 0o0; i < 0o4; i++ ) {
-    const mut6q = mut6qFn(hatafkaq[ i ][ 0o0 ], hatafkaq[ i ][ 0o1 ]);
+    const mut6q = mut6qSukf2q(hatafkaq[ i ][ 0o0 ], hatafkaq[ i ][ 0o1 ]);
     hapsaz[ i ] = Math.min(hateru[ i ] - kofBaza, mut6q - ANGULATSALETSALIRO);
   }
   return { hateru, hapsaz };
@@ -38,12 +38,12 @@ function siitsiiHatafkaq(hatafkaq: readonly [ number, number, number, number ],
     miks(hatafkaq[ 0o3 ], hatafkaq[ 0o2 ], f1), miks(hatafkaq[ 0o3 ], hatafkaq[ 0o2 ], f0) ];
 }
 
-function tlunakTreadon(ax: number, az: number, bx: number, bz: number, l6da: number,
+function tlunakKanaqL6da(ax: number, az: number, bx: number, bz: number, l6da: number,
   fala: number,
   hasiitsii: Kas2kantaSiitsii[],
   kofBaza: number,
-  mut6qFn: ( x: number, z: number ) => number,
-  habakaweKatoma: Kas2kantaGeometriajHabakaweKatoma
+  mut6qSukf2q: ( x: number, z: number ) => number,
+  habakaweKatoma: Kas2kantaQoxaK6h6
 ): [ number, number ] {
   const difX = bx - ax, difZ = bz - az;
   const sahakani = Math.hypot(difX, difZ);
@@ -51,21 +51,21 @@ function tlunakTreadon(ax: number, az: number, bx: number, bz: number, l6da: num
 
   const f2k = fala === 0o0 ? 0o0 : Math.min( rampaKuro( fala ), sahakani );
   if ( f2k <= 0o1/0o1000 ) {
-    tlunakBokson(ax, az, bx, bz, l6da, l6da, hasiitsii, kofBaza, mut6qFn, habakaweKatoma);
+    tlunakKuba(ax, az, bx, bz, l6da, l6da, hasiitsii, kofBaza, mut6qSukf2q, habakaweKatoma);
     return [ l6da, l6da ];
   }
 
   const px = bx - ndx * f2k, pz = bz - ndz * f2k;
-  tlunakBokson(ax, az, px, pz, l6da, l6da, hasiitsii, kofBaza, mut6qFn, habakaweKatoma);
-  tlunakBokson(px, pz, bx, bz, l6da, l6da - fala, hasiitsii, kofBaza, mut6qFn, habakaweKatoma);
+  tlunakKuba(ax, az, px, pz, l6da, l6da, hasiitsii, kofBaza, mut6qSukf2q, habakaweKatoma);
+  tlunakKuba(px, pz, bx, bz, l6da, l6da - fala, hasiitsii, kofBaza, mut6qSukf2q, habakaweKatoma);
   return [ l6da, l6da - fala ];
 }
 
-function tlunakBokson(ax: number, az: number, bx: number, bz: number, l6daA: number, l6daB: number,
+function tlunakKuba(ax: number, az: number, bx: number, bz: number, l6daA: number, l6daB: number,
   hasiitsii: Kas2kantaSiitsii[],
   kofBaza: number,
-  mut6qFn: ( x: number, z: number ) => number,
-  habakaweKatoma: Kas2kantaGeometriajHabakaweKatoma
+  mut6qSukf2q: ( x: number, z: number ) => number,
+  habakaweKatoma: Kas2kantaQoxaK6h6
 ): void {
   const difX = bx - ax, difZ = bz - az;
   const sahakani = Math.hypot(difX, difZ);
@@ -73,12 +73,12 @@ function tlunakBokson(ax: number, az: number, bx: number, bz: number, l6daA: num
   const eksteraP2somani = kf2EksteranP2somani(hasiitsii);
   const ndx = difX / sahakani, ndz = difZ / sahakani;
   const latX = -ndz * eksteraP2somani, latZ = ndx * eksteraP2somani;
-  const hatafkaq = hatafkaqDeTreado(l6daA, l6daB, ax, az, bx, bz, latX, latZ, mut6qFn, kofBaza);
+  const hatafkaq = hatafkaqDeTreado(l6daA, l6daB, ax, az, bx, bz, latX, latZ, mut6qSukf2q, kofBaza);
   kas2kantaHasoza.push({ x1: ax, z1: az, x2: bx, z2: bz, p2somani: eksteraP2somani,
     y0: l6daA, y1: l6daB, f2k: Math.abs( l6daB - l6daA ) > 0o1/0o1000 });
   for ( const siitsii of hasiitsii ) {
     const g0 = siitsii.ofseto - siitsii.sefini / 0o2, g1 = siitsii.ofseto + siitsii.sefini / 0o2;
-    const zace = kf2SegmentQoxaKefoun(siitsii.sefini, sahakani,
+    const zace = kf2Sakp6scasaiQoxaKefo(siitsii.sefini, sahakani,
       siitsiiHatafkaq(hatafkaq.hateru, g0, g1, eksteraP2somani),
       siitsiiHatafkaq(hatafkaq.hapsaz, g0, g1, eksteraP2somani), siitsii.ofseto);
     habakaweKatoma.tlunakani(zace, siitsii.pukek, matricoPor(difX, difZ, ( ax + bx ) / 0o2, 0o0, ( az + bz ) / 0o2));
@@ -117,30 +117,30 @@ export function kf2SegmentajnHakek(aX: number, aZ: number, bX: number, bZ: numbe
   return hakek;
 }
 
-export function vepaqUnuformajnStuparajnHas2nascen(x1: number, z1: number, x2: number, z2: number,
+export function vepaqKanaqCa1at6Xal(x1: number, z1: number, x2: number, z2: number,
   hasiitsii: Kas2kantaSiitsii[],
   kofBaza: number,
-  heightFn: ( x: number, z: number ) => number,
-  mut6qFn: ( x: number, z: number ) => number,
-  habakaweKatoma: Kas2kantaGeometriajHabakaweKatoma,
+  l6daSukf2q: ( x: number, z: number ) => number,
+  mut6qSukf2q: ( x: number, z: number ) => number,
+  habakaweKatoma: Kas2kantaQoxaK6h6,
   fala: number
 ): SegmentaTseuni | null {
   const difX = x2 - x1, difZ = z2 - z1;
   const sahakani = Math.hypot(difX, difZ);
   if ( sahakani < 0o1/0o100 ) return null;
-  const hateru = heightFn(( x1 + x2 ) / 0o2, ( z1 + z2 ) / 0o2) + K6H6AKMARL6DA;
-  const [ xaqadi, z2hak ] = tlunakTreadon(x1, z1, x2, z2, hateru, fala, hasiitsii, kofBaza, mut6qFn, habakaweKatoma);
+  const hateru = l6daSukf2q(( x1 + x2 ) / 0o2, ( z1 + z2 ) / 0o2) + K6H6AKMARL6DA;
+  const [ xaqadi, z2hak ] = tlunakKanaqL6da(x1, z1, x2, z2, hateru, fala, hasiitsii, kofBaza, mut6qSukf2q, habakaweKatoma);
   return { xaqadi, z2hak };
 }
 
-export function vepaqS2nascenEnHabakaweKatoman(x1: number, z1: number, x2: number, z2: number,
+export function vepaqXalQoxaK6h6(x1: number, z1: number, x2: number, z2: number,
   s0: number,
   s1: number,
   hasiitsii: Kas2kantaSiitsii[],
   hacaqasahax: readonly UnuformaTreado[],
-  habakaweKatoma: Kas2kantaGeometriajHabakaweKatoma,
+  habakaweKatoma: Kas2kantaQoxaK6h6,
   kofBaza: number,
-  mut6qFn: ( x: number, z: number ) => number
+  mut6qSukf2q: ( x: number, z: number ) => number
 ): SegmentaTseuni | null {
   const difX = x2 - x1, difZ = z2 - z1;
   const sahakani = Math.hypot(difX, difZ);
@@ -157,19 +157,19 @@ export function vepaqS2nascenEnHabakaweKatoman(x1: number, z1: number, x2: numbe
     const ax = x1 + difX * f0, az = z1 + difZ * f0;
     const bx = x1 + difX * f1, bz = z1 + difZ * f1;
     const l6daA = l6daJe( a ), l6daB = l6daJe( b );
-    tlunakBokson( ax, az, bx, bz, l6daA, l6daB, hasiitsii, kofBaza, mut6qFn, habakaweKatoma );
+    tlunakKuba( ax, az, bx, bz, l6daA, l6daB, hasiitsii, kofBaza, mut6qSukf2q, habakaweKatoma );
     if ( xaqadi === Infinity ) xaqadi = l6daA;
     z2hak = l6daB;
   }
   return xaqadi === Infinity ? null : { xaqadi, z2hak };
 }
 
-export function vepaqGlatanS2nascen(x1: number, z1: number, x2: number, z2: number,
+export function vepaqXalKozu(x1: number, z1: number, x2: number, z2: number,
   hasiitsii: Kas2kantaSiitsii[],
   kofBaza: number,
-  heightFn: ( x: number, z: number ) => number,
-  mut6qFn: ( x: number, z: number ) => number,
-  habakaweKatoma: Kas2kantaGeometriajHabakaweKatoma
+  l6daSukf2q: ( x: number, z: number ) => number,
+  mut6qSukf2q: ( x: number, z: number ) => number,
+  habakaweKatoma: Kas2kantaQoxaK6h6
 ): SegmentaTseuni | null {
   const difX = x2 - x1, difZ = z2 - z1;
   const sahakani = Math.hypot(difX, difZ);
@@ -183,10 +183,10 @@ export function vepaqGlatanS2nascen(x1: number, z1: number, x2: number, z2: numb
     const s = sahakani * i / steps;
     const px = x1 + ndx * s, pz = z1 + ndz * s;
     const hateru = Math.max(
-      heightFn(px - latX, pz - latZ), heightFn(px + latX, pz + latZ))
+      l6daSukf2q(px - latX, pz - latZ), l6daSukf2q(px + latX, pz + latZ))
       + 0o1/0o100 + kofBaza;
     const m2m2 = Math.min(
-      mut6qFn(px - latX, pz - latZ), mut6qFn(px, pz), mut6qFn(px + latX, pz + latZ));
+      mut6qSukf2q(px - latX, pz - latZ), mut6qSukf2q(px, pz), mut6qSukf2q(px + latX, pz + latZ));
     hapxeutso.push({ s, hateru, psaz: Math.min(hateru - kofBaza, m2m2 - ANGULATSALETSALIRO) });
   }
   const qoxa = new THREE.Shape();

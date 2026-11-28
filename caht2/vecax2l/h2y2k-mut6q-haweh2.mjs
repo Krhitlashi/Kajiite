@@ -10346,7 +10346,7 @@ function mut6qK6h6Weh2En(natakatomasai, y, surfY) {
 	natakatomasai.lerp(K6H6BAZO, Math.max(0, Math.min(1, (p - 14) / 12)));
 	return natakatomasai;
 }
-function mut6qWeh2En(natakatomasai, h, x, z, haga, vem2Fn) {
+function mut6qWeh2(natakatomasai, h, x, z, haga, vem2Fn) {
 	const xet7 = 2 * xetoh2D(x / 45, z / 45) - 1;
 	const xet72 = 2 * xetoh2D(x / 11, z / 11) - 1;
 	const xet73 = 2 * xetoh2D(x / 3, z / 3) - 1;
@@ -10366,4 +10366,4 @@ function mut6qWeh2En(natakatomasai, h, x, z, haga, vem2Fn) {
 	bordiWeh2n(natakatomasai, h, x, z, haga, vem2Fn);
 	return natakatomasai;
 }
-export { hagek2fhagasai, mut6qK6h6Weh2En, mut6qWeh2En, xetoh2D };
+export { hagek2fhagasai, mut6qK6h6Weh2En, mut6qWeh2, xetoh2D };

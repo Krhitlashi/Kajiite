@@ -5,7 +5,7 @@ import { tlunakPilolCah6k6, fenestraMargxeno } from "./satalaj/cah6k6.js";
 import { kf2JoqanKkaxten } from "./satalaj/c2h2.js";
 import { MURAKLINO } from "./satalaj/haqoxa.js";
 import { bokTavolajnQoxaKefoujn, hatanekHavem2 } from "./satalaj-hapaq.js";
-import { vakox2qQoxaKefoujn } from "../p6kpu/hakox2q.js";
+import { vakox2qKefoHakek } from "../p6kpu/hakox2q.js";
 import { sax0baPukazQan2kS2qena } from "../p6kpu/haqoxa.js";
 import { kf2Cah6k6Pukek } from "../p6kpu/pukek.js";
 
@@ -65,10 +65,10 @@ export function vepaqKrasesxagxon(qena: THREE.Scene,
   const subajHatu5ekani1el2sai = hateru.hatu5ekani1el2sai.clone().rotateX(Math.PI);
   const subajJoqaj = hateru.hajoqa.clone().rotateX(Math.PI);
 
-  const hatu5ekani1el2sai = new THREE.Mesh(vakox2qQoxaKefoujn([ hateru.hatu5ekani1el2sai, subajHatu5ekani1el2sai ]), muraPukek);
+  const hatu5ekani1el2sai = new THREE.Mesh(vakox2qKefoHakek([ hateru.hatu5ekani1el2sai, subajHatu5ekani1el2sai ]), muraPukek);
   hatu5ekani1el2sai.castShadow = true;
   group.add(hatu5ekani1el2sai);
-  group.add(new THREE.Mesh(vakox2qQoxaKefoujn([ hateru.hajoqa, subajJoqaj ]), oraPukek));
+  group.add(new THREE.Mesh(vakox2qKefoHakek([ hateru.hajoqa, subajJoqaj ]), oraPukek));
 
   const pordaBlokaSefini = 0o233 / 0o100;
   const pordaTeruSefini = pordaBlokaSefini * 0o45 / 0o100;
@@ -146,22 +146,22 @@ export function vepaqKrasesxagxon(qena: THREE.Scene,
   return { group, windows: fenestrajMretoj, pordaXekuxa, doorDir: dir.clone() };
 }
 
-export function animaciiKrasesxagxon(ship: Krasesxagxo,
-  t: number,
-  isFlying: boolean
+export function tahalaqazKrasesxagxa(krasesxagxa: Krasesxagxo,
+  stih2: number,
+  vaxafa: boolean
 ): void {
-  if ( !isFlying ) {
-    if ( ship.group.userData.kozunuY === undefined ) {
-      ship.group.userData.kozunuY = ship.group.position.y;
+  if ( !vaxafa ) {
+    if ( krasesxagxa.group.userData.kozunuY === undefined ) {
+      krasesxagxa.group.userData.kozunuY = krasesxagxa.group.position.y;
     }
-    ship.group.position.y = ( ship.group.userData.kozunuY as number ) + Math.sin(t * 0o23/0o100) * 0o1/0o20;
+    krasesxagxa.group.position.y = ( krasesxagxa.group.userData.kozunuY as number ) + Math.sin(stih2 * 0o23/0o100) * 0o1/0o20;
   }
-  ship.group.rotation.y += 0o0/0o10;
-  ship.group.rotation.z = Math.sin(t * 0o2/0o10) * 0o1/0o40;
+  krasesxagxa.group.rotation.y += 0o0/0o10;
+  krasesxagxa.group.rotation.z = Math.sin(stih2 * 0o2/0o10) * 0o1/0o40;
 
-  if ( isFlying ) {
-    const pulso = 0o23/0o100 + 0o15/0o100 * Math.sin(t * 0o3);
-    const fenestraPukek = ship.windows[0o0]?.material as THREE.MeshStandardMaterial;
+  if ( vaxafa ) {
+    const pulso = 0o23/0o100 + 0o15/0o100 * Math.sin(stih2 * 0o3);
+    const fenestraPukek = krasesxagxa.windows[0o0]?.material as THREE.MeshStandardMaterial;
     if ( fenestraPukek ) {
       fenestraPukek.emissiveIntensity = 0o15/0o40 + pulso;
     }

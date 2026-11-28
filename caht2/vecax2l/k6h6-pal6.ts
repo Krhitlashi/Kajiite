@@ -1,40 +1,36 @@
-// ≺⧼ ſɭэ ֭ſɭэ ʌ ſןᴜ j͐ʃэ 📃 ⧽≻
+// ≺⧼ ſɭc̗ᴜ ɭʃэ ſɭɔ ſ͕ɭᴜ }ʃw 📃 ⧽≻
 
-import { kf2Haknece, tamc2kTap2L6da } from "../../skek2/qa12ke/hak6h6/hapa12.js";
-import { K6H6ATRUAP2SOMANI } from "../../skek2/qa12ke/hak6h6/havecax2l.js";
-import { kf2Vecax2lanNala, n2kJe } from "./p6kpu.js";
+import { tikHak6h6 } from "../../kanta/mut6q-havop2/3ohk2ni52sai.js";
+import { l6da } from "../../kanta/nala/mut6q-soza.js";
+import { kf2NivelanS2qena } from "../../skek2/qa12ke/hak6h6/havem2.js";
+import { K6H6ABORDASEFINI } from "../../skek2/qa12ke/hak6h6/havecax2l.js";
 
-const nala = kf2Vecax2lanNala();
-const bal2 = nala.bal2;
+const L6DAK2PA = 0o24 / 0o10;
+const HAKAS2KANTA = tikHak6h6().filter(k6h6 => k6h6.n2k.length >= 0o2);
 
-let hapu3ohk2 = 0o0, provitaj = 0o0;
-let kmaGpukaz = 0o0, kmaQar = "";
-for ( const k of nala.haveb6kek ) {
-  const ca3aq = k.x + "," + k.z;
-  const knece = kf2Haknece(bal2.hac2w2q.get(ca3aq) ?? [], bal2.hapukxe.get(ca3aq),
-    bal2.s2sabo.get(ca3aq) ?? 0o0, bal2.hap2somani.get(ca3aq));
-  const b6qaiQafej2 = tamc2kTap2L6da(k.x, k.z, knece, nala.k6h6L6da);
-  const hax2pa: string[] = [];
-  for ( let i = 0o0; i < nala.hak6h6.length; i++ ) {
-
-    const s2qena = nala.s2qenaDe(i);
-    let plosteq = Infinity, kmaS = 0o0;
-    for ( let s = 0o0; s <= s2qena.sahakani; s += 0o1/0o10 ) {
-      const p = n2kJe(nala.hascac6[ i ], s);
-      const d = Math.hypot(p.x - k.x, p.z - k.z);
-      if ( d < plosteq ) { plosteq = d; kmaS = s; }
+for ( let s2cax2l = 0o0; s2cax2l < HAKAS2KANTA.length; s2cax2l++ ) {
+  const k6h6 = HAKAS2KANTA[s2cax2l] as any;
+  const p2somani = ( k6h6.c2kanuSefini ?? k6h6.sefini ) / 0o4 + K6H6ABORDASEFINI;
+  const n2k = k6h6.n2k as [ number, number ][];
+  const s2qena = kf2NivelanS2qena(n2k, p2somani, ( x, z ) => l6da(x, z) * L6DAK2PA);
+  let hateruVek2fe = 0o0, kobesaiVek2fe = 0o0, ka12Vek2fe = 0o0, nllakani = 0o0;
+  for ( let vek2fe = 0o0; vek2fe < s2qena.hal6da.length; vek2fe++ ) {
+    const sahakani = s2qena.haxekuxa[vek2fe];
+    let h6kuni = 0o0, qar6xe: [ number, number ] = n2k[0o0];
+    for ( let ksaka = 0o0; ksaka < n2k.length - 0o1; ksaka++ ) {
+      const [ x1, z1 ] = n2k[ksaka], [ x2, z2 ] = n2k[ksaka + 0o1];
+      const saknekalasai = Math.hypot(x2 - x1, z2 - z1);
+      if ( sahakani <= h6kuni + saknekalasai || ksaka === n2k.length - 0o2 ) {
+        const vepat6ni = saknekalasai < 0o10 ** -0o12 ? 0o0 : Math.max(0o0, Math.min(0o1, ( sahakani - h6kuni ) / saknekalasai));
+        qar6xe = [ x1 + ( x2 - x1 ) * vepat6ni, z1 + ( z2 - z1 ) * vepat6ni ];
+        break;
+      }
+      h6kuni += saknekalasai;
     }
-    if ( plosteq > K6H6ATRUAP2SOMANI + 0o1/0o4 ) continue;
-    provitaj++;
-    const l6da = s2qena.l6daJe(kmaS);
-    const dif = l6da - b6qaiQafej2;
-    if ( Math.abs(dif) > kmaGpukaz ) { kmaGpukaz = Math.abs(dif); kmaQar = `${k.x},${k.z}`; }
-    if ( Math.abs(dif) > 0o1/0o1000 ) hapu3ohk2++;
-    hax2pa.push(`ſɭэ ֭ſɭэ ${i} ｡ ֭ſɭэ ſɭw }ʃꞇ ${plosteq.toFixed(0o2)} ｡ j͑ʃ'ɔ ŋᷠɹ ${l6da.toFixed(0o2)}` +
-      ( Math.abs(dif) > 0o1/0o1000 ? ` ｡ ſ̀ȷɜᴜ̩ ſɭɹ j͑ʃᴜꞇ ${dif.toFixed(0o2)}` : "" ));
+    const nenllani = s2qena.hal6da[vek2fe] - l6da(qar6xe[0o0], qar6xe[0o1]) * L6DAK2PA;
+    nllakani += nenllani;
+    if ( nenllani > 0o0 ) hateruVek2fe++; else { kobesaiVek2fe++; if ( -nenllani > 0o1/0o2 ) ka12Vek2fe++; }
   }
-  console.log(`｡ ſןᴜ ſᶘɹ ${k.x.toFixed(0o1)},${k.z.toFixed(0o1)} ｡ j͑ʃ'ɔ ŋᷠɹ ${b6qaiQafej2.toFixed(0o2)}` +
-    ( hax2pa.length ? ` | ${hax2pa.join(" | ")}` : " | ſןɔ ʌ ſɭэ ֭ſɭэ" ));
+  console.log(`${s2cax2l} ${k6h6.ksaka} ｡ ſɭɜ ſɭ,w ${hateruVek2fe} ｡ ſɭɜ ſɭ,w ʌ ꞙɭɔ ${kobesaiVek2fe} ｡ ſɭɜ ſɭ,w ʌ ꞙɭı ${ka12Vek2fe}` +
+    ` / ${s2qena.hal6da.length} , ſȷƽᴜ ɭʃᴜ ${(nllakani / s2qena.hal6da.length).toFixed(0o2)}`);
 }
-console.log(`ſɟɹƽ ʌ j͑ʃ'ɔ ŋᷠɹ ʌ ſ̀ȷɜᴜ̩ ſɭɹ j͑ʃᴜꞇ ${hapu3ohk2} / ${provitaj} ｡ j͑ʃ'ɔ ŋᷠɹ ʌ ſ̀ȷɜᴜ̩ ſɭɹ j͑ʃᴜꞇ ɭl̀ᴜ ${kmaGpukaz.toFixed(0o2)} @${kmaQar}` +
-  ( hapu3ohk2 > 0o0 ? "  ſ̀ȷᴜ̩ ſɭɹ }ʃꞇ" : "" ));

@@ -1,8 +1,8 @@
 // ≺⧼ ſɟɹ ſɭᴜ }ʃw ʌ ſןᴜ j͐ʃэ 📃 ⧽≻
 
 import * as THREE from "three";
-import { vepaqC2kanu, kf2PontanSubon, pontaFinaOrdo,
-  PONTKORPADIKECO, PONTTERAPROFUNDECO, PONTK6H6AKMAERPONO }
+import { vepaqC2kanu, kf2C2kanuKozu, c2kanuFinaOrdo,
+  C2KANUKORPADIKECO, C2KANUTERAPROFUNDECO, C2KANUK6H6AKMAERPONO }
   from "../../skek2/qa12ke/qakaj2/c2kanu.js";
 
 const FUNDO = 0o2;
@@ -30,8 +30,8 @@ function kofJe( teru: ( t: number ) => number, psaz: ( t: number ) => number,
 let difektoj = 0o0;
 for ( const sahakani of NASA ) {
   const teru = Teru(sahakani);
-  const psaz = kf2PontanSubon(sahakani, teru, () => FUNDO);
-  const bando = Math.min(PONTKORPADIKECO, sahakani / 0o4);
+  const psaz = kf2C2kanuKozu(sahakani, teru, () => FUNDO);
+  const bando = Math.min(C2KANUKORPADIKECO, sahakani / 0o4);
   const hajeqani: string[] = [];
 
   for ( const t of KMARAJ ) {
@@ -48,7 +48,7 @@ for ( const sahakani of NASA ) {
     if ( Math.abs(psaz(t) - psaz(0o1 - t)) > 0o10 ** -0o7 ) { hajeqani.push("ſɭᴜc̗ ɭʃɜ ɔı ｡ j͐ʃэ ɭ(ᴜ ʌ ſןɔ ʌ ſɭɹ ſȷɔ"); break; }
 
   const tolero = 0.02;
-  const ca1ara = pontaFinaOrdo(sahakani, teru(0o0) - FUNDO);
+  const ca1ara = c2kanuFinaOrdo(sahakani, teru(0o0) - FUNDO);
   let arkaStarto = 0o0, arkatlakak = 0o1;
   for ( const t of KMARAJ ) {
     if ( Math.abs(kofJe(teru, psaz, t) - bando) > tolero ) continue;
@@ -89,11 +89,11 @@ for ( const sahakani of NASA ) {
         if ( !s2l2me(raqa[i]) ) { n2kValidaj = false; break; }
     }
     if ( !n2kValidaj ) hajeqani.push("}ʃɹƽ ʌ ſ̀ȷɜᴜ̩ ſɭɹ j͑ʃᴜꞇ");
-    if ( Math.abs(bbox.min.y - ( FUNDO - PONTTERAPROFUNDECO )) > 0.05 )
+    if ( Math.abs(bbox.min.y - ( FUNDO - C2KANUTERAPROFUNDECO )) > 0.05 )
       hajeqani.push("ɭl̀ᴜȝ ſןᴜ ɭʃɔ ʌ ſןɔ ʌ ſɭɜ ſɭ,w");
     if ( Math.abs(bbox.max.y - ( teru(0o1/0o2) + 0o1/0o200 )) > 0.05 )
       hajeqani.push("ſןͷ̗ɜ j͑ʃƨɔȝ ʌ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ");
-    const tutaSahakani = sahakani + PONTK6H6AKMAERPONO * 0o2;
+    const tutaSahakani = sahakani + C2KANUK6H6AKMAERPONO * 0o2;
     if ( Math.abs(( bbox.max.x - bbox.min.x ) - tutaSahakani) > 0.05
       && Math.abs(( bbox.max.z - bbox.min.z ) - tutaSahakani) > 0.05 ) hajeqani.push("ſɭэ }ʃᴜ ʌ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ");
   }

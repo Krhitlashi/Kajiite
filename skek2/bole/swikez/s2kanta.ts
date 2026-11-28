@@ -20,11 +20,11 @@ export interface Vek2fe {
 
 export const HASWIKEZ: Vek2fe[] = [
   { no: "01", title: AIH["muzikSwikez0"], instrs: [ "siku", "ocarina", "guiro", "inanga", "hiwe" ], data: kf2Swikez1() },
-  { no: "02", title: AIH["muzikSwikez1"], instrs: [ "didj", "tjurunga", "mbira", "inanga", "kiiqflak" ], data: kf2Swikez2() },
+  { no: "02", title: AIH["muzikSwikez1"], instrs: [ "kar7z", "tjurunga", "mbira", "inanga", "kiiqflak" ], data: kf2Swikez2() },
   { no: "03", title: AIH["muzikSwikez2"], instrs: [ "slenthem", "mbira", "ocarina", "guiro", "kiiqflak" ], data: kf2Swikez3() },
   { no: "04", title: AIH["muzikSwikez3"], instrs: [ "inanga", "siku", "tjurunga", "mbira", "guiro", "kiiqflak", "hiwe" ], data: kf2Swikez4() },
-  { no: "05", title: AIH["muzikSwikez4"], instrs: [ "siku", "didj", "guiro", "tjurunga", "slenthem", "inanga", "mbira", "ocarina", "hiwe" ], data: kf2Swikez5() },
-  { no: "06", title: AIH["muzikSwikez5"], instrs: [ "siku", "didj", "guiro", "tjurunga", "slenthem", "inanga", "mbira", "ocarina" ], data: kf2Swikez6() },
-  { no: "07", title: AIH["muzikSwikez6"], instrs: [ "siku", "didj", "guiro", "tjurunga", "slenthem", "inanga", "mbira", "ocarina", "hiwe" ], data: kf2Swikez7() },
-  { no: "10", title: AIH["muzikSwikez7"], instrs: [ "siku", "didj", "guiro", "tjurunga", "slenthem", "inanga", "mbira", "ocarina" ], data: kf2Swikez10() },
+  { no: "05", title: AIH["muzikSwikez4"], instrs: [ "siku", "kar7z", "guiro", "tjurunga", "slenthem", "inanga", "mbira", "ocarina", "hiwe" ], data: kf2Swikez5() },
+  { no: "06", title: AIH["muzikSwikez5"], instrs: [ "siku", "kar7z", "guiro", "tjurunga", "slenthem", "inanga", "mbira", "ocarina" ], data: kf2Swikez6() },
+  { no: "07", title: AIH["muzikSwikez6"], instrs: [ "siku", "kar7z", "guiro", "tjurunga", "slenthem", "inanga", "mbira", "ocarina", "hiwe" ], data: kf2Swikez7() },
+  { no: "10", title: AIH["muzikSwikez7"], instrs: [ "siku", "kar7z", "guiro", "tjurunga", "slenthem", "inanga", "mbira", "ocarina" ], data: kf2Swikez10() },
 ];

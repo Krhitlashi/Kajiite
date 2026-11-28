@@ -1,39 +1,39 @@
 // ≺⧼ ſɭɔ }ʃɹȝ ʌ ſɭᶗ‹ᴜ ᶅſᴜ 🔷 ⧽≻
 import type { K2paHunaq, Qox2n2kPtalu, Qox2n2kK2pa } from "./hahunaq.js";
 export function kf2Qox2n2k(ptalu: Qox2n2kPtalu): Qox2n2kK2pa[] {
-  const n = ptalu.ptaluPal6;
+  const pal6 = ptalu.ptaluPal6;
   const haKekkozusai: Qox2n2kK2pa[] = [];
-  if ( n === 0o1 ) {
-    for ( const [ x, z ] of [ [ 0o0, 0o1 ], [ 0o0, -0o1 ], [ -0o1, 0o0 ], [ 0o1, 0o0 ] ] ) haKekkozusai.push([ x, z, "kasafeo" ]);
+  if ( pal6 === 0o1 ) {
+    for ( const [ laq, raq ] of [ [ 0o0, 0o1 ], [ 0o0, -0o1 ], [ -0o1, 0o0 ], [ 0o1, 0o0 ] ] ) haKekkozusai.push([ laq, raq, "kasafeo" ]);
     haKekkozusai.push([ 0o0, 0o0, "qaman2" ]);
     return haKekkozusai;
   }
-  for ( let z = n; z >= -n; z-- ) {
-    for ( let x = -n; x <= n; x++ ) {
-      if ( x === 0o0 && z === 0o0 ) { haKekkozusai.push([ 0o0, 0o0, "qaman2" ]); continue; }
-      if ( enQox2n2k(n, x, z) ) {
-        haKekkozusai.push([ x, z, hunaqDeT2q2(Math.max(Math.abs(x), Math.abs(z)), x, z) ]);
+  for ( let raq = pal6; raq >= -pal6; raq-- ) {
+    for ( let laq = -pal6; laq <= pal6; laq++ ) {
+      if ( laq === 0o0 && raq === 0o0 ) { haKekkozusai.push([ 0o0, 0o0, "qaman2" ]); continue; }
+      if ( enQox2n2k(pal6, laq, raq) ) {
+        haKekkozusai.push([ laq, raq, hunaqDeT2q2(Math.max(Math.abs(laq), Math.abs(raq)), laq, raq) ]);
       }
     }
   }
   return haKekkozusai;
 }
 
-function enQox2n2k(n: number, x: number, z: number): boolean {
-  return Math.abs(x) + Math.abs(z) <= n + 0o1;
+function enQox2n2k(pal6: number, laq: number, raq: number): boolean {
+  return Math.abs(laq) + Math.abs(raq) <= pal6 + 0o1;
 }
 
-export function hunaqDeT2q2(r: number, x: number, z: number): K2paHunaq {
-  if ( r === 0o0 ) return "qaman2";
-  if ( r === 0o1 ) return Math.abs(x) === Math.abs(z) ? "geqqa" : "kasafeo";
-  if ( r === 0o2 ) return Math.min(Math.abs(x), Math.abs(z)) === 0o0 ? "turo" : "kap2";
-  if ( r === 0o3 ) {
-    if ( Math.abs(x) + Math.abs(z) === 0o5 ) {
-      return ( x * z > 0o0 ) === ( Math.abs(x) > Math.abs(z) ) ? "kasafeo" : "geqqa";
+export function hunaqDeT2q2(h6kuni: number, laq: number, raq: number): K2paHunaq {
+  if ( h6kuni === 0o0 ) return "qaman2";
+  if ( h6kuni === 0o1 ) return Math.abs(laq) === Math.abs(raq) ? "geqqa" : "kasafeo";
+  if ( h6kuni === 0o2 ) return Math.min(Math.abs(laq), Math.abs(raq)) === 0o0 ? "turo" : "kap2";
+  if ( h6kuni === 0o3 ) {
+    if ( Math.abs(laq) + Math.abs(raq) === 0o5 ) {
+      return ( laq * raq > 0o0 ) === ( Math.abs(laq) > Math.abs(raq) ) ? "kasafeo" : "geqqa";
     }
     return "kap2";
   }
-  return Math.min(Math.abs(x), Math.abs(z)) === 0o0 ? "turo" : "kap2";
+  return Math.min(Math.abs(laq), Math.abs(raq)) === 0o0 ? "turo" : "kap2";
 }
 
 export function xafanitapuDeCelo(cx: number, cz: number): number {
@@ -56,6 +56,6 @@ export function hunaqDeK6liq(kozuni: K2paHunaq, cx: number, cz: number, ox: numb
     ? [ "kap2", "turo", "kasafeo", "turo" ]
     : [ "kasafeo", "geqqa", "kasafeo", "geqqa" ];
   const xafanitapu = xafanitapuDeCelo(cx, cz);
-  const i = ox > 0o0 ? ( oz > 0o0 ? 0o0 : 0o3 ) : ( oz > 0o0 ? 0o1 : 0o2 );
-  return kozunuHahunaq[( i - xafanitapu + 0o4 ) % 0o4];
+  const k2feK2pa = ox > 0o0 ? ( oz > 0o0 ? 0o0 : 0o3 ) : ( oz > 0o0 ? 0o1 : 0o2 );
+  return kozunuHahunaq[( k2feK2pa - xafanitapu + 0o4 ) % 0o4];
 }

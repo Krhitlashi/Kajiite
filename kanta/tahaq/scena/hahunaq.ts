@@ -29,8 +29,8 @@ export interface ScenaKanta {
   suna: THREE.DirectionalLight;
   sunaSprajto: THREE.Sprite;
   k2reiSupknu: ( t: number ) => void;
-  k2reiVet6liman: ( v: Vet6lima ) => void;
-  tlak2Vet6liman: ( t: number ) => void;
-  tlak2Ombron: ( x: number, z: number ) => boolean;
+  k2reiVet6lima: ( v: Vet6lima ) => void;
+  tlak2Q21o: ( t: number ) => void;
+  tlak2Hunanu: ( x: number, z: number ) => boolean;
   maksimumaRatio: number;
 }

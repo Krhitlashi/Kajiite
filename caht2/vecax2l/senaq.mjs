@@ -10421,7 +10421,7 @@ function qacepu01(v) {
 }
 new Color(11059368), new Color(11581608), new Color(4743248), new Color(12634296), new Color(7901312), new Color(10004632);
 new Color().setRGB(36 / 64, 40 / 64, 38 / 64);
-function mut6qWeh2En(natakatomasai, h, x, z, haga, vem2Fn) {
+function mut6qWeh2(natakatomasai, h, x, z, haga, vem2Fn) {
 	const P = T6LIMAHAWEH2;
 	const xet7 = 2 * xetoh2D(x / 45, z / 45) - 1;
 	const xet72 = 2 * xetoh2D(x / 11, z / 11) - 1;
@@ -11907,7 +11907,7 @@ const skakefani = {
 		"b6tem2Subskribo": "ſɭᶗ‹ɔ ʌ j͑ʃ'ɔ ſןᴜȝ ⟅",
 		"b6tem2Satalo": "j͑ʃ'ɔ ſןᴜȝ ʌ ꞁȷ̀ɔ j͑ʃᴜ ɭʃᴜͷ̗ ſɭᴜͷ̗ ⟅",
 		"b6tem2Nebulo": "j͐ʃᴜɔ˞ ʌ j͐ʃɜ ɭʃᴜ ʌ ⺓ ʌ ŋᷠᴜ ֭ſɭᴜ ⟅",
-		"kompasoNordo": "j͐ʃᴜȝ",
+		"cac2w2qNordo": "j͐ʃᴜȝ",
 		"kamaOrbito": "֭ſɭɹ j͑ʃɔ",
 		"catlaqTreni": "ʃэ ɭʃɔȝ",
 		"kamaPromeno": "ſɭᴜ ɭʃᴜ",
@@ -11922,7 +11922,7 @@ const skakefani = {
 		"catlaqBal2": "M",
 		"kamaEliri": "j͑ʃwc̗ ɭʃᴜ",
 		"catlaqEliri": "Esc",
-		"kamaSpajroj": "j͑ʃ'ɔ ſȷᴜͷ̗ ʌ ſᶘᴜ j͐ʃɹ",
+		"kamaSpajro": "j͑ʃ'ɔ ſȷᴜͷ̗ ʌ ſᶘᴜ j͐ʃɹ",
 		"catlaqKlako": "ſןɔ",
 		"kamaKanuo": "j͑ʃ'ɔ ſɭᴜ ɭl̀ɹ",
 		"agoGusti": "ſ͔ɭɔȝ",
@@ -12003,7 +12003,7 @@ const skakefani = {
 		"ksakat2xaInqoxa": "ſןᴜȝ ｡ ŋᷠɜⅎᶗ‹ ｡ ɭ(ᴜͷ̗ ⟅",
 		"ariaInqoxaCatsiina": "ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ",
 		"ariaPukxeiCatsiina": "}ʃɔƣ̋ ꞁȷ̀ᴜ ſ̀ȷɔ",
-		"cax2lPaqj": "ſןᴜȝ",
+		"cax2lPaq": "ſןᴜȝ",
 		"cax2lMangxajxoj": "ŋᷠɜⅎᶗ‹",
 		"cax2lHapudal": "ɭ(ᴜͷ̗",
 		"hatePaga": "ſןᴜ ſ͔ɭᴜ",
@@ -12055,8 +12055,8 @@ const skakefani = {
 		"soqteWeh2Cyan": "ꞁȷ̀ꞇ j͑ʃɔⅎᶗ‹",
 		"cax2lHararo": "ſᶘᴜȝ",
 		"tsaqQaroxema": "ſᶘᴜȝ ʌ j͑ʃп́ɔ ֭ſɭᴜ ı],ɔ",
-		"tsaqPsazai": "ſɟɹ }ʃᴜ ſᶘᴜȝ",
-		"tsaqSahakani": "j͑ʃᴜʞ",
+		"c2na1aq": "ſɟɹ }ʃᴜ ſᶘᴜȝ",
+		"saf": "j͑ʃᴜʞ",
 		"harWeh2Qaroxema": "ſᶘᴜȝ ʌ j͑ʃп́ɔ ᶅſɔ ֭ſɭɹ",
 		"harWeh2Bruna": "ſ̀ȷwɔ˞",
 		"harWeh2Hunasai": "֭ſɭw }ʃᴜ j͑ʃᴜꞇ",
@@ -12116,7 +12116,7 @@ const skakefani = {
 		"b6tem2Subskribo": "Ŝargado.",
 		"b6tem2Satalo": "Vepaqdo de satalaĵoj.",
 		"b6tem2Nebulo": "Nebulo fluas tra la valo.",
-		"kompasoNordo": "N",
+		"cac2w2qNordo": "N",
 		"kamaOrbito": "Orbito",
 		"catlaqTreni": "Treni",
 		"kamaPromeno": "Promeni",
@@ -12218,8 +12218,8 @@ const skakefani = {
 		"soqteWeh2Cyan": "Cejana",
 		"cax2lHararo": "Hararo",
 		"tsaqQaroxema": "Harstiloj",
-		"tsaqPsazai": "C2na",
-		"tsaqSahakani": "Sahakani",
+		"c2na1aq": "C2na",
+		"saf": "Sahakani",
 		"harWeh2Qaroxema": "Har-haweh2",
 		"harWeh2Bruna": "Bruna",
 		"harWeh2Hunasai": "Hunasai",
@@ -12271,7 +12271,7 @@ const skakefani = {
 		"b6tem2Subskribo": "Loading.",
 		"b6tem2Satalo": "Constructing satals.",
 		"b6tem2Nebulo": "Mist flows through the valley.",
-		"kompasoNordo": "N",
+		"cac2w2qNordo": "N",
 		"kamaOrbito": "Orbit",
 		"catlaqTreni": "Drag",
 		"kamaPromeno": "Walk",
@@ -12286,7 +12286,7 @@ const skakefani = {
 		"catlaqBal2": "M",
 		"kamaEliri": "Exit",
 		"catlaqEliri": "Esc",
-		"kamaSpajroj": "Read notes",
+		"kamaSpajro": "Read notes",
 		"catlaqKlako": "Click",
 		"kamaKanuo": "Steer",
 		"agoGusti": "Eat",
@@ -12321,7 +12321,7 @@ const skakefani = {
 		"ksakat2xaInqoxa": "Buildings, Food, Species",
 		"ariaInqoxaCatsiina": "Information",
 		"ariaPukxeiCatsiina": "Close",
-		"cax2lPaqj": "Buildings",
+		"cax2lPaq": "Buildings",
 		"cax2lMangxajxoj": "Food",
 		"cax2lHapudal": "Species",
 		"hatePaga": "Animal",
@@ -12373,8 +12373,8 @@ const skakefani = {
 		"soqteWeh2Cyan": "Cyan",
 		"cax2lHararo": "Hair",
 		"tsaqQaroxema": "Hair styles",
-		"tsaqPsazai": "Short",
-		"tsaqSahakani": "Long",
+		"c2na1aq": "Short",
+		"saf": "Long",
 		"harWeh2Qaroxema": "Hair colors",
 		"harWeh2Bruna": "Brown",
 		"harWeh2Hunasai": "Black",
@@ -12426,7 +12426,7 @@ const skakefani = {
 		"b6tem2Subskribo": "建設中。",
 		"b6tem2Satalo": "サタルを建設中。",
 		"b6tem2Nebulo": "霧が谷を流れる。",
-		"kompasoNordo": "北",
+		"cac2w2qNordo": "北",
 		"kamaOrbito": "周回",
 		"catlaqTreni": "ドラッグ",
 		"kamaPromeno": "歩く",
@@ -12441,7 +12441,7 @@ const skakefani = {
 		"catlaqBal2": "M",
 		"kamaEliri": "出る",
 		"catlaqEliri": "Esc",
-		"kamaSpajroj": "尖塔のノートを読む",
+		"kamaSpajro": "尖塔のノートを読む",
 		"catlaqKlako": "クリック",
 		"kamaKanuo": "操縦",
 		"agoGusti": "味見",
@@ -12482,7 +12482,7 @@ const skakefani = {
 		"ksakat2xaInqoxa": "建物、食べ物、種族",
 		"ariaInqoxaCatsiina": "情報を開く",
 		"ariaPukxeiCatsiina": "閉じる",
-		"cax2lPaqj": "建物",
+		"cax2lPaq": "建物",
 		"cax2lMangxajxoj": "食べ物",
 		"cax2lHapudal": "種族",
 		"hatePaga": "動物",
@@ -12534,8 +12534,8 @@ const skakefani = {
 		"soqteWeh2Cyan": "シアン",
 		"cax2lHararo": "髪",
 		"tsaqQaroxema": "髪型",
-		"tsaqPsazai": "ショート",
-		"tsaqSahakani": "ロング",
+		"c2na1aq": "ショート",
+		"saf": "ロング",
 		"harWeh2Qaroxema": "髪の色",
 		"harWeh2Bruna": "茶色",
 		"harWeh2Hunasai": "黒",
@@ -12587,7 +12587,7 @@ const skakefani = {
 		"b6tem2Subskribo": "កំពុងសាងសង់។",
 		"b6tem2Satalo": "ហ្សីហ្គូរ៉ាត់កំពុងឡើង។",
 		"b6tem2Nebulo": "អ័ព្ទហូរកាត់ជ្រលង។",
-		"kompasoNordo": "ជ",
+		"cac2w2qNordo": "ជ",
 		"kamaOrbito": "ទស្សនា",
 		"catlaqTreni": "អូស",
 		"kamaPromeno": "ដើរ",
@@ -12602,7 +12602,7 @@ const skakefani = {
 		"catlaqBal2": "M",
 		"kamaEliri": "ចេញ",
 		"catlaqEliri": "Esc",
-		"kamaSpajroj": "អានកំណត់ត្រានៅប៉ម",
+		"kamaSpajro": "អានកំណត់ត្រានៅប៉ម",
 		"catlaqKlako": "ចុច",
 		"kamaKanuo": "បញ្ជា",
 		"agoGusti": "ភ្លក់",
@@ -12643,7 +12643,7 @@ const skakefani = {
 		"ksakat2xaInqoxa": "អាគារ, អាហារ, ប្រភេទ",
 		"ariaInqoxaCatsiina": "បើកព័ត៌មាន",
 		"ariaPukxeiCatsiina": "បិទ",
-		"cax2lPaqj": "អាគារ",
+		"cax2lPaq": "អាគារ",
 		"cax2lMangxajxoj": "អាហារ",
 		"cax2lHapudal": "ប្រភេទ",
 		"hatePaga": "សត្វ",
@@ -12695,8 +12695,8 @@ const skakefani = {
 		"soqteWeh2Cyan": "ពណ៌ស៊ីអាន",
 		"cax2lHararo": "សក់",
 		"tsaqQaroxema": "ម៉ូដសក់",
-		"tsaqPsazai": "ខ្លី",
-		"tsaqSahakani": "វែង",
+		"c2na1aq": "ខ្លី",
+		"saf": "វែង",
 		"harWeh2Qaroxema": "ពណ៌សក់",
 		"harWeh2Bruna": "ត្នោត",
 		"harWeh2Hunasai": "ខ្មៅ",
@@ -13326,9 +13326,9 @@ function kf2Qox2n2kB6vakantan(ptalu, hateru, tlunakHak6liq) {
 	const n = ptalu.ptaluPal6;
 	const haKekkozusai = kf2Qox2n2k(ptalu);
 	k2reiHatik(haKekkozusai, hateru);
-	const paqj = [];
+	const paq = [];
 	const tlunakani = (x, z, rot, hunaq, c2w2q, kuk, nek2resai = false, c2k = false) => {
-		paqj.push({
+		paq.push({
 			x,
 			z,
 			rot,
@@ -13381,7 +13381,7 @@ function kf2Qox2n2kB6vakantan(ptalu, hateru, tlunakHak6liq) {
 			}
 		} else tlunakani(cx, cz, 0, hunaq, "sost2", false);
 	}
-	if (ptalu.k6liqPal6 === "vakox2qita") for (const k of paqj) {
+	if (ptalu.k6liqPal6 === "vakox2qita") for (const k of paq) {
 		if (k.kuk || k.nek2resai || k.x === 0 && k.z === 0) continue;
 		if (Math.abs(k.x) > Math.abs(k.z)) k.rot = k.x > 0 ? -Math.PI / 2 : Math.PI / 2;
 		else k.rot = k.z > 0 ? Math.PI : 0;
@@ -13482,8 +13482,8 @@ function kf2Qox2n2kB6vakantan(ptalu, hateru, tlunakHak6liq) {
 		const ekst = NSekstentoj.get(t2q2X);
 		if (ekst) ekst[0] = Math.min(ekst[0], -88);
 	}
-	for (let i = 0; i < paqj.length; i++) {
-		const s = paqj[i];
+	for (let i = 0; i < paq.length; i++) {
+		const s = paq[i];
 		if (s.nek2resai && !s.c2k) continue;
 		if (s.x === 0 && s.z === 0) continue;
 		const rot = s.rot || 0;
@@ -13539,7 +13539,7 @@ function kf2Qox2n2kB6vakantan(ptalu, hateru, tlunakHak6liq) {
 		kaqK6h6,
 		ka5asexazZ,
 		kukc2qLaq,
-		paqj,
+		paq,
 		hak6h6,
 		hatohtanu,
 		spurXoj: RETOX,
@@ -14243,7 +14243,7 @@ function lasSef4() {
 	for (let i = 0; i < px.length; i++) {
 		const c = i % SX;
 		const d = c > 0 && c < 192 && i >= SX && i < px.length - SX ? Math.hypot(hh[i + 1] - hh[i - 1], hh[i + SX] - hh[i - SX]) / 8 : 0;
-		mut6qWeh2En(kol, hh[i], px[i], pz[i], d, tsasaVem2Tsiike);
+		mut6qWeh2(kol, hh[i], px[i], pz[i], d, tsasaVem2Tsiike);
 		s += kol.r;
 	}
 	return s;

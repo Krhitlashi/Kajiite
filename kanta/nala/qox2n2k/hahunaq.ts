@@ -50,7 +50,7 @@ export interface Qox2n2kB6vakanta {
   kaqK6h6: number;
   ka5asexazZ: number;
   kukc2qLaq: number;
-  paqj: Qox2n2kKekkozusai[];
+  paq: Qox2n2kKekkozusai[];
   hak6h6: Qox2n2kKas2kantaS2nasce[];
   hatohtanu: Qox2n2kC2k[];
   spurXoj: number[];

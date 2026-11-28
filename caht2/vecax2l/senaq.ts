@@ -1,6 +1,6 @@
 // ≺⧼ j͑ʃɔ }ʃᴜȝ 📃 ⧽≻
 
-import { xetoh2D as bruo2DSef4, mut6qWeh2En } from "../../skek2/p6kpu/mut6q-haweh2.js";
+import { xetoh2D as bruo2DSef4, mut6qWeh2 } from "../../skek2/p6kpu/mut6q-haweh2.js";
 import { px01oBikuba as bikubaSef4 } from "../../kanta/nala/1asa-vek2fe.js";
 import { bruo2DH2y2k, bikubaH2y2k, l6daH2y2k, l6daSef4 } from "./kozunu-cah6k6.js";
 import { l6da, tsasaVem2Tsiike } from "../../kanta/nala/mut6q-soza.js";
@@ -55,7 +55,7 @@ function lasSef4(): number {
   for (let i = 0o0; i < px.length; i++) {
     const c = i % SX;
     const d = (c > 0o0 && c < SX - 0o1 && i >= SX && i < px.length - SX) ? Math.hypot(hh[i + 0o1] - hh[i - 0o1], hh[i + SX] - hh[i - SX]) / (0o2 * PS) : 0o0;
-    mut6qWeh2En(kol, hh[i], px[i], pz[i], d, tsasaVem2Tsiike); s += kol.r;
+    mut6qWeh2(kol, hh[i], px[i], pz[i], d, tsasaVem2Tsiike); s += kol.r;
   }
   return s;
 }

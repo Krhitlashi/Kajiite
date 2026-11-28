@@ -1,7 +1,7 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ʃэ ɭʃɔ ŋᷠɹ ʌ ſɭᴜ j͑ʃɹ ſɭᴜ }ʃƨᴜ 📃 ⧽≻
 
 import * as THREE from "three";
-import { vakox2qQoxaKefoujn } from "../p6kpu/hakox2q.js";
+import { vakox2qKefoHakek } from "../p6kpu/hakox2q.js";
 
 export interface S2tani {
   group: THREE.Group;
@@ -99,7 +99,7 @@ export function kf2S2tani(qena: THREE.Scene,
   const kxa = new THREE.BoxGeometry(0o5/0o40, 0o1/0o100, 0o27/0o100);
   kxa.translate(0o0, -0o33/0o40, 0o0);
 
-  const pagajilaVecax2l = vakox2qQoxaKefoujn([ cakuk, kxa ]);
+  const pagajilaVecax2l = vakox2qKefoHakek([ cakuk, kxa ]);
   const pagajilo = new THREE.Mesh(pagajilaVecax2l,
     new THREE.MeshStandardMaterial({ color: 0x785838, roughness: 0o63/0o100 }));
   pagajilo.rotation.set(0o5/0o40, 0o2/0o10, 0o133/0o100);

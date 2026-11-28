@@ -5,13 +5,13 @@ import { surGrid, K6H6AEKSTERAP2SOMANI, K6H6AKMARL6DA,
   K6H6ATERAKLINO, K6H6ATRUAP2SOMANI, k6h6SefiniP2somani } from "./havecax2l.js";
 
 export function k6h6Teru( x: number, z: number, sefini: number,
-  heightFn: ( x: number, z: number ) => number
+  l6daSukf2q: ( x: number, z: number ) => number
 ): number {
   const p2somani = k6h6SefiniP2somani( sefini );
-  let maks = heightFn(x, z);
+  let maks = l6daSukf2q(x, z);
   for ( let i = 0o0; i < 0o10; i++ ) {
     const ang = i * Math.PI / 0o4;
-    maks = Math.max(maks, heightFn(x + Math.cos(ang) * p2somani, z + Math.sin(ang) * p2somani));
+    maks = Math.max(maks, l6daSukf2q(x + Math.cos(ang) * p2somani, z + Math.sin(ang) * p2somani));
   }
   return maks + K6H6AKMARL6DA;
 }
@@ -21,11 +21,11 @@ export function k6h6TeruDeVeb6kek(
   z: number,
   hac2w2q: readonly [ number, number ][],
   ka5ik: number,
-  heightFn: ( x: number, z: number ) => number
+  l6daSukf2q: ( x: number, z: number ) => number
 ): { hateru: number; m2m2: number } {
-  let maks = heightFn( x, z ), m2m2 = maks;
+  let maks = l6daSukf2q( x, z ), m2m2 = maks;
   const konsideru = ( px: number, pz: number, r: number ): void => {
-    const h = heightFn( px, pz );
+    const h = l6daSukf2q( px, pz );
     if ( h - K6H6ATERAKLINO * r > maks ) maks = h - K6H6ATERAKLINO * r;
     if ( h < m2m2 ) m2m2 = h;
   };
@@ -120,7 +120,7 @@ export function tap2L6daJe(vem2: Tap2Vem2, tafkaq: number,
 
 export function tamc2kBrakHal6da(x: number, z: number,
   hac2w2q: readonly [ number, number ][], hap2somani: readonly number[],
-  heightFn: ( x: number, z: number ) => number
+  l6daSukf2q: ( x: number, z: number ) => number
 ): number[] {
   const rez: number[] = [];
   for ( let b = 0o0; b < hac2w2q.length; b++ ) {
@@ -135,7 +135,7 @@ export function tamc2kBrakHal6da(x: number, z: number,
       const r = K6H6ATRUAP2SOMANI + m6na;
       for ( const vek2fe of [ -0o1, 0o0, 0o1 ] ) {
         maks = Math.max(maks,
-          heightFn(x + ux * r + nx * vek2fe * p2somani, z + uz * r + nz * vek2fe * p2somani));
+          l6daSukf2q(x + ux * r + nx * vek2fe * p2somani, z + uz * r + nz * vek2fe * p2somani));
       }
     }
     rez.push(Number.isFinite(maks) ? surGrid(maks) : NaN);
@@ -143,7 +143,7 @@ export function tamc2kBrakHal6da(x: number, z: number,
   return rez;
 }
 
-export function kf2Tap2Vem2n(
+export function kf2Tap2Vem2(
   hac2w2q: readonly [ number, number ][], hap2somani: readonly number[],
   hal6da: readonly number[], fallback: number
 ): Tap2Vem2 {
@@ -168,7 +168,7 @@ export function kf2Tap2Vem2n(
   };
 }
 
-export function kf2SegmentQoxaKefoun(w: number, l: number,
+export function kf2Sakp6scasaiQoxaKefo(w: number, l: number,
   hateru: readonly [ number, number, number, number ],
   hapsaz: readonly [ number, number, number, number ],
   ofsetoX: number = 0o0): THREE.BufferGeometry {

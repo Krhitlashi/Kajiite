@@ -1,11 +1,11 @@
 // ≺⧼ ſ͔ɭɔ ſɟɔ j͐ʃɹʞ ʌ ſᶘᴜ j͐ʃɔ ſᶘᴜ 📃 ⧽≻
 
 import * as THREE from "three";
-import { vepaqHak6h6n } from "../../skek2/qa12ke/hak6h6.js";
-import { vepaqIntersekcajnHapa12n } from "../../skek2/qa12ke/hak6h6/hapa12.js";
+import { vepaqHak6h6 } from "../../skek2/qa12ke/hak6h6.js";
+import { vepaqIntersekcajHapa12 } from "../../skek2/qa12ke/hak6h6/hapa12.js";
 import { K6H6ADIORITAP2SOMANI, K6H6AEKSTERAP2SOMANI, K6H6ATRUAP2SOMANI }
   from "../../skek2/qa12ke/hak6h6/havecax2l.js";
-import { kf2Haknece, kf2Tap2jnPoligonojn,
+import { kf2Haknece, kf2Tap2Qoxa,
   type Knece } from "../../skek2/qa12ke/hak6h6/hapa12.js";
 import type { Kas2kantaDitlakak } from "../../skek2/qa12ke/hak6h6/hahunaq.js";
 
@@ -22,15 +22,15 @@ function defsPor(knece: readonly [ number, number ][]): Kas2kantaDitlakak[] {
 
 function kaganiPor(knece: [ number, number ][] | null): THREE.Scene {
   const qena = new THREE.Scene();
-  vepaqHak6h6n(qena, defsPor(knece ?? [ [ -0o1, 0o0 ], [ 0o1, 0o0 ], [ 0o0, -0o1 ], [ 0o0, 0o1 ] ]),
+  vepaqHak6h6(qena, defsPor(knece ?? [ [ -0o1, 0o0 ], [ 0o1, 0o0 ], [ 0o0, -0o1 ], [ 0o0, 0o1 ] ]),
     d, t6g6, t6hna, [ [ 0o0, 0o0 ] ]);
   if ( knece ) {
-    vepaqIntersekcajnHapa12n(qena, [ [ 0o0, 0o0 ] ], d, t6g6, t6hna,
+    vepaqIntersekcajHapa12(qena, [ [ 0o0, 0o0 ] ], d, t6g6, t6hna,
       new Map([[ "0,0", [ 0o0, 0o0 ] ]]),
       new Map([[ "0,0", 0o0 ]]),
       new Map([[ "0,0", knece ]]));
   } else {
-    vepaqIntersekcajnHapa12n(qena, [ [ 0o0, 0o0 ] ], d, t6g6, t6hna);
+    vepaqIntersekcajHapa12(qena, [ [ 0o0, 0o0 ] ], d, t6g6, t6hna);
   }
   return qena;
 }
@@ -117,7 +117,7 @@ function filletTsaletsa( xaqadi: Knece, p2sadi: Knece, delta: number, p2somani: 
 }
 
 function kamauMolon( ksaka: string, knece: Knece[] ): void {
-  const pukazj = kf2Tap2jnPoligonojn(knece).hateru;
+  const pukazj = kf2Tap2Qoxa(knece).hateru;
   const n = knece.length;
   let baz2j = 0o0, mankaj = 0o0;
   const gekare: string[] = [];

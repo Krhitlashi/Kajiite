@@ -3,8 +3,8 @@
 export interface Kas2kantaDitlakak {
   pts: [ number, number ][];
   w: number;
-  heightFn?: ( x: number, z: number ) => number;
-  mut6qFn?: ( x: number, z: number ) => number;
+  l6daSukf2q?: ( x: number, z: number ) => number;
+  mut6qSukf2q?: ( x: number, z: number ) => number;
   capat6?: boolean;
 
   xaha?: boolean;
@@ -13,8 +13,8 @@ export interface Kas2kantaDitlakak {
 
 export interface Kas2kantaHasukf2qani {
 
-  tsasaFn?: ( x: number, z: number ) => number;
-  mut6qFn?: ( x: number, z: number ) => number;
+  tsasaSukf2q?: ( x: number, z: number ) => number;
+  mut6qSukf2q?: ( x: number, z: number ) => number;
 
   tamc2kHac2w2q?: Map<string, [ number, number ][]>;
 

@@ -2,14 +2,14 @@
 
 import { tikHak6h6, tikHaqakaj2 } from "../../kanta/mut6q-havop2/3ohk2ni52sai.js";
 import { l6da, tsasaVem2 } from "../../kanta/nala/mut6q-soza.js";
-import { troviK6h6RetajnHaveb6kekn } from "../../skek2/qa12ke/k6h6-caxlefkakai.js";
-import { gluiK6h6tlakakn } from "../../skek2/qa12ke/hak6h6/scac6.js";
-import { kf2K6h6L6dan } from "../../skek2/qa12ke/hak6h6/l6da.js";
+import { t2bakanoK6h6Veb6kek } from "../../skek2/qa12ke/k6h6-caxlefkakai.js";
+import { scac6K6h6Tlakak } from "../../skek2/qa12ke/hak6h6/scac6.js";
+import { kf2Veb6kekK6h6L6da } from "../../skek2/qa12ke/hak6h6/l6da.js";
 import { kf2NivelanS2qena } from "../../skek2/qa12ke/hak6h6/havem2.js";
 import { K6H6AEKSTERAP2SOMANI,
   K6H6ATRUAP2SOMANI, surGrid, k6h6SefiniP2somani } from "../../skek2/qa12ke/hak6h6/havecax2l.js";
 import { k6h6TeruDeVeb6kek } from "../../skek2/qa12ke/hak6h6/haqoxa.js";
-import { havasAkvanTrunkon, kf2PontanAkvanTeston,
+import { s2l2me1asaSakp6scasai, kf2C2kanu1asaS2l2me,
   vepaqPontanS2qena } from "../../skek2/qa12ke/hak6h6/c2kanu-s2qena.js";
 import { tsasatlakak, tsekeVeraTsasa, k6h6Teru, n2kJe as n2kJeBaza } from "./p6kpu.js";
 import type { K6h6N2k } from "../../skek2/qa12ke/k6h6-caxlefkakai/hahunaq.js";
@@ -29,14 +29,14 @@ const hat6lima = HAQAKAJ2.map(d => {
   return [ d.x + Math.sin(r) * ( d.jufu / 0o2 ),
     d.z + Math.cos(r) * ( d.jufu / 0o2 ) ] as K6h6N2k;
 });
-const ne3ak2 = troviK6h6RetajnHaveb6kekn(hacaxlefkakai, HAQAKAJ2);
+const ne3ak2 = t2bakanoK6h6Veb6kek(hacaxlefkakai, HAQAKAJ2);
 const hakxawa: K6h6N2k[] = ne3ak2.map(k => [ k.x, k.z ] as K6h6N2k);
-const hascac6 = HAKAS2KANTA.map((v, i) => gluiK6h6tlakakn(v.n2k, hakxawa,
+const hascac6 = HAKAS2KANTA.map((v, i) => scac6K6h6Tlakak(v.n2k, hakxawa,
   hat6lima.map(p => ( { x: p[0o0], z: p[0o1] } )),
   HAKAS2KANTA.filter(( _, j) => j !== i).map(o => o.n2k)));
-const haveb6kek = troviK6h6RetajnHaveb6kekn(
+const haveb6kek = t2bakanoK6h6Veb6kek(
   HAKAS2KANTA.map((v, i) => ( { n2k: hascac6[i], sefini: v.sefini } )), HAQAKAJ2);
-const k6h6L6da = kf2K6h6L6dan(l6da, haveb6kek);
+const k6h6L6da = kf2Veb6kekK6h6L6da(l6da, haveb6kek);
 
 const hab6qaiQafej2 = new Map<string, number>();
 const pa12Je = ( x: number, z: number ): number => {
@@ -72,8 +72,8 @@ interface K6h6Teru {
 function teruDeK6h6( i: number ): K6h6Teru {
   const n2k = hascac6[i];
   const sefini = HAKAS2KANTA[i].c2kanuSefini ?? HAKAS2KANTA[i].sefini;
-  const tsekePontaTsasa = kf2PontanAkvanTeston(n2k, sefini, tsekeVeraTsasa);
-  const sost2cel2sai = havasAkvanTrunkon(n2k, tsekePontaTsasa);
+  const tsekePontaTsasa = kf2C2kanu1asaS2l2me(n2k, sefini, tsekeVeraTsasa);
+  const sost2cel2sai = s2l2me1asaSakp6scasai(n2k, tsekePontaTsasa);
   if ( sost2cel2sai ) {
     const s2qena = vepaqPontanS2qena(n2k, sefini, k6h6Teru,
       ( x, z ) => tsekePontaTsasa(x, z) ? tsasaVem2(x, z) : -Infinity,

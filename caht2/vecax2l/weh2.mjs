@@ -10355,7 +10355,7 @@ function qacepu01(v) {
 }
 new Color(11059368), new Color(11581608), new Color(4743248), new Color(12634296), new Color(7901312), new Color(10004632);
 new Color().setRGB(36 / 64, 40 / 64, 38 / 64);
-function mut6qWeh2En$1(natakatomasai, h, x, z, haga, vem2Fn) {
+function mut6qWeh2$1(natakatomasai, h, x, z, haga, vem2Fn) {
 	const P = T6LIMAHAWEH2;
 	const xet7 = 2 * xetoh2D$1(x / 45, z / 45) - 1;
 	const xet72 = 2 * xetoh2D$1(x / 11, z / 11) - 1;
@@ -10513,7 +10513,7 @@ function bordiWeh2n(natakatomasai, h, x, z, haga, vem2Fn) {
 	natakatomasai.lerp(CAMUTSA, Math.max(0, Math.min(1, (prof - 1) / (14 / 8))) * oztaq);
 	natakatomasai.lerp(PROFUNDA, Math.max(0, Math.min(1, (prof - 3) / (18 / 8))));
 }
-function mut6qWeh2En(natakatomasai, h, x, z, haga, vem2Fn) {
+function mut6qWeh2(natakatomasai, h, x, z, haga, vem2Fn) {
 	const xet7 = 2 * xetoh2D(x / 45, z / 45) - 1;
 	const xet72 = 2 * xetoh2D(x / 11, z / 11) - 1;
 	const xet73 = 2 * xetoh2D(x / 3, z / 3) - 1;
@@ -10579,8 +10579,8 @@ for (let i = 0; i < KOLOJ; i++) hax2paksupusai.push(i % 128 - 64, i % 512 - 320,
 let veq6k2N2k = 0;
 for (let i = 0; i < KOLOJ; i++) {
 	const o = i * 4;
-	mut6qWeh2En(kolA, hax2paksupusai[o], hax2paksupusai[o + 1], hax2paksupusai[o + 2], hax2paksupusai[o + 3]);
-	mut6qWeh2En$1(kolB, hax2paksupusai[o], hax2paksupusai[o + 1], hax2paksupusai[o + 2], hax2paksupusai[o + 3]);
+	mut6qWeh2(kolA, hax2paksupusai[o], hax2paksupusai[o + 1], hax2paksupusai[o + 2], hax2paksupusai[o + 3]);
+	mut6qWeh2$1(kolB, hax2paksupusai[o], hax2paksupusai[o + 1], hax2paksupusai[o + 2], hax2paksupusai[o + 3]);
 	if (kolA.r !== kolB.r || kolA.g !== kolB.g || kolA.b !== kolB.b) veq6k2N2k++;
 }
 console.log(`${T2BAK2P2} ſɭɹ ſᶘɔ ｡ ${VEQ6K2} ｡ ${knak2(veq6k2N2k, 0)}`);
@@ -10624,10 +10624,10 @@ function vecax2lPare(ksaka, sef4, h2y2k) {
 	k2fKanaq(ksaka, tn, tm, sn, sm);
 }
 vecax2lPare(`ſᶘꞇ ɭl̀ɔ`, (c, h, x, z, d) => {
-	mut6qWeh2En$1(c, h, x, z, d);
+	mut6qWeh2$1(c, h, x, z, d);
 	return c.r;
 }, (c, h, x, z, d) => {
-	mut6qWeh2En(c, h, x, z, d);
+	mut6qWeh2(c, h, x, z, d);
 	return c.r;
 });
 export {};

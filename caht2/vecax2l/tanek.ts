@@ -1,9 +1,9 @@
 // ≺⧼ ɭʃᴜ }ʃɔƽ 📃 ⧽≻
 
 import * as THREE from "three";
-import { vepaqHak6h6n } from "../../skek2/qa12ke/hak6h6.js";
+import { vepaqHak6h6 } from "../../skek2/qa12ke/hak6h6.js";
 import type { Kas2kantaDitlakak } from "../../skek2/qa12ke/hak6h6/hahunaq.js";
-import { kf2Qakaj2nQoxan } from "../../skek2/qa12ke/qakaj2/haqoxa.js";
+import { kf2Qakaj2Qoxa } from "../../skek2/qa12ke/qakaj2/haqoxa.js";
 
 const DIORITO = 0xf80000, ANDEZITO = 0x0000f8;
 const TOLERO = 0o1 / 0o1000;
@@ -14,7 +14,7 @@ const diorita = new THREE.MeshStandardMaterial({ color: DIORITO });
 const andezita = new THREE.MeshStandardMaterial({ color: ANDEZITO });
 const defs: Kas2kantaDitlakak[] = [ { pts: [ [ -0o12, 0o0 ], [ 0o0, 0o0 ], [ 0o0, 0o12 ] ],
   w: 0o7 / 0o4, hateruni: true } ];
-vepaqHak6h6n(qena, defs, () => 0o0, diorita, andezita, []);
+vepaqHak6h6(qena, defs, () => 0o0, diorita, andezita, []);
 qena.updateMatrixWorld(true);
 
 const rc = new THREE.Raycaster();
@@ -61,7 +61,7 @@ console.log(`ſɟɹƽ ｡ ſ̀ȷɜᴜ̩ ſɭɹ j͑ʃᴜꞇ ${hatlohk2nik2p2} ｡
 
 const dockaW = 0o16 / 0o10, dockaL = 0o10;
 const p2somaniW = dockaW / 0o2, p2somaniL = dockaL / 0o2;
-const n2k = kf2Qakaj2nQoxan(dockaW, dockaL).getPoints();
+const n2k = kf2Qakaj2Qoxa(dockaW, dockaL).getPoints();
 let kmaY = -Infinity, kmaX = 0o0, hakekaf2a = 0o0;
 for ( const p of n2k ) {
   if ( p.y > kmaY ) { kmaY = p.y; kmaX = p.x; }

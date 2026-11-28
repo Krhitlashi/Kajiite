@@ -100,7 +100,7 @@ export function kf2RondigitanDiamantanKapon(
   return kf2Xiix2qQan2k(teruni);
 }
 
-export function tlunakJoqanTubon(geos: THREE.BufferGeometry[], cX: number, cZ: number, yB: number, yT: number, sX: number, sZ: number, upward: boolean, s2sabo = 0o0, slaf = true, fora = 0o101/0o1000): void {
+export function tlunakTsiitani12q(geos: THREE.BufferGeometry[], cX: number, cZ: number, yB: number, yT: number, sX: number, sZ: number, upward: boolean, s2sabo = 0o0, slaf = true, fora = 0o101/0o1000): void {
   const out = 0o7/0o20;
   const foraSub = 0o25/0o200;
   const cXT = cX - sX * s2sabo, cZT = cZ - sZ * s2sabo;

@@ -2,7 +2,7 @@
 
 import { defineConfig, type Plugin } from "vite";
 
-const PORDRETILO = 0o5660;
+const C2KVAHAKANI = 0o5660;
 
 const s2tonaHacaht2 = (): Plugin => ( {
   name: "s2tona-hacaht2",
@@ -31,7 +31,7 @@ export default defineConfig({
   server: {
     proxy: {
       "/caxlefkakai": {
-        target: `ws://localhost:${PORDRETILO}`,
+        target: `ws://localhost:${C2KVAHAKANI}`,
         ws: true,
       },
     },

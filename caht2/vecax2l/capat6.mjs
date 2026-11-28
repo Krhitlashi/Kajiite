@@ -19772,7 +19772,7 @@ const skakefani = {
 		"b6tem2Subskribo": "ſɭᶗ‹ɔ ʌ j͑ʃ'ɔ ſןᴜȝ ⟅",
 		"b6tem2Satalo": "j͑ʃ'ɔ ſןᴜȝ ʌ ꞁȷ̀ɔ j͑ʃᴜ ɭʃᴜͷ̗ ſɭᴜͷ̗ ⟅",
 		"b6tem2Nebulo": "j͐ʃᴜɔ˞ ʌ j͐ʃɜ ɭʃᴜ ʌ ⺓ ʌ ŋᷠᴜ ֭ſɭᴜ ⟅",
-		"kompasoNordo": "j͐ʃᴜȝ",
+		"cac2w2qNordo": "j͐ʃᴜȝ",
 		"kamaOrbito": "֭ſɭɹ j͑ʃɔ",
 		"catlaqTreni": "ʃэ ɭʃɔȝ",
 		"kamaPromeno": "ſɭᴜ ɭʃᴜ",
@@ -19787,7 +19787,7 @@ const skakefani = {
 		"catlaqBal2": "M",
 		"kamaEliri": "j͑ʃwc̗ ɭʃᴜ",
 		"catlaqEliri": "Esc",
-		"kamaSpajroj": "j͑ʃ'ɔ ſȷᴜͷ̗ ʌ ſᶘᴜ j͐ʃɹ",
+		"kamaSpajro": "j͑ʃ'ɔ ſȷᴜͷ̗ ʌ ſᶘᴜ j͐ʃɹ",
 		"catlaqKlako": "ſןɔ",
 		"kamaKanuo": "j͑ʃ'ɔ ſɭᴜ ɭl̀ɹ",
 		"agoGusti": "ſ͔ɭɔȝ",
@@ -19868,7 +19868,7 @@ const skakefani = {
 		"ksakat2xaInqoxa": "ſןᴜȝ ｡ ŋᷠɜⅎᶗ‹ ｡ ɭ(ᴜͷ̗ ⟅",
 		"ariaInqoxaCatsiina": "ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ",
 		"ariaPukxeiCatsiina": "}ʃɔƣ̋ ꞁȷ̀ᴜ ſ̀ȷɔ",
-		"cax2lPaqj": "ſןᴜȝ",
+		"cax2lPaq": "ſןᴜȝ",
 		"cax2lMangxajxoj": "ŋᷠɜⅎᶗ‹",
 		"cax2lHapudal": "ɭ(ᴜͷ̗",
 		"hatePaga": "ſןᴜ ſ͔ɭᴜ",
@@ -19920,8 +19920,8 @@ const skakefani = {
 		"soqteWeh2Cyan": "ꞁȷ̀ꞇ j͑ʃɔⅎᶗ‹",
 		"cax2lHararo": "ſᶘᴜȝ",
 		"tsaqQaroxema": "ſᶘᴜȝ ʌ j͑ʃп́ɔ ֭ſɭᴜ ı],ɔ",
-		"tsaqPsazai": "ſɟɹ }ʃᴜ ſᶘᴜȝ",
-		"tsaqSahakani": "j͑ʃᴜʞ",
+		"c2na1aq": "ſɟɹ }ʃᴜ ſᶘᴜȝ",
+		"saf": "j͑ʃᴜʞ",
 		"harWeh2Qaroxema": "ſᶘᴜȝ ʌ j͑ʃп́ɔ ᶅſɔ ֭ſɭɹ",
 		"harWeh2Bruna": "ſ̀ȷwɔ˞",
 		"harWeh2Hunasai": "֭ſɭw }ʃᴜ j͑ʃᴜꞇ",
@@ -19981,7 +19981,7 @@ const skakefani = {
 		"b6tem2Subskribo": "Ŝargado.",
 		"b6tem2Satalo": "Vepaqdo de satalaĵoj.",
 		"b6tem2Nebulo": "Nebulo fluas tra la valo.",
-		"kompasoNordo": "N",
+		"cac2w2qNordo": "N",
 		"kamaOrbito": "Orbito",
 		"catlaqTreni": "Treni",
 		"kamaPromeno": "Promeni",
@@ -20083,8 +20083,8 @@ const skakefani = {
 		"soqteWeh2Cyan": "Cejana",
 		"cax2lHararo": "Hararo",
 		"tsaqQaroxema": "Harstiloj",
-		"tsaqPsazai": "C2na",
-		"tsaqSahakani": "Sahakani",
+		"c2na1aq": "C2na",
+		"saf": "Sahakani",
 		"harWeh2Qaroxema": "Har-haweh2",
 		"harWeh2Bruna": "Bruna",
 		"harWeh2Hunasai": "Hunasai",
@@ -20136,7 +20136,7 @@ const skakefani = {
 		"b6tem2Subskribo": "Loading.",
 		"b6tem2Satalo": "Constructing satals.",
 		"b6tem2Nebulo": "Mist flows through the valley.",
-		"kompasoNordo": "N",
+		"cac2w2qNordo": "N",
 		"kamaOrbito": "Orbit",
 		"catlaqTreni": "Drag",
 		"kamaPromeno": "Walk",
@@ -20151,7 +20151,7 @@ const skakefani = {
 		"catlaqBal2": "M",
 		"kamaEliri": "Exit",
 		"catlaqEliri": "Esc",
-		"kamaSpajroj": "Read notes",
+		"kamaSpajro": "Read notes",
 		"catlaqKlako": "Click",
 		"kamaKanuo": "Steer",
 		"agoGusti": "Eat",
@@ -20186,7 +20186,7 @@ const skakefani = {
 		"ksakat2xaInqoxa": "Buildings, Food, Species",
 		"ariaInqoxaCatsiina": "Information",
 		"ariaPukxeiCatsiina": "Close",
-		"cax2lPaqj": "Buildings",
+		"cax2lPaq": "Buildings",
 		"cax2lMangxajxoj": "Food",
 		"cax2lHapudal": "Species",
 		"hatePaga": "Animal",
@@ -20238,8 +20238,8 @@ const skakefani = {
 		"soqteWeh2Cyan": "Cyan",
 		"cax2lHararo": "Hair",
 		"tsaqQaroxema": "Hair styles",
-		"tsaqPsazai": "Short",
-		"tsaqSahakani": "Long",
+		"c2na1aq": "Short",
+		"saf": "Long",
 		"harWeh2Qaroxema": "Hair colors",
 		"harWeh2Bruna": "Brown",
 		"harWeh2Hunasai": "Black",
@@ -20291,7 +20291,7 @@ const skakefani = {
 		"b6tem2Subskribo": "建設中。",
 		"b6tem2Satalo": "サタルを建設中。",
 		"b6tem2Nebulo": "霧が谷を流れる。",
-		"kompasoNordo": "北",
+		"cac2w2qNordo": "北",
 		"kamaOrbito": "周回",
 		"catlaqTreni": "ドラッグ",
 		"kamaPromeno": "歩く",
@@ -20306,7 +20306,7 @@ const skakefani = {
 		"catlaqBal2": "M",
 		"kamaEliri": "出る",
 		"catlaqEliri": "Esc",
-		"kamaSpajroj": "尖塔のノートを読む",
+		"kamaSpajro": "尖塔のノートを読む",
 		"catlaqKlako": "クリック",
 		"kamaKanuo": "操縦",
 		"agoGusti": "味見",
@@ -20347,7 +20347,7 @@ const skakefani = {
 		"ksakat2xaInqoxa": "建物、食べ物、種族",
 		"ariaInqoxaCatsiina": "情報を開く",
 		"ariaPukxeiCatsiina": "閉じる",
-		"cax2lPaqj": "建物",
+		"cax2lPaq": "建物",
 		"cax2lMangxajxoj": "食べ物",
 		"cax2lHapudal": "種族",
 		"hatePaga": "動物",
@@ -20399,8 +20399,8 @@ const skakefani = {
 		"soqteWeh2Cyan": "シアン",
 		"cax2lHararo": "髪",
 		"tsaqQaroxema": "髪型",
-		"tsaqPsazai": "ショート",
-		"tsaqSahakani": "ロング",
+		"c2na1aq": "ショート",
+		"saf": "ロング",
 		"harWeh2Qaroxema": "髪の色",
 		"harWeh2Bruna": "茶色",
 		"harWeh2Hunasai": "黒",
@@ -20452,7 +20452,7 @@ const skakefani = {
 		"b6tem2Subskribo": "កំពុងសាងសង់។",
 		"b6tem2Satalo": "ហ្សីហ្គូរ៉ាត់កំពុងឡើង។",
 		"b6tem2Nebulo": "អ័ព្ទហូរកាត់ជ្រលង។",
-		"kompasoNordo": "ជ",
+		"cac2w2qNordo": "ជ",
 		"kamaOrbito": "ទស្សនា",
 		"catlaqTreni": "អូស",
 		"kamaPromeno": "ដើរ",
@@ -20467,7 +20467,7 @@ const skakefani = {
 		"catlaqBal2": "M",
 		"kamaEliri": "ចេញ",
 		"catlaqEliri": "Esc",
-		"kamaSpajroj": "អានកំណត់ត្រានៅប៉ម",
+		"kamaSpajro": "អានកំណត់ត្រានៅប៉ម",
 		"catlaqKlako": "ចុច",
 		"kamaKanuo": "បញ្ជា",
 		"agoGusti": "ភ្លក់",
@@ -20508,7 +20508,7 @@ const skakefani = {
 		"ksakat2xaInqoxa": "អាគារ, អាហារ, ប្រភេទ",
 		"ariaInqoxaCatsiina": "បើកព័ត៌មាន",
 		"ariaPukxeiCatsiina": "បិទ",
-		"cax2lPaqj": "អាគារ",
+		"cax2lPaq": "អាគារ",
 		"cax2lMangxajxoj": "អាហារ",
 		"cax2lHapudal": "ប្រភេទ",
 		"hatePaga": "សត្វ",
@@ -20560,8 +20560,8 @@ const skakefani = {
 		"soqteWeh2Cyan": "ពណ៌ស៊ីអាន",
 		"cax2lHararo": "សក់",
 		"tsaqQaroxema": "ម៉ូដសក់",
-		"tsaqPsazai": "ខ្លី",
-		"tsaqSahakani": "វែង",
+		"c2na1aq": "ខ្លី",
+		"saf": "វែង",
 		"harWeh2Qaroxema": "ពណ៌សក់",
 		"harWeh2Bruna": "ត្នោត",
 		"harWeh2Hunasai": "ខ្មៅ",
@@ -21191,9 +21191,9 @@ function kf2Qox2n2kB6vakantan(ptalu, hateru, tlunakHak6liq) {
 	const n = ptalu.ptaluPal6;
 	const haKekkozusai = kf2Qox2n2k(ptalu);
 	k2reiHatik(haKekkozusai, hateru);
-	const paqj = [];
+	const paq = [];
 	const tlunakani = (x, z, rot, hunaq, c2w2q, kuk, nek2resai = false, c2k = false) => {
-		paqj.push({
+		paq.push({
 			x,
 			z,
 			rot,
@@ -21246,7 +21246,7 @@ function kf2Qox2n2kB6vakantan(ptalu, hateru, tlunakHak6liq) {
 			}
 		} else tlunakani(cx, cz, 0, hunaq, "sost2", false);
 	}
-	if (ptalu.k6liqPal6 === "vakox2qita") for (const k of paqj) {
+	if (ptalu.k6liqPal6 === "vakox2qita") for (const k of paq) {
 		if (k.kuk || k.nek2resai || k.x === 0 && k.z === 0) continue;
 		if (Math.abs(k.x) > Math.abs(k.z)) k.rot = k.x > 0 ? -Math.PI / 2 : Math.PI / 2;
 		else k.rot = k.z > 0 ? Math.PI : 0;
@@ -21347,8 +21347,8 @@ function kf2Qox2n2kB6vakantan(ptalu, hateru, tlunakHak6liq) {
 		const ekst = NSekstentoj.get(t2q2X);
 		if (ekst) ekst[0] = Math.min(ekst[0], -88);
 	}
-	for (let i = 0; i < paqj.length; i++) {
-		const s = paqj[i];
+	for (let i = 0; i < paq.length; i++) {
+		const s = paq[i];
 		if (s.nek2resai && !s.c2k) continue;
 		if (s.x === 0 && s.z === 0) continue;
 		const rot = s.rot || 0;
@@ -21404,7 +21404,7 @@ function kf2Qox2n2kB6vakantan(ptalu, hateru, tlunakHak6liq) {
 		kaqK6h6,
 		ka5asexazZ,
 		kukc2qLaq,
-		paqj,
+		paq,
 		hak6h6,
 		hatohtanu,
 		spurXoj: RETOX,
@@ -22785,7 +22785,7 @@ function tamc2kBrakHal6da(x, z, hac2w2q, hap2somani, heightFn) {
 	}
 	return rez;
 }
-function kf2Tap2Vem2n(hac2w2q, hap2somani, hal6da, fallback) {
+function kf2Tap2Vem2(hac2w2q, hap2somani, hal6da, fallback) {
 	const haqanu = [];
 	for (let b = 0; b < hac2w2q.length; b++) {
 		const l6da = hal6da[b];
@@ -22913,7 +22913,7 @@ function kf2K6h6L6dan(l6da, haveb6kek, tsasaFn) {
 		}
 		if (!vasaka) break;
 	}
-	const havem2 = hacakukkaj2sai.map((veb6kek, i) => kf2Tap2Vem2n(veb6kek.c2w2qa, veb6kek.c2w2qa.map(() => veb6kek.p2somani ?? .875), brakHal6da[i], hab6qaiQafej2[i]));
+	const havem2 = hacakukkaj2sai.map((veb6kek, i) => kf2Tap2Vem2(veb6kek.c2w2qa, veb6kek.c2w2qa.map(() => veb6kek.p2somani ?? .875), brakHal6da[i], hab6qaiQafej2[i]));
 	const hatsiq = [];
 	let qox2n2kMinX = 0, qox2n2kMinZ = 0, qox2n2kSefini = 0, qox2n2kL6da = 0;
 	if (hacakukkaj2sai.length) {
@@ -23032,195 +23032,195 @@ function hunanuWeh2(weh2, n = 1) {
 	return qar6xe(16) << 16 | qar6xe(8) << 8 | qar6xe(0);
 }
 // skek2/p6kpu/cac2sex/pukek.ts
-const konturajKampoj = /* @__PURE__ */ new Map();
-function k2fKonturanCac2sex(kuns2bana, weh2Cax2lo, tk2ni, hakolumno = 4, hax2pa = 4, reliefo = false) {
-	const { width: sefini, height: l6da } = kuns2bana.canvas;
+const siraqVepabok = /* @__PURE__ */ new Map();
+function k2fSiraqTahaq(kumukalasai, weh2Ks2bu, ruva, tapuVek2fe = 4, cepuVek2fe = 4, xe3ohk2 = false) {
+	const { width: sefini, height: l6da } = kumukalasai.canvas;
 	const ca3aq = [
 		sefini,
 		l6da,
-		tk2ni,
-		hakolumno,
-		hax2pa
+		ruva,
+		tapuVek2fe,
+		cepuVek2fe
 	].join("/");
-	const vepat6ni = Math.min(sefini / hakolumno, l6da / hax2pa);
-	let were = vefalKampon(konturajKampoj, ca3aq);
-	if (!were) {
-		const sakxo = kf2Sakxo(tk2ni);
-		const hasost2 = Array.from({ length: hakolumno * hax2pa }, (_, vecax2lani) => ({
-			x: vecax2lani % hakolumno + 1 / 2 + (sakxo() - 1 / 2) * 3 / 4,
-			y: Math.floor(vecax2lani / hakolumno) + 1 / 2 + (sakxo() - 1 / 2) * 3 / 4
+	const vepat6ni = Math.min(sefini / tapuVek2fe, l6da / cepuVek2fe);
+	let vop2 = vefalVop2(siraqVepabok, ca3aq);
+	if (!vop2) {
+		const sukf2qi = kf2Sakxo(ruva);
+		const sost2N2k = Array.from({ length: tapuVek2fe * cepuVek2fe }, (_skek2, vecax2lani) => ({
+			n2kx: vecax2lani % tapuVek2fe + 1 / 2 + (sukf2qi() - 1 / 2) * 3 / 4,
+			n2ky: Math.floor(vecax2lani / tapuVek2fe) + 1 / 2 + (sukf2qi() - 1 / 2) * 3 / 4
 		}));
-		const hak2pa = new Uint16Array(sefini * l6da);
+		const n2kRuvaVop2 = new Uint16Array(sefini * l6da);
 		const hah6kuni = new Float32Array(sefini * l6da);
-		const c2q = Math.PI * 2;
-		for (let y = 0; y < l6da; y++) for (let x = 0; x < sefini; x++) {
-			const u = x / sefini * hakolumno + Math.sin(y / l6da * c2q) * 3 / 4 + Math.sin((x / sefini + y / l6da) * c2q) * 1 / 4;
-			const v = y / l6da * hax2pa + Math.sin(x / sefini * c2q) * 3 / 4 - Math.cos((x / sefini - y / l6da) * c2q) * 1 / 4;
-			let kmaTsiike = Infinity;
-			for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
-				const cx = Math.floor(u) + dx, cy = Math.floor(v) + dy;
-				const vecax2lani = (cy % hax2pa + hax2pa) % hax2pa * hakolumno + (cx % hakolumno + hakolumno) % hakolumno;
-				const sost2 = hasost2[vecax2lani];
-				const px = sost2.x + Math.floor(cx / hakolumno) * hakolumno - u;
-				const py = sost2.y + Math.floor(cy / hax2pa) * hax2pa - v;
-				const h6kuni = px * px + py * py;
-				if (h6kuni < kmaTsiike) {
-					kmaTsiike = h6kuni;
-					hak2pa[y * sefini + x] = vecax2lani;
+		const tafkaqL2ha = Math.PI * 2;
+		for (let n2ky = 0; n2ky < l6da; n2ky++) for (let n2kx = 0; n2kx < sefini; n2kx++) {
+			const tapuVem2 = n2kx / sefini * tapuVek2fe + Math.sin(n2ky / l6da * tafkaqL2ha) * 3 / 4 + Math.sin((n2kx / sefini + n2ky / l6da) * tafkaqL2ha) * 1 / 4;
+			const cepuVem2 = n2ky / l6da * cepuVek2fe + Math.sin(n2kx / sefini * tafkaqL2ha) * 3 / 4 - Math.cos((n2kx / sefini - n2ky / l6da) * tafkaqL2ha) * 1 / 4;
+			let m2m2Hah6kuni = Infinity;
+			for (let cepuKanto = -1; cepuKanto <= 1; cepuKanto++) for (let tapuKanto = -1; tapuKanto <= 1; tapuKanto++) {
+				const tapuSost2 = Math.floor(tapuVem2) + tapuKanto, cepuSost2 = Math.floor(cepuVem2) + cepuKanto;
+				const vecax2lani = (cepuSost2 % cepuVek2fe + cepuVek2fe) % cepuVek2fe * tapuVek2fe + (tapuSost2 % tapuVek2fe + tapuVek2fe) % tapuVek2fe;
+				const sost2 = sost2N2k[vecax2lani];
+				const tapuN2k = sost2.n2kx + Math.floor(tapuSost2 / tapuVek2fe) * tapuVek2fe - tapuVem2;
+				const cepuN2k = sost2.n2ky + Math.floor(cepuSost2 / cepuVek2fe) * cepuVek2fe - cepuVem2;
+				const h6kuni = tapuN2k * tapuN2k + cepuN2k * cepuN2k;
+				if (h6kuni < m2m2Hah6kuni) {
+					m2m2Hah6kuni = h6kuni;
+					n2kRuvaVop2[n2ky * sefini + n2kx] = vecax2lani;
 				}
 			}
 		}
-		const raqa = (x, y) => (y + l6da) % l6da * sefini + (x + sefini) % sefini;
-		for (let y = 0; y < l6da; y++) for (let x = 0; x < sefini; x++) {
-			const vecax2lani = raqa(x, y), k2pa = hak2pa[vecax2lani];
-			hah6kuni[vecax2lani] = k2pa !== hak2pa[raqa(x - 1, y)] || k2pa !== hak2pa[raqa(x + 1, y)] || k2pa !== hak2pa[raqa(x, y - 1)] || k2pa !== hak2pa[raqa(x, y + 1)] ? 0 : vepat6ni;
+		const qumuVecax2lani = (n2kx, n2ky) => (n2ky + l6da) % l6da * sefini + (n2kx + sefini) % sefini;
+		for (let n2ky = 0; n2ky < l6da; n2ky++) for (let n2kx = 0; n2kx < sefini; n2kx++) {
+			const vecax2lani = qumuVecax2lani(n2kx, n2ky), n2kRuva = n2kRuvaVop2[vecax2lani];
+			hah6kuni[vecax2lani] = n2kRuva !== n2kRuvaVop2[qumuVecax2lani(n2kx - 1, n2ky)] || n2kRuva !== n2kRuvaVop2[qumuVecax2lani(n2kx + 1, n2ky)] || n2kRuva !== n2kRuvaVop2[qumuVecax2lani(n2kx, n2ky - 1)] || n2kRuva !== n2kRuvaVop2[qumuVecax2lani(n2kx, n2ky + 1)] ? 0 : vepat6ni;
 		}
-		for (let ripeto = 0; ripeto < 2; ripeto++) for (const c2w2q of [1, -1]) for (let j = 0; j < l6da; j++) {
-			const y = c2w2q > 0 ? j : l6da - 1 - j;
-			for (let i = 0; i < sefini; i++) {
-				const x = c2w2q > 0 ? i : sefini - 1 - i;
-				const vecax2lani = raqa(x, y);
-				hah6kuni[vecax2lani] = Math.min(hah6kuni[vecax2lani], hah6kuni[raqa(x - c2w2q, y)] + 1, hah6kuni[raqa(x, y - c2w2q)] + 1, hah6kuni[raqa(x - c2w2q, y - c2w2q)] + Math.SQRT2, hah6kuni[raqa(x + c2w2q, y - c2w2q)] + Math.SQRT2);
+		for (let vek2fe = 0; vek2fe < 2; vek2fe++) for (const c2w2q of [1, -1]) for (let cepuVecax2lani = 0; cepuVecax2lani < l6da; cepuVecax2lani++) {
+			const n2ky = c2w2q > 0 ? cepuVecax2lani : l6da - 1 - cepuVecax2lani;
+			for (let tapuVecax2lani = 0; tapuVecax2lani < sefini; tapuVecax2lani++) {
+				const n2kx = c2w2q > 0 ? tapuVecax2lani : sefini - 1 - tapuVecax2lani;
+				const vecax2lani = qumuVecax2lani(n2kx, n2ky);
+				hah6kuni[vecax2lani] = Math.min(hah6kuni[vecax2lani], hah6kuni[qumuVecax2lani(n2kx - c2w2q, n2ky)] + 1, hah6kuni[qumuVecax2lani(n2kx, n2ky - c2w2q)] + 1, hah6kuni[qumuVecax2lani(n2kx - c2w2q, n2ky - c2w2q)] + Math.SQRT2, hah6kuni[qumuVecax2lani(n2kx + c2w2q, n2ky - c2w2q)] + Math.SQRT2);
 			}
 		}
-		const haxaha = new Float32Array(hah6kuni.length);
-		for (let ripeto = 0; ripeto < 4; ripeto++) {
-			for (let y = 0; y < l6da; y++) for (let x = 0; x < sefini; x++) {
-				const vecax2lani = raqa(x, y);
+		const hah6kuniTanek = new Float32Array(hah6kuni.length);
+		for (let vek2fe = 0; vek2fe < 4; vek2fe++) {
+			for (let n2ky = 0; n2ky < l6da; n2ky++) for (let n2kx = 0; n2kx < sefini; n2kx++) {
+				const vecax2lani = qumuVecax2lani(n2kx, n2ky);
 				let tlunakani = 0;
-				for (const dy of [
+				for (const cepuKanto of [
 					-2,
 					0,
 					2
-				]) for (const dx of [
+				]) for (const tapuKanto of [
 					-2,
 					0,
 					2
 				]) {
-					const tsiike = raqa(x + dx, y + dy);
-					const s2karanu = (dx === 0 ? 2 : 1) * (dy === 0 ? 2 : 1);
-					tlunakani += hah6kuni[tsiike] * s2karanu * (hak2pa[tsiike] === hak2pa[vecax2lani] ? 1 : -1);
+					const tsiikeVecax2lani = qumuVecax2lani(n2kx + tapuKanto, n2ky + cepuKanto);
+					const s2karanu = (tapuKanto === 0 ? 2 : 1) * (cepuKanto === 0 ? 2 : 1);
+					tlunakani += hah6kuni[tsiikeVecax2lani] * s2karanu * (n2kRuvaVop2[tsiikeVecax2lani] === n2kRuvaVop2[vecax2lani] ? 1 : -1);
 				}
-				haxaha[vecax2lani] = tlunakani / 16;
+				hah6kuniTanek[vecax2lani] = tlunakani / 16;
 			}
-			hah6kuni.set(haxaha);
+			hah6kuni.set(hah6kuniTanek);
 		}
-		were = {
+		vop2 = {
 			hah6kuni,
-			hak2pa
+			n2kRuvaVop2
 		};
-		skribiKampon(konturajKampoj, ca3aq, were);
+		ve3aqVop2(siraqVepabok, ca3aq, vop2);
 	}
-	const bildo = kuns2bana.createImageData(sefini, l6da);
-	const vesefestaf = vepat6ni / 32, bando = vepat6ni / 16;
-	const fono = reliefo ? 7368816 : hunanuWeh2(weh2Cax2lo[0], 4);
-	for (let vecax2lani = 0; vecax2lani < were.hah6kuni.length; vecax2lani++) {
-		const h6kuni = were.hah6kuni[vecax2lani];
-		const vem2 = Math.min(3, Math.max(0, Math.floor((h6kuni - vesefestaf) / bando)));
-		const weh2 = reliefo ? 8421504 + vem2 * 1052688 : hunanuWeh2(weh2Cax2lo[were.hak2pa[vecax2lani] % weh2Cax2lo.length], 3 - vem2);
-		const kovro = Math.min(1, Math.max(0, h6kuni - vesefestaf));
-		for (let qar6xe = 0; qar6xe < 3; qar6xe++) {
-			const santa = (2 - qar6xe) * 8;
-			const skek2 = weh2 >> santa & 255;
-			const kozuni = fono >> santa & 255;
-			bildo.data[vecax2lani * 4 + qar6xe] = kozuni + (skek2 - kozuni) * kovro;
+	const tahaq = kumukalasai.createImageData(sefini, l6da);
+	const siraqSefini = vepat6ni / 32, hah6kuniTanek = vepat6ni / 16;
+	const t2l2 = xe3ohk2 ? 7368816 : hunanuWeh2(weh2Ks2bu[0], 4);
+	for (let vecax2lani = 0; vecax2lani < vop2.hah6kuni.length; vecax2lani++) {
+		const h6kuni = vop2.hah6kuni[vecax2lani];
+		const vem2 = Math.min(3, Math.max(0, Math.floor((h6kuni - siraqSefini) / hah6kuniTanek)));
+		const weh2 = xe3ohk2 ? 8421504 + vem2 * 1052688 : hunanuWeh2(weh2Ks2bu[vop2.n2kRuvaVop2[vecax2lani] % weh2Ks2bu.length], 3 - vem2);
+		const weh2Vem2 = Math.min(1, Math.max(0, h6kuni - siraqSefini));
+		for (let weh2Vecax2lani = 0; weh2Vecax2lani < 3; weh2Vecax2lani++) {
+			const cacajaVek2fe = (2 - weh2Vecax2lani) * 8;
+			const weh2Kek = weh2 >> cacajaVek2fe & 255;
+			const t2l2Kek = t2l2 >> cacajaVek2fe & 255;
+			tahaq.data[vecax2lani * 4 + weh2Vecax2lani] = t2l2Kek + (weh2Kek - t2l2Kek) * weh2Vem2;
 		}
-		bildo.data[vecax2lani * 4 + 3] = 255;
+		tahaq.data[vecax2lani * 4 + 3] = 255;
 	}
-	kuns2bana.putImageData(bildo, 0, 0);
+	kumukalasai.putImageData(tahaq, 0, 0);
 }
 kf2Veb6qaiKs2bu();
-function p2somani(fn) {
-	let kaŝita = null;
-	return () => kaŝita ??= fn();
+function ve3aqTahaq(kf2Tahaq) {
+	let tahaq = null;
+	return () => tahaq ??= kf2Tahaq();
 }
-const KAMPALIMO = 8;
-function vefalKampon(were, ca3aq) {
-	const skek2 = were.get(ca3aq);
+const vepabokTu5ekani = 8;
+function vefalVop2(vepabokVop2, ca3aq) {
+	const skek2 = vepabokVop2.get(ca3aq);
 	if (skek2 === void 0) return void 0;
-	were.delete(ca3aq);
-	were.set(ca3aq, skek2);
+	vepabokVop2.delete(ca3aq);
+	vepabokVop2.set(ca3aq, skek2);
 	return skek2;
 }
-function skribiKampon(were, ca3aq, skek2) {
-	were.delete(ca3aq);
-	were.set(ca3aq, skek2);
-	while (were.size > KAMPALIMO) {
-		const kmaH2y2k = were.keys().next();
-		if (kmaH2y2k.done) break;
-		were.delete(kmaH2y2k.value);
+function ve3aqVop2(vepabokVop2, ca3aq, skek2) {
+	vepabokVop2.delete(ca3aq);
+	vepabokVop2.set(ca3aq, skek2);
+	while (vepabokVop2.size > vepabokTu5ekani) {
+		const xaqadiCa3aq = vepabokVop2.keys().next();
+		if (xaqadiCa3aq.done) break;
+		vepabokVop2.delete(xaqadiCa3aq.value);
 	}
 }
-function kf2P2t6zoCac2sex(w, h, pentri, ripeto = [1, 1], haku1o = {}) {
-	const kanvasa = document.createElement("canvas");
-	kanvasa.width = w;
-	kanvasa.height = h;
-	pentri(kanvasa.getContext("2d"));
-	const cac2sex = new CanvasTexture(kanvasa);
-	if (haku1o.sRGB !== false) cac2sex.colorSpace = SRGBColorSpace;
-	cac2sex.wrapS = cac2sex.wrapT = haku1o.g2b2 ?? 1e3;
-	cac2sex.repeat.set(ripeto[0], ripeto[1]);
-	if (haku1o.peq2) cac2sex.anisotropy = haku1o.peq2;
-	return cac2sex;
+function kf2P2t6zoTahaq(sefini, l6da, k2f, vek2fe = [1, 1], ku1o = {}) {
+	const p2t6zo = document.createElement("canvas");
+	p2t6zo.width = sefini;
+	p2t6zo.height = l6da;
+	k2f(p2t6zo.getContext("2d"));
+	const tahaq = new CanvasTexture(p2t6zo);
+	if (ku1o.sRGB !== false) tahaq.colorSpace = SRGBColorSpace;
+	tahaq.wrapS = tahaq.wrapT = ku1o.vas2flof ?? 1e3;
+	tahaq.repeat.set(vek2fe[0], vek2fe[1]);
+	if (ku1o.s2haba) tahaq.anisotropy = ku1o.s2haba;
+	return tahaq;
 }
 // skek2/p6kpu/cac2sex/t6hna.ts
-const kf2T6hnaCac2sex = p2somani(() => {
+const kf2T6hnaCac2sex = ve3aqTahaq(() => {
 	const pal6 = 512;
-	return kf2P2t6zoCac2sex(pal6, pal6, (kuns2bana) => {
-		k2fKonturanCac2sex(kuns2bana, [
+	return kf2P2t6zoTahaq(pal6, pal6, (kuns2bana) => {
+		k2fSiraqTahaq(kuns2bana, [
 			8947832,
 			10000520,
 			7895144
 		], 3307, 4, 6);
 	}, [3, 3], {
-		g2b2: RepeatWrapping,
-		peq2: 4
+		vas2flof: RepeatWrapping,
+		s2haba: 4
 	});
 });
 // skek2/p6kpu/cac2sex/t6hna-tok.ts
-const kf2T6hnaL6daCac2sex = p2somani(() => {
+const kf2T6hnaL6daCac2sex = ve3aqTahaq(() => {
 	const pal6 = 512;
-	return kf2P2t6zoCac2sex(pal6, pal6, (kuns2bana) => {
-		k2fKonturanCac2sex(kuns2bana, [
+	return kf2P2t6zoTahaq(pal6, pal6, (kuns2bana) => {
+		k2fSiraqTahaq(kuns2bana, [
 			8947832,
 			10000520,
 			7895144
 		], 3307, 4, 6, true);
 	}, [3, 3], {
-		g2b2: RepeatWrapping,
+		vas2flof: RepeatWrapping,
 		sRGB: false,
-		peq2: 4
+		s2haba: 4
 	});
 });
 // skek2/p6kpu/cac2sex/t6g6.ts
-const kf2T6g6Cac2sex = p2somani(() => {
+const kf2T6g6Cac2sex = ve3aqTahaq(() => {
 	const pal6 = 512;
-	return kf2P2t6zoCac2sex(pal6, pal6, (kuns2bana) => {
-		k2fKonturanCac2sex(kuns2bana, [
+	return kf2P2t6zoTahaq(pal6, pal6, (kuns2bana) => {
+		k2fSiraqTahaq(kuns2bana, [
 			15263968,
 			14211280,
 			12105904,
 			8947840
 		], 2447, 6, 6);
 	}, [2, 2], {
-		g2b2: RepeatWrapping,
-		peq2: 4
+		vas2flof: RepeatWrapping,
+		s2haba: 4
 	});
 });
 // skek2/p6kpu/cac2sex/t6g6-tok.ts
-const kf2T6g6L6daCac2sex = p2somani(() => {
+const kf2T6g6L6daCac2sex = ve3aqTahaq(() => {
 	const pal6 = 512;
-	return kf2P2t6zoCac2sex(pal6, pal6, (kuns2bana) => {
-		k2fKonturanCac2sex(kuns2bana, [
+	return kf2P2t6zoTahaq(pal6, pal6, (kuns2bana) => {
+		k2fSiraqTahaq(kuns2bana, [
 			15263968,
 			14211280,
 			12105904,
 			8947840
 		], 2447, 6, 6, true);
 	}, [2, 2], {
-		g2b2: RepeatWrapping,
+		vas2flof: RepeatWrapping,
 		sRGB: false,
-		peq2: 4
+		s2haba: 4
 	});
 });
 // skek2/p6kpu/pukek.ts
@@ -23447,7 +23447,7 @@ function qakaj2L6daJe(x, z) {
 	return qakaj2L6daEl(qakaj2jHal6da, x, z);
 }
 // skek2/qa12ke/qakaj2.ts
-function vepaqQakaj2n(qena, x, z, c2w2q, heightFn, waterFn, jufu = 12, mut6qFn = heightFn) {
+function vepaqQakaj2(qena, x, z, c2w2q, heightFn, waterFn, jufu = 12, mut6qFn = heightFn) {
 	const group = new Group();
 	const k6h6Sefini = QAKAJ2KOZUNUASEFINI;
 	const kozunuJufu = jufu;
@@ -23602,7 +23602,7 @@ function finL6da(x, z, sefini) {
 for (let i = 0; i < HAQAKAJ2.length; i++) {
 	const d = HAQAKAJ2[i];
 	const r = d.s2sabo ?? 0;
-	const qakaj2 = vepaqQakaj2n(qena, d.x, d.z, r, k6h6L6da, tsasaVem2, d.jufu, l6da);
+	const qakaj2 = vepaqQakaj2(qena, d.x, d.z, r, k6h6L6da, tsasaVem2, d.jufu, l6da);
 	if (qakaj2.capat6aN2kj.length < 2) {
 		console.log(`  ｡ ſ͕ɭᴜ ſɭᴜ ɭl̀ɹ ${i} ｡ ſןɔ ʌ ſɟᴜ ſןᴜ ɭʃэ ｡ ɽ͑ʃ'ᴜ ſ͕ɭᴜ ${qakaj2.kozunuY.toFixed(2)} ｡ ᶅſэ ſ͕ɭᴜ ʌ ſ͕ɭᴜ ſɭᴜ ɭl̀ɹ ${qakaj2.landejaY.toFixed(2)}`);
 		continue;

@@ -6,7 +6,7 @@ export const GOLD = 0xd8b068;
 export const GOLDSOFT = 0xc8a858;
 export const GOLDWARM = 0xf8d898;
 
-export function kf2Trah6ponPordTruon(kozuni: number, teru: number, l6da: number, rb: number, rt: number): THREE.Path {
+export function kf2H6w6Kev(kozuni: number, teru: number, l6da: number, rb: number, rt: number): THREE.Path {
   const p = new THREE.Path(), sl = ( kozuni / 0o2 - teru / 0o2 ) / l6da;
   p.moveTo(-kozuni / 0o2 + rb, 0o0);
   p.quadraticCurveTo(-kozuni / 0o2, 0o0, -kozuni / 0o2 + sl * rb, rb);

@@ -1,92 +1,92 @@
 // ≺⧼ ſ͕ɭᴜ ʌ ɽ͑ʃ'ᴜ ſ͕ɭᴜ 📐 ⧽≻
-import { KRONALIBERO } from "./hasoza.js";
+import { HASOZAQAQUN2 } from "./hasoza.js";
 
-export class PunktaKp6taf<T> {
-  private haKekkozusai = new Map<number, T[]>();
-  private bakaweKatoma: T[] = [];
+export class N2kKp6taf<Kek> {
+  private haKekkozusai = new Map<number, Kek[]>();
+  private bakaweKatoma: Kek[] = [];
   constructor(readonly pal6: number) {}
-  private ca3aq(cx: number, cz: number): number { return ( cx + 0o2000 ) * 0o10000 + ( cz + 0o2000 ); }
-  neq2q(x: number, z: number, kek: T): void {
-    const cx = Math.floor(x / this.pal6), cz = Math.floor(z / this.pal6);
-    const ŝ = this.ca3aq(cx, cz);
-    let ĉ = this.haKekkozusai.get(ŝ);
-    if ( !ĉ ) { ĉ = []; this.haKekkozusai.set(ŝ, ĉ); }
-    ĉ.push(kek);
+  private ca3aqK2fe(raqK2fe: number, kaqK2fe: number): number { return ( raqK2fe + 0o2000 ) * 0o10000 + ( kaqK2fe + 0o2000 ); }
+  neq2q(raq: number, kaq: number, kek: Kek): void {
+    const raqK2fe = Math.floor(raq / this.pal6), kaqK2fe = Math.floor(kaq / this.pal6);
+    const ca3aqK2fe = this.ca3aqK2fe(raqK2fe, kaqK2fe);
+    let hatKek = this.haKekkozusai.get(ca3aqK2fe);
+    if ( !hatKek ) { hatKek = []; this.haKekkozusai.set(ca3aqK2fe, hatKek); }
+    hatKek.push(kek);
   }
-  hatsiike(x: number, z: number, ka5ik: number): T[] {
+  hatsiike(raq: number, kaq: number, ka5ik: number): Kek[] {
     this.bakaweKatoma.length = 0o0;
-    const cx0 = Math.floor(( x - ka5ik ) / this.pal6), cx1 = Math.floor(( x + ka5ik ) / this.pal6);
-    const cz0 = Math.floor(( z - ka5ik ) / this.pal6), cz1 = Math.floor(( z + ka5ik ) / this.pal6);
-    for ( let cx = cx0; cx <= cx1; cx++ ) {
-      for ( let cz = cz0; cz <= cz1; cz++ ) {
-        const ĉ = this.haKekkozusai.get(this.ca3aq(cx, cz));
-        if ( ĉ ) for ( let i = 0o0; i < ĉ.length; i++ ) this.bakaweKatoma.push(ĉ[i]);
+    const raqK2feXaqadi = Math.floor(( raq - ka5ik ) / this.pal6), raqK2feTlakakani = Math.floor(( raq + ka5ik ) / this.pal6);
+    const kaqK2feXaqadi = Math.floor(( kaq - ka5ik ) / this.pal6), kaqK2feTlakakani = Math.floor(( kaq + ka5ik ) / this.pal6);
+    for ( let raqK2fe = raqK2feXaqadi; raqK2fe <= raqK2feTlakakani; raqK2fe++ ) {
+      for ( let kaqK2fe = kaqK2feXaqadi; kaqK2fe <= kaqK2feTlakakani; kaqK2fe++ ) {
+        const hatKek = this.haKekkozusai.get(this.ca3aqK2fe(raqK2fe, kaqK2fe));
+        if ( hatKek ) for ( let tom6K2fe = 0o0; tom6K2fe < hatKek.length; tom6K2fe++ ) this.bakaweKatoma.push(hatKek[tom6K2fe]);
       }
     }
     return this.bakaweKatoma;
   }
 }
 
-export function n2kKfekoc2kai(kp6taf: PunktaKp6taf<[ number, number ]>, x: number, z: number, minDist: number): boolean {
-  const hatsiike = kp6taf.hatsiike(x, z, minDist);
-  const m2 = minDist * minDist;
-  for ( let i = 0o0; i < hatsiike.length; i++ ) {
-    const dx = x - hatsiike[i][0o0], dz = z - hatsiike[i][0o1];
-    if ( dx * dx + dz * dz < m2 ) return false;
+export function n2kKfekoc2kai(kp6taf: N2kKp6taf<[ number, number ]>, raq: number, kaq: number, h6kuniM2m2: number): boolean {
+  const hatsiike = kp6taf.hatsiike(raq, kaq, h6kuniM2m2);
+  const h6kuniM2m2Kcakca = h6kuniM2m2 * h6kuniM2m2;
+  for ( let tom6K2fe = 0o0; tom6K2fe < hatsiike.length; tom6K2fe++ ) {
+    const raqH6kuni = raq - hatsiike[tom6K2fe][0o0], kaqH6kuni = kaq - hatsiike[tom6K2fe][0o1];
+    if ( raqH6kuni * raqH6kuni + kaqH6kuni * kaqH6kuni < h6kuniM2m2Kcakca ) return false;
   }
   return true;
 }
 
-export const vesefestaf = ( kozunu: number, rA: number, rB: number ): number =>
-  Math.max(kozunu, rA + rB + KRONALIBERO);
+export const h6kuniKozunu = ( h6kuniXaqadi: number, ka5ikXaqadi: number, ka5ikP2sadi: number ): number =>
+  Math.max(h6kuniXaqadi, ka5ikXaqadi + ka5ikP2sadi + HASOZAQAQUN2);
 
-export function jaqoHaga(heightFn: ( x: number, z: number ) => number, x: number, z: number): number {
+export function jaqoHaga(l6daRaqa: ( raq: number, kaq: number ) => number, raq: number, kaq: number): number {
   const vepat6ni = 0o4;
-  const h0 = heightFn(x, z);
-  return Math.max(Math.abs(heightFn(x + vepat6ni, z) - h0),
-    Math.abs(heightFn(x, z + vepat6ni) - h0)) / vepat6ni;
+  const l6daXaqadi = l6daRaqa(raq, kaq);
+  return Math.max(Math.abs(l6daRaqa(raq + vepat6ni, kaq) - l6daXaqadi),
+    Math.abs(l6daRaqa(raq, kaq + vepat6ni) - l6daXaqadi)) / vepat6ni;
 }
 
-export function spronaP2somani(xP2somani: number, z: number, fado: ( z: number ) => number): number {
-  return xP2somani * ( 0o75/0o100 + 0o25/0o100 * fado(z) );
+export function sefiniP2somani(sefiniRaqa: number, kaq: number, h6w6: ( kaq: number ) => number): number {
+  return sefiniRaqa * ( 0o75/0o100 + 0o25/0o100 * h6w6(kaq) );
 }
 
 export interface Cel2Raqa {
-  x: number; z: number; h: number; s: number;
-  r?: number;
-  plantL6da?: number;
+  raq: number; kaq: number; l6da: number; p6zukani: number;
+  ka5ik?: number;
+  xa3eL6da?: number;
 }
 
-export interface Grovo { x: number; z: number; r: number; }
+export interface C23u { raq: number; kaq: number; ka5ik: number; }
 
-export function kf2Grok6h6n(vem2: number, worldRadius: number,
+export function kf2C23uK6h6(vem2: number, raqaKa5ik: number,
   sakxoCasacakai: () => number,
-  excludeRivers: ( x: number, z: number ) => boolean
-): Grovo[] {
-  const hagrovo: Grovo[] = [];
+  s2tonaK6si: ( raq: number, kaq: number ) => boolean
+): C23u[] {
+  const hatC23u: C23u[] = [];
   let hatsale1a = 0o0;
-  while ( hagrovo.length < vem2 && hatsale1a++ < 0o10000 ) {
+  while ( hatC23u.length < vem2 && hatsale1a++ < 0o10000 ) {
     const tafkaq = sakxoCasacakai() * Math.PI * 0o2;
-    const ka5ik = 0o40 + ( worldRadius - 0o40 ) * Math.sqrt(sakxoCasacakai());
-    const x = Math.sin(tafkaq) * ka5ik;
-    const z = Math.cos(tafkaq) * ka5ik;
-    if ( Math.hypot(x, z) < 0o40 ) continue;
-    if ( excludeRivers(x, z) ) continue;
-    if ( Math.abs(x) > worldRadius + 0o20 || Math.abs(z) > worldRadius + 0o20 ) continue;
-    let troTsiike = false;
-    for ( const g of hagrovo ) {
-      if ( Math.hypot(x - g.x, z - g.z) < 0o40 ) { troTsiike = true; break; }
+    const ka5ik = 0o40 + ( raqaKa5ik - 0o40 ) * Math.sqrt(sakxoCasacakai());
+    const raq = Math.sin(tafkaq) * ka5ik;
+    const kaq = Math.cos(tafkaq) * ka5ik;
+    if ( Math.hypot(raq, kaq) < 0o40 ) continue;
+    if ( s2tonaK6si(raq, kaq) ) continue;
+    if ( Math.abs(raq) > raqaKa5ik + 0o20 || Math.abs(kaq) > raqaKa5ik + 0o20 ) continue;
+    let hatsiike = false;
+    for ( const c23u of hatC23u ) {
+      if ( Math.hypot(raq - c23u.raq, kaq - c23u.kaq) < 0o40 ) { hatsiike = true; break; }
     }
-    if ( troTsiike ) continue;
-    hagrovo.push({ x, z, r: 0o20 + sakxoCasacakai() * 0o60 });
+    if ( hatsiike ) continue;
+    hatC23u.push({ raq, kaq, ka5ik: 0o20 + sakxoCasacakai() * 0o60 });
   }
-  if ( hagrovo.length === 0o0 ) hagrovo.push({ x: 0o70, z: 0o70, r: 0o40 });
-  return hagrovo;
+  if ( hatC23u.length === 0o0 ) hatC23u.push({ raq: 0o70, kaq: 0o70, ka5ik: 0o40 });
+  return hatC23u;
 }
 
-export function hazardaGrovaQar(sakxoCasacakai: () => number, hagrovo: Grovo[]): { x: number; z: number } {
-  const g = hagrovo[( sakxoCasacakai() * hagrovo.length ) | 0o0];
+export function sakxoC23uRaqa(sakxoCasacakai: () => number, hatC23u: C23u[]): { raq: number; kaq: number } {
+  const c23u = hatC23u[( sakxoCasacakai() * hatC23u.length ) | 0o0];
   const tafkaq = sakxoCasacakai() * Math.PI * 0o2;
-  const h6kuni = g.r * ( sakxoCasacakai() + sakxoCasacakai() - 0o1 );
-  return { x: g.x + Math.sin(tafkaq) * h6kuni, z: g.z + Math.cos(tafkaq) * h6kuni };
+  const h6kuni = c23u.ka5ik * ( sakxoCasacakai() + sakxoCasacakai() - 0o1 );
+  return { raq: c23u.raq + Math.sin(tafkaq) * h6kuni, kaq: c23u.kaq + Math.cos(tafkaq) * h6kuni };
 }

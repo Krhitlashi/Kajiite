@@ -1,6 +1,6 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ſ̀ȷɜ ֭ſɭƽɹ }ʃꞇ ſɭˬɹ j͑ʃᴜꞇ 📃 ⧽≻
 
-import { SKULPTAPASO, SKULPTAN, SKULPTAORIGINO, SKULPTAAKTIVA, SKULPTADELTAJ,
+import { SKULPTAPASO, SKULPTA, SKULPTAORIGINO, SKULPTAAKTIVA, SKULPTADELTAJ,
   SKULPTAAKVAMASKO, SKULPTAAKVANIVELO, SKULPTAHAXAIQ,
   SKULPTABIOMOJ, SKULPTABESTOJ } from "./kxe.js";
 import { bikubaPx01o } from "../k2fe/fkabe.js";
@@ -9,11 +9,11 @@ import { bsej2kuqQoxa, h6kuniQoxa } from "../../skek2/p6kpu/mapqoxa.js";
 import { kxeBal2 } from "./bal2-s2kanta.js";
 import { tikRuva } from "../s2cel2f/nala.js";
 import { ruvaDeS2bana, subRuva } from "../nala/ruva.js";
-import { generiT6liman, type GeneritaT6lima } from "../nala/casacakakcasai.js";
-import { generiSetlejon, type GeneritaSetlejo } from "../nala/kekk612sai.js";
+import { vepaqNalaKozu, type GeneritaT6lima } from "../nala/csararuvasai.js";
+import { vepaqKekk612sai, type GeneritaSetlejo } from "../nala/kekk612sai.js";
 import { SKULPTAOBJEKTOJ, SKULPTAHAKAXTE, SKULPTAHAKAS2KANTA,
   SKULPTAHAQAKAJ2 } from "./kxe.js";
-import type { Knat6keqanuKuba, Knat6keqanuK6h6N2k, Knat6keqanuTap2Qoxa,
+import type { Knat6keqanuKuba, Knat6keqanuK6h6N2k, Knat6keqanuTap2S2qena,
   Neq2qObjekto } from "../nala/kaxte/hahunaq.js";
 import type { LasTsiq } from "../nala/1asa-vek2fe.js";
 
@@ -42,8 +42,8 @@ export const GENERITAT6LIMA: GeneritaT6lima | null = ( () => {
   const ruvaS2bana = tikRuva();
   if ( ruvaS2bana === "" ) return null;
   const bal2 = kxeBal2();
-  return generiT6liman(
-    ruvaDeS2bana(ruvaS2bana), SKULPTAN, SKULPTAPASO,
+  return vepaqNalaKozu(
+    ruvaDeS2bana(ruvaS2bana), SKULPTA, SKULPTAPASO,
     SKULPTAORIGINO as [ number, number ], SKULPTAAKVANIVELO,
     ( x, z ) => bsej2kuqQoxa(bal2.qoxa, bal2.pal6, x, z));
 } )();
@@ -51,21 +51,21 @@ export const GENERITAT6LIMA: GeneritaT6lima | null = ( () => {
 export const GENERITASETLEJO: GeneritaSetlejo | null = ( () => {
   if ( !GENERITAT6LIMA ) return null;
   const bal2 = kxeBal2();
-  return generiSetlejon(GENERITAT6LIMA.ruva, GENERITAT6LIMA, {
+  return vepaqKekk612sai(GENERITAT6LIMA.ruva, GENERITAT6LIMA, {
     vem2: SKULPTAAKVANIVELO,
     enQoxa: ( x, z ) => bsej2kuqQoxa(bal2.qoxa, bal2.pal6, x, z),
     pukazDeQoxa: ( x, z ) => h6kuniQoxa(bal2.qoxa, bal2.pal6, x, z),
   });
 } )();
 
-const DELTAJ: Int16Array | null = ( ( d ) => d && d.length === SKULPTAN * SKULPTAN ? d : null )(
+const L6DAVOP2: Int16Array | null = ( ( d ) => d && d.length === SKULPTA * SKULPTA ? d : null )(
   GENERITAT6LIMA || !SKULPTAAKTIVA ? null : kf2Int16(SKULPTADELTAJ));
 const AKVAMASKO: Uint8Array | null = GENERITAT6LIMA ? GENERITAT6LIMA.tsasaMasko
-  : SKULPTAAKTIVA ? kf2K6liq(SKULPTAAKVAMASKO, SKULPTAN * SKULPTAN) : null;
-const BIOMOJ: Uint8Array | null = GENERITAT6LIMA ? GENERITAT6LIMA.habs2
-  : SKULPTAAKTIVA ? kf2Bit3(SKULPTABIOMOJ, SKULPTAN * SKULPTAN) : null;
-const BESTOJ: Uint8Array | null = GENERITAT6LIMA ? GENERITAT6LIMA.hapaga
-  : SKULPTAAKTIVA ? kf2Bit3(SKULPTABESTOJ, SKULPTAN * SKULPTAN) : null;
+  : SKULPTAAKTIVA ? kf2K6liq(SKULPTAAKVAMASKO, SKULPTA * SKULPTA) : null;
+const XA3EVOP2: Uint8Array | null = GENERITAT6LIMA ? GENERITAT6LIMA.habs2
+  : SKULPTAAKTIVA ? kf2Bit3(SKULPTABIOMOJ, SKULPTA * SKULPTA) : null;
+const PAGAVOP2: Uint8Array | null = GENERITAT6LIMA ? GENERITAT6LIMA.hapaga
+  : SKULPTAAKTIVA ? kf2Bit3(SKULPTABESTOJ, SKULPTA * SKULPTA) : null;
 
 export function tikL6da( x: number, z: number ): number {
   return GENERITAT6LIMA ? GENERITAT6LIMA.l6da(x, z) : 0o0;
@@ -87,7 +87,7 @@ export function tsekeGeneritaT6lima(): boolean {
   return GENERITAT6LIMA !== null;
 }
 
-export function tsekeGeneritaSetlejo(): boolean {
+export function s2l2meKekk612sai(): boolean {
   return GENERITASETLEJO !== null;
 }
 
@@ -99,8 +99,8 @@ export function tikHak6h6(): Knat6keqanuK6h6N2k[] {
   return GENERITASETLEJO ? GENERITASETLEJO.hak6h6 : SKULPTAHAKAS2KANTA as Knat6keqanuK6h6N2k[];
 }
 
-export function tikHaqakaj2(): Knat6keqanuTap2Qoxa[] {
-  return GENERITASETLEJO ? GENERITASETLEJO.haqakaj2 : SKULPTAHAQAKAJ2 as Knat6keqanuTap2Qoxa[];
+export function tikHaqakaj2(): Knat6keqanuTap2S2qena[] {
+  return GENERITASETLEJO ? GENERITASETLEJO.haqakaj2 : SKULPTAHAQAKAJ2 as Knat6keqanuTap2S2qena[];
 }
 
 export function tikHatoxemani(): Neq2qObjekto[] {
@@ -115,16 +115,16 @@ export function vegetajxaRuva( kozunuRuva: number ): number {
 const MONDIAPLIIGO = 0x7F4A7C15;
 const KANALOSURTERA = 0o33;
 
-export function mondiaHazardo(): () => number {
+export function nalaK2ma(): () => number {
   if ( !GENERITAT6LIMA ) return Math.random;
   return kf2Sakxo(subRuva(GENERITAT6LIMA.ruva, KANALOSURTERA), MONDIAPLIIGO);
 }
 
 export function knat6keqanuDelta(x: number, z: number): number {
-  if ( !DELTAJ ) return 0o0;
+  if ( !L6DAVOP2 ) return 0o0;
   const fx = ( x - SKULPTAORIGINO[0o0] ) / SKULPTAPASO;
   const fz = ( z - SKULPTAORIGINO[0o1] ) / SKULPTAPASO;
-  return bikubaPx01o(DELTAJ, SKULPTAN, fx, fz) / 0o20;
+  return bikubaPx01o(L6DAVOP2, SKULPTA, fx, fz) / 0o20;
 }
 
 export function kf2Bit3(ne1anesai: string, vem2: number): Uint8Array | null {
@@ -143,19 +143,19 @@ export function kf2Bit3(ne1anesai: string, vem2: number): Uint8Array | null {
 }
 
 export function knat6keqanuBs2(x: number, z: number): number {
-  if ( !BIOMOJ ) return 0o0;
+  if ( !XA3EVOP2 ) return 0o0;
   const fx = ( x - SKULPTAORIGINO[0o0] ) / SKULPTAPASO;
   const fz = ( z - SKULPTAORIGINO[0o1] ) / SKULPTAPASO;
-  const i = Math.max(0o0, Math.min(SKULPTAN - 0o1, Math.floor(fx)));
-  const j = Math.max(0o0, Math.min(SKULPTAN - 0o1, Math.floor(fz)));
-  return BIOMOJ[j * SKULPTAN + i];
+  const i = Math.max(0o0, Math.min(SKULPTA - 0o1, Math.floor(fx)));
+  const j = Math.max(0o0, Math.min(SKULPTA - 0o1, Math.floor(fz)));
+  return XA3EVOP2[j * SKULPTA + i];
 }
 
 export function knat6keqanuPaga(x: number, z: number): number {
-  if ( !BESTOJ ) return 0o0;
+  if ( !PAGAVOP2 ) return 0o0;
   const fx = ( x - SKULPTAORIGINO[0o0] ) / SKULPTAPASO;
   const fz = ( z - SKULPTAORIGINO[0o1] ) / SKULPTAPASO;
-  const i = Math.max(0o0, Math.min(SKULPTAN - 0o1, Math.floor(fx)));
-  const j = Math.max(0o0, Math.min(SKULPTAN - 0o1, Math.floor(fz)));
-  return BESTOJ[j * SKULPTAN + i];
+  const i = Math.max(0o0, Math.min(SKULPTA - 0o1, Math.floor(fx)));
+  const j = Math.max(0o0, Math.min(SKULPTA - 0o1, Math.floor(fz)));
+  return PAGAVOP2[j * SKULPTA + i];
 }

@@ -9,12 +9,12 @@ import { kf2S2banaCac2sex } from "../p6kpu/gek2f.js";
 import { kf2Cah6k6Pukek } from "../p6kpu/pukek.js";
 import { weh2Ruva, veHuna } from "../p6kpu/haweh2.js";
 import { ksakaAih } from "../../kanta/gawe/baskakefani.js";
-import { kf2Mangxajxojn } from "../w2ta/m7x/raqa.js";
-import { tlunakF6f2n } from "../w2ta/m7x/1asa-g2b2.js";
-import { tlunakMangxCax2l, KEHUWEH2 } from "../w2ta/cax2loj.js";
+import { kf2Cageq } from "../w2ta/m7x/raqa.js";
+import { tlunakF6f2 } from "../w2ta/m7x/1asa-g2b2.js";
+import { tlunakKofaMangx, KEHUWEH2 } from "../w2ta/kofa.js";
 import { k2fKekkozusai } from "../p6kpu/cac2sex/kozu.js";
-import { kf2RinganKozun, kf2Trah6ponPordTruon, GOLD, GOLDSOFT, GOLDWARM } from "./hac2h2/haqoxa.js";
-import { tlunakInternanW2tan, tlunakVendocax2ln } from "./hac2h2/w2ta.js";
+import { kf2RinganKozun, kf2H6w6Kev, GOLD, GOLDSOFT, GOLDWARM } from "./hac2h2/haqoxa.js";
+import { tlunakGekCeh2, tlunakCavet2fe } from "./hac2h2/w2ta.js";
 import { tlunakSahakananCah6k6 } from "./hac2h2/hatu5ekani1el2sai.js";
 import { kobesaiCu3un, restarigiC2h2 } from "./hac2h2/kanta.js";
 import { k2reiLitajnHaweh2, eniriSxipanC2h2 } from "./hac2h2/vaknesmi.js";
@@ -144,14 +144,14 @@ export function eniriC2h2(
       tu5ekani1el2saiQoxa.moveTo(-hw, 0o0); tu5ekani1el2saiQoxa.lineTo(hw, 0o0);
       tu5ekani1el2saiQoxa.lineTo(hw, l6da); tu5ekani1el2saiQoxa.lineTo(-hw, l6da);
       tu5ekani1el2saiQoxa.closePath();
-      tu5ekani1el2saiQoxa.holes.push(kf2Trah6ponPordTruon(pordKozunu, pordTeru, pordL6da, pordRadiKozunu, pordRadiTeru));
+      tu5ekani1el2saiQoxa.holes.push(kf2H6w6Kev(pordKozunu, pordTeru, pordL6da, pordRadiKozunu, pordRadiTeru));
       const tu5ekani1el2saiGeo = new THREE.ExtrudeGeometry(tu5ekani1el2saiQoxa, { depth: muraKof, bevelEnabled: false, curveSegments: 0o20 });
       tu5ekani1el2saiGeo.translate(0o0, 0o0, -muraKof / 0o2);
       const tu5ekani1el2sai = new THREE.Mesh(tu5ekani1el2saiGeo, muraPukek);
       tu5ekani1el2sai.position.set(0o0, y, hd);
       pordTu5ekani1el2sai.add(tu5ekani1el2sai);
 
-      const truKonturo = kf2JoqanKkaxten(kf2Trah6ponPordTruon(pordKozunu, pordTeru, pordL6da, pordRadiKozunu, pordRadiTeru), 0o0);
+      const truKonturo = kf2JoqanKkaxten(kf2H6w6Kev(pordKozunu, pordTeru, pordL6da, pordRadiKozunu, pordRadiTeru), 0o0);
       const pordRando = new THREE.Mesh(
         new THREE.TubeGeometry(truKonturo, 0o200, 0o1/0o20, 0o14, true),
         joqaPukek
@@ -261,7 +261,7 @@ export function eniriC2h2(
       group.add(pjoqa);
     }
 
-    tlunakInternanW2tan(group, spec.type, hw, hd, y, l6da, et, havem2,
+    tlunakGekCeh2(group, spec.type, hw, hd, y, l6da, et, havem2,
       lignaPukek, metalaPukek, joqaPukek,
       tolaWeh2, kusenaWeh2, sys.hacamu1a);
 
@@ -364,7 +364,7 @@ export function eniriC2h2(
     const mw = Math.min(spec.w, 0o10), md = Math.min(spec.d, 0o10);
     const vendProfundo = 0o12/0o10;
     const vendZ = -md / 0o2 + 0o2/0o10 + vendProfundo / 0o2;
-    const vendTeru = tlunakVendocax2ln(group, vendZ,
+    const vendTeru = tlunakCavet2fe(group, vendZ,
       Math.min(mw * 0o2 - 0o1, 0o6), vendProfundo, 0o0, lignaPukek, joqaPukek);
     const pot = new THREE.Mesh(
       new THREE.CylinderGeometry(0o3/0o10, 0o3/0o10, 0o4/0o10, 0o16),
@@ -374,7 +374,7 @@ export function eniriC2h2(
     pot.castShadow = true;
     group.add(pot);
     const steamPos = new THREE.Vector3(-0o5/0o10, vendTeru + 0o5/0o10, vendZ);
-    const vapor = tlunakF6f2n(group, steamPos);
+    const vapor = tlunakF6f2(group, steamPos);
     sys.vaporHaf2m2 = [ { ...vapor, ph: 0o0 } ];
     const cax2lX = Math.min(0o20/0o10, Math.max(0o7/0o10, mw / 0o2 - 0o5/0o4));
     const cax2lZ = Math.min(0o22/0o10, Math.max(0o7/0o10, md / 0o2 - 0o5/0o4));
@@ -384,10 +384,10 @@ export function eniriC2h2(
       : [];
     const hacax2l: { x: number; z: number }[] = [];
     for ( const [ tx, tz ] of cax2lHaqar ) {
-      tlunakMangxCax2l(group, tx, tz, 0o0, lignaPukek, joqaPukek, tz < 0o0);
+      tlunakKofaMangx(group, tx, tz, 0o0, lignaPukek, joqaPukek, tz < 0o0);
       hacax2l.push({ x: tx, z: tz });
     }
-    const items = kf2Mangxajxojn(group, 0o0, 0o0, hacax2l);
+    const items = kf2Cageq(group, 0o0, 0o0, hacax2l);
     sys.m7x = items;
   }
 

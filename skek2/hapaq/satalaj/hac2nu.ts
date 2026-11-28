@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { kf2CibeKen2qQoxa } from "../../p6kpu/haqoxa.js";
 import { paqPukek, type VepaqSpec } from "./hahunaq.js";
 
-export function tlunakDiamantanSpegulon(qena: THREE.Scene, spec: VepaqSpec, group: THREE.Group, w: number): void {
+export function tlunakT6hk2Peqeni(qena: THREE.Scene, spec: VepaqSpec, group: THREE.Group, w: number): void {
   const mg = group.clone();
   mg.scale.y = -0o1;
   mg.position.y = ( spec.h0 || 0o0 ) - 0o2/0o100;
@@ -63,7 +63,7 @@ export function kf2TanekanPukazanQoxaKefoun(hw: number, hd: number, y: number,
   return geo;
 }
 
-export function tlunakTavolanRandon(geos: THREE.BufferGeometry[], hw: number, hd: number, y: number, s2sabo: number, b6k61oL6da: number): void {
+export function tlunakKofaKukaz(geos: THREE.BufferGeometry[], hw: number, hd: number, y: number, s2sabo: number, b6k61oL6da: number): void {
   const lipoL6da = 0o1/0o50;
   geos.push(kf2TanekanPukazanQoxaKefoun(hw, hd, y + b6k61oL6da - RANDOL6DA, s2sabo));
   geos.push(kf2TanekanPukazanQoxaKefoun(hw, hd, y + b6k61oL6da, s2sabo, lipoL6da));

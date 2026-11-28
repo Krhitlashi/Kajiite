@@ -1,10 +1,10 @@
 // ≺⧼ ſᶘᴜ j͐ʃɔ ſᶘᴜ ʌ }ʃɹƽ 📃 ⧽≻
 
 import * as THREE from "three";
-import { vepaqC2kanu, PONTK6H6AKMAERPONO } from "../../skek2/qa12ke/qakaj2/c2kanu.js";
-import { tlunakEnirejon } from "../../skek2/hapaq/satalaj/c2h2.js";
-import { vepaqSatalon } from "../../skek2/hapaq/satalaj-hapaq.js";
-import { vepaqHak6h6n } from "../../skek2/qa12ke/hak6h6.js";
+import { vepaqC2kanu, C2KANUK6H6AKMAERPONO } from "../../skek2/qa12ke/qakaj2/c2kanu.js";
+import { tlunakKu3aKev } from "../../skek2/hapaq/satalaj/c2h2.js";
+import { vepaqPaq } from "../../skek2/hapaq/satalaj-hapaq.js";
+import { vepaqHak6h6 } from "../../skek2/qa12ke/hak6h6.js";
 import { kas2kantaHasoza } from "../../skek2/qa12ke/hak6h6/hahunaq.js";
 import { STUPARISERO, K6H6AKMARL6DA } from "../../skek2/qa12ke/hak6h6/havecax2l.js";
 import { SANKTEJABAZPA12L6DA, SANKTEJABAZPA12KROMO }
@@ -41,7 +41,7 @@ function cel2nu(thaweni: boolean, vop2lna: string): void {
       "ſɟɹƽ ꞁȷ̀ᴜ }ʃw ｡ j͐ʃƽɜ ʌ ſɭᴜc̗ ɭʃɜ ｡ j͑ʃᴜ ſȷᴜ ʌ ſɭᴜ ʌ j͑ʃᴜ ꞁȷ̀ᴜ");
   }
   qena.updateMatrixWorld(true);
-  for ( const x of [ -PONTK6H6AKMAERPONO / 0o2, sahakani + PONTK6H6AKMAERPONO / 0o2 ] ) {
+  for ( const x of [ -C2KANUK6H6AKMAERPONO / 0o2, sahakani + C2KANUK6H6AKMAERPONO / 0o2 ] ) {
     const cabole = new THREE.Raycaster(new THREE.Vector3(x, -0o2, 0o0), new THREE.Vector3(0o0, 0o1, 0o0));
     cel2nu(cabole.intersectObjects(qena.children, true).length > 0o0,
       "ſ̀ȷᴜ ſɭᴜƽ ʌ ſɟɹƽ ꞁȷ̀ᴜ }ʃw ｡ ſןɔ ʌ ſɭɜʞ ɭl̀ᴜ ʌ ſɭэ ֭ſɭэ ʌ ɭl̀ᴜȝ ſןᴜ ɭʃɔ");
@@ -51,7 +51,7 @@ function cel2nu(thaweni: boolean, vop2lna: string): void {
 {
   const hate2 = new THREE.Group();
   const pukek = new THREE.MeshStandardMaterial();
-  tlunakEnirejon(hate2, 0o10, pukek, pukek, 0o1, 0o4, true);
+  tlunakKu3aKev(hate2, 0o10, pukek, pukek, 0o1, 0o4, true);
   const hakula: THREE.Object3D[] = [];
   hate2.traverse(m2rap2 => {
     if ( m2rap2.name === "porda-nageto" ) hakula.push(m2rap2);
@@ -82,7 +82,7 @@ function cel2nu(thaweni: boolean, vop2lna: string): void {
 {
   const qena = new THREE.Scene();
   const mut6q = ( x: number, z: number ): number => x * 0o1/0o4;
-  const hate2 = vepaqSatalon({
+  const hate2 = vepaqPaq({
     x: 0o0, z: 0o0, type: "qaman2", name: "tsaletsa", havem2: 0o7,
     w: 0o10, d: 0o10, b6k61oL6da: 0o3, sube: 0o7, rot: 0o0, h0: 0o0,
   }, qena, [], mut6q);
@@ -101,11 +101,11 @@ function cel2nu(thaweni: boolean, vop2lna: string): void {
   const mut6q = ( x: number, z: number ): number => z > 0o1 && z < 0o3 ? 0o3/0o2 : -0o2;
   const t6g6 = new THREE.MeshStandardMaterial();
   const t6hna = new THREE.MeshStandardMaterial();
-  vepaqHak6h6n(qena, [ {
+  vepaqHak6h6(qena, [ {
     pts: [ [ 0o0, 0o0 ], [ 0o0, 0o1 ], [ 0o0, 0o2 ], [ 0o0, 0o3 ], [ 0o0, 0o4 ] ],
     w: 0o7/0o4, capat6: true,
-    heightFn: ( x, z ) => 0o2 - z * 0o1/0o2,
-    mut6qFn: mut6q,
+    l6daSukf2q: ( x, z ) => 0o2 - z * 0o1/0o2,
+    mut6qSukf2q: mut6q,
   } ], mut6q, t6g6, t6hna);
   for ( const kek of kas2kantaHasoza ) {
     for ( const [ x, y, z ] of [ [ kek.x1, kek.y0, kek.z1 ],
@@ -121,13 +121,13 @@ function cel2nu(thaweni: boolean, vop2lna: string): void {
   const qena = new THREE.Scene();
   const mut6q = (): number => -0o2;
   const tsasa = (): number => 0o0;
-  vepaqHak6h6n(qena, [ {
+  vepaqHak6h6(qena, [ {
     pts: [ [ 0o0, 0o0 ], [ 0o0, 0o1 ], [ 0o0, 0o2 ], [ 0o0, 0o3 ], [ 0o0, 0o4 ] ],
     w: 0o7/0o4, capat6: true,
-    heightFn: ( x, z ) => 0o1 - z,
-    mut6qFn: mut6q,
+    l6daSukf2q: ( x, z ) => 0o1 - z,
+    mut6qSukf2q: mut6q,
   } ], mut6q, new THREE.MeshStandardMaterial(), new THREE.MeshStandardMaterial(), [],
-  { tsasaFn: tsasa } );
+  { tsasaSukf2q: tsasa } );
   const subakvaj = kas2kantaHasoza.filter(kek => kek.z1 >= 0o2);
   cel2nu(subakvaj.length > 0o0, "ſןɔ ʌ j͑ʃɜ ſɭ,ᴜ ʌ j͑ʃᴜ ꞁȷ̀ᴜ ʌ ſᶘᴜ j͑ʃᴜ ｡ ſᶘᴜ j͐ʃɔ ſᶘᴜ");
   const natakatomasai = mut6q() + K6H6AKMARL6DA + STUPARISERO;

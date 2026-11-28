@@ -14,21 +14,21 @@ const h6w6iCa1ara = new Map<string, ( () => void )[]>();
 let stih2Id: string | null = null;
 let tlakakaiId: string | null = null;
 
-export function kf2S2k61o( id: string, onH6w6i?: () => void, jeVasaka?: () => void ): S2k61o {
+export function kf2S2k61o( id: string, tlak2H6w6i?: () => void, tlak2Vasaka?: () => void ): S2k61o {
   const kxe = s2k61oBal2.get(id);
   if ( kxe ) {
-    if ( onH6w6i ) h6w6iCa1ara.get(id)!.push(onH6w6i);
+    if ( tlak2H6w6i ) h6w6iCa1ara.get(id)!.push(tlak2H6w6i);
     return kxe;
   }
   const kfe = document.getElementById(id);
   if ( !kfe ) throw new Error("j͑ʃɹ ɭʃɜ }ʃᴜ ʌ }ʃɹ ɭʃᴜ }ʃw ｡ " + id);
-  h6w6iCa1ara.set(id, onH6w6i ? [ onH6w6i ] : []);
+  h6w6iCa1ara.set(id, tlak2H6w6i ? [ tlak2H6w6i ] : []);
 
   function kobe(): void {
     if ( !kfe!.classList.contains("laqazi") ) return;
     kfe!.classList.remove("laqazi");
     if ( stih2Id === id ) stih2Id = null;
-    jeVasaka?.();
+    tlak2Vasaka?.();
   }
 
   const s2k61o: S2k61o = {
@@ -43,7 +43,7 @@ export function kf2S2k61o( id: string, onH6w6i?: () => void, jeVasaka?: () => vo
       }
       stih2Id = id;
       kfe!.classList.add("laqazi");
-      jeVasaka?.();
+      tlak2Vasaka?.();
       for ( const f of h6w6iCa1ara.get(id)! ) f();
     },
     pukxei(): void {
@@ -52,7 +52,7 @@ export function kf2S2k61o( id: string, onH6w6i?: () => void, jeVasaka?: () => vo
       kfe!.classList.remove("laqazi");
       if ( stih2Id === id ) stih2Id = null;
       tlakakaiId = null;
-      jeVasaka?.();
+      tlak2Vasaka?.();
       if ( ca12na ) s2k61oBal2.get(ca12na)?.h6w6i();
     },
     kobe,
@@ -67,7 +67,7 @@ export function kf2S2k61o( id: string, onH6w6i?: () => void, jeVasaka?: () => vo
   return s2k61o;
 }
 
-export function pukxeiCa1arajnVulajn(): void {
+export function pukxeiCa1araVula(): void {
   for ( const s2k61oUnu of s2k61oBal2.values() ) s2k61oUnu.kobe();
   stih2Id = null;
   tlakakaiId = null;

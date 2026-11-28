@@ -3,11 +3,11 @@
 import { tikHaqakaj2 } from "../../kanta/mut6q-havop2/3ohk2ni52sai.js";
 import { l6da } from "../../kanta/nala/mut6q-soza.js";
 import { k6h6Veb6kekaP2somani } from "../../skek2/qa12ke/k6h6-caxlefkakai.js";
-import { kf2BazanK6h6L6dan } from "../../skek2/qa12ke/hak6h6/l6da.js";
+import { kf2KozuK6h6L6da } from "../../skek2/qa12ke/hak6h6/l6da.js";
 import { kf2NivelanS2qena } from "../../skek2/qa12ke/hak6h6/havem2.js";
 import { K6H6ADIORITAP2SOMANI,
   K6H6AEKSTERAP2SOMANI, K6H6ATRUAP2SOMANI, k6h6SefiniP2somani } from "../../skek2/qa12ke/hak6h6/havecax2l.js";
-import { kf2Haknece, kf2Tap2jnPoligonojn } from "../../skek2/qa12ke/hak6h6/hapa12.js";
+import { kf2Haknece, kf2Tap2Qoxa } from "../../skek2/qa12ke/hak6h6/hapa12.js";
 import { tsasatlakak, kf2Vecax2lanNala } from "./p6kpu.js";
 import type { K6h6N2k } from "../../skek2/qa12ke/k6h6-caxlefkakai/hahunaq.js";
 
@@ -56,7 +56,7 @@ console.log("<( ᶅſэ ſ͕ɭᴜ ʌ ſןᴜ ſᶘɹ )>");
 let qun2j = 0o0;
 for ( const k of haveb6kek ) {
   const knece = kf2Haknece(k.c2w2qa, k.hapukxe, k.s2sabo);
-  const b6qaiQafej2 = kf2Tap2jnPoligonojn(knece);
+  const b6qaiQafej2 = kf2Tap2Qoxa(knece);
   for ( const b of knece ) {
     for ( const f of [ -0o1, 0o0, 0o1 ] ) {
       const px = b.ux * K6H6ATRUAP2SOMANI * 0.98 - b.uz * K6H6AEKSTERAP2SOMANI * 0.9 * f;
@@ -71,7 +71,7 @@ for ( const k of haveb6kek ) {
 console.log(`  ᶅſэ ſ͕ɭᴜ ʌ ſןᴜ ſᶘɹ ʌ ſןɔ ${qun2j}`);
 
 console.log("<( j͐ʃэ ɭ(ᴜ ʌ ſɭэ ֭ſɭэ )>");
-const kozunu = kf2BazanK6h6L6dan(l6da);
+const kozunu = kf2KozuK6h6L6da(l6da);
 const k6h6L6da = nala.k6h6L6da;
 let diferencoMaks = 0o0, diferencoQar = "";
 for ( let i = 0o0; i < HAKAS2KANTA.length; i++ ) {

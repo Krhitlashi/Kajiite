@@ -1,7 +1,7 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ꞁȷ̀ᴜ j͑ʃʞᴜ ɔ˞ͷ̗ʞ 📃 ⧽≻
 import * as THREE from "three";
 import { hunanu } from "../haweh2.js";
-import { k2fKonturanQoxan, kf2P2t6zoCac2sex, p2somani } from "./pukek.js";
+import { k2fSiraq, kf2P2t6zoTahaq, ve3aqTahaq } from "./pukek.js";
 
 function kf2Kxa(): Path2D {
   const kxa = new Path2D();
@@ -14,7 +14,7 @@ function kf2Kxa(): Path2D {
   return kxa;
 }
 
-function kf2Lobon(saxeni: number, pal6: number, vek2fe: number): Path2D {
+function kf2Slaf(saxeni: number, pal6: number, vek2fe: number): Path2D {
   const l6ksabosai = new Path2D();
   const vem2 = ( h6kuni: number ): number => 0o400 + vek2fe * h6kuni;
   l6ksabosai.moveTo(vem2(0o30), saxeni);
@@ -30,10 +30,10 @@ function kf2Lobon(saxeni: number, pal6: number, vek2fe: number): Path2D {
   return l6ksabosai;
 }
 
-function k2fRipojn(kuns2bana: CanvasRenderingContext2D, weh2: number): void {
+function k2fKsik(kuns2bana: CanvasRenderingContext2D, weh2: number): void {
   for ( const vek2fe of [ -0o1, 0o1 ] ) {
     for ( const [ saxeni, pal6 ] of [ [ 0o700, 0o200 ], [ 0o1200, 0o260 ], [ 0o1500, 0o220 ] ] ) {
-      k2fKonturanQoxan(kuns2bana, kf2Lobon(saxeni, pal6, vek2fe), weh2, 0o14, 0o4);
+      k2fSiraq(kuns2bana, kf2Slaf(saxeni, pal6, vek2fe), weh2, 0o14, 0o4);
     }
   }
   kuns2bana.beginPath();
@@ -45,16 +45,16 @@ function k2fRipojn(kuns2bana: CanvasRenderingContext2D, weh2: number): void {
   kuns2bana.stroke();
 }
 
-export const kf2AsfanSlafCac2sex = p2somani((): THREE.CanvasTexture => {
+export const kf2AsfanSlafCac2sex = ve3aqTahaq((): THREE.CanvasTexture => {
   const kozuni = 0xb868d0;
   const sefini = 0o1000, l6da = 0o2000;
-  return kf2P2t6zoCac2sex(sefini, l6da, ( kuns2bana ) => {
+  return kf2P2t6zoTahaq(sefini, l6da, ( kuns2bana ) => {
     kuns2bana.clearRect(0o0, 0o0, sefini, l6da);
     const kxa = kf2Kxa();
-    k2fKonturanQoxan(kuns2bana, kxa, kozuni, 0o30, 0o4);
+    k2fSiraq(kuns2bana, kxa, kozuni, 0o30, 0o4);
     kuns2bana.save();
     kuns2bana.clip(kxa);
-    k2fRipojn(kuns2bana, kozuni);
+    k2fKsik(kuns2bana, kozuni);
     kuns2bana.restore();
-  }, [ 0o1, 0o1 ], { g2b2: THREE.ClampToEdgeWrapping });
+  }, [ 0o1, 0o1 ], { vas2flof: THREE.ClampToEdgeWrapping });
 });

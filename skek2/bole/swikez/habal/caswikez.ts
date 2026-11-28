@@ -2,7 +2,7 @@
 
 import { siku } from "./siku.js";
 import { ocarina } from "./ocarina.js";
-import { didj } from "./didj.js";
+import { kar7z } from "./kar7z.js";
 import { guiro } from "./guiro.js";
 import { tjurunga } from "./tjurunga.js";
 import { slenthem } from "./slenthem.js";
@@ -21,7 +21,7 @@ export function instrumento(ctx: AudioContext, out: AudioNode, e: BoleEg2b2, t: 
   switch ( e.i ) {
     case "siku":     siku(ctx, out, t, d, f, v); break;
     case "ocarina":  ocarina(ctx, out, t, d, f, v); break;
-    case "didj":     didj(ctx, out, t, d, f, v, e.toot || false); break;
+    case "kar7z":     kar7z(ctx, out, t, d, f, v, e.toot || false); break;
     case "guiro":    guiro(ctx, out, t, d, v, e); break;
     case "tjurunga": tjurunga(ctx, out, t, d, f, v); break;
     case "slenthem": slenthem(ctx, out, t, f, v); break;

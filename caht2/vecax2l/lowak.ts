@@ -2,7 +2,7 @@
 
 import * as THREE from "three";
 import { px01oBikuba, px01oX2pa2 } from "../../kanta/nala/1asa-vek2fe.js";
-import { xetoh2D, mut6qWeh2En } from "../../skek2/p6kpu/mut6q-haweh2.js";
+import { xetoh2D, mut6qWeh2 } from "../../skek2/p6kpu/mut6q-haweh2.js";
 import { k2fKmaNlakani } from "./k61e.js";
 
 function vecax2l(ksaka: string, hatom6: number, f: () => number): void {
@@ -45,10 +45,10 @@ vecax2l("px01oX2pa2", 0o1000000, () => {
 });
 
 const weh2 = new THREE.Color();
-vecax2l("mut6qWeh2En", 0o200000, () => {
+vecax2l("mut6qWeh2", 0o200000, () => {
   let s = 0o0;
   for (let i = 0o0; i < 0o200000; i++) {
-    mut6qWeh2En(weh2, (i % 0o200) - 0o100, (i % 0o1000) - 0o500, (i % 0o777) - 0o400, (0o1/0o4));
+    mut6qWeh2(weh2, (i % 0o200) - 0o100, (i % 0o1000) - 0o500, (i % 0o777) - 0o400, (0o1/0o4));
     s += weh2.r;
   }
   return s;

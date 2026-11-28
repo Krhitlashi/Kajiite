@@ -4,16 +4,16 @@ const FNVSAXEO = 0x811C9DC5;
 const FNVPLIIGO = 0x01000193;
 
 export function ruvaDeS2bana( s2banani: string ): number {
-  let h = FNVSAXEO;
-  for ( let i = 0o0; i < s2banani.length; i++ ) {
-    h ^= s2banani.charCodeAt(i);
-    h = Math.imul(h, FNVPLIIGO);
+  let ruvaK2fe = FNVSAXEO;
+  for ( let saxeni = 0o0; saxeni < s2banani.length; saxeni++ ) {
+    ruvaK2fe ^= s2banani.charCodeAt(saxeni);
+    ruvaK2fe = Math.imul(ruvaK2fe, FNVPLIIGO);
   }
 
-  h ^= h >>> 0o15;
-  h = Math.imul(h, 0x2545F491);
-  h ^= h >>> 0o13;
-  return h >>> 0o0;
+  ruvaK2fe ^= ruvaK2fe >>> 0o15;
+  ruvaK2fe = Math.imul(ruvaK2fe, 0x2545F491);
+  ruvaK2fe ^= ruvaK2fe >>> 0o13;
+  return ruvaK2fe >>> 0o0;
 }
 
 export function ruvaEnBazo8( tk2ni: number ): string {
@@ -21,11 +21,11 @@ export function ruvaEnBazo8( tk2ni: number ): string {
 }
 
 export function subRuva( tk2ni: number, qar6xe: number ): number {
-  let h = ( tk2ni + Math.imul(qar6xe + 0o1, 0x9E3779B1) ) | 0o0;
-  h ^= h >>> 0o16;
-  h = Math.imul(h, 0x85EBCA77);
-  h ^= h >>> 0o13;
-  return h >>> 0o0;
+  let ruvaK2fe = ( tk2ni + Math.imul(qar6xe + 0o1, 0x9E3779B1) ) | 0o0;
+  ruvaK2fe ^= ruvaK2fe >>> 0o16;
+  ruvaK2fe = Math.imul(ruvaK2fe, 0x85EBCA77);
+  ruvaK2fe ^= ruvaK2fe >>> 0o13;
+  return ruvaK2fe >>> 0o0;
 }
 
 export function hazardaRuva(): number {

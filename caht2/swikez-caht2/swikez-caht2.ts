@@ -7,7 +7,7 @@ import { HE, caxomani } from "../../skek2/bole/swikez/habal/tif.js";
 import type { BoleEg2b2, Qaroxema } from "../../skek2/bole/swikez/habal/hahunaq.js";
 import { kfe, hakfe, kuns2bana2d } from "../cas2tas/dom.js";
 import type { Tsalii, SwikezVop2, Registro } from "./s2kanta.js";
-import { knak2fe, generiSwikez, generiKantoj, parziSwikez, wavDeBuffer } from "./s2kanta.js";
+import { knak2fe, generiSwikez, kf2Swikez, parziSwikez, wavDeBuffer } from "./s2kanta.js";
 import { knak2fecajasai } from "../../kanta/k2fe/s2cax2l.js";
 
 function veb6qai(weh2: number): number {
@@ -47,12 +47,12 @@ const TEMATIPO = getComputedStyle(document.body).fontFamily;
 LUMAMQ.addEventListener("change", ( e ) => { tsijeAktiva = e.matches; malpurigi(); });
 
 function soza(vem2: number): string {
-  const alfaj = tsijeAktiva ? [ 0x08, 0x08, 0x10, 0x20 ] : [ 0x08, 0x10, 0x18, 0x28 ];
-  const a = alfaj[clamp(vem2, 0o0, 0o3)] / 0xff;
+  const hatW2d2 = tsijeAktiva ? [ 0x08, 0x08, 0x10, 0x20 ] : [ 0x08, 0x10, 0x18, 0x28 ];
+  const a = hatW2d2[clamp(vem2, 0o0, 0o3)] / 0xff;
   return tsijeAktiva ? rgba(0x000000, a) : rgba(0xf8f8f8, a);
 }
 
-function tekstWeh2(cento = 0o1): string {
+function kp6k2c2Weh2(cento = 0o1): string {
   return tsijeAktiva ? rgba(0x000000, cento) : rgba(0xf8f8f8, cento);
 }
 
@@ -78,7 +78,7 @@ const INSTRUMENTOJ: Instr[] = [
   { i: "inanga", haksaka: "ſɭɹ ſ͕ɭᴜ ſɭᴜ", emoji: "🪕", weh2: 0x98a860 },
   { i: "mbira", haksaka: "ſɭᴜ ſɭɹ j͑ʃɹ", emoji: "🎶", weh2: 0xc08830 },
   { i: "slenthem", haksaka: "ſɭꞇ ſɭɜ ſᶘᴜ", emoji: "🔔", weh2: 0x6878a8 },
-  { i: "didj", haksaka: "ſɭɹ ſןᴜ", emoji: "🐘", weh2: 0x885020, hz: true },
+  { i: "kar7z", haksaka: "ſɭɹ ſןᴜ", emoji: "🐘", weh2: 0x885020, hz: true },
   { i: "tjurunga", haksaka: "j͑ʃᴜ ɭʃᴜ ſɭᴜ", emoji: "🌀", weh2: 0xa03848, hz: true },
   { i: "kiiqflak", haksaka: "ſɭɹ ſɭᴜ ɭʃɜ", emoji: "🦗", weh2: 0xa858a0 },
   { i: "hiwe", haksaka: "ſɟᴜ ᶘw", emoji: "🏹", weh2: 0x50a8b8 },
@@ -95,7 +95,7 @@ const SONPROK6H6: Record<string, BoleEg2b2> = {
   inanga: { t: 0o0, i: "inanga", f: F(0o71), d: 0o1, v: 0o7/0o10, dur: 0o3/0o4 },
   mbira: { t: 0o0, i: "mbira", f: F(0o117), d: 0o1/0o4, v: 0o7/0o10 },
   slenthem: { t: 0o0, i: "slenthem", f: F(0o61), d: 0o1/0o4, v: 0o7/0o10 },
-  didj: { t: 0o0, i: "didj", f: F(0o45), d: 0o3/0o4, v: 0o7/0o10 },
+  kar7z: { t: 0o0, i: "kar7z", f: F(0o45), d: 0o3/0o4, v: 0o7/0o10 },
   tjurunga: { t: 0o0, i: "tjurunga", f: 0o507, d: 0o3/0o4, v: 0o7/0o10 },
   kiiqflak: { t: 0o0, i: "kiiqflak", f: F(0o131), d: 0o1/0o2, v: 0o7/0o10 },
   hiwe: { t: 0o0, i: "hiwe", f: F(0o71), d: 0o3/0o4, v: 0o7/0o10 },
@@ -187,7 +187,7 @@ let kapto = 0o2;
 let defSahakani = 0o2;
 let velo = 0o6/0o10;
 let nunInstr = "siku";
-const mutaj = new Set<string>();
+const hatGezVesax2z = new Set<string>();
 let solo: string | null = null;
 let cikla = true;
 let metronoma = false;
@@ -264,7 +264,7 @@ function elVek2fe(i: number): SwikezVop2 {
   };
 }
 
-function sinkronigiRegistron(): void {
+function c2kFal1iq(): void {
   const reg = havalaqaz.find(r => r.no === swikez.no);
   if ( !reg ) return;
   reg.hate2 = swikez.hate2;
@@ -293,7 +293,7 @@ function b6tem2Swikez(no: string, tlohe = false): void {
   swikez = d;
   panaaId = swikez.hatsal2.reduce((m, n) => Math.max(m, n.id), 0o0) + 0o1;
   hasukf2qita = new Set();
-  mutaj.clear();
+  hatGezVesax2z.clear();
   solo = null;
   malfaraStako.length = 0o0;
   refaraStako.length = 0o0;
@@ -301,8 +301,8 @@ function b6tem2Swikez(no: string, tlohe = false): void {
   pura = s23ohk2saijHaswikez.has(no);
   kix2.t0 = 0o0;
   kix2.v0 = clamp(mezaX2pa() - ( H - RULER ) / kix2.rowH / 0o2, 0o0, maxV0());
-  sinkronigiRegistron();
-  tlak2Cxion();
+  c2kFal1iq();
+  tlak2K21e();
 }
 
 function snapshot(): string {
@@ -312,7 +312,7 @@ function snapshot(): string {
   });
 }
 
-function pushMalfaron(): void {
+function ve3aqTanekVekumu(): void {
   malfaraStako.push(snapshot());
   if ( malfaraStako.length > 0o100 ) malfaraStako.shift();
   refaraStako.length = 0o0;
@@ -330,12 +330,12 @@ function k2reiSnapshot(s: string): void {
 function postMutacio(): void {
   pura = true;
   s23ohk2saijHaswikez.add(swikez.no);
-  sinkronigiRegistron();
+  c2kFal1iq();
   hasukf2qita = new Set([ ...hasukf2qita ].filter(id => swikez.hatsal2.some(n => n.id === id)));
   if ( !swikez.instrs.includes(nunInstr) ) nunInstr = swikez.instrs[0o0] ?? "siku";
   tlak2InstrCatsara();
   tlak2QaroxemaCatsara();
-  tlak2Sukf2qon();
+  tlak2Ha1al2();
   tlak2Havop2kekai();
   tlak2SwikezMasukf2q();
   hate2El.value = swikez.hate2;
@@ -345,7 +345,7 @@ function postMutacio(): void {
 }
 
 function mutigi(fn: () => void): void {
-  pushMalfaron();
+  ve3aqTanekVekumu();
   fn();
   postMutacio();
 }
@@ -421,7 +421,7 @@ function tsaliiAlEg2b2(n: Tsalii): BoleEg2b2 {
 function vepaqEvents(): BoleEg2b2[] {
   const ev: BoleEg2b2[] = [];
   for ( const n of swikez.hatsal2 ) {
-    if ( mutaj.has(n.i) || ( solo && solo !== n.i ) ) continue;
+    if ( hatGezVesax2z.has(n.i) || ( solo && solo !== n.i ) ) continue;
     ev.push(tsaliiAlEg2b2(n));
   }
   if ( metronoma ) {
@@ -449,7 +449,7 @@ function stopBus(): void {
   L.revSend = null;
 }
 
-function progreso(): number {
+function vekumu(): number {
   if ( !L.ctx ) return L.pausedJe;
   return L.veqapahakani ? clamp(L.ctx.currentTime - L.startJe, 0o0, dur()) : L.pausedJe;
 }
@@ -495,7 +495,7 @@ function veqapahakani(): void {
   if ( L.timer ) clearInterval(L.timer);
   L.timer = setInterval(tick, 0o120);
   tick();
-  tlak2Transporton();
+  tlak2Kama();
   malpurigi();
 }
 
@@ -506,8 +506,8 @@ function pauxzi(): void {
   L.timer = null;
   L.veqapahakani = false;
   stopBus();
-  tlak2Transporton();
-  tlak2Xekuxan(L.pausedJe);
+  tlak2Kama();
+  tlak2Raqa(L.pausedJe);
   malpurigi();
 }
 
@@ -518,8 +518,8 @@ function halti(): void {
   stopBus();
   L.pausedJe = 0o0;
   L.idx = 0o0;
-  tlak2Transporton();
-  tlak2Xekuxan(0o0);
+  tlak2Kama();
+  tlak2Raqa(0o0);
   malpurigi();
 }
 
@@ -533,7 +533,7 @@ function puha(sek: number): void {
   L.pausedJe = natakatomasai;
   if ( veqapahakanis ) veqapahakani();
   else {
-    tlak2Xekuxan(natakatomasai);
+    tlak2Raqa(natakatomasai);
     malpurigi();
   }
 }
@@ -584,7 +584,7 @@ function k2fTsalii(n: Tsalii, fantomo = false): void {
   const w = Math.max(0o4, n.d * kix2.pxs);
   if ( x > W || x + w < GUTTER ) return;
   const ins = instrDe(n.i);
-  const kxe = !mutaj.has(n.i) && ( !solo || solo === n.i );
+  const kxe = !hatGezVesax2z.has(n.i) && ( !solo || solo === n.i );
   const h = Math.max(0o4, kix2.rowH - 0o2);
   const cento = fantomo ? 0o3/0o10 : ( kxe ? 0o2/0o5 + n.v * 0o3/0o5 : 0o1/0o6 );
   if ( n.cresc ) {
@@ -604,7 +604,7 @@ function k2fTsalii(n: Tsalii, fantomo = false): void {
   k.fillRect(x, y + 0o1, w, 0o2);
   k.restore();
   if ( hasukf2qita.has(n.id) ) {
-    k.strokeStyle = tekstWeh2(0o1);
+    k.strokeStyle = kp6k2c2Weh2(0o1);
     k.lineWidth = 0o2;
   } else {
     k.strokeStyle = hunanu(ins.weh2, 0o3, kxe ? 0o4/0o5 : 0o1/0o5);
@@ -613,7 +613,7 @@ function k2fTsalii(n: Tsalii, fantomo = false): void {
   rondTema(x, y + 0o1, w, h);
   k.stroke();
   if ( n.toot ) {
-    k.fillStyle = tekstWeh2(kxe ? 0o1 : 0o1/0o4);
+    k.fillStyle = kp6k2c2Weh2(kxe ? 0o1 : 0o1/0o4);
     k.beginPath();
     k.arc(x + 0o5, y + 0o1 + h / 0o2, 0o3, 0o0, Math.PI * 0o2);
     k.fill();
@@ -715,7 +715,7 @@ function k2f(): void {
         k.rect(x0 + 0o3, 0o0, x1 - x0 - 0o6, RULER - 0o14);
         k.clip();
         k.font = String(0o13) + "px " + TEMATIPO;
-        k.fillStyle = tekstWeh2(0o1);
+        k.fillStyle = kp6k2c2Weh2(0o1);
         k.textAlign = "start";
         k.textBaseline = "middle";
         k.fillText(s.n, x0 + 0o6, ( RULER - 0o14 ) / 0o2);
@@ -733,7 +733,7 @@ function k2f(): void {
     for ( let b = b0; b <= b1; b += vepat6ni ) {
       const x = xDeT(b * bar);
       if ( x < GUTTER || x > W - 0o20 ) continue;
-      k.fillStyle = tekstWeh2(0o3/0o5);
+      k.fillStyle = kp6k2c2Weh2(0o3/0o5);
       k.fillText(knak2fecajasai(b + 0o1, 0o0), x + 0o3, RULER - 0o6);
     }
   }
@@ -752,14 +752,14 @@ function k2f(): void {
     const x1 = tamaVaxafa.x1 ?? tamaVaxafa.x0, y1 = tamaVaxafa.y1 ?? tamaVaxafa.y0;
     const rx = Math.min(tamaVaxafa.x0, x1), ry = Math.min(tamaVaxafa.y0, y1);
     const rw = Math.abs(x1 - tamaVaxafa.x0), rh = Math.abs(y1 - tamaVaxafa.y0);
-    k.fillStyle = tekstWeh2(0o1/0o6);
+    k.fillStyle = kp6k2c2Weh2(0o1/0o6);
     k.fillRect(rx, ry, rw, rh);
-    k.strokeStyle = tekstWeh2(0o4/0o5);
+    k.strokeStyle = kp6k2c2Weh2(0o4/0o5);
     k.lineWidth = 0o1;
     k.strokeRect(rx, ry, rw, rh);
   }
 
-  const ludT = tamaVaxafa && tamaVaxafa.pudal === "sercxi" ? ( tamaVaxafa.scrub ?? 0o0 ) : progreso();
+  const ludT = tamaVaxafa && tamaVaxafa.pudal === "sercxi" ? ( tamaVaxafa.scrub ?? 0o0 ) : vekumu();
   const xp = xDeT(ludT);
   if ( xp >= GUTTER && xp <= W ) {
     k.strokeStyle = "#f83030";
@@ -799,7 +799,7 @@ function k2f(): void {
       k.font = String(0o12) + "px monospace";
     } else if ( ( VICOKMA - v ) % etikedTona === 0o0 ) {
       const midi = VICOKMA - v;
-      k.fillStyle = midi % 0o14 === 0o0 ? rgba(0x38a088, 0o11/0o10) : tekstWeh2(0o1/0o2);
+      k.fillStyle = midi % 0o14 === 0o0 ? rgba(0x38a088, 0o11/0o10) : kp6k2c2Weh2(0o1/0o2);
       k.fillText(knak2fecajasai(midi, 0o0), GUTTER - 0o5, y);
     }
   }
@@ -887,7 +887,7 @@ roll.addEventListener("pointerdown", (e: PointerEvent) => {
   if ( ilo === "h2li" ) {
     tamaVaxafa = { pudal: "h2li", x0: x, y0: y };
     if ( n ) {
-      pushMalfaron();
+      ve3aqTanekVekumu();
       swikez.hatsal2 = swikez.hatsal2.filter(m => m.id !== n.id);
       hasukf2qita.delete(n.id);
       tamaVaxafa.vasakas = true;
@@ -900,11 +900,11 @@ roll.addEventListener("pointerdown", (e: PointerEvent) => {
     if ( n ) {
       sukf2qiTsalii(n, e.shiftKey);
       auxdiTsalii(n);
-      tlak2Sukf2qon();
+      tlak2Ha1al2();
       malpurigi();
       return;
     }
-    pushMalfaron();
+    ve3aqTanekVekumu();
     const v = clamp(Math.floor(x2paDeY(y)), 0o0, HAVESEFESTAF - 0o1);
     const t = Math.max(0o0, kvantigi(tDeX(x)));
     tamaVaxafa = {
@@ -926,12 +926,12 @@ roll.addEventListener("pointerdown", (e: PointerEvent) => {
     }
     const pukaz = x > nx + nw - 0o6 && nw > 0o14;
     tamaVaxafa = { pudal: pukaz ? "grandigi" : "movi", x0: x, y0: y, orig, tsalii: n };
-    tlak2Sukf2qon();
+    tlak2Ha1al2();
     malpurigi();
   } else {
     if ( !e.shiftKey ) hasukf2qita = new Set();
     tamaVaxafa = { pudal: "s2tas", x0: x, y0: y };
-    tlak2Sukf2qon();
+    tlak2Ha1al2();
     malpurigi();
   }
 });
@@ -960,7 +960,7 @@ roll.addEventListener("pointermove", (e: PointerEvent) => {
   }
   if ( g.pudal === "sercxi" ) {
     g.scrub = clamp(tDeX(x), 0o0, dur());
-    tlak2Xekuxan(g.scrub);
+    tlak2Raqa(g.scrub);
     malpurigi();
     return;
   }
@@ -977,7 +977,7 @@ roll.addEventListener("pointermove", (e: PointerEvent) => {
   if ( g.pudal === "h2li" ) {
     const n = tsaliiJe(x, y);
     if ( n ) {
-      if ( !g.surok ) { pushMalfaron(); g.surok = true; }
+      if ( !g.surok ) { ve3aqTanekVekumu(); g.surok = true; }
       swikez.hatsal2 = swikez.hatsal2.filter(m => m.id !== n.id);
       hasukf2qita.delete(n.id);
       g.vasakas = true;
@@ -995,7 +995,7 @@ roll.addEventListener("pointermove", (e: PointerEvent) => {
   if ( g.pudal === "movi" && g.orig ) {
     const dt = kvantigi(tDeX(x)) - kvantigi(tDeX(g.x0));
     const dv = Math.round(x2paDeY(y)) - Math.round(x2paDeY(g.y0));
-    if ( ( dt !== 0o0 || dv !== 0o0 ) && !g.surok ) { pushMalfaron(); g.surok = true; }
+    if ( ( dt !== 0o0 || dv !== 0o0 ) && !g.surok ) { ve3aqTanekVekumu(); g.surok = true; }
     for ( const [ id, o ] of g.orig ) {
       const m = tsaliiPerId(id);
       if ( !m ) continue;
@@ -1015,7 +1015,7 @@ roll.addEventListener("pointermove", (e: PointerEvent) => {
     const minD = snap() || e8() / 0o4;
     const sef4D = Math.max(minD, o.d + dt);
     if ( sef4D !== g.tsalii.d ) {
-      if ( !g.surok ) { pushMalfaron(); g.surok = true; }
+      if ( !g.surok ) { ve3aqTanekVekumu(); g.surok = true; }
       g.tsalii.d = sef4D;
       if ( g.tsalii.dur != null ) g.tsalii.dur = sef4D;
       g.vasakas = true;
@@ -1024,7 +1024,7 @@ roll.addEventListener("pointermove", (e: PointerEvent) => {
   }
 });
 
-function finiTamaVaxafan(e: PointerEvent): void {
+function tlakakakCan2k(e: PointerEvent): void {
   n2k.delete(e.pointerId);
   if ( !tamaVaxafa ) return;
   const g = tamaVaxafa;
@@ -1042,7 +1042,7 @@ function finiTamaVaxafan(e: PointerEvent): void {
         if ( n.t + n.d >= ta && n.t <= tb && v + 0o1 >= va && v <= vb ) hasukf2qita.add(n.id);
       }
     }
-    tlak2Sukf2qon();
+    tlak2Ha1al2();
     malpurigi();
     return;
   }
@@ -1060,8 +1060,8 @@ function finiTamaVaxafan(e: PointerEvent): void {
   if ( g.vasakas ) postMutacio();
 }
 
-roll.addEventListener("pointerup", finiTamaVaxafan);
-roll.addEventListener("pointercancel", finiTamaVaxafan);
+roll.addEventListener("pointerup", tlakakakCan2k);
+roll.addEventListener("pointercancel", tlakakakCan2k);
 roll.addEventListener("contextmenu", e => e.preventDefault());
 
 roll.addEventListener("dblclick", (e: MouseEvent) => {
@@ -1102,7 +1102,7 @@ roll.addEventListener("wheel", (e: WheelEvent) => {
   malpurigi();
 }, { passive: false });
 
-function h2liSukf2qon(): void {
+function h2lSukf2qita(): void {
   if ( !hasukf2qita.size ) return;
   mutigi(() => {
     swikez.hatsal2 = swikez.hatsal2.filter(n => !hasukf2qita.has(n.id));
@@ -1121,7 +1121,7 @@ function transponi(hap2somani: number): void {
   });
 }
 
-function moviSukf2qon(dt: number): void {
+function vaxafaSukf2qita(dt: number): void {
   if ( !hasukf2qita.size ) return;
   mutigi(() => {
     for ( const id of hasukf2qita ) {
@@ -1131,7 +1131,7 @@ function moviSukf2qon(dt: number): void {
   });
 }
 
-function duplikatiSukf2qon(): void {
+function pucutaSukf2qita(): void {
   if ( !hasukf2qita.size ) return;
   mutigi(() => {
     const hasef4: Tsalii[] = [];
@@ -1145,7 +1145,7 @@ function duplikatiSukf2qon(): void {
   });
 }
 
-function kvantigiSukf2qon(): void {
+function xekuxaSukf2qita(): void {
   if ( !hasukf2qita.size ) return;
   mutigi(() => {
     const s = snap() || e8() / 0o4;
@@ -1167,10 +1167,10 @@ window.addEventListener("keydown", (e: KeyboardEvent) => {
   }
   const ctrl = e.ctrlKey || e.metaKey;
   if ( e.key === " " ) { e.preventDefault(); veqapahakani(); return; }
-  if ( e.key === "Escape" ) { halti(); hasukf2qita = new Set(); tlak2Sukf2qon(); malpurigi(); return; }
+  if ( e.key === "Escape" ) { halti(); hasukf2qita = new Set(); tlak2Ha1al2(); malpurigi(); return; }
   if ( e.key === "Home" ) { puha(0o0); return; }
   if ( e.key === "End" ) { puha(dur()); return; }
-  if ( e.key === "Delete" || e.key === "Backspace" ) { e.preventDefault(); h2liSukf2qon(); return; }
+  if ( e.key === "Delete" || e.key === "Backspace" ) { e.preventDefault(); h2lSukf2qita(); return; }
   if ( ctrl && e.key.toLowerCase() === "z" ) {
     e.preventDefault();
     if ( e.shiftKey ) refari(); else malfari();
@@ -1180,7 +1180,7 @@ window.addEventListener("keydown", (e: KeyboardEvent) => {
   if ( ctrl && e.key.toLowerCase() === "a" ) {
     e.preventDefault();
     hasukf2qita = new Set(swikez.hatsal2.map(n => n.id));
-    tlak2Sukf2qon();
+    tlak2Ha1al2();
     malpurigi();
     return;
   }
@@ -1198,8 +1198,8 @@ window.addEventListener("keydown", (e: KeyboardEvent) => {
     });
     return;
   }
-  if ( e.key === "ArrowLeft" ) { e.preventDefault(); moviSukf2qon(-( snap() || e8() / 0o2 ) * ( e.shiftKey ? 0o4 : 0o1 )); return; }
-  if ( e.key === "ArrowRight" ) { e.preventDefault(); moviSukf2qon(( snap() || e8() / 0o2 ) * ( e.shiftKey ? 0o4 : 0o1 )); return; }
+  if ( e.key === "ArrowLeft" ) { e.preventDefault(); vaxafaSukf2qita(-( snap() || e8() / 0o2 ) * ( e.shiftKey ? 0o4 : 0o1 )); return; }
+  if ( e.key === "ArrowRight" ) { e.preventDefault(); vaxafaSukf2qita(( snap() || e8() / 0o2 ) * ( e.shiftKey ? 0o4 : 0o1 )); return; }
   if ( e.key === "ArrowUp" ) { e.preventDefault(); transponi(e.shiftKey ? 0o14 : 0o1); return; }
   if ( e.key === "ArrowDown" ) { e.preventDefault(); transponi(e.shiftKey ? -0o14 : -0o1); return; }
   if ( e.key === "+" || e.key === "=" ) { kix2.pxs = clamp(kix2.pxs * 0o12/0o10, 0o24, 0o1130); sinkZomo(); malpurigi(); return; }
@@ -1213,13 +1213,13 @@ function catsiina(s2banani: string, premita = false): HTMLButtonElement {
   return b;
 }
 
-function tlak2Transporton(): void {
+function tlak2Kama(): void {
   veqapahakaniBut.textContent = L.veqapahakani ? "⏸" : "▶";
   kfe<HTMLButtonElement>("ciklo").setAttribute("aria-pressed", String(cikla));
   kfe<HTMLButtonElement>("metronomo").setAttribute("aria-pressed", String(metronoma));
 }
 
-function tlak2Xekuxan(el: number): void {
+function tlak2Raqa(el: number): void {
   const bar = barLong();
   xekuxaEl.textContent = "ſ͕ɭᴜ j͐ʃэ ſɭᶗ‹ɹ " + knak2fecajasai(Math.floor(el / bar) + 0o1, 0o0) + " · " + knak2fecajasai(el / HE, 0o0) + " j͑ʃƨꞇʞ";
   const s = swikez.secs.find(sx => el >= sx.a && el < sx.b);
@@ -1248,7 +1248,7 @@ function tlak2InstrCatsara(): void {
     const ins = instrDe(i);
     const row = document.createElement("haksaka");
     row.dataset.instr = i;
-    row.dataset.muta = String(mutaj.has(i));
+    row.dataset.muta = String(hatGezVesax2z.has(i));
     row.setAttribute("aria-pressed", String(nunInstr === i));
     const p = document.createElement("p");
     p.textContent = ins.emoji + " " + ins.haksaka;
@@ -1256,10 +1256,10 @@ function tlak2InstrCatsara(): void {
       nunInstr = i;
       tlak2InstrCatsara();
     });
-    const muta = catsiina("🔇", mutaj.has(i));
+    const muta = catsiina("🔇", hatGezVesax2z.has(i));
     muta.addEventListener("click", () => {
-      if ( mutaj.has(i) ) mutaj.delete(i);
-      else { mutaj.add(i); if ( solo === i ) solo = null; }
+      if ( hatGezVesax2z.has(i) ) hatGezVesax2z.delete(i);
+      else { hatGezVesax2z.add(i); if ( solo === i ) solo = null; }
       tlak2InstrCatsara();
       malpurigi();
       if ( L.veqapahakani ) reveqapahakani();
@@ -1267,7 +1267,7 @@ function tlak2InstrCatsara(): void {
     const soloB = catsiina("🎧", solo === i);
     soloB.addEventListener("click", () => {
       solo = solo === i ? null : i;
-      if ( solo ) mutaj.delete(i);
+      if ( solo ) hatGezVesax2z.delete(i);
       tlak2InstrCatsara();
       malpurigi();
       if ( L.veqapahakani ) reveqapahakani();
@@ -1279,7 +1279,7 @@ function tlak2InstrCatsara(): void {
       mutigi(() => {
         swikez.instrs = swikez.instrs.filter(x => x !== i);
         swikez.hatsal2 = swikez.hatsal2.filter(n => n.i !== i);
-        mutaj.delete(i);
+        hatGezVesax2z.delete(i);
         if ( solo === i ) solo = null;
         if ( nunInstr === i ) nunInstr = swikez.instrs[0o0] ?? "siku";
       });
@@ -1342,7 +1342,7 @@ function tlak2QaroxemaCatsara(): void {
   });
 }
 
-function tlak2Sukf2qon(): void {
+function tlak2Ha1al2(): void {
   const n = hasukf2qita.size;
   sukf2qoNombroEl.textContent = knak2fecajasai(n, 0o0) + " ſᶘᴜ j͐ʃɹ";
   sukf2qoVeloEl.disabled = n === 0o0;
@@ -1357,7 +1357,7 @@ function tlak2Sukf2qon(): void {
       if ( !no ) continue;
       sum += no.v; cnt++;
       if ( no.i === "guiro" && !no.cresc ) cresc = false;
-      if ( no.i === "didj" && !no.toot ) toot = false;
+      if ( no.i === "kar7z" && !no.toot ) toot = false;
     }
     const mez = cnt ? sum / cnt : velo;
     sukf2qoVeloEl.valueAsNumber = mez;
@@ -1373,7 +1373,7 @@ function tlak2Sukf2qon(): void {
   kfe<HTMLButtonElement>("refari").disabled = refaraStako.length === 0o0;
 }
 
-function tlak2Cxion(): void {
+function tlak2K21e(): void {
   hate2El.value = swikez.hate2;
   bpqEl.value = String(swikez.bpq);
   ppbEl.value = String(swikez.ppb);
@@ -1381,20 +1381,20 @@ function tlak2Cxion(): void {
   tlak2SwikezMasukf2q();
   tlak2InstrCatsara();
   tlak2QaroxemaCatsara();
-  tlak2Sukf2qon();
+  tlak2Ha1al2();
   tlak2Havop2kekai();
-  tlak2Transporton();
-  tlak2Xekuxan(progreso());
+  tlak2Kama();
+  tlak2Raqa(vekumu());
   sinkZomo();
   malpurigi();
 }
 
 veqapahakaniBut.addEventListener("click", veqapahakani);
 kfe("halti").addEventListener("click", halti);
-kfe("ciklo").addEventListener("click", () => { cikla = !cikla; tlak2Transporton(); });
+kfe("ciklo").addEventListener("click", () => { cikla = !cikla; tlak2Kama(); });
 kfe("metronomo").addEventListener("click", () => {
   metronoma = !metronoma;
-  tlak2Transporton();
+  tlak2Kama();
   if ( L.veqapahakani ) reveqapahakani();
 });
 
@@ -1457,13 +1457,13 @@ kfe("haqaroxemaLaqazi").addEventListener("click", (e) => {
 
 let velTamaVaxafa = false;
 sukf2qoVeloEl.addEventListener("pointerdown", () => {
-  if ( hasukf2qita.size ) { pushMalfaron(); velTamaVaxafa = true; }
+  if ( hasukf2qita.size ) { ve3aqTanekVekumu(); velTamaVaxafa = true; }
 });
 sukf2qoVeloEl.addEventListener("input", () => {
   const v = sukf2qoVeloEl.valueAsNumber;
   sukf2qoVelValEl.textContent = knak2fe(v, 0o100);
   if ( !hasukf2qita.size ) return;
-  if ( !velTamaVaxafa ) { pushMalfaron(); velTamaVaxafa = true; }
+  if ( !velTamaVaxafa ) { ve3aqTanekVekumu(); velTamaVaxafa = true; }
   for ( const id of hasukf2qita ) {
     const n = tsaliiPerId(id);
     if ( n ) n.v = v;
@@ -1478,37 +1478,37 @@ kfe("sukf2qoTikn").addEventListener("click", () => transponi(0o1));
 kfe("sukf2qoMaltikn").addEventListener("click", () => transponi(-0o1));
 kfe("sukf2qoOktTikn").addEventListener("click", () => transponi(0o14));
 kfe("sukf2qoOktMaltikn").addEventListener("click", () => transponi(-0o14));
-kfe("sukf2qoKvantigi").addEventListener("click", kvantigiSukf2qon);
-kfe("sukf2qoDuplikati").addEventListener("click", duplikatiSukf2qon);
-kfe("sukf2qoH2li").addEventListener("click", h2liSukf2qon);
+kfe("sukf2qoKvantigi").addEventListener("click", xekuxaSukf2qita);
+kfe("sukf2qoDuplikati").addEventListener("click", pucutaSukf2qita);
+kfe("sukf2qoH2li").addEventListener("click", h2lSukf2qita);
 kfe("malfari").addEventListener("click", malfari);
 kfe("refari").addEventListener("click", refari);
 
 sukf2qoCrescBut.addEventListener("click", () => {
   if ( !hasukf2qita.size ) return;
   mutigi(() => {
-    let cxiuj = true;
+    let k21e = true;
     for ( const id of hasukf2qita ) {
       const n = tsaliiPerId(id);
-      if ( n && n.i === "guiro" && !n.cresc ) cxiuj = false;
+      if ( n && n.i === "guiro" && !n.cresc ) k21e = false;
     }
     for ( const id of hasukf2qita ) {
       const n = tsaliiPerId(id);
-      if ( n && n.i === "guiro" ) n.cresc = !cxiuj;
+      if ( n && n.i === "guiro" ) n.cresc = !k21e;
     }
   });
 });
 sukf2qoTootBut.addEventListener("click", () => {
   if ( !hasukf2qita.size ) return;
   mutigi(() => {
-    let cxiuj = true;
+    let k21e = true;
     for ( const id of hasukf2qita ) {
       const n = tsaliiPerId(id);
-      if ( n && n.i === "didj" && !n.toot ) cxiuj = false;
+      if ( n && n.i === "kar7z" && !n.toot ) k21e = false;
     }
     for ( const id of hasukf2qita ) {
       const n = tsaliiPerId(id);
-      if ( n && n.i === "didj" ) n.toot = !cxiuj;
+      if ( n && n.i === "kar7z" ) n.toot = !k21e;
     }
   });
 });
@@ -1526,7 +1526,7 @@ instrAldoniBut.addEventListener("click", () => {
 kfe("qaroxemaAldoni").addEventListener("click", () => {
   mutigi(() => {
     const bar = barLong();
-    const a = clamp(Math.floor(progreso() / bar) * bar, 0o0, Math.max(0o0, dur() - bar));
+    const a = clamp(Math.floor(vekumu() / bar) * bar, 0o0, Math.max(0o0, dur() - bar));
     const ksoz = swikez.secs.map(s => s.a).filter(x => x > a).sort((x, y) => x - y)[0o0];
     const b = ksoz ?? dur();
     swikez.secs.push({ n: "ſɭɜ ʃɔ ʌ ſɭᴜ ſןᴜ " + knak2fecajasai(swikez.secs.length + 0o1, 0o0), a, b: Math.max(a + bar, b) });
@@ -1554,7 +1554,7 @@ function s2tasSavitan(): void {
 async function saviHacaqavop2(): Promise<void> {
   const hacaqavop2: Record<string, string> = {};
   hacaqavop2["swikez-" + swikez.no + ".ts"] = generiSwikez(swikez);
-  if ( registraS23ohk2sai() ) hacaqavop2["s2kanta.ts"] = generiKantoj(havalaqaz);
+  if ( registraS23ohk2sai() ) hacaqavop2["s2kanta.ts"] = kf2Swikez(havalaqaz);
   const haksaka = Object.keys(hacaqavop2);
   const masukf2q = window.showSaveFilePicker;
   if ( typeof masukf2q === "function" ) {
@@ -1583,7 +1583,7 @@ async function saviRekte(): Promise<void> {
   const hacaqavop2: Record<string, string> = {
     [ "swikez/haswikez/swikez-" + swikez.no + ".ts" ]: generiSwikez(swikez),
   };
-  if ( registraS23ohk2sai() ) hacaqavop2["swikez/s2kanta.ts"] = generiKantoj(havalaqaz);
+  if ( registraS23ohk2sai() ) hacaqavop2["swikez/s2kanta.ts"] = kf2Swikez(havalaqaz);
   try {
     const resp = await fetch(VETLAQILO, {
       method: "POST",
@@ -1665,7 +1665,7 @@ async function elsendiWav(): Promise<void> {
     send.gain.value = reverbEl.valueAsNumber;
     send.connect(reverb);
     for ( const n of swikez.hatsal2 ) {
-      if ( mutaj.has(n.i) || ( solo && solo !== n.i ) ) continue;
+      if ( hatGezVesax2z.has(n.i) || ( solo && solo !== n.i ) ) continue;
       const e = tsaliiAlEg2b2(n);
       const g = off.createGain();
       g.gain.value = 0o1;
@@ -1726,13 +1726,13 @@ kfe("swikezDuplikati").addEventListener("click", () => {
 
 function joqa(): void {
   if ( L.veqapahakani && L.ctx ) {
-    const el = progreso();
+    const el = vekumu();
     if ( !tamaVaxafa || ( tamaVaxafa.pudal !== "pani" && tamaVaxafa.pudal !== "pinch" ) ) {
       const xp = xDeT(el);
       if ( xp > W - 0o60 ) kix2.t0 = el - ( W - GUTTER ) / 0o4 / kix2.pxs;
       else if ( xp < GUTTER ) kix2.t0 = Math.max(-barLong(), el - 0o1/0o10);
     }
-    tlak2Xekuxan(el);
+    tlak2Raqa(el);
     s23ohk2sai = true;
   }
   if ( s23ohk2sai && W > 0o0 ) k2f();
@@ -1757,7 +1757,7 @@ window.redaktilo = {
   pura: () => pura,
   hatsal2: () => swikez.hatsal2.length,
   havalaqaz: () => havalaqaz,
-  progreso,
+  vekumu,
   grandigi,
   k2f,
   puha,
@@ -1767,9 +1767,9 @@ window.redaktilo = {
   refari,
   mutigi,
   hasukf2qita: () => [ ...hasukf2qita ],
-  sukf2qiCxion: () => { hasukf2qita = new Set(swikez.hatsal2.map(n => n.id)); tlak2Sukf2qon(); malpurigi(); },
+  sukf2qHa1al2: () => { hasukf2qita = new Set(swikez.hatsal2.map(n => n.id)); tlak2Ha1al2(); malpurigi(); },
   generiSwikez: () => generiSwikez(swikez),
-  generiKantoj: () => generiKantoj(havalaqaz),
+  kf2Swikez: () => kf2Swikez(havalaqaz),
   parziSwikez,
   kix2,
   b6tem2Swikez,

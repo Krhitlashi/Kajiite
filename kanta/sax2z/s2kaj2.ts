@@ -10,7 +10,7 @@ import type { Masax2z } from "./masax2z.js";
 
 export interface KanuajHasukf2qani {
   masax2z: Masax2z;
-  has2kaj2: S2tani[];
+  hat6keqSak: S2tani[];
   hapat6: PiedaNala;
   ca3aq: Record<string, boolean>;
   x2paKfe: HTMLElement;
@@ -23,7 +23,7 @@ export interface Kanuanto {
 }
 
 export function kf2Kanuanton( hasukf2qani: KanuajHasukf2qani ): Kanuanto {
-  const { masax2z, has2kaj2, hapat6, ca3aq, x2paKfe, catsaraX2pa } = hasukf2qani;
+  const { masax2z, hat6keqSak, hapat6, ca3aq, x2paKfe, catsaraX2pa } = hasukf2qani;
 
   function eliri( s2tani: S2tani ): { x: number; z: number } {
     const g2saX = -Math.sin(s2tani.c2w2q), g2saZ = -Math.cos(s2tani.c2w2q);
@@ -126,7 +126,7 @@ export function kf2Kanuanton( hasukf2qani: KanuajHasukf2qani ): Kanuanto {
       masax2z.raqa.set(s2tani.x, 0o155/0o100, s2tani.z);
     }
 
-    for ( const c of has2kaj2 ) {
+    for ( const c of hat6keqSak ) {
       if ( c !== s2tani && !c.group.visible ) continue;
       if ( c !== s2tani ) c.kozunuY = Math.max(tsasaVem2(c.x, c.z), l6da(c.x, c.z));
       animaciiS2tani(c, t, c === s2tani);

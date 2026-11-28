@@ -9,47 +9,47 @@ export interface Paga {
   hatahalaqaz: THREE.Object3D[];
   has2nasce: THREE.Object3D[];
   hakaca: THREE.Object3D[];
-  kozunuKruroj: Array<{ nasce: THREE.Object3D; q: THREE.Quaternion; cakukkaj2sai: THREE.Vector3;
+  kozunuNasce: Array<{ nasce: THREE.Object3D; c2w2q: THREE.Quaternion; cakukkaj2sai: THREE.Vector3;
                        tafanitamcesai?: THREE.Object3D; vek2fe: number }>;
-  x: number;
-  zOfseto: number;
-  cz: number;
-  enS2xuru: boolean;
+  kanto: number;
+  ksokoH6kuni: number;
+  ksoko: number;
+  s2xuruCeqe: boolean;
   vem2?: number;
-  kozunuY: number;
+  kozunuL6da: number;
   c2w2q: number;
-  b6n: number;
-  phase: number;
-  amplitudo: number;
+  b6: number;
+  xafanitapu: number;
+  l6dax6misai: number;
   seheni: number;
   pudal: string;
 
-  pulsaSeheni: number;
-  pulsaG2sa: number;
-  pulsaOndo: number;
+  tohtokSeheni: number;
+  tohtokL6dax6misai: number;
+  tohtokXafanitapu: number;
   tap2: number;
   kozunuP6zuk: THREE.Vector3;
 }
 
 export interface PagaKanta {
   hapaga: Paga[];
-  riverFn: ( x: number ) => number;
-  tsasaYFn: ( x: number ) => number;
-  s2xuru?: { x: number; z: number; r: number; vem2: number };
+  k6si: ( kanto: number ) => number;
+  tsasaL6da: ( kanto: number ) => number;
+  s2xuru?: { kanto: number; ksoko: number; ka5ikVem2: number; vem2: number };
 }
 
-export interface PudalMalneto {
-  malneto: THREE.Group;
+export interface PudalCaceme {
+  caceme: THREE.Group;
   tap2: THREE.Vector3;
   teru: number;
   pudal: string;
-  mergo?: number;
-  fundaMergo?: number;
-  seheMultoblo?: number;
-  ampleksaMultoblo?: number;
+  h6kuniL6da?: number;
+  h6kuniPlosteq?: number;
+  seheniP6zuk?: number;
+  l6dax6misaiP6zuk?: number;
 
-  pulsaSeheni?: number;
-  pulsaG2sa?: number;
-  pulsaOndo?: number;
-  tap2igxo?: number;
+  tohtokSeheni?: number;
+  tohtokL6dax6misai?: number;
+  tohtokXafanitapu?: number;
+  tohtokPal6?: number;
 }

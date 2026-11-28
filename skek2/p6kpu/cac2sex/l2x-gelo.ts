@@ -1,6 +1,6 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ j͐ʃɹ ı],ɴ j͐ʃɜ 📃 ⧽≻
 
-import { kf2P2t6zoCac2sex } from "./pukek.js";
+import { kf2P2t6zoTahaq } from "./pukek.js";
 import { veb6qaiW2d2 } from "../haweh2.js";
 import * as THREE from "three";
 
@@ -16,7 +16,7 @@ export function kf2GelanCac2sex( hasukf2qani: GelajHasukf2qani ):
   { weh2: THREE.CanvasTexture; reliefo: THREE.CanvasTexture } {
   const s = 0o400;
   const denso = hasukf2qani.polusaG2sa ?? 0o6/0o10;
-  const desegnu = ( reliefo: boolean ) => kf2P2t6zoCac2sex(s, s, ( kuns2bana ) => {
+  const desegnu = ( reliefo: boolean ) => kf2P2t6zoTahaq(s, s, ( kuns2bana ) => {
     kuns2bana.fillStyle = reliefo ? "rgb(128,128,128)" : hasukf2qani.kozuni;
     kuns2bana.fillRect(0o0, 0o0, s, s);
     const ar2ha = kuns2bana.createLinearGradient(0o0, 0o0, 0o0, s);
@@ -62,6 +62,6 @@ export function kf2GelanCac2sex( hasukf2qani: GelajHasukf2qani ):
       kuns2bana.fill();
     }
     kuns2bana.globalAlpha = 0o1;
-  }, [ 0o1, 0o1 ], { g2b2: THREE.RepeatWrapping });
+  }, [ 0o1, 0o1 ], { vas2flof: THREE.RepeatWrapping });
   return { weh2: desegnu(false), reliefo: desegnu(true) };
 }

@@ -1,33 +1,33 @@
 // ≺⧼ ſ͕ɭɜ ı],ɹ }ʃɹƽ ʌ j͑ʃ'ɔ ſɟᴜᶗ‹ͷ̗ 📃 ⧽≻
 
 import * as THREE from "three";
-import { vepaqQox2n2kKaxten } from "../../kanta/nala/kaxte/qox2n2k-kaxte.js";
+import { vepaqQox2n2kNalaKanta } from "../../kanta/nala/kaxte/qox2n2k-kaxte.js";
 import { l6da } from "../../kanta/nala/mut6q-soza.js";
-import { kf2K6h6L6dan } from "../../skek2/qa12ke/hak6h6/l6da.js";
+import { kf2Veb6kekK6h6L6da } from "../../skek2/qa12ke/hak6h6/l6da.js";
 import { kf2NivelanS2qena } from "../../skek2/qa12ke/hak6h6/havem2.js";
-import { vepaqHak6h6n } from "../../skek2/qa12ke/hak6h6.js";
-import { vepaqIntersekcajnHapa12n } from "../../skek2/qa12ke/hak6h6/hapa12.js";
+import { vepaqHak6h6 } from "../../skek2/qa12ke/hak6h6.js";
+import { vepaqIntersekcajHapa12 } from "../../skek2/qa12ke/hak6h6/hapa12.js";
 import { k6h6TeruDeVeb6kek } from "../../skek2/qa12ke/hak6h6/haqoxa.js";
 import { kf2EksteranP2somani } from "../../skek2/qa12ke/hak6h6/has2nasce.js";
-import { kf2K6h6jnBendojn } from "../../skek2/qa12ke/hak6h6/habakawe-katoma.js";
+import { kf2K6h6Tanek } from "../../skek2/qa12ke/hak6h6/habakawe-katoma.js";
 import { kf2T6g6Pukek,
   kf2T6hnaPukek } from "../../skek2/p6kpu/pukek.js";
 import { K6H6AEKSTERAP2SOMANI, K6H6ATRUAP2SOMANI, surGrid } from "../../skek2/qa12ke/hak6h6/havecax2l.js";
 
 const qena = new THREE.Scene();
 const pukek = new THREE.MeshStandardMaterial();
-const kaxte = vepaqQox2n2kKaxten(qena, { ptaluPal6: 0o3, k6liqPal6: "vakox2qita" },
+const kaxte = vepaqQox2n2kNalaKanta(qena, { ptaluPal6: 0o3, k6liqPal6: "vakox2qita" },
   [ 0o0, 0o0 ], pukek);
 const haveb6kek = kaxte.tamc2kHan2k.map(([ x, z ]) => {
   const nece3e = kaxte.tamc2kHanece3e.get(x + "," + z);
   return { x, z, c2w2qa: nece3e ? [ nece3e ] : [] };
 });
-const k6h6L6da = kf2K6h6L6dan(l6da, haveb6kek);
+const k6h6L6da = kf2Veb6kekK6h6L6da(l6da, haveb6kek);
 const t6g6 = kf2T6g6Pukek(new THREE.Texture());
 const t6hna = kf2T6hnaPukek(new THREE.Texture());
-vepaqHak6h6n(qena, kaxte.kas2kantaHavop2ni, k6h6L6da, t6g6, t6hna,
+vepaqHak6h6(qena, kaxte.kas2kantaHavop2ni, k6h6L6da, t6g6, t6hna,
   kaxte.tamc2kHan2k, {});
-vepaqIntersekcajnHapa12n(qena, kaxte.tamc2kHan2k, k6h6L6da, t6g6, t6hna,
+vepaqIntersekcajHapa12(qena, kaxte.tamc2kHan2k, k6h6L6da, t6g6, t6hna,
   kaxte.tamc2kHanece3e);
 const rc = new THREE.Raycaster();
 
@@ -60,7 +60,7 @@ for ( const natakatomasai of [ [ 0o24, -0o154 ], [ 0o104, -0o204 ] ] ) {
       const px = ax + dx * t, pz = az + dz * t;
       const dist = Math.hypot(cx - px, cz - pz);
       if ( dist > K6H6ATRUAP2SOMANI ) continue;
-      const hasiitsii = kf2K6h6jnBendojn(d.w, t6g6, t6hna);
+      const hasiitsii = kf2K6h6Tanek(d.w, t6g6, t6hna);
       const ekstera = kf2EksteranP2somani(hasiitsii);
       const s2qena = kf2NivelanS2qena(d.pts as [ number, number ][], ekstera, k6h6L6da);
       const s = t * sahakani;

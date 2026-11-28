@@ -37,7 +37,7 @@ const VEPAQKSKAOJ = new Set([
 
 function ksan2Ksaka(ca3aq: string): string | null {
   if ( tikGawe === "aih" ) return null;
-  if ( !/^(vepaqKsaka|swikez|manĝFok|manĝTla|manĝPuss)\d+$/.test(ca3aq) && !G6ZXA3EKSKAOJ.has(ca3aq) && !VEPAQKSKAOJ.has(ca3aq) ) return null;
+  if ( !/^(vepaqKsaka|swikez|m7xFok|m7xTla|m7xPuss)\d+$/.test(ca3aq) && !G6ZXA3EKSKAOJ.has(ca3aq) && !VEPAQKSKAOJ.has(ca3aq) ) return null;
   const aihQoxa = skakefani.aih[ca3aq];
   if ( !aihQoxa ) return null;
   const ksaka = aihQoxa
@@ -120,7 +120,7 @@ function k2reiGawe(gawe: string): void {
     });
   }
   k2reiVacepuSe();
-  window.dispatchEvent(new CustomEvent("lingvovasaka"));
+  window.dispatchEvent(new CustomEvent("gaweVasaka"));
 }
 
 function k2reiVacepuSe(): void {
@@ -203,7 +203,7 @@ function saxeGawe(): void {
   document.getElementById("butAgordGawe")?.addEventListener("click", () => gaweVula?.h6w6i());
   s2tasCe3eGawe();
   window.addEventListener("popstate", () => k2reiGawe(b6keweGawe()));
-  window.addEventListener("lingvovasaka", s2tasCe3eGawe);
+  window.addEventListener("gaweVasaka", s2tasCe3eGawe);
 }
 
 if ( typeof document !== "undefined" ) {

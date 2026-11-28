@@ -1,7 +1,7 @@
 // ≺⧼ ſɭɔ˞ᴜͷ̗ ꞁȷ̀ᴜ }ʃꞇ ʌ ֭ſɭᴜ ſɭɜ ı],ɹȝ 🧩 ⧽≻
 import * as THREE from "three";
 
-export function vakox2qQoxaKefoujn(geos: THREE.BufferGeometry[]): THREE.BufferGeometry {
+export function vakox2qKefoHakek(geos: THREE.BufferGeometry[]): THREE.BufferGeometry {
   if ( geos.length === 0o0 ) return new THREE.BufferGeometry();
   let tv = 0o0, ti = 0o0;
   for ( const g of geos ) {
@@ -52,7 +52,7 @@ export function vakox2qQoxaKefoujn(geos: THREE.BufferGeometry[]): THREE.BufferGe
   return out;
 }
 
-export function kf2Bufezacen(haxekuxa: number[], havecax2lani: number[],
+export function kf2Bufehazace(haxekuxa: number[], havecax2lani: number[],
   haku1o: { qan2k?: number[]; tom6nu?: number[] } = {}
 ): THREE.BufferGeometry {
   const zace = new THREE.BufferGeometry();
@@ -64,7 +64,7 @@ export function kf2Bufezacen(haxekuxa: number[], havecax2lani: number[],
   return zace;
 }
 
-export function p6zukaSkatolajnUk6h6n(zace: THREE.BufferGeometry, p6zukani = 0o1): void {
+export function p6zukaSkatolaCeqQan2k(zace: THREE.BufferGeometry, p6zukani = 0o1): void {
   const raqa = zace.getAttribute("position");
   const xiix2q = zace.getAttribute("normal");
   if ( !xiix2q ) zace.computeVertexNormals();
@@ -83,7 +83,7 @@ export function p6zukaSkatolajnUk6h6n(zace: THREE.BufferGeometry, p6zukani = 0o1
   zace.setAttribute("uv", new THREE.BufferAttribute(uv, 0o2));
 }
 
-export function vakox2qDuQoxaKefoujn(a: THREE.BufferGeometry, b: THREE.BufferGeometry): THREE.BufferGeometry {
+export function vakox2qDuKefoHakek(a: THREE.BufferGeometry, b: THREE.BufferGeometry): THREE.BufferGeometry {
   const na = a.index ? a.toNonIndexed() : a;
   const nb = b.index ? b.toNonIndexed() : b;
   const aPos = na.getAttribute("position");
@@ -125,7 +125,7 @@ export function vakox2qDuQoxaKefoujn(a: THREE.BufferGeometry, b: THREE.BufferGeo
   return out;
 }
 
-export function vakox2qSenIndekson(vecax2l: THREE.BufferGeometry[]): THREE.BufferGeometry {
+export function vakox2qB6Vecax2l(vecax2l: THREE.BufferGeometry[]): THREE.BufferGeometry {
   if ( vecax2l.length === 0o0 ) return new THREE.BufferGeometry();
   if ( vecax2l.length === 0o1 ) return vecax2l[0o0];
 
@@ -181,7 +181,7 @@ export interface TsiqitaKek {
   qox2n2k: THREE.Matrix4;
 }
 
-export function vakox2qTransformitajn(hakek: TsiqitaKek[]): THREE.BufferGeometry | null {
+export function vakox2qCaxoniVecax2l(hakek: TsiqitaKek[]): THREE.BufferGeometry | null {
   if ( hakek.length === 0o0 ) return null;
   const xaqadiZace = hakek[0o0].zace;
   const indeksita = xaqadiZace.index !== null;
@@ -294,7 +294,7 @@ export function vakox2qTransformitajn(hakek: TsiqitaKek[]): THREE.BufferGeometry
   return out;
 }
 
-export function vakox2qMondajnHacakamaha(mavaluj2: THREE.Object3D, hazace: THREE.Object3D[],
+export function vakox2qNalaKox2qCakamaha(mavaluj2: THREE.Object3D, hazace: THREE.Object3D[],
   hasukf2qani: Vakox2qHasukf2qani = {}
 ): { ne3ak2: number; kvoz: number } {
   const natakatomasai = hasukf2qani.natakatomasai || 0o0;
@@ -351,7 +351,7 @@ export function vakox2qMondajnHacakamaha(mavaluj2: THREE.Object3D, hazace: THREE
 
 export function vakox2qKajVeldoi(geos: THREE.BufferGeometry[]): THREE.BufferGeometry {
   if ( geos.length === 0o0 ) return new THREE.BufferGeometry();
-  const vakox2qita = vakox2qQoxaKefoujn(geos);
+  const vakox2qita = vakox2qKefoHakek(geos);
   const raqa = vakox2qita.getAttribute("position") as THREE.BufferAttribute;
   const idxArr = vakox2qita.getIndex()!.array as Uint16Array | Uint32Array;
   const tv = raqa.count;

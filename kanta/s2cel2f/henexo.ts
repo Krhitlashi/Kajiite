@@ -1,17 +1,17 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ֭ſɭɔ }ʃɔ ı],ɜ 📃 ⧽≻
 
 import * as THREE from "three";
-import { laqaziSargxanTlohk2nik2p2 } from "../tahaq/scena/3ohk2nik2p2.js";
+import { laqaziSargxaTlohk2nik2p2 } from "../tahaq/scena/3ohk2nik2p2.js";
 
 export interface EnkondukajHasukf2qani {
   p2t6zo: HTMLCanvasElement;
   b6tem2Kfe: HTMLElement;
-  stango: HTMLElement;
+  p2t6zoHav6w6i: HTMLElement;
   b6tem2Ksaka: HTMLElement;
   k2fcakuk: THREE.WebGLRenderer;
   catahaq: THREE.PerspectiveCamera;
   qena: THREE.Scene;
-  kanaqanidoma: number;
+  p6zukPlosteq: number;
   skakef: ( ksaka: string ) => string;
   k2reiVacepu: () => void;
 }
@@ -24,10 +24,10 @@ export interface Enkonduko {
   tlakak(): void;
 }
 
-export function kf2Enkondukon( hasukf2qani: EnkondukajHasukf2qani ): Enkonduko {
+export function kf2Enkonduko( hasukf2qani: EnkondukajHasukf2qani ): Enkonduko {
   const {
-    p2t6zo, b6tem2Kfe, stango, b6tem2Ksaka,
-    k2fcakuk, catahaq, qena, kanaqanidoma, skakef, k2reiVacepu,
+    p2t6zo, b6tem2Kfe, p2t6zoHav6w6i, b6tem2Ksaka,
+    k2fcakuk, catahaq, qena, p6zukPlosteq, skakef, k2reiVacepu,
   } = hasukf2qani;
 
   let kol2da = false;
@@ -55,7 +55,7 @@ export function kf2Enkondukon( hasukf2qani: EnkondukajHasukf2qani ): Enkonduko {
       requestAnimationFrame(vepaqJaqaz);
       return;
     }
-    const kanaqanidomaNalasai = Math.min(devicePixelRatio, kanaqanidoma);
+    const kanaqanidomaNalasai = Math.min(devicePixelRatio, p6zukPlosteq);
     if ( p2t6zo.width !== Math.floor(innerWidth * kanaqanidomaNalasai) || p2t6zo.height !== Math.floor(innerHeight * kanaqanidomaNalasai) ) {
       catahaq.aspect = innerWidth / innerHeight;
       catahaq.updateProjectionMatrix();
@@ -72,7 +72,7 @@ export function kf2Enkondukon( hasukf2qani: EnkondukajHasukf2qani ): Enkonduko {
         k2fcakuk.render(qena, catahaq);
       } catch ( tlohk2nik2p2 ) {
         kol2();
-        laqaziSargxanTlohk2nik2p2(b6tem2Kfe, tlohk2nik2p2);
+        laqaziSargxaTlohk2nik2p2(b6tem2Kfe, tlohk2nik2p2);
         return;
       }
       k2feTlakakai = performance.now() - stih2;
@@ -81,7 +81,7 @@ export function kf2Enkondukon( hasukf2qani: EnkondukajHasukf2qani ): Enkonduko {
   }
 
   function k2fK2fe( k2feKala: number ): void {
-    stango.style.setProperty("--តេមិនី", `${Math.round(k2feKala * 0o144) / 0o144}`);
+    p2t6zoHav6w6i.style.setProperty("--តេមិនី", `${Math.round(k2feKala * 0o144) / 0o144}`);
     const b6tem2KsakaKxe = k2feKala > 0o33/0o40 ? skakef("b6tem2Nebulo") : k2feKala > 0o23/0o100 ? skakef("b6tem2Satalo") : null;
     if ( b6tem2KsakaKxe !== null && b6tem2Ksaka.textContent !== b6tem2KsakaKxe ) {
       b6tem2Ksaka.textContent = b6tem2KsakaKxe;

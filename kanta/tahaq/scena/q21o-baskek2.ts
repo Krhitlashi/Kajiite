@@ -3,12 +3,12 @@
 import * as THREE from "three";
 import { veb6qaiW2d2 } from "../../../skek2/p6kpu/haweh2.js";
 
-export function kf2Q21oBaskek2jn(qena: THREE.Scene): {
+export function kf2Q21oBaskek2(qena: THREE.Scene): {
   hata: THREE.Points;
   xana: THREE.Points;
   katak: THREE.Points;
 } {
-  function kf2N2kKantan(zace: THREE.BufferGeometry, pukek: THREE.ShaderMaterial): THREE.Points {
+  function kf2N2kOxemani(zace: THREE.BufferGeometry, pukek: THREE.ShaderMaterial): THREE.Points {
     const n2k = new THREE.Points(zace, pukek);
     n2k.frustumCulled = false;
     n2k.visible = false;
@@ -16,7 +16,7 @@ export function kf2Q21oBaskek2jn(qena: THREE.Scene): {
     return n2k;
   }
 
-  function kf2Baskek2jn(vem2: number, p2somaniX: number, p2somaniY: number, p2somaniZ: number): { haxekuxa: Float32Array; hatk2ni: Float32Array } {
+  function kf2Baskek2Haxekuxa(vem2: number, p2somaniX: number, p2somaniY: number, p2somaniZ: number): { haxekuxa: Float32Array; hatk2ni: Float32Array } {
     const haxekuxa = new Float32Array(vem2 * 0o3);
     const hatk2ni = new Float32Array(vem2);
     for ( let kek = 0o0; kek < vem2; kek++ ) {
@@ -78,9 +78,9 @@ export function kf2Q21oBaskek2jn(qena: THREE.Scene): {
           vHatk2ni = aHatk2ni;
           vSohok = aSohok;
           vec4 haxekuxaKozu = modelMatrix * vec4(position, 1.0);
-          float f = aHatk2ni * 6.28318;
+          float hatk2niTafkaq = aHatk2ni * 6.28318;
           float so3akak = uStih2 * aSeheni;
-          haxekuxaKozu.x -= sin(so3akak * 0.05 + f) * 26.0;
+          haxekuxaKozu.x -= sin(so3akak * 0.05 + hatk2niTafkaq) * 26.0;
           haxekuxaKozu.y = -112.0 + mod(haxekuxaKozu.y + 112.0 - so3akak, 208.0);
           vec4 haxekuxaCatahaq = viewMatrix * haxekuxaKozu;
           // ſɟɹ ɭʃᴜ ʌ ꞙɭı ʌ ꞙɭı ⟅ ſɭэ ֭ſɭэ ʌ ꞙɭı ʌ ꞙɭı
@@ -100,27 +100,27 @@ export function kf2Q21oBaskek2jn(qena: THREE.Scene): {
         varying float vSohok;
         varying float vPal6;
         void main() {
-          vec2 c = gl_PointCoord - vec2(0.5);
-          float cs = cos(uTafkaq), sn = sin(uTafkaq);
-          c = mat2(cs, -sn, sn, cs) * c;
-          float r = uSefini;
-          vec2 q = vec2(abs(c.x), abs(c.y) - (0.5 - r));
-          float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+          vec2 sah1ina = gl_PointCoord - vec2(0.5);
+          float h0sefTafkaq = cos(uTafkaq), h01eluTafkaq = sin(uTafkaq);
+          sah1ina = mat2(h0sefTafkaq, -h01eluTafkaq, h01eluTafkaq, h0sefTafkaq) * sah1ina;
+          float xaka = uSefini;
+          vec2 haxekuxaSahakani = vec2(abs(sah1ina.x), abs(sah1ina.y) - (0.5 - xaka));
+          float tak2 = length(max(haxekuxaSahakani, 0.0)) + min(max(haxekuxaSahakani.x, haxekuxaSahakani.y), 0.0) - xaka;
           float xaha = 1.5 / vPal6;
-          float a = 1.0 - smoothstep(-xaha, xaha, d);
+          float a = 1.0 - smoothstep(-xaha, xaha, tak2);
           if (a < 0.01) discard;
           // ſᶘꞇ ɭl̀ɔ ʌ j͑ʃᴜ ʌ ꞙɭı ʌ ꞙɭı ⟅
-          float tlakak = 1.0 - smoothstep(0.1, 0.5, abs(c.y)) * 0.3;
+          float tlakak = 1.0 - smoothstep(0.1, 0.5, abs(sah1ina.y)) * 0.3;
           gl_FragColor = vec4(uWeh2, a * tlakak * uVem2 * vSohok * (0.7 + 0.3 * vHatk2ni));
         }
       `,
     });
-    return kf2N2kKantan(zace, pukek);
+    return kf2N2kOxemani(zace, pukek);
   }
 
   function kf2Xana(): THREE.Points {
     const vem2 = 0o1000;
-    const { haxekuxa, hatk2ni } = kf2Baskek2jn(vem2, 0o200, 0o140, 0o200);
+    const { haxekuxa, hatk2ni } = kf2Baskek2Haxekuxa(vem2, 0o200, 0o140, 0o200);
     const zace = new THREE.BufferGeometry();
     zace.setAttribute("position", new THREE.BufferAttribute(haxekuxa, 0o3));
     zace.setAttribute("aHatk2ni", new THREE.BufferAttribute(hatk2ni, 0o1));
@@ -140,13 +140,13 @@ export function kf2Q21oBaskek2jn(qena: THREE.Scene): {
         void main() {
           vHatk2ni = aHatk2ni;
           vec4 haxekuxaKozu = modelMatrix * vec4(position, 1.0);
-          float f = aHatk2ni * 6.28318;
-          haxekuxaKozu.x += sin(uStih2 * 0.7 + f) * 4.0;
-          haxekuxaKozu.z += cos(uStih2 * 0.5 + f * 1.3) * 4.0;
+          float hatk2niTafkaq = aHatk2ni * 6.28318;
+          haxekuxaKozu.x += sin(uStih2 * 0.7 + hatk2niTafkaq) * 4.0;
+          haxekuxaKozu.z += cos(uStih2 * 0.5 + hatk2niTafkaq * 1.3) * 4.0;
           float so3akak = uStih2 * (2.0 + aHatk2ni * 2.0);
           haxekuxaKozu.y = -112.0 + mod(haxekuxaKozu.y + 112.0 - so3akak, 208.0);
           vec4 haxekuxaCatahaq = viewMatrix * haxekuxaKozu;
-          float n2kPal6 = uPal6 * (100.0 / -haxekuxaCatahaq.z) * (0.6 + 0.5 * sin(f));
+          float n2kPal6 = uPal6 * (100.0 / -haxekuxaCatahaq.z) * (0.6 + 0.5 * sin(hatk2niTafkaq));
           gl_PointSize = min(n2kPal6, 50.0);
           gl_Position = projectionMatrix * haxekuxaCatahaq;
         }
@@ -156,21 +156,21 @@ export function kf2Q21oBaskek2jn(qena: THREE.Scene): {
         uniform float uVem2;
         varying float vHatk2ni;
         void main() {
-          vec2 c = gl_PointCoord - vec2(0.5);
-          float d = length(c) * 2.0;
-          float a = (1.0 - smoothstep(0.4, 1.0, d)) * (0.6 + 0.4 * vHatk2ni);
+          vec2 sah1ina = gl_PointCoord - vec2(0.5);
+          float tak2 = length(sah1ina) * 2.0;
+          float a = (1.0 - smoothstep(0.4, 1.0, tak2)) * (0.6 + 0.4 * vHatk2ni);
           if (a < 0.01) discard;
           gl_FragColor = vec4(uWeh2, a * uVem2);
         }
       `,
     });
-    return kf2N2kKantan(zace, pukek);
+    return kf2N2kOxemani(zace, pukek);
   }
 
   // ⟪ ſɭᴜ ɭʃᴜƽ 📃 ⟫
   function kf2Katak(): THREE.Points {
     const vem2 = 0o1170;
-    const { haxekuxa, hatk2ni } = kf2Baskek2jn(vem2, 0o160, 0o140, 0o160);
+    const { haxekuxa, hatk2ni } = kf2Baskek2Haxekuxa(vem2, 0o160, 0o140, 0o160);
     const zace = new THREE.BufferGeometry();
     zace.setAttribute("position", new THREE.BufferAttribute(haxekuxa, 0o3));
     zace.setAttribute("aHatk2ni", new THREE.BufferAttribute(hatk2ni, 0o1));
@@ -190,10 +190,10 @@ export function kf2Q21oBaskek2jn(qena: THREE.Scene): {
         void main() {
           vHatk2ni = aHatk2ni;
           vec4 haxekuxaKozu = modelMatrix * vec4(position, 1.0);
-          float f = aHatk2ni * 6.28318;
+          float hatk2niTafkaq = aHatk2ni * 6.28318;
           float so3akak = uStih2 * (55.0 + aHatk2ni * 25.0);
-          haxekuxaKozu.x -= sin(so3akak * 0.05 + f) * 24.0;
-          haxekuxaKozu.x += sin(uStih2 * 13.0 + f) * 0.6;
+          haxekuxaKozu.x -= sin(so3akak * 0.05 + hatk2niTafkaq) * 24.0;
+          haxekuxaKozu.x += sin(uStih2 * 13.0 + hatk2niTafkaq) * 0.6;
           haxekuxaKozu.y = -112.0 + mod(haxekuxaKozu.y + 112.0 - so3akak, 208.0);
           vec4 haxekuxaCatahaq = viewMatrix * haxekuxaKozu;
           float n2kPal6 = uPal6 * (100.0 / -haxekuxaCatahaq.z) * (0.55 + 0.6 * vHatk2ni);
@@ -206,17 +206,17 @@ export function kf2Q21oBaskek2jn(qena: THREE.Scene): {
         uniform float uVem2;
         varying float vHatk2ni;
         void main() {
-          vec2 c = gl_PointCoord - vec2(0.5);
-          float d = length(c) * 2.0;
-          float soq = 1.0 - smoothstep(0.3, 0.55, d);
-          float lowak = 1.0 - smoothstep(0.0, 0.35, d);
+          vec2 sah1ina = gl_PointCoord - vec2(0.5);
+          float tak2 = length(sah1ina) * 2.0;
+          float soq = 1.0 - smoothstep(0.3, 0.55, tak2);
+          float lowak = 1.0 - smoothstep(0.0, 0.35, tak2);
           float a = soq * (0.5 + 0.5 * lowak) * (0.6 + 0.4 * vHatk2ni);
           if (a < 0.02) discard;
           gl_FragColor = vec4(mix(uWeh2, vec3(1.0), lowak), a * uVem2);
         }
       `,
     });
-    return kf2N2kKantan(zace, pukek);
+    return kf2N2kOxemani(zace, pukek);
   }
 
   const hata = kf2Hata();

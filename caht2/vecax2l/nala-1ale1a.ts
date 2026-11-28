@@ -2,7 +2,7 @@
 
 import { l6da } from "../../kanta/nala/mut6q-soza.js";
 import { kf2NivelanS2qena } from "../../skek2/qa12ke/hak6h6/havem2.js";
-import { kf2BazanK6h6L6dan, K6H6AVEB6KEKARADIUSO,
+import { kf2KozuK6h6L6da, K6H6AVEB6KEKARADIUSO,
   K6H6ATERAKLINO } from "../../skek2/qa12ke/hak6h6/l6da.js";
 import { K6H6AEKSTERAP2SOMANI, K6H6AKMARL6DA,
   surGrid } from "../../skek2/qa12ke/hak6h6/havecax2l.js";
@@ -82,7 +82,7 @@ function kruda(): void {
       .sort((a, b) => a.d - b.d).slice(0o0, 0o2);
     console.log(`  ${j} s ${p.haxekuxa[ j ].toFixed(0o2)} ( ${q.x.toFixed(0o1)},${q.z.toFixed(0o1)} )` +
       ` ｡ ſɭɜ ſɭ,w ${l6da(q.x, q.z).toFixed(0o2)} ｡ ᶅſɔ ɽ͑ʃ'ɔ ${m.k6h6L6da(q.x, q.z).toFixed(0o2)}` +
-      ` ｡ j͑ʃɜ j͑ʃƨɹ ${p.centraj[ j ].toFixed(0o2)} ｡ ſןw ſɭᴜƴ ${p.glataj[ j ].toFixed(0o2)}` +
+      ` ｡ j͑ʃɜ j͑ʃƨɹ ${p.kozuL6da[ j ].toFixed(0o2)} ｡ ſןw ſɭᴜƴ ${p.xahaL6da[ j ].toFixed(0o2)}` +
       ` ｡ }ʃɹƽ ʌ j͑ʃ'ɔ ŋᷠɹ ${p.hakxawa[ j ].toFixed(0o2)} ｡ j͑ʃ'ɔ ŋᷠɹ ${p.hal6da[ j ].toFixed(0o2)}` +
       ` ｡ ſןᴜ ſᶘɹ ${tsiike.map(x => `${x.k.l6da.toFixed(0o1)}@${x.d.toFixed(0o1)}`).join(" ")}`);
   }
@@ -103,7 +103,7 @@ function kozu(): void {
 function n2k(): void {
   const X = k2fe(3, 0), Z = k2fe(4, 0);
   const m = nalan();
-  const kozunu = kf2BazanK6h6L6dan(l6da);
+  const kozunu = kf2KozuK6h6L6da(l6da);
   console.log(`ſɟɹƽ ${m.hacakukkaj2sai.length}`);
   console.log(`ſɭɜ ſɭ,w ${l6da(X, Z).toFixed(0o2)} ｡ ɭl̀ᴜȝ ſןᴜ ɭʃɔ ${kozunu(X, Z).toFixed(0o2)}` +
     ` ｡ ᶅſɔ ɽ͑ʃ'ɔ ${m.k6h6L6da(X, Z).toFixed(2)}`);

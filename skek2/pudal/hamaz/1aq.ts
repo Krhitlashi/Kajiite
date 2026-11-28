@@ -1,162 +1,162 @@
 // ≺⧼ ſᶘᴜȝ 🧵 ⧽≻
 import * as THREE from "three";
-import { kf2Bufezacen, vakox2qQoxaKefoujn } from "../../p6kpu/hakox2q.js";
+import { kf2Bufehazace, vakox2qKefoHakek } from "../../p6kpu/hakox2q.js";
 import { kf2HaranCac2sex } from "../../p6kpu/cac2sex/1aq.js";
 import { type TsaqHaxe } from "../../hasoqte/hasoqte.js";
-import { KAPAR, KAPAY } from "./havecax2l.js";
+import { H6W6KA5IK, H6W6L6DA } from "./havecax2l.js";
 
-const HARAJUVKMARO = 0o166/0o100;
-const HARAJUVMALKMARO = 0o104/0o100;
-const HARAJUVTURNOJ = 0o4;
-function haraU(ang: number): number {
-  return ang / ( Math.PI * 0o2 ) * HARAJUVTURNOJ;
+const N2K1AQL6DAKOZONU = 0o166/0o100;
+const N2K1AQL6DAKOTO = 0o104/0o100;
+const N2K1AQFKABEVEK2FE = 0o4;
+function n2k1aqQan2kSefi(tafkaq: number): number {
+  return tafkaq / ( Math.PI * 0o2 ) * N2K1AQFKABEVEK2FE;
 }
 
-function haraV(y: number): number {
-  return ( HARAJUVKMARO - y ) / ( HARAJUVKMARO - HARAJUVMALKMARO );
+function n2k1aqQan2kL6da(l6da: number): number {
+  return ( N2K1AQL6DAKOZONU - l6da ) / ( N2K1AQL6DAKOZONU - N2K1AQL6DAKOTO );
 }
 
-function kf2HaranKurtenon(): THREE.BufferGeometry {
+function kf21aqWepoCeq(): THREE.BufferGeometry {
   const hax2pa = 0o20, hacel2nu = 0o40;
 
-  const fiMax = 0o115/0o100;
+  const tafkaqPuf2 = 0o115/0o100;
 
-  const yTeru = 0o155/0o100, yPsaz = 0o104/0o100;
+  const teruL6da = 0o155/0o100, ksokoL6da = 0o104/0o100;
 
-  const larĝMalteru = 0o100/0o400, profMalteru = 0o73/0o400;
-  const rTeru = 0o11/0o100;
+  const sefiMaltik = 0o100/0o400, jufuMaltik = 0o73/0o400;
+  const teruKa5ik = 0o11/0o100;
 
   const haxekuxa: number[] = [];
   const tom6nu: number[] = [];
   const havecax2lani: number[] = [];
 
   const qan2k: number[] = [];
-  for ( let v = 0o0; v <= hax2pa; v++ ) {
-    const t = v / hax2pa;
+  for ( let hax2paBahaskek2 = 0o0; hax2paBahaskek2 <= hax2pa; hax2paBahaskek2++ ) {
+    const vepat6 = hax2paBahaskek2 / hax2pa;
 
-    const elvolvo = 0o1 - Math.pow( 0o1 - t, 0o5 );
-    const sefiniK = rTeru + ( larĝMalteru - rTeru ) * elvolvo;
-    const profoK = rTeru + ( profMalteru - rTeru ) * elvolvo;
-    const potenco = 0o2 + t;
-    const y = yTeru + ( yPsaz - yTeru ) * t;
-    for ( let k = 0o0; k <= hacel2nu; k++ ) {
-      const fi = -fiMax + k / hacel2nu * 0o2 * fiMax;
+    const vepat6Vem2 = 0o1 - Math.pow( 0o1 - vepat6, 0o5 );
+    const sefiKozonu = teruKa5ik + ( sefiMaltik - teruKa5ik ) * vepat6Vem2;
+    const jufuKozonu = teruKa5ik + ( jufuMaltik - teruKa5ik ) * vepat6Vem2;
+    const vap6zukani = 0o2 + vepat6;
+    const l6da = teruL6da + ( ksokoL6da - teruL6da ) * vepat6;
+    for ( let hacel2nuBahaskek2 = 0o0; hacel2nuBahaskek2 <= hacel2nu; hacel2nuBahaskek2++ ) {
+      const tafkaq = -tafkaqPuf2 + hacel2nuBahaskek2 / hacel2nu * 0o2 * tafkaqPuf2;
 
-      const pukaz = Math.abs(k / hacel2nu - 0o1/0o2) * 0o2;
+      const pukaz = Math.abs(hacel2nuBahaskek2 / hacel2nu - 0o1/0o2) * 0o2;
 
       const sozasai = 0o1 - Math.sqrt(Math.max(0o0, 0o1 - pukaz * pukaz));
-      const tucko = pukaz * pukaz;
+      const pukazVem2 = pukaz * pukaz;
       const n2k = 0o1 - Math.pow( 0o1 - pukaz, 0o3/0o2 );
-      const tlakakY = ( 0o1/0o10 * sozasai - 0o1/0o40 * ( 0o1 - n2k ) ) * t;
+      const l6daH6tuni = ( 0o1/0o10 * sozasai - 0o1/0o40 * ( 0o1 - n2k ) ) * vepat6;
 
-      const fasko = 0o1 + 0o1/0o25 * t * Math.cos(fi * 0o5);
-      const s = Math.abs(Math.sin(fi)), ko = Math.abs(Math.cos(fi));
-      const kK = 0o1 / Math.pow(Math.pow(s / sefiniK, potenco) + Math.pow(ko / profoK, potenco), 0o1 / potenco);
-      const rK = kK * ( 0o1 - 0o3/0o20 * tucko ) * fasko;
-      const x = Math.sin(fi) * rK;
-      const z = -Math.cos(fi) * rK;
+      const n2k1aqVem2 = 0o1 + 0o1/0o25 * vepat6 * Math.cos(tafkaq * 0o5);
+      const h01eluVem2 = Math.abs(Math.sin(tafkaq)), h0sefVem2 = Math.abs(Math.cos(tafkaq));
+      const ka5ikKozonu = 0o1 / Math.pow(Math.pow(h01eluVem2 / sefiKozonu, vap6zukani) + Math.pow(h0sefVem2 / jufuKozonu, vap6zukani), 0o1 / vap6zukani);
+      const ka5ikKoto = ka5ikKozonu * ( 0o1 - 0o3/0o20 * pukazVem2 ) * n2k1aqVem2;
+      const sefi = Math.sin(tafkaq) * ka5ikKoto;
+      const jufu = -Math.cos(tafkaq) * ka5ikKoto;
 
-      haxekuxa.push(x, y + tlakakY, z);
-      tom6nu.push(Math.sin(fi), 0o0, -Math.cos(fi));
-      qan2k.push(haraU(Math.PI - fi), haraV(y + tlakakY));
+      haxekuxa.push(sefi, l6da + l6daH6tuni, jufu);
+      tom6nu.push(Math.sin(tafkaq), 0o0, -Math.cos(tafkaq));
+      qan2k.push(n2k1aqQan2kSefi(Math.PI - tafkaq), n2k1aqQan2kL6da(l6da + l6daH6tuni));
     }
   }
-  for ( let v = 0o0; v < hax2pa; v++ ) {
-    for ( let k = 0o0; k < hacel2nu; k++ ) {
-      const a = v * ( hacel2nu + 0o1 ) + k, b = a + 0o1;
-      const c = a + hacel2nu + 0o1, d = c + 0o1;
-      havecax2lani.push(a, b, d, a, d, c);
+  for ( let hax2paBahaskek2 = 0o0; hax2paBahaskek2 < hax2pa; hax2paBahaskek2++ ) {
+    for ( let hacel2nuBahaskek2 = 0o0; hacel2nuBahaskek2 < hacel2nu; hacel2nuBahaskek2++ ) {
+      const n2kXaqadi = hax2paBahaskek2 * ( hacel2nu + 0o1 ) + hacel2nuBahaskek2, n2kP2sadi = n2kXaqadi + 0o1;
+      const n2kT2xadi = n2kXaqadi + hacel2nu + 0o1, n2kKoto = n2kT2xadi + 0o1;
+      havecax2lani.push(n2kXaqadi, n2kP2sadi, n2kKoto, n2kXaqadi, n2kKoto, n2kT2xadi);
     }
   }
-  return kf2Bufezacen(haxekuxa, havecax2lani, { tom6nu, qan2k });
+  return kf2Bufehazace(haxekuxa, havecax2lani, { tom6nu, qan2k });
 }
 
-export const harWeh2A = new THREE.Color(0x201810);
-export const harWeh2B = new THREE.Color(0x402818);
-export const harWeh2 = new THREE.Color();
+export const n2k1aqWeh2Saxe = new THREE.Color(0x201810);
+export const n2k1aqWeh23akak = new THREE.Color(0x402818);
+export const n2k1aqWeh2 = new THREE.Color();
 
-const HARAJHAPUKEK = new Map<number, THREE.MeshPhysicalMaterial>();
+const N2K1AQHAPUKEK = new Map<number, THREE.MeshPhysicalMaterial>();
 
-const SHEENHELA = new THREE.Color(0xb0b8c8);
-const SHEENHUNA = new THREE.Color(0x284878);
+const TSIJEWEH2 = new THREE.Color(0xb0b8c8);
+const HUNAWEH2 = new THREE.Color(0x284878);
 
-const HAROBLUO = new THREE.Color(0x183048);
-export function haraPukek(weh2: number): THREE.MeshPhysicalMaterial {
-  let m = HARAJHAPUKEK.get(weh2);
-  if ( !m ) {
-    const weh2O = new THREE.Color(weh2);
-    const tsije = weh2O.r * 0o52/0o100 + weh2O.g * 0o143/0o200 + weh2O.b * 0o7/0o100;
+const N2K1AQC2S2K = new THREE.Color(0x183048);
+export function n2k1aqPukek(weh2: number): THREE.MeshPhysicalMaterial {
+  let pukek = N2K1AQHAPUKEK.get(weh2);
+  if ( !pukek ) {
+    const n2k1aqWeh2Kozonu = new THREE.Color(weh2);
+    const tsije = n2k1aqWeh2Kozonu.r * 0o52/0o100 + n2k1aqWeh2Kozonu.g * 0o143/0o200 + n2k1aqWeh2Kozonu.b * 0o7/0o100;
 
-    const malheleco = Math.min(0o1, Math.max(0o0, 0o1 - tsije / 0o6/0o100));
-    m = new THREE.MeshPhysicalMaterial({
-      color: weh2O.clone().lerp(HAROBLUO, malheleco * 0o1/0o10),
+    const hunaVem2 = Math.min(0o1, Math.max(0o0, 0o1 - tsije / 0o6/0o100));
+    pukek = new THREE.MeshPhysicalMaterial({
+      color: n2k1aqWeh2Kozonu.clone().lerp(N2K1AQC2S2K, hunaVem2 * 0o1/0o10),
       map: kf2HaranCac2sex(),
       roughness: 0o55/0o100,
-      sheen: 0o4/0o100 + 0o26/0o100 * malheleco,
-      sheenColor: SHEENHELA.clone().lerp(SHEENHUNA, malheleco),
-      sheenRoughness: 0o13/0o20 - 0o1/0o10 * malheleco,
+      sheen: 0o4/0o100 + 0o26/0o100 * hunaVem2,
+      sheenColor: TSIJEWEH2.clone().lerp(HUNAWEH2, hunaVem2),
+      sheenRoughness: 0o13/0o20 - 0o1/0o10 * hunaVem2,
       side: THREE.DoubleSide,
     });
-    HARAJHAPUKEK.set(weh2, m);
+    N2K1AQHAPUKEK.set(weh2, pukek);
   }
-  return m;
+  return pukek;
 }
 
-export const HAROY = 0o155/0o100;
+export const N2K1AQL6DA = 0o155/0o100;
 
-function kf2HaranĈapon(): THREE.BufferGeometry {
-  const HAVESEFESTAF = 0o14, HACEL2NU = 0o24;
-  const DIKORANDO = 0o6/0o1000;
-  const DIKOKRONO = 0o24/0o1000;
+function kf21aqSost2Ceq(): THREE.BufferGeometry {
+  const n2k1aqSefiVek2fe = 0o14, HACEL2NU = 0o24;
+  const KOFTERU = 0o6/0o1000;
+  const KOFMALTIK = 0o24/0o1000;
 
-  const FIANTAUX = 0o26/0o20;
-  const FIMALANTAUX = 0o21/0o10;
+  const TAFKAQXAQADI = 0o26/0o20;
+  const TAFKAQKOTO = 0o21/0o10;
 
-  const TEMPIO = 0o20/0o100;
-  const ONDO = 0o7/0o100;
-  const KLUĈO = 0o1/0o20;
+  const SOZASOST2 = 0o20/0o100;
+  const K6H6VEM2 = 0o7/0o100;
+  const CA3AQ = 0o1/0o20;
   const haxekuxa: number[] = [], qan2k: number[] = [], havecax2lani: number[] = [];
-  for ( let v = 0o0; v <= HAVESEFESTAF; v++ ) {
-    const t = v / HAVESEFESTAF;
-    for ( let k = 0o0; k <= HACEL2NU; k++ ) {
-      const ang = k / HACEL2NU * Math.PI * 0o2;
+  for ( let hax2paBahaskek2 = 0o0; hax2paBahaskek2 <= n2k1aqSefiVek2fe; hax2paBahaskek2++ ) {
+    const vepat6 = hax2paBahaskek2 / n2k1aqSefiVek2fe;
+    for ( let hacel2nuBahaskek2 = 0o0; hacel2nuBahaskek2 <= HACEL2NU; hacel2nuBahaskek2++ ) {
+      const tafkaqVem2 = hacel2nuBahaskek2 / HACEL2NU * Math.PI * 0o2;
 
-      const fiMax = FIANTAUX
-        + ( FIMALANTAUX - FIANTAUX ) * ( 0o1 - Math.cos(ang) ) / 0o2
-        + ONDO * ( 0o1 - Math.cos(ang * 0o5) ) * 0o1/0o2
-        - TEMPIO * Math.sin(ang) * Math.sin(ang);
-      const fi = t * fiMax;
+      const tafkaqPuf2 = TAFKAQXAQADI
+        + ( TAFKAQKOTO - TAFKAQXAQADI ) * ( 0o1 - Math.cos(tafkaqVem2) ) / 0o2
+        + K6H6VEM2 * ( 0o1 - Math.cos(tafkaqVem2 * 0o5) ) * 0o1/0o2
+        - SOZASOST2 * Math.sin(tafkaqVem2) * Math.sin(tafkaqVem2);
+      const tafkaq = vepat6 * tafkaqPuf2;
 
-      const diko = ( DIKORANDO + ( DIKOKRONO - DIKORANDO ) * ( 0o1 - t ) * ( 0o1 - t ) )
-        * ( 0o1 - KLUĈO * Math.cos(ang * 0o5) );
-      const R = KAPAR + diko;
-      const y = KAPAY + R * Math.cos(fi);
-      const rTuta = R * Math.sin(fi);
-      haxekuxa.push(Math.sin(ang) * rTuta, y, Math.cos(ang) * rTuta);
-      qan2k.push(haraU(ang), haraV(y));
+      const ne3unakani = ( KOFTERU + ( KOFMALTIK - KOFTERU ) * ( 0o1 - vepat6 ) * ( 0o1 - vepat6 ) )
+        * ( 0o1 - CA3AQ * Math.cos(tafkaqVem2 * 0o5) );
+      const ka5ikH6w6 = H6W6KA5IK + ne3unakani;
+      const l6da = H6W6L6DA + ka5ikH6w6 * Math.cos(tafkaq);
+      const ka5ikHakek = ka5ikH6w6 * Math.sin(tafkaq);
+      haxekuxa.push(Math.sin(tafkaqVem2) * ka5ikHakek, l6da, Math.cos(tafkaqVem2) * ka5ikHakek);
+      qan2k.push(n2k1aqQan2kSefi(tafkaqVem2), n2k1aqQan2kL6da(l6da));
     }
   }
-  for ( let v = 0o0; v < HAVESEFESTAF; v++ ) {
-    for ( let k = 0o0; k < HACEL2NU; k++ ) {
-      const a = v * ( HACEL2NU + 0o1 ) + k, b = a + 0o1;
-      const c = a + HACEL2NU + 0o1, d = c + 0o1;
-      havecax2lani.push(a, d, b, a, c, d);
+  for ( let hax2paBahaskek2 = 0o0; hax2paBahaskek2 < n2k1aqSefiVek2fe; hax2paBahaskek2++ ) {
+    for ( let hacel2nuBahaskek2 = 0o0; hacel2nuBahaskek2 < HACEL2NU; hacel2nuBahaskek2++ ) {
+      const n2kXaqadi = hax2paBahaskek2 * ( HACEL2NU + 0o1 ) + hacel2nuBahaskek2, n2kP2sadi = n2kXaqadi + 0o1;
+      const n2kT2xadi = n2kXaqadi + HACEL2NU + 0o1, n2kKoto = n2kT2xadi + 0o1;
+      havecax2lani.push(n2kXaqadi, n2kKoto, n2kP2sadi, n2kXaqadi, n2kT2xadi, n2kKoto);
     }
   }
-  return kf2Bufezacen(haxekuxa, havecax2lani, { qan2k });
+  return kf2Bufehazace(haxekuxa, havecax2lani, { qan2k });
 }
 
-const harajHavecax2lani = new Map<string, THREE.BufferGeometry>();
-export function haranQoxaKefoun(haxe: TsaqHaxe): THREE.BufferGeometry {
-  const cacheita = harajHavecax2lani.get(haxe.ksaka);
-  if ( cacheita ) return cacheita;
+const n2k1aqHavecax2lani = new Map<string, THREE.BufferGeometry>();
+export function kf2N2k1aqS2qenaCeq(haxe: TsaqHaxe): THREE.BufferGeometry {
+  const ceqStoko = n2k1aqHavecax2lani.get(haxe.ksaka);
+  if ( ceqStoko ) return ceqStoko;
   const hakek: THREE.BufferGeometry[] = [];
 
-  hakek.push(kf2HaranĈapon());
-  if ( haxe.ksaka === "tsaqSahakani" ) {
-    hakek.push(kf2HaranKurtenon());
+  hakek.push(kf21aqSost2Ceq());
+  if ( haxe.ksaka === "saf" ) {
+    hakek.push(kf21aqWepoCeq());
   }
-  const zace = vakox2qQoxaKefoujn(hakek);
-  harajHavecax2lani.set(haxe.ksaka, zace);
-  return zace;
+  const hazace = vakox2qKefoHakek(hakek);
+  n2k1aqHavecax2lani.set(haxe.ksaka, hazace);
+  return hazace;
 }

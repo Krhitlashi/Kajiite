@@ -7,13 +7,13 @@ import { kf2T6hnaCac2sex } from "../../p6kpu/cac2sex/t6hna.js";
 import { kf2T6g6Cac2sex } from "../../p6kpu/cac2sex/t6g6.js";
 import { K6H6ABORDASEFINI } from "./havecax2l.js";
 
-export interface Kas2kantaGeometriajHabakaweKatoma {
+export interface Kas2kantaQoxaK6h6 {
   haca1ara: Map<THREE.Material, THREE.BufferGeometry[]>;
   tlunakani(zace: THREE.BufferGeometry, pukek: THREE.Material, qox2n2k: THREE.Matrix4): void;
-  veb6kek(qena: THREE.Scene, kastajOmbroj?: boolean): void;
+  veb6kek(qena: THREE.Scene, kf2Hunanu?: boolean): void;
 }
 
-export function kf2GeometriajnHabakaweKatoman(): Kas2kantaGeometriajHabakaweKatoma {
+export function kf2QoxaK6h6(): Kas2kantaQoxaK6h6 {
   const haca1ara = new Map<THREE.Material, THREE.BufferGeometry[]>();
   return {
     haca1ara,
@@ -24,7 +24,7 @@ export function kf2GeometriajnHabakaweKatoman(): Kas2kantaGeometriajHabakaweKato
       if ( !ca1ara ) { ca1ara = []; haca1ara.set(pukek, ca1ara); }
       ca1ara.push(zace);
     },
-    veb6kek(qena: THREE.Scene, kastajOmbroj = false): void {
+    veb6kek(qena: THREE.Scene, kf2Hunanu = false): void {
       for ( const [ pukek, ca1ara ] of haca1ara ) {
         if ( ca1ara.length === 0o0 ) continue;
         const veb6kekita = mergeGeometries(ca1ara, false);
@@ -32,7 +32,7 @@ export function kf2GeometriajnHabakaweKatoman(): Kas2kantaGeometriajHabakaweKato
         if ( !veb6kekita ) continue;
         const mesh = new THREE.Mesh(veb6kekita, pukek);
         mesh.receiveShadow = true;
-        mesh.castShadow = kastajOmbroj;
+        mesh.castShadow = kf2Hunanu;
         qena.add(mesh);
       }
       haca1ara.clear();
@@ -57,7 +57,7 @@ export interface Kas2kantaSiitsii {
   pukek: THREE.MeshStandardMaterial;
 }
 
-export function kf2K6h6jnBendojn(w: number,
+export function kf2K6h6Tanek(w: number,
   teruPukek: THREE.MeshStandardMaterial,
   bordaPukek: THREE.MeshStandardMaterial
 ): Kas2kantaSiitsii[] {
@@ -70,7 +70,7 @@ export function kf2K6h6jnBendojn(w: number,
   ];
 }
 
-export function kf2Hak6h6nHapukek(dioritaPukek: THREE.MeshStandardMaterial,
+export function kf2K6h6Hapukek(dioritaPukek: THREE.MeshStandardMaterial,
   andezitaPukek: THREE.MeshStandardMaterial,
   sost2F: number, sost2U: number,
   bordoF: number, bordoU: number

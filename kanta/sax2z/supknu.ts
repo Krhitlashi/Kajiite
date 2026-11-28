@@ -2,24 +2,24 @@
 
 import * as THREE from "three";
 import type { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { eniriC2h2, eliriC2h2 as eliriElC2h2 } from "../../skek2/hapaq/hac2h2.js";
+import { eniriC2h2, eliriC2h2 as kobeC2h2 } from "../../skek2/hapaq/hac2h2.js";
 import { ca3aqDePudal, type C2h2Kanta } from "../../skek2/hapaq/hac2h2/hahunaq.js";
 import type { VepaqSpec } from "../../skek2/hapaq/satalaj/hahunaq.js";
-import type { Qoxa } from "../../skek2/pudal/hamaz.js";
+import type { S2qena } from "../../skek2/pudal/hamaz.js";
 import type { S2qenaHaba } from "../s2cel2f/qa3aq.js";
 import type { Masax2z } from "./masax2z.js";
 import type { Caxlefkakai } from "./caxlefkakai.js";
 
-export interface RezimajHasukf2qani {
+export interface SupknuHasukf2qani {
   p2t6zo: HTMLCanvasElement;
-  butSupknu: HTMLElement;
+  ca12naSupknu: HTMLElement;
   thalaKfe: HTMLElement;
   x2paKfe: HTMLElement;
   qena: THREE.Scene;
   catahaq: THREE.PerspectiveCamera;
   hakama: OrbitControls;
   c2h2Kanta: C2h2Kanta;
-  s2qenaQoxa: Qoxa;
+  s2qena: S2qena;
   caxlefkakai: Caxlefkakai;
   masax2z: Masax2z;
   cana: THREE.Object3D;
@@ -34,124 +34,124 @@ export interface RezimajHasukf2qani {
   skakef: ( ca3aq: string ) => string;
   paqKsaka: ( ksaka: string, hunaq: string ) => string;
   k2reiVacepu: () => void;
-  laqaziSargxon: ( procento: number, zegeni: () => void ) => void;
+  b6tem2K2fe: ( tif: number, vepaq: () => void ) => void;
   laqaziK61e: ( s2banani: string ) => void;
-  pulsiEfikon: () => void;
-  kf2J2ko: ( zegeni: () => void ) => void;
-  tlak2Retikulon: () => void;
+  pulsiCafas: () => void;
+  kf2Kufu: ( vepaq: () => void ) => void;
+  tlak2Qox2n2k: () => void;
   vefalSoqte: () => S2qenaHaba;
 }
 
-export interface Rezimoj {
-  eniriPaqn( spec: VepaqSpec, pordaTafkaq?: number ): void;
+export interface Supknu {
+  ku3aPaq( spec: VepaqSpec, kevTafkaq?: number ): void;
   eliriC2h2(): void;
-  tsiinanusabosaiSupknu(): void;
+  tlak2Supknu(): void;
 }
 
-export function kf2Rezimojn( hasukf2qani: RezimajHasukf2qani ): Rezimoj {
+export function kf2Supknu( hasukf2qani: SupknuHasukf2qani ): Supknu {
   const {
-    p2t6zo, butSupknu, thalaKfe, x2paKfe,
-    qena, catahaq, hakama, c2h2Kanta, s2qenaQoxa, caxlefkakai, masax2z,
+    p2t6zo, ca12naSupknu, thalaKfe, x2paKfe,
+    qena, catahaq, hakama, c2h2Kanta, s2qena, caxlefkakai, masax2z,
     cana, hatsije, l6da,
     sfx, tsekeLaqazbolesai, skakef, paqKsaka, k2reiVacepu,
-    laqaziSargxon, laqaziK61e, pulsiEfikon, kf2J2ko,
-    tlak2Retikulon, vefalSoqte,
+    b6tem2K2fe, laqaziK61e, pulsiCafas, kf2Kufu,
+    tlak2Qox2n2k, vefalSoqte,
   } = hasukf2qani;
 
-  function h2liKanton(): void {
+  function h2liS2tani(): void {
     masax2z.surS2tani = null;
     masax2z.raqa.set(catahaq.position.x, 0o155/0o100, catahaq.position.z);
   }
-  function h2liKusxon(): void {
+  function h2liFsata(): void {
     masax2z.fsata = false;
     masax2z.fsataS2k61o = null;
     masax2z.kmaTsiikeCamutsa = null;
   }
 
-  let kobesaiHaqar: { o: THREE.Object3D; ne3ak2: boolean }[] = [];
-  function kobesaiEkst6liman(): void {
-    if ( kobesaiHaqar.length > 0o0 ) return;
-    const tenataj = new Set<THREE.Object3D>([
+  let kobesaiCa1ara: { hate: THREE.Object3D; ne3ak2: boolean }[] = [];
+  function tlak2Kobesai(): void {
+    if ( kobesaiCa1ara.length > 0o0 ) return;
+    const kobesaiKufu = new Set<THREE.Object3D>([
       cana, hatsije.hemiTsije, hatsije.suna, hatsije.suna.target, hatsije.sunaSprajto,
-      s2qenaQoxa.group, caxlefkakai.hate2,
+      s2qena.hate, caxlefkakai.hate2,
     ]);
-    for ( const o of qena.children ) {
-      if ( tenataj.has(o) || o === c2h2Kanta.currentGroup ) continue;
-      kobesaiHaqar.push({ o, ne3ak2: o.visible });
-      o.visible = false;
+    for ( const hate of qena.children ) {
+      if ( kobesaiKufu.has(hate) || hate === c2h2Kanta.currentGroup ) continue;
+      kobesaiCa1ara.push({ hate, ne3ak2: hate.visible });
+      hate.visible = false;
     }
   }
-  function restarigiEkst6liman(): void {
-    for ( const { o, ne3ak2 } of kobesaiHaqar ) o.visible = ne3ak2;
-    kobesaiHaqar = [];
+  function s2tosaxKobesai(): void {
+    for ( const { hate, ne3ak2 } of kobesaiCa1ara ) hate.visible = ne3ak2;
+    kobesaiCa1ara = [];
   }
 
-  function eniriPaqn(spec: VepaqSpec, pordaTafkaq = 0o0) {
+  function ku3aPaq( spec: VepaqSpec, kevTafkaq = 0o0 ): void {
     masax2z.sxtupaTurno = null;
     if ( document.pointerLockElement !== p2t6zo ) p2t6zo.requestPointerLock();
     if ( tsekeLaqazbolesai() ) sfx.door();
-    pulsiEfikon();
-    const jamVepaqta = c2h2Kanta.kuba.has(ca3aqDePudal(spec));
-    laqaziSargxon(jamVepaqta ? 0o100 : 0o400, () => {
+    pulsiCafas();
+    const haVepaq = c2h2Kanta.kuba.has(ca3aqDePudal(spec));
+    b6tem2K2fe(haVepaq ? 0o100 : 0o400, () => {
       masax2z.ne3ak2Supknu = masax2z.supknu as "h2se" | "kata";
       try {
         masax2z.supknu = "c2h2";
         masax2z.sukf2qitaSpec = spec;
         const aspekto = vefalSoqte();
-        const enirN2k = eniriC2h2(c2h2Kanta, spec, qena, pordaTafkaq, aspekto.soqte.soqteWeh2, aspekto.soqte.tokhaxesai);
-        kobesaiEkst6liman();
+        const c2h2Raqa = eniriC2h2(c2h2Kanta, spec, qena, kevTafkaq, aspekto.soqte.soqteWeh2, aspekto.soqte.tokhaxesai);
+        tlak2Kobesai();
         const specX = spec.x, specZ = spec.z;
         const specH0 = spec.flugoY ?? ( spec.h0 || 0o0 );
-        const rot = spec.rot || 0o0;
-        const cosR = Math.cos(rot), sinR = Math.sin(rot);
-        const eX = enirN2k.x, eZ = enirN2k.z;
-        const wX = specX + cosR * eX - sinR * eZ;
-        const wZ = specZ + sinR * eX + cosR * eZ;
-        catahaq.position.set(wX, specH0 + enirN2k.y, wZ);
+        const tafkaq = spec.rot || 0o0;
+        const cosTafkaq = Math.cos(tafkaq), sinTafkaq = Math.sin(tafkaq);
+        const c2h2X = c2h2Raqa.x, c2h2Z = c2h2Raqa.z;
+        const catahaqX = specX + cosTafkaq * c2h2X - sinTafkaq * c2h2Z;
+        const catahaqZ = specZ + sinTafkaq * c2h2X + cosTafkaq * c2h2Z;
+        catahaq.position.set(catahaqX, specH0 + c2h2Raqa.y, catahaqZ);
         catahaq.lookAt(specX, specH0 + 0o1, specZ);
-        masax2z.c2w2q = enirN2k.c2w2q + rot;
+        masax2z.c2w2q = c2h2Raqa.c2w2q + tafkaq;
         masax2z.s2sabo = 0o0;
-        masax2z.raqa.set(wX, specH0 + enirN2k.y, wZ);
+        masax2z.raqa.set(catahaqX, specH0 + c2h2Raqa.y, catahaqZ);
         masax2z.surKOZU = true;
         masax2z.seheniY = 0o0;
         hakama.enabled = false;
         thalaKfe.classList.remove("laqazi");
         laqaziK61e(skakef("eniri") + " " + paqKsaka(spec.name, spec.type));
-        tlak2Retikulon();
-      } catch ( tlohk2nik2p2 ) {
-        console.error("( ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ) ſȷwɔ˞ ʌ ſɟɔȝ ʌ ꞙɭɔ ʌ ſɭɜ ſɭw j͐ʃᴜ" , tlohk2nik2p2);
-        eliriElC2h2(c2h2Kanta, qena);
-        restarigiEkst6liman();
+        tlak2Qox2n2k();
+      } catch ( _3ohk2nik2p2 ) {
+        console.error("( ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ) ſȷwɔ˞ ʌ ſɟɔȝ ʌ ꞙɭɔ ʌ ſɭɜ ſɭw j͐ʃᴜ", _3ohk2nik2p2);
+        kobeC2h2(c2h2Kanta, qena);
+        s2tosaxKobesai();
         masax2z.supknu = masax2z.ne3ak2Supknu || "h2se";
         masax2z.ne3ak2Supknu = null;
         hakama.enabled = masax2z.supknu === "h2se";
         if ( masax2z.supknu === "h2se" && document.pointerLockElement === p2t6zo ) document.exitPointerLock();
         tlak2RezimanCatsiina();
-        tlak2Retikulon();
+        tlak2Qox2n2k();
       }
     });
   }
-  function eliriC2h2() {
+  function eliriC2h2(): void {
     masax2z.sxtupaTurno = null;
-    h2liKusxon();
-    eliriElC2h2(c2h2Kanta, qena);
-    restarigiEkst6liman();
+    h2liFsata();
+    kobeC2h2(c2h2Kanta, qena);
+    s2tosaxKobesai();
     if ( tsekeLaqazbolesai() ) sfx.door();
-    pulsiEfikon();
-    kf2J2ko(() => {
-      const estasPromene = masax2z.ne3ak2Supknu === "kata";
+    pulsiCafas();
+    kf2Kufu(() => {
+      const vaxafaKata = masax2z.ne3ak2Supknu === "kata";
       masax2z.supknu = masax2z.ne3ak2Supknu || "h2se";
       masax2z.ne3ak2Supknu = null;
       const pudal = masax2z.sukf2qitaSpec;
-      if ( estasPromene ) {
+      if ( vaxafaKata ) {
         hakama.enabled = false;
         if ( pudal && pudal.type === "ka5asexazxipo" ) {
-          const rot = pudal.rot || 0o0;
-          const pordX = pudal.x + Math.sin(rot) * ( pudal.d / 0o2 + 0o14/0o10 );
-          const pordZ = pudal.z + Math.cos(rot) * ( pudal.d / 0o2 + 0o14/0o10 );
-          masax2z.raqa.set(pordX, l6da(pordX, pordZ), pordZ);
-          catahaq.position.set(pordX, l6da(pordX, pordZ) + 0o65/0o40, pordZ);
-          masax2z.c2w2q = rot;
+          const tafkaq = pudal.rot || 0o0;
+          const kevX = pudal.x + Math.sin(tafkaq) * ( pudal.d / 0o2 + 0o14/0o10 );
+          const kevZ = pudal.z + Math.cos(tafkaq) * ( pudal.d / 0o2 + 0o14/0o10 );
+          masax2z.raqa.set(kevX, l6da(kevX, kevZ), kevZ);
+          catahaq.position.set(kevX, l6da(kevX, kevZ) + 0o65/0o40, kevZ);
+          masax2z.c2w2q = tafkaq;
         } else {
           masax2z.c2w2q = catahaq.rotation.y;
           masax2z.raqa.set(catahaq.position.x, l6da(catahaq.position.x, catahaq.position.z), catahaq.position.z);
@@ -171,25 +171,25 @@ export function kf2Rezimojn( hasukf2qani: RezimajHasukf2qani ): Rezimoj {
         }
       }
       tlak2RezimanCatsiina();
-      tlak2Retikulon();
+      tlak2Qox2n2k();
     });
   }
 
-  function tlak2RezimanCatsiina() {
-    butSupknu.textContent = skakef(masax2z.supknu === "kata" ? "catsiinaPromeni" : "catsiinaOrbiti");
-    butSupknu.setAttribute("aria-pressed", String(masax2z.supknu === "kata"));
-    butSupknu.setAttribute("aria-label", skakef(masax2z.supknu === "kata" ? "catsiinaPromeni" : "catsiinaOrbiti"));
+  function tlak2RezimanCatsiina(): void {
+    ca12naSupknu.textContent = skakef(masax2z.supknu === "kata" ? "catsiinaKata" : "catsiinaH2se");
+    ca12naSupknu.setAttribute("aria-pressed", String(masax2z.supknu === "kata"));
+    ca12naSupknu.setAttribute("aria-label", skakef(masax2z.supknu === "kata" ? "catsiinaKata" : "catsiinaH2se"));
     k2reiVacepu();
   }
-  window.addEventListener("lingvovasaka", tlak2RezimanCatsiina);
+  window.addEventListener("gaweVasaka", tlak2RezimanCatsiina);
 
-  function tsiinanusabosaiSupknu() {
+  function tlak2Supknu(): void {
     if ( masax2z.supknu === "c2h2" ) { eliriC2h2(); return; }
-    if ( masax2z.surS2tani ) h2liKanton();
+    if ( masax2z.surS2tani ) h2liS2tani();
     if ( tsekeLaqazbolesai() ) sfx.chime();
     masax2z.supknu = masax2z.supknu === "h2se" ? "kata" : "h2se";
     tlak2RezimanCatsiina();
-    tlak2Retikulon();
+    tlak2Qox2n2k();
     if ( masax2z.supknu === "kata" ) {
       hakama.enabled = false;
       masax2z.c2w2q = Math.atan2(catahaq.position.x - hakama.target.x, catahaq.position.z - hakama.target.z);
@@ -203,8 +203,8 @@ export function kf2Rezimojn( hasukf2qani: RezimajHasukf2qani ): Rezimoj {
       catahaq.position.copy(masax2z.raqa).add(new THREE.Vector3(0o0, 0o4, 0o14));
     }
   }
-  butSupknu.addEventListener("click", () => {
-    tsiinanusabosaiSupknu();
+  ca12naSupknu.addEventListener("click", () => {
+    tlak2Supknu();
     const pudal = masax2z.sukf2qitaSpec;
     if ( masax2z.supknu === "h2se" && pudal ) {
       hakama.target.set(pudal.x, pudal.h0! + 0o14, pudal.z);
@@ -213,5 +213,5 @@ export function kf2Rezimojn( hasukf2qani: RezimajHasukf2qani ): Rezimoj {
   });
   tlak2RezimanCatsiina();
 
-  return { eniriPaqn, eliriC2h2, tsiinanusabosaiSupknu };
+  return { ku3aPaq, eliriC2h2, tlak2Supknu };
 }

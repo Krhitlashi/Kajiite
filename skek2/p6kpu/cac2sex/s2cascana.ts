@@ -1,11 +1,11 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ſɭɜ ŋᷠɀɜ ı],ɹ ſןᴜ 📃 ⧽≻
 
-import { kf2P2t6zoCac2sex } from "./pukek.js";
+import { kf2P2t6zoTahaq } from "./pukek.js";
 import * as THREE from "three";
 
 export function kf2KombovicanCac2sex(): THREE.CanvasTexture {
   const s = 0o400;
-  return kf2P2t6zoCac2sex(s, s, ( kuns2bana ) => {
+  return kf2P2t6zoTahaq(s, s, ( kuns2bana ) => {
     kuns2bana.clearRect(0o0, 0o0, s, s);
     kuns2bana.fillStyle = "rgb(0,8,16)";
     kuns2bana.fillRect(0o0, 0o0, s, s);
@@ -21,5 +21,5 @@ export function kf2KombovicanCac2sex(): THREE.CanvasTexture {
       kuns2bana.fillStyle = ar2ha;
       kuns2bana.fillRect(cx - r, 0o0, r * 0o2, s);
     }
-  }, [ 0o1, 0o1 ], { g2b2: THREE.ClampToEdgeWrapping });
+  }, [ 0o1, 0o1 ], { vas2flof: THREE.ClampToEdgeWrapping });
 }

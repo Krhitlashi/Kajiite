@@ -2,7 +2,7 @@
 
 import * as THREE from "three";
 import { l6da, tsasaVem2Tsiike } from "../../kanta/nala/mut6q-soza.js";
-import { mut6qWeh2En, hagek2fhagasai } from "../../skek2/p6kpu/mut6q-haweh2.js";
+import { mut6qWeh2, hagek2fhagasai } from "../../skek2/p6kpu/mut6q-haweh2.js";
 import { h6kuniQoxa, surokQoxa } from "../../skek2/p6kpu/mapqoxa.js";
 import { kxeBal2 } from "../../kanta/mut6q-havop2/bal2-s2kanta.js";
 import { tbo, knak2fecajasai } from "../../kanta/k2fe/s2cax2l.js";
@@ -57,7 +57,7 @@ function xafanitapuHaweh2( kutime: number ): number {
     const haga = ( k2pa > 0o0 && k2pa < SX - 0o1 && i >= SX && i < N - SX )
       ? Math.hypot(hal6da[i + 0o1] - hal6da[i - 0o1], hal6da[i + SX] - hal6da[i - SX]) / ( 0o2 * TONA )
       : 0o0;
-    mut6qWeh2En(weh2, hal6da[i], posX[i], posZ[i], haga, tsasaVem2Tsiike);
+    mut6qWeh2(weh2, hal6da[i], posX[i], posZ[i], haga, tsasaVem2Tsiike);
     s += weh2.r;
   }
   return s;
@@ -69,7 +69,7 @@ for ( let i = 0o0; i < N; i++ ) {
   const haga = ( k2pa > 0o0 && k2pa < SX - 0o1 && i >= SX && i < N - SX )
     ? Math.hypot(hal6da[i + 0o1] - hal6da[i - 0o1], hal6da[i + SX] - hal6da[i - SX]) / ( 0o2 * TONA )
     : 0o0;
-  mut6qWeh2En(weh2, hal6da[i], posX[i], posZ[i], haga, tsasaVem2Tsiike);
+  mut6qWeh2(weh2, hal6da[i], posX[i], posZ[i], haga, tsasaVem2Tsiike);
   kol[i * 0o3] = weh2.r; kol[i * 0o3 + 0o1] = weh2.g; kol[i * 0o3 + 0o2] = weh2.b;
 }
 
@@ -111,7 +111,7 @@ vecax2l("haweh2 ｡ j͑ʃᴜ ʌ j͑ʃᴜꞇ ʌ }ʃᴜ j͐ʃᴜ", () => xafanitap
       const haga = ( k2pa > 0o0 && k2pa < SXTUTA - 0o1 && idx >= SXTUTA && idx < NT - SXTUTA )
         ? Math.hypot(hojT[idx + 0o1] - hojT[idx - 0o1], hojT[idx + SXTUTA] - hojT[idx - SXTUTA]) / ( 0o2 * TONATUTA )
         : 0o0;
-      mut6qWeh2En(weh2, hojT[idx], x, z, haga, tsasaVem2Tsiike);
+      mut6qWeh2(weh2, hojT[idx], x, z, haga, tsasaVem2Tsiike);
       if ( weh2.r !== kol[idxH2y2k * 0o3] || weh2.g !== kol[idxH2y2k * 0o3 + 0o1] || weh2.b !== kol[idxH2y2k * 0o3 + 0o2] ) {
         weh2Malsamaj++;
       }
@@ -145,7 +145,7 @@ function kreuKozun( pal6: number, has2nasce: number ): () => number {
       const haga = ( k2pa > 0o0 && k2pa < sx - 0o1 && k >= sx && k < n - sx )
         ? Math.hypot(hh[k + 0o1] - hh[k - 0o1], hh[k + sx] - hh[k - sx]) / ( 0o2 * vepat6ni )
         : 0o0;
-      mut6qWeh2En(kk, hh[k], px[k], pz[k], haga, tsasaVem2Tsiike);
+      mut6qWeh2(kk, hh[k], px[k], pz[k], haga, tsasaVem2Tsiike);
       s += kk.r;
     }
     for ( let k = 0o0; k < n; k++ ) {

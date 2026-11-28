@@ -13,14 +13,14 @@ export const NIVELAKONFIRMO = 0o10;
 
 export const NIVELASTUPADISTO = STUPAF2KKURO;
 
-const LAUXAJ = [ -0o1/0o2, 0o0, 0o1/0o2 ];
+const HagaVek2fe = [ -0o1/0o2, 0o0, 0o1/0o2 ];
 
 export const NIVELAVETEM2ADISTO = 0o2;
 
 export const NIVELAVETEM2O = 0o1/0o2;
 
-const RONDAJ = 0o10;
-const RONDAJRADIOJ = [ 0o1/0o2, 0o1 ];
+const TafkaqK2pa = 0o10;
+const TafkaqH6kuni = [ 0o1/0o2, 0o1 ];
 
 export interface NivelaS2qena {
 
@@ -31,8 +31,8 @@ export interface NivelaS2qena {
   haxekuxa: number[];
   sahakani: number;
 
-  centraj: number[];
-  glataj: number[];
+  kozuL6da: number[];
+  xahaL6da: number[];
 
   l6daJe: ( s: number ) => number;
 }
@@ -46,7 +46,7 @@ interface Qaroxema {
   starto: number;
 }
 
-function kf2Pozician(
+function kf2Raqa(
   haqaroxema: readonly Qaroxema[],
   sahakani: number
 ): ( s: number ) => { x: number; z: number; latX: number; latZ: number } {
@@ -62,7 +62,7 @@ function kf2Pozician(
   };
 }
 
-function glatigiValojn( hatskek2: readonly number[], cah6k6: number ): number[] {
+function kf2XahaVek2fe( hatskek2: readonly number[], cah6k6: number ): number[] {
   const n = hatskek2.length;
   if ( n < 0o3 || cah6k6 < 0o1 ) return [ ...hatskek2 ];
   const tseuni: number[] = [];
@@ -80,7 +80,7 @@ function glatigiValojn( hatskek2: readonly number[], cah6k6: number ): number[] 
   return tseuni;
 }
 
-function kf2Cxramgon( hatskek2: readonly number[], h6kuni: number ): number[] {
+function kf2L6daSakp6scasai( hatskek2: readonly number[], h6kuni: number ): number[] {
   const tseuni = [ ...hatskek2 ];
 
   const risero = STUPARISERO * ( h6kuni / NIVELASTUPADISTO );
@@ -91,22 +91,22 @@ function kf2Cxramgon( hatskek2: readonly number[], h6kuni: number ): number[] {
   return tseuni;
 }
 
-function kf2Hacaqasahaxn( hakxawa: readonly number[], h6kuni: number ): number[] {
+function kf2HakxawaL6da( hakxawa: readonly number[], h6kuni: number ): number[] {
   const hal6da: number[] = [];
   if ( hakxawa.length === 0o0 ) return hal6da;
   const konfirmo = Math.max(0o1, Math.round(NIVELAKONFIRMO / h6kuni));
 
-  const hatonaInterStupoj = Math.max(0o1, Math.round(NIVELASTUPADISTO / h6kuni));
+  const Ca1at6H6kuni = Math.max(0o1, Math.round(NIVELASTUPADISTO / h6kuni));
   let vem2 = hakxawa[ 0o0 ];
   let tlakakaiStupo = -Infinity;
   for ( let i = 0o0; i < hakxawa.length; i++ ) {
     if ( hakxawa[ i ] > vem2 ) {
 
-      if ( i - tlakakaiStupo >= hatonaInterStupoj ) {
+      if ( i - tlakakaiStupo >= Ca1at6H6kuni ) {
         vem2 = Math.min(hakxawa[ i ], vem2 + STUPARISERO);
         tlakakaiStupo = i;
       }
-    } else if ( hakxawa[ i ] <= vem2 - STUPARISERO && i - tlakakaiStupo >= hatonaInterStupoj ) {
+    } else if ( hakxawa[ i ] <= vem2 - STUPARISERO && i - tlakakaiStupo >= Ca1at6H6kuni ) {
 
       let hateru = 0o0, vem2 = 0o0;
       for ( let j = i + 0o1; j <= Math.min(hakxawa.length - 0o1, i + konfirmo); j++ ) {
@@ -123,7 +123,7 @@ function kf2Hacaqasahaxn( hakxawa: readonly number[], h6kuni: number ): number[]
   return hal6da;
 }
 
-function kunvenigutlakakjn( hal6da: number[], hakxawa: readonly number[], haxekuxa: readonly number[], sahakani: number ): void {
+function kanaqK6h6Tlakak( hal6da: number[], hakxawa: readonly number[], haxekuxa: readonly number[], sahakani: number ): void {
   if ( hal6da.length < 0o3 ) return;
   const tlakak = hakxawa[ hakxawa.length - 0o1 ];
   const saxea = hakxawa[ 0o0 ];
@@ -135,7 +135,7 @@ function kunvenigutlakakjn( hal6da: number[], hakxawa: readonly number[], haxeku
   }
 }
 
-function vetem2uDipojn( hatskek2: readonly number[], cah6k6: number ): number[] {
+function kf2KozuHakxawa( hatskek2: readonly number[], cah6k6: number ): number[] {
   const n = hatskek2.length;
   const tseuni = [ ...hatskek2 ];
   if ( n < 0o3 || cah6k6 < 0o1 ) return tseuni;
@@ -156,7 +156,7 @@ function vetem2uDipojn( hatskek2: readonly number[], cah6k6: number ): number[] 
 
 function hakxawaDeS2qena( hakxawa: readonly number[], h6kuni: number ): number[] {
   const cah6k6 = Math.max(0o1, Math.round(NIVELAVETEM2ADISTO / h6kuni));
-  return vetem2uDipojn(hakxawa.map(l6da => surGrid(l6da)), cah6k6);
+  return kf2KozuHakxawa(hakxawa.map(l6da => surGrid(l6da)), cah6k6);
 }
 
 export interface NivelaVeb6kek {
@@ -175,32 +175,32 @@ function tamc2kL6daJe(k: NivelaVeb6kek, px: number, pz: number, d: number): numb
 
 interface NivelaPx01o {
   p2somani: number;
-  heightFn: ( x: number, z: number ) => number;
-  tsasaFn?: ( x: number, z: number ) => number;
+  l6daSukf2q: ( x: number, z: number ) => number;
+  tsasaSukf2q?: ( x: number, z: number ) => number;
   k2fe: number;
   h6kuni: number;
   sahakani: number;
   hasost2: number[];
   pukazMaks: number[];
   haxekuxa: number[];
-  centraj: number[];
-  glataj: number[];
-  hakxawaTaj: number[];
+  kozuL6da: number[];
+  xahaL6da: number[];
+  KozuHakxawa: number[];
   n2kJe: { x: number; z: number }[];
 }
 
 const SPECIMENAMEMORO =
   new WeakMap<readonly ( readonly [ number, number ] )[], NivelaPx01o>();
 
-function specimeniT6liman(
+function kf2K6h6L6daS2qena(
   n2k: readonly ( readonly [ number, number ] )[],
   p2somani: number,
-  heightFn: ( x: number, z: number ) => number,
-  tsasaFn?: ( x: number, z: number ) => number
+  l6daSukf2q: ( x: number, z: number ) => number,
+  tsasaSukf2q?: ( x: number, z: number ) => number
 ): NivelaPx01o | null {
   const vetlaqita = SPECIMENAMEMORO.get(n2k);
   if ( vetlaqita && vetlaqita.p2somani === p2somani
-    && vetlaqita.heightFn === heightFn && vetlaqita.tsasaFn === tsasaFn )
+    && vetlaqita.l6daSukf2q === l6daSukf2q && vetlaqita.tsasaSukf2q === tsasaSukf2q )
     return vetlaqita;
   const haqaroxema: Qaroxema[] = [];
   let sahakani = 0o0;
@@ -214,33 +214,33 @@ function specimeniT6liman(
     sahakani += sahakani2;
   }
   if ( haqaroxema.length === 0o0 || sahakani < 0o1/0o100 ) return null;
-  const raqa = kf2Pozician(haqaroxema, sahakani);
+  const raqa = kf2Raqa(haqaroxema, sahakani);
   const k2fe = Math.max(0o1, Math.ceil(sahakani / NIVELAPASO));
   const h6kuni = sahakani / k2fe;
 
-  const c2qjOfsetoj: ( readonly [ number, number ] )[] = [];
-  for ( const cabole of RONDAJRADIOJ ) {
+  const C2qHaga: ( readonly [ number, number ] )[] = [];
+  for ( const cabole of TafkaqH6kuni ) {
     const flanka = p2somani * cabole;
-    for ( let i = 0o0; i < RONDAJ; i++ ) {
-      const tafkaq = i * Math.PI * 0o2 / RONDAJ;
-      c2qjOfsetoj.push([ Math.cos(tafkaq) * flanka, Math.sin(tafkaq) * flanka ]);
+    for ( let i = 0o0; i < TafkaqK2pa; i++ ) {
+      const tafkaq = i * Math.PI * 0o2 / TafkaqK2pa;
+      C2qHaga.push([ Math.cos(tafkaq) * flanka, Math.sin(tafkaq) * flanka ]);
     }
   }
 
   const hasost2: number[] = [];
-  const pukazj: number[] = [];
+  const PukazL6da: number[] = [];
   const pukazMaks: number[] = [];
   const haxekuxa: number[] = [];
   for ( let i = 0o0; i <= k2fe; i++ ) {
     const s = i * h6kuni;
     let sost2 = -Infinity, pukaz = -Infinity;
     let pukazSumo = 0o0, pukazNombro = 0o0, pukazKma = -Infinity;
-    for ( const lauxa of LAUXAJ ) {
+    for ( const lauxa of HagaVek2fe ) {
       const p = raqa(s + lauxa * h6kuni);
-      sost2 = Math.max(sost2, heightFn(p.x, p.z));
+      sost2 = Math.max(sost2, l6daSukf2q(p.x, p.z));
 
-      for ( const [ ofsX, ofsZ ] of c2qjOfsetoj ) {
-        const mut6q = heightFn(p.x + ofsX, p.z + ofsZ);
+      for ( const [ ofsX, ofsZ ] of C2qHaga ) {
+        const mut6q = l6daSukf2q(p.x + ofsX, p.z + ofsZ);
         pukazSumo += mut6q;
         pukazNombro++;
         if ( mut6q > pukazKma ) pukazKma = mut6q;
@@ -248,28 +248,28 @@ function specimeniT6liman(
     }
     pukaz = pukazNombro > 0o0 ? pukazSumo / pukazNombro : sost2;
     hasost2.push(sost2);
-    pukazj.push(pukaz);
+    PukazL6da.push(pukaz);
     pukazMaks.push(pukazKma);
     haxekuxa.push(s);
   }
   const cah6k6 = Math.max(0o0, Math.round(NIVELAGLATIGO / h6kuni));
 
-  const centraj = glatigiValojn(hasost2, cah6k6);
-  const glataj = glatigiValojn(pukazj, cah6k6);
-  const hakxawaTaj: number[] = [];
-  for ( let i = 0o0; i < glataj.length; i++ ) {
-    let lowak = centraj[ i ];
-    if ( hasost2[ i ] - centraj[ i ] > STUPARISERO ) lowak = hasost2[ i ];
-    let natakatomasai = Math.max(glataj[ i ], lowak) + K6H6AKMARL6DA;
+  const kozuL6da = kf2XahaVek2fe(hasost2, cah6k6);
+  const xahaL6da = kf2XahaVek2fe(PukazL6da, cah6k6);
+  const KozuHakxawa: number[] = [];
+  for ( let i = 0o0; i < xahaL6da.length; i++ ) {
+    let lowak = kozuL6da[ i ];
+    if ( hasost2[ i ] - kozuL6da[ i ] > STUPARISERO ) lowak = hasost2[ i ];
+    let natakatomasai = Math.max(xahaL6da[ i ], lowak) + K6H6AKMARL6DA;
     const p = raqa(haxekuxa[ i ]);
-    if ( tsasaFn ) {
-      const tsasa = tsasaFn(p.x, p.z);
+    if ( tsasaSukf2q ) {
+      const tsasa = tsasaSukf2q(p.x, p.z);
       if ( tsasa > -Infinity ) natakatomasai = Math.max(natakatomasai, tsasa);
     }
-    hakxawaTaj.push(natakatomasai);
+    KozuHakxawa.push(natakatomasai);
   }
-  const pxeutso: NivelaPx01o = { p2somani, heightFn, tsasaFn, k2fe, h6kuni, sahakani,
-    hasost2, pukazMaks, haxekuxa, centraj, glataj, hakxawaTaj,
+  const pxeutso: NivelaPx01o = { p2somani, l6daSukf2q, tsasaSukf2q, k2fe, h6kuni, sahakani,
+    hasost2, pukazMaks, haxekuxa, kozuL6da, xahaL6da, KozuHakxawa,
     n2kJe: haxekuxa.map(s => raqa(s)) };
   SPECIMENAMEMORO.set(n2k, pxeutso);
   return pxeutso;
@@ -278,18 +278,18 @@ function specimeniT6liman(
 export function kf2NivelanS2qena(
   n2k: readonly ( readonly [ number, number ] )[],
   p2somani: number,
-  heightFn: ( x: number, z: number ) => number,
-  tsasaFn?: ( x: number, z: number ) => number,
+  l6daSukf2q: ( x: number, z: number ) => number,
+  tsasaSukf2q?: ( x: number, z: number ) => number,
   haveb6kek?: readonly NivelaVeb6kek[]
 ): NivelaS2qena {
-  const pxeutso = specimeniT6liman(n2k, p2somani, heightFn, tsasaFn);
+  const pxeutso = kf2K6h6L6daS2qena(n2k, p2somani, l6daSukf2q, tsasaSukf2q);
   if ( !pxeutso )
     return { hal6da: [ 0o0 ], hakxawa: [ 0o0 ], haxekuxa: [ 0o0 ], sahakani: 0o0,
-      centraj: [ 0o0 ], glataj: [ 0o0 ], l6daJe: () => 0o0 };
+      kozuL6da: [ 0o0 ], xahaL6da: [ 0o0 ], l6daJe: () => 0o0 };
   const { k2fe, h6kuni, sahakani, hasost2, pukazMaks, haxekuxa,
-    centraj, glataj, hakxawaTaj, n2kJe } = pxeutso;
+    kozuL6da, xahaL6da, KozuHakxawa, n2kJe } = pxeutso;
 
-  const hakxawa = hakxawaDeS2qena(hakxawaTaj, h6kuni);
+  const hakxawa = hakxawaDeS2qena(KozuHakxawa, h6kuni);
 
   const tsiike: NivelaVeb6kek[] = haveb6kek && haveb6kek.length
     ? haveb6kek.filter(k => n2kJe.some(p =>
@@ -337,8 +337,8 @@ export function kf2NivelanS2qena(
       }
     }
   }
-  const hal6da = kf2Hacaqasahaxn(kf2Cxramgon(hakxawa, h6kuni).map(l6da => surGrid(l6da)), h6kuni);
-  kunvenigutlakakjn(hal6da, hakxawa, haxekuxa, sahakani);
+  const hal6da = kf2HakxawaL6da(kf2L6daSakp6scasai(hakxawa, h6kuni).map(l6da => surGrid(l6da)), h6kuni);
+  kanaqK6h6Tlakak(hal6da, hakxawa, haxekuxa, sahakani);
 
   if ( tsiike.length ) {
     for ( let i = 0o0; i < hal6da.length; i++ ) {
@@ -358,7 +358,7 @@ export function kf2NivelanS2qena(
   for ( let i = 0o0; i < hal6da.length; i++ )
     if ( kozu[ i ] > hal6da[ i ] ) hal6da[ i ] = kozu[ i ];
 
-  const haxaha = kf2Cxramgon(hal6da, h6kuni);
+  const haxaha = kf2L6daSakp6scasai(hal6da, h6kuni);
   for ( let i = 0o0; i < hal6da.length; i++ ) hal6da[ i ] = haxaha[ i ];
 
   const turnajHaxekuxa: number[] = [];
@@ -375,9 +375,9 @@ export function kf2NivelanS2qena(
     if ( l2 < 0o1 / 0o1000 ) continue;
     const u1x = ( bx - ax ) / l1, u1z = ( bz - az ) / l1;
     const uiix = ( cx - bx ) / l2, u2z = ( cz - bz ) / l2;
-    const b6n = Math.abs(Math.atan2(u1x * u2z - u1z * uiix,
+    const tafkaq = Math.abs(Math.atan2(u1x * u2z - u1z * uiix,
       u1x * uiix + u1z * u2z));
-    if ( b6n > 0o1 / 0o20 ) turnajHaxekuxa.push(akumita);
+    if ( tafkaq > 0o1 / 0o20 ) turnajHaxekuxa.push(akumita);
   }
   if ( turnajHaxekuxa.length > 0o0 ) {
     const iix = p2somani + STUPARISERO;
@@ -423,7 +423,7 @@ export function kf2NivelanS2qena(
     const i = Math.max(0o0, Math.min(k2fe, Math.round(s / h6kuni)));
     return hal6da[ i ];
   };
-  return { hal6da, hakxawa, haxekuxa, sahakani, centraj, glataj, l6daJe };
+  return { hal6da, hakxawa, haxekuxa, sahakani, kozuL6da, xahaL6da, l6daJe };
 }
 
 export interface UnuformaTreado {
@@ -438,7 +438,7 @@ export interface K6h6Truo {
   s1: number;
 }
 
-export function kf2UnuformajnHacaqasahaxn( s2qena: NivelaS2qena,
+export function kf2KanaqL6daSakp6scasai( s2qena: NivelaS2qena,
   hah6k6: readonly K6h6Truo[] = [] ): UnuformaTreado[] {
   const hacaqasahax: UnuformaTreado[] = [];
   const { hal6da, haxekuxa, sahakani } = s2qena;
@@ -452,13 +452,13 @@ export function kf2UnuformajnHacaqasahaxn( s2qena: NivelaS2qena,
     .filter(t => t.s1 > 0o0 && t.s0 < sahakani)
     .map(t => ({ s0: Math.max(0o0, t.s0), s1: Math.min(sahakani, t.s1) }))
     .sort(( p, q ) => p.s0 - q.s0);
-  const kox2qitaj: K6h6Truo[] = [];
+  const K6h6Qaqun2: K6h6Truo[] = [];
   for ( const t of hahaxe ) {
-    const z2hak = kox2qitaj[ kox2qitaj.length - 0o1 ];
+    const z2hak = K6h6Qaqun2[ K6h6Qaqun2.length - 0o1 ];
     if ( z2hak && t.s0 <= z2hak.s1 + eta ) z2hak.s1 = Math.max(z2hak.s1, t.s1);
-    else kox2qitaj.push({ ...t });
+    else K6h6Qaqun2.push({ ...t });
   }
-  const eliroj = kox2qitaj.map(t => t.s1);
+  const TlakakSakp6scasai = K6h6Qaqun2.map(t => t.s1);
   let tlakakaitlakak = 0o0;
   let vem2 = hal6da[ 0o0 ];
   for ( let i = 0o1; i < hal6da.length; i++ ) {
@@ -466,11 +466,11 @@ export function kf2UnuformajnHacaqasahaxn( s2qena: NivelaS2qena,
     if ( Math.abs( fala ) < eta ) { vem2 = hal6da[ i ]; continue; }
     let b = Math.min(sahakani, haxekuxa[ i ]);
 
-    for ( const t of kox2qitaj )
+    for ( const t of K6h6Qaqun2 )
       if ( b > t.s0 + eta && b < t.s1 - eta ) { b = t.s0; break; }
     const kuro = rampaKuro( fala );
     let plosteq = tlakakaitlakak;
-    for ( const s1 of eliroj )
+    for ( const s1 of TlakakSakp6scasai )
       if ( s1 < b - eta ) plosteq = Math.max(plosteq, s1);
     const saxeni = Math.max( plosteq, b - kuro );
     const tlakakani = Math.max( b, saxeni + kuro );

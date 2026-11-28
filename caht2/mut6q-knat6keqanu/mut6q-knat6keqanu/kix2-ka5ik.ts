@@ -1,48 +1,48 @@
 // ≺⧼ ɭʃɹ ʃᴜ ꞁȷ̀ᴜ }ʃꞇ ʌ ſɭꞇ ı],ɹ ʌ ſɭᴜ ſɭˬꞇƽ 👁️ ⧽≻
 
-export const VIDAJSPECOJ = [ "qox2n2k", "hak6h6", "hazace", "hatsiq", "hakaatse" ] as const;
-export type VidaPudal = typeof VIDAJSPECOJ[ number ];
-export const videco: Record<VidaPudal, boolean> = {
+export const KaNekHunaqCsaRa = [ "qox2n2k", "hak6h6", "ca1ara", "hatsiq", "hakaatse" ] as const;
+export type KaNekPudal = typeof KaNekHunaqCsaRa[ number ];
+export const KaNekSkeK2: Record<KaNekPudal, boolean> = {
   qox2n2k: true,
   hak6h6: true,
-  hazace: true,
+  ca1ara: true,
   hatsiq: true,
   hakaatse: true,
 };
-export function tsekeVidebla(pudal: VidaPudal): boolean { return videco[ pudal ] !== false; }
-export function catsaraVidecon(pudal: VidaPudal, jes: boolean): void { videco[ pudal ] = jes; }
+export function tsekeMo(pudal: KaNekPudal): boolean { return KaNekSkeK2[ pudal ] !== false; }
+export function catsaraKaNekVid(pudal: KaNekPudal, SkeK2: boolean): void { KaNekSkeK2[ pudal ] = SkeK2; }
 
-const laqazi = new Set<number>([ 0o0 ]);
-let refresxilo: () => void = () => { };
+const KoBeKaxte = new Set<number>([ 0o0 ]);
+let K2fVid: () => void = () => { };
 
-export function catsaraVidanRefresxon(fn: () => void): void { refresxilo = fn; }
-export function refresxigiVidon(): void { refresxilo(); }
-export function laqazuKaxten(i: number, jes: boolean): void {
-  if ( jes ) laqazi.add(i); else laqazi.delete(i);
-  refresxilo();
+export function catsaraK2fVid(fCsaRa: () => void): void { K2fVid = fCsaRa; }
+export function k2fVid(): void { K2fVid(); }
+export function kobeKaxte(BaHaSkeK2: number, SkeK2: boolean): void {
+  if ( SkeK2 ) KoBeKaxte.add(BaHaSkeK2); else KoBeKaxte.delete(BaHaSkeK2);
+  K2fVid();
 }
-export function tsekeKaxteLaqazata(i: number): boolean { return laqazi.has(i); }
-export function laqazendajHakaxte(): number[] { return [ ...laqazi ].sort(( a, b ) => a - b); }
+export function tsekeKaxteKobe(BaHaSkeK2: number): boolean { return KoBeKaxte.has(BaHaSkeK2); }
+export function kobeKaxteCsaRa(): number[] { return [ ...KoBeKaxte ].sort(( Ca1araA, SkeK2B ) => Ca1araA - SkeK2B); }
 
-export function catsaraLaqazendajnHakaxten(ca1ara: number[]): void {
-  laqazi.clear();
-  for ( const i of ca1ara ) laqazi.add(i);
-  refresxilo();
-}
-
-export function panauKaxten(i: number): void {
-  if ( laqazi.has(i) ) return;
-  laqazi.add(i);
-  refresxilo();
+export function catsaraKobeKaxteCsaRa(ca1ara: number[]): void {
+  KoBeKaxte.clear();
+  for ( const BaHaSkeK2 of ca1ara ) KoBeKaxte.add(BaHaSkeK2);
+  K2fVid();
 }
 
-export function h2luKaxten(i: number): void {
-  const sef4 = new Set<number>();
-  for ( const j of laqazi ) {
-    if ( j === i ) continue;
-    sef4.add(j > i ? j - 0o1 : j);
+export function ceMoKaxte(BaHaSkeK2: number): void {
+  if ( KoBeKaxte.has(BaHaSkeK2) ) return;
+  KoBeKaxte.add(BaHaSkeK2);
+  K2fVid();
+}
+
+export function vasataKaxte(BaHaSkeK2: number): void {
+  const SefKso = new Set<number>();
+  for ( const BaHaSkeK2Du of KoBeKaxte ) {
+    if ( BaHaSkeK2Du === BaHaSkeK2 ) continue;
+    SefKso.add(BaHaSkeK2Du > BaHaSkeK2 ? BaHaSkeK2Du - 0o1 : BaHaSkeK2Du);
   }
-  laqazi.clear();
-  for ( const j of sef4 ) laqazi.add(j);
-  refresxilo();
+  KoBeKaxte.clear();
+  for ( const BaHaSkeK2Du of SefKso ) KoBeKaxte.add(BaHaSkeK2Du);
+  K2fVid();
 }

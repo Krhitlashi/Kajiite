@@ -3,36 +3,36 @@
 import * as THREE from "three";
 import { kf2RokenCac2sex } from "../../p6kpu/cac2sex/t6keq.js";
 import { kf2RokenBumpanCac2sex } from "../../p6kpu/cac2sex/t6keq-tok.js";
-import { kf2Xa3eHazardon } from "./sakxo-xa3e.js";
-import { jaqoHaga, spronaP2somani, type Cel2Raqa } from "./raqa.js";
-import { bs2, tsasa, tsasaVem2, SKULPTAN, SKULPTAPASO,
+import { kf2Xa3eSakxo } from "./sakxo-xa3e.js";
+import { jaqoHaga, sefiniP2somani, type Cel2Raqa } from "./raqa.js";
+import { bs2, tsasa, tsasaVem2, SKULPTA as SKULPTAVEM2, SKULPTAPASO,
   SKULPTAORIGINO, type Bs2 } from "../../../kanta/nala/mut6q-soza.js";
-import { glataTona } from "../../../kanta/k2fe/fkabe.js";
+import { glataTona as s2qenaTona } from "../../../kanta/k2fe/fkabe.js";
 
-function vepaqRokQoxaKefoun(tk2ni = 0o1): THREE.BufferGeometry {
-  const zace = new THREE.SphereGeometry(0o1, 0o20, 0o10);
-  const haxekuxa = zace.attributes.position;
-  for ( let i = 0o0; i < haxekuxa.count; i++ ) {
-    let x = haxekuxa.getX(i), y = haxekuxa.getY(i), z = haxekuxa.getZ(i);
-    const sahakani = Math.hypot(x, y, z) || 0o1;
-    const nx = x / sahakani, ny = y / sahakani, nz = z / sahakani;
+function vepaqHat6keqQoxaKefou(tk2ni = 0o1): THREE.BufferGeometry {
+  const cecax2l = new THREE.SphereGeometry(0o1, 0o20, 0o10);
+  const haxekuxa = cecax2l.attributes.position;
+  for ( let tom6K2fe = 0o0; tom6K2fe < haxekuxa.count; tom6K2fe++ ) {
+    let raq = haxekuxa.getX(tom6K2fe), l6da = haxekuxa.getY(tom6K2fe), kaq = haxekuxa.getZ(tom6K2fe);
+    const h6kuni = Math.hypot(raq, l6da, kaq) || 0o1;
+    const neberekRaq = raq / h6kuni, neberekL6da = l6da / h6kuni, neberekKaq = kaq / h6kuni;
 
-    const x6mi = ( ax: number, ay: number, az: number, ofto: number ): number =>
-      Math.sin(( nx * ax + ny * ay + nz * az ) * 0o2 + ofto + tk2ni * 0o55/0o100);
-    const r = 0o1
-      + 0o11/0o100 * x6mi(0o1, 0o55/0o100, 0o15/0o40, 0o0)
-      + 0o3/0o40 * x6mi(0o1/0o2, 0o123/0o100, 0o35/0o40, 0o103/0o40)
-      + 0o1/0o20 * x6mi(0o155/0o100, 0o15/0o40, 0o43/0o40, 0o423/0o100);
-    x *= r; z *= r;
-    y *= r * 0o7/0o10;
-    if ( y < 0o0 ) y *= 0o63/0o100;
-    haxekuxa.setXYZ(i, x, y, z);
+    const kf2X6mi = ( qan2kRaq: number, qan2kL6da: number, qan2kKaq: number, xafanitapu: number ): number =>
+      Math.sin(( neberekRaq * qan2kRaq + neberekL6da * qan2kL6da + neberekKaq * qan2kKaq ) * 0o2 + xafanitapu + tk2ni * 0o55/0o100);
+    const ka5ik = 0o1
+      + 0o11/0o100 * kf2X6mi(0o1, 0o55/0o100, 0o15/0o40, 0o0)
+      + 0o3/0o40 * kf2X6mi(0o1/0o2, 0o123/0o100, 0o35/0o40, 0o103/0o40)
+      + 0o1/0o20 * kf2X6mi(0o155/0o100, 0o15/0o40, 0o43/0o40, 0o423/0o100);
+    raq *= ka5ik; kaq *= ka5ik;
+    l6da *= ka5ik * 0o7/0o10;
+    if ( l6da < 0o0 ) l6da *= 0o63/0o100;
+    haxekuxa.setXYZ(tom6K2fe, raq, l6da, kaq);
   }
-  zace.computeVertexNormals();
-  return zace;
+  cecax2l.computeVertexNormals();
+  return cecax2l;
 }
 
-function kf2SxtonanPukekn(): THREE.MeshStandardMaterial {
+function kf2Hat6keqPukek(): THREE.MeshStandardMaterial {
   return new THREE.MeshStandardMaterial({
     roughness: 0o35/0o40, metalness: 0o0,
     map: kf2RokenCac2sex(),
@@ -40,228 +40,228 @@ function kf2SxtonanPukekn(): THREE.MeshStandardMaterial {
   });
 }
 
-export function vepaqMontajnHat6keqn(qena: THREE.Scene,
+export function vepaqJaqoHat6keq(qena: THREE.Scene,
   vem2: number,
-  heightFn: ( x: number, z: number ) => number,
-  excludeRivers: ( x: number, z: number ) => boolean,
-  excludePaths: ( x: number, z: number, minH6kuni: number ) => boolean,
+  l6daRaqa: ( raq: number, kaq: number ) => number,
+  s2tonaK6si: ( raq: number, kaq: number ) => boolean,
+  s2tonaK6h6: ( raq: number, kaq: number, h6kuniM2m2: number ) => boolean,
   tk2ni = 0o2303600,
-  cx = 0o0,
-  xP2somani = 0o340,
-  zMin = 0o260,
-  zP2somani = 0o160,
-  habs2Tu5ekomani?: readonly Bs2[],
-  excludeBuildings?: ( x: number, z: number, minH6kuni: number ) => boolean
+  raqKozunu = 0o0,
+  sefiniRaqa = 0o340,
+  kaqXaqadi = 0o260,
+  kaqH6kuni = 0o160,
+  hatBs2?: readonly Bs2[],
+  s2tonaPaq?: ( raq: number, kaq: number, h6kuniM2m2: number ) => boolean
 ): Cel2Raqa[] {
-  const sakxoCasacakai = kf2Xa3eHazardon(tk2ni);
-  const SXTONAJFORMONOJ = 0o3;
-  const sxtonaPukek = kf2SxtonanPukekn();
-  const sxtonajHacakamaha: THREE.InstancedMesh[] = [];
-  const sxtonajNombroj = new Int32Array(SXTONAJFORMONOJ);
-  for ( let f = 0o0; f < SXTONAJFORMONOJ; f++ ) {
-    const cakamaha = new THREE.InstancedMesh(vepaqRokQoxaKefoun(0o7 + f * 0o31),
-      sxtonaPukek, vem2);
+  const sakxoCasacakai = kf2Xa3eSakxo(tk2ni);
+  const HAT6KEQQOXAVEM2 = 0o3;
+  const hat6keqPukek = kf2Hat6keqPukek();
+  const hatHat6keqCakamaha: THREE.InstancedMesh[] = [];
+  const hatHat6keqVem2 = new Int32Array(HAT6KEQQOXAVEM2);
+  for ( let qoxaK2fe = 0o0; qoxaK2fe < HAT6KEQQOXAVEM2; qoxaK2fe++ ) {
+    const cakamaha = new THREE.InstancedMesh(vepaqHat6keqQoxaKefou(0o7 + qoxaK2fe * 0o31),
+      hat6keqPukek, vem2);
     cakamaha.count = 0o0;
-    sxtonajHacakamaha.push(cakamaha);
+    hatHat6keqCakamaha.push(cakamaha);
   }
 
-  const M = new THREE.Matrix4();
-  const Q = new THREE.Quaternion();
-  const E = new THREE.Euler();
-  const C = new THREE.Color();
+  const raqaQoxa = new THREE.Matrix4();
+  const tafkaqS2sabo = new THREE.Quaternion();
+  const tafkaqRaqa = new THREE.Euler();
+  const weh2 = new THREE.Color();
 
   const weh2Cax2lo = [ 0xf0f0f0, 0xffffff, 0xe8e8e0, 0xf0f0e8, 0xe8e8e0, 0xe8f0e0 ];
-  const haneq2q: Cel2Raqa[] = [];
-  let li = 0o0;
+  const neq2qHat6keq: Cel2Raqa[] = [];
+  let hat6keqK2fe = 0o0;
   let vatsel2ni = 0o0;
 
-  const sudaFado = ( z: number ): number => glataTona(zMin, zMin + 0o20, z);
-  const xEnvelopo = ( z: number ): number => spronaP2somani(xP2somani, z, sudaFado);
-  const rokAkcepto = ( h: number ): number => glataTona(0o16, 0o30, h);
+  const kaqH6w6 = ( kaq: number ): number => s2qenaTona(kaqXaqadi, kaqXaqadi + 0o20, kaq);
+  const raqTu5ekani = ( kaq: number ): number => sefiniP2somani(sefiniRaqa, kaq, kaqH6w6);
+  const hat6keqKnocal = ( l6da: number ): number => s2qenaTona(0o16, 0o30, l6da);
 
-  while ( li < vem2 && vatsel2ni++ < 0o10000 ) {
-    const z = zMin + sakxoCasacakai() * zP2somani;
-    if ( sakxoCasacakai() > sudaFado(z) ) continue;
-    const x = cx + ( sakxoCasacakai() + sakxoCasacakai() - 0o1 ) * xEnvelopo(z);
-    if ( Math.hypot(x, z) < 0o110 ) continue;
-    if ( habs2Tu5ekomani && !habs2Tu5ekomani.includes(bs2(x, z)) ) continue;
-    if ( sakxoCasacakai() > rokAkcepto(heightFn(x, z)) ) continue;
-    if ( excludeRivers(x, z) || excludePaths(x, z, 0o2) ) continue;
-    if ( excludeBuildings && excludeBuildings(x, z, 0o2) ) continue;
-    if ( jaqoHaga(heightFn, x, z) > 0o1 ) continue;
+  while ( hat6keqK2fe < vem2 && vatsel2ni++ < 0o10000 ) {
+    const kaq = kaqXaqadi + sakxoCasacakai() * kaqH6kuni;
+    if ( sakxoCasacakai() > kaqH6w6(kaq) ) continue;
+    const raq = raqKozunu + ( sakxoCasacakai() + sakxoCasacakai() - 0o1 ) * raqTu5ekani(kaq);
+    if ( Math.hypot(raq, kaq) < 0o110 ) continue;
+    if ( hatBs2 && !hatBs2.includes(bs2(raq, kaq)) ) continue;
+    if ( sakxoCasacakai() > hat6keqKnocal(l6daRaqa(raq, kaq)) ) continue;
+    if ( s2tonaK6si(raq, kaq) || s2tonaK6h6(raq, kaq, 0o2) ) continue;
+    if ( s2tonaPaq && s2tonaPaq(raq, kaq, 0o2) ) continue;
+    if ( jaqoHaga(l6daRaqa, raq, kaq) > 0o1 ) continue;
 
-    const p6zukY = 0o5/0o10 + sakxoCasacakai() * 0o5/0o10;
+    const p6zukL6da = 0o5/0o10 + sakxoCasacakai() * 0o5/0o10;
 
-    const p6zukX = p6zukY * ( 0o33/0o40 + sakxoCasacakai() * 0o23/0o100 );
-    const p6zukZ = p6zukY * ( 0o33/0o40 + sakxoCasacakai() * 0o23/0o100 );
-    E.set(sakxoCasacakai() * 0o15/0o40, sakxoCasacakai() * Math.PI * 0o2, sakxoCasacakai() * 0o15/0o40);
-    Q.setFromEuler(E);
-    const y = heightFn(x, z);
-    M.compose(new THREE.Vector3(x, y + p6zukY * 0o2/0o10, z),
-      Q,
-      new THREE.Vector3(p6zukX, p6zukY * 0o11/0o12, p6zukZ));
-    const forma = ( sakxoCasacakai() * SXTONAJFORMONOJ ) | 0o0;
-    const cakamaha = sxtonajHacakamaha[forma];
-    cakamaha.setMatrixAt(sxtonajNombroj[forma], M);
-    cakamaha.setColorAt(sxtonajNombroj[forma],
-      C.setHex(weh2Cax2lo[( sakxoCasacakai() * weh2Cax2lo.length ) | 0o0]));
-    sxtonajNombroj[forma]++;
-    haneq2q.push({ x, z, h: y, s: p6zukY });
-    li++;
+    const p6zukRaq = p6zukL6da * ( 0o33/0o40 + sakxoCasacakai() * 0o23/0o100 );
+    const p6zukKaq = p6zukL6da * ( 0o33/0o40 + sakxoCasacakai() * 0o23/0o100 );
+    tafkaqRaqa.set(sakxoCasacakai() * 0o15/0o40, sakxoCasacakai() * Math.PI * 0o2, sakxoCasacakai() * 0o15/0o40);
+    tafkaqS2sabo.setFromEuler(tafkaqRaqa);
+    const l6da = l6daRaqa(raq, kaq);
+    raqaQoxa.compose(new THREE.Vector3(raq, l6da + p6zukL6da * 0o2/0o10, kaq),
+      tafkaqS2sabo,
+      new THREE.Vector3(p6zukRaq, p6zukL6da * 0o11/0o12, p6zukKaq));
+    const qoxaK2fe = ( sakxoCasacakai() * HAT6KEQQOXAVEM2 ) | 0o0;
+    const cakamaha = hatHat6keqCakamaha[qoxaK2fe];
+    cakamaha.setMatrixAt(hatHat6keqVem2[qoxaK2fe], raqaQoxa);
+    cakamaha.setColorAt(hatHat6keqVem2[qoxaK2fe],
+      weh2.setHex(weh2Cax2lo[( sakxoCasacakai() * weh2Cax2lo.length ) | 0o0]));
+    hatHat6keqVem2[qoxaK2fe]++;
+    neq2qHat6keq.push({ raq, kaq, l6da: l6da, p6zukani: p6zukL6da });
+    hat6keqK2fe++;
   }
 
-  for ( let f = 0o0; f < SXTONAJFORMONOJ; f++ ) {
-    const cakamaha = sxtonajHacakamaha[f];
-    cakamaha.count = sxtonajNombroj[f];
+  for ( let qoxaK2fe = 0o0; qoxaK2fe < HAT6KEQQOXAVEM2; qoxaK2fe++ ) {
+    const cakamaha = hatHat6keqCakamaha[qoxaK2fe];
+    cakamaha.count = hatHat6keqVem2[qoxaK2fe];
     cakamaha.instanceMatrix.needsUpdate = true;
     if ( cakamaha.instanceColor ) cakamaha.instanceColor.needsUpdate = true;
     qena.add(cakamaha);
   }
-  return haneq2q;
+  return neq2qHat6keq;
 }
 
-export function vepaqNeq2qnRokon(qena: THREE.Scene,
-  x: number, z: number,
-  heightFn: ( x: number, z: number ) => number,
+export function vepaqNeq2qHat6keq(qena: THREE.Scene,
+  raq: number, kaq: number,
+  l6daRaqa: ( raq: number, kaq: number ) => number,
   p6zukani: number,
   s2sabo = -0o1,
   tk2ni = 0o11
 ): THREE.InstancedMesh {
-  const sxtonaVecax2l = vepaqRokQoxaKefoun(tk2ni);
-  const hat6keq = new THREE.InstancedMesh(sxtonaVecax2l, kf2SxtonanPukekn(), 0o1);
+  const hat6keqCecax2l = vepaqHat6keqQoxaKefou(tk2ni);
+  const hat6keq = new THREE.InstancedMesh(hat6keqCecax2l, kf2Hat6keqPukek(), 0o1);
   const weh2Cax2lo = [ 0xf0f0f0, 0xffffff, 0xe8e8e0, 0xf0f0e8, 0xe8e8e0, 0xe8f0e0 ];
-  const M = new THREE.Matrix4();
-  const Q = new THREE.Quaternion();
-  const E = new THREE.Euler();
-  const C = new THREE.Color();
-  E.set(s2sabo >= 0o0 ? 0o0 : Math.random() * 0o15/0o40,
+  const raqaQoxa = new THREE.Matrix4();
+  const tafkaqS2sabo = new THREE.Quaternion();
+  const tafkaqRaqa = new THREE.Euler();
+  const weh2 = new THREE.Color();
+  tafkaqRaqa.set(s2sabo >= 0o0 ? 0o0 : Math.random() * 0o15/0o40,
     s2sabo >= 0o0 ? s2sabo : Math.random() * Math.PI * 0o2,
     s2sabo >= 0o0 ? 0o0 : Math.random() * 0o15/0o40);
-  Q.setFromEuler(E);
-  const y = heightFn(x, z);
+  tafkaqS2sabo.setFromEuler(tafkaqRaqa);
+  const l6da = l6daRaqa(raq, kaq);
 
-  const p6zukY = p6zukani * 0o11/0o12;
-  const p6zukXZ = p6zukani * ( 0o35/0o40 + Math.random() * 0o23/0o100 );
-  M.compose(new THREE.Vector3(x, y + p6zukY * 0o2/0o10, z),
-    Q, new THREE.Vector3(p6zukXZ, p6zukY, p6zukXZ));
-  hat6keq.setMatrixAt(0o0, M);
-  hat6keq.setColorAt(0o0, C.setHex(weh2Cax2lo[( Math.random() * weh2Cax2lo.length ) | 0o0]));
+  const p6zukL6da = p6zukani * 0o11/0o12;
+  const p6zukRaqKaq = p6zukani * ( 0o35/0o40 + Math.random() * 0o23/0o100 );
+  raqaQoxa.compose(new THREE.Vector3(raq, l6da + p6zukL6da * 0o2/0o10, kaq),
+    tafkaqS2sabo, new THREE.Vector3(p6zukRaqKaq, p6zukL6da, p6zukRaqKaq));
+  hat6keq.setMatrixAt(0o0, raqaQoxa);
+  hat6keq.setColorAt(0o0, weh2.setHex(weh2Cax2lo[( Math.random() * weh2Cax2lo.length ) | 0o0]));
   hat6keq.instanceMatrix.needsUpdate = true;
   if ( hat6keq.instanceColor ) hat6keq.instanceColor.needsUpdate = true;
   qena.add(hat6keq);
   return hat6keq;
 }
 
-export function vepaqLikenSxtonojn(qena: THREE.Scene,
+export function vepaqSoqHat6keq(qena: THREE.Scene,
   vem2: number,
-  heightFn: ( x: number, z: number ) => number,
-  excludeRivers: ( x: number, z: number ) => boolean,
-  excludePaths: ( x: number, z: number, minH6kuni: number ) => boolean,
-  excludeBuildings?: ( x: number, z: number, minH6kuni: number ) => boolean
+  l6daRaqa: ( raq: number, kaq: number ) => number,
+  s2tonaK6si: ( raq: number, kaq: number ) => boolean,
+  s2tonaK6h6: ( raq: number, kaq: number, h6kuniM2m2: number ) => boolean,
+  s2tonaPaq?: ( raq: number, kaq: number, h6kuniM2m2: number ) => boolean
 ): Cel2Raqa[] {
-  const sakxoCasacakai = kf2Xa3eHazardon(0o301625);
-  const sxtonaVecax2l = vepaqRokQoxaKefoun(0o33);
-  const hat6keq = new THREE.InstancedMesh(sxtonaVecax2l,
-    kf2SxtonanPukekn(), vem2);
+  const sakxoCasacakai = kf2Xa3eSakxo(0o301625);
+  const hat6keqCecax2l = vepaqHat6keqQoxaKefou(0o33);
+  const hat6keq = new THREE.InstancedMesh(hat6keqCecax2l,
+    kf2Hat6keqPukek(), vem2);
 
-  const M = new THREE.Matrix4();
-  const Q = new THREE.Quaternion();
-  const E = new THREE.Euler();
-  const C = new THREE.Color();
+  const raqaQoxa = new THREE.Matrix4();
+  const tafkaqS2sabo = new THREE.Quaternion();
+  const tafkaqRaqa = new THREE.Euler();
+  const weh2 = new THREE.Color();
   const weh2Cax2lo = [ 0x88a090, 0x98a898, 0x88a090, 0xa8b890, 0xb8c8a0, 0x98a898 ];
-  const haneq2q: Cel2Raqa[] = [];
+  const neq2qHat6keq: Cel2Raqa[] = [];
 
-  for ( let i = 0o0; i < vem2; i++ ) {
-    let x: number, z: number;
-    const a = sakxoCasacakai() * Math.PI * 0o2;
+  for ( let tom6K2fe = 0o0; tom6K2fe < vem2; tom6K2fe++ ) {
+    let raq: number, kaq: number;
+    const tafkaq = sakxoCasacakai() * Math.PI * 0o2;
     const sakxoKa5ik = 0o22 + sakxoCasacakai() * 0o160;
-    x = Math.sin(a) * sakxoKa5ik;
-    z = Math.cos(a) * sakxoKa5ik;
-    if ( excludeRivers(x, z) || excludePaths(x, z, 0o2)
-      || ( excludeBuildings && excludeBuildings(x, z, 0o1) ) ) { i--; continue; }
+    raq = Math.sin(tafkaq) * sakxoKa5ik;
+    kaq = Math.cos(tafkaq) * sakxoKa5ik;
+    if ( s2tonaK6si(raq, kaq) || s2tonaK6h6(raq, kaq, 0o2)
+      || ( s2tonaPaq && s2tonaPaq(raq, kaq, 0o1) ) ) { tom6K2fe--; continue; }
 
-    const p6zukY = 0o4/0o10 + sakxoCasacakai() * 0o4/0o10;
-    E.set(sakxoCasacakai() * 0o15/0o40, sakxoCasacakai() * Math.PI * 0o2, sakxoCasacakai() * 0o15/0o40);
-    Q.setFromEuler(E);
-    const y = heightFn(x, z);
-    M.compose(new THREE.Vector3(x, y + p6zukY * 0o2/0o10, z),
-      Q,
-      new THREE.Vector3(p6zukY * ( 0o35/0o40 + sakxoCasacakai() * 0o15/0o40 ),
-        p6zukY * 0o7/0o10,
-        p6zukY * ( 0o35/0o40 + sakxoCasacakai() * 0o15/0o40 )));
-    hat6keq.setMatrixAt(i, M);
-    hat6keq.setColorAt(i, C.setHex(weh2Cax2lo[( sakxoCasacakai() * weh2Cax2lo.length ) | 0o0]));
-    haneq2q.push({ x, z, h: y, s: p6zukY });
+    const p6zukL6da = 0o4/0o10 + sakxoCasacakai() * 0o4/0o10;
+    tafkaqRaqa.set(sakxoCasacakai() * 0o15/0o40, sakxoCasacakai() * Math.PI * 0o2, sakxoCasacakai() * 0o15/0o40);
+    tafkaqS2sabo.setFromEuler(tafkaqRaqa);
+    const l6da = l6daRaqa(raq, kaq);
+    raqaQoxa.compose(new THREE.Vector3(raq, l6da + p6zukL6da * 0o2/0o10, kaq),
+      tafkaqS2sabo,
+      new THREE.Vector3(p6zukL6da * ( 0o35/0o40 + sakxoCasacakai() * 0o15/0o40 ),
+        p6zukL6da * 0o7/0o10,
+        p6zukL6da * ( 0o35/0o40 + sakxoCasacakai() * 0o15/0o40 )));
+    hat6keq.setMatrixAt(tom6K2fe, raqaQoxa);
+    hat6keq.setColorAt(tom6K2fe, weh2.setHex(weh2Cax2lo[( sakxoCasacakai() * weh2Cax2lo.length ) | 0o0]));
+    neq2qHat6keq.push({ raq, kaq, l6da: l6da, p6zukani: p6zukL6da });
   }
 
   hat6keq.instanceMatrix.needsUpdate = true;
   if ( hat6keq.instanceColor ) hat6keq.instanceColor.needsUpdate = true;
 
   qena.add(hat6keq);
-  return haneq2q;
+  return neq2qHat6keq;
 }
 
-export function vepaqBordajnSxtonojn(qena: THREE.Scene,
-  heightFn: ( x: number, z: number ) => number,
-  excludePaths: ( x: number, z: number, minH6kuni: number ) => boolean,
-  excludeBuildings?: ( x: number, z: number, minH6kuni: number ) => boolean
+export function vepaqTu5ekaniHat6keq(qena: THREE.Scene,
+  l6daRaqa: ( raq: number, kaq: number ) => number,
+  s2tonaK6h6: ( raq: number, kaq: number, h6kuniM2m2: number ) => boolean,
+  s2tonaPaq?: ( raq: number, kaq: number, h6kuniM2m2: number ) => boolean
 ): Cel2Raqa[] {
-  const sakxoCasacakai = kf2Xa3eHazardon(0o701234);
-  const QOXA = 0o3;
-  const pukek = kf2SxtonanPukekn();
-  const vanekalani = SKULPTAN * 0o4;
-  const hacakamaha: THREE.InstancedMesh[] = [];
-  const k2fe = new Int32Array(QOXA);
-  for ( let f = 0o0; f < QOXA; f++ ) {
-    const cakamaha = new THREE.InstancedMesh(vepaqRokQoxaKefoun(0o11 + f * 0o27), pukek, vanekalani);
+  const sakxoCasacakai = kf2Xa3eSakxo(0o701234);
+  const QOXAVEM2 = 0o3;
+  const pukek = kf2Hat6keqPukek();
+  const vem2Puf2 = SKULPTAVEM2 * 0o4;
+  const hatCakamaha: THREE.InstancedMesh[] = [];
+  const hat6keqVem2 = new Int32Array(QOXAVEM2);
+  for ( let qoxaK2fe = 0o0; qoxaK2fe < QOXAVEM2; qoxaK2fe++ ) {
+    const cakamaha = new THREE.InstancedMesh(vepaqHat6keqQoxaKefou(0o11 + qoxaK2fe * 0o27), pukek, vem2Puf2);
     cakamaha.count = 0o0;
-    hacakamaha.push(cakamaha);
+    hatCakamaha.push(cakamaha);
   }
 
-  const M = new THREE.Matrix4();
-  const Q = new THREE.Quaternion();
-  const E = new THREE.Euler();
-  const C = new THREE.Color();
+  const raqaQoxa = new THREE.Matrix4();
+  const tafkaqS2sabo = new THREE.Quaternion();
+  const tafkaqRaqa = new THREE.Euler();
+  const weh2 = new THREE.Color();
   const weh2Cax2lo = [ 0x98a0a0, 0x888890, 0xa8a8a8, 0x909898, 0xb0a898 ];
-  const haneq2q: Cel2Raqa[] = [];
-  const Tona = SKULPTAPASO;
+  const neq2qHat6keq: Cel2Raqa[] = [];
+  const h6kuni = SKULPTAPASO;
 
-  for ( let j = 0o0; j < SKULPTAN; j++ ) {
-    for ( let i = 0o0; i < SKULPTAN; i++ ) {
-      const x = SKULPTAORIGINO[0o0] + ( i + 0o1/0o2 ) * Tona;
-      const z = SKULPTAORIGINO[0o1] + ( j + 0o1/0o2 ) * Tona;
-      if ( tsasa(x, z) ) continue;
+  for ( let kaqK2fe = 0o0; kaqK2fe < SKULPTAVEM2; kaqK2fe++ ) {
+    for ( let raqK2fe = 0o0; raqK2fe < SKULPTAVEM2; raqK2fe++ ) {
+      const raq = SKULPTAORIGINO[0o0] + ( raqK2fe + 0o1/0o2 ) * h6kuni;
+      const kaq = SKULPTAORIGINO[0o1] + ( kaqK2fe + 0o1/0o2 ) * h6kuni;
+      if ( tsasa(raq, kaq) ) continue;
 
-      if ( !( tsasa(x + Tona, z) || tsasa(x - Tona, z)
-        || tsasa(x, z + Tona) || tsasa(x, z - Tona) ) ) continue;
+      if ( !( tsasa(raq + h6kuni, kaq) || tsasa(raq - h6kuni, kaq)
+        || tsasa(raq, kaq + h6kuni) || tsasa(raq, kaq - h6kuni) ) ) continue;
       if ( sakxoCasacakai() > 0o5/0o10 ) continue;
-      const jx = x + ( sakxoCasacakai() - 0o1/0o2 ) * Tona * 0o7/0o10;
-      const jz = z + ( sakxoCasacakai() - 0o1/0o2 ) * Tona * 0o7/0o10;
-      const y = heightFn(jx, jz);
-      if ( y < tsasaVem2(jx, jz) - 0o1/0o10 ) continue;
-      if ( excludePaths(jx, jz, 0o1) ) continue;
-      if ( excludeBuildings && excludeBuildings(jx, jz, 0o1) ) continue;
-      const p6zukY = 0o5/0o40 + sakxoCasacakai() * 0o5/0o40;
-      const p6zukXZ = p6zukY * ( 0o35/0o40 + sakxoCasacakai() * 0o15/0o40 );
-      E.set(sakxoCasacakai() * 0o15/0o40, sakxoCasacakai() * Math.PI * 0o2, sakxoCasacakai() * 0o15/0o40);
-      Q.setFromEuler(E);
-      M.compose(new THREE.Vector3(jx, y + p6zukY * 0o2/0o10, jz), Q,
-        new THREE.Vector3(p6zukXZ, p6zukY * 0o7/0o10, p6zukXZ));
-      const forma = ( sakxoCasacakai() * QOXA ) | 0o0;
-      if ( k2fe[forma] >= vanekalani ) continue;
-      hacakamaha[forma].setMatrixAt(k2fe[forma], M);
-      hacakamaha[forma].setColorAt(k2fe[forma], C.setHex(weh2Cax2lo[( sakxoCasacakai() * weh2Cax2lo.length ) | 0o0]));
-      k2fe[forma]++;
-      haneq2q.push({ x: jx, z: jz, h: y, s: p6zukY });
+      const raqHat6keq = raq + ( sakxoCasacakai() - 0o1/0o2 ) * h6kuni * 0o7/0o10;
+      const kaqHat6keq = kaq + ( sakxoCasacakai() - 0o1/0o2 ) * h6kuni * 0o7/0o10;
+      const l6da = l6daRaqa(raqHat6keq, kaqHat6keq);
+      if ( l6da < tsasaVem2(raqHat6keq, kaqHat6keq) - 0o1/0o10 ) continue;
+      if ( s2tonaK6h6(raqHat6keq, kaqHat6keq, 0o1) ) continue;
+      if ( s2tonaPaq && s2tonaPaq(raqHat6keq, kaqHat6keq, 0o1) ) continue;
+      const p6zukL6da = 0o5/0o40 + sakxoCasacakai() * 0o5/0o40;
+      const p6zukRaqKaq = p6zukL6da * ( 0o35/0o40 + sakxoCasacakai() * 0o15/0o40 );
+      tafkaqRaqa.set(sakxoCasacakai() * 0o15/0o40, sakxoCasacakai() * Math.PI * 0o2, sakxoCasacakai() * 0o15/0o40);
+      tafkaqS2sabo.setFromEuler(tafkaqRaqa);
+      raqaQoxa.compose(new THREE.Vector3(raqHat6keq, l6da + p6zukL6da * 0o2/0o10, kaqHat6keq), tafkaqS2sabo,
+        new THREE.Vector3(p6zukRaqKaq, p6zukL6da * 0o7/0o10, p6zukRaqKaq));
+      const qoxaK2fe = ( sakxoCasacakai() * QOXAVEM2 ) | 0o0;
+      if ( hat6keqVem2[qoxaK2fe] >= vem2Puf2 ) continue;
+      hatCakamaha[qoxaK2fe].setMatrixAt(hat6keqVem2[qoxaK2fe], raqaQoxa);
+      hatCakamaha[qoxaK2fe].setColorAt(hat6keqVem2[qoxaK2fe], weh2.setHex(weh2Cax2lo[( sakxoCasacakai() * weh2Cax2lo.length ) | 0o0]));
+      hat6keqVem2[qoxaK2fe]++;
+      neq2qHat6keq.push({ raq: raqHat6keq, kaq: kaqHat6keq, l6da: l6da, p6zukani: p6zukL6da });
     }
   }
 
-  for ( let f = 0o0; f < QOXA; f++ ) {
-    const cakamaha = hacakamaha[f];
-    cakamaha.count = k2fe[f];
+  for ( let qoxaK2fe = 0o0; qoxaK2fe < QOXAVEM2; qoxaK2fe++ ) {
+    const cakamaha = hatCakamaha[qoxaK2fe];
+    cakamaha.count = hat6keqVem2[qoxaK2fe];
     cakamaha.instanceMatrix.needsUpdate = true;
     if ( cakamaha.instanceColor ) cakamaha.instanceColor.needsUpdate = true;
     qena.add(cakamaha);
   }
-  return haneq2q;
+  return neq2qHat6keq;
 }

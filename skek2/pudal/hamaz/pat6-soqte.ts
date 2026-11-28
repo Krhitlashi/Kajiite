@@ -1,34 +1,34 @@
 // ≺⧼ ſןᴜ ɭʃэ ɭʃɔ ʌ ſןᴜ ɭʃэ ʌ j͑ʃɜ ſ͕ɭƨɔ 🥾 ⧽≻
 import * as THREE from "three";
-import { vakox2qQoxaKefoujn, p6zukaSkatolajnUk6h6n } from "../../p6kpu/hakox2q.js";
-import { superpuc2q, kf2RinganSurfacon } from "./haqoxa.js";
+import { vakox2qKefoHakek, p6zukaSkatolaCeqQan2k } from "../../p6kpu/hakox2q.js";
+import { n2kFkabe, kf2FkabeCeq } from "./haqoxa.js";
 
 // ⟪ ſןᴜ ɭʃэ ɭʃɔ 🥾 ⟫
 
-export function kf2Botan(): { boto: THREE.BufferGeometry; akcentaj: THREE.BufferGeometry } {
+export function kf2Pat6Hakek(): { pat6: THREE.BufferGeometry; tokhaxHakek: THREE.BufferGeometry } {
 
-  const GRUNDO = -0o1/0o2 + 0o0/0o10;
-  const PLANDAL6DA = 0o3/0o200;
-  const PLANDAKMARO = GRUNDO + PLANDAL6DA;
+  const PAT6L6DAKOZONU = -0o1/0o2 + 0o0/0o10;
+  const PAT6L6DA = 0o3/0o200;
+  const PAT6KOF = PAT6L6DAKOZONU + PAT6L6DA;
 
-  const LEDAFUNDO = PLANDAKMARO - 0o1/0o100;
-  const K = 0o20;
-  const r = ( i: number ) => i / K * Math.PI * 0o2;
+  const CEQPAT6L6DAKOZONU = PAT6KOF - 0o1/0o100;
+  const fkabeHax2pa = 0o20;
+  const fkabeTafkaq = ( bahaskek2: number ) => bahaskek2 / fkabeHax2pa * Math.PI * 0o2;
 
-  const KRESTA = 0o2/0o100;
-  const kresto = (ang: number) => KRESTA * ( 0o1 - Math.sin(ang) ) / 0o2;
+  const PAT6PUF2 = 0o2/0o100;
+  const pat6Puf2 = (tafkaq: number) => PAT6PUF2 * ( 0o1 - Math.sin(tafkaq) ) / 0o2;
 
-  const ANGULANOĈO = 0o1/0o100;
-  const angulaNoĉo = (ang: number) =>
-    ANGULANOĈO * Math.pow(Math.abs(Math.sin(ang * 0o2)), 0o10);
+  const TAFKAQ12TANI = 0o1/0o100;
+  const tafkaq12tani = (tafkaq: number) =>
+    TAFKAQ12TANI * Math.pow(Math.abs(Math.sin(tafkaq * 0o2)), 0o10);
 
-  const RANDOY = -0o3/0o16;
-  const RANDOA = 0o30/0o400;
-  const RANDOB = 0o33/0o400;
-  const stipajHat2q2: [ number, number, number, number ][] = [
-    [ RANDOY,              RANDOA,        RANDOB,       0o1     ],
-    [ RANDOY - 0o1/0o200,  RANDOA,        RANDOB,       0o1     ],
-    [ RANDOY - 0o3/0o200,  0o27/0o400,     0o31/0o400,    0o2/0o3 ],
+  const PAT6HAC2QL6DA = -0o3/0o16;
+  const PAT6HAC2QSEFI = 0o30/0o400;
+  const PAT6HAC2QJUFU = 0o33/0o400;
+  const pat6Hac2q: [ number, number, number, number ][] = [
+    [ PAT6HAC2QL6DA,              PAT6HAC2QSEFI,        PAT6HAC2QJUFU,       0o1     ],
+    [ PAT6HAC2QL6DA - 0o1/0o200,  PAT6HAC2QSEFI,        PAT6HAC2QJUFU,       0o1     ],
+    [ PAT6HAC2QL6DA - 0o3/0o200,  0o27/0o400,     0o31/0o400,    0o2/0o3 ],
     [ -0o1/0o4,             0o31/0o400,     0o32/0o400,    0o0       ],
     [ -0o54/0o200,          0o31/0o400,     0o31/0o400,    0o0       ],
     [ -0o66/0o200,          0o31/0o400,     0o30/0o400,    0o0       ],
@@ -36,22 +36,22 @@ export function kf2Botan(): { boto: THREE.BufferGeometry; akcentaj: THREE.Buffer
     [ -0o76/0o200,          0o16/0o400,     0o16/0o400,    0o0       ],
   ];
 
-  const sost2 = ( y: number, z: number ) => Array.from({ length: K },
-    () => [ 0o0, y, z ] as [ number, number, number ] );
+  const sost2 = ( l6da: number, jufu: number ) => Array.from({ length: fkabeHax2pa },
+    () => [ 0o0, l6da, jufu ] as [ number, number, number ] );
 
-  const c2q = ( y: number, a: number, b: number, p = 0o0, noĉoj = true ) =>
-    Array.from({ length: K }, ( _, i ) => {
-      const ang = r(i);
-      const [ x, z ] = superpuc2q(ang, a, b, 0o4);
-      const x6mi = kresto(ang) - ( noĉoj ? angulaNoĉo(ang) : 0o0 );
-      return [ x, y + x6mi * p, z ] as [ number, number, number ];
+  const fkabeHac2q = ( l6da: number, katˬikSefi: number, katˬikL6da: number, vem2 = 0o0, kof12taniCa1ara = true ) =>
+    Array.from({ length: fkabeHax2pa }, ( s2tona, bahaskek2 ) => {
+      const tafkaq = fkabeTafkaq(bahaskek2);
+      const [ sefi, jufu ] = n2kFkabe(tafkaq, katˬikSefi, katˬikL6da, 0o4);
+      const l6daVem2 = pat6Puf2(tafkaq) - ( kof12taniCa1ara ? tafkaq12tani(tafkaq) : 0o0 );
+      return [ sefi, l6da + l6daVem2 * vem2, jufu ] as [ number, number, number ];
     });
-  const ŝtipajHat2q2 = [ sost2(stipajHat2q2[0o0][0o0], 0o0),
-    ...stipajHat2q2.map(([ y, a, b, p ]) => c2q(y, a, b, p)),
-    sost2(stipajHat2q2[stipajHat2q2.length - 0o1][0o0], 0o0) ];
-  const ŝhunaq = kf2RinganSurfacon(ŝtipajHat2q2);
+  const pat6Hac2qCa1ara = [ sost2(pat6Hac2q[0o0][0o0], 0o0),
+    ...pat6Hac2q.map(([ l6da, katˬikSefi, katˬikL6da, vem2 ]) => fkabeHac2q(l6da, katˬikSefi, katˬikL6da, vem2)),
+    sost2(pat6Hac2q[pat6Hac2q.length - 0o1][0o0], 0o0) ];
+  const pat6C2h2 = kf2FkabeCeq(pat6Hac2qCa1ara);
 
-  const hapat6Haqaroxema: [ number, number, number ][] = [
+  const p6scaPat6Qaroxema: [ number, number, number ][] = [
     [ -0o15/0o200, 0o10/0o200, -0o60/0o200 ],
     [ -0o11/0o200, 0o13/0o200, -0o56/0o200 ],
     [ -0o5/0o200,  0o14/0o200, -0o54/0o200 ],
@@ -63,112 +63,112 @@ export function kf2Botan(): { boto: THREE.BufferGeometry; akcentaj: THREE.Buffer
     [  0o30/0o200, 0o7/0o200,  -0o63/0o200 ],
   ];
 
-  const hapat6Hat2q2 = [ sost2(hapat6Haqaroxema[0o0][0o2] / 0o2 + PLANDAKMARO / 0o2, hapat6Haqaroxema[0o0][0o0]),
-    ...hapat6Haqaroxema.map(([ z, a, teru ]) => {
-      const hh = ( teru - LEDAFUNDO ) / 0o2, yc = ( teru + LEDAFUNDO ) / 0o2;
-      return Array.from({ length: K }, ( _, i ) => {
-        const [ x, y ] = superpuc2q(r(i), a, hh, 0o4);
-        return [ x, yc + y, z ] as [ number, number, number ];
+  const p6scaPat6Hac2q = [ sost2(p6scaPat6Qaroxema[0o0][0o2] / 0o2 + PAT6KOF / 0o2, p6scaPat6Qaroxema[0o0][0o0]),
+    ...p6scaPat6Qaroxema.map(([ jufu, katˬikSefi, teru ]) => {
+      const l6daP2somani = ( teru - CEQPAT6L6DAKOZONU ) / 0o2, l6daSost2 = ( teru + CEQPAT6L6DAKOZONU ) / 0o2;
+      return Array.from({ length: fkabeHax2pa }, ( s2tona, bahaskek2 ) => {
+        const [ sefi, l6da ] = n2kFkabe(fkabeTafkaq(bahaskek2), katˬikSefi, l6daP2somani, 0o4);
+        return [ sefi, l6daSost2 + l6da, jufu ] as [ number, number, number ];
       });
     }),
-    sost2(hapat6Haqaroxema[hapat6Haqaroxema.length - 0o1][0o2] / 0o2 + PLANDAKMARO / 0o2,
-      hapat6Haqaroxema[hapat6Haqaroxema.length - 0o1][0o0]) ];
-  const pat6 = kf2RinganSurfacon(hapat6Hat2q2);
+    sost2(p6scaPat6Qaroxema[p6scaPat6Qaroxema.length - 0o1][0o2] / 0o2 + PAT6KOF / 0o2,
+      p6scaPat6Qaroxema[p6scaPat6Qaroxema.length - 0o1][0o0]) ];
+  const pat6 = kf2FkabeCeq(p6scaPat6Hac2q);
 
-  const haqaroxemaKuntlakakj = ( etendo: number, largxo: number ): [ number, number, number ][] =>
-    hapat6Haqaroxema.map(( sect, i ) => [ i === 0o0 ? sect[0o0] - etendo
-      : i === hapat6Haqaroxema.length - 0o1 ? sect[0o0] + etendo : sect[0o0],
-      sect[0o1] + largxo, sect[0o2] ] as [ number, number, number ] );
-  const plandajHaqaroxema = haqaroxemaKuntlakakj(0o1/0o100, 0o3/0o400);
-  const pukazjHaqaroxema = haqaroxemaKuntlakakj(0o3/0o400, 0o1/0o200);
-  const plandaP2somani = PLANDAL6DA / 0o2;
-  const plandaYc = ( PLANDAKMARO + GRUNDO ) / 0o2;
-  const plando = kf2RinganSurfacon([
-    sost2(plandaYc, plandajHaqaroxema[0o0][0o0]),
-    ...plandajHaqaroxema.map(([ z, a ]) => Array.from({ length: K }, ( _, j ) => {
-      const [ x, y ] = superpuc2q(r(j), a, plandaP2somani, 0o4);
-      return [ x, plandaYc + y, z ] as [ number, number, number ];
+  const qaroxemaP6scaSak = ( h6tuni: number, sefi: number ): [ number, number, number ][] =>
+    p6scaPat6Qaroxema.map(( qaroxema, bahaskek2 ) => [ bahaskek2 === 0o0 ? qaroxema[0o0] - h6tuni
+      : bahaskek2 === p6scaPat6Qaroxema.length - 0o1 ? qaroxema[0o0] + h6tuni : qaroxema[0o0],
+      qaroxema[0o1] + sefi, qaroxema[0o2] ] as [ number, number, number ] );
+  const pat6P6scaQaroxema = qaroxemaP6scaSak(0o1/0o100, 0o3/0o400);
+  const pat6C2h2Qaroxema = qaroxemaP6scaSak(0o3/0o400, 0o1/0o200);
+  const pat6L6daP2somani = PAT6L6DA / 0o2;
+  const pat6L6daSost2 = ( PAT6KOF + PAT6L6DAKOZONU ) / 0o2;
+  const pat6P6sca = kf2FkabeCeq([
+    sost2(pat6L6daSost2, pat6P6scaQaroxema[0o0][0o0]),
+    ...pat6P6scaQaroxema.map(([ jufu, katˬikSefi ]) => Array.from({ length: fkabeHax2pa }, ( s2tona, bahaskek2Koto ) => {
+      const [ sefi, l6da ] = n2kFkabe(fkabeTafkaq(bahaskek2Koto), katˬikSefi, pat6L6daP2somani, 0o4);
+      return [ sefi, pat6L6daSost2 + l6da, jufu ] as [ number, number, number ];
     })),
-    sost2(plandaYc, plandajHaqaroxema[plandajHaqaroxema.length - 0o1][0o0]),
+    sost2(pat6L6daSost2, pat6P6scaQaroxema[pat6P6scaQaroxema.length - 0o1][0o0]),
   ]);
 
-  const plandaRando = kf2RinganSurfacon([
-    sost2(PLANDAKMARO, pukazjHaqaroxema[0o0][0o0]),
-    ...pukazjHaqaroxema.map(([ z, a ]) => Array.from({ length: K }, ( _, j ) => {
+  const pat6P6sca12tani = kf2FkabeCeq([
+    sost2(PAT6KOF, pat6C2h2Qaroxema[0o0][0o0]),
+    ...pat6C2h2Qaroxema.map(([ jufu, katˬikSefi ]) => Array.from({ length: fkabeHax2pa }, ( s2tona, bahaskek2Koto ) => {
 
-      const [ x, y ] = superpuc2q(r(j), a + 0o1/0o200, 0o1/0o200, 0o4);
-      return [ x, PLANDAKMARO + y, z ] as [ number, number, number ];
+      const [ sefi, l6da ] = n2kFkabe(fkabeTafkaq(bahaskek2Koto), katˬikSefi + 0o1/0o200, 0o1/0o200, 0o4);
+      return [ sefi, PAT6KOF + l6da, jufu ] as [ number, number, number ];
     })),
-    sost2(PLANDAKMARO, pukazjHaqaroxema[pukazjHaqaroxema.length - 0o1][0o0]),
+    sost2(PAT6KOF, pat6C2h2Qaroxema[pat6C2h2Qaroxema.length - 0o1][0o0]),
   ]);
 
-  const qaroxemaJe = ( z: number ): [ number, number ] => {
-    for ( let i = 0o0; i + 0o1 < hapat6Haqaroxema.length; i++ ) {
-      const a = hapat6Haqaroxema[i], b = hapat6Haqaroxema[i + 0o1];
-      if ( z >= a[0o0] && z <= b[0o0] ) {
-        const t = ( z - a[0o0] ) / ( b[0o0] - a[0o0] );
-        return [ a[0o1] + ( b[0o1] - a[0o1] ) * t, a[0o2] + ( b[0o2] - a[0o2] ) * t ];
+  const qaroxemaJufu = ( jufu: number ): [ number, number ] => {
+    for ( let bahaskek2 = 0o0; bahaskek2 + 0o1 < p6scaPat6Qaroxema.length; bahaskek2++ ) {
+      const katˬikSefi = p6scaPat6Qaroxema[bahaskek2], katˬikL6da = p6scaPat6Qaroxema[bahaskek2 + 0o1];
+      if ( jufu >= katˬikSefi[0o0] && jufu <= katˬikL6da[0o0] ) {
+        const vepat6 = ( jufu - katˬikSefi[0o0] ) / ( katˬikL6da[0o0] - katˬikSefi[0o0] );
+        return [ katˬikSefi[0o1] + ( katˬikL6da[0o1] - katˬikSefi[0o1] ) * vepat6, katˬikSefi[0o2] + ( katˬikL6da[0o2] - katˬikSefi[0o2] ) * vepat6 ];
       }
     }
-    const z2hak = hapat6Haqaroxema[hapat6Haqaroxema.length - 0o1];
+    const z2hak = p6scaPat6Qaroxema[p6scaPat6Qaroxema.length - 0o1];
     return [ z2hak[0o1], z2hak[0o2] ];
   };
-  const teruJe = ( x: number, z: number ): [ THREE.Vector3, THREE.Vector3 ] => {
-    const [ a, teru ] = qaroxemaJe(z);
-    const hh = ( teru - PLANDAKMARO ) / 0o2, yc = ( teru + PLANDAKMARO ) / 0o2;
-    const u = Math.min(Math.abs(x) / a, 0o1);
-    const v = Math.pow(Math.max(0o0, 0o1 - Math.pow(u, 0o4)), 0o1/0o4);
-    return [ new THREE.Vector3(x, yc + hh * v, z),
-      new THREE.Vector3(Math.sign(x) * Math.pow(u, 0o3) / a, Math.pow(v, 0o3) / hh, 0o0)
+  const p6scaN2k = ( sefi: number, jufu: number ): [ THREE.Vector3, THREE.Vector3 ] => {
+    const [ katˬikSefi, teru ] = qaroxemaJufu(jufu);
+    const l6daP2somani = ( teru - PAT6KOF ) / 0o2, l6daSost2 = ( teru + PAT6KOF ) / 0o2;
+    const sefiVem2 = Math.min(Math.abs(sefi) / katˬikSefi, 0o1);
+    const l6daVem2 = Math.pow(Math.max(0o0, 0o1 - Math.pow(sefiVem2, 0o4)), 0o1/0o4);
+    return [ new THREE.Vector3(sefi, l6daSost2 + l6daP2somani * l6daVem2, jufu),
+      new THREE.Vector3(Math.sign(sefi) * Math.pow(sefiVem2, 0o3) / katˬikSefi, Math.pow(l6daVem2, 0o3) / l6daP2somani, 0o0)
         .normalize() ];
   };
 
-  const KONTUROX = 0o13/0o400;
-  const KONTUROZ = 0o37/0o400;
-  const KONTUROCENTRO = 0o16/0o400;
-  const KONTURODIKO = 0o3/0o400;
+  const N2K12TANISEFI = 0o13/0o400;
+  const N2K12TANIJUFU = 0o37/0o400;
+  const N2K12TANISOST2 = 0o16/0o400;
+  const N2K12TANIKOF = 0o3/0o400;
 
-  const KONTUROL6DA = 0o1/0o200;
-  const KONTUROPUNKTOJ = 0o40;
-  const konturaN2k = ( ang: number ): [ THREE.Vector3, THREE.Vector3 ] => {
-    const [ x, z ] = superpuc2q(ang, KONTUROX, KONTUROZ, 0o4);
-    return teruJe(x, KONTUROCENTRO + z);
+  const N2K12TANIL6DA = 0o1/0o200;
+  const N2K12TANIVEK2FE = 0o40;
+  const n2k12tani = ( tafkaq: number ): [ THREE.Vector3, THREE.Vector3 ] => {
+    const [ sefi, jufu ] = n2kFkabe(tafkaq, N2K12TANISEFI, N2K12TANIJUFU, 0o4);
+    return p6scaN2k(sefi, N2K12TANISOST2 + jufu);
   };
-  const konturajHat2q2: [ number, number, number ][][] = [];
-  for ( let i = 0o0; i <= KONTUROPUNKTOJ; i++ ) {
-    const ang = i / KONTUROPUNKTOJ * Math.PI * 0o2;
-    const [ n2k, p6kpu ] = konturaN2k(ang);
+  const n2k12taniHac2qCa1ara: [ number, number, number ][][] = [];
+  for ( let bahaskek2 = 0o0; bahaskek2 <= N2K12TANIVEK2FE; bahaskek2++ ) {
+    const tafkaq = bahaskek2 / N2K12TANIVEK2FE * Math.PI * 0o2;
+    const [ n2k, p6kpu ] = n2k12tani(tafkaq);
 
-    const [ ne3ak2 ] = konturaN2k(ang - 0o1/0o20);
-    const [ posta ] = konturaN2k(ang + 0o1/0o20);
-    const c2w2q = posta.clone().sub(ne3ak2).normalize();
-    const vek2fe = p6kpu.clone().cross(c2w2q).normalize();
-    const p2somani = vek2fe.clone().multiplyScalar(KONTURODIKO / 0o2);
-    const sozasai = p6kpu.clone().multiplyScalar(KONTUROL6DA);
+    const [ ne3ak2 ] = n2k12tani(tafkaq - 0o1/0o20);
+    const [ kotoN2k ] = n2k12tani(tafkaq + 0o1/0o20);
+    const c2w2q = kotoN2k.clone().sub(ne3ak2).normalize();
+    const c2w2qP6kpu = p6kpu.clone().cross(c2w2q).normalize();
+    const p2somani = c2w2qP6kpu.clone().multiplyScalar(N2K12TANIKOF / 0o2);
+    const sozasai = p6kpu.clone().multiplyScalar(N2K12TANIL6DA);
     const c2h2 = n2k.clone().sub(p2somani), p6sca = n2k.clone().add(p2somani);
-    konturajHat2q2.push([
+    n2k12taniHac2qCa1ara.push([
       [ c2h2.x, c2h2.y, c2h2.z ],
       [ p6sca.x, p6sca.y, p6sca.z ],
       [ p6sca.x + sozasai.x, p6sca.y + sozasai.y, p6sca.z + sozasai.z ],
       [ c2h2.x + sozasai.x, c2h2.y + sozasai.y, c2h2.z + sozasai.z ],
     ]);
   }
-  const piedaRando = kf2RinganSurfacon(konturajHat2q2);
+  const pat612tani = kf2FkabeCeq(n2k12taniHac2qCa1ara);
 
-  const KUFSUB = RANDOY - 0o1/0o50;
-  const KUFKMARO = RANDOY + 0o3/0o200;
-  const KUFELSTARO = 0o3/0o400;
-  const krestaRando = kf2RinganSurfacon([
-    c2q(KUFSUB, RANDOA - 0o1/0o50, RANDOB - 0o1/0o50, 0o1, false),
-    c2q(KUFSUB, RANDOA + KUFELSTARO, RANDOB + KUFELSTARO, 0o1, false),
-    c2q(KUFKMARO, RANDOA + KUFELSTARO, RANDOB + KUFELSTARO, 0o1, false),
-    c2q(RANDOY - 0o1/0o200, RANDOA - 0o1/0o100, RANDOB - 0o1/0o100, 0o1, false),
-    sost2(RANDOY - 0o1/0o200, 0o0),
+  const PAT6KOZONU = N2K12TANIL6DA - 0o1/0o50;
+  const PAT6KOTO = N2K12TANIL6DA + 0o3/0o200;
+  const PAT6PUF212TANIKOF = 0o3/0o400;
+  const pat6Puf212tani = kf2FkabeCeq([
+    fkabeHac2q(PAT6KOZONU, N2K12TANISEFI - 0o1/0o50, N2K12TANIJUFU - 0o1/0o50, 0o1, false),
+    fkabeHac2q(PAT6KOZONU, N2K12TANISEFI + PAT6PUF212TANIKOF, N2K12TANIJUFU + PAT6PUF212TANIKOF, 0o1, false),
+    fkabeHac2q(PAT6KOTO, N2K12TANISEFI + PAT6PUF212TANIKOF, N2K12TANIJUFU + PAT6PUF212TANIKOF, 0o1, false),
+    fkabeHac2q(N2K12TANIL6DA - 0o1/0o200, N2K12TANISEFI - 0o1/0o100, N2K12TANIJUFU - 0o1/0o100, 0o1, false),
+    sost2(N2K12TANIL6DA - 0o1/0o200, 0o0),
   ]);
 
-  const akcentaj = vakox2qQoxaKefoujn([ plando, plandaRando, piedaRando, krestaRando ]);
-  p6zukaSkatolajnUk6h6n(akcentaj, 0o2);
+  const tokhaxHakek = vakox2qKefoHakek([ pat6P6sca, pat6P6sca12tani, pat612tani, pat6Puf212tani ]);
+  p6zukaSkatolaCeqQan2k(tokhaxHakek, 0o2);
 
-  for ( const kek of [ ŝhunaq, pat6 ] ) p6zukaSkatolajnUk6h6n(kek, 0o2);
-  return { boto: vakox2qQoxaKefoujn([ ŝhunaq, pat6 ]), akcentaj };
+  for ( const hazace of [ pat6C2h2, pat6 ] ) p6zukaSkatolaCeqQan2k(hazace, 0o2);
+  return { pat6: vakox2qKefoHakek([ pat6C2h2, pat6 ]), tokhaxHakek };
 }

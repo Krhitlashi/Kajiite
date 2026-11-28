@@ -2,9 +2,9 @@
 
 import * as THREE from "three";
 import { vakox2qVop2kekai } from "../../skek2/p6kpu/hakox2q.js";
-import { kuqaDe, vidlimaVop2kekai } from "../tahaq/vidlimo.js";
+import { kuqaDe, kobeVop2kekai } from "../tahaq/kobe.js";
 import { tbo, knak2fecajasai, HEKE } from "../k2fe/s2cax2l.js";
-import type { Rultif } from "../tahaq/3ohk2ni52sai.js";
+import type { Catu5ek3oheni } from "../tahaq/3ohk2ni52sai.js";
 
 const KAK2SEFINISOZASAI = 0o34;
 
@@ -16,11 +16,11 @@ export interface Vop2kekai {
   k2fcakuk: THREE.WebGLRenderer;
   ceme: boolean;
   ce3e: ( ceme: boolean ) => void;
-  k3ak2: ( rultif?: Rultif ) => void;
-  rultif: Rultif | null;
+  k3ak2: ( catu5ek3oheni?: Catu5ek3oheni ) => void;
+  catu5ek3oheni: Catu5ek3oheni | null;
 }
 
-export function kf2Vop2kekain(k2fcakuk: THREE.WebGLRenderer, qena: THREE.Scene,
+export function kf2Vop2kekai(k2fcakuk: THREE.WebGLRenderer, qena: THREE.Scene,
   catahaq: THREE.Camera
 ): Vop2kekai {
   const ksaka = new URLSearchParams(location.search).has("vop2kekai");
@@ -41,40 +41,40 @@ export function kf2Vop2kekain(k2fcakuk: THREE.WebGLRenderer, qena: THREE.Scene,
   const KUQA = new THREE.Sphere();
   const kak2Ca1ara: { ksaka: string; tahaqKak2: number; cemeKak2: number }[] = [];
 
-  function kak2Ca1aran(): void {
+  function kak2Ca1araK2fe(): void {
     kak2Ca1ara.length = 0o0;
     catahaq.updateMatrixWorld();
     qox2n2k.multiplyMatrices(catahaq.projectionMatrix, catahaq.matrixWorldInverse);
     cafasSahakani.setFromProjectionMatrix(qox2n2k);
     for ( const m2rap2 of qena.children ) {
       let tahaqKak2 = 0o0, cemeKak2 = 0o0;
-      m2rap2.traverse(o => {
+      m2rap2.traverse(hate => {
         let maxemaCeme = true;
-        for ( let g: THREE.Object3D | null = o; g !== null && g !== qena; g = g.parent ) {
-          if ( !g.visible ) { maxemaCeme = false; break; }
+        for ( let hate2: THREE.Object3D | null = hate; hate2 !== null && hate2 !== qena; hate2 = hate2.parent ) {
+          if ( !hate2.visible ) { maxemaCeme = false; break; }
         }
         if ( !maxemaCeme ) return;
-        const cakamaha = o as THREE.Mesh;
+        const cakamaha = hate as THREE.Mesh;
         if ( cakamaha.isMesh !== true || cakamaha.geometry === undefined ) return;
 // ⟨ ſȷƽᴜ ʃɔ 📃 ⟩
 
-        const kuqa = kuqaDe(o);
+        const kuqa = kuqaDe(hate);
         if ( kuqa === null ) return;
         KUQA.copy(kuqa);
-        KUQA.applyMatrix4(o.matrixWorld);
+        KUQA.applyMatrix4(hate.matrixWorld);
         if ( !cafasSahakani.intersectsSphere(KUQA) ) return;
-        const oxemani = o as THREE.InstancedMesh;
+        const oxemani = hate as THREE.InstancedMesh;
         tahaqKak2++;
         cemeKak2 += oxemani.isInstancedMesh ? oxemani.count : 0o1;
       });
       if ( tahaqKak2 > 0o0 ) kak2Ca1ara.push({ ksaka: m2rap2.name || m2rap2.type, tahaqKak2, cemeKak2 });
     }
-    kak2Ca1ara.sort((a, b) => b.tahaqKak2 - a.tahaqKak2);
+    kak2Ca1ara.sort((kak2X, kak2Z) => kak2Z.tahaqKak2 - kak2X.tahaqKak2);
     kak2Ca1ara.splice(0o10);
   }
 
-  function k3ak2( rultif?: Rultif ): void {
-    if ( rultif ) vop2kekai.rultif = rultif;
+  function k3ak2( catu5ek3oheni?: Catu5ek3oheni ): void {
+    if ( catu5ek3oheni ) vop2kekai.catu5ek3oheni = catu5ek3oheni;
     if ( !vop2kekai.ceme ) return;
 // ⟨ ɭʃᴜ ֭ſɭᴜȝ 📃 ⟩
 
@@ -87,11 +87,11 @@ export function kf2Vop2kekain(k2fcakuk: THREE.WebGLRenderer, qena: THREE.Scene,
     xahaJoqa = xahaJoqa === 0o0 ? kxeTahaq : xahaJoqa * ( 0o76/0o100 ) + kxeTahaq * ( 0o2/0o100 );
     hajoqa++;
     joqaKak2++;
-    if ( joqaKak2 >= KAK2SEFINISOZASAI ) { joqaKak2 = 0o0; kak2Ca1aran(); }
+    if ( joqaKak2 >= KAK2SEFINISOZASAI ) { joqaKak2 = 0o0; kak2Ca1araK2fe(); }
     if ( stih2 - tlakakaiLaqazaTif < LAQAZASEFINISOZASAI ) return;
     tlakakaiLaqazaTif = stih2;
     const k2fcakukKak2 = k2fcakuk.info;
-    const plosteq = vidlimaVop2kekai();
+    const plosteq = kobeVop2kekai();
     const kox2qo = vakox2qVop2kekai();
     const hax2pa = [
       knak2fecajasai(xahaJoqa) + " · HE · " + knak2fecajasai(0o1 / Math.max(0o10 ** -0o4, xahaJoqa), 0o3)
@@ -99,10 +99,10 @@ export function kf2Vop2kekain(k2fcakuk: THREE.WebGLRenderer, qena: THREE.Scene,
       "ſɭɹʞ · " + knak2fecajasai(k2fcakukKak2.render.calls, 0o0) + " · ꞁȷ̀ɹ ꞁȷ̀ᴜȝ · " + knak2fecajasai(k2fcakukKak2.render.triangles, 0o0)
         + " · j͑ʃᴜ j͑ʃᴜ · " + knak2fecajasai(k2fcakukKak2.programs === null ? 0o0 : k2fcakukKak2.programs.length, 0o0),
       "ſɟᴜ ı],ɜ · " + knak2fecajasai(k2fcakukKak2.memory.geometries, 0o0) + " · j͐ʃɜ · " + knak2fecajasai(k2fcakukKak2.memory.textures, 0o0),
-      rultif
-        ? "ſɭꞇ ꞁȷ̀ɜ · " + knak2fecajasai(0o1 / rultif.celaTahaqSapse1i) + " · HE · ı],ᴜ · " + knak2fecajasai(rultif.celaTahaqSapse1i, 0o3)
-          + " · HE · j͑ʃᴜ · " + knak2fecajasai(rultif.p6zukani) + " · ſɭɜ · " + knak2fecajasai(rultif.preterpasitaj, 0o0)
-          + " · ſɭᴜ · " + knak2fecajasai(rultif.mezaTahaqSapse1i, 0o3) + " HE"
+      catu5ek3oheni
+        ? "ſɭꞇ ꞁȷ̀ɜ · " + knak2fecajasai(0o1 / catu5ek3oheni.celaTifSapse1i) + " · HE · ı],ᴜ · " + knak2fecajasai(catu5ek3oheni.celaTifSapse1i, 0o3)
+          + " · HE · j͑ʃᴜ · " + knak2fecajasai(catu5ek3oheni.p6zukani) + " · ſɭɜ · " + knak2fecajasai(catu5ek3oheni.tifKufuN2k, 0o0)
+          + " · ſɭᴜ · " + knak2fecajasai(catu5ek3oheni.tifSapse1i, 0o3) + " HE"
         : "ſɭꞇ ꞁȷ̀ɜ · ſɭᴜ",
       "ſןw ſɭᴜƴ · " + knak2fecajasai(plosteq.hakix2, 0o0) + "/" + knak2fecajasai(plosteq.hakek, 0o0) + " · ſןw ᶅſɹ ɭ(ɹ ·",
       "ſɭɹʞ · " + knak2fecajasai(kox2qo.ne3ak2, 0o0) + " · ſ͕ɭɜᶗ‹ ꞁȷ̀ɹ }ʃɹƽ → " + knak2fecajasai(kox2qo.kvoz, 0o0),
@@ -118,7 +118,7 @@ export function kf2Vop2kekain(k2fcakuk: THREE.WebGLRenderer, qena: THREE.Scene,
     catahaq,
     k2fcakuk,
     ceme: ksaka,
-    rultif: null,
+    catu5ek3oheni: null,
     ce3e: ( ceme: boolean ) => {
       vop2kekai.ceme = ceme;
       cafasKfe.style.display = ceme ? "block" : "none";

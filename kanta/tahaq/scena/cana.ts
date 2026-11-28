@@ -2,7 +2,7 @@
 import * as THREE from "three";
 import { kf2CananPukekn, type CanaUnihaqoxa } from "../../../skek2/p6kpu/1ije.js";
 
-export function kf2Canan(qena: THREE.Scene): {
+export function kf2Cana(qena: THREE.Scene): {
   cana: THREE.Mesh;
   canaajUnihaqoxa: CanaUnihaqoxa;
 } {
@@ -21,7 +21,7 @@ export function kf2Canan(qena: THREE.Scene): {
   const cana = new THREE.Mesh(canaaVecax2l, kf2CananPukekn(canaajUnihaqoxa));
 
   cana.frustumCulled = false;
-  cana.onBeforeRender = ( tona, kagani, catahaq ) => {
+  cana.onBeforeRender = ( toq2, kagani, catahaq ) => {
     cana.position.copy(catahaq.position);
     cana.updateMatrixWorld();
   };

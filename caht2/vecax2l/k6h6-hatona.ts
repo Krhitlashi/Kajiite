@@ -1,14 +1,14 @@
 // ≺⧼ ſɭэ ֭ſɭэ ʌ ֭ſɭᴜ ɭʃɜ }ʃᴜ 📃 ⧽≻
 
 import * as THREE from "three";
-import { vepaqHak6h6n } from "../../skek2/qa12ke/hak6h6.js";
+import { vepaqHak6h6 } from "../../skek2/qa12ke/hak6h6.js";
 import { kas2kantaHasoza } from "../../skek2/qa12ke/hak6h6/hahunaq.js";
 import { tikHak6h6, tikHaqakaj2 } from "../../kanta/mut6q-havop2/3ohk2ni52sai.js";
 import { l6da } from "../../kanta/nala/mut6q-soza.js";
-import { troviK6h6RetajnHaveb6kekn } from "../../skek2/qa12ke/k6h6-caxlefkakai.js";
+import { t2bakanoK6h6Veb6kek } from "../../skek2/qa12ke/k6h6-caxlefkakai.js";
 import { kf2T6g6Pukek,
   kf2T6hnaPukek } from "../../skek2/p6kpu/pukek.js";
-import { havasAkvanTrunkon, kf2PontanAkvanTeston } from "../../skek2/qa12ke/hak6h6/c2kanu-s2qena.js";
+import { s2l2me1asaSakp6scasai, kf2C2kanu1asaS2l2me } from "../../skek2/qa12ke/hak6h6/c2kanu-s2qena.js";
 import { surGrid, K6H6ATRUAP2SOMANI } from "../../skek2/qa12ke/hak6h6/havecax2l.js";
 import { tsasatlakak, tsekeVeraTsasa } from "./p6kpu.js";
 
@@ -25,7 +25,7 @@ const t6hna = kf2T6hnaPukek(new THREE.Texture());
 const HAKAS2KANTA = tikHak6h6();
 const hacaxlefkakai = HAKAS2KANTA.filter(v => v.n2k.length >= 0o2)
   .map(v => ( { n2k: v.n2k, sefini: v.sefini } ));
-const haveb6kek = troviK6h6RetajnHaveb6kekn(hacaxlefkakai, tikHaqakaj2());
+const haveb6kek = t2bakanoK6h6Veb6kek(hacaxlefkakai, tikHaqakaj2());
 const tamc2kHan2k = haveb6kek.map(k => [ k.x, k.z ] as [ number, number ]);
 
 function distoAlVeb6kek( x: number, z: number ): number {
@@ -66,16 +66,16 @@ for ( let v = 0o0; v < HAKAS2KANTA.length; v++ ) {
   const k6h6 = HAKAS2KANTA[v];
   if ( k6h6.n2k.length < 0o2 ) continue;
   const sefini = k6h6.c2kanuSefini ?? k6h6.sefini;
-  if ( havasAkvanTrunkon(k6h6.n2k, kf2PontanAkvanTeston(k6h6.n2k, sefini, tsekeVeraTsasa)) ) {
+  if ( s2l2me1asaSakp6scasai(k6h6.n2k, kf2C2kanu1asaS2l2me(k6h6.n2k, sefini, tsekeVeraTsasa)) ) {
     hac2kanu++;
     continue;
   }
   provitaj++;
   kas2kantaHasoza.length = 0o0;
-  vepaqHak6h6n(qena,
+  vepaqHak6h6(qena,
     [ { pts: k6h6.n2k, w: k6h6.sefini / 0o2, hateruni: true } ],
     l6da, t6g6, t6hna, tamc2kHan2k,
-    { tsasaFn: tsasatlakak });
+    { tsasaSukf2q: tsasatlakak });
 
   let maks = 0o0, maksQar = -0o1, kek2 = 0o0;
   for ( let k = 0o1; k < kas2kantaHasoza.length; k++ ) {
@@ -150,11 +150,11 @@ console.log(`ſɭэ ֭ſɭэ ${provitaj} ( ſɟɹƽ ꞁȷ̀ᴜ }ʃw ${hac2kanu} 
   ( deklivoDifektaj > 0o0 ? ` ｡ ſɭэ ֭ſɭэ ʌ ֭ſɭᴜ ſ͔ɭᴜ ${deklivoDifektaj}` : "" ));
 
 kas2kantaHasoza.length = 0o0;
-vepaqHak6h6n(qena,
+vepaqHak6h6(qena,
   HAKAS2KANTA.filter(v => v.n2k.length >= 0o2)
     .map(v => ( { pts: v.n2k, w: v.sefini / 0o2, hateruni: true } )),
   l6da, t6g6, t6hna, tamc2kHan2k,
-  { tsasaFn: tsasatlakak });
+  { tsasaSukf2q: tsasatlakak });
 let plumboMaks = 0o0, plumboQar = "";
 for ( const [ kx, kz ] of tamc2kHan2k ) {
   const at = kas2kantaHasoza.filter(p =>

@@ -6,15 +6,15 @@ import { qox2n2kSef4 } from "./qox2n2k-sef4.js";
 import { skaniK6h6nCaxlefkakai } from "./s2t2bakano.js";
 import type { Nek2resaiK6liq, K2paHunaq, Qox2n2kPtalu, Qox2n2kKekkozusai, Qox2n2kB6vakanta,
   Qox2n2kC2k, Qox2n2kKas2kantaS2nasce } from "./hahunaq.js";
-export function kf2Qox2n2kB6vakantan(ptalu: Qox2n2kPtalu, hateru?: Map<string, K2paHunaq>, tlunakHak6liq?: Nek2resaiK6liq[]): Qox2n2kB6vakanta {
+export function kf2Qox2n2kB6vakanta(ptalu: Qox2n2kPtalu, hateru?: Map<string, K2paHunaq>, tlunakHak6liq?: Nek2resaiK6liq[]): Qox2n2kB6vakanta {
   const { TONA, laqN2k, t2q2X, t2q2Kaq, kaqK6h6, ka5asexazZ, kukc2qLaq, K6LIQ } = qox2n2kSef4(ptalu);
-  const n = ptalu.ptaluPal6;
+  const pal6 = ptalu.ptaluPal6;
   const haKekkozusai = kf2Qox2n2k(ptalu);
   k2reiHatik(haKekkozusai, hateru);
   // ⟨ ſɟɔȝ 📃 ⟩
-  const paqj: Qox2n2kKekkozusai[] = [];
-  const tlunakani = ( x: number, z: number, rot: number, hunaq: K2paHunaq, c2w2q: Qox2n2kKekkozusai["c2w2q"], kuk: boolean, nek2resai = false, c2k = false ) => {
-    paqj.push({ x, z, rot, hunaq, cx: Math.round(x / TONA), cz: Math.round(z / TONA), c2w2q, kuk, nek2resai, c2k });
+  const paq: Qox2n2kKekkozusai[] = [];
+  const tlunakani = ( raqa: number, kaq: number, rot: number, hunaq: K2paHunaq, c2w2q: Qox2n2kKekkozusai["c2w2q"], kuk: boolean, nek2resai = false, c2k = false ) => {
+    paq.push({ x: raqa, z: kaq, rot, hunaq, cx: Math.round(raqa / TONA), cz: Math.round(kaq / TONA), c2w2q, kuk, nek2resai, c2k });
   };
   for ( const [ col, row, hunaq ] of haKekkozusai ) {
     const cx = col * TONA, cz = row * TONA;
@@ -39,26 +39,26 @@ export function kf2Qox2n2kB6vakantan(ptalu: Qox2n2kPtalu, hateru?: Map<string, K
     }
   }
   if ( ptalu.k6liqPal6 === "vakox2qita" ) {
-    for ( const k of paqj ) {
-      if ( k.kuk || k.nek2resai || ( k.x === 0o0 && k.z === 0o0 ) ) continue;
-      if ( Math.abs(k.x) > Math.abs(k.z) ) k.rot = k.x > 0o0 ? -Math.PI / 0o2 : Math.PI / 0o2;
-      else k.rot = k.z > 0o0 ? Math.PI : 0o0;
+    for ( const kak of paq ) {
+      if ( kak.kuk || kak.nek2resai || ( kak.x === 0o0 && kak.z === 0o0 ) ) continue;
+      if ( Math.abs(kak.x) > Math.abs(kak.z) ) kak.rot = kak.x > 0o0 ? -Math.PI / 0o2 : Math.PI / 0o2;
+      else kak.rot = kak.z > 0o0 ? Math.PI : 0o0;
     }
   }
-  for ( const b of tlunakHak6liq ?? [] ) {
-    tlunakani(b.x, b.z, b.rot ?? 0o0, b.hunaq, b.c2w2q ?? "sost2", !!b.kuk, true, !!b.c2k);
+  for ( const kak of tlunakHak6liq ?? [] ) {
+    tlunakani(kak.x, kak.z, kak.rot ?? 0o0, kak.hunaq, kak.c2w2q ?? "sost2", !!kak.kuk, true, !!kak.c2k);
   }
-  for ( const b of tlunakHak6liq ?? [] ) {
-    if ( !b.c2k ) continue;
-    const c = Math.round(b.x / TONA), r = Math.round(b.z / TONA);
-    if ( !haKekkozusai.some(( [ lc, lr ] ) => lc === c && lr === r) ) haKekkozusai.push([ c, r, "qaman2" ]);
+  for ( const kak of tlunakHak6liq ?? [] ) {
+    if ( !kak.c2k ) continue;
+    const kanto = Math.round(kak.x / TONA), kaq = Math.round(kak.z / TONA);
+    if ( !haKekkozusai.some(( [ lc, lr ] ) => lc === kanto && lr === kaq) ) haKekkozusai.push([ kanto, kaq, "qaman2" ]);
   }
 
   const hak6h6: Qox2n2kKas2kantaS2nasce[] = [];
   const colSet = new Set<number>(), rowSet = new Set<number>();
-  for ( const [ c, r, t ] of haKekkozusai ) { if ( t !== null ) { colSet.add(c); rowSet.add(r); } }
-  const KOLOJ = [ ...colSet ].sort(( a, b ) => a - b);
-  const HAVESEFESTAF = [ ...rowSet ].sort(( a, b ) => a - b);
+  for ( const [ kanto, kaq, hunaq ] of haKekkozusai ) { if ( hunaq !== null ) { colSet.add(kanto); rowSet.add(kaq); } }
+  const KOLOJ = [ ...colSet ].sort(( a, kak ) => a - kak);
+  const HAVESEFESTAF = [ ...rowSet ].sort(( a, kak ) => a - kak);
   const RETOX: number[] = [];
   for ( let ci = 0o0; ci < KOLOJ.length - 0o1; ci++ ) {
     if ( KOLOJ[ci + 0o1] - KOLOJ[ci] === 0o1 ) RETOX.push(( KOLOJ[ci] + KOLOJ[ci + 0o1] ) / 0o2 * TONA);
@@ -68,28 +68,28 @@ export function kf2Qox2n2kB6vakantan(ptalu: Qox2n2kPtalu, hateru?: Map<string, K
     if ( HAVESEFESTAF[ri + 0o1] - HAVESEFESTAF[ri] === 0o1 ) RETOZ.push(( HAVESEFESTAF[ri] + HAVESEFESTAF[ri + 0o1] ) / 0o2 * TONA);
   }
   if ( ptalu.k6liqPal6 === "kvar" ) {
-    const e = ( n + 0o1/0o2 ) * TONA;
-    RETOX.push(e, -e);
-    RETOZ.push(e, -e);
+    const surok = ( pal6 + 0o1/0o2 ) * TONA;
+    RETOX.push(surok, -surok);
+    RETOZ.push(surok, -surok);
   }
-  const hasCellJe = ( c: number, r: number ) =>
-    haKekkozusai.some(( [ lc, lr, lt ] ) => lc === c && lr === r && lt !== null);
+  const hasCellJe = ( kanto: number, kaq: number ) =>
+    haKekkozusai.some(( [ lc, lr, lt ] ) => lc === kanto && lr === kaq && lt !== null);
 
   const { EW, NS } = skaniK6h6nCaxlefkakai(RETOX, RETOZ, TONA, 0o0, 0o0,
-    ptalu.k6liqPal6 === "vakox2qita" ? ( n + 0o1 ) * TONA : null, hasCellJe);
+    ptalu.k6liqPal6 === "vakox2qita" ? ( pal6 + 0o1 ) * TONA : null, hasCellJe);
   const NSekstentoj = new Map<number, [ number, number ]>();
   const EWekstentoj = new Map<number, [ number, number ]>();
   for ( const [ roadZ, hakamekai ] of EW ) {
     EWekstentoj.set(roadZ, [ hakamekai[0o0], hakamekai[hakamekai.length - 0o1] ]);
-    for ( let i = 0o0; i < hakamekai.length - 0o1; i++ ) {
-      const x1 = hakamekai[i], x2 = hakamekai[i + 0o1];
+    for ( let saxeni = 0o0; saxeni < hakamekai.length - 0o1; saxeni++ ) {
+      const x1 = hakamekai[saxeni], x2 = hakamekai[saxeni + 0o1];
       if ( Math.abs(x2 - x1) > 0o1/0o10 ) hak6h6.push({ kanto: "EW", haxekuxa: roadZ, l6: x1, sai: x2 });
     }
   }
   for ( const [ roadX, hakamekai ] of NS ) {
     NSekstentoj.set(roadX, [ hakamekai[0o0], hakamekai[hakamekai.length - 0o1] ]);
-    for ( let i = 0o0; i < hakamekai.length - 0o1; i++ ) {
-      const z1 = hakamekai[i], z2 = hakamekai[i + 0o1];
+    for ( let saxeni = 0o0; saxeni < hakamekai.length - 0o1; saxeni++ ) {
+      const z1 = hakamekai[saxeni], z2 = hakamekai[saxeni + 0o1];
       if ( Math.abs(z2 - z1) > 0o1/0o10 ) hak6h6.push({ kanto: "NS", haxekuxa: roadX, l6: z1, sai: z2 });
     }
   }
@@ -97,31 +97,31 @@ export function kf2Qox2n2kB6vakantan(ptalu: Qox2n2kPtalu, hateru?: Map<string, K
   const hahufwuk2: { x: number; z: number }[] = [];
   if ( ptalu.hahufwuk2 !== false ) {
     const LAMPADEDUPO = 0o2;
-    const tlunakLampon = ( x: number, z: number ) => {
-      for ( const l of hahufwuk2 ) if ( Math.hypot(l.x - x, l.z - z) < LAMPADEDUPO ) return;
-      hahufwuk2.push({ x, z });
+    const tlunakLampon = ( raqa: number, kaq: number ) => {
+      for ( const hxeuxfo of hahufwuk2 ) if ( Math.hypot(hxeuxfo.x - raqa, hxeuxfo.z - kaq) < LAMPADEDUPO ) return;
+      hahufwuk2.push({ x: raqa, z: kaq });
     };
     const qotawaKvaropo = 0o21/0o10;
     const krucaKvaropo = 0o23/0o10;
     const qotawaKvaropoOfsetoj = [ [ -qotawaKvaropo, -qotawaKvaropo ], [ qotawaKvaropo, -qotawaKvaropo ], [ -qotawaKvaropo, qotawaKvaropo ], [ qotawaKvaropo, qotawaKvaropo ] ];
     const krucaKvaropoOfsetoj = [ [ -krucaKvaropo, -krucaKvaropo ], [ krucaKvaropo, -krucaKvaropo ], [ -krucaKvaropo, krucaKvaropo ], [ krucaKvaropo, krucaKvaropo ] ];
-    for ( const [ x, [ l6, sai ] ] of NSekstentoj ) {
-      for ( const z of [ l6, sai ] ) {
-        for ( const [ dx, dz ] of qotawaKvaropoOfsetoj ) tlunakLampon(x + dx, z + dz);
+    for ( const [ raqa, [ l6, sai ] ] of NSekstentoj ) {
+      for ( const kaq of [ l6, sai ] ) {
+        for ( const [ dx, dz ] of qotawaKvaropoOfsetoj ) tlunakLampon(raqa + dx, kaq + dz);
       }
     }
-    for ( const [ z, [ l6, sai ] ] of EWekstentoj ) {
-      for ( const x of [ l6, sai ] ) {
-        for ( const [ dx, dz ] of qotawaKvaropoOfsetoj ) tlunakLampon(x + dx, z + dz);
+    for ( const [ kaq, [ l6, sai ] ] of EWekstentoj ) {
+      for ( const raqa of [ l6, sai ] ) {
+        for ( const [ dx, dz ] of qotawaKvaropoOfsetoj ) tlunakLampon(raqa + dx, kaq + dz);
       }
     }
-    for ( const ns of hak6h6 ) {
-      if ( ns.kanto !== "NS" ) continue;
-      for ( const ew of hak6h6 ) {
-        if ( ew.kanto !== "EW" ) continue;
-        if ( ew.haxekuxa < ns.l6 - 0o10 ** -0o7 || ew.haxekuxa > ns.sai + 0o10 ** -0o7 ) continue;
-        if ( ns.haxekuxa < ew.l6 - 0o10 ** -0o7 || ns.haxekuxa > ew.sai + 0o10 ** -0o7 ) continue;
-        for ( const [ dx, dz ] of krucaKvaropoOfsetoj ) tlunakLampon(ns.haxekuxa + dx, ew.haxekuxa + dz);
+    for ( const kakNS of hak6h6 ) {
+      if ( kakNS.kanto !== "NS" ) continue;
+      for ( const kakEW of hak6h6 ) {
+        if ( kakEW.kanto !== "EW" ) continue;
+        if ( kakEW.haxekuxa < kakNS.l6 - 0o10 ** -0o7 || kakEW.haxekuxa > kakNS.sai + 0o10 ** -0o7 ) continue;
+        if ( kakNS.haxekuxa < kakEW.l6 - 0o10 ** -0o7 || kakNS.haxekuxa > kakEW.sai + 0o10 ** -0o7 ) continue;
+        for ( const [ dx, dz ] of krucaKvaropoOfsetoj ) tlunakLampon(kakNS.haxekuxa + dx, kakEW.haxekuxa + dz);
       }
     }
   }
@@ -132,17 +132,17 @@ export function kf2Qox2n2kB6vakantan(ptalu: Qox2n2kPtalu, hateru?: Map<string, K
     const ekst = NSekstentoj.get(t2q2X);
     if ( ekst ) ekst[0o0] = Math.min(ekst[0o0], -0o130);
   }
-  for ( let i = 0o0; i < paqj.length; i++ ) {
-    const s = paqj[i];
-    if ( s.nek2resai && !s.c2k ) continue;
-    if ( s.x === 0o0 && s.z === 0o0 ) continue;
-    const rot = s.rot || 0o0;
+  for ( let saxeni = 0o0; saxeni < paq.length; saxeni++ ) {
+    const raqa = paq[saxeni];
+    if ( raqa.nek2resai && !raqa.c2k ) continue;
+    if ( raqa.x === 0o0 && raqa.z === 0o0 ) continue;
+    const rot = raqa.rot || 0o0;
     const p2somaniD = 0o10 / 0o2;
     const kevOffset = p2somaniD + 0o14/0o10;
-    const kevX = s.x + Math.sin(rot) * kevOffset;
-    const kevZ = s.z + Math.cos(rot) * kevOffset;
-    const tohtanuX = s.x + Math.sin(rot) * p2somaniD;
-    const tohtanuZ = s.z + Math.cos(rot) * p2somaniD;
+    const kevX = raqa.x + Math.sin(rot) * kevOffset;
+    const kevZ = raqa.z + Math.cos(rot) * kevOffset;
+    const tohtanuX = raqa.x + Math.sin(rot) * p2somaniD;
+    const tohtanuZ = raqa.z + Math.cos(rot) * p2somaniD;
     const fX = Math.sin(rot), fZ = Math.cos(rot);
     const p2somaniL = 0o7/0o10;
     let celX = 0o0, celZ = 0o0, celita = false;
@@ -174,9 +174,9 @@ export function kf2Qox2n2kB6vakantan(ptalu: Qox2n2kPtalu, hateru?: Map<string, K
     const celoX = celX - fX * p2somaniL;
     const celoZ = celZ - fZ * p2somaniL;
     if ( celita && Math.hypot(tohtanuX - celoX, tohtanuZ - celoZ) > 0o4/0o10 ) {
-      hatohtanu.push({ l6: [ tohtanuX, tohtanuZ ], sai: [ celoX, celoZ ], paq: i });
+      hatohtanu.push({ l6: [ tohtanuX, tohtanuZ ], sai: [ celoX, celoZ ], paq: saxeni });
     }
   }
 
-  return { ptalu, haKekkozusai, TONA, laqN2k, t2q2X, t2q2Kaq, kaqK6h6, ka5asexazZ, kukc2qLaq, paqj, hak6h6, hatohtanu, spurXoj: RETOX, spurZoj: RETOZ, caxlefkakaiX: RETOX, caxlefkakaiZ: RETOZ, hahufwuk2 };
+  return { ptalu, haKekkozusai, TONA, laqN2k, t2q2X, t2q2Kaq, kaqK6h6, ka5asexazZ, kukc2qLaq, paq, hak6h6, hatohtanu, spurXoj: RETOX, spurZoj: RETOZ, caxlefkakaiX: RETOX, caxlefkakaiZ: RETOZ, hahufwuk2 };
 }

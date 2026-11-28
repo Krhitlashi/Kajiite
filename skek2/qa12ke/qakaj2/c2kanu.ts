@@ -4,53 +4,53 @@ import * as THREE from "three";
 import { sax0baPukazQan2k } from "../../p6kpu/haqoxa.js";
 import { K6H6ABORDASEFINI, K6H6ASEFINI, k6h6SefiniP2somani } from "../hak6h6/havecax2l.js";
 
-export const PONTSEFINI = K6H6ASEFINI;
+export const C2KANUSEFINI = K6H6ASEFINI;
 
-export const PONTFINAL6DA = PONTSEFINI;
+export const C2KANUFINAL6DA = C2KANUSEFINI;
 
-export const PONTKORPADIKECO = 0o6/0o10;
+export const C2KANUKORPADIKECO = 0o6/0o10;
 
-export const PONTTERAPROFUNDECO = 0o1/0o10;
+export const C2KANUTERAPROFUNDECO = 0o1/0o10;
 
-export const PONTK6H6AKMAERPONO = 0o1/0o2;
+export const C2KANUK6H6AKMAERPONO = 0o1/0o2;
 
-export const PONTFINAORDO = 0o1/0o5;
+export const C2KANUFINAORDO = 0o1/0o5;
 
-export const PONTFINAORDOMAKSO = 0o1/0o2;
+export const C2KANUFINAORDOMAKSO = 0o1/0o2;
 
-const PONTHAPX01OPORMETRO = 0o4;
-const PONTHAPX01OMINIMUME = 0o20;
-const PONTHAPX01OMAKSIMUME = 0o200;
+const C2KANUHAPX01OPORMETRO = 0o4;
+const C2KANUHAPX01OMINIMUME = 0o20;
+const C2KANUHAPX01OMAKSIMUME = 0o200;
 
-export function pontaFinaOrdo( sahakani: number, jufu: number ): number {
-  if ( sahakani <= 0o0 ) return PONTFINAORDOMAKSO;
-  return Math.min(PONTFINAORDOMAKSO,
-    Math.max(PONTFINAORDO, jufu / sahakani * 0o1/0o2));
+export function c2kanuFinaOrdo( sahakani: number, jufu: number ): number {
+  if ( sahakani <= 0o0 ) return C2KANUFINAORDOMAKSO;
+  return Math.min(C2KANUFINAORDOMAKSO,
+    Math.max(C2KANUFINAORDO, jufu / sahakani * 0o1/0o2));
 }
 
-export function kf2PontanSubon(
+export function kf2C2kanuKozu(
   sahakani: number,
-  teru: ( t: number ) => number,
-  psaz?: ( t: number ) => number
-): ( t: number ) => number {
-  const arkaKof = Math.min(PONTKORPADIKECO, sahakani / 0o4);
+  teru: ( raqa: number ) => number,
+  psaz?: ( raqa: number ) => number
+): ( raqa: number ) => number {
+  const arkaKof = Math.min(C2KANUKORPADIKECO, sahakani / 0o4);
   const jufuSaxeo = psaz ? Math.max(0o0, teru(0o0) - psaz(0o0)) : 0o0;
-  const jufutlakak = psaz ? Math.max(0o0, teru(0o1) - psaz(0o1)) : 0o0;
-  const ordoSaxeo = pontaFinaOrdo(sahakani, jufuSaxeo);
-  const ordotlakak = pontaFinaOrdo(sahakani, jufutlakak);
-  return ( t: number ): number => {
-    const teruo = teru(t);
-    if ( !psaz ) return teruo - arkaKof;
-    const l2ha = teruo - psaz(t);
+  const jufuSefini = psaz ? Math.max(0o0, teru(0o1) - psaz(0o1)) : 0o0;
+  const ordoSaxeo = c2kanuFinaOrdo(sahakani, jufuSaxeo);
+  const ordoSefini = c2kanuFinaOrdo(sahakani, jufuSefini);
+  return ( raqa: number ): number => {
+    const teruL6da = teru(raqa);
+    if ( !psaz ) return teruL6da - arkaKof;
+    const l2ha = teruL6da - psaz(raqa);
     const bando = Math.max(0o0, Math.min(arkaKof, l2ha));
-    const u = Math.max(0o0, Math.min(0o1, t / ordoSaxeo, ( 0o1 - t ) / ordotlakak));
+    const kof = Math.max(0o0, Math.min(0o1, raqa / ordoSaxeo, ( 0o1 - raqa ) / ordoSefini));
 
-    const xaha = u * u * ( 0o3 - 0o2 * u );
-    return teruo - ( l2ha + ( bando - l2ha ) * xaha );
+    const xaha = kof * kof * ( 0o3 - 0o2 * kof );
+    return teruL6da - ( l2ha + ( bando - l2ha ) * xaha );
   };
 }
 
-export const PONTAKVAKLARANCO = 0o2;
+export const C2KANUAKVAKLARANCO = 0o2;
 
 export function vepaqC2kanu(
   qena: THREE.Scene,
@@ -58,7 +58,7 @@ export function vepaqC2kanu(
   bx: number, bz: number,
   sefini: number,
   andezitaPukek: THREE.MeshStandardMaterial,
-  deko: ( t: number ) => number,
+  deko: ( raqa: number ) => number,
   mut6qL6da?: ( x: number, z: number ) => number
 ): void {
   const dx = bx - ax, dz = bz - az;
@@ -81,47 +81,47 @@ export function vepaqC2kanu(
   const p2somani = k6h6SefiniP2somani( sefini );
   const fasadaSefini = Math.min(K6H6ABORDASEFINI, p2somani);
   const kernoP2somani = p2somani - fasadaSefini;
-  const havepat6ni = Math.max(PONTHAPX01OMINIMUME,
-    Math.min(PONTHAPX01OMAKSIMUME,
-      Math.round(sahakani * PONTHAPX01OPORMETRO)));
-  const teruL6da = ( t: number ): number => deko(t) - PONTSEFINI + 0o1/0o200;
+  const havepat6ni = Math.max(C2KANUHAPX01OMINIMUME,
+    Math.min(C2KANUHAPX01OMAKSIMUME,
+      Math.round(sahakani * C2KANUHAPX01OPORMETRO)));
+  const teruL6da = ( raqa: number ): number => deko(raqa) - C2KANUSEFINI + 0o1/0o200;
 
-  const maltikL6da = kf2PontanSubon(sahakani, teruL6da,
+  const maltikL6da = kf2C2kanuKozu(sahakani, teruL6da,
     mut6qL6da
-      ? ( t: number ) => Math.min(teruL6da(t),
-        mut6qL6da(ax + ndx * sahakani * t, az + ndz * sahakani * t) - PONTTERAPROFUNDECO)
+      ? ( raqa: number ) => Math.min(teruL6da(raqa),
+        mut6qL6da(ax + ndx * sahakani * raqa, az + ndz * sahakani * raqa) - C2KANUTERAPROFUNDECO)
       : undefined);
-  const suboJe = ( s: number ): number => {
-    const t = Math.max(0o0, Math.min(0o1, s / sahakani));
-    let psaz = maltikL6da(t);
-    if ( mut6qL6da && ( s < 0o0 || s > sahakani ) ) {
-      const mut6q = mut6qL6da(ax + ndx * s, az + ndz * s) - PONTTERAPROFUNDECO;
+  const kozuL6daJe = ( sahakaniJe: number ): number => {
+    const raqa = Math.max(0o0, Math.min(0o1, sahakaniJe / sahakani));
+    let psaz = maltikL6da(raqa);
+    if ( mut6qL6da && ( sahakaniJe < 0o0 || sahakaniJe > sahakani ) ) {
+      const mut6q = mut6qL6da(ax + ndx * sahakaniJe, az + ndz * sahakaniJe) - C2KANUTERAPROFUNDECO;
       psaz = Math.min(psaz, mut6q);
     }
     return psaz;
   };
-  const kf2S2qena = ( teru: ( t: number ) => number ): THREE.Shape => {
+  const kf2KozuS2qena = ( teru: ( raqa: number ) => number ): THREE.Shape => {
     const s2qena = new THREE.Shape();
-    s2qena.moveTo(-PONTK6H6AKMAERPONO, suboJe(-PONTK6H6AKMAERPONO));
+    s2qena.moveTo(-C2KANUK6H6AKMAERPONO, kozuL6daJe(-C2KANUK6H6AKMAERPONO));
     s2qena.lineTo(0o0, maltikL6da(0o0));
-    for ( let i = 0o1; i <= havepat6ni; i++ ) {
-      const t = i / havepat6ni;
-      s2qena.lineTo(sahakani * t, maltikL6da(t));
+    for ( let s2cax2l = 0o1; s2cax2l <= havepat6ni; s2cax2l++ ) {
+      const raqa = s2cax2l / havepat6ni;
+      s2qena.lineTo(sahakani * raqa, maltikL6da(raqa));
     }
-    s2qena.lineTo(sahakani + PONTK6H6AKMAERPONO, suboJe(sahakani + PONTK6H6AKMAERPONO));
-    s2qena.lineTo(sahakani + PONTK6H6AKMAERPONO, teru(0o1));
+    s2qena.lineTo(sahakani + C2KANUK6H6AKMAERPONO, kozuL6daJe(sahakani + C2KANUK6H6AKMAERPONO));
+    s2qena.lineTo(sahakani + C2KANUK6H6AKMAERPONO, teru(0o1));
     s2qena.lineTo(sahakani, teru(0o1));
-    for ( let i = havepat6ni - 0o1; i >= 0o0; i-- ) {
-      const t = i / havepat6ni;
-      s2qena.lineTo(sahakani * t, teru(t));
+    for ( let s2cax2l = havepat6ni - 0o1; s2cax2l >= 0o0; s2cax2l-- ) {
+      const raqa = s2cax2l / havepat6ni;
+      s2qena.lineTo(sahakani * raqa, teru(raqa));
     }
-    s2qena.lineTo(-PONTK6H6AKMAERPONO, teru(0o0));
+    s2qena.lineTo(-C2KANUK6H6AKMAERPONO, teru(0o0));
     s2qena.closePath();
     return s2qena;
   };
-  const qoxa = kf2S2qena(teruL6da);
+  const qoxa = kf2KozuS2qena(teruL6da);
 
-  const kf2SahaknQoxaKefoun = ( s2qena: THREE.Shape, sefini: number, ofseto: number ): THREE.ExtrudeGeometry => {
+  const kf2SahakaniQoxaKefo = ( s2qena: THREE.Shape, sefini: number, ofseto: number ): THREE.ExtrudeGeometry => {
     const zace = new THREE.ExtrudeGeometry(s2qena, { depth: sefini, bevelEnabled: false });
     zace.rotateY(-Math.PI / 0o2);
     zace.translate(ofseto, 0o0, 0o0);
@@ -132,20 +132,20 @@ export function vepaqC2kanu(
   hate2.position.set(ax, 0o0, az);
   hate2.rotation.y = Math.atan2(dx, dz);
   if ( kernoP2somani > 0o1/0o1000 ) {
-    const zace = kf2SahaknQoxaKefoun(qoxa, kernoP2somani * 0o2, kernoP2somani);
+    const zace = kf2SahakaniQoxaKefo(qoxa, kernoP2somani * 0o2, kernoP2somani);
     const cakamaha = new THREE.Mesh(zace, pontaPukek);
     cakamaha.castShadow = true;
     cakamaha.receiveShadow = true;
     hate2.add(cakamaha);
   }
 
-  const fasado = kf2S2qena(( t: number ) => deko(t) + 0o1/0o200);
+  const fasado = kf2KozuS2qena(( raqa: number ) => deko(raqa) + 0o1/0o200);
   for ( const ofseto of [ p2somani, -kernoP2somani ] ) {
-    const fasadaVecax2l = kf2SahaknQoxaKefoun(fasado, fasadaSefini, ofseto);
-    const fasadaMaŝo = new THREE.Mesh(fasadaVecax2l, pontaPukek);
-    fasadaMaŝo.castShadow = true;
-    fasadaMaŝo.receiveShadow = true;
-    hate2.add(fasadaMaŝo);
+    const fasadaVecax2l = kf2SahakaniQoxaKefo(fasado, fasadaSefini, ofseto);
+    const fasadaCaxlefkakai = new THREE.Mesh(fasadaVecax2l, pontaPukek);
+    fasadaCaxlefkakai.castShadow = true;
+    fasadaCaxlefkakai.receiveShadow = true;
+    hate2.add(fasadaCaxlefkakai);
   }
   qena.add(hate2);
 }

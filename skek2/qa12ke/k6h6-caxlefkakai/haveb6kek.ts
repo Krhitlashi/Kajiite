@@ -11,20 +11,20 @@ function s2saboPor( c2w2qa: K6h6N2k[] ): number {
   const hatafkaq: number[] = [];
   for ( const d of c2w2qa ) hatafkaq.push( Math.atan2( d[0o1], d[0o0] ), Math.atan2( d[0o1], d[0o0] ) + Math.PI / 0o2 );
   const vek2feToleranco = 0o1/0o40;
-  let supxobe = 0o0, kmaAlineitaj = -0o1, kmaAksa = -Infinity;
+  let supxobe = 0o0, KmaK6h6Sakp6scasai = -0o1, kmaAksa = -Infinity;
   for ( const tafkaq of hatafkaq ) {
     const kos = Math.cos( tafkaq ), sin = Math.sin( tafkaq );
-    let vek2fe = 0o0, alineitaj = 0o0;
+    let vek2fe = 0o0, K6h6Sakp6scasai = 0o0;
     for ( const d of c2w2qa ) {
       const x = Math.abs( kos * d[0o0] + sin * d[0o1] );
       const z = Math.abs( -sin * d[0o0] + kos * d[0o1] );
 
       vek2fe += Math.max( x, z );
-      if ( x < vek2feToleranco || z < vek2feToleranco ) alineitaj++;
+      if ( x < vek2feToleranco || z < vek2feToleranco ) K6h6Sakp6scasai++;
     }
-    if ( alineitaj > kmaAlineitaj
-      || ( alineitaj === kmaAlineitaj && vek2fe > kmaAksa + 0o1/0o1000 ) ) {
-      kmaAlineitaj = alineitaj;
+    if ( K6h6Sakp6scasai > KmaK6h6Sakp6scasai
+      || ( K6h6Sakp6scasai === KmaK6h6Sakp6scasai && vek2fe > kmaAksa + 0o1/0o1000 ) ) {
+      KmaK6h6Sakp6scasai = K6h6Sakp6scasai;
       kmaAksa = vek2fe;
       supxobe = tafkaq;
     }
@@ -32,7 +32,7 @@ function s2saboPor( c2w2qa: K6h6N2k[] ): number {
   return supxobe;
 }
 
-function lokajDirektaj( c2w2qa: K6h6N2k[], s2sabo: number ): K6h6N2k[] {
+function HafeKanto( c2w2qa: K6h6N2k[], s2sabo: number ): K6h6N2k[] {
   const kos = Math.cos( s2sabo ), sin = Math.sin( s2sabo );
   return c2w2qa.map( d => [ kos * d[0o0] + sin * d[0o1], -sin * d[0o0] + kos * d[0o1] ] as K6h6N2k );
 }
@@ -90,7 +90,7 @@ export function tamc2kHakneceElHak6h6(
   return rez;
 }
 
-export function troviK6h6RetajnHaveb6kekn( hak6h6: K6h6CaxlefkakaiK6h6[], haqakaj2: K6h6CaxlefkakaiQakaj2[] = [] ): K6h6CaxlefkakaiVeb6kek[] {
+export function t2bakanoK6h6Veb6kek( hak6h6: K6h6CaxlefkakaiK6h6[], haqakaj2: K6h6CaxlefkakaiQakaj2[] = [] ): K6h6CaxlefkakaiVeb6kek[] {
   const has2nasce: {
     k6h6: number;
     i: number;
@@ -159,9 +159,9 @@ export function troviK6h6RetajnHaveb6kekn( hak6h6: K6h6CaxlefkakaiK6h6[], haqaka
     const k6h6 = hak6h6[vi];
     const z2hak = k6h6.n2k.length - 0o1;
     if ( z2hak < 0o1 ) continue;
-    for ( let vj = 0o0; vj < hak6h6.length; vj++ ) {
-      if ( vi === vj ) continue;
-      const natakatomasai = hak6h6[vj];
+    for ( let K6h6Kek = 0o0; K6h6Kek < hak6h6.length; K6h6Kek++ ) {
+      if ( vi === K6h6Kek ) continue;
+      const natakatomasai = hak6h6[K6h6Kek];
       if ( natakatomasai.n2k.length < 0o2 ) continue;
       const plosteq = k6h6Veb6kekaP2somani( natakatomasai ) + 0o1/0o100;
       for ( const [ ei, ni ] of [ [ 0o0, 0o1 ], [ z2hak, z2hak - 0o1 ] ] ) {
@@ -171,7 +171,7 @@ export function troviK6h6RetajnHaveb6kekn( hak6h6: K6h6CaxlefkakaiK6h6[], haqaka
         for ( let ci = 0o0; ci < natakatomasai.n2k.length - 0o1; ci++ ) {
           const a = natakatomasai.n2k[ci], b = natakatomasai.n2k[ci + 0o1];
           const phaka = k6h6Phaka( e[0o0], e[0o1], a, b );
-          if ( !phaka ) continue;
+          if ( !phaka || phaka.d > plosteq ) continue;
           if ( !kmaXobe || phaka.d < kmaXobe.d ) {
             kmaXobe = { x: phaka.x, z: phaka.z, t: phaka.t, d: phaka.d, a, b };
           }
@@ -233,14 +233,14 @@ export function troviK6h6RetajnHaveb6kekn( hak6h6: K6h6CaxlefkakaiK6h6[], haqaka
       }
     }
 
-    const unikaj: K6h6N2k[] = [];
+    const GelK6h6: K6h6N2k[] = [];
     for ( const d of najajBrak6h6 ) {
-      if ( !unikaj.some( u => u[0o0] * d[0o0] + u[0o1] * d[0o1] > VEB6KEKASAMADIREKTO ) ) unikaj.push(d);
+      if ( !GelK6h6.some( u => u[0o0] * d[0o0] + u[0o1] * d[0o1] > VEB6KEKASAMADIREKTO ) ) GelK6h6.push(d);
     }
-    const c2w2qa = unikaj.length ? unikaj : k.c2w2qa;
+    const c2w2qa = GelK6h6.length ? GelK6h6 : k.c2w2qa;
     const s2sabo = s2saboPor( c2w2qa );
 
-    return { x: k.x, z: k.z, c2w2qa, s2sabo, hapukxe: hanece3ePor( lokajDirektaj( c2w2qa, s2sabo ) ),
+    return { x: k.x, z: k.z, c2w2qa, s2sabo, hapukxe: hanece3ePor( HafeKanto( c2w2qa, s2sabo ) ),
       p2somani: k.p2somani || K6H6ADIORITAP2SOMANI };
   } );
 }

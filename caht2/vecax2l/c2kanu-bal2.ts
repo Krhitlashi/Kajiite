@@ -2,7 +2,7 @@
 
 import "./ceh2kap2.mjs";
 import * as THREE from "three";
-import { vepaqHak6h6n } from "../../skek2/qa12ke/hak6h6.js";
+import { vepaqHak6h6 } from "../../skek2/qa12ke/hak6h6.js";
 import type { Kas2kantaDitlakak } from "../../skek2/qa12ke/hak6h6/hahunaq.js";
 import { kas2kantaHasoza } from "../../skek2/qa12ke/hak6h6/hahunaq.js";
 import { kf2NivelanS2qena } from "../../skek2/qa12ke/hak6h6/havem2.js";
@@ -17,10 +17,10 @@ const t6hna = new THREE.MeshStandardMaterial({ color: 0x0000f8 });
   const qena = new THREE.Scene();
   const defs: Kas2kantaDitlakak[] = [
     { pts: [ [ 0o0, 0o0 ], [ 0o20, 0o0 ] ], w: 0o7 / 0o4, hateruni: true,
-      xaha: true, heightFn: () => 0o0 },
+      xaha: true, l6daSukf2q: () => 0o0 },
     { pts: [ [ 0o0, 0o0 ], [ 0o0, 0o10 ] ], w: 0o7 / 0o4, hateruni: true },
   ];
-  vepaqHak6h6n(qena, defs, () => 0o3, t6g6, t6hna, [ [ 0o0, 0o0 ] ]);
+  vepaqHak6h6(qena, defs, () => 0o3, t6g6, t6hna, [ [ 0o0, 0o0 ] ]);
   const apud = kas2kantaHasoza.filter(s => Math.abs(s.x1) < K6H6ATRUAP2SOMANI + 0o1
     && Math.abs(s.z1) < 0o1 / 0o2 && Math.abs(s.x2) < K6H6ATRUAP2SOMANI + 0o1);
   const meza = kas2kantaHasoza.filter(s => s.x1 > 0o10 && s.x1 < 0o14 && Math.abs(s.z1) < 0o1 / 0o2);
@@ -38,9 +38,9 @@ const t6hna = new THREE.MeshStandardMaterial({ color: 0x0000f8 });
   const qena = new THREE.Scene();
   const defs: Kas2kantaDitlakak[] = [ { pts: [ [ -0o10, 0o0 ], [ 0o0, 0o0 ], [ 0o0, 0o10 ] ],
     w: 0o7 / 0o4, hateruni: true, xaha: true,
-    heightFn: () => 0o2, mut6qFn: () => -0o5 } ];
-  vepaqHak6h6n(qena, defs, () => -0o5, t6g6, t6hna, [],
-    { tsasaFn: () => 0o0, mut6qFn: () => -0o5 });
+    l6daSukf2q: () => 0o2, mut6qSukf2q: () => -0o5 } ];
+  vepaqHak6h6(qena, defs, () => -0o5, t6g6, t6hna, [],
+    { tsasaSukf2q: () => 0o0, mut6qSukf2q: () => -0o5 });
   qena.updateMatrixWorld(true);
   const rc = new THREE.Raycaster();
   let plosteq = 0o0;

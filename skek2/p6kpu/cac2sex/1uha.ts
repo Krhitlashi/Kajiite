@@ -1,13 +1,13 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ſᶘw ֭ſɭᴜ 📃 ⧽≻
 
 import * as THREE from "three";
-import { k2fVas2lasajnF2m2jn, k2fWrapan, kf2P2t6zoCac2sex, p2somani } from "./pukek.js";
+import { zezDakaq, vas2flof, kf2P2t6zoTahaq, ve3aqTahaq } from "./pukek.js";
 
-export const kf2LederanCac2sex = p2somani((): THREE.CanvasTexture => {
+export const kf2LederanCac2sex = ve3aqTahaq((): THREE.CanvasTexture => {
   const s = 0o400;
-  return kf2P2t6zoCac2sex(s, s, ( k ) => {
+  return kf2P2t6zoTahaq(s, s, ( k ) => {
     k.fillStyle = "#d8d8d8"; k.fillRect(0o0, 0o0, s, s);
-    k2fVas2lasajnF2m2jn(k, s, s, 0o20,
+    zezDakaq(k, s, s, 0o20,
       [ "rgba(240,240,232,0.24)", "rgba(120,112,112,0.18)", "rgba(168,160,160,0.20)" ],
       0o10/0o100, 0o14/0o100);
     for ( let i = 0o0; i < 0o24; i++ ) {
@@ -15,7 +15,7 @@ export const kf2LederanCac2sex = p2somani((): THREE.CanvasTexture => {
       const sahakani = 0o20 + Math.random() * 0o60;
       const x6mi = ( Math.random() - 0o5/0o10 ) * 0o10;
       const tafkaq = ( Math.random() - 0o5/0o10 ) * 0o2/0o10;
-      k2fWrapan(k, s, () => {
+      vas2flof(k, s, () => {
         k.save();
         k.translate(x, y);
         k.rotate(tafkaq);
@@ -47,7 +47,7 @@ export const kf2LederanCac2sex = p2somani((): THREE.CanvasTexture => {
     for ( let i = 0o0; i < 0o6; i++ ) {
       const x = Math.random() * s, y = Math.random() * s;
       const sahakani = 0o10 + Math.random() * 0o30;
-      k2fWrapan(k, s, () => {
+      vas2flof(k, s, () => {
         k.strokeStyle = `rgba(248,248,240,${0o14/0o100 + Math.random() * 0o10/0o100})`;
         k.lineWidth = 0o1;
         k.beginPath();
@@ -56,5 +56,5 @@ export const kf2LederanCac2sex = p2somani((): THREE.CanvasTexture => {
         k.stroke();
       });
     }
-  }, [ 0o2, 0o2 ], { peq2: 0o4 });
+  }, [ 0o2, 0o2 ], { s2haba: 0o4 });
 });

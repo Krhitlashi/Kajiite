@@ -1,11 +1,11 @@
 // ≺⧼ ſ͔ɭɔ ſɟɔ j͐ʃɹʞ 📃 ⧽≻
 
 import * as THREE from "three";
-import { vepaqHak6h6n } from "../../skek2/qa12ke/hak6h6.js";
-import { vepaqIntersekcajnHapa12n, kf2Haknece, tamc2kTap2Vem2 }
+import { vepaqHak6h6 } from "../../skek2/qa12ke/hak6h6.js";
+import { vepaqIntersekcajHapa12, kf2Haknece, tamc2kTap2Vem2 }
   from "../../skek2/qa12ke/hak6h6/hapa12.js";
 import { tap2L6daDeVeb6kek } from "../../skek2/qa12ke/hak6h6/veb6kek-havem2.js";
-import { kf2K6h6L6dan } from "../../skek2/qa12ke/hak6h6/l6da.js";
+import { kf2Veb6kekK6h6L6da } from "../../skek2/qa12ke/hak6h6/l6da.js";
 import { STUPARISERO, K6H6AEKSTERAP2SOMANI }
   from "../../skek2/qa12ke/hak6h6/havecax2l.js";
 import type { Kas2kantaDitlakak } from "../../skek2/qa12ke/hak6h6/hahunaq.js";
@@ -56,15 +56,15 @@ for ( const kazo of kazoj ) {
   const defs: Kas2kantaDitlakak[] = kazo.knece.map(([ dx, dz ]) =>
     ( { pts: [ [ 0o0, 0o0 ], [ dx * kazo.sahakani, dz * kazo.sahakani ] ], w: 1.75 } as Kas2kantaDitlakak ));
   const haveb6kek: [ number, number ][] = [ [ 0o0, 0o0 ] ];
-  const k6h6L6da = kf2K6h6L6dan(kazo.mut6q, [ { x: 0o0, z: 0o0, c2w2qa: kazo.knece } ]);
+  const k6h6L6da = kf2Veb6kekK6h6L6da(kazo.mut6q, [ { x: 0o0, z: 0o0, c2w2qa: kazo.knece } ]);
   const qena = new THREE.Scene();
 
   const hac2w2q = new Map<string, [ number, number ][]>([ [ "0,0", kazo.knece ] ]);
   const hapukxe = new Map<string, [ number, number ]>([ [ "0,0", [ 0o0, 0o0 ] ] ]);
   const s2sabo = new Map<string, number>([ [ "0,0", 0o0 ] ]);
-  vepaqHak6h6n(qena, defs, k6h6L6da, t6g6, t6hna, haveb6kek,
+  vepaqHak6h6(qena, defs, k6h6L6da, t6g6, t6hna, haveb6kek,
     { tamc2kHac2w2q: hac2w2q, tamc2kHanece3e: hapukxe, tamc2kHas2sabo: s2sabo });
-  vepaqIntersekcajnHapa12n(qena, haveb6kek, k6h6L6da, t6g6, t6hna,
+  vepaqIntersekcajHapa12(qena, haveb6kek, k6h6L6da, t6g6, t6hna,
     hapukxe, s2sabo, hac2w2q);
 
   const senUv = qena.children.filter(o =>

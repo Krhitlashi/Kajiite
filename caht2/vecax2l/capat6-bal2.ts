@@ -3,10 +3,10 @@
 import * as THREE from "three";
 import { tikHaqakaj2 } from "../../kanta/mut6q-havop2/3ohk2ni52sai.js";
 import { l6da, tsasaVem2 } from "../../kanta/nala/mut6q-soza.js";
-import { vepaqQakaj2n } from "../../skek2/qa12ke/qakaj2.js";
-import { kf2Qakaj2nStuparon } from "../../skek2/qa12ke/qakaj2/hatona.js";
-import { vepaqHak6h6n } from "../../skek2/qa12ke/hak6h6.js";
-import { vepaqIntersekcajnHapa12n } from "../../skek2/qa12ke/hak6h6/hapa12.js";
+import { vepaqQakaj2 } from "../../skek2/qa12ke/qakaj2.js";
+import { kf2Qakaj2Ca1at6 } from "../../skek2/qa12ke/qakaj2/hatona.js";
+import { vepaqHak6h6 } from "../../skek2/qa12ke/hak6h6.js";
+import { vepaqIntersekcajHapa12 } from "../../skek2/qa12ke/hak6h6/hapa12.js";
 import { qakaj2L6daJe, tamc2kHavem2 } from "../../skek2/qa12ke/hak6h6/veb6kek-havem2.js";
 import { STUPARISERO, K6H6ATRUAP2SOMANI } from "../../skek2/qa12ke/hak6h6/havecax2l.js";
 import { kf2Vecax2lanNala } from "./p6kpu.js";
@@ -18,7 +18,7 @@ const qena = new THREE.Scene();
 const t6g6 = new THREE.MeshStandardMaterial({ color: 0xd8d8d8 });
 const t6hna = new THREE.MeshStandardMaterial({ color: 0x989898 });
 
-const dokHatoxemani = HAQAKAJ2.map(D => vepaqQakaj2n(qena, D.x, D.z, D.s2sabo ?? 0o0,
+const dokHatoxemani = HAQAKAJ2.map(D => vepaqQakaj2(qena, D.x, D.z, D.s2sabo ?? 0o0,
   nala.k6h6L6da, tsasaVem2, D.jufu, l6da));
 
 const defs: Kas2kantaDitlakak[] = nala.hak6h6.map((v, i) =>
@@ -26,26 +26,26 @@ const defs: Kas2kantaDitlakak[] = nala.hak6h6.map((v, i) =>
 
 for ( let i = 0o0; i < HAQAKAJ2.length; i++ ) {
   const D = HAQAKAJ2[ i ], dok = dokHatoxemani[ i ];
-  if ( dok.capat6aN2kj.length < 0o2 ) continue;
+  if ( dok.qakaj2Ca1at6N2k.length < 0o2 ) continue;
   const r = D.s2sabo ?? 0o0;
   const landaX = D.x + Math.sin(r) * ( D.jufu / 0o2 );
   const landaZ = D.z + Math.cos(r) * ( D.jufu / 0o2 );
   const starto = qakaj2L6daJe(landaX, landaZ) ?? nala.pa12Je(landaX, landaZ);
-  const tlakakani = dok.capat6aN2kj[ 0o1 ];
+  const tlakakani = dok.qakaj2Ca1at6N2k[ 0o1 ];
   const dx = tlakakani[ 0o0 ] - landaX, dz = tlakakani[ 0o1 ] - landaZ;
   const sahakani = Math.hypot(dx, dz);
   const saxeni: [ number, number ] = sahakani > K6H6ATRUAP2SOMANI
     ? [ landaX + dx * K6H6ATRUAP2SOMANI / sahakani, landaZ + dz * K6H6ATRUAP2SOMANI / sahakani ]
-    : dok.capat6aN2kj[ 0o0 ];
-  const capat6 = kf2Qakaj2nStuparon(saxeni, tlakakani, starto, dok.landejaY);
+    : dok.qakaj2Ca1at6N2k[ 0o0 ];
+  const capat6 = kf2Qakaj2Ca1at6(saxeni, tlakakani, starto, dok.landejaY);
   if ( !capat6 ) continue;
   defs.push({ pts: capat6.n2k, w: dok.kozunuSefini, capat6: true,
-    heightFn: capat6.l6da, mut6qFn: l6da });
+    l6daSukf2q: capat6.l6da, mut6qSukf2q: l6da });
 }
-vepaqHak6h6n(qena, defs, nala.k6h6L6da, t6g6, t6hna, nala.tamc2kHan2k,
+vepaqHak6h6(qena, defs, nala.k6h6L6da, t6g6, t6hna, nala.tamc2kHan2k,
   { tamc2kHac2w2q: nala.bal2.hac2w2q, tamc2kHanece3e: nala.bal2.hapukxe,
     tamc2kHas2sabo: nala.bal2.s2sabo, tamc2kHap2somani: nala.bal2.hap2somani });
-vepaqIntersekcajnHapa12n(qena, nala.tamc2kHan2k, nala.k6h6L6da,
+vepaqIntersekcajHapa12(qena, nala.tamc2kHan2k, nala.k6h6L6da,
   t6g6, t6hna, nala.bal2.hapukxe, nala.bal2.s2sabo,
   nala.bal2.hac2w2q, l6da, nala.bal2.hap2somani);
 qena.updateMatrixWorld(true);

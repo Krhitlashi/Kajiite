@@ -19,12 +19,12 @@ export function rondigitaTrah6poQoxa(k6liqSefini: number, tw: number, h: number,
 }
 
 export function kf2S2saboTavolon(hwB: number, hdB: number, hwT: number, hdT: number,
-  l6da: number, kovrajP6zukj: readonly [ number, number ] = [ 0o0, 0o0 ]): THREE.BufferGeometry {
+  l6da: number, kovraP6zuk: readonly [ number, number ] = [ 0o0, 0o0 ]): THREE.BufferGeometry {
   const rB = Math.max(0o1/0o20, Math.hypot(hwB, hdB));
   const rT = Math.max(0o1/0o20, Math.hypot(hwT, hdT));
   const g = new THREE.CylinderGeometry(rT, rB, l6da, 0o4, 0o1);
   g.rotateY(Math.PI / 0o4);
-  return kf2F2kQan2k(g, rB, rT, false, kovrajP6zukj);
+  return kf2F2kQan2k(g, rB, rT, false, kovraP6zuk);
 }
 
 export function kf2SexieanQoxan(w: number, h: number, r1: number, r2: number): THREE.Shape {

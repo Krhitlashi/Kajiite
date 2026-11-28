@@ -2,8 +2,8 @@
 
 import * as THREE from "three";
 import { l6da, tsasaVem2Tsiike } from "../../kanta/nala/mut6q-soza.js";
-import { hagek2fhagasai, mut6qWeh2En, xetoh2D } from "../../skek2/p6kpu/mut6q-haweh2.js";
-import { mut6qWeh2En as kozuaWeh2EnH2y2k } from "./h2y2k-mut6q-haweh2.js";
+import { hagek2fhagasai, mut6qWeh2, xetoh2D } from "../../skek2/p6kpu/mut6q-haweh2.js";
+import { mut6qWeh2 as kozuaWeh2EnH2y2k } from "./h2y2k-mut6q-haweh2.js";
 import { surokQoxa } from "../../skek2/p6kpu/mapqoxa.js";
 import { kxeBal2 } from "../../kanta/mut6q-havop2/bal2-s2kanta.js";
 import { tbo, knak2fecajasai } from "../../kanta/k2fe/s2cax2l.js";
@@ -43,7 +43,7 @@ function xafanitapuHaweh2(): number {
     const haga = (k2pa > 0o0 && k2pa < SX - 0o1 && i >= SX && i < N - SX)
       ? Math.hypot(hal6da[i + 0o1] - hal6da[i - 0o1], hal6da[i + SX] - hal6da[i - SX]) / (0o2 * TONA)
       : 0o0;
-    mut6qWeh2En(weh2, hal6da[i], posX[i], posZ[i], haga, tsasaVem2Tsiike);
+    mut6qWeh2(weh2, hal6da[i], posX[i], posZ[i], haga, tsasaVem2Tsiike);
     s += weh2.r;
   }
   return s;

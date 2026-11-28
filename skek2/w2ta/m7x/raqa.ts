@@ -1,39 +1,49 @@
 // ≺⧼ }ʃɔ ſ͕ɭɹȝ ꞁȷ̀ᴜ }ʃꞇ ʌ ɽ͑ʃ'ᴜ ſ͕ɭᴜ 🍽️ ⧽≻
 import * as THREE from "three";
-import { CAX2LTERU } from "../cax2loj.js";
-import { kf2Ts6f6n } from "./16f6.js";
-import { kf2Fasw2d2n } from "./fasw2d2.js";
+import { KOFATERU } from "../kofa.js";
+import { kf2Ts6f6 } from "./16f6.js";
+import { kf2Fasw2d2 } from "./fasw2d2.js";
 import { FOKS, TLAS } from "./vop2.js";
 import type { MangxajxVop2 } from "./vop2.js";
 import type { M7xEro } from "./hahunaq.js";
-export function kf2Mangxajxojn(g: THREE.Group, cx: number, cz: number, cax2loj: { x: number; z: number }[] = []): M7xEro[] {
+
+export function kf2Cageq(
+  hate: THREE.Group,
+  kantoKozonu: number,
+  ksokoKozonu: number,
+  kofa: { x: number; z: number }[] = []
+): M7xEro[] {
   const hakek: M7xEro[] = [];
-  const vop2De = ( k: string ): MangxajxVop2 => FOKS.find(x => x.key === k) || TLAS.find(x => x.key === k)!;
-  const tlunakani = ( k: string, x: number, y: number, z: number ) => {
-    const havop2 = vop2De(k);
-    const m = k.startsWith("fok") ? kf2Ts6f6n(havop2) : kf2Fasw2d2n(havop2);
-    m.position.set(x, y, z);
-    g.add(m);
-    hakek.push({ mesh: m, key: k, f: havop2, haxekuxa: new THREE.Vector3(x, y, z), dead: false });
+  const vop2De = ( ca3aq: string ): MangxajxVop2 => FOKS.find(havop2 => havop2.key === ca3aq) || TLAS.find(havop2 => havop2.key === ca3aq)!;
+  const tlunakani = ( ca3aq: string, kanto: number, l6da: number, ksoko: number ) => {
+    const havop2 = vop2De(ca3aq);
+    const cakamaha = ca3aq.startsWith("fok") ? kf2Ts6f6(havop2) : kf2Fasw2d2(havop2);
+    cakamaha.position.set(kanto, l6da, ksoko);
+    hate.add(cakamaha);
+    hakek.push({ kox2q: cakamaha, key: ca3aq, vop2: havop2, haxekuxa: new THREE.Vector3(kanto, l6da, ksoko), kob6cam2: false });
   };
-  if ( cax2loj.length > 0o0 ) {
-    const teruY = CAX2LTERU;
-    const mangxoj = [ "fok0", "tla0", "fok1", "tla1", "fok2", "tla2" ];
-    cax2loj.forEach(( t, i ) => {
-      tlunakani(mangxoj[( i * 0o2 ) % mangxoj.length], t.x - 0o1/0o10, teruY, t.z);
-      tlunakani(mangxoj[( i * 0o2 + 0o1 ) % mangxoj.length], t.x + 0o1/0o10, teruY, t.z);
+  if ( kofa.length > 0o0 ) {
+    const teruY = KOFATERU;
+    const cageqCa3aq = [ "fok0", "tla0", "fok1", "tla1", "fok2", "tla2" ];
+    kofa.forEach(( kofaSost2, kofaTsiq ) => {
+      tlunakani(cageqCa3aq[( kofaTsiq * 0o2 ) % cageqCa3aq.length], kofaSost2.x - 0o1/0o10, teruY, kofaSost2.z);
+      tlunakani(cageqCa3aq[( kofaTsiq * 0o2 + 0o1 ) % cageqCa3aq.length], kofaSost2.x + 0o1/0o10, teruY, kofaSost2.z);
     });
   } else {
-    const ham7x: { p: [ number, number, number ]; k: string }[] = [
-      { p: [ cx + 0o15/0o40, 0o104/0o100, cz - 0o25/0o10 ], k: "fok0" }, { p: [ cx + 0o11/0o10, 0o104/0o100, cz - 0o25/0o10 ], k: "fok2" },
-      { p: [ cx + 0o17/0o10, 0o104/0o100, cz - 0o25/0o10 ], k: "tla2" }, { p: [ cx + 0o35/0o10, 0o63/0o100, cz + 0o23/0o10 ], k: "fok1" }, { p: [ cx + 0o41/0o10, 0o63/0o100, cz + 0o23/0o10 ], k: "tla0" },
+    const cageqSost2: { haxekuxa: [ number, number, number ]; ca3aq: string }[] = [
+      { haxekuxa: [ kantoKozonu + 0o15/0o40, 0o104/0o100, ksokoKozonu - 0o25/0o10 ], ca3aq: "fok0" },
+      { haxekuxa: [ kantoKozonu + 0o11/0o10, 0o104/0o100, ksokoKozonu - 0o25/0o10 ], ca3aq: "fok2" },
+      { haxekuxa: [ kantoKozonu + 0o17/0o10, 0o104/0o100, ksokoKozonu - 0o25/0o10 ], ca3aq: "tla2" },
+      { haxekuxa: [ kantoKozonu + 0o35/0o10, 0o63/0o100, ksokoKozonu + 0o23/0o10 ], ca3aq: "fok1" },
+      { haxekuxa: [ kantoKozonu + 0o41/0o10, 0o63/0o100, ksokoKozonu + 0o23/0o10 ], ca3aq: "tla0" },
     ];
-    for ( const f of ham7x ) {
-      const havop2 = vop2De(f.k);
-      const m = f.k.startsWith("fok") ? kf2Ts6f6n(havop2) : kf2Fasw2d2n(havop2);
-      m.position.set(f.p[0o0], f.p[0o1], f.p[0o2]);
-      g.add(m);
-      hakek.push({ mesh: m, key: f.k, f: havop2, haxekuxa: new THREE.Vector3(f.p[0o0], f.p[0o1], f.p[0o2]), dead: false });
+    for ( const cageqHaxekuxa of cageqSost2 ) {
+      const havop2 = vop2De(cageqHaxekuxa.ca3aq);
+      const cakamaha = cageqHaxekuxa.ca3aq.startsWith("fok") ? kf2Ts6f6(havop2) : kf2Fasw2d2(havop2);
+      cakamaha.position.set(cageqHaxekuxa.haxekuxa[0o0], cageqHaxekuxa.haxekuxa[0o1], cageqHaxekuxa.haxekuxa[0o2]);
+      hate.add(cakamaha);
+      hakek.push({ kox2q: cakamaha, key: cageqHaxekuxa.ca3aq, vop2: havop2,
+        haxekuxa: new THREE.Vector3(...cageqHaxekuxa.haxekuxa), kob6cam2: false });
     }
   }
   return hakek;

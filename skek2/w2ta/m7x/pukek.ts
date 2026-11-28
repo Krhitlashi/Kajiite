@@ -2,9 +2,9 @@
 
 import * as THREE from "three";
 
-const pukekStoko = new Map<string, THREE.MeshStandardMaterial>();
-export function pukekon(ca3aq: string, kf2: () => THREE.MeshStandardMaterial): THREE.MeshStandardMaterial {
-  let m = pukekStoko.get(ca3aq);
-  if ( !m ) { m = kf2(); pukekStoko.set(ca3aq, m); }
-  return m;
+const pukekVecabok = new Map<string, THREE.MeshStandardMaterial>();
+export function qumuVecabokPukek(kef: string, kf2Pukek: () => THREE.MeshStandardMaterial): THREE.MeshStandardMaterial {
+  let pukek = pukekVecabok.get(kef);
+  if ( !pukek ) { pukek = kf2Pukek(); pukekVecabok.set(kef, pukek); }
+  return pukek;
 }

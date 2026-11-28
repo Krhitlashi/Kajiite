@@ -2,151 +2,151 @@
 import { createHash, randomBytes } from "crypto";
 
 const GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11";
-const PINGAŬZO = 0o51400;
-const MAX_MESAGXO = 0o400000;
+const C2KSTIH2 = 0o51400;
+const PUF2K61EVAHAKANI = 0o400000;
 
-function akceptaKapo(ca3aq) {
+function semaWopo(ca3aq) {
   return createHash("sha1").update(ca3aq + GUID).digest("base64");
 }
 
-function pakigiTekston(s2banani) {
+function kf2K61e(s2banani) {
   const buf = Buffer.from(s2banani, "utf8");
-  const sahakani = buf.length;
-  let teruni;
-  if ( sahakani < 0o176 ) { teruni = Buffer.alloc(0o2); teruni[0o1] = sahakani; }
-  else if ( sahakani < 0o200000 ) { teruni = Buffer.alloc(0o4); teruni[0o1] = 0o176; teruni.writeUInt16BE(sahakani, 0o2); }
-  else { teruni = Buffer.alloc(0o10); teruni[0o1] = 0o177; teruni.writeBigUInt64BE(BigInt(sahakani), 0o2); }
-  teruni[0] = 0x81;
-  return Buffer.concat([ teruni, buf ]);
+  const vahakani = buf.length;
+  let wopo;
+  if ( vahakani < 0o176 ) { wopo = Buffer.alloc(0o2); wopo[0o1] = vahakani; }
+  else if ( vahakani < 0o200000 ) { wopo = Buffer.alloc(0o4); wopo[0o1] = 0o176; wopo.writeUInt16BE(vahakani, 0o2); }
+  else { wopo = Buffer.alloc(0o10); wopo[0o1] = 0o177; wopo.writeBigUInt64BE(BigInt(vahakani), 0o2); }
+  wopo[0] = 0x81;
+  return Buffer.concat([ wopo, buf ]);
 }
 
-function sendi(so, s2banani) {
-  try { so.write(pakigiTekston(s2banani)); } catch { /* pukxeita */ }
+function bana(c2kS2qena, s2banani) {
+  try { c2kS2qena.write(kf2K61e(s2banani)); } catch {}
 }
 
-function elsxuti(klientoj, kromId, s2banani) {
-  for ( const [ id, kliento ] of klientoj ) {
-    if ( id !== kromId ) sendi(kliento.so, s2banani);
+function ksu(cak2p2, s2tonaRuva, s2banani) {
+  for ( const [ ruva, cak2p2S2tona ] of cak2p2 ) {
+    if ( ruva !== s2tonaRuva ) bana(cak2p2S2tona.c2kS2qena, s2banani);
   }
 }
 
-export function konektiCaxlefkakain(hate, opcioj = {}) {
-  const klientoj = new Map();
-  let panaaNumero = 0;
+export function c2kCaxlefkakai(hate, sukf2q = {}) {
+  const cak2p2 = new Map();
+  let cavek2fe = 0;
 
-  function kf2Idon() {
-    panaaNumero++;
-    return randomBytes(0o4).toString("hex") + "-" + panaaNumero.toString(0o10);
+  function kf2Ruva() {
+    cavek2fe++;
+    return randomBytes(0o4).toString("hex") + "-" + cavek2fe.toString(0o10);
   }
 
-  function finiajHaqan2k(m) {
-    return Number.isFinite(m.x) && Number.isFinite(m.y) && Number.isFinite(m.z)
-      && ( m.r === undefined || Number.isFinite(m.r) )
-      && ( m.m === undefined || Number.isFinite(m.m) );
+  function k2feQan2k(k61e) {
+    return Number.isFinite(k61e.x) && Number.isFinite(k61e.y) && Number.isFinite(k61e.z)
+      && ( k61e.r === undefined || Number.isFinite(k61e.r) )
+      && ( k61e.m === undefined || Number.isFinite(k61e.m) );
   }
-  function pritrakti(kliento, s2banani) {
-    let mesagxo;
-    try { mesagxo = JSON.parse(s2banani); } catch { return; }
-    if ( mesagxo && mesagxo.t === "s2k61o" && typeof mesagxo.x === "number" && finiajHaqan2k(mesagxo) ) {
-      kliento.stato = mesagxo;
-      elsxuti(klientoj, kliento.id, JSON.stringify({ t: "s2k61o", id: kliento.id, ...mesagxo }));
+  function vekoh6(cak2p2S2tona, s2banani) {
+    let k61e;
+    try { k61e = JSON.parse(s2banani); } catch { return; }
+    if ( k61e && k61e.t === "s2k61o" && typeof k61e.x === "number" && k2feQan2k(k61e) ) {
+      cak2p2S2tona.luj2 = k61e;
+      ksu(cak2p2, cak2p2S2tona.ruva, JSON.stringify({ t: "s2k61o", id: cak2p2S2tona.ruva, ...k61e }));
     }
   }
 
-  function malpakigi(bufro, kliento) {
-    let rest = bufro;
-    while ( rest.length >= 0o2 ) {
-      const xaqadi = rest[0];
-      const fina = ( xaqadi & 0x80 ) !== 0;
-      const opkodo = xaqadi & 0x0f;
-      const dua = rest[1];
-      const maskita = ( dua & 0x80 ) !== 0;
-      let sahakani = dua & 0x7f;
-      let i = 0o2;
-      if ( sahakani === 0o176 ) { if ( rest.length < i + 0o2 ) break; sahakani = rest.readUInt16BE(i); i += 0o2; }
-      else if ( sahakani === 0o177 ) {
-        if ( rest.length < i + 0o10 ) break;
-        const l = rest.readBigUInt64BE(i); i += 0o10;
-        if ( l > BigInt(MAX_MESAGXO) ) { kliento.so.destroy(); return Buffer.alloc(0); }
-        sahakani = Number(l);
+  function vefalK61e(k61eS2qena, cak2p2S2tona) {
+    let kufu = k61eS2qena;
+    while ( kufu.length >= 0o2 ) {
+      const xaqadi = kufu[0];
+      const p2sa = ( xaqadi & 0x80 ) !== 0;
+      const kantaK2fe = xaqadi & 0x0f;
+      const n2k2 = kufu[1];
+      const kobeK61e = ( n2k2 & 0x80 ) !== 0;
+      let vahakani = n2k2 & 0x7f;
+      let n2k = 0o2;
+      if ( vahakani === 0o176 ) { if ( kufu.length < n2k + 0o2 ) break; vahakani = kufu.readUInt16BE(n2k); n2k += 0o2; }
+      else if ( vahakani === 0o177 ) {
+        if ( kufu.length < n2k + 0o10 ) break;
+        const vahakaniS2qena = kufu.readBigUInt64BE(n2k); n2k += 0o10;
+        if ( vahakaniS2qena > BigInt(PUF2K61EVAHAKANI) ) { cak2p2S2tona.c2kS2qena.destroy(); return Buffer.alloc(0); }
+        vahakani = Number(vahakaniS2qena);
       }
-      if ( opkodo === 0x0 || opkodo === 0x1 ) {
-        const amasigita = kliento.hakek ? kliento.hakek.reduce(( n, p ) => n + p.length, 0) : 0;
-        if ( amasigita + sahakani > MAX_MESAGXO ) { kliento.so.destroy(); return Buffer.alloc(0); }
+      if ( kantaK2fe === 0x0 || kantaK2fe === 0x1 ) {
+        const l2haVahakani = cak2p2S2tona.hakek ? cak2p2S2tona.hakek.reduce(( vahakaniS2tona, s2tonaK61e ) => vahakaniS2tona + s2tonaK61e.length, 0) : 0;
+        if ( l2haVahakani + vahakani > PUF2K61EVAHAKANI ) { cak2p2S2tona.c2kS2qena.destroy(); return Buffer.alloc(0); }
       }
       let k6liqani = null;
-      if ( maskita ) {
-        if ( rest.length < i + 0o4 ) break;
-        k6liqani = rest.subarray(i, i + 0o4); i += 0o4;
+      if ( kobeK61e ) {
+        if ( kufu.length < n2k + 0o4 ) break;
+        k6liqani = kufu.subarray(n2k, n2k + 0o4); n2k += 0o4;
       }
-      if ( rest.length < i + sahakani ) break;
-      let dat = rest.subarray(i, i + sahakani);
-      i += sahakani;
-      rest = rest.subarray(i);
+      if ( kufu.length < n2k + vahakani ) break;
+      let k61e = kufu.subarray(n2k, n2k + vahakani);
+      n2k += vahakani;
+      kufu = kufu.subarray(n2k);
       if ( k6liqani ) {
-        dat = Buffer.from(dat);
-        for ( let j = 0; j < dat.length; j++ ) dat[j] ^= k6liqani[j % 0o4];
+        k61e = Buffer.from(k61e);
+        for ( let n2k2 = 0; n2k2 < k61e.length; n2k2++ ) k61e[n2k2] ^= k6liqani[n2k2 % 0o4];
       }
-      if ( opkodo === 0x1 || opkodo === 0x0 ) {
-        if ( opkodo === 0x1 ) kliento.hakek = [];
-        kliento.hakek.push(dat.toString("utf8"));
-        if ( fina ) {
-          const s2banani = kliento.hakek.join("");
-          kliento.hakek = [];
-          pritrakti(kliento, s2banani);
+      if ( kantaK2fe === 0x1 || kantaK2fe === 0x0 ) {
+        if ( kantaK2fe === 0x1 ) cak2p2S2tona.hakek = [];
+        cak2p2S2tona.hakek.push(k61e.toString("utf8"));
+        if ( p2sa ) {
+          const s2banani = cak2p2S2tona.hakek.join("");
+          cak2p2S2tona.hakek = [];
+          vekoh6(cak2p2S2tona, s2banani);
         }
-      } else if ( opkodo === 0x8 ) {
-        try { kliento.so.write(Buffer.from([ 0x88, 0x00 ])); } catch { /* pukxeita */ }
-        kliento.so.end();
-        klientoj.delete(kliento.id);
-        elsxuti(klientoj, kliento.id, JSON.stringify({ t: "foriris", id: kliento.id }));
-        if ( opcioj.jeForiro ) opcioj.jeForiro(kliento.id, klientoj.size);
-        return rest;
-      } else if ( opkodo === 0x9 ) {
-        const pong = Buffer.alloc(dat.length + 0o2);
-        pong[0] = 0x8a; pong[1] = dat.length;
-        dat.copy(pong, 0o2);
-        kliento.so.write(pong);
+      } else if ( kantaK2fe === 0x8 ) {
+        try { cak2p2S2tona.c2kS2qena.write(Buffer.from([ 0x88, 0x00 ])); } catch {}
+        cak2p2S2tona.c2kS2qena.end();
+        cak2p2.delete(cak2p2S2tona.ruva);
+        ksu(cak2p2, cak2p2S2tona.ruva, JSON.stringify({ t: "sunta", id: cak2p2S2tona.ruva }));
+        if ( sukf2q.sunta ) sukf2q.sunta(cak2p2S2tona.ruva, cak2p2.size);
+        return kufu;
+      } else if ( kantaK2fe === 0x9 ) {
+        const k61eVem2 = Buffer.alloc(k61e.length + 0o2);
+        k61eVem2[0] = 0x8a; k61eVem2[1] = k61e.length;
+        k61e.copy(k61eVem2, 0o2);
+        cak2p2S2tona.c2kS2qena.write(k61eVem2);
       }
     }
-    return rest;
+    return kufu;
   }
 
-  hate.on("upgrade", ( peto, so ) => {
-    const ca3aq = peto.headers["sec-websocket-key"];
-    const k6h6 = ( peto.url || "" ).split("?")[0];
-    if ( !ca3aq || k6h6 !== "/caxlefkakai" ) { so.destroy(); return; }
-    so.write(
+  hate.on("upgrade", ( vetace, c2kS2qena ) => {
+    const ca3aq = vetace.headers["sec-websocket-key"];
+    const k6h6 = ( vetace.url || "" ).split("?")[0];
+    if ( !ca3aq || k6h6 !== "/caxlefkakai" ) { c2kS2qena.destroy(); return; }
+    c2kS2qena.write(
       "HTTP/1.1 101 Switching Protocols\r\n" +
       "Upgrade: websocket\r\n" +
       "Connection: Upgrade\r\n" +
-      "Sec-WebSocket-Accept: " + akceptaKapo(ca3aq) + "\r\n\r\n"
-);
-    const id = kf2Idon();
-    const kliento = { so, id, stato: null, hakek: [], bufro: Buffer.alloc(0) };
-    klientoj.set(id, kliento);
-    sendi(so, JSON.stringify({ t: "saluton", id }));
-    elsxuti(klientoj, id, JSON.stringify({ t: "aliĝis", id }));
-    if ( opcioj.jeAliĝo ) opcioj.jeAliĝo(id, klientoj.size);
+      "Sec-WebSocket-Accept: " + semaWopo(ca3aq) + "\r\n\r\n"
+    );
+    const ruva = kf2Ruva();
+    const cak2p2S2tona = { c2kS2qena, ruva, luj2: null, hakek: [], k61eS2qena: Buffer.alloc(0) };
+    cak2p2.set(ruva, cak2p2S2tona);
+    bana(c2kS2qena, JSON.stringify({ t: "ce3e", id: ruva }));
+    ksu(cak2p2, ruva, JSON.stringify({ t: "veb6kek", id: ruva }));
+    if ( sukf2q.veb6kek ) sukf2q.veb6kek(ruva, cak2p2.size);
 
-    so.on("data", ( d ) => {
-      kliento.bufro = Buffer.concat([ kliento.bufro, d ]);
-      kliento.bufro = malpakigi(kliento.bufro, kliento);
+    c2kS2qena.on("data", ( k61e ) => {
+      cak2p2S2tona.k61eS2qena = Buffer.concat([ cak2p2S2tona.k61eS2qena, k61e ]);
+      cak2p2S2tona.k61eS2qena = vefalK61e(cak2p2S2tona.k61eS2qena, cak2p2S2tona);
     });
-    so.on("close", () => {
-      if ( !klientoj.has(id) ) return;
-      klientoj.delete(id);
-      elsxuti(klientoj, id, JSON.stringify({ t: "foriris", id }));
-      if ( opcioj.jeForiro ) opcioj.jeForiro(id, klientoj.size);
+    c2kS2qena.on("close", () => {
+      if ( !cak2p2.has(ruva) ) return;
+      cak2p2.delete(ruva);
+      ksu(cak2p2, ruva, JSON.stringify({ t: "sunta", id: ruva }));
+      if ( sukf2q.sunta ) sukf2q.sunta(ruva, cak2p2.size);
     });
-    so.on("error", () => { try { so.destroy(); } catch { /* pukxeita */ } });
+    c2kS2qena.on("error", () => { try { c2kS2qena.destroy(); } catch {} });
   });
 
   // ⟨ ſɟᴜ ſ̀ȷɔƽ ʌ ſɟᴜ ſ͕ɭɹȝ 📃 ⟩
-  const koro = setInterval(() => {
-    for ( const kliento of klientoj.values() ) {
-      try { kliento.so.write(Buffer.from([ 0x89, 0x00 ])); } catch { kliento.so.destroy(); }
+  const c2kS2tas = setInterval(() => {
+    for ( const cak2p2S2tona of cak2p2.values() ) {
+      try { cak2p2S2tona.c2kS2qena.write(Buffer.from([ 0x89, 0x00 ])); } catch { cak2p2S2tona.c2kS2qena.destroy(); }
     }
-  }, PINGAŬZO);
-  if ( koro.unref ) koro.unref();
+  }, C2KSTIH2);
+  if ( c2kS2tas.unref ) c2kS2tas.unref();
 }

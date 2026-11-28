@@ -7,7 +7,7 @@ import { k2reiVacepu } from "./nesakf6ni.js";
 import { kf2S2k61o } from "./vula.js";
 import type { S2k61o } from "./vula.js";
 
-export function kf2Ksakap2san( ksaka: string ): HTMLParagraphElement {
+export function kf2Ksakap2sa( ksaka: string ): HTMLParagraphElement {
   const hate2 = document.createElement("p");
   hate2.className = "ksakap2sa aih";
   hate2.textContent = skakef(ksaka);
@@ -27,14 +27,14 @@ export function kf2PanelThala(enhavo: HTMLElement[], klako?: () => void, sukf2qi
   return card;
 }
 
-export function kf2Nomlinion(ksakaNom: string): HTMLParagraphElement {
+export function kf2KsakaSak(ksakaNom: string): HTMLParagraphElement {
   const ksakaP = document.createElement("p");
   ksakaP.className = "vn";
   ksakaP.textContent = ksakaNom;
   return ksakaP;
 }
 
-function kf2Peceton(weh2: string, ksaka: string): HTMLSpanElement {
+function kf2S2tas(weh2: string, ksaka: string): HTMLSpanElement {
   const kek = document.createElement("span");
   kek.className = "kek";
   kek.style.background = weh2;
@@ -42,7 +42,7 @@ function kf2Peceton(weh2: string, ksaka: string): HTMLSpanElement {
   return kek;
 }
 
-function kf2Gustlinion(flavorCatlaq: string): HTMLParagraphElement {
+function kf2Lac2Sak(flavorCatlaq: string): HTMLParagraphElement {
   const gusto = document.createElement("p");
   gusto.className = "gusto";
   const flavor = skakef(flavorCatlaq);
@@ -51,10 +51,10 @@ function kf2Gustlinion(flavorCatlaq: string): HTMLParagraphElement {
 }
 
 export function m7xCatlaq(ksaka: string): string {
-  return "manĝ" + ksaka.charAt(0o0).toUpperCase() + ksaka.slice(0o1);
+  return "m7x" + ksaka.charAt(0o0).toUpperCase() + ksaka.slice(0o1);
 }
 
-export function tsiinanusabosaiCax2lEn( kfeni: HTMLElement, cax2l: string ): void {
+export function catsaraCax2l( kfeni: HTMLElement, cax2l: string ): void {
   kfeni.querySelectorAll("button[data-cax2l]").forEach(b => {
     b.setAttribute("aria-pressed", String(( b as HTMLElement ).dataset.cax2l === cax2l));
   });
@@ -67,9 +67,9 @@ export function tsiinanusabosaiCax2lEn( kfeni: HTMLElement, cax2l: string ): voi
 export function ligiHavula( kfeni: HTMLElement, saxeaCax2l: string ): void {
   kfeni.querySelectorAll("button[data-cax2l]").forEach(b => {
     const cax2l = ( b as HTMLElement ).dataset.cax2l || saxeaCax2l;
-    b.addEventListener("click", () => tsiinanusabosaiCax2lEn(kfeni, cax2l));
+    b.addEventListener("click", () => catsaraCax2l(kfeni, cax2l));
   });
-  tsiinanusabosaiCax2lEn(kfeni, saxeaCax2l);
+  catsaraCax2l(kfeni, saxeaCax2l);
 }
 
 export interface SpeciaVop2 {
@@ -78,7 +78,7 @@ export interface SpeciaVop2 {
   hate2: "paga" | "xa3e";
   col: string;
 }
-const SPECIOJ: SpeciaVop2[] = [
+const HAPUDAL: SpeciaVop2[] = [
   { key: "pudalLiixkupukai", flavorKey: "pudalPriskriboLiixkupukai", hate2: "paga", col: "#e8d8e080" },
   { key: "pudalLiixcaxlefai", flavorKey: "pudalPriskriboLiixcaxlefai", hate2: "paga", col: "#d8e8f080" },
   { key: "pudalPleŭrobrakia", flavorKey: "pudalPriskriboPleŭrobrakia", hate2: "paga", col: "#d8f0e880" },
@@ -98,139 +98,139 @@ const SPECIOJ: SpeciaVop2[] = [
   { key: "pudalCakeo", flavorKey: "pudalPriskriboCakeo", hate2: "xa3e", col: "#68885880" },
 ];
 
-export function vetem2iVepaqCatsaraEn(
-  konstruaCatsara: HTMLElement, vepaqPudalj: VepaqSpec[],
+export function kf2Paqſsara(
+  paqſsara: HTMLElement, vepaqPudal: VepaqSpec[],
   enfokusigi: ( spec: VepaqSpec, bt: VepaqHunaq ) => void,
 ): void {
-  konstruaCatsara.innerHTML = "";
-  for ( const spec of vepaqPudalj ) {
+  paqſsara.innerHTML = "";
+  for ( const spec of vepaqPudal ) {
     const bt = TIPARO[spec.type] || TIPARO.kap2;
     const card = kf2PanelThala([
-      kf2Peceton(bt.chip, skakef(bt.labelKey)),
-      kf2Nomlinion(paqKsaka(spec.name, spec.type)),
+      kf2S2tas(bt.chip, skakef(bt.labelKey)),
+      kf2KsakaSak(paqKsaka(spec.name, spec.type)),
     ], () => enfokusigi(spec, bt));
-    konstruaCatsara.appendChild(card);
+    paqſsara.appendChild(card);
   }
 }
 
-export function vetem2iMangxaCatsaraEn(
-  mangxaCatsara: HTMLElement, laqaziThala?: ( nomCatlaq: string ) => void,
+export function kf2M7xſsara(
+  m7xſsara: HTMLElement, laqaziThala?: ( nomCatlaq: string ) => void,
 ): void {
-  mangxaCatsara.innerHTML = "";
+  m7xſsara.innerHTML = "";
   for ( const f of [ ...FOKS, ...TLAS ] ) {
     const nomCatlaq = m7xCatlaq(f.key);
     const card = kf2PanelThala([
-      kf2Nomlinion(skakef(nomCatlaq)),
-      kf2Gustlinion(nomCatlaq + "Gusto"),
+      kf2KsakaSak(skakef(nomCatlaq)),
+      kf2Lac2Sak(nomCatlaq + "Gusto"),
     ], laqaziThala ? () => laqaziThala(nomCatlaq) : undefined);
-    mangxaCatsara.appendChild(card);
+    m7xſsara.appendChild(card);
   }
 }
 
-export function vetem2iSpeciaCatsaraEn(
-  speciaCatsara: HTMLElement, laqaziThala?: ( spec: SpeciaVop2 ) => void,
+export function kf2Pudalſsara(
+  pudalſsara: HTMLElement, laqaziThala?: ( spec: SpeciaVop2 ) => void,
 ): void {
-  speciaCatsara.innerHTML = "";
-  for ( const spec of SPECIOJ ) {
+  pudalſsara.innerHTML = "";
+  for ( const spec of HAPUDAL ) {
     const card = kf2PanelThala([
-      kf2Peceton(spec.col, skakef(spec.hate2 === "paga" ? "hatePaga" : "hatePlanto")),
-      kf2Nomlinion(skakef(spec.key)),
-      kf2Gustlinion(spec.flavorKey),
+      kf2S2tas(spec.col, skakef(spec.hate2 === "paga" ? "hatePaga" : "hatePlanto")),
+      kf2KsakaSak(skakef(spec.key)),
+      kf2Lac2Sak(spec.flavorKey),
     ], laqaziThala ? () => laqaziThala(spec) : undefined);
-    speciaCatsara.appendChild(card);
+    pudalſsara.appendChild(card);
   }
 }
 
-export const KONSTRUTIPOJ = [ "kap2", "geqqa", "kasafeo", "ka5asexazxipo", "turo", "qaman2", ];
+export const HAPAQHAXE = [ "kap2", "geqqa", "kasafeo", "ka5asexazxipo", "turo", "qaman2", ];
 
-export function vetem2iVepaqTipCatsaraEn( ca1ara: HTMLElement ): void {
+export function kf2PaqHaxeſsara( ca1ara: HTMLElement ): void {
   ca1ara.innerHTML = "";
-  for ( const hunaq of KONSTRUTIPOJ ) {
+  for ( const hunaq of HAPAQHAXE ) {
     const bt = TIPARO[hunaq];
     if ( !bt ) continue;
     ca1ara.appendChild(kf2PanelThala([
-      kf2Peceton(bt.chip, skakef(bt.labelKey)),
-      kf2Gustlinion(bt.flavorKey),
+      kf2S2tas(bt.chip, skakef(bt.labelKey)),
+      kf2Lac2Sak(bt.flavorKey),
     ]));
   }
 }
 
-export interface PanelajHasukf2qani {
-  informCatsiina: HTMLElement;
-  informo: HTMLElement;
-  konstruaCatsara: HTMLElement;
-  mangxaCatsara: HTMLElement;
-  speciaCatsara: HTMLElement;
+export interface VulaZegeniHasukf2qani {
+  vop212nanu: HTMLElement;
+  vop2: HTMLElement;
+  paqſsara: HTMLElement;
+  m7xſsara: HTMLElement;
+  pudalſsara: HTMLElement;
   thalaKfe: HTMLElement;
   thalaKsaka: HTMLElement;
   thalaChip: HTMLElement;
   thalaHavop2kekai: HTMLElement;
   thalaFlavor: HTMLElement;
   thalaEniri: HTMLElement;
-  vepaqPudalj: VepaqSpec[];
+  vepaqPudal: VepaqSpec[];
   vefalSupknu: () => "h2se" | "kata" | "c2h2";
-  tsiinanusabosaiSupknu: () => void;
+  tlak2Supknu: () => void;
   hakama: { enabled: boolean; target: { set( x: number, y: number, z: number ): void }; update(): void };
   catahaq: { position: { set( x: number, y: number, z: number ): void } };
-  tlak2Retikulon: () => void;
-  skribiSukf2qitan: ( spec: VepaqSpec | null ) => void;
-  eniriPaqn: ( spec: VepaqSpec ) => void;
+  tlak2Qox2n2k: () => void;
+  ve3aqFal1iq: ( spec: VepaqSpec | null ) => void;
+  ku3aPaq: ( spec: VepaqSpec ) => void;
 }
 
-export interface Paneeloj {
-  pukxeiInformon(): void;
+export interface VulaZegeni {
+  kobeVop2(): void;
   laqaziThala( spec: VepaqSpec, bt: VepaqHunaq ): void;
   kobesaiThala(): void;
 }
 
-export function kf2Paneelojn( hasukf2qani: PanelajHasukf2qani ): Paneeloj {
+export function kf2VulaZegeni( hasukf2qani: VulaZegeniHasukf2qani ): VulaZegeni {
   const {
-    informCatsiina, informo, konstruaCatsara, mangxaCatsara, speciaCatsara,
+    vop212nanu, vop2, paqſsara, m7xſsara, pudalſsara,
     thalaKfe, thalaKsaka, thalaChip, thalaHavop2kekai, thalaFlavor, thalaEniri,
-    vepaqPudalj, vefalSupknu, tsiinanusabosaiSupknu, hakama, catahaq,
-    tlak2Retikulon, skribiSukf2qitan, eniriPaqn,
+    vepaqPudal, vefalSupknu, tlak2Supknu, hakama, catahaq,
+    tlak2Qox2n2k, ve3aqFal1iq, ku3aPaq,
   } = hasukf2qani;
 
-  const informoS2k61o: S2k61o = kf2S2k61o("informo", vetem2iInformon, tlak2InformCatsiina);
+  const vop2S2k61o: S2k61o = kf2S2k61o("vop2", tlak2Vop2, tlak2Vop212nanu);
 
-  function tlak2InformCatsiina() {
-    informCatsiina.setAttribute("aria-pressed", String(informoS2k61o.tsekeH6w6ita()));
+  function tlak2Vop212nanu() {
+    vop212nanu.setAttribute("aria-pressed", String(vop2S2k61o.tsekeH6w6ita()));
   }
-  function tsiinanusabosaiInformon() {
-    if ( informoS2k61o.tsekeH6w6ita() ) { informoS2k61o.kobe(); return; }
-    informoS2k61o.h6w6i();
+  function tsiinanusabosaiVop2() {
+    if ( vop2S2k61o.tsekeH6w6ita() ) { vop2S2k61o.kobe(); return; }
+    vop2S2k61o.h6w6i();
   }
-  function pukxeiInformon() {
-    informoS2k61o.kobe();
+  function kobeVop2() {
+    vop2S2k61o.kobe();
   }
-  informCatsiina.addEventListener("click", tsiinanusabosaiInformon);
+  vop212nanu.addEventListener("click", tsiinanusabosaiVop2);
 
-  ligiHavula(informo, "konstruajxoj");
-  window.addEventListener("lingvovasaka", () => {
-    if ( informo.classList.contains("laqazi") ) vetem2iInformon();
+  ligiHavula(vop2, "paq");
+  window.addEventListener("gaweVasaka", () => {
+    if ( vop2.classList.contains("laqazi") ) tlak2Vop2();
   });
 
-  function vetem2iVepaqCatsara() {
-    vetem2iVepaqCatsaraEn(konstruaCatsara, vepaqPudalj, enfokusigiPaqn);
+  function tlak2Paqſsara() {
+    kf2Paqſsara(paqſsara, vepaqPudal, enfokusigiPaqn);
   }
 
-  function vetem2iMangxaCatsara() {
-    vetem2iMangxaCatsaraEn(mangxaCatsara, laqaziManĝanThala);
+  function tlak2M7xſsara() {
+    kf2M7xſsara(m7xſsara, laqaziM7xThala);
   }
 
-  function vetem2iSpeciaCatsara() {
-    vetem2iSpeciaCatsaraEn(speciaCatsara, laqaziSpecianThala);
+  function tlak2Pudalſsara() {
+    kf2Pudalſsara(pudalſsara, laqaziSpecianThala);
   }
 
-  function vetem2iInformon() {
-    vetem2iVepaqCatsara();
-    vetem2iMangxaCatsara();
-    vetem2iSpeciaCatsara();
+  function tlak2Vop2() {
+    tlak2Paqſsara();
+    tlak2M7xſsara();
+    tlak2Pudalſsara();
     k2reiVacepu();
   }
 
   function laqaziNeEnireblanThala(ksaka: string, chipo: string, weh2: string, flavorCatlaq: string) {
-    skribiSukf2qitan(null);
+    ve3aqFal1iq(null);
     thalaKsaka.textContent = ksaka;
     thalaChip.textContent = chipo;
     thalaChip.style.background = weh2;
@@ -241,8 +241,8 @@ export function kf2Paneelojn( hasukf2qani: PanelajHasukf2qani ): Paneeloj {
     thalaKfe.classList.add("laqazi");
     k2reiVacepu();
   }
-  function laqaziManĝanThala(nomCatlaq: string) {
-    laqaziNeEnireblanThala(skakef(nomCatlaq), skakef("cax2lMangxajxoj"), "#78c8a880", nomCatlaq + "Gusto");
+  function laqaziM7xThala(nomCatlaq: string) {
+    laqaziNeEnireblanThala(skakef(nomCatlaq), skakef("m7x"), "#78c8a880", nomCatlaq + "Gusto");
   }
   function laqaziSpecianThala(spec: SpeciaVop2) {
     laqaziNeEnireblanThala(
@@ -254,21 +254,21 @@ export function kf2Paneelojn( hasukf2qani: PanelajHasukf2qani ): Paneeloj {
   }
 
   function enfokusigiPaqn(spec: VepaqSpec, bt: VepaqHunaq) {
-    informoS2k61o.kobe();
+    vop2S2k61o.kobe();
     const supknu = vefalSupknu();
     if ( supknu === "c2h2" ) return;
-    if ( supknu === "kata" ) tsiinanusabosaiSupknu();
+    if ( supknu === "kata" ) tlak2Supknu();
     hakama.enabled = true;
     const h0 = spec.h0 || 0o0;
     hakama.target.set(spec.x, h0 + 0o14, spec.z);
     catahaq.position.set(spec.x, h0 + 0o20, spec.z + 0o14);
     hakama.update();
     laqaziThala(spec, bt);
-    tlak2Retikulon();
+    tlak2Qox2n2k();
   }
 
   function laqaziThala(spec: VepaqSpec, bt: VepaqHunaq) {
-    skribiSukf2qitan(spec);
+    ve3aqFal1iq(spec);
     thalaEniri.style.display = "";
     thalaKsaka.textContent = paqKsaka(spec.name, spec.type);
     const btLabelo = skakef(bt.labelKey);
@@ -277,13 +277,13 @@ export function kf2Paneelojn( hasukf2qani: PanelajHasukf2qani ): Paneeloj {
     thalaHavop2kekai.innerHTML = `<b>${skakef("thalaHavem2")}</b> ${spec.havem2} · <b>${skakef("thalaDiamanto")}</b> ${spec.sube ? skakef("thalaJes") + " (" + spec.sube + ")" : skakef("thalaNe")}<br><b>${skakef("thalaVepaqHunaq")}</b> ${btLabelo} · <b>${skakef("thalaXekuxa")}</b> X${Math.round(spec.x)} Z${Math.round(spec.z)}`;
     thalaFlavor.textContent = skakef(bt.flavorKey);
     thalaKfe.classList.add("laqazi");
-    thalaEniri.onclick = () => eniriPaqn(spec);
+    thalaEniri.onclick = () => ku3aPaq(spec);
     k2reiVacepu();
   }
   function kobesaiThala() {
-    skribiSukf2qitan(null);
+    ve3aqFal1iq(null);
     thalaKfe.classList.remove("laqazi");
   }
 
-  return { pukxeiInformon, laqaziThala, kobesaiThala };
+  return { kobeVop2, laqaziThala, kobesaiThala };
 }

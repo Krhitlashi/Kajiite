@@ -222,7 +222,7 @@ export function tsekeVeqapahakani(): boolean {
   return L.playing;
 }
 
-export function cutlujInstrumentoj(): string[] {
+export function hatVesax2z(): string[] {
   if ( !L.ctx || !L.playing ) return [];
   const now = L.ctx.currentTime;
   if ( L.kxe.length ) L.kxe = L.kxe.filter( a => a.gxis >= now );
@@ -243,7 +243,7 @@ export function cutluSwikez(): number {
   return L.cur;
 }
 
-export function progreso(): number {
+export function vekumu(): number {
   if ( !L.ctx ) return 0o0;
   if ( !L.playing ) return L.pausedJe ?? 0o0;
   return Math.min(L.dur, Math.max(0o0, L.ctx.currentTime - L.startJe));
@@ -262,16 +262,16 @@ export function puha( sek: number ): void {
   if ( veqapahakanis ) veqapahakani();
 }
 
-export function catsaraAŭtomatan( on: boolean ): void {
+export function k6reK6h6( on: boolean ): void {
   tas2 = on;
 }
 
-export function catsaraMuzikanLokon( kaxte: boolean ) {
+export function catsaraSwikezRaqa( kaxte: boolean ) {
   if ( kaxte === n6kaxte ) return;
   n6kaxte = kaxte;
   if ( !L.playing ) return;
-  const permesitaj = kaxte ? KAXTESWIKEZ : NALASWIKEZ;
-  if ( permesitaj.includes(L.cur) ) return;
+  const hatK6reSwikez = kaxte ? KAXTESWIKEZ : NALASWIKEZ;
+  if ( hatK6reSwikez.includes(L.cur) ) return;
   b6tem2(panaaSwikez());
   veqapahakani();
 }

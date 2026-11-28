@@ -11,7 +11,7 @@ const FLAMAE2 = new THREE.Euler();
 const FLAMAS = new THREE.Vector3();
 const FLAMATMP = new THREE.Vector3();
 
-export function animaciiFlammojn(kanta: HxeuxfaKanta, stih2: number): void {
+export function tahalaqazHxeuxfa(kanta: HxeuxfaKanta, stih2: number): void {
 
   kanta.k6xafRaqa.forEach(( raqa, kek ) => {
     const xafanitapu = kanta.xafanitapu[kek];

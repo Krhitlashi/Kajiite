@@ -2,34 +2,34 @@
 
 import { ligiHavula } from "./mak2zaf.js";
 import {
-  vetem2iMangxaCatsaraEn, vetem2iSpeciaCatsaraEn, vetem2iVepaqTipCatsaraEn,
+  kf2Paqſsara, kf2M7xſsara, kf2Pudalſsara, kf2PaqHaxeſsara,
 } from "./mak2zaf.js";
-import { kf2SoqteHakaman } from "./qa3aq.js";
+import { kf2SoqteHakama } from "./qa3aq.js";
 import { kf2S2k61o } from "./vula.js";
 import { k2reiVacepu } from "./nesakf6ni.js";
 
-const ca12naVop2 = document.getElementById("butInformoj")!;
+const vop2vula12nanu = document.getElementById("vop2vula12nanu")!;
 const ca12naSoqte = document.getElementById("butAgordHasoqte")!;
-const vulaVepaqCa1ara = document.getElementById("paghoKonstruaCatsara")!;
-const vulaGeqCa1ara = document.getElementById("paghoMangxaCatsara")!;
-const vulaGelCa1ara = document.getElementById("paghoSpeciaCatsara")!;
+const paqVula = document.getElementById("paqVula")!;
+const m7xVula = document.getElementById("m7xVula")!;
+const pudalVula = document.getElementById("pudalVula")!;
 
-function lafeVop2(): void {
-  vetem2iVepaqTipCatsaraEn(vulaVepaqCa1ara);
-  vetem2iMangxaCatsaraEn(vulaGeqCa1ara);
-  vetem2iSpeciaCatsaraEn(vulaGelCa1ara);
+function tlak2Vop2Vula(): void {
+  kf2PaqHaxeſsara(paqVula);
+  kf2M7xſsara(m7xVula);
+  kf2Pudalſsara(pudalVula);
   k2reiVacepu();
 }
 
-const vop2Vula = kf2S2k61o("informPagho", lafeVop2);
-ligiHavula(document.getElementById("informPagho")!, "konstruajxoj");
-ca12naVop2.addEventListener("click", () => vop2Vula.h6w6i());
+const vop2Vula = kf2S2k61o("informPagho", tlak2Vop2Vula);
+ligiHavula(document.getElementById("informPagho")!, "paq");
+vop2vula12nanu.addEventListener("click", () => vop2Vula.h6w6i());
 
-const soqte = kf2SoqteHakaman();
+const soqte = kf2SoqteHakama();
 ca12naSoqte.addEventListener("click", () => soqte.h6w6i());
 
 // ⟪ ſ͔ɭᴜ ᶅſɔ 📃 ⟫
 
-window.addEventListener("lingvovasaka", () => {
-  if ( vop2Vula.tsekeH6w6ita() ) lafeVop2();
+window.addEventListener("gaweVasaka", () => {
+  if ( vop2Vula.tsekeH6w6ita() ) tlak2Vop2Vula();
 });

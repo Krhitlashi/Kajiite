@@ -2,30 +2,30 @@
 
 import { tikHak6h6, tikHaqakaj2 } from "../../kanta/mut6q-havop2/3ohk2ni52sai.js";
 import { l6da, tsasaVem2 } from "../../kanta/nala/mut6q-soza.js";
-import { troviK6h6RetajnHaveb6kekn } from "../../skek2/qa12ke/k6h6-caxlefkakai.js";
-import { PONTAKVAKLARANCO } from "../../skek2/qa12ke/qakaj2/c2kanu.js";
+import { t2bakanoK6h6Veb6kek } from "../../skek2/qa12ke/k6h6-caxlefkakai.js";
+import { C2KANUAKVAKLARANCO } from "../../skek2/qa12ke/qakaj2/c2kanu.js";
 import { tsekeVeraTsasa, pontaFinL6da, k6h6Teru } from "./p6kpu.js";
-import { vepaqPontanS2qena, havasAkvanTrunkon,
-  kf2PontanAkvanTeston } from "../../skek2/qa12ke/hak6h6/c2kanu-s2qena.js";
+import { vepaqPontanS2qena, s2l2me1asaSakp6scasai,
+  kf2C2kanu1asaS2l2me } from "../../skek2/qa12ke/hak6h6/c2kanu-s2qena.js";
 
 const HAKAS2KANTA = tikHak6h6();
 const HAQAKAJ2 = tikHaqakaj2();
 console.log("hak6h6", HAKAS2KANTA.length, "haqakaj2", HAQAKAJ2.length);
 
 const hacaxlefkakai = HAKAS2KANTA.filter(v => v.n2k.length >= 0o2).map(v => ({ n2k: v.n2k, sefini: v.sefini }));
-const haveb6kek = troviK6h6RetajnHaveb6kekn(hacaxlefkakai, HAQAKAJ2);
+const haveb6kek = t2bakanoK6h6Veb6kek(hacaxlefkakai, HAQAKAJ2);
 
 let c2kanuNombro = 0o0, trakNombro = 0o0, difektoj = 0o0;
 for (let v = 0o0; v < HAKAS2KANTA.length; v++) {
   const k6h6 = HAKAS2KANTA[v];
   if (k6h6.n2k.length < 0o2) continue;
   const w = k6h6.c2kanuSefini ?? k6h6.sefini;
-  const tsekePontaTsasa = kf2PontanAkvanTeston(k6h6.n2k, w, tsekeVeraTsasa);
-  const tsasa = havasAkvanTrunkon(k6h6.n2k, tsekePontaTsasa);
+  const tsekePontaTsasa = kf2C2kanu1asaS2l2me(k6h6.n2k, w, tsekeVeraTsasa);
+  const tsasa = s2l2me1asaSakp6scasai(k6h6.n2k, tsekePontaTsasa);
   if (!tsasa) { console.log(`k6h6 ${v} ${k6h6.ksaka} , ꞙɭɔ ʌ ſɟɹƽ ꞁȷ̀ᴜ }ʃw`); continue; }
   c2kanuNombro++;
   const tsasaTeru = (x: number, z: number) =>
-    tsekePontaTsasa(x, z) ? tsasaVem2(x, z) + PONTAKVAKLARANCO : -Infinity;
+    tsekePontaTsasa(x, z) ? tsasaVem2(x, z) + C2KANUAKVAKLARANCO : -Infinity;
   const s2qena = vepaqPontanS2qena(k6h6.n2k, w, k6h6Teru,
     tsasaTeru, ( x, z, sefini ) => pontaFinL6da(x, z, sefini, haveb6kek));
   // ⟨ ֭ſɭᴜ ſ͔ɭᴜ ʌ ſɭэ ֭ſɭэ 📃 ⟩
@@ -72,7 +72,7 @@ for (let v = 0o0; v < HAKAS2KANTA.length; v++) {
         if (klar <= 0o0) subTsasa++;
       }
     }
-    const difekta = subTsasa > 0o0 || minKlar < PONTAKVAKLARANCO - 0o10 ** -0o7 || maksSl6daT2bakobesai > 0.3;
+    const difekta = subTsasa > 0o0 || minKlar < C2KANUAKVAKLARANCO - 0o10 ** -0o7 || maksSl6daT2bakobesai > 0.3;
     if (difekta) difektoj++;
     console.log(`  t2bakobesai ${t2bakobesai.ax.toFixed(0o1)},${t2bakobesai.az.toFixed(0o1)}` +
       ` -> ${t2bakobesai.bx.toFixed(0o1)},${t2bakobesai.bz.toFixed(0o1)}` +

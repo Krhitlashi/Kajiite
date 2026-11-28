@@ -2,29 +2,29 @@
 
 import * as THREE from "three";
 import { hunanu } from "../haweh2.js";
-import { kf2PinatanFc2qn } from "./xabe.js";
+import { kf2G2boCac2sex } from "./xabe.js";
 
-export const asfaTronkaFc2qKaŝo = new Map<boolean, THREE.CanvasTexture>();
+export const asfaSost2cel2saiVecabok = new Map<boolean, THREE.CanvasTexture>();
 
-export function kf2AsfanTronkoxabenCac2sex(kof: boolean = false): THREE.CanvasTexture {
-  const kawake = asfaTronkaFc2qKaŝo.get(kof);
-  if ( kawake ) return kawake;
-  const cac2sex = kf2PinatanFc2qn({
-    kanvasaSefini: 0o340,
-    haqanu: kof ? 0o36 : 0o42,
-    pinnaKovro: 0o75/0o100,
-    pinnaTafkaq: 0o35/0o100,
-    pinnaSvelto: 0o1/0o10,
-    pinnaSefini: kof ? 0o3/0o20 : 0o7/0o40,
-    lobaAmplitudo: kof ? 0o3/0o20 : 0o17/0o100,
-    lobaNombro: 0o123/0o40,
-    slaf: ( t, vek2fe ) =>
-      `rgb(${Math.round(0o150 + t * 0o126 + ( vek2fe > 0o0 ? 0o20 : 0o0 ))},${Math.round(0o74 + t * 0o76)},${Math.round(0o236 + t * 0o122)})`,
-    pukaz: hunanu(0x683898, 0o3, 0o35/0o100),
-    vejno: "rgba(208,176,240,0.28)",
-    raĥiso: "#482868",
-    raĥisoSefini: 0o3,
+export function qumuAsfaSost2cel2saiCac2sex(t6f: boolean = false): THREE.CanvasTexture {
+  const vecabokCac2sex = asfaSost2cel2saiVecabok.get(t6f);
+  if ( vecabokCac2sex ) return vecabokCac2sex;
+  const cac2sex = kf2G2boCac2sex({
+    p2t6zoPal6: 0o340,
+    g2boVek2fe: t6f ? 0o36 : 0o42,
+    g2boPal6: 0o75/0o100,
+    g2boTafkaq: 0o35/0o100,
+    g2boX6mi: 0o1/0o10,
+    g2boPal6Cet2: t6f ? 0o3/0o20 : 0o7/0o40,
+    x6miL6dax6misai: t6f ? 0o3/0o20 : 0o17/0o100,
+    x6miVek2fe: 0o123/0o40,
+    g2boWeh2Kf2: ( vem2, kox2q ) =>
+      `rgb(${Math.round(0o150 + vem2 * 0o126 + ( kox2q > 0o0 ? 0o20 : 0o0 ))},${Math.round(0o74 + vem2 * 0o76)},${Math.round(0o236 + vem2 * 0o122)})`,
+    g2boKozunu: hunanu(0x683898, 0o3, 0o35/0o100),
+    qafej2: "rgba(208,176,240,0.28)",
+    sost2cel2sai: "#482868",
+    sost2cel2saiPal6: 0o3,
   });
-  asfaTronkaFc2qKaŝo.set(kof, cac2sex);
+  asfaSost2cel2saiVecabok.set(t6f, cac2sex);
   return cac2sex;
 }

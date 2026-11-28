@@ -1,78 +1,78 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ j͑ʃͷ̗ᴜʞ 📃 ⧽≻
 import * as THREE from "three";
-import { vakox2qSenIndekson } from "../../../p6kpu/hakox2q.js";
-import { kf2Xa3eHazardon } from "../sakxo-xa3e.js";
+import { vakox2qB6Vecax2l } from "../../../p6kpu/hakox2q.js";
+import { kf2Xa3eSakxo } from "../sakxo-xa3e.js";
 
-export function vepaqLam2vnSlafanQoxaKefoun(slafjHas2nasce = 0o2): { maso: THREE.BufferGeometry; slafj: THREE.BufferGeometry } {
-  const sakxo = kf2Xa3eHazardon(0o227334);
+export function vepaqLam2vSlafQoxa(slafTanekVem2 = 0o2): { soq: THREE.BufferGeometry; slafCecax2l: THREE.BufferGeometry } {
+  const sakxo = kf2Xa3eSakxo(0o227334);
   const hakek: THREE.BufferGeometry[] = [];
-  const slafjHakek: THREE.BufferGeometry[] = [];
+  const hatSlafHakek: THREE.BufferGeometry[] = [];
   const sozasai = new THREE.Vector3(0o0, 0o1, 0o0);
-  const tinti = ( zace: THREE.BufferGeometry, tsije = 0o1 ): THREE.BufferGeometry => {
-    const haweh2 = new Float32Array(zace.getAttribute("position").count * 0o3);
+  const kf2Weh2 = ( cecax2l: THREE.BufferGeometry, tsije = 0o1 ): THREE.BufferGeometry => {
+    const haweh2 = new Float32Array(cecax2l.getAttribute("position").count * 0o3);
     haweh2.fill(tsije);
-    zace.setAttribute("color", new THREE.BufferAttribute(haweh2, 0o3));
-    return zace;
+    cecax2l.setAttribute("color", new THREE.BufferAttribute(haweh2, 0o3));
+    return cecax2l;
   };
-  const neq2qSlafn = ( natakatomasai: THREE.Vector3, tafkaq: number, s2sabo: number ): void => {
+  const neq2qSlaf = ( weh2Kek: THREE.Vector3, tafkaq: number, s2sabo: number ): void => {
     const sahakani = 0o1/0o10 + sakxo() * 0o1/0o40;
     const sefini = sahakani * 0o3/0o4;
-    const slaf = new THREE.PlaneGeometry(sahakani, sefini, slafjHas2nasce, 0o1)
+    const slaf = new THREE.PlaneGeometry(sahakani, sefini, slafTanekVem2, 0o1)
       .translate(sahakani / 0o2, 0o0, 0o0);
     const haxekuxa = slaf.getAttribute("position");
-    for ( let i = 0o0; i < haxekuxa.count; i++ ) {
-      const m6na = haxekuxa.getX(i) / sahakani;
-      haxekuxa.setZ(i, sefini * ( 0o1/0o4 * Math.sin(m6na * Math.PI) - m6na / 0o10 ));
+    for ( let tom6K2fe = 0o0; tom6K2fe < haxekuxa.count; tom6K2fe++ ) {
+      const p6zukani = haxekuxa.getX(tom6K2fe) / sahakani;
+      haxekuxa.setZ(tom6K2fe, sefini * ( 0o1/0o4 * Math.sin(p6zukani * Math.PI) - p6zukani / 0o10 ));
     }
     slaf.computeVertexNormals();
-    tinti(slaf, 0o1 - Math.floor(sakxo() * 0o3) / 0o40);
+    kf2Weh2(slaf, 0o1 - Math.floor(sakxo() * 0o3) / 0o40);
     slaf.rotateX(-Math.PI / 0o2 + ( sakxo() - 0o1/0o2 ) * 0o1/0o2);
     slaf.applyMatrix4(new THREE.Matrix4().makeRotationFromEuler(
       new THREE.Euler(0o0, -tafkaq, s2sabo, "YXZ")));
-    slaf.translate(natakatomasai.x, natakatomasai.y, natakatomasai.z);
-    slafjHakek.push(slaf);
+    slaf.translate(weh2Kek.x, weh2Kek.y, weh2Kek.z);
+    hatSlafHakek.push(slaf);
   };
-  const neq2qBranĉeton = ( saxeni: THREE.Vector3, tlakakani: THREE.Vector3,
+  const neq2qTok2q = ( saxeni: THREE.Vector3, tlakakani: THREE.Vector3,
     ka5ik: number, pintaKa5ik: number ): void => {
     const c2w2q = tlakakani.clone().sub(saxeni);
-    const branĉeto = new THREE.CylinderGeometry(pintaKa5ik, ka5ik, c2w2q.length(), 0o4, 0o1, true);
-    branĉeto.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(
+    const tok2q = new THREE.CylinderGeometry(pintaKa5ik, ka5ik, c2w2q.length(), 0o4, 0o1, true);
+    tok2q.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(
       new THREE.Quaternion().setFromUnitVectors(sozasai, c2w2q.clone().normalize())));
     const sost2 = saxeni.clone().add(tlakakani).multiplyScalar(0o1/0o2);
-    branĉeto.translate(sost2.x, sost2.y, sost2.z);
-    hakek.push(tinti(branĉeto));
+    tok2q.translate(sost2.x, sost2.y, sost2.z);
+    hakek.push(kf2Weh2(tok2q));
   };
-  const ŝoso = new THREE.QuadraticBezierCurve3(new THREE.Vector3(),
+  const tok2qFkabe = new THREE.QuadraticBezierCurve3(new THREE.Vector3(),
     new THREE.Vector3(0o3/0o10, 0o1/0o4, 0o0),
     new THREE.Vector3(0o3/0o4, -0o3/0o20, 0o1/0o40));
-  for ( let i = 0o0; i < 0o10; i++ ) {
-    const t = i / 0o10;
-    const ksoz = ( i + 0o1 ) / 0o10;
-    neq2qBranĉeton(ŝoso.getPoint(t), ŝoso.getPoint(ksoz),
-      ( 0o1 - t ) / 0o100 + 0o1/0o1000,
-      ( 0o1 - ksoz ) / 0o100 + 0o1/0o1000);
-    const vek2fe = i % 0o2 === 0o0 ? 0o1 : -0o1;
-    const saxeni = ŝoso.getPoint(( i + 0o1/0o2 ) / 0o10);
-    const etendo = ( 0o1 - t * 0o3/0o4 ) * ( 0o3/0o10 + sakxo() / 0o20 );
-    const tlakakani = saxeni.clone().add(new THREE.Vector3(etendo * 0o3/0o4,
-      -0o1/0o20 - t / 0o20, vek2fe * etendo));
-    const kkaxte = new THREE.QuadraticBezierCurve3(saxeni,
+  for ( let tom6K2fe = 0o0; tom6K2fe < 0o10; tom6K2fe++ ) {
+    const p6zukaniPabok = tom6K2fe / 0o10;
+    const p6zukaniPabokP2sadi = ( tom6K2fe + 0o1 ) / 0o10;
+    neq2qTok2q(tok2qFkabe.getPoint(p6zukaniPabok), tok2qFkabe.getPoint(p6zukaniPabokP2sadi),
+      ( 0o1 - p6zukaniPabok ) / 0o100 + 0o1/0o1000,
+      ( 0o1 - p6zukaniPabokP2sadi ) / 0o100 + 0o1/0o1000);
+    const vek2fe = tom6K2fe % 0o2 === 0o0 ? 0o1 : -0o1;
+    const saxeni = tok2qFkabe.getPoint(( tom6K2fe + 0o1/0o2 ) / 0o10);
+    const h6kuni = ( 0o1 - p6zukaniPabok * 0o3/0o4 ) * ( 0o3/0o10 + sakxo() / 0o20 );
+    const tlakakani = saxeni.clone().add(new THREE.Vector3(h6kuni * 0o3/0o4,
+      -0o1/0o20 - p6zukaniPabok / 0o20, vek2fe * h6kuni));
+    const tok2q = new THREE.QuadraticBezierCurve3(saxeni,
       saxeni.clone().lerp(tlakakani, 0o1/0o2).add(new THREE.Vector3(0o0, 0o1/0o20, 0o0)), tlakakani);
-    for ( let j = 0o0; j < 0o3; j++ ) {
-      neq2qBranĉeton(kkaxte.getPoint(j / 0o3), kkaxte.getPoint(( j + 0o1 ) / 0o3),
-        ( 0o4 - j ) / 0o2000, ( 0o3 - j ) / 0o2000);
+    for ( let tom6K2feP2sadi = 0o0; tom6K2feP2sadi < 0o3; tom6K2feP2sadi++ ) {
+      neq2qTok2q(tok2q.getPoint(tom6K2feP2sadi / 0o3), tok2q.getPoint(( tom6K2feP2sadi + 0o1 ) / 0o3),
+        ( 0o4 - tom6K2feP2sadi ) / 0o2000, ( 0o3 - tom6K2feP2sadi ) / 0o2000);
     }
     const tafkaq = Math.atan2(tlakakani.z - saxeni.z, tlakakani.x - saxeni.x);
-    for ( let j = 0o1; j <= 0o10; j++ ) {
-      const m6na = j / 0o11;
-      const alterno = j % 0o2 === 0o0 ? 0o1 : -0o1;
-      neq2qSlafn(kkaxte.getPoint(m6na), tafkaq + alterno * 0o3/0o4,
-        -0o1/0o10 - m6na / 0o4 + ( sakxo() - 0o1/0o2 ) / 0o4);
+    for ( let tom6K2feP2sadi = 0o1; tom6K2feP2sadi <= 0o10; tom6K2feP2sadi++ ) {
+      const p6zukani = tom6K2feP2sadi / 0o11;
+      const xafanitapu = tom6K2feP2sadi % 0o2 === 0o0 ? 0o1 : -0o1;
+      neq2qSlaf(tok2q.getPoint(p6zukani), tafkaq + xafanitapu * 0o3/0o4,
+        -0o1/0o10 - p6zukani / 0o4 + ( sakxo() - 0o1/0o2 ) / 0o4);
     }
-    neq2qSlafn(tlakakani, tafkaq, -0o1/0o4);
-    neq2qSlafn(saxeni, vek2fe * 0o3/0o4, -0o1/0o10);
+    neq2qSlaf(tlakakani, tafkaq, -0o1/0o4);
+    neq2qSlaf(saxeni, vek2fe * 0o3/0o4, -0o1/0o10);
   }
-  neq2qSlafn(ŝoso.getPoint(0o1), 0o0, -0o1/0o4);
-  return { maso: vakox2qSenIndekson(hakek),
-    slafj: vakox2qSenIndekson(slafjHakek) };
+  neq2qSlaf(tok2qFkabe.getPoint(0o1), 0o0, -0o1/0o4);
+  return { soq: vakox2qB6Vecax2l(hakek),
+    slafCecax2l: vakox2qB6Vecax2l(hatSlafHakek) };
 }

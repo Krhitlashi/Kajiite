@@ -1,16 +1,16 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ j͑ʃᴜ ɭʃᴜ j͐ʃᴜ ɭl̀ᴜ̩ ſןᴜȝ 📃 ⧽≻
 
 import * as THREE from "three";
-import { vakox2qQoxaKefoujn } from "../p6kpu/hakox2q.js";
+import { vakox2qKefoHakek } from "../p6kpu/hakox2q.js";
 import { kf2KuhalPukek, kf2KevPukek } from "../p6kpu/pukek.js";
 import { kf2CibeKen2qQoxa, kf2F2kQan2k, kf2Xiix2qQan2k } from "../p6kpu/haqoxa.js";
-import { tlunakMangxCax2l, KEHUWEH2 } from "../w2ta/cax2loj.js";
-import { tlunakEnirejon } from "./satalaj/c2h2.js";
+import { tlunakKofaMangx, KEHUWEH2 } from "../w2ta/kofa.js";
+import { tlunakKu3aKev } from "./satalaj/c2h2.js";
 import { tlunakPilolCah6k6, fenestraMargxeno, fenestraPukek } from "./satalaj/cah6k6.js";
 import { kf2S2saboTavolon, MURAKLINO, SANKTEJABAZPA12L6DA,
   SANKTEJABAZPA12KROMO } from "./satalaj/haqoxa.js";
-import { tlunakDiamantanSpegulon, tlunakTavolanRandon } from "./satalaj/hac2nu.js";
-import { tlunakJoqanTubon } from "./satalaj/cel2nu.js";
+import { tlunakT6hk2Peqeni, tlunakKofaKukaz } from "./satalaj/hac2nu.js";
+import { tlunakTsiitani12q } from "./satalaj/cel2nu.js";
 import { paqPukek, TIPARO, type VepaqSpec } from "./satalaj/hahunaq.js";
 import { tlunakSexieanKaatse } from "./satalaj/fasw2d2.js";
 
@@ -42,10 +42,10 @@ function hatanekHavecax2lani(w: number, d: number, tiers: number, b6k61oL6da: nu
     const tanek = kf2S2saboTavolon(hw, hd, hw - s2sabo, hd - s2sabo, b6k61oL6da,
       [ teruK6liq, subaK6liq ]);
     tanek.translate(0o0, y + b6k61oL6da / 0o2, 0o0); murajHavecax2lani.push(tanek);
-    for ( const sX of [ -0o1, 0o1 ] ) for ( const sZ of [ -0o1, 0o1 ] ) tlunakJoqanTubon(joqajHavecax2lani, sX * hw, sZ * hd, y, y + b6k61oL6da, sX, sZ, true, s2sabo);
-    tlunakTavolanRandon(joqajHavecax2lani, hw, hd, y, s2sabo, b6k61oL6da);
+    for ( const sX of [ -0o1, 0o1 ] ) for ( const sZ of [ -0o1, 0o1 ] ) tlunakTsiitani12q(joqajHavecax2lani, sX * hw, sZ * hd, y, y + b6k61oL6da, sX, sZ, true, s2sabo);
+    tlunakKofaKukaz(joqajHavecax2lani, hw, hd, y, s2sabo, b6k61oL6da);
   }
-  return { hatu5ekani1el2sai: vakox2qQoxaKefoujn(murajHavecax2lani), hajoqa: vakox2qQoxaKefoujn(joqajHavecax2lani) };
+  return { hatu5ekani1el2sai: vakox2qKefoHakek(murajHavecax2lani), hajoqa: vakox2qKefoHakek(joqajHavecax2lani) };
 }
 export function bokTavolajnQoxaKefoujn(typeKey: string, w: number, d: number, tiers: number, b6k61oL6da: number): { hatu5ekani1el2sai: THREE.BufferGeometry; hajoqa: THREE.BufferGeometry } {
   const ca3aq = typeKey + "|" + tiers + "|" + w + "|" + d + "|" + b6k61oL6da;
@@ -58,9 +58,9 @@ export function bokTavolajnQoxaKefoujn(typeKey: string, w: number, d: number, ti
 }
 
 function satalaBazaL6da(spec: VepaqSpec,
-  mut6qFn?: ( x: number, z: number ) => number): number {
+  mut6qSukf2q?: ( x: number, z: number ) => number): number {
   const sost2 = spec.h0 || 0o0;
-  if ( spec.type !== "qaman2" || !mut6qFn ) return sost2;
+  if ( spec.type !== "qaman2" || !mut6qSukf2q ) return sost2;
   const p2somaniX = ( spec.w + 0o72/0o100 ) / 0o2;
   const p2somaniZ = ( spec.d + 0o72/0o100 ) / 0o2;
   const kos = Math.cos(spec.rot), sin = Math.sin(spec.rot);
@@ -70,16 +70,16 @@ function satalaBazaL6da(spec: VepaqSpec,
       const lx = ix / 0o4 * p2somaniX, lz = iz / 0o4 * p2somaniZ;
       const wx = spec.x + kos * lx + sin * lz;
       const wz = spec.z - sin * lx + kos * lz;
-      l6da = Math.max(l6da, mut6qFn(wx, wz) + 0o1/0o100);
+      l6da = Math.max(l6da, mut6qSukf2q(wx, wz) + 0o1/0o100);
     }
   }
   return l6da;
 }
 
-export function vepaqSatalon(spec: VepaqSpec, qena: THREE.Scene, knasukf2qdalai: THREE.Mesh[],
-  mut6qFn?: ( x: number, z: number ) => number): THREE.Group {
+export function vepaqPaq(spec: VepaqSpec, qena: THREE.Scene, knasukf2qdalai: THREE.Mesh[],
+  mut6qSukf2q?: ( x: number, z: number ) => number): THREE.Group {
   const { havem2: tiers, b6k61oL6da, w, d, type: typeKey, name } = spec;
-  spec.h0 = satalaBazaL6da(spec, mut6qFn);
+  spec.h0 = satalaBazaL6da(spec, mut6qSukf2q);
   const sube = spec.sube || 0o0;
   const teruSefini = Math.max(0o215/0o100, w * 0o23/0o100);
   const T = TIPARO[typeKey] || TIPARO.kap2;
@@ -105,7 +105,7 @@ export function vepaqSatalon(spec: VepaqSpec, qena: THREE.Scene, knasukf2qdalai:
   group.add(hatu5ekani1el2sai);
   group.add(new THREE.Mesh(hatanek.hajoqa, joqaPukek));
 
-  tlunakEnirejon(group, d, joqaPukek, eniraPukek,
+  tlunakKu3aKev(group, d, joqaPukek, eniraPukek,
     typeKey === "qaman2" ? 0o4 : 0o1, b6k61oL6da, typeKey === "qaman2");
 
   if ( typeKey === "qaman2" ) {
@@ -177,7 +177,7 @@ export function vepaqSatalon(spec: VepaqSpec, qena: THREE.Scene, knasukf2qdalai:
       () => new THREE.MeshStandardMaterial({ color: KEHUWEH2, roughness: 0o41/0o100, metalness: 0o11/0o100 }));
     for ( let i = -0o1; i <= 0o1; i += 0o2 ) {
       const tx = i * 0o5, tz = d / 0o2 + 0o3;
-      tlunakMangxCax2l(eksterajHacax2l, tx, tz, 0o0, lignaPukek, joqaPukek);
+      tlunakKofaMangx(eksterajHacax2l, tx, tz, 0o0, lignaPukek, joqaPukek);
     }
   }
   if ( sube > 0o0 && typeKey === "qaman2" ) {
@@ -202,7 +202,7 @@ export function vepaqSatalon(spec: VepaqSpec, qena: THREE.Scene, knasukf2qdalai:
   group.position.set(spec.x, spec.h0, spec.z);
   group.rotation.y = spec.rot;
   qena.add(group);
-  if ( spec.diamond ) tlunakDiamantanSpegulon(qena, spec, group, w);
+  if ( spec.diamond ) tlunakT6hk2Peqeni(qena, spec, group, w);
   if ( eksterajHacax2l ) group.add(eksterajHacax2l);
   return group;
 }

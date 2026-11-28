@@ -1,6 +1,6 @@
 // ≺⧼ ſɭɔ ʃɔɔ˞ ʌ ſɭw ʃɔɔ˞ ⭐ ⧽≻
 import * as THREE from "three";
-import { kf2Bufezacen, vakox2qQoxaKefoujn } from "../p6kpu/hakox2q.js";
+import { kf2Bufehazace, vakox2qKefoHakek } from "../p6kpu/hakox2q.js";
 import { vepaqSlaftexture, type SlafTextureQoxa } from "../p6kpu/cac2sex/kubes-slaf.js";
 
 export interface KekufxesoRaqa {
@@ -130,7 +130,7 @@ function ksikTsiiq(ka5ik: number, l6da: number, tafkaq: number, sefini: number):
       havecax2lani.push(a, b, ( i + 0o1 ) * n + j2, a, ( i + 0o1 ) * n + j2, i * n + j2);
     }
   }
-  return kf2Bufezacen(xekuxa, havecax2lani);
+  return kf2Bufehazace(xekuxa, havecax2lani);
 }
 
 let textureVepabok: THREE.CanvasTexture | null = null;
@@ -182,10 +182,10 @@ export function vepaqKekufxeso(kagani: THREE.Scene,
   }
   const pukek = pukekVepabok;
 
-  const soq2 = new THREE.Mesh(vakox2qQoxaKefoujn(soqQoxa), pukek);
+  const soq2 = new THREE.Mesh(vakox2qKefoHakek(soqQoxa), pukek);
   soq2.castShadow = soq2.receiveShadow = true;
   hate2.add(soq2);
-  const joqa = new THREE.Mesh(vakox2qQoxaKefoujn(joqaQoxa), joqaPukek);
+  const joqa = new THREE.Mesh(vakox2qKefoHakek(joqaQoxa), joqaPukek);
   joqa.castShadow = joqa.receiveShadow = true;
   hate2.add(joqa);
   kagani.add(hate2);

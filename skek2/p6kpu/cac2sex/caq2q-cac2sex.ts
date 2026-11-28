@@ -1,12 +1,12 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ſɟᴜ ſ͕ɭɹ ſ͕ɭᴜ̭ ſɟɹ j͑ʃɔᶗ‹ 📃 ⧽≻
 
-import { kf2P2t6zoCac2sex } from "./pukek.js";
+import { kf2P2t6zoTahaq } from "./pukek.js";
 import * as THREE from "three";
 
 let caq2qCac2sexKozuni: THREE.CanvasTexture | null = null;
 
 export function caq2qCac2sex(): THREE.CanvasTexture {
-  return caq2qCac2sexKozuni ??= kf2P2t6zoCac2sex(0o100, 0o100, ( k ) => {
+  return caq2qCac2sexKozuni ??= kf2P2t6zoTahaq(0o100, 0o100, ( k ) => {
     k.fillStyle = "#ffffff"; k.fillRect(0o0, 0o0, 0o100, 0o100);
     const sefini = 0o100 / 0o4;
     for ( let i = 0o0; i < 0o4; i++ ) {
@@ -22,5 +22,5 @@ export function caq2qCac2sex(): THREE.CanvasTexture {
       vertikala.addColorStop(0o1, "rgba(120,96,64,0.30)");
       k.fillStyle = vertikala; k.fillRect(0o0, x, 0o100, sefini);
     }
-  }, [ 0o3, 0o1 ], { peq2: 0o4 });
+  }, [ 0o3, 0o1 ], { s2haba: 0o4 });
 }

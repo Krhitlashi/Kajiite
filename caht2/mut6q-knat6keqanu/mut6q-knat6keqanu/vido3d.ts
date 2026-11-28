@@ -8,17 +8,17 @@ import { kozonuL6da } from "../../../kanta/nala/mut6q-soza.js";
 import { hagek2fhagasai, mut6qK6h6Weh2En } from "../../../skek2/p6kpu/mut6q-haweh2.js";
 import { surokQoxa, kf2QoxaZace, NALAPSAZY } from "../../../skek2/p6kpu/mapqoxa.js";
 import type { QoxaZace, Bal2Qoxa } from "../../../skek2/p6kpu/mapqoxa.js";
-import { REZ, mondoxAlPikselo, mondozAlPikselo } from "./havecax2l.js";
-import type { KradaRektangulo } from "./havecax2l.js";
+import { CalK2, jeN2kXAlCal, jeN2kZAlCal } from "./havecax2l.js";
+import type { KradKaCsa } from "./havecax2l.js";
 import { kfe } from "../../cas2tas/dom.js";
-import { tsekeVidebla } from "./kix2-ka5ik.js";
-import { kozuaWeh2, alneq2qBiomanNuancon, l6daKunDerivajoj,
-  revek2feDeklik6h6n, pentri } from "./1ane.js";
+import { tsekeMo } from "./kix2-ka5ik.js";
+import { kozuaWeh2, SiraqBiomaNuancoCsaRa, l6daKunKx2CsaRa,
+  kx2K2feDeklik6h6CsaRa, pentri } from "./1ane.js";
 
-import { hatsiq, sukf2qitaTsiq, tsiqTrenata, tsasaTseuni, tsasaVem2De,
-  mut6qL6da, tsiqJeN2k, neq2qTsiqn, h2liTsiqn, saxeiFontanTrenon,
-  sxangiFontanXekuxan, finiFontanTrenon, s2tasTsasaS23ohk2sain,
-  catsaraTsasaTrenantan } from "./1asa.js";
+import { hatsiq, sukf2qitaTsiq, tsiqSakata, tsasaTseuni, tsasaVem2De,
+  mut6qL6da, tsiqJeN2k, neq2qTsiqCsaRa, neKaL2TsiqCsaRa, kf2FontanSakCsaRa,
+  vasataFontanXekuxaCsaRa, kakFontanSakCsaRa, s2tasTsasaS23ohk2saiCsaRa,
+  catsaraTsasaSaktaCsaRa } from "./1asa.js";
 
 export let triaDimensia = false;
 export let tona3d: THREE.WebGLRenderer | null = null;
@@ -27,26 +27,26 @@ export let catahaq3d: THREE.PerspectiveCamera | null = null;
 export let hakama3d: OrbitControls | null = null;
 export let mut6qMesh: THREE.Mesh | null = null;
 export let tsasaMesh: THREE.Mesh | null = null;
-export let ringaObjekto: THREE.Line | null = null;
+export let C2qCa1ara: THREE.Line | null = null;
 
-export interface RadiaTreno {
-  lastX: number;
-  lastZ: number;
-  ix0: number;
-  ix1: number;
-  iz0: number;
-  iz1: number;
+export interface RadiaSak {
+  antaupaX: number;
+  antaupaZ: number;
+  BaHaSkeK2X0: number;
+  BaHaSkeK2X1: number;
+  BaHaSkeK2Z0: number;
+  BaHaSkeK2Z1: number;
   t12na: Map<number, number>;
 }
-export let radiaTreno: RadiaTreno | null = null;
+export let radiaSak: RadiaSak | null = null;
 export let radiaN2k: THREE.Vector3 | null = null;
 
-export let oxemaniGrupo3D: THREE.Group | null = null;
+export let ca1araGrupo3D: THREE.Group | null = null;
 export let qox2n2kGrupo3D: THREE.Group | null = null;
 export let k6h6Grupo3D: THREE.Group | null = null;
 export const YTROIGO = 0o24/0o10;
-const RINGAPUNKTOJ = 0o100;
-export const bal23d = kfe<HTMLCanvasElement>("mapo3d");
+const RINGAPUNKTCsaRa = 0o100;
+export const bal23d = kfe<HTMLCanvasElement>("Tozu3d");
 
 const bal2 = kfe<HTMLCanvasElement>("bal2");
 
@@ -62,168 +62,168 @@ const skrapaLinia = new THREE.Color();
 
 interface Vido3DLigo {
   hal6da: Float32Array;
-  l6daInterp: ( x: number, z: number ) => number;
-  N: number;
-  Tona: number;
-  X0: number;
-  Z0: number;
+  l6daInterp: ( N2kX: number, N2kZ: number ) => number;
+  KubK2: number;
+  TozuP2t6: number;
+  N2kX0: number;
+  N2kZ0: number;
   qoxa: () => [ Bal2Qoxa, number ];
   siicatsiicana: () => string;
   ka5ik: () => number;
   g2sa: () => number;
-  siicatsiicanaApliki: ( px: number, pz: number, ka5ik: number, g2sa: number,
-    siicatsiicana: string, tusxitaj: Map<number, number> ) => KradaRektangulo;
-  catsaraPlatiganCelon: ( v: number | null ) => void;
-  momenti: () => void;
-  statuso: ( s2banani: string ) => void;
-  s2tasVeq6k2itan: () => void;
-  s2tasDesegnon: () => void;
-  tsekeMovigi: () => boolean;
+  siicatsiicanaApliki: ( CalN2kX: number, P2t6Z: number, ka5ik: number, g2sa: number,
+    siicatsiicana: string, TusxiCsaRa: Map<number, number> ) => KradKaCsa;
+  catsaraTozuN2k: ( SkeK2V: number | null ) => void;
+  s2k61oKuMuT2f: () => void;
+  Luj2: ( s2banani: string ) => void;
+  s2tasVeq6k2itaCsaRa: () => void;
+  s2tasDesegnoCsaRa: () => void;
+  tsekeVaXaFe: () => boolean;
   tlak2Kursoro: () => void;
-  tlak2Haqan2k: ( x: number | null, z: number | null ) => void;
+  tlak2Haqan2k: ( N2kX: number | null, N2kZ: number | null ) => void;
   tikCax2l: () => string;
   hak6h6Aktiva: () => boolean;
-  oxemaniModo: () => boolean;
-  oxemaniIlo: () => string;
-  oxemaniTrenata: () => number;
-  oxemaniJeN2k: ( x: number, z: number ) => number;
-  neq2qObjekton: ( x: number, z: number ) => void;
-  h2liObjekton: ( i: number ) => void;
-  saxeiObjektanTrenon: ( ind: number, x: number, z: number ) => void;
-  sxangiObjektanXekuxan: ( ind: number, x: number, z: number ) => void;
-  finiObjektanTrenon: () => void;
-  vepaqTom6Hatoxemani: () => void;
-  vepaqTom6Qox2n2kn3D: () => void;
-  vepaqTom6Hak6h6n3D: () => void;
+  ca1araModo: () => boolean;
+  ca1araIlo: () => string;
+  ca1araSakata: () => number;
+  ca1araJeN2k: ( N2kX: number, N2kZ: number ) => number;
+  neq2qCa1ara: ( N2kX: number, N2kZ: number ) => void;
+  neKaL2Ca1ara: ( BaHaSkeK2: number ) => void;
+  saxeCa1araSak: ( BaHaSkeK2: number, N2kX: number, N2kZ: number ) => void;
+  vasaCa1aranN2kXekuxa: ( BaHaSkeK2: number, N2kX: number, N2kZ: number ) => void;
+  fu36Ca1araSak: () => void;
+  vepaqTom6Ca1ara: () => void;
+  vepaqTom6Qox2n2kCsaRa3D: () => void;
+  vepaqTom6K6h6CsaRa3D: () => void;
 }
 let hal6da: Float32Array;
-let l6daInterp: ( x: number, z: number ) => number;
-let N: number;
-let Tona: number;
-let X0: number;
-let Z0: number;
+let l6daInterp: ( N2kX: number, N2kZ: number ) => number;
+let KubK2: number;
+let TozuP2t6: number;
+let N2kX0: number;
+let N2kZ0: number;
 let qoxa: () => [ Bal2Qoxa, number ];
 let siicatsiicana: () => string;
 let ka5ik: () => number;
 let g2sa: () => number;
-let siicatsiicanaApliki: ( px: number, pz: number, ka5ik: number, g2sa: number,
-  siicatsiicana: string, tusxitaj: Map<number, number> ) => KradaRektangulo;
-let catsaraPlatiganCelon: ( v: number | null ) => void;
-let momenti: () => void;
-let statuso: ( s2banani: string ) => void;
-let s2tasVeq6k2itan: () => void;
-let s2tasDesegnon: () => void;
-let tsekeMovigi: () => boolean;
+let siicatsiicanaApliki: ( CalN2kX: number, P2t6Z: number, ka5ik: number, g2sa: number,
+  siicatsiicana: string, TusxiCsaRa: Map<number, number> ) => KradKaCsa;
+let catsaraTozuN2k: ( SkeK2V: number | null ) => void;
+let s2k61oKuMuT2f: () => void;
+let Luj2: ( s2banani: string ) => void;
+let s2tasVeq6k2itaCsaRa: () => void;
+let s2tasDesegnoCsaRa: () => void;
+let tsekeVaXaFe: () => boolean;
 let tlak2Kursoro: () => void;
-let tlak2Haqan2k: ( x: number | null, z: number | null ) => void;
+let tlak2Haqan2k: ( N2kX: number | null, N2kZ: number | null ) => void;
 let tikCax2l: () => string;
 let hak6h6Aktiva: () => boolean;
-let oxemaniModo: () => boolean;
-let oxemaniIlo: () => string;
-let oxemaniTrenata: () => number;
-let oxemaniJeN2k: ( x: number, z: number ) => number;
-let neq2qObjekton: ( x: number, z: number ) => void;
-let h2liObjekton: ( i: number ) => void;
-let saxeiObjektanTrenon: ( ind: number, x: number, z: number ) => void;
-let sxangiObjektanXekuxan: ( ind: number, x: number, z: number ) => void;
-let finiObjektanTrenon: () => void;
-let vepaqTom6Hatoxemani: () => void;
-let vepaqTom6Qox2n2kn3D: () => void;
-let vepaqTom6Hak6h6n3D: () => void;
+let ca1araModo: () => boolean;
+let ca1araIlo: () => string;
+let ca1araSakata: () => number;
+let ca1araJeN2k: ( N2kX: number, N2kZ: number ) => number;
+let neq2qCa1ara: ( N2kX: number, N2kZ: number ) => void;
+let neKaL2Ca1ara: ( BaHaSkeK2: number ) => void;
+let saxeCa1araSak: ( BaHaSkeK2: number, N2kX: number, N2kZ: number ) => void;
+let vasaCa1aranN2kXekuxa: ( BaHaSkeK2: number, N2kX: number, N2kZ: number ) => void;
+let fu36Ca1araSak: () => void;
+let vepaqTom6Ca1ara: () => void;
+let vepaqTom6Qox2n2kCsaRa3D: () => void;
+let vepaqTom6K6h6CsaRa3D: () => void;
 
-export function catsaraVidon(k: Vido3DLigo): void {
-  hal6da = k.hal6da; l6daInterp = k.l6daInterp;
-  N = k.N; Tona = k.Tona; X0 = k.X0; Z0 = k.Z0;
-  qoxa = k.qoxa;
-  siicatsiicana = k.siicatsiicana; ka5ik = k.ka5ik; g2sa = k.g2sa;
-  siicatsiicanaApliki = k.siicatsiicanaApliki; catsaraPlatiganCelon = k.catsaraPlatiganCelon;
-  momenti = k.momenti; statuso = k.statuso;
-  s2tasVeq6k2itan = k.s2tasVeq6k2itan; s2tasDesegnon = k.s2tasDesegnon;
-  tsekeMovigi = k.tsekeMovigi; tlak2Kursoro = k.tlak2Kursoro;
-  tlak2Haqan2k = k.tlak2Haqan2k;
-  tikCax2l = k.tikCax2l; hak6h6Aktiva = k.hak6h6Aktiva;
-  oxemaniModo = k.oxemaniModo; oxemaniIlo = k.oxemaniIlo;
-  oxemaniTrenata = k.oxemaniTrenata;
-  oxemaniJeN2k = k.oxemaniJeN2k; neq2qObjekton = k.neq2qObjekton;
-  h2liObjekton = k.h2liObjekton;
-  saxeiObjektanTrenon = k.saxeiObjektanTrenon;
-  sxangiObjektanXekuxan = k.sxangiObjektanXekuxan;
-  finiObjektanTrenon = k.finiObjektanTrenon;
-  vepaqTom6Hatoxemani = k.vepaqTom6Hatoxemani;
-  vepaqTom6Qox2n2kn3D = k.vepaqTom6Qox2n2kn3D;
-  vepaqTom6Hak6h6n3D = k.vepaqTom6Hak6h6n3D;
+export function catsaraVidoCsaRa(C2kLigo: Vido3DLigo): void {
+  hal6da = C2kLigo.hal6da; l6daInterp = C2kLigo.l6daInterp;
+  KubK2 = C2kLigo.KubK2; TozuP2t6 = C2kLigo.TozuP2t6; N2kX0 = C2kLigo.N2kX0; N2kZ0 = C2kLigo.N2kZ0;
+  qoxa = C2kLigo.qoxa;
+  siicatsiicana = C2kLigo.siicatsiicana; ka5ik = C2kLigo.ka5ik; g2sa = C2kLigo.g2sa;
+  siicatsiicanaApliki = C2kLigo.siicatsiicanaApliki; catsaraTozuN2k = C2kLigo.catsaraTozuN2k;
+  s2k61oKuMuT2f = C2kLigo.s2k61oKuMuT2f; Luj2 = C2kLigo.Luj2;
+  s2tasVeq6k2itaCsaRa = C2kLigo.s2tasVeq6k2itaCsaRa; s2tasDesegnoCsaRa = C2kLigo.s2tasDesegnoCsaRa;
+  tsekeVaXaFe = C2kLigo.tsekeVaXaFe; tlak2Kursoro = C2kLigo.tlak2Kursoro;
+  tlak2Haqan2k = C2kLigo.tlak2Haqan2k;
+  tikCax2l = C2kLigo.tikCax2l; hak6h6Aktiva = C2kLigo.hak6h6Aktiva;
+  ca1araModo = C2kLigo.ca1araModo; ca1araIlo = C2kLigo.ca1araIlo;
+  ca1araSakata = C2kLigo.ca1araSakata;
+  ca1araJeN2k = C2kLigo.ca1araJeN2k; neq2qCa1ara = C2kLigo.neq2qCa1ara;
+  neKaL2Ca1ara = C2kLigo.neKaL2Ca1ara;
+  saxeCa1araSak = C2kLigo.saxeCa1araSak;
+  vasaCa1aranN2kXekuxa = C2kLigo.vasaCa1aranN2kXekuxa;
+  fu36Ca1araSak = C2kLigo.fu36Ca1araSak;
+  vepaqTom6Ca1ara = C2kLigo.vepaqTom6Ca1ara;
+  vepaqTom6Qox2n2kCsaRa3D = C2kLigo.vepaqTom6Qox2n2kCsaRa3D;
+  vepaqTom6K6h6CsaRa3D = C2kLigo.vepaqTom6K6h6CsaRa3D;
 }
 
-function vepaq3DIndeksojn(){
-  return hagek2fhagasai(N);
+function vepaq3DBaHaSkeK2CsaRa(){
+  return hagek2fhagasai(KubK2);
 }
 
-function inicializi3DQox2n2kn(zace: THREE.BufferGeometry): void {
-  const N1 = N + 0o1;
-  const haxekuxa = zace.attributes.position;
+function s2k61o3DN2kCsaRa(VoP2: THREE.BufferGeometry): void {
+  const N1 = KubK2 + 0o1;
+  const haxekuxa = VoP2.attributes.position;
   const premita = { x: 0o0, z: 0o0 };
-  const [ fl, fg ] = qoxa();
-  for ( let j = 0o0; j <= N; j++ ) {
-    const z = Z0 + j * Tona;
-    for ( let i = 0o0; i <= N; i++ ) {
-      const v = ( j * N1 + i ) * 0o3;
-      const x = X0 + i * Tona;
-      if ( surokQoxa(fl, fg, x, z, premita) ) {
-        haxekuxa.array[v] = premita.x;
-        haxekuxa.array[v + 0o2] = premita.z;
+  const [ QoxaKso, Pal6Kso ] = qoxa();
+  for ( let BaHaSkeK2Du = 0o0; BaHaSkeK2Du <= KubK2; BaHaSkeK2Du++ ) {
+    const N2kZ = N2kZ0 + BaHaSkeK2Du * TozuP2t6;
+    for ( let BaHaSkeK2 = 0o0; BaHaSkeK2 <= KubK2; BaHaSkeK2++ ) {
+      const SkeK2V = ( BaHaSkeK2Du * N1 + BaHaSkeK2 ) * 0o3;
+      const N2kX = N2kX0 + BaHaSkeK2 * TozuP2t6;
+      if ( surokQoxa(QoxaKso, Pal6Kso, N2kX, N2kZ, premita) ) {
+        haxekuxa.array[SkeK2V] = premita.x;
+        haxekuxa.array[SkeK2V + 0o2] = premita.z;
       } else {
-        haxekuxa.array[v] = x;
-        haxekuxa.array[v + 0o2] = z;
+        haxekuxa.array[SkeK2V] = N2kX;
+        haxekuxa.array[SkeK2V + 0o2] = N2kZ;
       }
     }
   }
 }
 
-export function tlak2Qoxan3D(): void {
+export function tlak2N2k3D(): void {
   if ( !mut6qMesh ) return;
-  inicializi3DQox2n2kn(mut6qMesh.geometry);
-  if ( tsasaMesh ) inicializi3DQox2n2kn(tsasaMesh.geometry);
+  s2k61o3DN2kCsaRa(mut6qMesh.geometry);
+  if ( tsasaMesh ) s2k61o3DN2kCsaRa(tsasaMesh.geometry);
   if ( kozunuMesh3D ) {
     kozunuMesh3D.geometry.dispose();
-    const [ fl, fg ] = qoxa();
+    const [ QoxaKso, Pal6Kso ] = qoxa();
     qoxaBazo3D = kf2QoxaZace({
-      qoxa: fl, pal6: fg, weh2: mut6qK6h6Weh2En,
+      qoxa: QoxaKso, pal6: Pal6Kso, weh2: mut6qK6h6Weh2En,
       n2kArko: 0o100,
     });
     kozunuMesh3D.geometry = qoxaBazo3D.qoxa;
   }
-  tlak23DCakamahan({ ix0: 0o0, iz0: 0o0, ix1: N, iz1: N });
+  tlak23DCakamahaCsaRa({ BaHaSkeK2X0: 0o0, BaHaSkeK2Z0: 0o0, BaHaSkeK2X1: KubK2, BaHaSkeK2Z1: KubK2 });
 }
 
-function mut6q3D(x: number, z: number): number { return mut6qL6da(x, z) * YTROIGO; }
+function mut6q3D(N2kX: number, N2kZ: number): number { return mut6qL6da(N2kX, N2kZ) * YTROIGO; }
 
-export function vepaqTom6Hatsiqn3D(): void {
+export function vepaqTom6Hatsiq3D(): void {
   if ( !tsiqGrupo3D ) return;
   for ( const m2rap2 of tsiqGrupo3D.children.slice() ) {
     tsiqGrupo3D.remove(m2rap2);
     if ( m2rap2 instanceof THREE.Mesh ) m2rap2.geometry.dispose();
   }
-  for ( let i = 0o0; i < hatsiq.length; i++ ) {
-    const f = hatsiq[i];
-    const r = 0o1/0o2 + Math.min(0o63/0o40, f.las * 0o1/0o20);
-    const sfero = new THREE.Mesh(
-      new THREE.SphereGeometry(r, 0o14, 0o10),
+  for ( let BaHaSkeK2 = 0o0; BaHaSkeK2 < hatsiq.length; BaHaSkeK2++ ) {
+    const Ca1ara = hatsiq[BaHaSkeK2];
+    const SkeK2R = 0o1/0o2 + Math.min(0o63/0o40, Ca1ara.las * 0o1/0o20);
+    const SferoSak = new THREE.Mesh(
+      new THREE.SphereGeometry(SkeK2R, 0o14, 0o10),
       new THREE.MeshStandardMaterial({
-        color: i === sukf2qitaTsiq ? 0xd8f0f8 : 0x48a8d0,
+        color: BaHaSkeK2 === sukf2qitaTsiq ? 0xd8f0f8 : 0x48a8d0,
         emissive: 0x206080, roughness: 0o23/0o100, metalness: 0o1/0o10,
       }));
-    sfero.position.set(f.x, mut6qL6da(f.x, f.z) * YTROIGO + r, f.z);
-    tsiqGrupo3D.add(sfero);
-    const c2q = new THREE.Mesh(
-      new THREE.TorusGeometry(r * 0o155/0o100, r * 0o5/0o40, 0o10, 0o24),
+    SferoSak.position.set(Ca1ara.x, mut6qL6da(Ca1ara.x, Ca1ara.z) * YTROIGO + SkeK2R, Ca1ara.z);
+    tsiqGrupo3D.add(SferoSak);
+    const C2qSak = new THREE.Mesh(
+      new THREE.TorusGeometry(SkeK2R * 0o155/0o100, SkeK2R * 0o5/0o40, 0o10, 0o24),
       new THREE.MeshStandardMaterial({ color: 0xe8f8f8, roughness: 0o1/0o2, metalness: 0o0 }));
-    c2q.rotation.x = -Math.PI / 0o2;
-    c2q.position.set(f.x, mut6qL6da(f.x, f.z) * YTROIGO + 0o1/0o4, f.z);
-    tsiqGrupo3D.add(c2q);
+    C2qSak.rotation.x = -Math.PI / 0o2;
+    C2qSak.position.set(Ca1ara.x, mut6qL6da(Ca1ara.x, Ca1ara.z) * YTROIGO + 0o1/0o4, Ca1ara.z);
+    tsiqGrupo3D.add(C2qSak);
   }
 }
 
-function tlak2FormanBazon3D(): void {
+function tlak2TozuBazo3D(): void {
   if ( !qoxaBazo3D ) return;
   qoxaBazo3D.qoxa3ak2(mut6q3D, NALAPSAZY * YTROIGO);
 }
@@ -233,19 +233,19 @@ function eniri3D(): void {
   try {
     kagani3d = new THREE.Scene();
 
-    const cieloK = document.createElement("canvas");
-    cieloK.width = 0o2; cieloK.height = 0o200;
-    const ck = cieloK.getContext("2d");
-    if ( !ck ) throw new Error("( ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ) 2D ｡ ſɭэ }ʃᴜ ｡");
-    const cieloGradiento = ck.createLinearGradient(0o0, 0o0, 0o0, 0o200);
-    cieloGradiento.addColorStop(0o0, "#70a8d8");
-    cieloGradiento.addColorStop(0o5/0o10, "#a8d0e8");
-    cieloGradiento.addColorStop(0o1, "#e0f0f0");
-    ck.fillStyle = cieloGradiento;
-    ck.fillRect(0o0, 0o0, 0o2, 0o200);
-    const cieloCac2sex = new THREE.CanvasTexture(cieloK);
-    cieloCac2sex.colorSpace = THREE.SRGBColorSpace;
-    kagani3d.background = cieloCac2sex;
+    const SaNaK = document.createElement("canvas");
+    SaNaK.width = 0o2; SaNaK.height = 0o200;
+    const CakamahaKso = SaNaK.getContext("2d");
+    if ( !CakamahaKso ) throw new Error("( ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ) 2D ｡ ſɭэ }ʃᴜ ｡");
+    const SaNaKs2bu = CakamahaKso.createLinearGradient(0o0, 0o0, 0o0, 0o200);
+    SaNaKs2bu.addColorStop(0o0, "#70a8d8");
+    SaNaKs2bu.addColorStop(0o5/0o10, "#a8d0e8");
+    SaNaKs2bu.addColorStop(0o1, "#e0f0f0");
+    CakamahaKso.fillStyle = SaNaKs2bu;
+    CakamahaKso.fillRect(0o0, 0o0, 0o2, 0o200);
+    const SaNaKs2buWeh2 = new THREE.CanvasTexture(SaNaK);
+    SaNaKs2buWeh2.colorSpace = THREE.SRGBColorSpace;
+    kagani3d.background = SaNaKs2buWeh2;
     kagani3d.fog = new THREE.Fog(0xe0f0f0, 0o1000, 0o3000);
     catahaq3d = new THREE.PerspectiveCamera(0o62, 0o1, 0o1, 0o4770);
     catahaq3d.position.set(0o400, 0o300, 0o400);
@@ -261,23 +261,23 @@ function eniri3D(): void {
 
     catsaraQatsiiken( kagani3d, tona3d );
 
-    const N1 = N + 0o1;
-    const zace = new THREE.BufferGeometry();
-    zace.setAttribute("position", new THREE.BufferAttribute(new Float32Array(N1 * N1 * 0o3), 0o3));
-    zace.setAttribute("color", new THREE.BufferAttribute(new Float32Array(N1 * N1 * 0o3), 0o3));
-    zace.setIndex(new THREE.BufferAttribute(vepaq3DIndeksojn(), 0o1));
-    inicializi3DQox2n2kn(zace);
-    mut6qMesh = new THREE.Mesh(zace, new THREE.MeshStandardMaterial({
+    const N1 = KubK2 + 0o1;
+    const VoP2 = new THREE.BufferGeometry();
+    VoP2.setAttribute("position", new THREE.BufferAttribute(new Float32Array(N1 * N1 * 0o3), 0o3));
+    VoP2.setAttribute("color", new THREE.BufferAttribute(new Float32Array(N1 * N1 * 0o3), 0o3));
+    VoP2.setIndex(new THREE.BufferAttribute(vepaq3DBaHaSkeK2CsaRa(), 0o1));
+    s2k61o3DN2kCsaRa(VoP2);
+    mut6qMesh = new THREE.Mesh(VoP2, new THREE.MeshStandardMaterial({
       vertexColors: true, roughness: 0o73/0o100, metalness: 0o0,
     }));
     kagani3d.add(mut6qMesh);
 
-    const [ fl, fg ] = qoxa();
+    const [ QoxaKso, Pal6Kso ] = qoxa();
     qoxaBazo3D = kf2QoxaZace({
-      qoxa: fl, pal6: fg, weh2: mut6qK6h6Weh2En,
+      qoxa: QoxaKso, pal6: Pal6Kso, weh2: mut6qK6h6Weh2En,
       n2kArko: 0o100,
     });
-    tlak2FormanBazon3D();
+    tlak2TozuBazo3D();
     kozunuMesh3D = new THREE.Mesh(qoxaBazo3D.qoxa, new THREE.MeshStandardMaterial({
       vertexColors: true, roughness: 0o1, metalness: 0o0,
     }));
@@ -285,8 +285,8 @@ function eniri3D(): void {
 
     const tsasaVecax2l = new THREE.BufferGeometry();
     tsasaVecax2l.setAttribute("position", new THREE.BufferAttribute(new Float32Array(N1 * N1 * 0o3), 0o3));
-    tsasaVecax2l.setIndex(new THREE.BufferAttribute(vepaq3DIndeksojn(), 0o1));
-    inicializi3DQox2n2kn(tsasaVecax2l);
+    tsasaVecax2l.setIndex(new THREE.BufferAttribute(vepaq3DBaHaSkeK2CsaRa(), 0o1));
+    s2k61o3DN2kCsaRa(tsasaVecax2l);
 
     tsasaMesh = new THREE.Mesh(tsasaVecax2l, new THREE.MeshStandardMaterial({
       color: 0x287888, transparent: true, opacity: 0o43/0o100,
@@ -297,31 +297,31 @@ function eniri3D(): void {
 
     tsiqGrupo3D = new THREE.Group();
     kagani3d.add(tsiqGrupo3D);
-    vepaqTom6Hatsiqn3D();
+    vepaqTom6Hatsiq3D();
 
-    zace.computeVertexNormals();
+    VoP2.computeVertexNormals();
     tsasaVecax2l.computeVertexNormals();
 
     const ringaVecax2l = new THREE.BufferGeometry();
-    ringaVecax2l.setAttribute("position", new THREE.BufferAttribute(new Float32Array(( RINGAPUNKTOJ + 0o1 ) * 0o3), 0o3));
-    ringaObjekto = new THREE.Line(ringaVecax2l, new THREE.LineBasicMaterial({ color: 0xffffff }));
-    ringaObjekto.visible = false;
-    kagani3d.add(ringaObjekto);
+    ringaVecax2l.setAttribute("position", new THREE.BufferAttribute(new Float32Array(( RINGAPUNKTCsaRa + 0o1 ) * 0o3), 0o3));
+    C2qCa1ara = new THREE.Line(ringaVecax2l, new THREE.LineBasicMaterial({ color: 0xffffff }));
+    C2qCa1ara.visible = false;
+    kagani3d.add(C2qCa1ara);
 
-    oxemaniGrupo3D = new THREE.Group();
-    oxemaniGrupo3D.visible = tsekeVidebla("hazace");
-    kagani3d.add(oxemaniGrupo3D);
-    vepaqTom6Hatoxemani();
+    ca1araGrupo3D = new THREE.Group();
+    ca1araGrupo3D.visible = tsekeMo("ca1ara");
+    kagani3d.add(ca1araGrupo3D);
+    vepaqTom6Ca1ara();
 
     qox2n2kGrupo3D = new THREE.Group();
-    qox2n2kGrupo3D.visible = tsekeVidebla("qox2n2k");
+    qox2n2kGrupo3D.visible = tsekeMo("qox2n2k");
     kagani3d.add(qox2n2kGrupo3D);
-    vepaqTom6Qox2n2kn3D();
+    vepaqTom6Qox2n2kCsaRa3D();
 
     k6h6Grupo3D = new THREE.Group();
-    k6h6Grupo3D.visible = tsekeVidebla("hak6h6");
+    k6h6Grupo3D.visible = tsekeMo("hak6h6");
     kagani3d.add(k6h6Grupo3D);
-    vepaqTom6Hak6h6n3D();
+    vepaqTom6K6h6CsaRa3D();
 
     hakama3d = new OrbitControls(catahaq3d, tona3d.domElement);
     hakama3d.target.set(0o0, 0o0, 0o0);
@@ -332,64 +332,64 @@ function eniri3D(): void {
     hakama3d.maxPolarAngle = Math.PI * 0o37/0o100;
     hakama3d.mouseButtons = { LEFT: -0o1, MIDDLE: THREE.MOUSE.PAN, RIGHT: THREE.MOUSE.ROTATE };
     hakama3d.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
-    tlak23DCakamahan({ ix0: 0o0, ix1: N - 0o1, iz0: 0o0, iz1: N - 0o1 });
+    tlak23DCakamahaCsaRa({ BaHaSkeK2X0: 0o0, BaHaSkeK2X1: KubK2 - 0o1, BaHaSkeK2Z0: 0o0, BaHaSkeK2Z1: KubK2 - 0o1 });
   } catch ( tlohk2nik2p2 ) {
     console.error("( ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ) 3D ｡ ɭʃᴜ ｡" , tlohk2nik2p2);
-    statuso("3D ｡ ɭʃᴜ ｡");
-    tsiinanusabosaiVidon(false);
+    Luj2("3D ｡ ɭʃᴜ ｡");
+    tsiinanusabosaiVid(false);
   }
 }
 
-export function tlak23DCakamahan(g: KradaRektangulo): void {
+export function tlak23DCakamahaCsaRa(SkeK2G: KradKaCsa): void {
   if ( !mut6qMesh ) return;
-  const N1 = N + 0o1;
+  const N1 = KubK2 + 0o1;
   const haxekuxa = mut6qMesh.geometry.attributes.position;
-  const kol = mut6qMesh.geometry.attributes.color;
-  const ix0 = Math.max(0o0, g.ix0), ix1 = Math.min(N, g.ix1 + 0o1);
-  const iz0 = Math.max(0o0, g.iz0), iz1 = Math.min(N, g.iz1 + 0o1);
-  for ( let j = iz0; j <= iz1; j++ ) {
-    for ( let i = ix0; i <= ix1; i++ ) {
-      const v = ( j * N1 + i ) * 0o3;
+  const KolSak = mut6qMesh.geometry.attributes.color;
+  const BaHaSkeK2X0 = Math.max(0o0, SkeK2G.BaHaSkeK2X0), BaHaSkeK2X1 = Math.min(KubK2, SkeK2G.BaHaSkeK2X1 + 0o1);
+  const BaHaSkeK2Z0 = Math.max(0o0, SkeK2G.BaHaSkeK2Z0), BaHaSkeK2Z1 = Math.min(KubK2, SkeK2G.BaHaSkeK2Z1 + 0o1);
+  for ( let BaHaSkeK2Du = BaHaSkeK2Z0; BaHaSkeK2Du <= BaHaSkeK2Z1; BaHaSkeK2Du++ ) {
+    for ( let BaHaSkeK2 = BaHaSkeK2X0; BaHaSkeK2 <= BaHaSkeK2X1; BaHaSkeK2++ ) {
+      const SkeK2V = ( BaHaSkeK2Du * N1 + BaHaSkeK2 ) * 0o3;
 
-      const x = haxekuxa.array[v], z = haxekuxa.array[v + 0o2];
-      const d = hal6da[Math.min(j, N - 0o1) * N + Math.min(i, N - 0o1)];
+      const N2kX = haxekuxa.array[SkeK2V], N2kZ = haxekuxa.array[SkeK2V + 0o2];
+      const SkeK2D = hal6da[Math.min(BaHaSkeK2Du, KubK2 - 0o1) * KubK2 + Math.min(BaHaSkeK2, KubK2 - 0o1)];
 
-      const kav = tsasaTseuni ? tsasaTseuni.hah6k6[Math.min(j, N - 0o1) * N + Math.min(i, N - 0o1)] : 0o0;
-      const h = kozonuL6da(x, z) + d + kav;
-      haxekuxa.array[v + 0o1] = h * YTROIGO;
+      const KavSak = tsasaTseuni ? tsasaTseuni.hah6k6[Math.min(BaHaSkeK2Du, KubK2 - 0o1) * KubK2 + Math.min(BaHaSkeK2, KubK2 - 0o1)] : 0o0;
+      const L6DaH = kozonuL6da(N2kX, N2kZ) + SkeK2D + KavSak;
+      haxekuxa.array[SkeK2V + 0o1] = L6DaH * YTROIGO;
 
-      const [ , deklX, deklZ ] = l6daKunDerivajoj(x, z);
-      const k = alneq2qBiomanNuancon(kozuaWeh2(h, x, z, Math.hypot(deklX, deklZ)), x, z, d);
-      skrapaLinia.setRGB(k[0o0] / 0o377, k[0o1] / 0o377, k[0o2] / 0o377, THREE.SRGBColorSpace);
-      kol.array[v] = skrapaLinia.r;
-      kol.array[v + 0o1] = skrapaLinia.g;
-      kol.array[v + 0o2] = skrapaLinia.b;
+      const [ , DeklN2kX, DeklN2kZ ] = l6daKunKx2CsaRa(N2kX, N2kZ);
+      const C2kLigo = SiraqBiomaNuancoCsaRa(kozuaWeh2(L6DaH, N2kX, N2kZ, Math.hypot(DeklN2kX, DeklN2kZ)), N2kX, N2kZ, SkeK2D);
+      skrapaLinia.setRGB(C2kLigo[0o0] / 0o377, C2kLigo[0o1] / 0o377, C2kLigo[0o2] / 0o377, THREE.SRGBColorSpace);
+      KolSak.array[SkeK2V] = skrapaLinia.r;
+      KolSak.array[SkeK2V + 0o1] = skrapaLinia.g;
+      KolSak.array[SkeK2V + 0o2] = skrapaLinia.b;
     }
   }
   haxekuxa.needsUpdate = true;
-  kol.needsUpdate = true;
-  tlak23DTsasan(g);
+  KolSak.needsUpdate = true;
+  tlak23DTsasaCsaRa(SkeK2G);
   mut6qMesh.geometry.computeVertexNormals();
-  tlak2FormanBazon3D();
+  tlak2TozuBazo3D();
 }
 
-function tlak23DTsasan(g: KradaRektangulo): void {
+function tlak23DTsasaCsaRa(SkeK2G: KradKaCsa): void {
   if ( !tsasaMesh ) return;
-  const N1 = N + 0o1;
+  const N1 = KubK2 + 0o1;
   const haxekuxa = tsasaMesh.geometry.attributes.position;
-  const ix0 = Math.max(0o0, g.ix0), ix1 = Math.min(N, g.ix1 + 0o1);
-  const iz0 = Math.max(0o0, g.iz0), iz1 = Math.min(N, g.iz1 + 0o1);
-  for ( let j = iz0; j <= iz1; j++ ) {
-    const z = Z0 + j * Tona;
-    for ( let i = ix0; i <= ix1; i++ ) {
-      const x = X0 + i * Tona;
-      const v = ( j * N1 + i ) * 0o3;
-      const niv = tsasaVem2De(i, j, x, z);
-      if ( niv === null ) {
-        const d = hal6da[Math.min(j, N - 0o1) * N + Math.min(i, N - 0o1)];
-        haxekuxa.array[v + 0o1] = ( kozonuL6da(x, z) + d - 0o20 ) * YTROIGO;
+  const BaHaSkeK2X0 = Math.max(0o0, SkeK2G.BaHaSkeK2X0), BaHaSkeK2X1 = Math.min(KubK2, SkeK2G.BaHaSkeK2X1 + 0o1);
+  const BaHaSkeK2Z0 = Math.max(0o0, SkeK2G.BaHaSkeK2Z0), BaHaSkeK2Z1 = Math.min(KubK2, SkeK2G.BaHaSkeK2Z1 + 0o1);
+  for ( let BaHaSkeK2Du = BaHaSkeK2Z0; BaHaSkeK2Du <= BaHaSkeK2Z1; BaHaSkeK2Du++ ) {
+    const N2kZ = N2kZ0 + BaHaSkeK2Du * TozuP2t6;
+    for ( let BaHaSkeK2 = BaHaSkeK2X0; BaHaSkeK2 <= BaHaSkeK2X1; BaHaSkeK2++ ) {
+      const N2kX = N2kX0 + BaHaSkeK2 * TozuP2t6;
+      const SkeK2V = ( BaHaSkeK2Du * N1 + BaHaSkeK2 ) * 0o3;
+      const Nivel = tsasaVem2De(BaHaSkeK2, BaHaSkeK2Du, N2kX, N2kZ);
+      if ( Nivel === null ) {
+        const SkeK2D = hal6da[Math.min(BaHaSkeK2Du, KubK2 - 0o1) * KubK2 + Math.min(BaHaSkeK2, KubK2 - 0o1)];
+        haxekuxa.array[SkeK2V + 0o1] = ( kozonuL6da(N2kX, N2kZ) + SkeK2D - 0o20 ) * YTROIGO;
       } else {
-        haxekuxa.array[v + 0o1] = niv * YTROIGO;
+        haxekuxa.array[SkeK2V + 0o1] = Nivel * YTROIGO;
       }
     }
   }
@@ -399,11 +399,11 @@ function tlak23DTsasan(g: KradaRektangulo): void {
 const radiaCabole = new THREE.Raycaster();
 const radiaMuso = new THREE.Vector2();
 
-function radiaXes2waz(e: PointerEvent): THREE.Vector3 | null {
+function radiaXes2waz(CalE: PointerEvent): THREE.Vector3 | null {
   if ( !tona3d || !hakama3d || !catahaq3d || !mut6qMesh ) return null;
-  const rect = tona3d.domElement.getBoundingClientRect();
-  radiaMuso.x = ( ( e.clientX - rect.left ) / rect.width ) * 0o2 - 0o1;
-  radiaMuso.y = -( ( e.clientY - rect.top ) / rect.height ) * 0o2 + 0o1;
+  const KaCsaCal = tona3d.domElement.getBoundingClientRect();
+  radiaMuso.x = ( ( CalE.clientX - KaCsaCal.left ) / KaCsaCal.width ) * 0o2 - 0o1;
+  radiaMuso.y = -( ( CalE.clientY - KaCsaCal.top ) / KaCsaCal.height ) * 0o2 + 0o1;
 
   hakama3d.update();
   catahaq3d.updateMatrixWorld();
@@ -412,179 +412,179 @@ function radiaXes2waz(e: PointerEvent): THREE.Vector3 | null {
   return haxes2waz.length > 0o0 ? haxes2waz[0o0].point : null;
 }
 
-function tlak2Ringon(p: THREE.Vector3 | null): void {
-  if ( !ringaObjekto ) return;
-  if ( !p ) { ringaObjekto.visible = false; return; }
-  const r = oxemaniModo() ? 0o3/0o2 : ka5ik();
-  const haxekuxa = ringaObjekto.geometry.attributes.position.array;
-  for ( let a = 0o0; a <= RINGAPUNKTOJ; a++ ) {
+function tlak2C2qCsaRa(SkeK2P: THREE.Vector3 | null): void {
+  if ( !C2qCa1ara ) return;
+  if ( !SkeK2P ) { C2qCa1ara.visible = false; return; }
+  const SkeK2R = ca1araModo() ? 0o3/0o2 : ka5ik();
+  const haxekuxa = C2qCa1ara.geometry.attributes.position.array;
+  for ( let Ca1araA = 0o0; Ca1araA <= RINGAPUNKTCsaRa; Ca1araA++ ) {
 
-    const t = a / RINGAPUNKTOJ * 0o4;
-    const kek = Math.floor(t) % 0o4;
-    const f = t - Math.floor(t);
-    const deX = [ 0o0, 0o1, 0o0, -0o1 ][ kek ], deZ = [ -0o1, 0o0, 0o1, 0o0 ][ kek ];
-    const alX = [ 0o1, 0o0, -0o1, 0o0 ][ kek ], alZ = [ 0o0, 0o1, 0o0, -0o1 ][ kek ];
-    const x = p.x + ( deX + ( alX - deX ) * f ) * r;
-    const z = p.z + ( deZ + ( alZ - deZ ) * f ) * r;
-    const h = mut6qL6da(x, z);
-    haxekuxa[a * 0o3] = x;
-    haxekuxa[a * 0o3 + 0o1] = h * YTROIGO;
-    haxekuxa[a * 0o3 + 0o2] = z;
+    const KsoT = Ca1araA / RINGAPUNKTCsaRa * 0o4;
+    const kek = Math.floor(KsoT) % 0o4;
+    const Ca1ara = KsoT - Math.floor(KsoT);
+    const N2kXKso = [ 0o0, 0o1, 0o0, -0o1 ][ kek ], N2kZKso = [ -0o1, 0o0, 0o1, 0o0 ][ kek ];
+    const N2kXAl = [ 0o1, 0o0, -0o1, 0o0 ][ kek ], N2kZAl = [ 0o0, 0o1, 0o0, -0o1 ][ kek ];
+    const N2kX = SkeK2P.x + ( N2kXKso + ( N2kXAl - N2kXKso ) * Ca1ara ) * SkeK2R;
+    const N2kZ = SkeK2P.z + ( N2kZKso + ( N2kZAl - N2kZKso ) * Ca1ara ) * SkeK2R;
+    const L6DaH = mut6qL6da(N2kX, N2kZ);
+    haxekuxa[Ca1araA * 0o3] = N2kX;
+    haxekuxa[Ca1araA * 0o3 + 0o1] = L6DaH * YTROIGO;
+    haxekuxa[Ca1araA * 0o3 + 0o2] = N2kZ;
   }
-  ringaObjekto.geometry.attributes.position.needsUpdate = true;
-  ringaObjekto.geometry.setDrawRange(0o0, RINGAPUNKTOJ + 0o1);
-  ringaObjekto.visible = true;
+  C2qCa1ara.geometry.attributes.position.needsUpdate = true;
+  C2qCa1ara.geometry.setDrawRange(0o0, RINGAPUNKTCsaRa + 0o1);
+  C2qCa1ara.visible = true;
 }
 
-export function tlak23DnIlon(): void {
+export function tlak23DnIloCsaRa(): void {
   if ( !hakama3d ) return;
 
-  const moviga = tsekeMovigi() && !oxemaniModo();
-  hakama3d.mouseButtons.LEFT = moviga ? THREE.MOUSE.ROTATE : -0o1;
-  if ( moviga ){
-    radiaTreno = null;
-    catsaraPlatiganCelon(null);
-    tlak2Ringon(null);
+  const VaXaFe = tsekeVaXaFe() && !ca1araModo();
+  hakama3d.mouseButtons.LEFT = VaXaFe ? THREE.MOUSE.ROTATE : -0o1;
+  if ( VaXaFe ){
+    radiaSak = null;
+    catsaraTozuN2k(null);
+    tlak2C2qCsaRa(null);
   }
 }
 
-function peniko3dSaxei(e: PointerEvent): void {
-  if ( e.button !== 0o0 || e.pointerType === "touch" ) return;
+function S2l2me3DKf2(CalE: PointerEvent): void {
+  if ( CalE.button !== 0o0 || CalE.pointerType === "touch" ) return;
 
-  if ( oxemaniModo() ) {
-    const p = radiaXes2waz(e);
-    if ( !p ) return;
-    if ( oxemaniIlo() === "movigi" ) {
-      const ind = oxemaniJeN2k(p.x, p.z);
-      if ( ind >= 0o0 ) saxeiObjektanTrenon(ind, p.x, p.z);
-    } else if ( oxemaniIlo() === "h2li" ) {
-      const ind = oxemaniJeN2k(p.x, p.z);
-      if ( ind >= 0o0 ) h2liObjekton(ind);
+  if ( ca1araModo() ) {
+    const SkeK2P = radiaXes2waz(CalE);
+    if ( !SkeK2P ) return;
+    if ( ca1araIlo() === "vaXaFe" ) {
+      const BaHaSkeK2 = ca1araJeN2k(SkeK2P.x, SkeK2P.z);
+      if ( BaHaSkeK2 >= 0o0 ) saxeCa1araSak(BaHaSkeK2, SkeK2P.x, SkeK2P.z);
+    } else if ( ca1araIlo() === "neKaL2" ) {
+      const BaHaSkeK2 = ca1araJeN2k(SkeK2P.x, SkeK2P.z);
+      if ( BaHaSkeK2 >= 0o0 ) neKaL2Ca1ara(BaHaSkeK2);
     } else {
-      neq2qObjekton(p.x, p.z);
+      neq2qCa1ara(SkeK2P.x, SkeK2P.z);
     }
     return;
   }
-  if ( tsekeMovigi() ){ bal23d.style.cursor = "grabbing"; return; }
+  if ( tsekeVaXaFe() ){ bal23d.style.cursor = "grabbing"; return; }
 
   if ( tikCax2l() === "qox2n2k" ) return;
-  const p = radiaXes2waz(e);
-  if ( !p ) return;
-  e.preventDefault();
+  const SkeK2P = radiaXes2waz(CalE);
+  if ( !SkeK2P ) return;
+  CalE.preventDefault();
 
   if ( siicatsiicana() === "tsasa" ) {
-    const ind = tsiqJeN2k(p.x, p.z);
-    if ( ind >= 0o0 ) saxeiFontanTrenon(ind, p.x, p.z);
-    else neq2qTsiqn(p.x, p.z);
+    const BaHaSkeK2 = tsiqJeN2k(SkeK2P.x, SkeK2P.z);
+    if ( BaHaSkeK2 >= 0o0 ) kf2FontanSakCsaRa(BaHaSkeK2, SkeK2P.x, SkeK2P.z);
+    else neq2qTsiqCsaRa(SkeK2P.x, SkeK2P.z);
     return;
   }
   if ( siicatsiicana() === "tsasaforvisxi" ) {
-    const ind = tsiqJeN2k(p.x, p.z);
-    if ( ind >= 0o0 ) h2liTsiqn(ind);
+    const BaHaSkeK2 = tsiqJeN2k(SkeK2P.x, SkeK2P.z);
+    if ( BaHaSkeK2 >= 0o0 ) neKaL2TsiqCsaRa(BaHaSkeK2);
     return;
   }
-  momenti();
-  catsaraTsasaTrenantan(true);
-  catsaraPlatiganCelon(siicatsiicana() === "platigi" ? kozonuL6da(p.x, p.z) + l6daInterp(p.x, p.z) : null);
-  radiaTreno = { lastX: p.x, lastZ: p.z, ix0: 0o10 ** 0o12, ix1: -( 0o10 ** 0o12 ), iz0: 0o10 ** 0o12, iz1: -( 0o10 ** 0o12 ), t12na: new Map<number, number>() };
-  peniko3dTona(p.x, p.z);
+  s2k61oKuMuT2f();
+  catsaraTsasaSaktaCsaRa(true);
+  catsaraTozuN2k(siicatsiicana() === "tozu" ? kozonuL6da(SkeK2P.x, SkeK2P.z) + l6daInterp(SkeK2P.x, SkeK2P.z) : null);
+  radiaSak = { antaupaX: SkeK2P.x, antaupaZ: SkeK2P.z, BaHaSkeK2X0: 0o10 ** 0o12, BaHaSkeK2X1: -( 0o10 ** 0o12 ), BaHaSkeK2Z0: 0o10 ** 0o12, BaHaSkeK2Z1: -( 0o10 ** 0o12 ), t12na: new Map<number, number>() };
+  s2l2me3dTona(SkeK2P.x, SkeK2P.z);
 }
-function peniko3dMovi(e: PointerEvent): void {
-  if ( tsekeMovigi() && !oxemaniModo() ) return;
-  const p = radiaXes2waz(e);
-  radiaN2k = p;
-  tlak2Ringon(p);
-  if ( oxemaniModo() ) {
-    tlak2Haqan2k(p ? p.x : null, p ? p.z : null);
+function s2l2me3dMovi(CalE: PointerEvent): void {
+  if ( tsekeVaXaFe() && !ca1araModo() ) return;
+  const SkeK2P = radiaXes2waz(CalE);
+  radiaN2k = SkeK2P;
+  tlak2C2qCsaRa(SkeK2P);
+  if ( ca1araModo() ) {
+    tlak2Haqan2k(SkeK2P ? SkeK2P.x : null, SkeK2P ? SkeK2P.z : null);
 
-    if ( oxemaniTrenata() >= 0o0 && p ) sxangiObjektanXekuxan(oxemaniTrenata(), p.x, p.z);
+    if ( ca1araSakata() >= 0o0 && SkeK2P ) vasaCa1aranN2kXekuxa(ca1araSakata(), SkeK2P.x, SkeK2P.z);
   }
-  if ( siicatsiicana() === "tsasa" && tsiqTrenata >= 0o0 && p ) {
-    sxangiFontanXekuxan(tsiqTrenata, p.x, p.z);
+  if ( siicatsiicana() === "tsasa" && tsiqSakata >= 0o0 && SkeK2P ) {
+    vasataFontanXekuxaCsaRa(tsiqSakata, SkeK2P.x, SkeK2P.z);
     return;
   }
-  if ( !radiaTreno || !p ) return;
-  peniko3dTona(p.x, p.z);
+  if ( !radiaSak || !SkeK2P ) return;
+  s2l2me3dTona(SkeK2P.x, SkeK2P.z);
 }
-function peniko3dFini(): void {
-  radiaTreno = null;
-  catsaraPlatiganCelon(null);
-  finiObjektanTrenon();
-  finiFontanTrenon();
-  catsaraTsasaTrenantan(false);
-  if ( tsekeMovigi() )bal23d.style.cursor = "grab";
+function S2l2me3DKak(): void {
+  radiaSak = null;
+  catsaraTozuN2k(null);
+  fu36Ca1araSak();
+  kakFontanSakCsaRa();
+  catsaraTsasaSaktaCsaRa(false);
+  if ( tsekeVaXaFe() )bal23d.style.cursor = "grab";
 }
 
-function peniko3dTona(cx: number, cz: number): void {
-  const t = radiaTreno;
-  if ( !t ) return;
-  const h6kuni = Math.hypot(cx - t.lastX, cz - t.lastZ);
+function s2l2me3dTona(N2kXCenter: number, N2kZCenter: number): void {
+  const KsoT = radiaSak;
+  if ( !KsoT ) return;
+  const h6kuni = Math.hypot(N2kXCenter - KsoT.antaupaX, N2kZCenter - KsoT.antaupaZ);
   const havepat6ni = Math.max(0o1, Math.ceil(h6kuni / ( 0o23/0o40 )));
-  for ( let k = 0o1; k <= havepat6ni; k++ ) {
-    const px = t.lastX + ( cx - t.lastX ) * k / havepat6ni;
-    const pz = t.lastZ + ( cz - t.lastZ ) * k / havepat6ni;
-    const g = siicatsiicanaApliki(px, pz, ka5ik(), g2sa(), siicatsiicana(), t.t12na);
-    t.ix0 = Math.min(t.ix0, g.ix0); t.ix1 = Math.max(t.ix1, g.ix1);
-    t.iz0 = Math.min(t.iz0, g.iz0); t.iz1 = Math.max(t.iz1, g.iz1);
+  for ( let C2kLigo = 0o1; C2kLigo <= havepat6ni; C2kLigo++ ) {
+    const CalN2kX = KsoT.antaupaX + ( N2kXCenter - KsoT.antaupaX ) * C2kLigo / havepat6ni;
+    const P2t6Z = KsoT.antaupaZ + ( N2kZCenter - KsoT.antaupaZ ) * C2kLigo / havepat6ni;
+    const SkeK2G = siicatsiicanaApliki(CalN2kX, P2t6Z, ka5ik(), g2sa(), siicatsiicana(), KsoT.t12na);
+    KsoT.BaHaSkeK2X0 = Math.min(KsoT.BaHaSkeK2X0, SkeK2G.BaHaSkeK2X0); KsoT.BaHaSkeK2X1 = Math.max(KsoT.BaHaSkeK2X1, SkeK2G.BaHaSkeK2X1);
+    KsoT.BaHaSkeK2Z0 = Math.min(KsoT.BaHaSkeK2Z0, SkeK2G.BaHaSkeK2Z0); KsoT.BaHaSkeK2Z1 = Math.max(KsoT.BaHaSkeK2Z1, SkeK2G.BaHaSkeK2Z1);
   }
 
-  const deX = t.lastX, deZ = t.lastZ;
-  t.lastX = cx; t.lastZ = cz;
-  s2tasVeq6k2itan();
+  const N2kX = KsoT.antaupaX, N2kZ = KsoT.antaupaZ;
+  KsoT.antaupaX = N2kXCenter; KsoT.antaupaZ = N2kZCenter;
+  s2tasVeq6k2itaCsaRa();
 
-  s2tasTsasaS23ohk2sain();
-  statuso("ſɭэ j͐ʃꞇ ｡ ɭʃᴜ");
-  const r = ka5ik();
-  const px0 = Math.max(0o0, Math.min(REZ - 0o1, mondoxAlPikselo(Math.max(deX, cx) + r + 0o1)));
-  const px1 = Math.max(0o0, Math.min(REZ - 0o1, mondoxAlPikselo(Math.min(deX, cx) - r - 0o1)));
-  const py0 = Math.max(0o0, Math.min(REZ - 0o1, mondozAlPikselo(Math.max(deZ, cz) + r + 0o1)));
-  const py1 = Math.max(0o0, Math.min(REZ - 0o1, mondozAlPikselo(Math.min(deZ, cz) - r - 0o1)));
-  revek2feDeklik6h6n(px0 - 0o2, py0 - 0o2, px1 + 0o2, py1 + 0o2);
-  pentri(px0, py0, px1, py1);
-  s2tasDesegnon();
-  tlak23DCakamahan({ ix0: t.ix0, ix1: t.ix1, iz0: t.iz0, iz1: t.iz1 });
+  s2tasTsasaS23ohk2saiCsaRa();
+  Luj2("ſɭэ j͐ʃꞇ ｡ ɭʃᴜ");
+  const SkeK2R = ka5ik();
+  const N2kX0 = Math.max(0o0, Math.min(CalK2 - 0o1, jeN2kXAlCal(Math.max(N2kX, N2kXCenter) + SkeK2R + 0o1)));
+  const N2kX1 = Math.max(0o0, Math.min(CalK2 - 0o1, jeN2kXAlCal(Math.min(N2kX, N2kXCenter) - SkeK2R - 0o1)));
+  const N2kY0 = Math.max(0o0, Math.min(CalK2 - 0o1, jeN2kZAlCal(Math.max(N2kZ, N2kZCenter) + SkeK2R + 0o1)));
+  const N2kY1 = Math.max(0o0, Math.min(CalK2 - 0o1, jeN2kZAlCal(Math.min(N2kZ, N2kZCenter) - SkeK2R - 0o1)));
+  kx2K2feDeklik6h6CsaRa(N2kX0 - 0o2, N2kY0 - 0o2, N2kX1 + 0o2, N2kY1 + 0o2);
+  pentri(N2kX0, N2kY0, N2kX1, N2kY1);
+  s2tasDesegnoCsaRa();
+  tlak23DCakamahaCsaRa({ BaHaSkeK2X0: KsoT.BaHaSkeK2X0, BaHaSkeK2X1: KsoT.BaHaSkeK2X1, BaHaSkeK2Z0: KsoT.BaHaSkeK2Z0, BaHaSkeK2Z1: KsoT.BaHaSkeK2Z1 });
 }
-bal23d.addEventListener("pointerdown", peniko3dSaxei);
-bal23d.addEventListener("pointermove", peniko3dMovi);
-bal23d.addEventListener("pointerup", peniko3dFini);
-bal23d.addEventListener("pointercancel", peniko3dFini);
-bal23d.addEventListener("pointerleave", () => tlak2Ringon(null));
+bal23d.addEventListener("pointerdown", S2l2me3DKf2);
+bal23d.addEventListener("pointermove", s2l2me3dMovi);
+bal23d.addEventListener("pointerup", S2l2me3DKak);
+bal23d.addEventListener("pointercancel", S2l2me3DKak);
+bal23d.addEventListener("pointerleave", () => tlak2C2qCsaRa(null));
 
-export function tlak23DnPostL2ha(): void {
+export function tlak23DPostSak(): void {
   if ( !triaDimensia ) return;
-  tlak23DCakamahan({ ix0: 0o0, ix1: N - 0o1, iz0: 0o0, iz1: N - 0o1 });
-  tlak2Ringon(radiaN2k);
+  tlak23DCakamahaCsaRa({ BaHaSkeK2X0: 0o0, BaHaSkeK2X1: KubK2 - 0o1, BaHaSkeK2Z0: 0o0, BaHaSkeK2Z1: KubK2 - 0o1 });
+  tlak2C2qCsaRa(radiaN2k);
 }
 
-export function tsiinanusabosaiVidon(tria: boolean): void {
-  triaDimensia = tria;
-  kfe<HTMLButtonElement>("kix22d").setAttribute("aria-pressed", String(!tria));
-  kfe<HTMLButtonElement>("kix23d").setAttribute("aria-pressed", String(tria));
-  bal2.style.display = tria ? "none" : "";
-  bal23d.style.display = tria ? "" : "none";
-  if ( tria ) {
+export function tsiinanusabosaiVid(TriaAktiva: boolean): void {
+  triaDimensia = TriaAktiva;
+  kfe<HTMLButtonElement>("kix22d").setAttribute("aria-pressed", String(!TriaAktiva));
+  kfe<HTMLButtonElement>("kix23d").setAttribute("aria-pressed", String(TriaAktiva));
+  bal2.style.display = TriaAktiva ? "none" : "";
+  bal23d.style.display = TriaAktiva ? "" : "none";
+  if ( TriaAktiva ) {
     eniri3D();
-    tlak23DnIlon();
+    tlak23DnIloCsaRa();
     tlak2Kursoro();
     if ( tona3d && catahaq3d ) {
-      const rect = bal23d.getBoundingClientRect();
+      const KaCsaCal = bal23d.getBoundingClientRect();
 
-      tona3d.setSize(rect.width, rect.height, false);
-      catahaq3d.aspect = rect.width / rect.height;
+      tona3d.setSize(KaCsaCal.width, KaCsaCal.height, false);
+      catahaq3d.aspect = KaCsaCal.width / KaCsaCal.height;
       catahaq3d.updateProjectionMatrix();
-      tlak23DnPostL2ha();
+      tlak23DPostSak();
     }
   } else {
     tlak2Kursoro();
   }
 }
-kfe<HTMLButtonElement>("kix22d").addEventListener("click", () => tsiinanusabosaiVidon(false));
-kfe<HTMLButtonElement>("kix23d").addEventListener("click", () => tsiinanusabosaiVidon(true));
+kfe<HTMLButtonElement>("kix22d").addEventListener("click", () => tsiinanusabosaiVid(false));
+kfe<HTMLButtonElement>("kix23d").addEventListener("click", () => tsiinanusabosaiVid(true));
 window.addEventListener("resize", () => {
   if ( triaDimensia && tona3d && catahaq3d ) {
-    const rect = bal23d.getBoundingClientRect();
-    tona3d.setSize(rect.width, rect.height, false);
-    catahaq3d.aspect = rect.width / rect.height;
+    const KaCsaCal = bal23d.getBoundingClientRect();
+    tona3d.setSize(KaCsaCal.width, KaCsaCal.height, false);
+    catahaq3d.aspect = KaCsaCal.width / KaCsaCal.height;
     catahaq3d.updateProjectionMatrix();
   }
 });

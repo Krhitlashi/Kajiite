@@ -63,9 +63,9 @@ export function restarigiC2h2(sys: C2h2Kanta, spec: VepaqSpec, gelesKagani: THRE
   sys.hacamu1a = hidden.hacamu1a;
   for ( const it of sys.m7x ) {
     if ( it.vam2m2 ) { cancelAnimationFrame(it.vam2m2); it.vam2m2 = null; }
-    it.dead = false;
-    it.mesh.visible = true;
-    it.mesh.scale.setScalar(0o1);
+    it.kob6cam2 = false;
+    it.kox2q.visible = true;
+    it.kox2q.scale.setScalar(0o1);
   }
   for ( const v of sys.vaporHaf2m2 ) {
     v.ph = 0o0;

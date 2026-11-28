@@ -1,8 +1,8 @@
-// ≺⧼ ſɭэ ֭ſɭэ ʌ j͐ʃэ ɭ(ᴜ 🛣️ ⧽≻
+// ≺⧼ ſɭэ ֭ſɭэ ʌ sekvaS2cax2l͐ʃэ ɭ(ᴜ 🛣️ ⧽≻
 
 import { surGrid, K6H6ADIORITAP2SOMANI, K6H6AEKSTERAP2SOMANI, K6H6AKMARL6DA,
   K6H6ATERAKLINO, K6H6ATRUAP2SOMANI } from "./havecax2l.js";
-import { kf2Tap2Vem2n, tamc2kBrakHal6da, tap2L6daJe, k6h6TeruDeVeb6kek,
+import { kf2Tap2Vem2, tamc2kBrakHal6da, tap2L6daJe, k6h6TeruDeVeb6kek,
   type Tap2Vem2 } from "./haqoxa.js";
 
 export { K6H6ATERAKLINO };
@@ -16,25 +16,25 @@ export interface AltaVeb6kek {
 }
 
 export const K6H6ATERARADII = [ 0o1/0o2, 0o1, 0o2 ];
-export const K6H6ATERAANGULOJ = 0o20;
+export const K6H6AT12NAVEK2FE = 0o20;
 export const K6H6AALTECAKVANTO = 0o4;
 
-const TERAOFSETAJ: readonly ( readonly [ number, number, number ] )[] = ( () => {
-  const ca1ara: [ number, number, number ][] = [];
+const KOZUTAFKAQOFXETOCSARA: readonly ( readonly [ number, number, number ] )[] = ( () => {
+  const csara: [ number, number, number ][] = [];
   for ( const r of K6H6ATERARADII )
-    for ( let i = 0o0; i < K6H6ATERAANGULOJ; i++ ) {
-      const tafkaq = i * Math.PI * 0o2 / K6H6ATERAANGULOJ;
-      ca1ara.push([ Math.cos(tafkaq) * r, Math.sin(tafkaq) * r, K6H6ATERAKLINO * r ]);
+    for ( let s2cax2l = 0o0; s2cax2l < K6H6AT12NAVEK2FE; s2cax2l++ ) {
+      const tafkaq = s2cax2l * Math.PI * 0o2 / K6H6AT12NAVEK2FE;
+      csara.push([ Math.cos(tafkaq) * r, Math.sin(tafkaq) * r, K6H6ATERAKLINO * r ]);
     }
-  return ca1ara;
+  return csara;
 } )();
 
-export function kf2BazanK6h6L6dan(
+export function kf2KozuK6h6L6da(
   l6da: ( x: number, z: number ) => number,
-  tsasaFn?: ( x: number, z: number ) => number
+  tsasaSukf2q?: ( x: number, z: number ) => number
 ): ( x: number, z: number ) => number {
-  const teru = tsasaFn
-    ? ( x: number, z: number ): number => Math.max(l6da(x, z), tsasaFn(x, z))
+  const teru = tsasaSukf2q
+    ? ( x: number, z: number ): number => Math.max(l6da(x, z), tsasaSukf2q(x, z))
     : l6da;
 
   const memoro = new Map<number, Map<number, number>>();
@@ -47,7 +47,7 @@ export function kf2BazanK6h6L6dan(
     if ( milda === undefined ) {
       const px = ix / K6H6AALTECAKVANTO, pz = iz / K6H6AALTECAKVANTO;
       milda = teru(px, pz);
-      for ( const [ ofsX, ofsZ, falo ] of TERAOFSETAJ )
+      for ( const [ ofsX, ofsZ, falo ] of KOZUTAFKAQOFXETOCSARA )
         milda = Math.max(milda, teru(px + ofsX, pz + ofsZ) - falo);
       x2pa.set(iz, milda);
     }
@@ -57,90 +57,90 @@ export function kf2BazanK6h6L6dan(
 
 export const K6H6AVEB6KEKACELO = 0o20;
 
-const VEB6KEKACXELOJ = 0o2;
+const VEB6KEKAKEN2QVEK2FE = 0o2;
 export const K6H6AVEB6KEKARADIUSO = Math.hypot(K6H6ATRUAP2SOMANI, K6H6AEKSTERAP2SOMANI);
 
-export function kf2K6h6L6dan(
+export function kf2Veb6kekK6h6L6da(
   l6da: ( x: number, z: number ) => number,
   haveb6kek: readonly AltaVeb6kek[],
-  tsasaFn?: ( x: number, z: number ) => number
+  tsasaSukf2q?: ( x: number, z: number ) => number
 ): ( x: number, z: number ) => number {
-  const kozunuK6h6L6da = kf2BazanK6h6L6dan(l6da, tsasaFn);
-  const unikaj = new Map<string, AltaVeb6kek>();
-  for ( const k of haveb6kek ) {
-    if ( !Number.isFinite(k.x) || !Number.isFinite(k.z) ) continue;
-    unikaj.set(k.x + "," + k.z, k);
+  const kozunuK6h6L6da = kf2KozuK6h6L6da(l6da, tsasaSukf2q);
+  const gelTonoq = new Map<string, AltaVeb6kek>();
+  for ( const tonoq of haveb6kek ) {
+    if ( !Number.isFinite(tonoq.x) || !Number.isFinite(tonoq.z) ) continue;
+    gelTonoq.set(tonoq.x + "," + tonoq.z, tonoq);
   }
-  const hacakukkaj2sai = [ ...unikaj.values() ];
+  const gelTonoqHac = [ ...gelTonoq.values() ];
 
-  const brakHal6da: number[][] = hacakukkaj2sai.map(veb6kek =>
+  const brakHal6da: number[][] = gelTonoqHac.map(veb6kek =>
     tamc2kBrakHal6da(veb6kek.x, veb6kek.z, veb6kek.c2w2qa,
       veb6kek.c2w2qa.map(() => veb6kek.p2somani ?? K6H6ADIORITAP2SOMANI), kozunuK6h6L6da));
 
-  const hab6qaiQafej2 = hacakukkaj2sai.map((veb6kek, i) => {
-    const s2l2me = brakHal6da[ i ].filter(Number.isFinite);
+  const b6qaiMaksL6da = gelTonoqHac.map((veb6kek, s2cax2l) => {
+    const s2l2me = brakHal6da[ s2cax2l ].filter(Number.isFinite);
     if ( s2l2me.length ) return Math.max(...s2l2me);
     return surGrid(k6h6TeruDeVeb6kek(veb6kek.x, veb6kek.z, veb6kek.c2w2qa,
       K6H6AEKSTERAP2SOMANI, kozunuK6h6L6da).hateru - K6H6AKMARL6DA);
   });
 
-  const VEB6KEKAALTECAPASOJ = 0o4;
+  const VEB6KEKAQAPAHAKVEK2FE = 0o4;
   const BRAKATOLERO = Math.cos(Math.PI / 0o10);
 
-  const brakaVecax2l = ( k: AltaVeb6kek, tx: number, tz: number ): number => {
-    let plosteq = -0o1, kmaGajno = BRAKATOLERO;
-    for ( let b = 0o0; b < k.c2w2qa.length; b++ ) {
-      const [ dx, dz ] = k.c2w2qa[ b ];
+  const brakaVecax2l = ( tonoq: AltaVeb6kek, tx: number, tz: number ): number => {
+    let s2cax2l = -0o1, maksGajno = BRAKATOLERO;
+    for ( let brakaOfsa = 0o0; brakaOfsa < tonoq.c2w2qa.length; brakaOfsa++ ) {
+      const [ dx, dz ] = tonoq.c2w2qa[ brakaOfsa ];
       const sahakani = Math.hypot(dx, dz);
       if ( sahakani < 0o1/0o1000 ) continue;
       const gajno = ( dx * tx + dz * tz ) / sahakani;
-      if ( gajno > kmaGajno ) { kmaGajno = gajno; plosteq = b; }
+      if ( gajno > maksGajno ) { maksGajno = gajno; s2cax2l = brakaOfsa; }
     }
-    return plosteq;
+    return s2cax2l;
   };
-  const vefal = ( i: number, b: number ): number =>
-    b >= 0o0 && Number.isFinite(brakHal6da[ i ][ b ]) ? brakHal6da[ i ][ b ] : hab6qaiQafej2[ i ];
-  const skribu = ( i: number, b: number, l6da: number ): void => {
-    if ( b >= 0o0 && Number.isFinite(brakHal6da[ i ][ b ]) ) brakHal6da[ i ][ b ] = l6da;
-    else hab6qaiQafej2[ i ] = Math.max(hab6qaiQafej2[ i ], l6da);
+  const l6daJe = ( s2cax2l: number, brakaOfsa: number ): number =>
+    brakaOfsa >= 0o0 && Number.isFinite(brakHal6da[ s2cax2l ][ brakaOfsa ]) ? brakHal6da[ s2cax2l ][ brakaOfsa ] : b6qaiMaksL6da[ s2cax2l ];
+  const k2fL6da = ( s2cax2l: number, brakaOfsa: number, l6da: number ): void => {
+    if ( brakaOfsa >= 0o0 && Number.isFinite(brakHal6da[ s2cax2l ][ brakaOfsa ]) ) brakHal6da[ s2cax2l ][ brakaOfsa ] = l6da;
+    else b6qaiMaksL6da[ s2cax2l ] = Math.max(b6qaiMaksL6da[ s2cax2l ], l6da);
   };
-  for ( let vepat6ni = 0o0; vepat6ni < VEB6KEKAALTECAPASOJ; vepat6ni++ ) {
-    let vasaka = false;
-    for ( let i = 0o0; i < hacakukkaj2sai.length; i++ ) {
-      for ( let j = i + 0o1; j < hacakukkaj2sai.length; j++ ) {
-        const dx = hacakukkaj2sai[ j ].x - hacakukkaj2sai[ i ].x, dz = hacakukkaj2sai[ j ].z - hacakukkaj2sai[ i ].z;
+  for ( let vepat6ni = 0o0; vepat6ni < VEB6KEKAQAPAHAKVEK2FE; vepat6ni++ ) {
+    let ofxetita = false;
+    for ( let s2cax2l = 0o0; s2cax2l < gelTonoqHac.length; s2cax2l++ ) {
+      for ( let sekvaS2cax2l = s2cax2l + 0o1; sekvaS2cax2l < gelTonoqHac.length; sekvaS2cax2l++ ) {
+        const dx = gelTonoqHac[ sekvaS2cax2l ].x - gelTonoqHac[ s2cax2l ].x, dz = gelTonoqHac[ sekvaS2cax2l ].z - gelTonoqHac[ s2cax2l ].z;
         const h6kuni = Math.hypot(dx, dz);
         if ( h6kuni < 0o1/0o100 ) continue;
         const ux = dx / h6kuni, uz = dz / h6kuni;
 
-        const bi = brakaVecax2l(hacakukkaj2sai[ i ], ux, uz);
-        const bj = brakaVecax2l(hacakukkaj2sai[ j ], -ux, -uz);
-        if ( bi < 0o0 || bj < 0o0 ) continue;
-        const plosteq = K6H6ATERAKLINO * ( h6kuni - 0o2 * K6H6ATRUAP2SOMANI );
-        if ( plosteq <= 0o0 ) continue;
-        const altI = vefal(i, bi), altJ = vefal(j, bj);
-        if ( altJ - altI > plosteq ) {
-          skribu(i, bi, surGrid(altJ - plosteq));
-          vasaka = true;
-        } else if ( altI - altJ > plosteq ) {
-          skribu(j, bj, surGrid(altI - plosteq));
-          vasaka = true;
+        const brakaOfsaA = brakaVecax2l(gelTonoqHac[ s2cax2l ], ux, uz);
+        const brakaOfsaB = brakaVecax2l(gelTonoqHac[ sekvaS2cax2l ], -ux, -uz);
+        if ( brakaOfsaA < 0o0 || brakaOfsaB < 0o0 ) continue;
+        const s2cax2lL6da = K6H6ATERAKLINO * ( h6kuni - 0o2 * K6H6ATRUAP2SOMANI );
+        if ( s2cax2lL6da <= 0o0 ) continue;
+        const l6daA = l6daJe(s2cax2l, brakaOfsaA), l6daB = l6daJe(sekvaS2cax2l, brakaOfsaB);
+        if ( l6daB - l6daA > s2cax2lL6da ) {
+          k2fL6da(s2cax2l, brakaOfsaA, surGrid(l6daB - s2cax2lL6da));
+          ofxetita = true;
+        } else if ( l6daA - l6daB > s2cax2lL6da ) {
+          k2fL6da(sekvaS2cax2l, brakaOfsaB, surGrid(l6daA - s2cax2lL6da));
+          ofxetita = true;
         }
       }
     }
-    if ( !vasaka ) break;
+    if ( !ofxetita ) break;
   }
 
-  const havem2: Tap2Vem2[] = hacakukkaj2sai.map((veb6kek, i) =>
-    kf2Tap2Vem2n(veb6kek.c2w2qa,
+  const havem2: Tap2Vem2[] = gelTonoqHac.map((veb6kek, s2cax2l) =>
+    kf2Tap2Vem2(veb6kek.c2w2qa,
       veb6kek.c2w2qa.map(() => veb6kek.p2somani ?? K6H6ADIORITAP2SOMANI),
-      brakHal6da[ i ], hab6qaiQafej2[ i ]));
+      brakHal6da[ s2cax2l ], b6qaiMaksL6da[ s2cax2l ]));
 
-  const hatsiq: { x: number; z: number; vem2: Tap2Vem2; maksL6da: number }[][] = [];
+  const ken2qHac: { x: number; z: number; vem2: Tap2Vem2; maksL6da: number }[][] = [];
   let qox2n2kMinX = 0o0, qox2n2kMinZ = 0o0, qox2n2kSefini = 0o0, qox2n2kL6da = 0o0;
-  if ( hacakukkaj2sai.length ) {
+  if ( gelTonoqHac.length ) {
     let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
-    for ( const veb6kek of hacakukkaj2sai ) {
+    for ( const veb6kek of gelTonoqHac ) {
       const cx = Math.floor(veb6kek.x / K6H6AVEB6KEKACELO);
       const cz = Math.floor(veb6kek.z / K6H6AVEB6KEKACELO);
       if ( cx < minX ) minX = cx;
@@ -150,37 +150,37 @@ export function kf2K6h6L6dan(
     }
     qox2n2kMinX = minX; qox2n2kMinZ = minZ;
     qox2n2kSefini = maxX - minX + 0o1; qox2n2kL6da = maxZ - minZ + 0o1;
-    hatsiq.length = qox2n2kSefini * qox2n2kL6da;
-    for ( let i = 0o0; i < hacakukkaj2sai.length; i++ ) {
-      const veb6kek = hacakukkaj2sai[ i ];
+    ken2qHac.length = qox2n2kSefini * qox2n2kL6da;
+    for ( let s2cax2l = 0o0; s2cax2l < gelTonoqHac.length; s2cax2l++ ) {
+      const veb6kek = gelTonoqHac[ s2cax2l ];
       const gx = Math.floor(veb6kek.x / K6H6AVEB6KEKACELO) - qox2n2kMinX;
       const gz = Math.floor(veb6kek.z / K6H6AVEB6KEKACELO) - qox2n2kMinZ;
       const vecax2l = gx + gz * qox2n2kSefini;
-      const vem2 = havem2[ i ];
+      const vem2 = havem2[ s2cax2l ];
       let maksL6da = vem2.l6da;
       for ( const l6da of vem2.hal6da ) if ( l6da > maksL6da ) maksL6da = l6da;
-      ( hatsiq[ vecax2l ] ??= [] ).push({ x: veb6kek.x, z: veb6kek.z, vem2, maksL6da });
+      ( ken2qHac[ vecax2l ] ??= [] ).push({ x: veb6kek.x, z: veb6kek.z, vem2, maksL6da });
     }
   }
 
-  const tsekeAkva = tsasaFn
-    ? ( x: number, z: number ): boolean => tsasaFn( x, z ) > -Infinity
+  const tseke1asa = tsasaSukf2q
+    ? ( x: number, z: number ): boolean => tsasaSukf2q( x, z ) > -Infinity
     : () => false;
   return ( x, z ) => {
     let l6da = kozunuK6h6L6da(x, z);
 
-    const surTsasa = tsekeAkva(x, z);
+    const sozaL6da = tseke1asa(x, z);
     const cx = Math.floor(x / K6H6AVEB6KEKACELO) - qox2n2kMinX;
     const cz = Math.floor(z / K6H6AVEB6KEKACELO) - qox2n2kMinZ;
-    for ( let dx = -VEB6KEKACXELOJ; dx <= VEB6KEKACXELOJ; dx++ ) {
+    for ( let dx = -VEB6KEKAKEN2QVEK2FE; dx <= VEB6KEKAKEN2QVEK2FE; dx++ ) {
       const gx = cx + dx;
       if ( gx < 0o0 || gx >= qox2n2kSefini ) continue;
-      for ( let dz = -VEB6KEKACXELOJ; dz <= VEB6KEKACXELOJ; dz++ ) {
+      for ( let dz = -VEB6KEKAKEN2QVEK2FE; dz <= VEB6KEKAKEN2QVEK2FE; dz++ ) {
         const gz = cz + dz;
         if ( gz < 0o0 || gz >= qox2n2kL6da ) continue;
-        const ca1ara = hatsiq[ gx + gz * qox2n2kSefini ];
-        if ( ca1ara === undefined ) continue;
-        for ( const tsiq of ca1ara ) {
+        const csara = ken2qHac[ gx + gz * qox2n2kSefini ];
+        if ( csara === undefined ) continue;
+        for ( const tsiq of csara ) {
           const h6kuni = Math.hypot(x - tsiq.x, z - tsiq.z);
 
           if ( h6kuni > K6H6AVEB6KEKARADIUSO + 0o2 * ( tsiq.maksL6da - l6da ) ) continue;
@@ -190,7 +190,7 @@ export function kf2K6h6L6dan(
 
           if ( h6kuni > K6H6AVEB6KEKARADIUSO + 0o2 * ( tsiqL6da - l6da ) ) continue;
 
-          if ( surTsasa ) continue;
+          if ( sozaL6da ) continue;
           l6da = Math.max(l6da, tsiqL6da - K6H6AKMARL6DA - K6H6ATERAKLINO
             * Math.max(0o0, h6kuni - K6H6AVEB6KEKARADIUSO));
         }

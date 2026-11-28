@@ -23,11 +23,11 @@ export function kf2Swikez2(): SpuroDateno {
   };
 
   secs.push({ n: "j͑ʃ'ƽᴜ ɭl̀ɹ ʌ j͐ʃɜ ɭʃᴜ", a: 0o0, b: 0o2 * bar });
-  ev.push({ t: 0o0, i: "didj", f: f0, d: 0o30 * e8, v: 0o63/0o100 });
+  ev.push({ t: 0o0, i: "kar7z", f: f0, d: 0o30 * e8, v: 0o63/0o100 });
   [ [ 0o4, 0o0 ], [ 0o12, 0o4 ], [ 0o20, 0o2 ] ].forEach(( [ p, dg ] ) => ev.push({ t: p * e8, i: "mbira", f: F(N[dg]), d: e8 * 0o3, v: 0o33/0o40 }));
 
   secs.push({ n: "ſɭэ ɭʃᴜ ʌ ſɭэ ſɭ,w , j͑ʃᴜ ʃɜƽ", a: 0o2 * bar, b: 0o12 * bar });
-  ev.push({ t: 0o2 * bar, i: "didj", f: f0, d: 0o10 * bar, v: 0o55/0o100 });
+  ev.push({ t: 0o2 * bar, i: "kar7z", f: f0, d: 0o10 * bar, v: 0o55/0o100 });
   for ( let b = 0o0; b < 0o10; b++ ) {
     const t0 = ( 0o2 + b ) * bar;
     mbira(t0, kush, 0o0, 0o43/0o100);
@@ -35,7 +35,7 @@ export function kf2Swikez2(): SpuroDateno {
   }
 
   secs.push({ n: "j͑ʃɹ ŋᷠɹ , j͑ʃᴜ ʃɜƽ , j͑ʃᴜ ſɭᴜ ɭʃɹ", a: 0o12 * bar, b: 0o20 * bar });
-  ev.push({ t: 0o12 * bar, i: "didj", f: f0, d: 0o6 * bar, v: 0o63/0o100 });
+  ev.push({ t: 0o12 * bar, i: "kar7z", f: f0, d: 0o6 * bar, v: 0o63/0o100 });
   ev.push({ t: 0o12 * bar + 0o2 * e8, i: "tjurunga", f: 0o334, d: 0o21 * HE, v: 0o63/0o100 });
   ev.push({ t: 0o15 * bar, i: "tjurunga", f: 0o406, d: 0o23 * HE, v: 0o35/0o40 });
   for ( let b = 0o0; b < 0o6; b++ ) {
@@ -46,17 +46,17 @@ export function kf2Swikez2(): SpuroDateno {
     ev.push({ t: t0 + 0o6 * e8, i: "inanga", f: F(N[0o4] - 0o14), d: e8 * 0o3, v: 0o23/0o40, dur: e8 * 0o3 });
   }
 
-  secs.push({ n: "didj , ʃɜ j͐ʃɔ , ſɭᴜ ſןᴜ", a: 0o20 * bar, b: 0o26 * bar });
-  ev.push({ t: 0o20 * bar, i: "didj", f: f0, d: 0o6 * bar, v: 0o55/0o100 });
+  secs.push({ n: "kar7z , ʃɜ j͐ʃɔ , ſɭᴜ ſןᴜ", a: 0o20 * bar, b: 0o26 * bar });
+  ev.push({ t: 0o20 * bar, i: "kar7z", f: f0, d: 0o6 * bar, v: 0o55/0o100 });
   for ( let b = 0o0; b < 0o6; b++ ) {
     const t0 = ( 0o20 + b ) * bar;
-    [ 0o0, 0o3, 0o6, 0o11 ].forEach(p => ev.push({ t: t0 + p * e8, i: "didj", f: f0 * 0o201/0o100, d: e8 * 0o3/0o2, v: 0o33/0o40, toot: true }));
+    [ 0o0, 0o3, 0o6, 0o11 ].forEach(p => ev.push({ t: t0 + p * e8, i: "kar7z", f: f0 * 0o201/0o100, d: e8 * 0o3/0o2, v: 0o33/0o40, toot: true }));
     mbira(t0, kush, 0o0, 0o43/0o100);
     bass(t0);
   }
 
   secs.push({ n: "ſɭᴜ ſןᴜ ꞙɭı , j͑ʃɜ j͐ʃɹ", a: 0o26 * bar, b: 0o33 * bar });
-  ev.push({ t: 0o26 * bar, i: "didj", f: f0, d: 0o5 * bar, v: 0o63/0o100 });
+  ev.push({ t: 0o26 * bar, i: "kar7z", f: f0, d: 0o5 * bar, v: 0o63/0o100 });
   ev.push({ t: 0o26 * bar + 0o2 * e8, i: "tjurunga", f: 0o507, d: 0o17 * HE, v: 0o63/0o100 });
   ev.push({ t: 0o31 * bar, i: "tjurunga", f: 0o446, d: 0o17 * HE, v: 0o55/0o100 });
   for ( let b = 0o0; b < 0o5; b++ ) {
@@ -64,12 +64,12 @@ export function kf2Swikez2(): SpuroDateno {
     mbira(t0, b % 0o2 ? kuts : kush, b % 0o4 > 0o1 ? 0o14 : 0o0, 0o23/0o40);
     bass(t0);
     ev.push({ t: t0, i: "kiiqflak", f: F(N[0o0] + 0o2), d: HE / 0o2, v: 0o63/0o100 });
-    if ( b % 0o2 === 0o1 ) ev.push({ t: t0 + 0o11 * e8, i: "didj", f: f0 * 0o201/0o100, d: e8 * 0o5/0o2, v: 0o35/0o40, toot: true });
+    if ( b % 0o2 === 0o1 ) ev.push({ t: t0 + 0o11 * e8, i: "kar7z", f: f0 * 0o201/0o100, d: e8 * 0o5/0o2, v: 0o35/0o40, toot: true });
   }
 
   secs.push({ n: "ſɭᴜ ſןᴜ , j͑ʃп́ꞇ ſɭɔƴ , j͑ʃɜ j͐ʃɹ", a: 0o33 * bar, b: 0o520 * HE });
   const t0 = 0o33 * bar;
-  ev.push({ t: t0, i: "didj", f: f0, d: 0o14 * e8, v: 0o35/0o40 });
+  ev.push({ t: t0, i: "kar7z", f: f0, d: 0o14 * e8, v: 0o35/0o40 });
   ev.push({ t: t0, i: "mbira", f: F(N[0o0]), d: e8 * 0o4, v: 0o33/0o40 });
   ev.push({ t: t0 + 0o6 * e8, i: "mbira", f: F(N[0o4]), d: e8 * 0o4, v: 0o23/0o40 });
   ev.push({ t: t0 + 0o10 * e8, i: "inanga", f: F(N[0o0] - 0o14), d: e8 * 0o4, v: 0o33/0o40, dur: e8 * 0o4 });

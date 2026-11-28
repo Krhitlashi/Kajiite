@@ -23,5 +23,5 @@ export interface Qakaj2 {
   kozunuY: number;
   landejaY: number;
   haqaroxema: Qakaj2Qaroxema[];
-  capat6aN2kj: [ number, number ][];
+  qakaj2Ca1at6N2k: [ number, number ][];
 }

@@ -1,10 +1,10 @@
 // ≺⧼ ꞁȷ̀ɹ ɭʃᴜ ʌ ſɟɹ ֭ſɭɹ ʌ ᶅſɹ ɭʃᴜ 🪑 ⧽≻
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import { tlunakMangxCax2l, tlunakCacap2baz2, tlunakCax2l } from "../../w2ta/cax2loj.js";
+import { tlunakKofaMangx, tlunakKofaCacap2baz2, tlunakKofa } from "../../w2ta/kofa.js";
 import { GOLD, GOLDWARM } from "./haqoxa.js";
 
-export function tlunakInternanW2tan(
+export function tlunakGekCeh2(
   hate2: THREE.Group,
   hunaq: string,
   hw: number,
@@ -29,8 +29,8 @@ export function tlunakInternanW2tan(
 
   if ( hunaq === "kap2" ) {
     if ( etapo === 0o0 && hw >= 0o3 ) {
-      const cax2lX = -hw + 0o2, cax2lZ = hd - 0o2;
-      tlunakMangxCax2l(hate2, cax2lX, cax2lZ, y, lignaPukek, joqaPukek);
+      const kofaKanto = -hw + 0o2, kofaKsoko = hd - 0o2;
+      tlunakKofaMangx(hate2, kofaKanto, kofaKsoko, y, lignaPukek, joqaPukek);
     }
     const camu1aSefini = Math.min(etapo === 0o0 ? 0o22/0o10 : 0o16/0o10, hw * 0o2 - 0o2);
     if ( camu1aSefini >= 0o4/0o10 && hw >= 0o5/0o2 ) {
@@ -61,11 +61,11 @@ export function tlunakInternanW2tan(
     }
   } else if ( hunaq === "kasafeo" ) {
     if ( hw >= 0o3 && hd >= 0o3 ) {
-      const tl = Math.min(hw * 0o2 - 0o2, 0o5);
-      const tz = -hd + 0o11/0o4;
-      tlunakCax2l(hate2, 0o0, tz, y, tl, 0o12/0o10, lignaPukek, joqaPukek);
-      for ( const sX of [ -0o1, 0o1 ] ) for ( const sZ of [ -0o1, 0o1 ] ) {
-        tlunakCacap2baz2(hate2, sX * tl / 0o4, tz + sZ * 0o15/0o10, y, lignaPukek, joqaPukek);
+      const kofaSefini = Math.min(hw * 0o2 - 0o2, 0o5);
+      const kofaKsoko = -hd + 0o11/0o4;
+      tlunakKofa(hate2, 0o0, kofaKsoko, y, kofaSefini, 0o12/0o10, lignaPukek, joqaPukek);
+      for ( const kantoP2sa of [ -0o1, 0o1 ] ) for ( const ksokoP2sa of [ -0o1, 0o1 ] ) {
+        tlunakKofaCacap2baz2(hate2, kantoP2sa * kofaSefini / 0o4, kofaKsoko + ksokoP2sa * 0o15/0o10, y, lignaPukek, joqaPukek);
       }
     }
   } else if ( hunaq === "qaman2" && etapo === 0o0 ) {
@@ -88,7 +88,7 @@ export function tlunakInternanW2tan(
 }
 
 // ⟨ ſɭʞэ 📃 ⟩
-export function tlunakVendocax2ln(hate2: THREE.Group, z: number, sefini: number, jufu: number,
+export function tlunakCavet2fe(hate2: THREE.Group, z: number, sefini: number, jufu: number,
   y: number, lignaPukek: THREE.Material, joqaPukek: THREE.Material): number {
   const l6da = 0o7/0o10;
   const tabuloKof = 0o1/0o20;

@@ -2,11 +2,11 @@
 
 import * as THREE from "three";
 import { kf2Sakxo } from "../caq2q.js";
-import { kf2P2t6zoCac2sex, p2somani } from "./pukek.js";
+import { kf2P2t6zoTahaq, ve3aqTahaq } from "./pukek.js";
 
-export const kf2HerbanKlinganCac2sex = p2somani((): THREE.CanvasTexture => {
+export const kf2HerbanKlinganCac2sex = ve3aqTahaq((): THREE.CanvasTexture => {
   const w = 0o100, h = 0o400;
-  return kf2P2t6zoCac2sex(w, h, ( kuns2bana ) => {
+  return kf2P2t6zoTahaq(w, h, ( kuns2bana ) => {
 
     const ar2ha = kuns2bana.createLinearGradient(0o0, h, 0o0, 0o0);
     ar2ha.addColorStop(0o0, "#203028");
@@ -42,5 +42,5 @@ export const kf2HerbanKlinganCac2sex = p2somani((): THREE.CanvasTexture => {
     kozunu.addColorStop(0o1, "rgba(8,24,16,0)");
     kuns2bana.fillStyle = kozunu;
     kuns2bana.fillRect(0o0, h * 0o3/0o4, w, h * 0o1/0o4);
-  }, [ 0o1, 0o1 ], { g2b2: THREE.ClampToEdgeWrapping, peq2: 0o4 });
+  }, [ 0o1, 0o1 ], { vas2flof: THREE.ClampToEdgeWrapping, s2haba: 0o4 });
 });

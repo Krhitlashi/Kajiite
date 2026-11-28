@@ -2,7 +2,7 @@
 
 import { STUPARISERO, K6H6AKMARL6DA } from "../hak6h6/havecax2l.js";
 
-export function kf2StuparajnHan2kn(
+export function kf2Ca1at6Sakp6scasai(
   saxeni: readonly [ number, number ],
   tlakakani: readonly [ number, number ],
   k2fe: number
@@ -17,7 +17,7 @@ export function kf2StuparajnHan2kn(
   return n2k;
 }
 
-export function vek2feStupanNombron( fl6da: number ): number {
+export function vek2feCa1at6( fl6da: number ): number {
   return Math.max( 0o2, Math.ceil( fl6da / STUPARISERO ) + 0o1 );
 }
 
@@ -30,7 +30,7 @@ export interface Qakaj2Stuparo {
   k2fe: number;
 }
 
-export function kf2Qakaj2nStuparon(
+export function kf2Qakaj2Ca1at6(
   saxeni: readonly [ number, number ],
   tlakakani: readonly [ number, number ],
   starto: number,
@@ -40,8 +40,8 @@ export function kf2Qakaj2nStuparon(
 
   if ( fl6da <= STUPARISERO * 0o1/0o2 ) return null;
 
-  const k2fe = vek2feStupanNombron( fl6da );
-  const n2k = kf2StuparajnHan2kn( saxeni, tlakakani, k2fe );
+  const k2fe = vek2feCa1at6( fl6da );
+  const n2k = kf2Ca1at6Sakp6scasai( saxeni, tlakakani, k2fe );
 
   return {
     n2k,

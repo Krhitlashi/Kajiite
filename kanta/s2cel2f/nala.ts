@@ -2,7 +2,7 @@
 
 import { skakef } from "../gawe/baskakefani.js";
 
-export interface NalaRecordo {
+export interface Nala {
   id: string;
   ca3aq: string;
   ksaka: string;
@@ -21,16 +21,16 @@ const MONDASXLOSILO = "aranis-hanala";
 const AKTIVASXLOSILO = "aranis-kxe-nala";
 const CXEFANO = "aranis";
 
-export function vefalHanala(): NalaRecordo[] {
+export function vefalHanala(): Nala[] {
   try {
     const kruda = localStorage.getItem(MONDASXLOSILO);
     if ( !kruda ) return [];
     const dato: unknown = JSON.parse(kruda);
     if ( !Array.isArray(dato) ) return [];
-    const hanala: NalaRecordo[] = [];
+    const hanala: Nala[] = [];
     for ( const kek of dato ) {
-      const normaligita = normaligi(kek);
-      if ( normaligita ) hanala.push(normaligita);
+      const k2reiNalata = k2reiNala(kek);
+      if ( k2reiNalata ) hanala.push(k2reiNalata);
     }
     return hanala;
   } catch {
@@ -38,7 +38,7 @@ export function vefalHanala(): NalaRecordo[] {
   }
 }
 
-export function skribiHanala( hanala: NalaRecordo[] ): void {
+export function skribiHanala( hanala: Nala[] ): void {
   try {
     localStorage.setItem(MONDASXLOSILO, JSON.stringify(hanala));
   } catch {
@@ -46,9 +46,9 @@ export function skribiHanala( hanala: NalaRecordo[] ): void {
   }
 }
 
-function normaligi( kruda: unknown ): NalaRecordo | null {
+function k2reiNala( kruda: unknown ): Nala | null {
   if ( !kruda || typeof kruda !== "object" ) return null;
-  const dato = kruda as Partial<NalaRecordo>;
+  const dato = kruda as Partial<Nala>;
   if ( typeof dato.id !== "string" || dato.id === "" ) return null;
   return {
     id: dato.id,
@@ -63,16 +63,16 @@ function sef4Id(): string {
   return Date.now().toString(0o10) + Math.random().toString(0o10).slice(0o2, 0o10);
 }
 
-export function laqaziKsaka( nala: NalaRecordo ): string {
+export function laqaziKsaka( nala: Nala ): string {
   if ( nala.ca3aq ) return skakef(nala.ca3aq);
   return nala.ksaka;
 }
 
-export function kf2Nala( hasukf2qani: KreaNalaHasukf2qani = {} ): NalaRecordo {
+export function kf2Nala( hasukf2qani: KreaNalaHasukf2qani = {} ): Nala {
   const hanala = vefalHanala();
   const smino = ( hasukf2qani.smino ?? "" ).trim();
   const ksaka = ( hasukf2qani.ksaka ?? "" ).trim() || smino || ( skakef("mondKsaka") + " " + ( hanala.length + 0o1 ).toString(0o10) );
-  const valaqaz: NalaRecordo = {
+  const valaqaz: Nala = {
     id: hasukf2qani.id ?? sef4Id(),
     ca3aq: hasukf2qani.ca3aq ?? "",
     ksaka,
@@ -84,33 +84,33 @@ export function kf2Nala( hasukf2qani: KreaNalaHasukf2qani = {} ): NalaRecordo {
   return valaqaz;
 }
 
-export function certigiCxefanNala(): NalaRecordo {
+export function certigiCxefanNala(): Nala {
   const hanala = vefalHanala();
-  const ekzista = hanala.find(m => m.id === CXEFANO);
-  if ( ekzista ) {
-    if ( ekzista.ca3aq !== "hate2Kaxte" ) {
-      ekzista.ca3aq = "hate2Kaxte";
+  const nalaCxefana = hanala.find(m => m.id === CXEFANO);
+  if ( nalaCxefana ) {
+    if ( nalaCxefana.ca3aq !== "hate2Kaxte" ) {
+      nalaCxefana.ca3aq = "hate2Kaxte";
       skribiHanala(hanala);
     }
-    return ekzista;
+    return nalaCxefana;
   }
   return kf2Nala({ id: CXEFANO, ca3aq: "hate2Kaxte" });
 }
 
 export function h2liNala( id: string ): void {
   skribiHanala(vefalHanala().filter(m => m.id !== id));
-  if ( vefalAktivanId() === id ) h2luAktivan();
+  if ( vefalAktivanId() === id ) h2liAktivan();
 }
 
-export function duobligiNala( id: string ): NalaRecordo | null {
+export function duobligiNala( id: string ): Nala | null {
   const hanala = vefalHanala();
   const vecax2l = hanala.findIndex(m => m.id === id);
   if ( vecax2l < 0o0 ) return null;
   const tsiq = hanala[vecax2l];
-  const uzitaj = new Set(hanala.map(m => laqaziKsaka(m)));
+  const HATKSAKA = new Set(hanala.map(m => laqaziKsaka(m)));
   let ksaka = laqaziKsaka(tsiq) + " *";
-  while ( uzitaj.has(ksaka) ) ksaka += "*";
-  const kopio: NalaRecordo = {
+  while ( HATKSAKA.has(ksaka) ) ksaka += "*";
+  const kopio: Nala = {
     id: sef4Id(),
     ca3aq: "",
     ksaka,
@@ -138,7 +138,7 @@ export function catsaraAktivanNala( id: string ): void {
   }
 }
 
-export function tikNala(): NalaRecordo | null {
+export function tikNala(): Nala | null {
   const id = vefalAktivanId();
   if ( !id ) return null;
   return vefalHanala().find(m => m.id === id) ?? null;
@@ -148,7 +148,7 @@ export function tikRuva(): string {
   return ( tikNala()?.smino ?? "" ).trim();
 }
 
-function h2luAktivan(): void {
+function h2liAktivan(): void {
   try {
     localStorage.removeItem(AKTIVASXLOSILO);
   } catch {
@@ -160,9 +160,9 @@ export function vetlaqiEliriNala(): void {
   const id = vefalAktivanId();
   if ( id ) {
     const hanala = vefalHanala();
-    const trovo = hanala.find(m => m.id === id);
-    if ( trovo ) {
-      trovo.tif = Date.now();
+    const nala = hanala.find(m => m.id === id);
+    if ( nala ) {
+      nala.tif = Date.now();
       skribiHanala(hanala);
     }
   }
