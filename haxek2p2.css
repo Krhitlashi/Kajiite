@@ -82,17 +82,17 @@ body { display:block; overscroll-behavior:none; user-select:none; }
 /* ⟪ j͑ʃᴜ ｡ 4 ｡ ſɭɹ ſȷɔ ｡ 📃 ⟫ */
 #navPopUp, #vop2, #hasoqte, #lingvPopUp { position:fixed; z-index:6; opacity:0; pointer-events:none; transform:translateY(8px); transition:opacity .2336092301648s,transform .2336092301648s; border-radius:var(--អិត្ភេពឺ); box-sizing:border-box; overflow:auto; overscroll-behavior:contain; }
 /* ⟨ ſɟᴜ ſᶘᴜ ɽ͑ʃ'ᴜ ｡ horizontal-tb ｡ 📃 ⟩ */
-#navPopUp { inline-size:max-content; max-inline-size:calc(100% - 32px); max-block-size:calc(100% - 88px); }
+#navPopUp { max-block-size:calc(100% - 88px); }
 /* ⟨ j͑ʃᴜ ｡ ſɭɔ˞ᴜ ſɭᴜ ｡ 📃 ⟩ */
 html[lang="aih"] #vop2, html[lang="aih"] #hasoqte, html[lang="aih"] #lingvPopUp,
-html[lang="ja"] #vop2, html[lang="ja"] #hasoqte, html[lang="ja"] #lingvPopUp { block-size:max-content; max-block-size:calc(100% - 32px); max-inline-size:calc(100% - 88px); }
+html[lang="ja"] #vop2, html[lang="ja"] #hasoqte, html[lang="ja"] #lingvPopUp { max-block-size:calc(100% - 32px); max-inline-size:calc(100% - 88px); }
 html[lang="eo"] #vop2, html[lang="eo"] #hasoqte, html[lang="eo"] #lingvPopUp,
 html[lang="en"] #vop2, html[lang="en"] #hasoqte, html[lang="en"] #lingvPopUp,
-html[lang="km"] #vop2, html[lang="km"] #hasoqte, html[lang="km"] #lingvPopUp { inline-size:max-content; max-inline-size:calc(100% - 32px); max-block-size:calc(100% - 88px); }
+html[lang="km"] #vop2, html[lang="km"] #hasoqte, html[lang="km"] #lingvPopUp { max-inline-size:calc(100% - 32px); max-block-size:calc(100% - 88px); }
 /* ⟨ ſɟᴜ ſᶘɹ }ʃᴜ 二 ｡ ſןɔ˞ᴜƴ ｡ ſןƨᴜ ŋᷠᴜ j͑ʃᴜꞇ ｡ ſɟᴜ ſᶘᴜ ɽ͑ʃ'ᴜ 📃 ⟩ */
-#navPopUp, #hasoqte, #lingvPopUp { right:calc(var(--អារេងព៏) + var(--sar)); bottom:calc(72px + var(--sab)); }
+#navPopUp, #hasoqte, #lingvPopUp { left:calc(var(--អារេងព៏) + var(--sal)); right:calc(var(--អារេងព៏) + var(--sar)); bottom:calc(72px + var(--sab)); }
 /* ⟨ ſɟᴜ ſᶘɹ }ʃᴜ 书 ｡ j͑ʃɜ ｡ ſɟƨᴜ ŋᷠᴜ j͑ʃᴜꞇ 📃 ⟩ */
-#vop2 { left:calc(var(--អារេងព៏) + var(--sal)); top:calc(72px + var(--sat)); }
+#vop2 { left:calc(var(--អារេងព៏) + var(--sal)); right:calc(var(--អារេងព៏) + var(--sar)); top:calc(72px + var(--sat)); }
 /* ⟨ ſɟᴜ ſᶘᴜ ɽ͑ʃ'ᴜ ｡ j͑ʃɜ ſɭ,ᴜ ｡ 书 ｡ 88px ,
    j͑ʃэ ɭ(ᴜ ıɔɔ% - ( 72px + 88px ) ｡ 📃 ⟩ */
 #navPopUp { max-block-size:calc(100% - 160px); }

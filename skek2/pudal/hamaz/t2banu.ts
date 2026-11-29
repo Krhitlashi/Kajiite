@@ -11,8 +11,8 @@ function t2banuWeh2Sost2(weh2Kozonu: number, weh2Koto: number): number {
   return weh2Sost2(0o20) << 0o20 | weh2Sost2(0o10) << 0o10 | weh2Sost2(0o0);
 }
 
-export const T2BANUSEFINI = 0o4/0o200;
-export const T2BANUL6DA = 0o13/0o1000;
+export const T2BANUSEFINI = 0o11/0o400;
+export const T2BANUL6DA = 0o14/0o1000;
 
 export const T2BANUSEFIH6TUNI = 0o11/0o200;
 export const T2BANUL6DAH6TUNI = -0o13/0o1000;
@@ -20,11 +20,11 @@ export const T2BANUJUFUH6TUNI = 0o117/0o1000;
 
 const T2BANUTAFKAQ = 0o1/0o10;
 
-export const TLAPIIWUPOSAIP2SOMANI = 0o21/0o1000;
+export const TLAPIIWUPOSAIP2SOMANI = 0o24/0o1000;
 export const TLAPIIWUPOSAIL6DA = 0o21/0o1000;
-export const TLAPIIWUPOSAIFKABE = 0o2/0o1000;
+export const TLAPIIWUPOSAIFKABE = 0o6/0o1000;
 export const TLAPIIWUPOSAISAK = 0o2/0o1000;
-export const TLAPIIWUPOSAISEFINI = 0o4/0o1000;
+export const TLAPIIWUPOSAISEFINI = 0o6/0o1000;
 export const TLAPIIWUPOSAIKOF = 0o2/0o1000;
 export const TLAPIIWUPOSAICTA = 0o1/0o1000;
 export const TU5EKANIT2BANUSAISEFINI = 0o3/0o1000;
@@ -51,12 +51,8 @@ export const TU5EKANIT2BANUSAISAK = 0o14/0o1000;
 export const TU5EKANIT2BANUSAIFATA = 0o1/0o40;
 export const TU5EKANIT2BANUSAIK6H6H6TUNI = 0o33/0o10;
 export const TU5EKANIT2BANUSAIK6H6SAHAK = 0o12/0o100;
-const T2BANUVAP6ZUKANI = T2BANUL6DA / T2BANUSEFINI;
-const T2BANUKATˬIK = ( 0o1 + T2BANUVAP6ZUKANI * T2BANUVAP6ZUKANI ) / ( 0o2 * T2BANUVAP6ZUKANI );
-function t2banu12tani(vepat6: number): number {
-  const fkabeN2k = Math.sqrt(Math.max(0o0, T2BANUKATˬIK * T2BANUKATˬIK - vepat6 * vepat6))
-    - ( T2BANUKATˬIK - T2BANUVAP6ZUKANI );
-  return fkabeN2k / ( 0o2 * T2BANUVAP6ZUKANI );
+export function t2banu12tani(vepat6: number): number {
+  return Math.sin(( vepat6 + 0o1 ) * Math.PI / 0o2);
 }
 function t2banuFkabeN2kK6h6(p2t6zo: CanvasRenderingContext2D, p2t6zoSefi: number): void {
   const VEPAT6VEK2FE = 0o40;
@@ -89,10 +85,12 @@ function t2banuB2tbehaga(p2t6zo: CanvasRenderingContext2D, sefiSost2: number, l6
   for ( let bahaskek2 = 0o0; bahaskek2 < 0o4; bahaskek2++ ) {
     const weh2Kozonu = tafkaqN2kCa1ara[bahaskek2], weh2Koto = tafkaqN2kCa1ara[( bahaskek2 + 0o1 ) % 0o4 ];
     const n2kP2sadi = tafkaqN2kCa1ara[( bahaskek2 + 0o2 ) % 0o4 ];
-    const n2kXaqadi: [ number, number ] = [ weh2Kozonu[0o0] + ( weh2Koto[0o0] - weh2Kozonu[0o0] ) * tafkaq,
-      weh2Kozonu[0o1] + ( weh2Koto[0o1] - weh2Kozonu[0o1] ) * tafkaq ];
-    const n2kKoto: [ number, number ] = [ weh2Koto[0o0] + ( n2kP2sadi[0o0] - weh2Koto[0o0] ) * tafkaq,
-      weh2Koto[0o1] + ( n2kP2sadi[0o1] - weh2Koto[0o1] ) * tafkaq ];
+    const tafkaqKozonu = bahaskek2 % 0o2 === 0o0 ? tafkaq * 0o2 : tafkaq;
+    const tafkaqKoto = bahaskek2 % 0o2 === 0o1 ? tafkaq * 0o2 : tafkaq;
+    const n2kXaqadi: [ number, number ] = [ weh2Kozonu[0o0] + ( weh2Koto[0o0] - weh2Kozonu[0o0] ) * tafkaqKozonu,
+      weh2Kozonu[0o1] + ( weh2Koto[0o1] - weh2Kozonu[0o1] ) * tafkaqKozonu ];
+    const n2kKoto: [ number, number ] = [ weh2Koto[0o0] + ( n2kP2sadi[0o0] - weh2Koto[0o0] ) * tafkaqKoto,
+      weh2Koto[0o1] + ( n2kP2sadi[0o1] - weh2Koto[0o1] ) * tafkaqKoto ];
     if ( bahaskek2 === 0o0 ) p2t6zo.moveTo(sefiSost2 + n2kXaqadi[0o0], l6daSost2 + n2kXaqadi[0o1]);
     else p2t6zo.lineTo(sefiSost2 + n2kXaqadi[0o0], l6daSost2 + n2kXaqadi[0o1]);
     p2t6zo.quadraticCurveTo(sefiSost2 + weh2Koto[0o0], l6daSost2 + weh2Koto[0o1], sefiSost2 + n2kKoto[0o0], l6daSost2 + n2kKoto[0o1]);
@@ -116,7 +114,7 @@ function t2banuCac2sex(weh2Cax2lo: [ number, number ]): THREE.CanvasTexture {
   const [ teru, maltik ] = weh2Cax2lo;
 
   const sefiSost2 = p2t6zoSefi * 0o1/0o2, l6daSost2 = p2t6zoSefi * 0o1/0o2;
-  const sefiH6tuni = p2t6zoSefi * 0o24/0o100, l6daH6tuni = p2t6zoSefi * 0o34/0o100;
+  const sefiH6tuni = p2t6zoSefi * 0o30/0o100, l6daH6tuni = p2t6zoSefi * 0o34/0o100;
   const sakL6da = l6daH6tuni * 0o2/0o3;
 
   p2t6zo.save();
@@ -138,6 +136,16 @@ function t2banuCac2sex(weh2Cax2lo: [ number, number ]): THREE.CanvasTexture {
   p2t6zo.fillStyle = weh2Ruva(maltik);
   p2t6zo.fillRect(0o0, l6daSost2 - l6daH6tuni + sakL6da * 0o2, p2t6zoSefi, sakL6da + 0o1);
 
+  p2t6zo.fillStyle = tu5ekanit2banusai;
+  t2banuB2tbehaga(p2t6zo, sefiSost2, l6daSost2, sefiH6tuni * 0o10/0o100,
+    l6daH6tuni * 0o30/0o100, T2BANUTAFKAQ);
+  p2t6zo.fill();
+  p2t6zo.fillStyle = weh2Ruva(0xe0d038);
+  p2t6zo.beginPath();
+  p2t6zo.ellipse(sefiSost2, l6daSost2 + l6daH6tuni * 0o24/0o100,
+    sefiH6tuni * 0o30/0o100, l6daH6tuni * 0o10/0o100, 0o0, 0o0, Math.PI * 0o2);
+  p2t6zo.fill();
+
   p2t6zo.fillStyle = "#ffffff";
   p2t6zo.beginPath();
   p2t6zo.arc(sefiSost2 - sefiH6tuni * 0o34/0o100, l6daSost2 - l6daH6tuni * 0o44/0o100, sefiH6tuni * 0o26/0o100, 0o0, Math.PI * 0o2);
@@ -150,7 +158,7 @@ function t2banuCac2sex(weh2Cax2lo: [ number, number ]): THREE.CanvasTexture {
   p2t6zo.restore();
 
   p2t6zo.strokeStyle = tu5ekanit2banusai;
-  p2t6zo.lineWidth = p2t6zoSefi * 0o1/0o24;
+  p2t6zo.lineWidth = p2t6zoSefi * 0o1/0o16;
   p2t6zo.lineJoin = "round";
   t2banuFkabeN2kK6h6(p2t6zo, p2t6zoSefi);
   p2t6zo.stroke();

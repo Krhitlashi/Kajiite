@@ -33,6 +33,7 @@ export interface S2qena {
 
   tu5ekanit2banusaiK6h6: number;
   hatu5ekanit2banusai: THREE.Object3D;
+  tu5ekanit2banusaiSak: THREE.Object3D;
   hanasce: [ THREE.Object3D, THREE.Object3D ];
   haknece: [ THREE.Object3D, THREE.Object3D ];
 
@@ -76,6 +77,9 @@ export function vepaqS2qena(soqteHaxe: Soqte, tsaqCatlaq = "c2na1aq",
 
   const hatu5ekanit2banusai = new THREE.Mesh(s2qenaHavecax2lani.hatu5ekanit2banusai, ceqPukek);
   hatu5ekanit2banusai.position.y = tu5ekanit2banusaiN2k();
+  const tu5ekanit2banusaiSak = new THREE.Mesh(s2qenaHavecax2lani.tu5ekanit2banusaiSak, tsaqPukek);
+  tu5ekanit2banusaiSak.position.y = -LAZL6DA;
+  tu5ekanit2banusaiSak.visible = false;
 
   const { c2h2Pukek, sozaPukek, nascetePukek, tamasoqtesaiPukek } = soqteHapukek(soqteHaxe);
   const { pat6Pukek, tokhaxPukek } = pat6Hapukek(soqteHaxe);
@@ -182,10 +186,11 @@ export function vepaqS2qena(soqteHaxe: Soqte, tsaqCatlaq = "c2na1aq",
   const tsaqCa3aq = tsaqHacakamaha.has(tsaqCatlaq) ? tsaqCatlaq : "c2na1aq";
 
   const wepoHate = new THREE.Group();
+  wepoHate.scale.x = 0o7/0o10;
   wepoHate.position.y = LAZL6DA;
   wepo.position.y = -LAZL6DA;
   tez.position.y = -LAZL6DA;
-  wepoHate.add(wepo, tez, tezSak, hatu5ekanit2banusai);
+  wepoHate.add(wepo, tez, tezSak, hatu5ekanit2banusai, tu5ekanit2banusaiSak);
 
   const tsaqHate = new THREE.Group();
   tsaqHate.position.set(0o0, N2K1AQL6DA - LAZL6DA, -0o3/0o40);
@@ -205,7 +210,7 @@ export function vepaqS2qena(soqteHaxe: Soqte, tsaqCatlaq = "c2na1aq",
   knecePta.position.y = 0o133/0o100 - SASAY;
   soqCeqHate.add(musoteHate, soqCeq, wepoHate, kneceCta, knecePta);
 
-  const soqHakek: THREE.Mesh[] = [ wepo, tez, tezSak, hatu5ekanit2banusai, soqCeq, soqNasceCta, soqNascePta,
+  const soqHakek: THREE.Mesh[] = [ wepo, tez, tezSak, hatu5ekanit2banusai, tu5ekanit2banusaiSak, soqCeq, soqNasceCta, soqNascePta,
     nasceKotoCta, nasceKotoPta, soqPat6Cta, soqPat6Pta, ...haknece, hatama[0o0], hatama[0o1], ...hacavaxaha,
     ...tsaqHacakamaha.values() ];
   const hasoqte: THREE.Mesh[] = [ c2h2, p6sca, nasceteCta, nascetePta, nasceteKotoCta, nasceteKotoPta,
@@ -239,6 +244,7 @@ export function vepaqS2qena(soqteHaxe: Soqte, tsaqCatlaq = "c2na1aq",
     kozuL6da: Number.NaN,
     tu5ekanit2banusaiK6h6: Math.random() * TU5EKANIT2BANUSAIK6H6H6TUNI,
     hatu5ekanit2banusai,
+    tu5ekanit2banusaiSak,
     hanasce: [ nasceCta, nascePta ],
     haknece: [ kneceCta, knecePta ],
     hatafanitamcesai: [ tafanitamcesaiCta, tafanitamcesaiPta ],
@@ -280,7 +286,7 @@ export function vepaqS2qena(soqteHaxe: Soqte, tsaqCatlaq = "c2na1aq",
 export function kataTahalaqaz(
   s2qena: Pick<S2qena, "hate" | "hanasce" | "haknece" | "hatafanitamcesai" | "tafanitamcesaiHateCa1ara"
     | "musoteHate" | "wepoHate" | "c2h2Hate"
-    | "soqCeqHate" | "hapat6te" | "tsaqHate" | "tamasoqtesaiCtaHakek" | "hatu5ekanit2banusai" | "tu5ekanit2banusaiK6h6">,
+    | "soqCeqHate" | "hapat6te" | "tsaqHate" | "tamasoqtesaiCtaHakek" | "hatu5ekanit2banusai" | "tu5ekanit2banusaiSak" | "tu5ekanit2banusaiK6h6">,
   xafanitapu: number, kataVap6zukani: number, stih2H6tuni = 0o1/0o60
 ): void {
 
@@ -340,6 +346,7 @@ export function kataTahalaqaz(
   const fataVem2 = tu5ekanit2banusaiPabok < TU5EKANIT2BANUSAIK6H6SAHAK
     ? Math.sin(tu5ekanit2banusaiPabok / TU5EKANIT2BANUSAIK6H6SAHAK * Math.PI) : 0o0;
   s2qena.hatu5ekanit2banusai.scale.y = TU5EKANIT2BANUSAIFATA + ( 0o1 - TU5EKANIT2BANUSAIFATA ) * fataVem2;
+  s2qena.tu5ekanit2banusaiSak.visible = fataVem2 > 0o1/0o2;
 }
 
 export function kataMah2ksaba(s2qena: S2qena, stih2H6tuni: number, stih2: number,

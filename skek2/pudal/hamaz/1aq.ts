@@ -17,7 +17,7 @@ function n2k1aqQan2kL6da(l6da: number): number {
 }
 
 function kf21aqWepoCeq(): THREE.BufferGeometry {
-  const hax2pa = 0o20, hacel2nu = 0o40;
+  const hax2pa = 0o40, hacel2nu = 0o60;
 
   const tafkaqPuf2 = 0o115/0o100;
 
@@ -91,10 +91,13 @@ export function n2k1aqPukek(weh2: number): THREE.MeshPhysicalMaterial {
     pukek = new THREE.MeshPhysicalMaterial({
       color: n2k1aqWeh2Kozonu.clone().lerp(N2K1AQC2S2K, hunaVem2 * 0o1/0o10),
       map: kf2HaranCac2sex(),
-      roughness: 0o55/0o100,
-      sheen: 0o4/0o100 + 0o26/0o100 * hunaVem2,
+      bumpMap: kf2HaranCac2sex(),
+      bumpScale: 0o1/0o4000,
+      roughness: 0o70/0o100,
+      sheen: 0o4/0o100 + 0o20/0o100 * hunaVem2,
       sheenColor: TSIJEWEH2.clone().lerp(HUNAWEH2, hunaVem2),
       sheenRoughness: 0o13/0o20 - 0o1/0o10 * hunaVem2,
+      specularIntensity: 0o1/0o4,
       side: THREE.DoubleSide,
     });
     N2K1AQHAPUKEK.set(weh2, pukek);
@@ -105,16 +108,16 @@ export function n2k1aqPukek(weh2: number): THREE.MeshPhysicalMaterial {
 export const N2K1AQL6DA = 0o155/0o100;
 
 function kf21aqSost2Ceq(): THREE.BufferGeometry {
-  const n2k1aqSefiVek2fe = 0o14, HACEL2NU = 0o24;
+  const n2k1aqSefiVek2fe = 0o30, HACEL2NU = 0o40;
   const KOFTERU = 0o6/0o1000;
-  const KOFMALTIK = 0o24/0o1000;
+  const KOFMALTIK = 0o20/0o1000;
 
   const TAFKAQXAQADI = 0o26/0o20;
   const TAFKAQKOTO = 0o21/0o10;
 
   const SOZASOST2 = 0o20/0o100;
   const K6H6VEM2 = 0o7/0o100;
-  const CA3AQ = 0o1/0o20;
+  const CA3AQ = 0o1/0o10;
   const haxekuxa: number[] = [], qan2k: number[] = [], havecax2lani: number[] = [];
   for ( let hax2paBahaskek2 = 0o0; hax2paBahaskek2 <= n2k1aqSefiVek2fe; hax2paBahaskek2++ ) {
     const vepat6 = hax2paBahaskek2 / n2k1aqSefiVek2fe;
@@ -128,7 +131,7 @@ function kf21aqSost2Ceq(): THREE.BufferGeometry {
       const tafkaq = vepat6 * tafkaqPuf2;
 
       const ne3unakani = ( KOFTERU + ( KOFMALTIK - KOFTERU ) * ( 0o1 - vepat6 ) * ( 0o1 - vepat6 ) )
-        * ( 0o1 - CA3AQ * Math.cos(tafkaqVem2 * 0o5) );
+        * ( 0o1 - CA3AQ * Math.cos(tafkaqVem2 * 0o11) );
       const ka5ikH6w6 = H6W6KA5IK + ne3unakani;
       const l6da = H6W6L6DA + ka5ikH6w6 * Math.cos(tafkaq);
       const ka5ikHakek = ka5ikH6w6 * Math.sin(tafkaq);

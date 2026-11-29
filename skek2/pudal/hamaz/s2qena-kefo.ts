@@ -8,13 +8,14 @@ import { kf2SoqCeq, kf2SoqNasce, kf2SoqKnece, kf2SoqTama, kf2SoqPat6, kf2Nascete
 import { T2BANUL6DA, T2BANUSEFIH6TUNI, T2BANUL6DAH6TUNI, T2BANUJUFUH6TUNI, T2BANUSEFINI } from "./t2banu.js";
 import { LAZL6DA, TAFANITAMCESAIL6DA } from "./havecax2l.js";
 import { kf2SoqteLazaHakek, kf2H6w6MusoteCeq, kf2C2h2Ceq } from "./has2cel2.js";
-import { kf2T2banu, kf2Tu5ekanit2banusai, kf2Nazanu, kf2Wepo3ac2wuc2sai, kf2Lukfenu, kf2TezSakCa1ara, kf2W6qa } from "./tez.js";
+import { kf2T2banu, kf2Tu5ekanit2banusai, kf2Tu5ekanit2banusaiSak, kf2Nazanu, kf2Wepo3ac2wuc2sai, kf2Lukfenu, kf2TezSakCa1ara, kf2W6qa } from "./tez.js";
 
 let s2qenaHavecax2lani: {
   wepo: THREE.BufferGeometry;
   tez: THREE.BufferGeometry;
   tezSakCa1ara: THREE.BufferGeometry;
   hatu5ekanit2banusai: THREE.BufferGeometry;
+  tu5ekanit2banusaiSak: THREE.BufferGeometry;
   soq: THREE.BufferGeometry;
 
   nasceTeru: THREE.BufferGeometry;
@@ -91,6 +92,7 @@ export function s2qenaKefoHakek(): NonNullable<typeof s2qenaHavecax2lani> {
     tez,
     tezSakCa1ara,
     hatu5ekanit2banusai: kf2Tu5ekanit2banusai(),
+    tu5ekanit2banusaiSak: kf2Tu5ekanit2banusaiSak(),
     soq: kf2SoqCeq(),
     nasceTeru: nasce.teru,
     nasceMaltik: nasce.ksoto,
