@@ -73,18 +73,18 @@ export function vepaqNeq2qnHatoxemani(
       vepaqKekufxeso(qena, [ { x: zace.x, z: zace.z, s2sabo: zace.s2sabo ?? 0o0 } ], l6daFn, oraPukek);
     } else if ( zace.pudal === "spacosxipo" ) {
       hatsaaf6k6k.push(vepaqKrasesxagxon(qena, zace.x, 0o40, zace.z, oraPukek, eniraPukek));
-    } else if ( zace.pudal === "qaman2" || zace.pudal === "turo" || zace.pudal === "kap2"
+    } else if ( zace.pudal === "qaman2" || zace.pudal === "kawuk2" || zace.pudal === "kap2"
         || zace.pudal === "geqqa" || zace.pudal === "kasafeo" || zace.pudal === "ka5asexaz" ) {
       const hunaq = zace.pudal === "ka5asexaz" ? "ka5asexazxipo" : zace.pudal;
-      const havem2 = hunaq === "ka5asexazxipo" ? TIPAJNIVELOJ.ka5asexazxipo : hunaq === "qaman2" ? 0o7 : hunaq === "turo" ? 0o10 : 0o4;
+      const havem2 = hunaq === "ka5asexazxipo" ? TIPAJNIVELOJ.ka5asexazxipo : hunaq === "qaman2" ? 0o7 : hunaq === "kawuk2" ? 0o10 : 0o4;
       const kakHaxekuxa = 0o10 * ( zace.p6zukani ?? 0o1 ), kakP2somani = kakHaxekuxa;
       vepaqPaq({
         x: zace.x, z: zace.z, type: hunaq, name: "zace",
         havem2, w: kakHaxekuxa, d: kakP2somani,
         b6k61oL6da: hunaq === "ka5asexazxipo" ? 0o155/0o40
-          : hunaq === "turo" ? 0o30/0o10 : hunaq === "kasafeo" ? 0o155/0o40 : 0o315/0o100,
+          : hunaq === "kawuk2" ? 0o30/0o10 : hunaq === "kasafeo" ? 0o155/0o40 : 0o315/0o100,
         rot: zace.s2sabo ?? 0o0, diamond: true, h0: l6daFn(zace.x, zace.z),
-        sube: hunaq === "ka5asexazxipo" ? 0o0 : havem2, b6k61oL6daSub: 0o123/0o40,
+        psaz: hunaq === "ka5asexazxipo" ? 0o0 : havem2, b6k61oL6daSub: 0o123/0o40,
       }, qena, knasukf2qdalai, l6daFn);
     }
   }

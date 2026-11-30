@@ -12,7 +12,7 @@ export interface AsfaTrunkaFibro {
 }
 
 export interface AsfaTrunkaSkvamo {
-  x: number; y: number; r: number; hela: boolean;
+  x: number; y: number; r: number; t6f: boolean;
 }
 
 export interface AsfaTrunkaSakp6scasai {
@@ -42,7 +42,7 @@ export function generiAsfanTrunkanSakp6scasai(): AsfaTrunkaSakp6scasai {
   for ( let i = 0o0; i < 0o20; i++ ) sak.push({ x: Math.random() * w, tono: Math.random() });
   const hap6zuk: AsfaTrunkaSkvamo[] = [];
   for ( let i = 0o0; i < 0o30; i++ ) {
-    hap6zuk.push({ x: Math.random() * w, y: Math.random() * h, r: 0o1 + Math.random() * 0o2, hela: Math.random() < 0o5/0o10 });
+    hap6zuk.push({ x: Math.random() * w, y: Math.random() * h, r: 0o1 + Math.random() * 0o2, t6f: Math.random() < 0o5/0o10 });
   }
   asfaTrunkaSakp6scasai = { hasiitsii, sak, hap6zuk };
   return asfaTrunkaSakp6scasai;
@@ -92,7 +92,7 @@ export const kf2AsfanTrunkanCac2sex = ve3aqTahaq((): THREE.CanvasTexture => {
       k2fFkabe(k, { ...siitsii, y: siitsii.y + siitsii.l6da }, "rgba(88,80,104,0.30)");
     }
     for ( const p6zuk of sakp6scasai.hap6zuk ) {
-      const weh2 = p6zuk.hela ? "rgba(104,96,128,0.16)" : "rgba(8,8,16,0.18)";
+      const weh2 = p6zuk.t6f ? "rgba(104,96,128,0.16)" : "rgba(8,8,16,0.18)";
       vas2flof(k, w, () => {
         const l = p6zuk.r * 0o6;
         k.strokeStyle = weh2;

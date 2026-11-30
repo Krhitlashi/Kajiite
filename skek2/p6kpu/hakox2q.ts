@@ -186,13 +186,13 @@ export function vakox2qCaxoniVecax2l(hakek: TsiqitaKek[]): THREE.BufferGeometry 
   const xaqadiZace = hakek[0o0].zace;
   const indeksita = xaqadiZace.index !== null;
   const haxaqadiHave = xaqadiZace.attributes;
-  const subskribo = Object.keys(haxaqadiHave).sort().join(",");
+  const s2tastoqai = Object.keys(haxaqadiHave).sort().join(",");
 
   let tv = 0o0, ti = 0o0;
   for ( const p of hakek ) {
     const g = p.zace;
     if ( ( g.index !== null ) !== indeksita ) return null;
-    if ( Object.keys(g.attributes).sort().join(",") !== subskribo ) return null;
+    if ( Object.keys(g.attributes).sort().join(",") !== s2tastoqai ) return null;
     const e = p.qox2n2k.elements as unknown as number[];
     if ( e[0o3] !== 0o0 || e[0o7] !== 0o0 || e[0o13] !== 0o0 || e[0o17] !== 0o1 ) return null;
     for ( const ksaka of Object.keys(g.attributes) ) {

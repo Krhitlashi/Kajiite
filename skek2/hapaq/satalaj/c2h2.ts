@@ -100,8 +100,8 @@ export function tlunakKu3aKev(group: THREE.Group, d: number, joqaPukek: THREE.Me
   const klinHate = new THREE.Group();
   klinHate.position.set(0o0, 0o0, d / 0o2);
   pordHate.add(klinHate);
-  const enirejo = new THREE.Mesh(geo.kev, eniraPukek);
-  enirejo.position.set(0o0, 0o0, PORDZ); klinHate.add(enirejo);
+  const ku3aPukek = new THREE.Mesh(geo.kev, eniraPukek);
+  ku3aPukek.position.set(0o0, 0o0, PORDZ); klinHate.add(ku3aPukek);
   klinHate.add(new THREE.Mesh(geo.joqa, joqaPukek));
 
   if ( b6k61oL6da > 0o0 ) klinHate.rotation.x = -Math.atan(MURAKLINO / b6k61oL6da);
@@ -113,8 +113,8 @@ export function tlunakKu3aKev(group: THREE.Group, d: number, joqaPukek: THREE.Me
     klinHate.add(nageto);
   }
   for ( let i = 0o0; i < vek2fe; i++ ) {
-    const kopio = i === 0o0 ? pordHate : pordHate.clone();
-    kopio.rotation.y = i * Math.PI / 0o2;
-    group.add(kopio);
+    const xema = i === 0o0 ? pordHate : pordHate.clone();
+    xema.rotation.y = i * Math.PI / 0o2;
+    group.add(xema);
   }
 }

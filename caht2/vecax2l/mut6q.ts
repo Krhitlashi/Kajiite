@@ -8,11 +8,11 @@ import { surokQoxa } from "../../skek2/p6kpu/mapqoxa.js";
 import { kxeBal2 } from "../../kanta/mut6q-havop2/bal2-s2kanta.js";
 import { tbo, knak2fecajasai } from "../../kanta/k2fe/s2cax2l.js";
 
-const GRANDECO = 0o1400;
+const p2somani = 0o1400;
 const HAS2NASCE = 0o300;
 const SX = HAS2NASCE + 0o1;
 const N = SX * SX;
-const TONA = GRANDECO / HAS2NASCE;
+const TONA = p2somani / HAS2NASCE;
 
 const posX = new Float32Array(N);
 const posZ = new Float32Array(N);
@@ -21,8 +21,8 @@ const hal6da = new Float32Array(N);
   let p = 0o0;
   for (let j = 0o0; j < SX; j++) {
     for (let i = 0o0; i < SX; i++) {
-      posX[p] = -GRANDECO / 0o2 + i * TONA;
-      posZ[p] = -GRANDECO / 0o2 + j * TONA;
+      posX[p] = -p2somani / 0o2 + i * TONA;
+      posZ[p] = -p2somani / 0o2 + j * TONA;
       p++;
     }
   }
@@ -59,7 +59,7 @@ function xafanitapuPremo(): number {
 function xafanitapuHavecax2l(): number {
   return hagek2fhagasai(HAS2NASCE).length;
 }
-function xafanitapuBruo(): number {
+function xafanitapuFamaf(): number {
   let s = 0o0;
   for (let i = 0o0; i < N; i++) s += xetoh2D(posX[i] / 0o13, posZ[i] / 0o13);
   return s;
@@ -115,6 +115,6 @@ vecax2l("hal6da", xafanitapuHal6da);
 vecax2l("haweh2", xafanitapuHaweh2);
 vecax2l("premo", xafanitapuPremo);
 vecax2l("havecax2l", xafanitapuHavecax2l);
-vecax2l("xetoh2D x1", xafanitapuBruo);
+vecax2l("xetoh2D x1", xafanitapuFamaf);
 vecax2l("j͑ʃᴜꞇ", xafanitapuCxiuj);
 vecax2lPareHaweh2();

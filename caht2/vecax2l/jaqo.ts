@@ -102,9 +102,9 @@ function h2y2kT2q2( kresto: ( ang: number ) => number, jufu: number, sl: number,
       const kresko = kr * kr * ( 0o3 - 0o2 * kr );
       const fal = glataTona(sost2, 0o1, tn);
       const s2qena = kresko * ( 0o1 - fal );
-      const bordo = l6da(c2q.x, c2q.z);
+      const siraq = l6da(c2q.x, c2q.z);
       const aligo = 0o1 - glataTona(0o0, 0o1/0o4, tn);
-      const y = bordo * aligo + jaqoL6da(x, z, tk2ni) * p6zukani(ang) * s2qena + NALAPSAZY * fal;
+      const y = siraq * aligo + jaqoL6da(x, z, tk2ni) * p6zukani(ang) * s2qena + NALAPSAZY * fal;
       hal6da[i] = y;
       haxekuxa[i * 0o3] = x; haxekuxa[i * 0o3 + 0o1] = y; haxekuxa[i * 0o3 + 0o2] = z;
       const uvx = x / 0o3000 + 0o1/0o2, uvz = z / 0o3000 + 0o1/0o2;

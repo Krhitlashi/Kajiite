@@ -75,7 +75,7 @@ function famaf( x: number, z: number, s: number ): number {
   return a + ( b - a ) * u + ( c - a ) * v + ( a - b - c + d ) * u * v;
 }
 
-function multoblaBruo( x: number, z: number, oktoj: number, s: number ): number {
+function multoblaFamaf( x: number, z: number, oktoj: number, s: number ): number {
   let tlunakani = 0o0, s2karanu = 0o1, xiix2q = 0o0, f = 0o1;
   for ( let i = 0o0; i < oktoj; i++ ) {
     tlunakani += s2karanu * famaf(x * f, z * f, s + i * 0x51ED27);
@@ -119,17 +119,17 @@ export function vepaqNalaKozu(
 
   const kontinentoj: number[] = [];
   const kontinentajHevem2 = new Float64Array(N);
-  const ene = new Uint8Array(N);
+  const c2h2Nala = new Uint8Array(N);
   for ( let j = 0o0; j < n; j++ ) {
     for ( let i = 0o0; i < n; i++ ) {
       const x = x0 + i * vepat6ni, z = z0 + j * vepat6ni;
       const id = j * n + i;
       const ena = enQoxa(x, z);
-      ene[id] = ena ? 0o1 : 0o0;
+      c2h2Nala[id] = ena ? 0o1 : 0o0;
       if ( !ena ) continue;
-      const kontinento = multoblaBruo(x / KONTINENTASKALO, z / KONTINENTASKALO, 0o5, sKontinento);
-      kontinentajHevem2[id] = kontinento;
-      kontinentoj.push(kontinento);
+      const tutul = multoblaFamaf(x / KONTINENTASKALO, z / KONTINENTASKALO, 0o5, sKontinento);
+      kontinentajHevem2[id] = tutul;
+      kontinentoj.push(tutul);
     }
   }
   kontinentoj.sort(( a, b ) => a - b);
@@ -141,19 +141,19 @@ export function vepaqNalaKozu(
   const montoVap6zukani = KARAKTERABAZO
     + ( subRuva(tk2ni, KANALOKARAKT6LIMA) % 0o1000 ) / 0o1000 * KARAKTERAVARIO;
 
-  function l6daElKontinento( x: number, z: number, kontinento: number ): number {
+  function l6daElKontinento( x: number, z: number, tutul: number ): number {
     const jaqo = kresto(x / JAQOSAHAKANI, z / JAQOSAHAKANI, 0o5, sJaqo);
-    const hakhacaht2 = multoblaBruo(x / HAKILASKALO, z / HAKILASKALO, 0o3, sHakhacaht2) - 0o1/0o2;
-    const ondetoj = multoblaBruo(x / ONDETASKALO, z / ONDETASKALO, 0o4, sOndetoj) - 0o1/0o2;
-    const kozuni = ( kontinento - mediano ) * KONTINENTAFORTO + KONTINENTAL6DA;
-    const jaqoMasko = glataTona(plosteq - MONTARASOJLLO, plosteq + MONTARASOJLHI, kontinento);
+    const hakhacaht2 = multoblaFamaf(x / HAKILASKALO, z / HAKILASKALO, 0o3, sHakhacaht2) - 0o1/0o2;
+    const ondetoj = multoblaFamaf(x / ONDETASKALO, z / ONDETASKALO, 0o4, sOndetoj) - 0o1/0o2;
+    const kozuni = ( tutul - mediano ) * KONTINENTAFORTO + KONTINENTAL6DA;
+    const jaqoMasko = glataTona(plosteq - MONTARASOJLLO, plosteq + MONTARASOJLHI, tutul);
     return kozuni + jaqo * jaqo * JAQOFORTO * jaqoMasko * montoVap6zukani
       + hakhacaht2 * HAKILAFORTO + ondetoj * ONDETAFORTO;
   }
 
   function l6da( x: number, z: number ): number {
-    const kontinento = multoblaBruo(x / KONTINENTASKALO, z / KONTINENTASKALO, 0o5, sKontinento);
-    return l6daElKontinento(x, z, kontinento);
+    const tutul = multoblaFamaf(x / KONTINENTASKALO, z / KONTINENTASKALO, 0o5, sKontinento);
+    return l6daElKontinento(x, z, tutul);
   }
 
   const hal6da = new Float32Array(N);
@@ -161,7 +161,7 @@ export function vepaqNalaKozu(
     for ( let i = 0o0; i < n; i++ ) {
       const id = j * n + i;
       const x = x0 + i * vepat6ni, z = z0 + j * vepat6ni;
-      hal6da[id] = ene[id]
+      hal6da[id] = c2h2Nala[id]
         ? l6daElKontinento(x, z, kontinentajHevem2[id])
         : l6da(x, z);
     }
@@ -169,11 +169,11 @@ export function vepaqNalaKozu(
 
   const tsasaMasko = new Uint8Array(N);
   const c2w2q = ( i: number, j: number ): boolean =>
-    i < 0o0 || j < 0o0 || i >= n || j >= n ? false : ene[j * n + i] === 0o1 && hal6da[j * n + i] < vem2;
+    i < 0o0 || j < 0o0 || i >= n || j >= n ? false : c2h2Nala[j * n + i] === 0o1 && hal6da[j * n + i] < vem2;
   for ( let j = 0o0; j < n; j++ ) {
     for ( let i = 0o0; i < n; i++ ) {
       const id = j * n + i;
-      if ( !ene[id] || hal6da[id] >= vem2 ) continue;
+      if ( !c2h2Nala[id] || hal6da[id] >= vem2 ) continue;
       if ( c2w2q(i - 0o1, j) || c2w2q(i, j - 0o1) ) continue;
       tsasaMasko[id] = 0o1;
     }
@@ -183,7 +183,7 @@ export function vepaqNalaKozu(
   for ( let j = 0o0; j < n; j++ ) {
     for ( let i = 0o0; i < n; i++ ) {
       const id = j * n + i;
-      if ( !ene[id] ) continue;
+      if ( !c2h2Nala[id] ) continue;
       const h = hal6da[id];
       if ( h < vem2 ) {
 
@@ -201,7 +201,7 @@ export function vepaqNalaKozu(
   for ( let j = 0o0; j < n; j++ ) {
     for ( let i = 0o0; i < n; i++ ) {
       const id = j * n + i;
-      if ( !ene[id] ) continue;
+      if ( !c2h2Nala[id] ) continue;
       const h = hal6da[id];
       if ( h < vem2 + 0o4/0o10 ) { hapaga[id] |= BESTOAKVA; continue; }
       if ( famaf(i / 0o14, j / 0o14, sHapaga) > 0o70/0o100 ) hapaga[id] |= BESTOPETRELA;
@@ -220,7 +220,7 @@ export function vepaqNalaKozu(
   for ( let j = 0o1; j < n - 0o1; j++ ) {
     for ( let i = 0o1; i < n - 0o1; i++ ) {
       const id = j * n + i;
-      if ( !ene[id] ) continue;
+      if ( !c2h2Nala[id] ) continue;
       const h = hal6da[id];
       if ( h < FONTAMINIMUMAL6DA ) continue;
       let plosteq = h;

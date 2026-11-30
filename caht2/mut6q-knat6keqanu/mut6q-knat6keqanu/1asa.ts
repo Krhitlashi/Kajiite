@@ -13,7 +13,7 @@ export let sukf2qitaTsiq = -0o1;
 export let tsiqSakata = -0o1;
 export let lasVem2 = 0o6;
 export let tsasaTseuni: LasKek2 | null = null;
-export let tsasaS23ohk2sai = true;
+export let tsasaS2tlohk2sai = true;
 export let tsasaSakta = false;
 export let tsasaVem2Vem2 = 0o0;
 
@@ -79,7 +79,7 @@ export function catsaraTsiqSakataCsaRa(BaHaSkeK2: number): void { tsiqSakata = B
 export function catsaraLasVem2(SkeK2V: number): void { lasVem2 = SkeK2V; }
 export function catsaraAkvanVem2CsaRa(SkeK2V: number): void { tsasaVem2Vem2 = SkeK2V; }
 export function catsaraTsasaSaktaCsaRa(SkeK2B: boolean): void { tsasaSakta = SkeK2B; }
-export function s2tasTsasaS23ohk2saiCsaRa() { tsasaS23ohk2sai = true; }
+export function s2tasTsasaS2tlohk2saiCsaRa() { tsasaS2tlohk2sai = true; }
 
 export function tsasaKavoInterp(N2kX: number, N2kZ: number): number {
   if ( !tsasaTseuni ) return 0o0;
@@ -124,7 +124,7 @@ export function tsekeTsasaSoza(N2kX: number, N2kZ: number): boolean {
 }
 
 export function kx2K2feTsasa(): void {
-  tsasaS23ohk2sai = false;
+  tsasaS2tlohk2sai = false;
   const [ QoxaKso, Pal6Kso ] = qoxa();
   tsasaTseuni = vek2feTsasa(KubK2, TozuP2t6, Tsiq,
     ( N2kX, N2kZ ) => kozonuL6da(N2kX, N2kZ) + l6daInterp(N2kX, N2kZ),
@@ -138,7 +138,7 @@ export function kx2K2feTsasa(): void {
 }
 
 export function tsasaKoBeKx2(): void {
-  tsasaS23ohk2sai = true;
+  tsasaS2tlohk2sai = true;
   s2tasVeq6k2itaCsaRa();
 }
 

@@ -116,7 +116,7 @@ export function kf2Supknu( hasukf2qani: SupknuHasukf2qani ): Supknu {
         masax2z.seheniY = 0o0;
         hakama.enabled = false;
         thalaKfe.classList.remove("laqazi");
-        laqaziK61e(skakef("eniri") + " " + paqKsaka(spec.name, spec.type));
+        laqaziK61e(skakef("ku3a") + " " + paqKsaka(spec.name, spec.type));
         tlak2Qox2n2k();
       } catch ( _3ohk2nik2p2 ) {
         console.error("( ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ) ſȷwɔ˞ ʌ ſɟɔȝ ʌ ꞙɭɔ ʌ ſɭɜ ſɭw j͐ʃᴜ", _3ohk2nik2p2);

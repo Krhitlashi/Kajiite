@@ -60,7 +60,7 @@ export function kf2S2k61o( id: string, tlak2H6w6i?: () => void, tlak2Vasaka?: ()
   };
   s2k61oBal2.set(id, s2k61o);
 
-  document.getElementById(id + "Reeniri")?.addEventListener("click", () => s2k61o.pukxei());
+  document.getElementById(id + "Eliri")?.addEventListener("click", () => s2k61o.pukxei());
   kfe.addEventListener("click", ( e ) => {
     if ( e.target === kfe ) s2k61o.pukxei();
   });

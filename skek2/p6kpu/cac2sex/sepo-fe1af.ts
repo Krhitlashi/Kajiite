@@ -7,12 +7,12 @@ export function kf2KavalErbanCac2sex(tok2q: boolean): THREE.CanvasTexture {
   const w = 0o200, h = 0o100;
   return kf2P2t6zoTahaq(w, h, ( kuns2bana ) => {
     const kozunu = tok2q ? "#58a070" : "#488860";
-    const hela = tok2q ? "#88c088" : "#70a878";
+    const t6f = tok2q ? "#88c088" : "#70a878";
     const hunanu = tok2q ? "#286048" : "#204838";
     const ar2ha = kuns2bana.createLinearGradient(0o0, 0o0, w, 0o0);
     ar2ha.addColorStop(0o0, hunanu);
     ar2ha.addColorStop(0o17/0o100, kozunu);
-    ar2ha.addColorStop(0o5/0o10, hela);
+    ar2ha.addColorStop(0o5/0o10, t6f);
     ar2ha.addColorStop(0o61/0o100, kozunu);
     ar2ha.addColorStop(0o1, hunanu);
     kuns2bana.fillStyle = ar2ha;

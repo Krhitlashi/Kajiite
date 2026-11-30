@@ -192,7 +192,7 @@ function simuliSef4n(hakagani) {
 		celaTahaqSapse1i: rultif.celaTahaqSapse1i
 	};
 }
-function raporti(hakagani) {
+function s2pebe(hakagani) {
 	const h2y2k = simuliH2y2kn(hakagani);
 	const sef4 = simuliSef4n(hakagani);
 	const hafŜqanu = (1 - sef4.hafParto / h2y2k.hafParto) * 100;
@@ -211,14 +211,14 @@ function cel2nu(thaweni, vop2lna) {
 cel2nu(knak2fecajasai(8, 0) === "ꞙɭıɔ", "ſɭɹ ſȷɔ ʌ j͑ʃᴜ ı],ɔ ｡ ꞙɭıɔ ｡ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ");
 cel2nu(knak2fecajasai(1 / 2) === "ꞙɭɔ.эɔ", "ſ͕ɭᴜƣ̋ ʌ ſɭɹ ſȷɔ ｡ ꞙɭıɔ ｡ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ");
 cel2nu(knak2fecajasai(-1 / 2) === "-ꞙɭɔ.эɔ", "ſ͕ɭᴜƣ̋ ʌ ſןɔ ｡ ꞙɭıɔ ｡ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ");
-const l6da = raporti({
+const l6da = s2pebe({
 	ksaka: "ſɟᴜ ſȷᴜɔ˞ ʌ j͑ʃƨꞇʞ ŋᷠɹ",
 	kf2TahaqSapse1i: tbo(1e3 / 120),
 	kozunuHaf: tbo(6)
 });
 cel2nu(l6da.sef4.haTahaqHe < l6da.h2y2k.haTahaqHe * 3 / 4, "ſɭw ſᶘɜ ʌ ſɟᴜ ſȷᴜɔ˞ ʌ j͑ʃƨꞇʞ ʌ ſןɔ ʌ j͑ʃ'ɔ ſɟᴜ ı],ɹͷ̗ ʌ ſɟᴜ ſȷᴜɔ˞ ʌ j͑ʃƨꞇʞ ŋᷠɹ");
 cel2nu(l6da.sef4.p6zukani === 1, "ſɟᴜ ſȷᴜɔ˞ ʌ j͑ʃƨꞇʞ ŋᷠɹ ｡ ſןɔ ʌ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ ʌ ſɭw ſᶘɜ");
-const neregula = raporti({
+const neregula = s2pebe({
 	ksaka: "ſɟᴜ ſȷᴜɔ˞ ｡ j͑ʃƨꞇʞ ʌ ſןɔ ʌ ſɭɹ ſȷɔ",
 	kf2TahaqSapse1i: tbo(1e3 / 144),
 	kozunuHaf: tbo(6)
@@ -226,7 +226,7 @@ const neregula = raporti({
 const normalaTahaqjHe = 60 / HEKE;
 cel2nu(Math.abs(neregula.sef4.haTahaqHe - normalaTahaqjHe) < normalaTahaqjHe * 1 / 16, "ſɭw ſᶘɜ ʌ ſɭэ }ʃᴜ ｡ ſןɔ ʌ j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ſɭэ ᶗ‹ ʌ ſɟᴜ ſȷᴜɔ˞ ｡ j͑ʃƨꞇʞ ʌ ſןɔ ʌ ſɭɹ ſȷɔ");
 cel2nu(neregula.sef4.p6zukani === 1, "ſɟᴜ ſȷᴜɔ˞ ｡ j͑ʃƨꞇʞ ʌ ſןɔ ʌ ſɭɹ ſȷɔ ｡ ſןɔ ʌ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ ʌ ſɭw ſᶘɜ");
-const malpotenca = raporti({
+const malpotenca = s2pebe({
 	ksaka: "ı],ᴜ ſ͕ȷᴜ j͑ʃᴜꞇ ʌ ſןᴜ j͐ʃэ ŋᷠɹ",
 	kf2TahaqSapse1i: tbo(1e3 / 60),
 	kozunuHaf: tbo(60),
@@ -234,7 +234,7 @@ const malpotenca = raporti({
 });
 cel2nu(malpotenca.sef4.p6zukani < malpotenca.h2y2k.p6zukani, "ı],ᴜ ſ͕ȷᴜ j͑ʃᴜꞇ ʌ ſןᴜ j͐ʃэ ŋᷠɹ ｡ j͑ʃ'ɔ ſɟᴜ ı],ɹͷ̗ ʌ j͑ʃ'ɔ ŋᷠɹ ʌ ɭl̀ᴜȝ ſןᴜ ɭʃɔ");
 cel2nu(malpotenca.sef4.haTahaqHe > malpotenca.h2y2k.haTahaqHe, "ſɭw ſᶘɜ ʌ ſɭc̭ᴜ ŋᷠɹ ŋᷠɹ ʌ j͑ʃƨꞇ ֭ſɭɹ ｡ ſןɔ ʌ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ ʌ jɟɜ ʌ ſɟᴜ ſȷᴜɔ˞ ʌ j͑ʃƨꞇʞ");
-const tridek = raporti({
+const tridek = s2pebe({
 	ksaka: "ſɟᴜ ſȷᴜɔ˞ ʌ j͑ʃƨꞇʞ ɭl̀ᴜ",
 	kf2TahaqSapse1i: tbo(1e3 / 30),
 	kozunuHaf: tbo(20),
@@ -242,7 +242,7 @@ const tridek = raporti({
 });
 cel2nu(tridek.sef4.p6zukani === 1, "ſɟᴜ ſȷᴜɔ˞ ʌ j͑ʃƨꞇʞ ɭl̀ᴜ ｡ ſןɔ ʌ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ ʌ ſɭэ }ʃᴜ ʌ ſɟᴜ ſȷᴜɔ˞ ʌ j͑ʃƨꞇʞ");
 cel2nu(tridek.h2y2k.p6zukani < 1, "ſɭw ſᶘɜ ʌ j͑ʃᴜ ı],ɔ ｡ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ ʌ ſɟᴜ ſȷᴜɔ˞ ʌ j͑ʃƨꞇʞ ɭl̀ᴜ");
-const senfokusa = raporti({
+const senfokusa = s2pebe({
 	ksaka: "ſɟᴜ ſȷᴜɔ˞ ʌ ſɭɜ ʃɔ j͑ʃᴜꞇ",
 	kf2TahaqSapse1i: tbo(1e3 / 120),
 	kozunuHaf: tbo(6),

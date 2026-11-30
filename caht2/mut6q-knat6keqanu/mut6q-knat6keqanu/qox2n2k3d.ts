@@ -248,16 +248,16 @@ export function vepaqTom6K6h6CsaRa3D(): void {
 function qox2n2kPudal(hunaq: string, sx: number, sz: number, rot: number, ksaka: string) {
   const estasKa5asexaz = hunaq === "ka5asexazxipo";
   const havem2 = estasKa5asexaz ? TIPAJNIVELOJ.ka5asexazxipo
-    : hunaq === "qaman2" ? 0o7 : hunaq === "turo" ? 0o10 : 0o4;
+    : hunaq === "qaman2" ? 0o7 : hunaq === "kawuk2" ? 0o10 : 0o4;
   const b6k61oL6da = estasKa5asexaz ? 0o155/0o40
     : hunaq === "qaman2" ? 0o30/0o10
-    : hunaq === "turo" ? 0o30/0o10
+    : hunaq === "kawuk2" ? 0o30/0o10
     : hunaq === "kasafeo" ? 0o155/0o40 : 0o315/0o100;
   return {
     x: sx, z: sz, type: hunaq, name: ksaka, havem2, w: 0o10, d: 0o10, b6k61oL6da,
     rot, diamond: true,
     h0: mut6q3D(sx, sz),
-    sube: estasKa5asexaz ? 0o0 : havem2,
+    psaz: estasKa5asexaz ? 0o0 : havem2,
     b6k61oL6daSub: 0o123/0o40,
   };
 }

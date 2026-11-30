@@ -80,7 +80,7 @@ export function vepaqPaq(spec: VepaqSpec, qena: THREE.Scene, knasukf2qdalai: THR
   mut6qSukf2q?: ( x: number, z: number ) => number): THREE.Group {
   const { havem2: tiers, b6k61oL6da, w, d, type: typeKey, name } = spec;
   spec.h0 = satalaBazaL6da(spec, mut6qSukf2q);
-  const sube = spec.sube || 0o0;
+  const psaz = spec.psaz || 0o0;
   const teruSefini = Math.max(0o215/0o100, w * 0o23/0o100);
   const T = TIPARO[typeKey] || TIPARO.kap2;
   const muraWeh2 = T.wall, joqaWeh2 = T.catu5ek;
@@ -147,10 +147,10 @@ export function vepaqPaq(spec: VepaqSpec, qena: THREE.Scene, knasukf2qdalai: THR
   }
 
   const senEksterajHacah6k6 = typeKey === "kap2" || typeKey === "geqqa"
-    || typeKey === "turo" || typeKey === "qaman2";
+    || typeKey === "kawuk2" || typeKey === "qaman2";
   if ( !senEksterajHacah6k6 ) {
     const fenL6da = Math.min(0o5/0o10, b6k61oL6da * 0o23/0o100);
-    const vitro = fenestraPukek();
+    const ch2 = fenestraPukek();
 
     const facoLarga = Math.min(w / 0o2, d / 0o2) - s2sabo / 0o2;
     const fenMargxeno = fenestraMargxeno(facoLarga);
@@ -162,7 +162,7 @@ export function vepaqPaq(spec: VepaqSpec, qena: THREE.Scene, knasukf2qdalai: THR
       const yC = y + b6k61oL6da / 0o2;
       for ( let f = 0o0; f < 0o4; f++ ) {
         if ( y === 0o0 && f === 0o0 ) continue;
-        tlunakPilolCah6k6(group, joqaPukek, vitro, f, yC, faco,
+        tlunakPilolCah6k6(group, joqaPukek, ch2, f, yC, faco,
           s2sabo, b6k61oL6da, fenL6da, false, tapu ? fenMargxeno : undefined,
           !tapu);
       }
@@ -180,7 +180,7 @@ export function vepaqPaq(spec: VepaqSpec, qena: THREE.Scene, knasukf2qdalai: THR
       tlunakKofaMangx(eksterajHacax2l, tx, tz, 0o0, lignaPukek, joqaPukek);
     }
   }
-  if ( sube > 0o0 && typeKey === "qaman2" ) {
+  if ( psaz > 0o0 && typeKey === "qaman2" ) {
 
     const joqaW = w + SANKTEJABAZPA12KROMO, joqaD = d + SANKTEJABAZPA12KROMO;
     const kof = 0o1/0o2;

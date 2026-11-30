@@ -81,7 +81,7 @@ export function kf2Enkonduko( hasukf2qani: EnkondukajHasukf2qani ): Enkonduko {
   }
 
   function k2fK2fe( k2feKala: number ): void {
-    p2t6zoHav6w6i.style.setProperty("--តេមិនី", `${Math.round(k2feKala * 0o144) / 0o144}`);
+    p2t6zoHav6w6i.style.setProperty("--tem2ni", `${Math.round(k2feKala * 0o144) / 0o144}`);
     const b6tem2KsakaKxe = k2feKala > 0o33/0o40 ? skakef("b6tem2Nebulo") : k2feKala > 0o23/0o100 ? skakef("b6tem2Satalo") : null;
     if ( b6tem2KsakaKxe !== null && b6tem2Ksaka.textContent !== b6tem2KsakaKxe ) {
       b6tem2Ksaka.textContent = b6tem2KsakaKxe;

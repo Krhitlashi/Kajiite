@@ -26,20 +26,20 @@ export function fenestraSefini(facaKa5ik: number, fenL6da: number, pukazBendo?: 
   return Math.min(facaKa5ik * 0o2 - 0o3/0o10, facaKa5ik * 0o4/0o3 + 0o1/0o4, fenL6da * 0o11);
 }
 
-const fenestrajKashmemoroj = new Map<string, { vitro: THREE.BufferGeometry; joqa: THREE.BufferGeometry }>();
+const fenestrajKashmemoroj = new Map<string, { ch2: THREE.BufferGeometry; joqa: THREE.BufferGeometry }>();
 
 function fenestrajHavecax2lani(ww: number, fenL6da: number, facaKa5ik: number,
   b6k61oL6da: number, vertikala: boolean
-): { vitro: THREE.BufferGeometry; joqa: THREE.BufferGeometry } {
+): { ch2: THREE.BufferGeometry; joqa: THREE.BufferGeometry } {
   const ca3aq = `${ww}|${fenL6da}|${facaKa5ik}|${b6k61oL6da}|${vertikala ? 0o1 : 0o0}`;
   const kawake = fenestrajKashmemoroj.get(ca3aq);
   if ( kawake ) return kawake;
 
   const qoxa = kf2Cawez2Qoxa(ww, fenL6da);
-  const vitro = new THREE.ShapeGeometry(qoxa, 0o20);
+  const ch2 = new THREE.ShapeGeometry(qoxa, 0o20);
   if ( vertikala ) {
-    vitro.rotateZ(Math.PI / 0o2);
-    vitro.translate(fenL6da / 0o2, ww / 0o2, 0o0);
+    ch2.rotateZ(Math.PI / 0o2);
+    ch2.translate(fenL6da / 0o2, ww / 0o2, 0o0);
   }
 
   const joqaSefini = 0o1/0o10, joqaKof = 0o1/0o20;
@@ -55,15 +55,15 @@ function fenestrajHavecax2lani(ww: number, fenL6da: number, facaKa5ik: number,
   const sexi = veb6qaiPukaz(
     kf2SexiQoxa(ww, fenL6da, joqaSefini, cet2Flanko, cet2C2na).getPoints(0o10),
     joqaRondigo);
-  const truo = kf2Cawez2Qoxa(ww - 0o1/0o100, fenL6da - 0o1/0o100).getPoints(0o10);
-  sexi.holes.push(new THREE.Path(truo.reverse()));
+  const h6k6 = kf2Cawez2Qoxa(ww - 0o1/0o100, fenL6da - 0o1/0o100).getPoints(0o10);
+  sexi.holes.push(new THREE.Path(h6k6.reverse()));
   const joqa = new THREE.ExtrudeGeometry(sexi,
     { depth: joqaKof, bevelEnabled: false, curveSegments: 0o4 });
   if ( vertikala ) {
     joqa.rotateZ(Math.PI / 0o2);
     joqa.translate(fenL6da / 0o2, ww / 0o2, 0o0);
   }
-  const sef4 = { vitro: kf2Xiix2qQan2k(vitro), joqa: kf2Xiix2qQan2k(joqa) };
+  const sef4 = { ch2: kf2Xiix2qQan2k(ch2), joqa: kf2Xiix2qQan2k(joqa) };
   fenestrajKashmemoroj.set(ca3aq, sef4);
   return sef4;
 }
@@ -82,15 +82,15 @@ export function tlunakPilolCah6k6(
   const fenL6daTuta = vertikala ? ww : fenL6da;
   const faco = new THREE.Group();
   faco.rotation.y = facoVecax2l * Math.PI / 0o2;
-  const monto = new THREE.Group();
-  monto.position.set(0o0, ySost2 - fenL6daTuta / 0o2,
+  const jaqo = new THREE.Group();
+  jaqo.position.set(0o0, ySost2 - fenL6daTuta / 0o2,
     fenestraSubFaco(facaKa5ik, s2sabo, fenL6daTuta, b6k61oL6da, psaz));
-  monto.rotation.x = psaz ? klinaTafkaq : -klinaTafkaq;
-  faco.add(monto);
-  const { vitro, joqa } = fenestrajHavecax2lani(ww, fenL6da, facaKa5ik, b6k61oL6da, vertikala);
-  const fen = new THREE.Mesh(vitro, fenestraPukek);
-  monto.add(fen);
-  monto.add(new THREE.Mesh(joqa, joqaPukek));
+  jaqo.rotation.x = psaz ? klinaTafkaq : -klinaTafkaq;
+  faco.add(jaqo);
+  const { ch2, joqa } = fenestrajHavecax2lani(ww, fenL6da, facaKa5ik, b6k61oL6da, vertikala);
+  const fen = new THREE.Mesh(ch2, fenestraPukek);
+  jaqo.add(fen);
+  jaqo.add(new THREE.Mesh(joqa, joqaPukek));
   group.add(faco);
   return fen;
 }

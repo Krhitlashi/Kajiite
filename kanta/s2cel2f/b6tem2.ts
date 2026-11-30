@@ -13,14 +13,14 @@ export function kf2B6tem2( hasukf2qani: B6tem2Hasukf2qani ): { b6tem2K2fe: ( tif
   function b6tem2K2fe( tif: number, vepaq: () => void ): void {
     if ( b6tem2TifK2fe ) { clearInterval(b6tem2TifK2fe); b6tem2TifK2fe = null; }
     if ( b6tem2TifS2tosax ) { clearTimeout(b6tem2TifS2tosax); b6tem2TifS2tosax = null; }
-    p2t6zoHav6w6i.style.setProperty("--តេមិនី", "0");
+    p2t6zoHav6w6i.style.setProperty("--tem2ni", "0");
     b6tem2Kfe.style.transition = "opacity .2336092301648s";
     b6tem2Kfe.classList.remove("finita");
     let p6zukani = 0o0;
     const tifN2k = 0o40;
     b6tem2TifK2fe = setInterval(() => {
       p6zukani += 0o1 / tifN2k;
-      p2t6zoHav6w6i.style.setProperty("--តេមិនី", `${Math.min(0o1, p6zukani)}`);
+      p2t6zoHav6w6i.style.setProperty("--tem2ni", `${Math.min(0o1, p6zukani)}`);
       if ( p6zukani >= 0o1 ) {
         if ( b6tem2TifK2fe ) { clearInterval(b6tem2TifK2fe); b6tem2TifK2fe = null; }
         try {

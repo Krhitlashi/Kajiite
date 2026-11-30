@@ -2,11 +2,11 @@
 
 #mapo, #mapo3d, #bestoVido, #k6h6aVido { inline-size:min(100%,80vh); aspect-ratio:1 / 1; align-self:center; }
 
-#mapo3d, #bestoVido, #k6h6aVido { clip-path:inset(0 round var(--អិត្ភេ)); }
+#mapo3d, #bestoVido, #k6h6aVido { clip-path:inset(0 round var(--2tbe)); }
 
-#oxemaniAntauxrigardo { inline-size:50%; aspect-ratio:1 / 1; align-self:center; border-radius:var(--អិត្ភេ); clip-path:inset(0 round var(--អិត្ភេ)); background:linear-gradient(180deg,#68a8d8,#a8d0e8 55%,#d8e8f0); }
+#oxemaniAntauxrigardo { inline-size:50%; aspect-ratio:1 / 1; align-self:center; border-radius:var(--2tbe); clip-path:inset(0 round var(--2tbe)); background:linear-gradient(180deg,#68a8d8,#a8d0e8 55%,#d8e8f0); }
 
-#rulo { inline-size:min(100%,72vh); aspect-ratio:16 / 9; align-self:center; touch-action:none; border-radius:var(--អិត្ភេ); border:var(--សាកព៏); clip-path:inset(0 round var(--អិត្ភេ)); }
+#rulo { inline-size:min(100%,72vh); aspect-ratio:16 / 9; align-self:center; touch-action:none; border-radius:var(--2tbe); border:var(--sakp6); clip-path:inset(0 round var(--2tbe)); }
 #rulo[data-ilo="sukf2qi"] { cursor:default; }
 #rulo[data-ilo="desegni"] { cursor:crosshair; }
 #rulo[data-ilo="h2li"] { cursor:not-allowed; }
@@ -29,5 +29,5 @@
 
 ::-webkit-scrollbar { width:8px; height:8px; }
 ::-webkit-scrollbar-track { background:transparent; }
-::-webkit-scrollbar-thumb { background:var(--តានេក២); border-radius:var(--ចិង); }
-::-webkit-scrollbar-thumb:hover { background:var(--ក្ព៏២); }
+::-webkit-scrollbar-thumb { background:var(--tanek2); border-radius:var(--c2q); }
+::-webkit-scrollbar-thumb:hover { background:var(--kp62); }

@@ -47,16 +47,16 @@ export function vepaqQox2n2kNalaKanta(
 
   let bldgIdx = 0o0;
   const vepaqPudal: VepaqSpec[] = [];
-  const kf2Pudaln = ( raqa: number, kaq: number, type: K2paHunaq, rot: number, fiksita?: string ): void => {
+  const kf2Pudaln = ( raqa: number, kaq: number, type: K2paHunaq, rot: number, t2bakani?: string ): void => {
     const estasKa5asexaz = type === "ka5asexaz";
     const specHunaq = estasKa5asexaz ? "ka5asexazxipo" : type;
-    const havem2 = estasKa5asexaz ? TIPAJNIVELOJ.ka5asexazxipo : type === "qaman2" ? 0o7 : type === "turo" ? 0o10 : 0o4;
+    const havem2 = estasKa5asexaz ? TIPAJNIVELOJ.ka5asexazxipo : type === "qaman2" ? 0o7 : type === "kawuk2" ? 0o10 : 0o4;
     const kakHaxekuxa = 0o10, kakP2somani = kakHaxekuxa;
     const b6k61oL6da = estasKa5asexaz ? 0o155/0o40
-      : type === "qaman2" ? 0o30/0o10 : type === "turo" ? 0o30/0o10 : type === "kasafeo" ? 0o155/0o40 : 0o315/0o100;
-    const sube = estasKa5asexaz ? undefined : havem2;
+      : type === "qaman2" ? 0o30/0o10 : type === "kawuk2" ? 0o30/0o10 : type === "kasafeo" ? 0o155/0o40 : 0o315/0o100;
+    const psaz = estasKa5asexaz ? undefined : havem2;
     const b6k61oL6daSub = 0o123/0o40;
-    vepaqPudal.push({ x: raqa, z: kaq, type: specHunaq, name: "vepaqKsaka" + bldgIdx, havem2, w: kakHaxekuxa, d: kakP2somani, b6k61oL6da, sube, b6k61oL6daSub, rot, diamond: true, fixed: fiksita });
+    vepaqPudal.push({ x: raqa, z: kaq, type: specHunaq, name: "vepaqKsaka" + bldgIdx, havem2, w: kakHaxekuxa, d: kakP2somani, b6k61oL6da, psaz, b6k61oL6daSub, rot, diamond: true, fixed: t2bakani });
     bldgIdx++;
   };
   for ( const [ col, row, type ] of haKekkozusai ) {
@@ -88,12 +88,12 @@ export function vepaqQox2n2kNalaKanta(
   }
 
   for ( const kak of tlunakHak6liq ) {
-    const fiksita = kak.c2k ? "tlunak-c2k" : "tlunak";
+    const t2bakani = kak.c2k ? "tlunak-c2k" : "tlunak";
     if ( kak.kuk ) {
-      vepaqPudal.push({ x: ofsX + kak.x, z: ofsZ + kak.z, type: "ka5asexazxipo", name: "vepaqKsaka" + bldgIdx, havem2: TIPAJNIVELOJ.ka5asexazxipo, w: 0o10, d: 0o10, b6k61oL6da: 0o155/0o40, rot: kak.rot ?? 0o0, diamond: true, fixed: fiksita });
+      vepaqPudal.push({ x: ofsX + kak.x, z: ofsZ + kak.z, type: "ka5asexazxipo", name: "vepaqKsaka" + bldgIdx, havem2: TIPAJNIVELOJ.ka5asexazxipo, w: 0o10, d: 0o10, b6k61oL6da: 0o155/0o40, rot: kak.rot ?? 0o0, diamond: true, fixed: t2bakani });
       bldgIdx++;
     } else {
-      kf2Pudaln(ofsX + kak.x, ofsZ + kak.z, kak.hunaq, kak.rot ?? 0o0, fiksita);
+      kf2Pudaln(ofsX + kak.x, ofsZ + kak.z, kak.hunaq, kak.rot ?? 0o0, t2bakani);
     }
   }
   for ( const kak of tlunakHak6liq ) {

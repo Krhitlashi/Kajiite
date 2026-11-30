@@ -166,11 +166,11 @@ function sukf2qiGawe( gawe: string, cal: () => void ): void {
 }
 
 function sax0baGaweN2tanuon(): void {
-  const vulaKuba = document.getElementById("lingvPaghoVico");
+  const vulaKuba = document.getElementById("gaweVulaCsaRa");
   const n2tanuKuba = document.getElementById("lingvPopUpVico");
   if ( vulaKuba ) k2reiGaweCatsara(vulaKuba);
   if ( n2tanuKuba ) k2reiGaweCatsara(n2tanuKuba);
-  gaweVula = document.getElementById("lingvPagho") ? kf2S2k61o("lingvPagho", s2tasCe3eGawe) : null;
+  gaweVula = document.getElementById("gaweVula") ? kf2S2k61o("gaweVula", s2tasCe3eGawe) : null;
   gaweN2tanu = document.getElementById("lingvPopUp") ? kf2S2k61o("lingvPopUp", s2tasCe3eGawe) : null;
   for ( const kuba of [ vulaKuba, n2tanuKuba ] ) {
     kuba?.addEventListener("click", ( cal ) => {

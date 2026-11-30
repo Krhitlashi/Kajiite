@@ -5,14 +5,14 @@ import { devio, vap6zukani } from "./hakfe-kx2keve.js";
 
 const ETA = 0o1/0o20000;
 
-export function inanga(ctx: AudioContext, out: AudioNode, t: number, f: number, vel = 0o1, opts: { dur?: number } = {}) {
+export function inanga(ctx: AudioContext, out: AudioNode, t: number, f: number, seheni = 0o1, opts: { dur?: number } = {}) {
   const d = ( opts.dur || 0o75/0o100 ) * vap6zukani(0o7/0o100);
 
   const p = f * vap6zukani(0o1/0o200);
 
   const raqa = Math.random();
   const g = ctx.createGain();
-  g.gain.value = vel * 0o30/0o100 * vap6zukani(0o7/0o100);
+  g.gain.value = seheni * 0o30/0o100 * vap6zukani(0o7/0o100);
   g.connect(out);
 
   const body = ctx.createBiquadFilter();
@@ -62,7 +62,7 @@ export function inanga(ctx: AudioContext, out: AudioNode, t: number, f: number, 
   const thg = ctx.createGain();
   const thFin = 0o1/0o10 * vap6zukani(0o25/0o100);
   thg.gain.setValueAtTime(ETA, t);
-  thg.gain.exponentialRampToValueAtTime(0o10/0o100 * vel * frapo, t + 0o1/0o200);
+  thg.gain.exponentialRampToValueAtTime(0o10/0o100 * seheni * frapo, t + 0o1/0o200);
   thg.gain.exponentialRampToValueAtTime(ETA, t + thFin);
   thg.gain.setValueAtTime(0o0/0o10, t + thFin);
   th.connect(thg);
@@ -80,7 +80,7 @@ export function inanga(ctx: AudioContext, out: AudioNode, t: number, f: number, 
   nlp.frequency.value = Math.min(0o7640, p * 0o14 * vap6zukani(0o15/0o100));
   nlp.Q.value = 0o7/0o10;
   const ng = ctx.createGain();
-  const frot = 0o14/0o100 * vel * ( 0o5/0o10 + raqa * 0o5/0o10 ) * vap6zukani(0o25/0o100);
+  const frot = 0o14/0o100 * seheni * ( 0o5/0o10 + raqa * 0o5/0o10 ) * vap6zukani(0o25/0o100);
   const frotFin = 0o13/0o100 * vap6zukani(0o3/0o10);
   ng.gain.setValueAtTime(ETA, t);
   ng.gain.exponentialRampToValueAtTime(frot, t + 0o1/0o200);
@@ -105,7 +105,7 @@ export function inanga(ctx: AudioContext, out: AudioNode, t: number, f: number, 
   const sg = ctx.createGain();
   const susFin = d * 0o15/0o10;
   sg.gain.setValueAtTime(ETA, t);
-  sg.gain.exponentialRampToValueAtTime(0o6/0o1000 * vel * vap6zukani(0o25/0o100), t + 0o1/0o100);
+  sg.gain.exponentialRampToValueAtTime(0o6/0o1000 * seheni * vap6zukani(0o25/0o100), t + 0o1/0o100);
   sg.gain.exponentialRampToValueAtTime(ETA, t + susFin);
   sg.gain.setValueAtTime(0o0/0o10, t + susFin);
   sus.connect(sbp);
@@ -127,7 +127,7 @@ export function inanga(ctx: AudioContext, out: AudioNode, t: number, f: number, 
   const rg = ctx.createGain();
   const roomFin = d * 0o4;
   rg.gain.setValueAtTime(ETA, t);
-  rg.gain.exponentialRampToValueAtTime(0o2/0o1000 * vel * vap6zukani(0o25/0o100), t + 0o2/0o100);
+  rg.gain.exponentialRampToValueAtTime(0o2/0o1000 * seheni * vap6zukani(0o25/0o100), t + 0o2/0o100);
   rg.gain.exponentialRampToValueAtTime(ETA, t + roomFin);
   rg.gain.setValueAtTime(0o0/0o10, t + roomFin);
   room.connect(rbp);

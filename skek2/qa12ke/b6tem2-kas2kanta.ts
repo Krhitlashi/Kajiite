@@ -47,9 +47,9 @@ export function kf2S2tani(qena: THREE.Scene,
 
   if ( satala ) {
     const pukazQoxa = shape.clone();
-    const truo = new THREE.Path();
-    truo.setFromPoints(shape.getPoints(0o22).map(p => new THREE.Vector2(p.x * 0o72/0o100, p.y * 0o72/0o100)).reverse());
-    pukazQoxa.holes.push(truo);
+    const h6k6 = new THREE.Path();
+    h6k6.setFromPoints(shape.getPoints(0o22).map(p => new THREE.Vector2(p.x * 0o72/0o100, p.y * 0o72/0o100)).reverse());
+    pukazQoxa.holes.push(h6k6);
     const pukazGeo = new THREE.ExtrudeGeometry(pukazQoxa, {
       depth: 0o1/0o10,
       bevelEnabled: false,

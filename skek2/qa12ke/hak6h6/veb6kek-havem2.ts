@@ -47,9 +47,9 @@ export function kf2Qakaj2L6da( x: number, z: number, l6da: number ): void {
 }
 
 export function bokQakaj2L6da(): Qakaj2L6da[] {
-  const kopio = qakaj2L6daK2pa.map(d => ( { ...d } ));
+  const xema = qakaj2L6daK2pa.map(d => ( { ...d } ));
   qakaj2L6daK2pa.length = 0o0;
-  return kopio;
+  return xema;
 }
 
 export function qakaj2L6daEl( ca1ara: readonly Qakaj2L6da[], x: number, z: number ): number | undefined {
@@ -69,9 +69,9 @@ export function tap2L6daDeVeb6kek( ca3aq: string ): number | undefined {
   return tamc2kHavem2.get(ca3aq)?.l6da;
 }
 
-export function sukf2qiTap2nL6da( knece: readonly BrakaL6da[], rezervo: number ): number {
+export function sukf2qiTap2nL6da( knece: readonly BrakaL6da[], s2t2bakano: number ): number {
   const s2l2me = knece.map(b => b.l6da).filter(Number.isFinite);
-  const mut6q = surGrid(rezervo);
+  const mut6q = surGrid(s2t2bakano);
   if ( s2l2me.length === 0o0 ) return mut6q;
   let sukf2qita = s2l2me[ 0o0 ], kmaTsiike = Infinity;
   for ( const l6da of s2l2me ) {

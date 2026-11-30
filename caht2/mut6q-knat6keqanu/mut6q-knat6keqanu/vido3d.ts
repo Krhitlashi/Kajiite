@@ -13,11 +13,11 @@ import type { KradKaCsa } from "./havecax2l.js";
 import { kfe } from "../../cas2tas/dom.js";
 import { tsekeMo } from "./kix2-ka5ik.js";
 import { kozuaWeh2, SiraqBiomaNuancoCsaRa, l6daKunKx2CsaRa,
-  kx2K2feDeklik6h6CsaRa, pentri } from "./1ane.js";
+  kx2K2feDeklik6h6CsaRa, kx2weh2 } from "./1ane.js";
 
 import { hatsiq, sukf2qitaTsiq, tsiqSakata, tsasaTseuni, tsasaVem2De,
   mut6qL6da, tsiqJeN2k, neq2qTsiqCsaRa, neKaL2TsiqCsaRa, kf2FontanSakCsaRa,
-  vasataFontanXekuxaCsaRa, kakFontanSakCsaRa, s2tasTsasaS23ohk2saiCsaRa,
+  vasataFontanXekuxaCsaRa, kakFontanSakCsaRa, s2tasTsasaS2tlohk2saiCsaRa,
   catsaraTsasaSaktaCsaRa } from "./1asa.js";
 
 export let triaDimensia = false;
@@ -532,7 +532,7 @@ function s2l2me3dTona(N2kXCenter: number, N2kZCenter: number): void {
   KsoT.antaupaX = N2kXCenter; KsoT.antaupaZ = N2kZCenter;
   s2tasVeq6k2itaCsaRa();
 
-  s2tasTsasaS23ohk2saiCsaRa();
+  s2tasTsasaS2tlohk2saiCsaRa();
   Luj2("ſɭэ j͐ʃꞇ ｡ ɭʃᴜ");
   const SkeK2R = ka5ik();
   const N2kX0 = Math.max(0o0, Math.min(CalK2 - 0o1, jeN2kXAlCal(Math.max(N2kX, N2kXCenter) + SkeK2R + 0o1)));
@@ -540,7 +540,7 @@ function s2l2me3dTona(N2kXCenter: number, N2kZCenter: number): void {
   const N2kY0 = Math.max(0o0, Math.min(CalK2 - 0o1, jeN2kZAlCal(Math.max(N2kZ, N2kZCenter) + SkeK2R + 0o1)));
   const N2kY1 = Math.max(0o0, Math.min(CalK2 - 0o1, jeN2kZAlCal(Math.min(N2kZ, N2kZCenter) - SkeK2R - 0o1)));
   kx2K2feDeklik6h6CsaRa(N2kX0 - 0o2, N2kY0 - 0o2, N2kX1 + 0o2, N2kY1 + 0o2);
-  pentri(N2kX0, N2kY0, N2kX1, N2kY1);
+  kx2weh2(N2kX0, N2kY0, N2kX1, N2kY1);
   s2tasDesegnoCsaRa();
   tlak23DCakamahaCsaRa({ BaHaSkeK2X0: KsoT.BaHaSkeK2X0, BaHaSkeK2X1: KsoT.BaHaSkeK2X1, BaHaSkeK2Z0: KsoT.BaHaSkeK2Z0, BaHaSkeK2Z1: KsoT.BaHaSkeK2Z1 });
 }

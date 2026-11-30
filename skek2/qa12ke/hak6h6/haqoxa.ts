@@ -24,7 +24,7 @@ export function k6h6TeruDeVeb6kek(
   l6daSukf2q: ( x: number, z: number ) => number
 ): { hateru: number; m2m2: number } {
   let maks = l6daSukf2q( x, z ), m2m2 = maks;
-  const konsideru = ( px: number, pz: number, r: number ): void => {
+  const keya = ( px: number, pz: number, r: number ): void => {
     const h = l6daSukf2q( px, pz );
     if ( h - K6H6ATERAKLINO * r > maks ) maks = h - K6H6ATERAKLINO * r;
     if ( h < m2m2 ) m2m2 = h;
@@ -33,7 +33,7 @@ export function k6h6TeruDeVeb6kek(
   for ( const r of [ ka5ik, K6H6ATRUAP2SOMANI ] ) {
     for ( let i = 0o0; i < 0o20; i++ ) {
       const tafkaq = i * Math.PI * 0o2 / 0o20;
-      konsideru( x + Math.cos(tafkaq) * r, z + Math.sin(tafkaq) * r, r );
+      keya( x + Math.cos(tafkaq) * r, z + Math.sin(tafkaq) * r, r );
     }
   }
   for ( const [ dx, dz ] of hac2w2q ) {
@@ -46,7 +46,7 @@ export function k6h6TeruDeVeb6kek(
     for ( const f of [ -0o1, 0o1 ] ) {
       for ( const [ bx, bz, br ] of [ [ x + px * f, z + pz * f, ka5ik ],
         [ ex + px * f, ez + pz * f, Math.hypot(K6H6ATRUAP2SOMANI, ka5ik) ] ] as [ number, number, number ][]) {
-        konsideru( bx, bz, br );
+        keya( bx, bz, br );
       }
     }
   }

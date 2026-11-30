@@ -74,7 +74,7 @@ function bokNala( nala: Nala ): void {
 
 ca12naAranis.addEventListener("click", () => bokNala(certigiCxefanNala()));
 
-const mondVula = kf2S2k61o("mondPagho", () => {
+const mondVula = kf2S2k61o("nalaVula", () => {
   k2fCa1ara();
   ksakaEnigo.focus();
 });
@@ -113,10 +113,10 @@ mondCa1ara.addEventListener("click", ( e ) => {
 // ⟪ ſ͔ɭᴜ ᶅſɔ 📃 ⟫
 window.addEventListener("gaweVasaka", k2fCa1ara);
 
-const agordVula = kf2S2k61o("agordPagho", () => {
+const agordVula = kf2S2k61o("ku1oVula", () => {
   bole().k2fCa12na();
   ( ca12naGawe as HTMLButtonElement | null )?.focus();
 });
-bole().bokKfeni(document.getElementById("agordPagho")!);
+bole().bokKfeni(document.getElementById("ku1oVula")!);
 
 ca12naHaku1o.addEventListener("click", () => agordVula.h6w6i());

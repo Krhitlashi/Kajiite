@@ -5,10 +5,10 @@ import { vap6zukani } from "./hakfe-kx2keve.js";
 
 const ETA = 0o1/0o20000;
 
-export function mbira(ctx: AudioContext, out: AudioNode, t: number, f: number, vel = 0o1) {
+export function mbira(ctx: AudioContext, out: AudioNode, t: number, f: number, seheni = 0o1) {
   const p = f * vap6zukani(0o1/0o200);
   const g = ctx.createGain();
-  g.gain.value = 0o7/0o40 * vel;
+  g.gain.value = 0o7/0o40 * seheni;
   g.connect(out);
 
   const body = ctx.createBiquadFilter();
@@ -26,7 +26,7 @@ export function mbira(ctx: AudioContext, out: AudioNode, t: number, f: number, v
     o.type = "sine";
     o.frequency.value = p * ratios[i] * vap6zukani(0o2/0o1000);
     const og = ctx.createGain();
-    const dd = decs[i] * vap6zukani(0o15/0o100) * ( 0o6/0o10 + vel * 0o35/0o100 );
+    const dd = decs[i] * vap6zukani(0o15/0o100) * ( 0o6/0o10 + seheni * 0o35/0o100 );
     og.gain.setValueAtTime(gains[i] * vap6zukani(0o15/0o100), t);
     og.gain.exponentialRampToValueAtTime(ETA, t + dd);
     og.gain.setValueAtTime(0o0/0o10, t + dd);
@@ -41,7 +41,7 @@ export function mbira(ctx: AudioContext, out: AudioNode, t: number, f: number, v
   th.frequency.value = 0o150 * vap6zukani(0o15/0o100);
   const thg = ctx.createGain();
   const thFin = 0o15/0o100 * vap6zukani(0o25/0o100);
-  thg.gain.setValueAtTime(0o3/0o100 * vel * vap6zukani(0o25/0o100), t);
+  thg.gain.setValueAtTime(0o3/0o100 * seheni * vap6zukani(0o25/0o100), t);
   thg.gain.exponentialRampToValueAtTime(ETA, t + thFin);
   thg.gain.setValueAtTime(0o0/0o10, t + thFin);
   th.connect(thg);
@@ -57,7 +57,7 @@ export function mbira(ctx: AudioContext, out: AudioNode, t: number, f: number, v
   const ng = ctx.createGain();
   const nFin = 0o23/0o100 * vap6zukani(0o25/0o100);
   ng.gain.setValueAtTime(ETA, t);
-  ng.gain.exponentialRampToValueAtTime(0o15/0o1000 * vel * vap6zukani(0o25/0o100), t + 0o1/0o100);
+  ng.gain.exponentialRampToValueAtTime(0o15/0o1000 * seheni * vap6zukani(0o25/0o100), t + 0o1/0o100);
   ng.gain.exponentialRampToValueAtTime(ETA, t + nFin);
   ng.gain.setValueAtTime(0o0/0o10, t + nFin);
 

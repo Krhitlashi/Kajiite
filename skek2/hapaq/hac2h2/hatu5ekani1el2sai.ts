@@ -119,8 +119,8 @@ export function tlunakSahakananCah6k6(
   const sexi = veb6qaiPukaz(
     kf2SexiQoxa(ww, hh, joqaSefini, cet2Flanko, cet2C2na).getPoints(0o20),
     0o1/0o20);
-  const truo = kf2Cawez2Qoxa(ww - 0o1/0o100, hh - 0o1/0o100).getPoints(0o20);
-  sexi.holes.push(new THREE.Path(truo.reverse()));
+  const h6k6 = kf2Cawez2Qoxa(ww - 0o1/0o100, hh - 0o1/0o100).getPoints(0o20);
+  sexi.holes.push(new THREE.Path(h6k6.reverse()));
   const joqaGeo = new THREE.ExtrudeGeometry(sexi,
     { depth: joqaKof, bevelEnabled: false, curveSegments: 0o10 });
   const joqa = new THREE.Mesh(joqaGeo, joqaPukek);

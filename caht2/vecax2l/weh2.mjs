@@ -10469,7 +10469,7 @@ const ROKO = new Color(6842464);
 const ROKOOMBRO = new Color(3686456);
 const PROFUNDA = new Color(2109488);
 const MALHERBO = new Color(4216888);
-const MARĈO = new Color(3688496);
+const xuruĈO = new Color(3688496);
 const SILTO = new Color(6846560);
 const C23U = new Color(8945784);
 const FAS = new Color(10524792);
@@ -10495,7 +10495,7 @@ function bordiWeh2n(natakatomasai, h, x, z, haga, vem2Fn) {
 		const baskek2 = Math.max(0, Math.min(1, (xetoh2D(x / 2, z / 2) - 37 / 64) * 12 / 8));
 		natakatomasai.lerp(C23U, Math.min(1, c23uF * baskek2 * 14 / 8));
 		const qacacuF = Math.max(0, Math.min(1, (5 / 8 - kma + pukazXetoh2) / (5 / 8)));
-		natakatomasai.lerp(MARĈO, qacacuF * 3 / 8 * qun2);
+		natakatomasai.lerp(xuruĈO, qacacuF * 3 / 8 * qun2);
 		const ohicaF = Math.max(0, Math.min(1, (14 / 8 - kma + pukazXetoh2) / (14 / 8)));
 		natakatomasai.lerp(MALHERBO, ohicaF * 21 / 64);
 		return;
@@ -10566,8 +10566,8 @@ function k2fKanaq(ksaka, tifSef4, tifH2y2k, nlakaniSef4, nlakaniH2y2k, kefn2k = 
 	const fkataSef4 = tifSef4[tifSef4.length >> 1], fkataH2y2k = tifH2y2k[tifH2y2k.length >> 1];
 	const kmam2m2Sef4 = Math.min(...tifSef4), kmam2m2H2y2k = Math.min(...tifH2y2k);
 	const kanaq = nlakaniSef4 === nlakaniH2y2k ? KANAQ : VEQ6K2;
-	const kapo = kefn2k > 0 ? ksaka.padEnd(kefn2k) : ksaka;
-	console.log(`${T2BAK2P2} ${kapo} ｡ ${FKATASTIH2} ｡ ${heKef(fkataH2y2k)} ｡ ${KMAM2M2STIH2} ｡ ${heKef(fkataSef4)} ｡ ${KALANI} ｡ ${knak2(fkataH2y2k / fkataSef4)} ｡ ${SEHENI} ｡ ${knak2(kmam2m2H2y2k / kmam2m2Sef4)} ｡ ${kanaq}`);
+	const wopo = kefn2k > 0 ? ksaka.padEnd(kefn2k) : ksaka;
+	console.log(`${T2BAK2P2} ${wopo} ｡ ${FKATASTIH2} ｡ ${heKef(fkataH2y2k)} ｡ ${KMAM2M2STIH2} ｡ ${heKef(fkataSef4)} ｡ ${KALANI} ｡ ${knak2(fkataH2y2k / fkataSef4)} ｡ ${SEHENI} ｡ ${knak2(kmam2m2H2y2k / kmam2m2Sef4)} ｡ ${kanaq}`);
 }
 // caht2/vecax2l/weh2.ts
 const C2QR = 9;

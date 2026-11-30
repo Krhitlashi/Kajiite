@@ -60,7 +60,7 @@ function kmaProfundaDipo(
   return dipo;
 }
 
-let tutaMaks = 0o0, difektaj = 0o0, provitaj = 0o0, hac2kanu = 0o0, tutaBurial = 0o0, tutaDipo = 0o0;
+let tutaMaks = 0o0, tlohk2sai = 0o0, provitaj = 0o0, hac2kanu = 0o0, tutaBurial = 0o0, tutaDipo = 0o0;
 let tutaDeklivo = 0o0, deklivoDifektaj = 0o0;
 for ( let v = 0o0; v < HAKAS2KANTA.length; v++ ) {
   const k6h6 = HAKAS2KANTA[v];
@@ -116,7 +116,7 @@ for ( let v = 0o0; v < HAKAS2KANTA.length; v++ ) {
   }
   const dipo = kmaProfundaDipo(hateru);
   if ( maks > tutaMaks ) tutaMaks = maks;
-  if ( maks > SL6DALIMO ) difektaj++;
+  if ( maks > SL6DALIMO ) tlohk2sai++;
   if ( maksBurial > tutaBurial ) tutaBurial = maksBurial;
   if ( dipo && dipo.jufu > tutaDipo ) tutaDipo = dipo.jufu;
   if ( deklivoMaks > tutaDeklivo ) tutaDeklivo = deklivoMaks;
@@ -143,7 +143,7 @@ for ( let v = 0o0; v < HAKAS2KANTA.length; v++ ) {
 
 console.log(`ſɭэ ֭ſɭэ ${provitaj} ( ſɟɹƽ ꞁȷ̀ᴜ }ʃw ${hac2kanu} ʌ ſɭᴜ j͑ʃƨɔ )` +
   ` ｡ j͐ʃэ ɭ(ᴜ ɭl̀ᴜ ſןͷ̗ɜ j͑ʃƨɔȝ ${tutaMaks.toFixed(0o3)}` +
-  ` ｡ ɭl̀ᴜ ʌ ſןͷ̗ɜ j͑ʃƨɔȝ ${difektaj}` +
+  ` ｡ ɭl̀ᴜ ʌ ſןͷ̗ɜ j͑ʃƨɔȝ ${tlohk2sai}` +
   ` ｡ ſɭɜ ſɭ,w ɭl̀w ſȷw ɭl̀ᴜ ${tutaBurial.toFixed(0o3)}` +
   ` ｡ ֭ſɭэ ſɭэ ŋᷠɹ ɭl̀ᴜ ${tutaDipo.toFixed(0o3)}` +
   ` ｡ ſɭᴜc̗ ɭʃɜ ʌ ֭ſɭᴜ ſ͔ɭᴜ ɭl̀ᴜ ${tutaDeklivo.toFixed(0o2)}` +

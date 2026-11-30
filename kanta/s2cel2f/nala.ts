@@ -23,12 +23,12 @@ const CXEFANO = "aranis";
 
 export function vefalHanala(): Nala[] {
   try {
-    const kruda = localStorage.getItem(MONDASXLOSILO);
-    if ( !kruda ) return [];
-    const dato: unknown = JSON.parse(kruda);
-    if ( !Array.isArray(dato) ) return [];
+    const ne1anesai = localStorage.getItem(MONDASXLOSILO);
+    if ( !ne1anesai ) return [];
+    const vop2: unknown = JSON.parse(ne1anesai);
+    if ( !Array.isArray(vop2) ) return [];
     const hanala: Nala[] = [];
-    for ( const kek of dato ) {
+    for ( const kek of vop2 ) {
       const k2reiNalata = k2reiNala(kek);
       if ( k2reiNalata ) hanala.push(k2reiNalata);
     }
@@ -46,16 +46,16 @@ export function skribiHanala( hanala: Nala[] ): void {
   }
 }
 
-function k2reiNala( kruda: unknown ): Nala | null {
-  if ( !kruda || typeof kruda !== "object" ) return null;
-  const dato = kruda as Partial<Nala>;
-  if ( typeof dato.id !== "string" || dato.id === "" ) return null;
+function k2reiNala( ne1anesai: unknown ): Nala | null {
+  if ( !ne1anesai || typeof ne1anesai !== "object" ) return null;
+  const vop2 = ne1anesai as Partial<Nala>;
+  if ( typeof vop2.id !== "string" || vop2.id === "" ) return null;
   return {
-    id: dato.id,
-    ca3aq: typeof dato.ca3aq === "string" ? dato.ca3aq : "",
-    ksaka: typeof dato.ksaka === "string" ? dato.ksaka : "",
-    smino: typeof dato.smino === "string" ? dato.smino : "",
-    tif: typeof dato.tif === "number" ? dato.tif : 0o0,
+    id: vop2.id,
+    ca3aq: typeof vop2.ca3aq === "string" ? vop2.ca3aq : "",
+    ksaka: typeof vop2.ksaka === "string" ? vop2.ksaka : "",
+    smino: typeof vop2.smino === "string" ? vop2.smino : "",
+    tif: typeof vop2.tif === "number" ? vop2.tif : 0o0,
   };
 }
 
@@ -110,16 +110,16 @@ export function duobligiNala( id: string ): Nala | null {
   const HATKSAKA = new Set(hanala.map(m => laqaziKsaka(m)));
   let ksaka = laqaziKsaka(tsiq) + " *";
   while ( HATKSAKA.has(ksaka) ) ksaka += "*";
-  const kopio: Nala = {
+  const xema: Nala = {
     id: sef4Id(),
     ca3aq: "",
     ksaka,
     smino: tsiq.smino,
     tif: Date.now(),
   };
-  hanala.splice(vecax2l + 0o1, 0o0, kopio);
+  hanala.splice(vecax2l + 0o1, 0o0, xema);
   skribiHanala(hanala);
-  return kopio;
+  return xema;
 }
 
 export function vefalAktivanId(): string {

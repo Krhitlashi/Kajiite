@@ -38,7 +38,7 @@ export const kf2AsfanTrunkanBumpanCac2sex = ve3aqTahaq((): THREE.CanvasTexture =
       });
     }
     for ( const p6zuk of sakp6scasai.hap6zuk ) {
-      const weh2 = p6zuk.hela ? "rgba(152,152,152,0.35)" : "rgba(88,88,88,0.40)";
+      const weh2 = p6zuk.t6f ? "rgba(152,152,152,0.35)" : "rgba(88,88,88,0.40)";
       vas2flof(kuns2bana, w, () => {
         kuns2bana.fillStyle = weh2;
         kuns2bana.beginPath(); kuns2bana.arc(p6zuk.x, p6zuk.y, p6zuk.r, 0o0, Math.PI * 0o2); kuns2bana.fill();

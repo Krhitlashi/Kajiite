@@ -1,7 +1,7 @@
 // ≺⧼ ɭʃᴜ ֭ſɭᴜȝ ʌ ʃꞇ j͐ʃԏ͕ɜ ꞁȷ̀ɹԏ͕ 🗺️ ⧽≻
 
 import { JeL6, JeP2s, CalK2 } from "./havecax2l.js";
-import { kozunuCanvas, pentri, kx2K2feDeklik6h6CsaRa } from "./1ane.js";
+import { kozunuCanvas, kx2weh2, kx2K2feDeklik6h6CsaRa } from "./1ane.js";
 import { hakaxte, sukf2qitaKaxte, hak6h6, haqakaj2, sukf2qitaK6h6, sukf2qitaN2k, sukf2qitaQakaj2,
   sukf2qitaNek2resaiK6liq, qox2n2kOfsX, qox2n2kOfsZ, k6h6P2somaniSekak, vidotajHaqox2n2k,
   b6vakantaElKaxte, k2fKradanTavoloCsaRa } from "./haqox2n2k.js";
@@ -19,7 +19,7 @@ bal2.style.touchAction = "none";
 
 export function tlak2L2han2DCsaRa(): void {
   kx2K2feDeklik6h6CsaRa(0o0, 0o0, CalK2 - 0o1, CalK2 - 0o1);
-  pentri(0o0, 0o0, CalK2 - 0o1, CalK2 - 0o1);
+  kx2weh2(0o0, 0o0, CalK2 - 0o1, CalK2 - 0o1);
   s2tasDesegnoCsaRa();
 }
 

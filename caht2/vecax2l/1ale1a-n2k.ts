@@ -84,7 +84,7 @@ function cel2nu(thaweni: boolean, vop2lna: string): void {
   const mut6q = ( x: number, z: number ): number => x * 0o1/0o4;
   const hate2 = vepaqPaq({
     x: 0o0, z: 0o0, type: "qaman2", name: "tsaletsa", havem2: 0o7,
-    w: 0o10, d: 0o10, b6k61oL6da: 0o3, sube: 0o7, rot: 0o0, h0: 0o0,
+    w: 0o10, d: 0o10, b6k61oL6da: 0o3, psaz: 0o7, rot: 0o0, h0: 0o0,
   }, qena, [], mut6q);
   const bazpa12 = hate2.getObjectByName("sankteja-bazpa12") as THREE.Mesh;
   cel2nu(!!bazpa12, "ſןɔ ʌ ɭl̀ᴜȝ ſןᴜ ɭʃɔ");

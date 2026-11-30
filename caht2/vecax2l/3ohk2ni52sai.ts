@@ -90,7 +90,7 @@ function simuliCatu5ek( hakagani: Hakagani ): Tseuni {
   };
 }
 
-function raporti( hakagani: Hakagani ): { sakxo: Tseuni; catu5ek3oheni: Tseuni } {
+function s2pebe( hakagani: Hakagani ): { sakxo: Tseuni; catu5ek3oheni: Tseuni } {
   const sakxo = simuliSakxo(hakagani);
   const catu5ek3oheni = simuliCatu5ek(hakagani);
   const hafS2qana = ( 0o1 - catu5ek3oheni.hafParto / sakxo.hafParto ) * 0o144;
@@ -110,28 +110,28 @@ cel2nu( knak2fecajasai(0o10, 0o0) === "ꞙɭıɔ", "ſɭɹ ſȷɔ ʌ j͑ʃᴜ ı
 cel2nu( knak2fecajasai(0o1 / 0o2) === "ꞙɭɔ.эɔ", "ſ͕ɭᴜƣ̋ ʌ ſɭɹ ſȷɔ ｡ ꞙɭıɔ ｡ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ" );
 cel2nu( knak2fecajasai(-0o1 / 0o2) === "-ꞙɭɔ.эɔ", "ſ͕ɭᴜƣ̋ ʌ ſןɔ ｡ ꞙɭıɔ ｡ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ" );
 
-const l6da = raporti({ ksaka: "ſɟᴜ ſȷᴜɔ˞ ʌ j͑ʃƨꞇʞ ŋᷠɹ", kf2TahaqSapse1i: tbo(0o1750 / 0o170), kozunuHaf: tbo(0o6) });
+const l6da = s2pebe({ ksaka: "ſɟᴜ ſȷᴜɔ˞ ʌ j͑ʃƨꞇʞ ŋᷠɹ", kf2TahaqSapse1i: tbo(0o1750 / 0o170), kozunuHaf: tbo(0o6) });
 cel2nu( l6da.catu5ek3oheni.haTahaqHe < l6da.sakxo.haTahaqHe * 0o3 / 0o4,
   "ſɭw ſᶘɜ ʌ ſɟᴜ ſȷᴜɔ˞ ʌ j͑ʃƨꞇʞ ʌ ſןɔ ʌ j͑ʃ'ɔ ſɟᴜ ı],ɹͷ̗ ʌ ſɟᴜ ſȷᴜɔ˞ ʌ j͑ʃƨꞇʞ ŋᷠɹ" );
 cel2nu( l6da.catu5ek3oheni.p6zukani === 0o1, "ſɟᴜ ſȷᴜɔ˞ ʌ j͑ʃƨꞇʞ ŋᷠɹ ｡ ſןɔ ʌ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ ʌ ſɭw ſᶘɜ" );
 
-const gel = raporti({ ksaka: "ſɟᴜ ſȷᴜɔ˞ ｡ j͑ʃƨꞇʞ ʌ ſןɔ ʌ ſɭɹ ſȷɔ", kf2TahaqSapse1i: tbo(0o1750 / 0o220), kozunuHaf: tbo(0o6) });
+const gel = s2pebe({ ksaka: "ſɟᴜ ſȷᴜɔ˞ ｡ j͑ʃƨꞇʞ ʌ ſןɔ ʌ ſɭɹ ſȷɔ", kf2TahaqSapse1i: tbo(0o1750 / 0o220), kozunuHaf: tbo(0o6) });
 const taj2TifHe = 0o74 / HEKE;
 cel2nu( Math.abs(gel.catu5ek3oheni.haTahaqHe - taj2TifHe) < taj2TifHe * 0o1 / 0o20,
   "ſɭw ſᶘɜ ʌ ſɭэ }ʃᴜ ｡ ſןɔ ʌ j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ſɭэ ᶗ‹ ʌ ſɟᴜ ſȷᴜɔ˞ ｡ j͑ʃƨꞇʞ ʌ ſןɔ ʌ ſɭɹ ſȷɔ" );
 cel2nu( gel.catu5ek3oheni.p6zukani === 0o1, "ſɟᴜ ſȷᴜɔ˞ ｡ j͑ʃƨꞇʞ ʌ ſןɔ ʌ ſɭɹ ſȷɔ ｡ ſןɔ ʌ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ ʌ ſɭw ſᶘɜ" );
 
-const kufu3oheni = raporti({ ksaka: "ı],ᴜ ſ͕ȷᴜ j͑ʃᴜꞇ ʌ ſןᴜ j͐ʃэ ŋᷠɹ", kf2TahaqSapse1i: tbo(0o1750 / 0o74), kozunuHaf: tbo(0o74), cak2p2Kufu: true });
+const kufu3oheni = s2pebe({ ksaka: "ı],ᴜ ſ͕ȷᴜ j͑ʃᴜꞇ ʌ ſןᴜ j͐ʃэ ŋᷠɹ", kf2TahaqSapse1i: tbo(0o1750 / 0o74), kozunuHaf: tbo(0o74), cak2p2Kufu: true });
 cel2nu( kufu3oheni.catu5ek3oheni.p6zukani < kufu3oheni.sakxo.p6zukani,
   "ı],ᴜ ſ͕ȷᴜ j͑ʃᴜꞇ ʌ ſןᴜ j͐ʃэ ŋᷠɹ ｡ j͑ʃ'ɔ ſɟᴜ ı],ɹͷ̗ ʌ j͑ʃ'ɔ ŋᷠɹ ʌ ɭl̀ᴜȝ ſןᴜ ɭʃɔ" );
 cel2nu( kufu3oheni.catu5ek3oheni.haTahaqHe > kufu3oheni.sakxo.haTahaqHe,
   "ſɭw ſᶘɜ ʌ ſɭc̭ᴜ ŋᷠɹ ŋᷠɹ ʌ j͑ʃƨꞇ ֭ſɭɹ ｡ ſןɔ ʌ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ ʌ jɟɜ ʌ ſɟᴜ ſȷᴜɔ˞ ʌ j͑ʃƨꞇʞ" );
 
-const tif36 = raporti({ ksaka: "ſɟᴜ ſȷᴜɔ˞ ʌ j͑ʃƨꞇʞ ɭl̀ᴜ", kf2TahaqSapse1i: tbo(0o1750 / 0o36), kozunuHaf: tbo(0o24), cak2p2Kufu: true });
+const tif36 = s2pebe({ ksaka: "ſɟᴜ ſȷᴜɔ˞ ʌ j͑ʃƨꞇʞ ɭl̀ᴜ", kf2TahaqSapse1i: tbo(0o1750 / 0o36), kozunuHaf: tbo(0o24), cak2p2Kufu: true });
 cel2nu( tif36.catu5ek3oheni.p6zukani === 0o1, "ſɟᴜ ſȷᴜɔ˞ ʌ j͑ʃƨꞇʞ ɭl̀ᴜ ｡ ſןɔ ʌ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ ʌ ſɭэ }ʃᴜ ʌ ſɟᴜ ſȷᴜɔ˞ ʌ j͑ʃƨꞇʞ" );
 cel2nu( tif36.sakxo.p6zukani < 0o1, "ſɭw ſᶘɜ ʌ j͑ʃᴜ ı],ɔ ｡ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ ʌ ſɟᴜ ſȷᴜɔ˞ ʌ j͑ʃƨꞇʞ ɭl̀ᴜ" );
 
-const ksabaKufu = raporti({ ksaka: "ſɟᴜ ſȷᴜɔ˞ ʌ ſɭɜ ʃɔ j͑ʃᴜꞇ", kf2TahaqSapse1i: tbo(0o1750 / 0o170), kozunuHaf: tbo(0o6), ksabaKufu: true });
+const ksabaKufu = s2pebe({ ksaka: "ſɟᴜ ſȷᴜɔ˞ ʌ ſɭɜ ʃɔ j͑ʃᴜꞇ", kf2TahaqSapse1i: tbo(0o1750 / 0o170), kozunuHaf: tbo(0o6), ksabaKufu: true });
 cel2nu( ksabaKufu.catu5ek3oheni.celaTifSapse1i === HEKE / 0o30,
   "ſɟᴜ ſȷᴜɔ˞ ʌ ſɭɜ ʃɔ j͑ʃᴜꞇ ｡ j͑ʃ'ɔ ſɟᴜ ı],ɹͷ̗ ʌ j͑ʃƨꞇʞ ʌ ſɭэ }ʃᴜ ɭl̀ᴜ" );
 cel2nu( ksabaKufu.catu5ek3oheni.hafParto < ksabaKufu.sakxo.hafParto / 0o4,

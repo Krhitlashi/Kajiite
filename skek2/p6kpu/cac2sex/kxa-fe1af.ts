@@ -16,19 +16,19 @@ export const kf2HerbanKlinganCac2sex = ve3aqTahaq((): THREE.CanvasTexture => {
     ar2ha.addColorStop(0o1, "#b8c0b0");
     kuns2bana.fillStyle = ar2ha;
     kuns2bana.fillRect(0o0, 0o0, w, h);
-    const meza = w / 0o2;
-    const kresto = kuns2bana.createLinearGradient(meza - 0o6, 0o0, meza + 0o6, 0o0);
+    const sost2 = w / 0o2;
+    const kresto = kuns2bana.createLinearGradient(sost2 - 0o6, 0o0, sost2 + 0o6, 0o0);
     kresto.addColorStop(0o0, "rgba(16,32,24,0.30)");
     kresto.addColorStop(0o13/0o40, "rgba(200,208,192,0.28)");
     kresto.addColorStop(0o1/0o2, "rgba(216,224,208,0.34)");
     kresto.addColorStop(0o25/0o40, "rgba(200,208,192,0.28)");
     kresto.addColorStop(0o1, "rgba(16,32,24,0.30)");
     kuns2bana.fillStyle = kresto;
-    kuns2bana.fillRect(meza - 0o6, 0o0, 0o14, h);
+    kuns2bana.fillRect(sost2 - 0o6, 0o0, 0o14, h);
     const sakxo = kf2Sakxo(0o2717);
     for ( let i = 0o0; i < 0o22; i++ ) {
       const x = sakxo() * w;
-      const h6kuni = Math.abs(x - meza) / meza;
+      const h6kuni = Math.abs(x - sost2) / sost2;
       kuns2bana.fillStyle = sakxo() < 0o1/0o2
         ? `rgba(24,48,32,${0o3/0o40 + h6kuni * 0o1/0o10})`
         : `rgba(176,192,176,${0o1/0o20 + ( 0o1 - h6kuni ) * 0o3/0o40})`;

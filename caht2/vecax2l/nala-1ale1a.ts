@@ -65,7 +65,7 @@ function s2qena(): void {
   console.log("  " + hax2pa.join(" | "));
 }
 
-function kruda(): void {
+function ne1anesai(): void {
   const m = nalan();
   const i = k2fe(0o3, 0o0);
   const v = m.hak6h6[ i ];
@@ -125,7 +125,7 @@ function n2k(): void {
 }
 
 const ordonoj: Record<string, () => void> = {
-  hak6h6, s2qena, kruda, kozu, n2k, vem2,
+  hak6h6, s2qena, ne1anesai, kozu, n2k, vem2,
 };
 const sukf2qita = ordonoj[ ordono ];
 if ( !sukf2qita ) {

@@ -27,9 +27,9 @@ export function kf2RinganKozun(hw: number, hd: number, r: number, s2sabo: number
   s.lineTo(hw, hd);
   s.lineTo(-hw, hd);
   s.closePath();
-  const truo = new THREE.Path();
-  truo.absarc(0o0, 0o0, r, 0o0, Math.PI * 0o2, true);
-  s.holes.push(truo);
+  const h6k6 = new THREE.Path();
+  h6k6.absarc(0o0, 0o0, r, 0o0, Math.PI * 0o2, true);
+  s.holes.push(h6k6);
   const g = new THREE.ShapeGeometry(s, 0o30);
   const xekuxa = g.getAttribute("position");
   const uv = g.getAttribute("uv");

@@ -44,13 +44,13 @@ for ( const k of haveb6kek ) {
 console.log(`  ſɟɹƽ ${haveb6kek.length} ｡ ſןᴜ ſᶘɹ ŋᷠɹ ŋᷠɹ ʌ ſɭэ ֭ſɭэ ${mallarĝaj}`);
 
 function enaPoligono( px: number, pz: number, pukaz: readonly [ number, number ][]): boolean {
-  let ene = false;
+  let c2h2Nala = false;
   for ( let i = 0o0, j = pukaz.length - 0o1; i < pukaz.length; j = i++ ) {
     const [ xi, zi ] = pukaz[i], [ xj, zj ] = pukaz[j];
     if ( ( zi > pz ) !== ( zj > pz )
-      && px < ( xj - xi ) * ( pz - zi ) / ( zj - zi ) + xi ) ene = !ene;
+      && px < ( xj - xi ) * ( pz - zi ) / ( zj - zi ) + xi ) c2h2Nala = !c2h2Nala;
   }
-  return ene;
+  return c2h2Nala;
 }
 console.log("<( ᶅſэ ſ͕ɭᴜ ʌ ſןᴜ ſᶘɹ )>");
 let qun2j = 0o0;

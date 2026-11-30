@@ -5,15 +5,15 @@ import { devio, vap6zukani } from "./hakfe-kx2keve.js";
 
 const ETA = 0o1/0o20000;
 
-export function ocarina(ctx: AudioContext, out: AudioNode, t: number, dur: number, f: number, vel = 0o1) {
+export function ocarina(ctx: AudioContext, out: AudioNode, t: number, dur: number, f: number, seheni = 0o1) {
   const p = f * vap6zukani(0o1/0o1000);
 
-  const atako = 0o5/0o100 * vap6zukani(0o1/0o10);
+  const sap2 = 0o5/0o100 * vap6zukani(0o1/0o10);
   const tlakakani = 0o6/0o100 * vap6zukani(0o1/0o10);
-  const g = ctx.createGain(), pk = 0o24/0o100 * vel;
+  const g = ctx.createGain(), pk = 0o24/0o100 * seheni;
   g.gain.setValueAtTime(0o0/0o10, t);
-  g.gain.linearRampToValueAtTime(pk * 0o7/0o10, t + atako * 0o4/0o10);
-  g.gain.linearRampToValueAtTime(pk, t + atako);
+  g.gain.linearRampToValueAtTime(pk * 0o7/0o10, t + sap2 * 0o4/0o10);
+  g.gain.linearRampToValueAtTime(pk, t + sap2);
   g.gain.linearRampToValueAtTime(pk * 0o16/0o20, t + dur);
   g.gain.linearRampToValueAtTime(0o0/0o10, t + dur + tlakakani);
   g.connect(out);
@@ -36,14 +36,14 @@ export function ocarina(ctx: AudioContext, out: AudioNode, t: number, dur: numbe
 
   const saxeni = 0o1 + devio(0o2/0o1000);
   const drivo = 0o1 + devio(0o3/0o1000);
-  const falo = 0o177/0o200;
+  const ofsa = 0o177/0o200;
   for ( const [ mul, amp0, cutoff, frac ] of tonoj ) {
     const o = ctx.createOscillator();
     o.type = "sine";
     o.frequency.setValueAtTime(p * mul * saxeni, t);
     o.frequency.exponentialRampToValueAtTime(p * mul, t + 0o6/0o100);
     o.frequency.exponentialRampToValueAtTime(p * mul * drivo, t + dur);
-    o.frequency.exponentialRampToValueAtTime(p * mul * falo, t + dur + tlakakani);
+    o.frequency.exponentialRampToValueAtTime(p * mul * ofsa, t + dur + tlakakani);
     const og = ctx.createGain();
     og.gain.value = amp0 * vap6zukani(0o3/0o10);
     const am = ctx.createGain();
@@ -91,9 +91,9 @@ export function ocarina(ctx: AudioContext, out: AudioNode, t: number, dur: numbe
   mlp2.Q.value = 0o7/0o10;
   const mg = ctx.createGain();
   mg.gain.setValueAtTime(ETA, t);
-  mg.gain.exponentialRampToValueAtTime(0o1 * vel * vap6zukani(0o3/0o10), t + 0o2/0o100);
-  mg.gain.exponentialRampToValueAtTime(0o6/0o10 * vel * vap6zukani(0o4/0o10), t + 0o5/0o100);
-  mg.gain.exponentialRampToValueAtTime(0o1 * vel, t + dur);
+  mg.gain.exponentialRampToValueAtTime(0o1 * seheni * vap6zukani(0o3/0o10), t + 0o2/0o100);
+  mg.gain.exponentialRampToValueAtTime(0o6/0o10 * seheni * vap6zukani(0o4/0o10), t + 0o5/0o100);
+  mg.gain.exponentialRampToValueAtTime(0o1 * seheni, t + dur);
   mg.gain.exponentialRampToValueAtTime(ETA, t + dur + tlakakani);
   mg.gain.setValueAtTime(0o0/0o10, t + dur + tlakakani);
   mn.connect(mlp);
@@ -133,8 +133,8 @@ export function ocarina(ctx: AudioContext, out: AudioNode, t: number, dur: numbe
   }
   const fng = ctx.createGain();
   fng.gain.setValueAtTime(0o0/0o10, t);
-  fng.gain.linearRampToValueAtTime(0o1/0o10 * vel, t + Math.min(atako, dur * 0o4/0o10));
-  fng.gain.setValueAtTime(0o1/0o10 * vel, t + dur);
+  fng.gain.linearRampToValueAtTime(0o1/0o10 * seheni, t + Math.min(sap2, dur * 0o4/0o10));
+  fng.gain.setValueAtTime(0o1/0o10 * seheni, t + dur);
   fng.gain.exponentialRampToValueAtTime(ETA, t + dur + tlakakani);
   fng.gain.setValueAtTime(0o0/0o10, t + dur + tlakakani);
   flp.connect(fng);
@@ -153,7 +153,7 @@ export function ocarina(ctx: AudioContext, out: AudioNode, t: number, dur: numbe
   const rg = ctx.createGain();
   const roomFin = dur * 0o5;
   rg.gain.setValueAtTime(ETA, t);
-  rg.gain.exponentialRampToValueAtTime(0o1/0o10000 * vel * vap6zukani(0o25/0o100), t + 0o2/0o100);
+  rg.gain.exponentialRampToValueAtTime(0o1/0o10000 * seheni * vap6zukani(0o25/0o100), t + 0o2/0o100);
   rg.gain.exponentialRampToValueAtTime(ETA, t + roomFin);
   rg.gain.setValueAtTime(0o0/0o10, t + roomFin);
   room.connect(rbp);

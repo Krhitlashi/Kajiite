@@ -83,16 +83,16 @@ function kf2Tap2nFunkcion(
   bal2: Veb6kekajHabal2
 ): { pa12Je: ( x: number, z: number ) => number;
   vem2Je: ( x: number, z: number ) => Tap2Vem2 } {
-  const memoro = new Map<string, Tap2Vem2>();
+  const hax2ni = new Map<string, Tap2Vem2>();
   const vem2Je = ( x: number, z: number ): Tap2Vem2 => {
     const ca3aq = x + "," + z;
-    let vem2 = memoro.get(ca3aq);
+    let vem2 = hax2ni.get(ca3aq);
     if ( vem2 === undefined ) {
       const knece = kf2Haknece(bal2.hac2w2q.get(ca3aq) ?? [],
         bal2.hapukxe.get(ca3aq), bal2.s2sabo.get(ca3aq) ?? 0o0,
         bal2.hap2somani.get(ca3aq));
       vem2 = tamc2kTap2Vem2(x, z, knece, k6h6L6da);
-      memoro.set(ca3aq, vem2);
+      hax2ni.set(ca3aq, vem2);
     }
     return vem2;
   };
@@ -143,9 +143,9 @@ export function kf2Vecax2lanNala( kunKradaj: boolean = true ): Vecax2laNala {
       z: d.z + Math.cos(r) * ( d.jufu / 0o2 ) };
   });
   const hacaxlefkakai: K6h6CaxlefkakaiK6h6[] = hak6h6.map(v => ( { n2k: v.n2k, sefini: v.sefini } ));
-  const antauxaj = t2bakanoK6h6Veb6kek(hacaxlefkakai, haqakaj2);
+  const s2hl2k = t2bakanoK6h6Veb6kek(hacaxlefkakai, haqakaj2);
   const hakxawaGluaj: [ number, number ][] =
-    [ ...qox2n2kHaveb6kek, ...antauxaj.map(k => [ k.x, k.z ] as [ number, number ]) ];
+    [ ...qox2n2kHaveb6kek, ...s2hl2k.map(k => [ k.x, k.z ] as [ number, number ]) ];
   const hascac6 = hak6h6.map((v, i) => scac6K6h6Tlakak(v.n2k, hakxawaGluaj, hat6lima,
     [ ...qox2n2kHan2k, ...hak6h6.filter(( _, j) => j !== i).map(o => o.n2k) ]));
   const haveb6kek = t2bakanoK6h6Veb6kek(

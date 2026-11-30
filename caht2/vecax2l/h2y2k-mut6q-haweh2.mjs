@@ -10293,7 +10293,7 @@ const ROKO = new Color(6842464);
 const ROKOOMBRO = new Color(3686456);
 const PROFUNDA = new Color(2109488);
 const MALHERBO = new Color(4216888);
-const MARĈO = new Color(3688496);
+const xuruĈO = new Color(3688496);
 const SILTO = new Color(6846560);
 const C23U = new Color(8945784);
 const FAS = new Color(10524792);
@@ -10319,7 +10319,7 @@ function bordiWeh2n(natakatomasai, h, x, z, haga, vem2Fn) {
 		const baskek2 = Math.max(0, Math.min(1, (xetoh2D(x / 2, z / 2) - 37 / 64) * 12 / 8));
 		natakatomasai.lerp(C23U, Math.min(1, c23uF * baskek2 * 14 / 8));
 		const qacacuF = Math.max(0, Math.min(1, (5 / 8 - kma + pukazXetoh2) / (5 / 8)));
-		natakatomasai.lerp(MARĈO, qacacuF * 3 / 8 * qun2);
+		natakatomasai.lerp(xuruĈO, qacacuF * 3 / 8 * qun2);
 		const ohicaF = Math.max(0, Math.min(1, (14 / 8 - kma + pukazXetoh2) / (14 / 8)));
 		natakatomasai.lerp(MALHERBO, ohicaF * 21 / 64);
 		return;

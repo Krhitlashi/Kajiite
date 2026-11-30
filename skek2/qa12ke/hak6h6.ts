@@ -85,7 +85,7 @@ function h6kuniAlK6h6( n2k: readonly ( readonly [ number, number ] )[],
 }
 
 function kf2KozuL6da(
-  kruda: ( x: number, z: number ) => number,
+  ne1anesai: ( x: number, z: number ) => number,
   n2k: readonly ( readonly [ number, number ] )[],
   haveb6kek: readonly ( readonly [ number, number ] )[],
   tap2L6da: ( x: number, z: number ) => number,
@@ -98,7 +98,7 @@ function kf2KozuL6da(
   }).filter(l => l.h6kuni <= p2somani + 0o1/0o100);
 
   return ( x, z ) => {
-    const soza = kruda( x, z ) + K6H6AKMARL6DA;
+    const soza = ne1anesai( x, z ) + K6H6AKMARL6DA;
     const { s } = projekcioSurK6h6(n2k, x, z);
     let psaz = -Infinity, teru = Infinity;
     for ( const l of haqar ) {
@@ -149,13 +149,13 @@ export function vepaqHak6h6(qena: THREE.Scene,
   const k6h6S2qena = defs.map(def => {
     const hasiitsii = kf2K6h6Tanek(def.w, teruPukek, bordaPukek);
     const p2somani = kf2EksteranP2somani(hasiitsii);
-    const kruda = def.l6daSukf2q || l6daSukf2q;
+    const ne1anesai = def.l6daSukf2q || l6daSukf2q;
     const pudalla = def.xaha === true || def.capat6 === true;
 
-    const s2qena = pudalla ? null : kf2NivelanS2qena(def.pts, p2somani, kruda, tsasaSukf2q);
+    const s2qena = pudalla ? null : kf2NivelanS2qena(def.pts, p2somani, ne1anesai, tsasaSukf2q);
     return { p2somani, l6daJe: ( px: number, pz: number ): number => {
       if ( s2qena ) return s2qena.l6daJe(projekcioSurK6h6(def.pts, px, pz).s);
-      return kruda(px, pz) + K6H6AKMARL6DA;
+      return ne1anesai(px, pz) + K6H6AKMARL6DA;
     } };
   });
   for ( const [ kx, kz ] of haveb6kek ) {
@@ -181,11 +181,11 @@ export function vepaqHak6h6(qena: THREE.Scene,
       return { ux: b.ux, uz: b.uz, l6da: surGrid(l6da), p2somani: b.p2somani };
     });
 
-    const rezervo = tamc2kTap2L6da(kx, kz, knece, l6daSukf2q);
+    const s2t2bakano = tamc2kTap2L6da(kx, kz, knece, l6daSukf2q);
 
     const qakaj2L6da = qakaj2L6daEl(qakaj2L6daK2pa, kx, kz);
     tamc2kHavem2.set(ca3aq, { x: kx, z: kz,
-      l6da: qakaj2L6da ?? sukf2qiTap2nL6da(brakajHal6da, rezervo),
+      l6da: qakaj2L6da ?? sukf2qiTap2nL6da(brakajHal6da, s2t2bakano),
       knece: brakajHal6da });
   }
   const tap2L6daJeVeb6kek = ( x: number, z: number ): number => {
@@ -208,9 +208,9 @@ export function vepaqHak6h6(qena: THREE.Scene,
     const krudaAlt = def.l6daSukf2q || l6daSukf2q;
 
     const hasiitsii = kf2K6h6Tanek(def.w, teruPukek, bordaPukek);
-    const eksteraP2somani = kf2EksteranP2somani(hasiitsii);
+    const p6scaP2somani = kf2EksteranP2somani(hasiitsii);
     const defAlt = def.xaha === true
-      ? kf2KozuL6da(krudaAlt, def.pts, haveb6kek, tap2L6daJeVeb6kek, eksteraP2somani)
+      ? kf2KozuL6da(krudaAlt, def.pts, haveb6kek, tap2L6daJeVeb6kek, p6scaP2somani)
       : krudaAlt;
     const defT6lima = def.mut6qSukf2q ?? psazSukf2q;
     kapoHal6da.set( def, { saxeni: null, tlakak: null } );
@@ -241,8 +241,8 @@ export function vepaqHak6h6(qena: THREE.Scene,
       const mut6qKozu = ( ax: number, az: number, bx: number, bz: number ): number => {
         const sahakani = Math.hypot(bx - ax, bz - az);
         if ( sahakani < 0o1/0o1000 ) return -Infinity;
-        const latX = -( bz - az ) / sahakani * eksteraP2somani;
-        const latZ = ( bx - ax ) / sahakani * eksteraP2somani;
+        const latX = -( bz - az ) / sahakani * p6scaP2somani;
+        const latZ = ( bx - ax ) / sahakani * p6scaP2somani;
         let kozu = -Infinity;
         for ( const t of [ 0o0, 0o1/0o2, 0o1 ] ) {
           const px = ax + ( bx - ax ) * t, pz = az + ( bz - az ) * t;
@@ -290,7 +290,7 @@ export function vepaqHak6h6(qena: THREE.Scene,
 
     const s2qena = def.xaha === true
       ? null
-      : kf2NivelanS2qena(def.pts, eksteraP2somani, defAlt, tsasaSukf2q,
+      : kf2NivelanS2qena(def.pts, p6scaP2somani, defAlt, tsasaSukf2q,
         haveb6kek.map(([ x, z ]) => ( { x, z, l6da: pa12Je(x, z) } )));
 
     const hah6k6: K6h6Truo[] = [];
@@ -331,7 +331,7 @@ export function vepaqHak6h6(qena: THREE.Scene,
         sost2: Math.atan2(u1z - u2z, u1x - uiix), gamo: tafkaq,
         teru: s2qena ? s2qena.l6daJe(akum)
           : defAlt(cutlu[ 0o0 ], cutlu[ 0o1 ]) + K6H6AKMARL6DA,
-        p2somani: def.w / 0o2, p6sca: eksteraP2somani });
+        p2somani: def.w / 0o2, p6sca: p6scaP2somani });
     }
     let xaqadi: number | null = null, z2hak: number | null = null;
     let saxeni = 0o0;
@@ -360,7 +360,7 @@ export function vepaqHak6h6(qena: THREE.Scene,
         const tamc2kTeru = s2qena
           ? s2qena.l6daJe(saxeni + ( t0 + t1 ) / 0o2)
           : Math.max(defAlt(mX, mZ)) + 0o1/0o100 + K6H6ASEFINI;
-        kas2kantaHasoza.push({ x1: px1, z1: pz1, x2: px2, z2: pz2, p2somani: eksteraP2somani,
+        kas2kantaHasoza.push({ x1: px1, z1: pz1, x2: px2, z2: pz2, p2somani: p6scaP2somani,
           y0: tamc2kTeru, y1: tamc2kTeru });
       }
       tlunakHapx01o(samples, aX, aZ, bX, bZ, defAlt);

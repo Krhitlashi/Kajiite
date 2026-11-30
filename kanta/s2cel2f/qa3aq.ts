@@ -229,9 +229,9 @@ export function kf2SoqteHakama( hasukf2qani: SoqteHasukf2qani = {} ): SoqteHakam
     b6tem2Vetlaqitan();
     amal = true;
     kfeSoqte = vepaqSoqteKfon();
-    vulaKfe = document.getElementById("hasoqtePagho")?.querySelector("[data-hasoqteUjo]") ?? null;
+    vulaKfe = document.getElementById("hasoqteVula")?.querySelector("[data-hasoqteUjo]") ?? null;
     qaroxemaKfe = document.getElementById("hasoqte")?.querySelector("[data-hasoqteUjo]") ?? null;
-    if ( document.getElementById("hasoqtePagho") ) vula = kf2S2k61o("hasoqtePagho", vetem2iHasoqte);
+    if ( document.getElementById("hasoqteVula") ) vula = kf2S2k61o("hasoqteVula", vetem2iHasoqte);
     if ( document.getElementById("hasoqte") ) qaroxema = kf2S2k61o("hasoqte", vetem2iHasoqte);
     window.addEventListener("gaweVasaka", () => {
       if ( soqte.tsekeH6w6ita() ) vetem2iHasoqte();

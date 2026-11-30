@@ -2,7 +2,7 @@
 
 import { katmullRom } from "../../kanta/k2fe/fkabe.js";
 
-export function bruo2DH2y2k( x: number, z: number ): number {
+export function famaf2DH2y2k( x: number, z: number ): number {
   const ix = Math.floor(x), iz = Math.floor(z);
   const fx = x - ix, fz = z - iz;
   const h = ( xi: number, zi: number ): number => {

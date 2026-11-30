@@ -6,7 +6,7 @@ export const AIH: Record<string, string> = {
   "hate2Aranis": "ꞁȷ̀ᴜƣ̋ ꞁȷ̀ᴜ }ʃꞇɔ˞",
   "hate2Kaxte": "ſɭᴜ ɭl̀ɹ ɭʃɔ",
   "ksakat2xaKaxte": "j͐ʃɜ ɭʃᴜ ʌ ꞁȷ̀ɹ ֭ſɭɹɔ˞ ⟅ j͐ʃᴜ ŋᷠɹⰱ ꞁȷ̀ᴜꞇ ʌ ſɭᴜ ı],ƨɔ",
-  "eniri": "ſɭw ſ̀ȷᴜ",
+  "ku3a": "ſɭw ſ̀ȷᴜ",
   "catsiinaKata": "ſɭᴜ ɭʃᴜ",
   "catsiinaH2se": "֭ſɭɹ j͑ʃɔ",
   "catsiinaHasoqte": "ſ͕ɭᴜ j͑ʃɜȝ ɭʃɔ",
@@ -200,7 +200,7 @@ export const AIH: Record<string, string> = {
   "harWeh2Qaroxema": "ſᶘᴜȝ ʌ j͑ʃп́ɔ ᶅſɔ ֭ſɭɹ",
   "harWeh2Bruna": "ſ̀ȷwɔ˞",
   "harWeh2Hunasai": "֭ſɭw }ʃᴜ j͑ʃᴜꞇ",
-  "harWeh2Ruĝeta": "ᶅſɔ j͐ʃᴜ ſ̀ȷwɔ˞",
+  "harWeh2Ruĝm2m2T2": "ᶅſɔ j͐ʃᴜ ſ̀ȷwɔ˞",
   "harWeh2Kaŝtana": "ſɭɜᴜ̩ ſɭэ",
   "harWeh2Blonda": "ſɟꞇ",
   "harWeh2Griza": "֭ſɭwƽ",
@@ -217,8 +217,8 @@ export const AIH: Record<string, string> = {
   "muzikSwikez7": "ſɭɘᴜ ֭ſɭᴜ",
 
   // ⟪ ſ͕ɭɹ ſᶘɜ 📃 ⟫
-  "ariaKrepuskoCatsiina": "ſןw ſɭɜ ʃɔ j͑ʃƨꞇʞ",
-  "ariaKrepuskoKama": "ſןw ſɭɜ ʃɔ j͑ʃƨꞇʞ ʌ j͑ʃп́ɔ j͑ʃ'ɔ ŋᷠɹ",
+  "ariaPukobestafCatsiina": "ſןw ſɭɜ ʃɔ j͑ʃƨꞇʞ",
+  "ariaPukobestafKama": "ſןw ſɭɜ ʃɔ j͑ʃƨꞇʞ ʌ j͑ʃп́ɔ j͑ʃ'ɔ ŋᷠɹ",
   "ariaVet6limaCatsiina": "ſ͕ɭɹ ſᶘɜ",
   "vet6limaNebula": "ŋᷠᴜ ֭ſɭᴜ",
   "vet6limaPluva": "֭ſɭᴜ ɭʃᴜ",
@@ -248,7 +248,7 @@ export const AIH: Record<string, string> = {
   "hate2Haku1o": "ſɭw ſᶘɜ",
   "ksakat2xaHaku1o": "ſ͔ɭᴜ ᶅſɔ ｡ ʃɔ ｡ j͑ʃп́ꞇ ſɭɔƴ ｡ ſ͕ɭᴜ j͑ʃɜȝ ɭʃɔ ⟅",
   "catsiinaSono": "ʃɔ",
-  "catsiinaBruo": "ſȷᴜ ŋᷠᴜʞ",
+  "catsiinaFamaf": "ſȷᴜ ŋᷠᴜʞ",
   "ariaGaweCatsiina": "ſ͔ɭᴜ ᶅſɔ",
   "hate2Gawe": "ſ͔ɭᴜ ᶅſɔ",
 };

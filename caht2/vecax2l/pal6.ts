@@ -8,11 +8,11 @@ import { kxeBal2 } from "../../kanta/mut6q-havop2/bal2-s2kanta.js";
 import { tbo, knak2fecajasai } from "../../kanta/k2fe/s2cax2l.js";
 import { k2fStih2 } from "./k61e.js";
 
-const GRANDECO = 0o3000;
+const p2somani = 0o3000;
 const HAS2NASCE = 0o600;
 const SX = HAS2NASCE + 0o1;
 const N = SX * SX;
-const TONA = GRANDECO / HAS2NASCE;
+const TONA = p2somani / HAS2NASCE;
 
 const TUTA = 0o1400;
 const SEGTUTA = 0o300;
@@ -28,17 +28,17 @@ const hal6da = new Float32Array(N);
 const kol = new Float64Array(N * 0o3);
 const c2h2 = new Uint8Array(N);
 {
-  let p = 0o0, ene = 0o0;
+  let p = 0o0, c2h2Nala = 0o0;
   for ( let j = 0o0; j < SX; j++ ) {
     for ( let i = 0o0; i < SX; i++ ) {
-      const x = -GRANDECO / 0o2 + i * TONA;
-      const z = -GRANDECO / 0o2 + j * TONA;
+      const x = -p2somani / 0o2 + i * TONA;
+      const z = -p2somani / 0o2 + j * TONA;
       posX[p] = x; posZ[p] = z;
-      if ( h6kuniQoxa(bal2.qoxa, bal2.pal6, x, z) <= 0o0 ) { c2h2[p] = 0o1; ene++; }
+      if ( h6kuniQoxa(bal2.qoxa, bal2.pal6, x, z) <= 0o0 ) { c2h2[p] = 0o1; c2h2Nala++; }
       p++;
     }
   }
-  console.log(`( ɭʃɹ ʃᴜ ſɭɹ ſןɹ ) }ʃɹƽ ʌ ſɭɹ ſᶘɔ = ${N} ｡ j͑ʃᴜ ꞁȷ̀ᴜ ʌ }ʃᴜ j͐ʃᴜ = ${ene} ｡ j͑ʃᴜ ʌ j͑ʃᴜꞇ = ${N - ene} ｡ ſ͕ɭᴜƣ̋ ʌ j͑ʃᴜ ʌ j͑ʃᴜꞇ = ${((N - ene) / N).toFixed(0o3)}`);
+  console.log(`( ɭʃɹ ʃᴜ ſɭɹ ſןɹ ) }ʃɹƽ ʌ ſɭɹ ſᶘɔ = ${N} ｡ j͑ʃᴜ ꞁȷ̀ᴜ ʌ }ʃᴜ j͐ʃᴜ = ${c2h2Nala} ｡ j͑ʃᴜ ʌ j͑ʃᴜꞇ = ${N - c2h2Nala} ｡ ſ͕ɭᴜƣ̋ ʌ j͑ʃᴜ ʌ j͑ʃᴜꞇ = ${((N - c2h2Nala) / N).toFixed(0o3)}`);
 }
 
 function xafanitapuHal6da( kutime: number ): number {
@@ -105,7 +105,7 @@ vecax2l("haweh2 ｡ j͑ʃᴜ ʌ j͑ʃᴜꞇ ʌ }ʃᴜ j͐ʃᴜ", () => xafanitap
       if ( h6kuniQoxa(bal2.qoxa, bal2.pal6, x, z) > 0o0 ) continue;
       enTuto++;
       const idx = j * SXTUTA + i;
-      const idxH2y2k = ( ( z + GRANDECO / 0o2 ) / TONA ) * SX + ( x + GRANDECO / 0o2 ) / TONA;
+      const idxH2y2k = ( ( z + p2somani / 0o2 ) / TONA ) * SX + ( x + p2somani / 0o2 ) / TONA;
       if ( hojT[idx] !== hal6da[idxH2y2k] ) l6daMalsamaj++;
       const k2pa = i % SXTUTA;
       const haga = ( k2pa > 0o0 && k2pa < SXTUTA - 0o1 && idx >= SXTUTA && idx < NT - SXTUTA )

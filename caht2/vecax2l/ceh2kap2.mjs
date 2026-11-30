@@ -1,6 +1,6 @@
 // ≺⧼ ſɟɔ ֭ſɭɹ ſɭᴜ ſןɹ 📃 ⧽≻
 
-const semo = process.env.SEMO ?? "testo";
+const cuk = process.env.SEMO ?? "testo";
 
 class Ceh2Kunteksto {
   canvas = null;
@@ -73,7 +73,7 @@ const ceh2Stokado = {
 
 // ⟨ }ʃᴜ j͐ʃᴜ ʌ ſɟwƽ ⟅ ſɭc̗ᴜ ɭʃэ ſɭɔȝ ꞁȷ̀ᴜ }ʃw ʌ ſɟɔȝ , j͑ʃᴜꞇ ʌ ſɟwƽ ʌ ꞙɭı ʌ ꞙɭı 📃 ⟩
 stokejo.set("aranis-hanala", JSON.stringify([
-  { id: "kajiite", klavo: "titoloUrbo", nomo: "Ĉefa", smino: semo, tempo: 0 },
+  { id: "kajiite", klavo: "titoloUrbo", nomo: "Ĉefa", smino: cuk, seheni: 0 },
 ]));
 stokejo.set("aranis-aktiva-mondo", "kajiite");
 

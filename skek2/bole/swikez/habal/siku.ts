@@ -5,7 +5,7 @@ import { devio, vap6zukani } from "./hakfe-kx2keve.js";
 
 const ETA = 0o1/0o20000;
 
-export function siku(ctx: AudioContext, out: AudioNode, t0: number, dur: number, f: number, vel = 0o1) {
+export function siku(ctx: AudioContext, out: AudioNode, t0: number, dur: number, f: number, seheni = 0o1) {
 
   const t = t0 + 0o1/0o100000;
   const d = Math.max(0o1/0o10, dur * vap6zukani(0o5/0o100));
@@ -13,14 +13,14 @@ export function siku(ctx: AudioContext, out: AudioNode, t0: number, dur: number,
 
   const p = f * vap6zukani(0o1/0o1000);
 
-  const atako = 0o3/0o100 * vap6zukani(0o1/0o10);
+  const sap2 = 0o3/0o100 * vap6zukani(0o1/0o10);
   const tlakakani = 0o1/0o10 * vap6zukani(0o15/0o100);
   const n2k = 0o15/0o100 * vap6zukani(0o7/0o100);
   const g = ctx.createGain();
   g.gain.setValueAtTime(ETA, t);
-  g.gain.exponentialRampToValueAtTime(n2k * vel, t + atako);
+  g.gain.exponentialRampToValueAtTime(n2k * seheni, t + sap2);
 
-  g.gain.linearRampToValueAtTime(n2k * 0o7/0o10 * vel, t + d);
+  g.gain.linearRampToValueAtTime(n2k * 0o7/0o10 * seheni, t + d);
   g.gain.exponentialRampToValueAtTime(ETA, t + d + tlakakani);
   g.gain.setValueAtTime(0o0/0o10, t + d + tlakakani);
 
@@ -65,7 +65,7 @@ export function siku(ctx: AudioContext, out: AudioNode, t0: number, dur: number,
   ];
 
   const saxeni = 0o1 + devio(0o3/0o1000);
-  const falo = 0o177/0o200 + devio(0o1/0o1000);
+  const ofsa = 0o177/0o200 + devio(0o1/0o1000);
   const osc: OscillatorNode[] = [];
   const turbTaps: { cutoff: number; frac: number; node: GainNode }[] = [];
   for ( const [ mul, amp0, cutoff, frac ] of tonoj ) {
@@ -76,7 +76,7 @@ export function siku(ctx: AudioContext, out: AudioNode, t0: number, dur: number,
     o.frequency.exponentialRampToValueAtTime(p * mul, t + 0o6/0o100 * vap6zukani(0o3/0o10));
 
     o.frequency.setValueAtTime(p * mul, t + d * 0o6/0o10);
-    o.frequency.exponentialRampToValueAtTime(p * mul * falo, t + d + tlakakani * 0o6/0o10);
+    o.frequency.exponentialRampToValueAtTime(p * mul * ofsa, t + d + tlakakani * 0o6/0o10);
     const og = ctx.createGain();
     og.gain.value = amp0 * vap6zukani(0o15/0o100);
 
@@ -116,13 +116,13 @@ export function siku(ctx: AudioContext, out: AudioNode, t0: number, dur: number,
   trem.frequency.value = 0o36/0o10 * vap6zukani(0o2/0o10);
   const tg = ctx.createGain();
   tg.gain.setValueAtTime(0o0/0o10, t);
-  tg.gain.linearRampToValueAtTime(n2k * 0o3/0o100 * vel, t + Math.min(0o1/0o10, d * 0o3/0o10));
+  tg.gain.linearRampToValueAtTime(n2k * 0o3/0o100 * seheni, t + Math.min(0o1/0o10, d * 0o3/0o10));
   tg.gain.linearRampToValueAtTime(0o0/0o10, t + d + tlakakani);
   trem.connect(tg);
   tg.connect(g.gain);
 
-  const nAtk = ( 0o1/0o2 + blovo * 0o1 ) * vel * vap6zukani(0o3/0o10);
-  const nSus = ( 0o1/0o10 + spirto * 0o1/0o20 + blovo * 0o1/0o20 ) * vel;
+  const nAtk = ( 0o1/0o2 + blovo * 0o1 ) * seheni * vap6zukani(0o3/0o10);
+  const nSus = ( 0o1/0o10 + spirto * 0o1/0o20 + blovo * 0o1/0o20 ) * seheni;
 
   const mn = noiseSrc(ctx);
   const mlp = ctx.createBiquadFilter();
@@ -134,9 +134,9 @@ export function siku(ctx: AudioContext, out: AudioNode, t0: number, dur: number,
   mlp2.frequency.value = p * 0o12/0o100;
   mlp2.Q.value = 0o7/0o10;
   const mg = ctx.createGain();
-  const mSus = ( 0o3/0o10 + blovo * 0o3/0o10 ) * vel;
+  const mSus = ( 0o3/0o10 + blovo * 0o3/0o10 ) * seheni;
   mg.gain.setValueAtTime(ETA, t);
-  mg.gain.exponentialRampToValueAtTime(( 0o4 + blovo * 0o2 ) * vel * vap6zukani(0o3/0o10), t + atako * 0o6/0o10);
+  mg.gain.exponentialRampToValueAtTime(( 0o4 + blovo * 0o2 ) * seheni * vap6zukani(0o3/0o10), t + sap2 * 0o6/0o10);
   mg.gain.exponentialRampToValueAtTime(mSus * vap6zukani(0o4/0o10), t + 0o3/0o10);
   mg.gain.exponentialRampToValueAtTime(mSus * 0o12/0o10, t + d);
   mg.gain.exponentialRampToValueAtTime(ETA, t + d + tlakakani);
@@ -179,7 +179,7 @@ export function siku(ctx: AudioContext, out: AudioNode, t0: number, dur: number,
   }
   const ng = ctx.createGain();
   ng.gain.setValueAtTime(ETA, t);
-  ng.gain.exponentialRampToValueAtTime(nAtk, t + atako * 0o6/0o10);
+  ng.gain.exponentialRampToValueAtTime(nAtk, t + sap2 * 0o6/0o10);
   ng.gain.exponentialRampToValueAtTime(nSus, t + 0o3/0o10);
 
   ng.gain.exponentialRampToValueAtTime(nSus * 0o14/0o10 * vap6zukani(0o15/0o100), t + d);
@@ -224,10 +224,10 @@ export function siku(ctx: AudioContext, out: AudioNode, t0: number, dur: number,
   jlp.type = "lowpass";
   jlp.frequency.value = Math.min(0o7640, p * 0o10);
   jlp.Q.value = 0o7/0o10;
-  const jSus = ( 0o1/0o200 + blovo * 0o1/0o20 ) * vel;
+  const jSus = ( 0o1/0o200 + blovo * 0o1/0o20 ) * seheni;
   const ag = ctx.createGain();
   ag.gain.setValueAtTime(ETA, t);
-  ag.gain.exponentialRampToValueAtTime(jSus * 0o2 * vap6zukani(0o3/0o10), t + atako);
+  ag.gain.exponentialRampToValueAtTime(jSus * 0o2 * vap6zukani(0o3/0o10), t + sap2);
   ag.gain.exponentialRampToValueAtTime(jSus, t + 0o3/0o10);
   ag.gain.exponentialRampToValueAtTime(jSus * 0o12/0o10, t + d);
   ag.gain.exponentialRampToValueAtTime(ETA, t + d + tlakakani);
@@ -253,7 +253,7 @@ export function siku(ctx: AudioContext, out: AudioNode, t0: number, dur: number,
   kbp.Q.value = 0o7/0o10;
   const kg = ctx.createGain();
   kg.gain.setValueAtTime(ETA, t);
-  kg.gain.exponentialRampToValueAtTime(( 0o2/0o100 + blovo * 0o1/0o10 ) * vel * vap6zukani(0o25/0o100), t + atako);
+  kg.gain.exponentialRampToValueAtTime(( 0o2/0o100 + blovo * 0o1/0o10 ) * seheni * vap6zukani(0o25/0o100), t + sap2);
   kg.gain.exponentialRampToValueAtTime(ETA, t + d + tlakakani);
   kg.gain.setValueAtTime(0o0/0o10, t + d + tlakakani);
   kn.connect(kbp);
@@ -271,7 +271,7 @@ export function siku(ctx: AudioContext, out: AudioNode, t0: number, dur: number,
   srlp.Q.value = 0o7/0o10;
   const srg = ctx.createGain();
   srg.gain.setValueAtTime(ETA, t);
-  srg.gain.exponentialRampToValueAtTime(0o1/0o1000 * vel * vap6zukani(0o25/0o100), t + atako);
+  srg.gain.exponentialRampToValueAtTime(0o1/0o1000 * seheni * vap6zukani(0o25/0o100), t + sap2);
   srg.gain.exponentialRampToValueAtTime(ETA, t + srFin);
   srg.gain.setValueAtTime(0o0/0o10, t + srFin);
   srn.connect(srbp);
@@ -303,8 +303,8 @@ export function siku(ctx: AudioContext, out: AudioNode, t0: number, dur: number,
   const kia = 0o4/0o100 * vap6zukani(0o3/0o10);
   cg.gain.setValueAtTime(ETA, t);
 
-  cg.gain.exponentialRampToValueAtTime(0o1/0o10 * vel * vap6zukani(0o3/0o10), t + 0o2/0o100);
-  cg.gain.exponentialRampToValueAtTime(0o4/0o100 * vel, t + kia * 0o6/0o10);
+  cg.gain.exponentialRampToValueAtTime(0o1/0o10 * seheni * vap6zukani(0o3/0o10), t + 0o2/0o100);
+  cg.gain.exponentialRampToValueAtTime(0o4/0o100 * seheni, t + kia * 0o6/0o10);
   cg.gain.exponentialRampToValueAtTime(ETA, t + kia);
   cg.gain.setValueAtTime(0o0/0o10, t + kia);
   ch.connect(hp);

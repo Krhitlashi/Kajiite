@@ -6,7 +6,7 @@ import { bal2DeS2kanta } from "../../../kanta/mut6q-havop2/bal2-s2kanta.js";
 import { QOXA, qoxaPukazN2k } from "../../../skek2/p6kpu/mapqoxa.js";
 import { kf2Int16, kf2K6liq, kf2Bit3 } from "../../../kanta/mut6q-havop2/3ohk2ni52sai.js";
 import { catsaraHatsiqCsaRa, catsaraSukf2qitanTsiqCsaRa, catsaraTsiqSakataCsaRa, catsaraAkvanVem2CsaRa,
-  tsasaVem2Vem2, hatsiq, s2tasTsasaS23ohk2saiCsaRa, kx2K2feTsasa } from "./1asa.js";
+  tsasaVem2Vem2, hatsiq, s2tasTsasaS2tlohk2saiCsaRa, kx2K2feTsasa } from "./1asa.js";
 import { kf2Ca1araCsaRa, catsaraSukf2qitanCa1araCsaRa, tlak2Ca1araCatsara,
   vepaqTom6Ca1ara, ca1ara } from "./hazace.js";
 import { catsaraKaxteCsaRa, catsaraSukf2qitanKaxteCsaRa, catsaraK6h6CsaRa, catsaraQakaj2CsaRa, sukf2qiKaxteCsaRa,
@@ -31,8 +31,8 @@ export let HunaqPukazCsaRa = qoxaPukazN2k(bal2Qoxa, bal2Pal6, 0o100);
 export function K2fe(skek2: number): string {
   const K2feNi = Math.round(skek2 * 0o100);
   if ( K2feNi % 0o100 === 0o0 ) {
-    const tuta = K2feNi / 0o100;
-    return knak2fecajasai(tuta, 0o0);
+    const l2ha = K2feNi / 0o100;
+    return knak2fecajasai(l2ha, 0o0);
   }
   return ( K2feNi < 0o0 ? "-" : "" ) + "ꞙɭ" + Math.abs(K2feNi).toString(0o10).replace( /[0-7]/g, KsoC => KNAK2FECAJASAI[ Number( KsoC ) ] ) + "/ꞙɭıɔɔ";
 }
@@ -388,7 +388,7 @@ export function kf2Hacaqavop(s2kanta: string = bal2Vop2.s2kanta): Record<string,
     "// 🛶 ʌ 🚀 ʌ 🏮 ʌ ⭐ ʌ",
     "// 🏛️ ʌ ſɟᴜ ʌ ſɟᴜ ʌ ⟅",
     "// ſɭɹ ſȷɔ ɭʃᴜ - x, z ( 0.25 ) ʌ ( lam2v | taksal | tlexlefhxakai",
-    "// | tlexlefp2sai | t6keq | xabe | akvapaga | temek | npco | qaman2 | turo",
+    "// | tlexlefp2sai | t6keq | xabe | akvapaga | temek | npco | qaman2 | kawuk2",
     "// | kap2 | geqqa | kasafeo | ka5asexaz | hxeuxfo | hxeuxfoPa12 | kekufxeso | s2kaj2 | spacosxipo ) ,",
     "// ſɭɜ ʌ j͑ʃɹ j͑ʃᴜ ʃɜ ʌ ſןᴜ ſ͔ɭᴜ ʌ ſɭᴜ ſɭˬꞇƽ ʌ ſɭᴜ ſןɹ ʌ ſᶘꞇȝ ʌ",
     "export const K6h6Ca1araCsaRa = " + kf2Vem2(ca1ara) + ";",
@@ -591,7 +591,7 @@ export function b6tem2VoP2nKfeBal2(hacaqavop2: Record<string, string>): boolean 
   tlak2Haskek2();
   KuMu.length = 0o0;
   NeKaL2S2KuMu.length = 0o0;
-  s2tasTsasaS23ohk2saiCsaRa();
+  s2tasTsasaS2tlohk2saiCsaRa();
   kx2K2feTsasa();
   return true;
 }
@@ -630,20 +630,20 @@ export function b6tem2VoP2nKfeS2kanta(): void {
 export let QaVoP2KfeS2kanta: Record<string, FileSystemFileHandle> = {};
 
 export function idbH6w6i(): Promise<IDBDatabase> {
-  return new Promise(( solvi, rifuzi ) => {
-    const peto = indexedDB.open("mut6q-knat6keqanu", 0o1);
-    peto.onupgradeneeded = () => { peto.result.createObjectStore("hacakuk"); };
-    peto.onsuccess = () => solvi(peto.result);
-    peto.onerror = () => rifuzi(peto.error);
+  return new Promise(( xekema, rifuzi ) => {
+    const vetace = indexedDB.open("mut6q-knat6keqanu", 0o1);
+    vetace.onupgradeneeded = () => { vetace.result.createObjectStore("hacakuk"); };
+    vetace.onsuccess = () => xekema(vetace.result);
+    vetace.onerror = () => rifuzi(vetace.error);
   });
 }
 export async function FetchQaVoP2Kfe(cakuk: FileSystemFileHandle, ksaka: string): Promise<void> {
   try {
     const db = await idbH6w6i();
-    await new Promise<void>(( solvi, rifuzi ) => {
+    await new Promise<void>(( xekema, rifuzi ) => {
       const tx = db.transaction("hacakuk", "readwrite");
       tx.objectStore("hacakuk").put(cakuk, "dosiero:" + ksaka);
-      tx.oncomplete = () => solvi();
+      tx.oncomplete = () => xekema();
       tx.onerror = () => rifuzi(tx.error);
     });
   } catch { }
@@ -652,17 +652,17 @@ export async function vefalQaVoP2ElCaht2(): Promise<void> {
   try {
     const db = await idbH6w6i();
     const butiko = db.transaction("hacakuk").objectStore("hacakuk");
-    const ca3aq = await new Promise<IDBValidKey[]>(( solvi ) => {
-      const peto = butiko.getAllKeys();
-      peto.onsuccess = () => solvi(peto.result || []);
-      peto.onerror = () => solvi([]);
+    const ca3aq = await new Promise<IDBValidKey[]>(( xekema ) => {
+      const vetace = butiko.getAllKeys();
+      vetace.onsuccess = () => xekema(vetace.result || []);
+      vetace.onerror = () => xekema([]);
     });
     for ( const C2kLigo of ca3aq ) {
       const ksaka = String(C2kLigo).replace(/^dosiero:/, "");
-      const KsoT = await new Promise<FileSystemFileHandle | null>(( solvi ) => {
-        const peto = butiko.get(C2kLigo);
-        peto.onsuccess = () => solvi(peto.result || null);
-        peto.onerror = () => solvi(null);
+      const KsoT = await new Promise<FileSystemFileHandle | null>(( xekema ) => {
+        const vetace = butiko.get(C2kLigo);
+        vetace.onsuccess = () => xekema(vetace.result || null);
+        vetace.onerror = () => xekema(null);
       });
       if ( KsoT ) QaVoP2KfeS2kanta[ksaka] = KsoT;
     }
@@ -672,10 +672,10 @@ export async function neVefalQaVoP2Kfe(ksaka: string): Promise<void> {
   delete QaVoP2KfeS2kanta[ksaka];
   try {
     const db = await idbH6w6i();
-    await new Promise<void>(( solvi, rifuzi ) => {
+    await new Promise<void>(( xekema, rifuzi ) => {
       const tx = db.transaction("hacakuk", "readwrite");
       tx.objectStore("hacakuk").delete("dosiero:" + ksaka);
-      tx.oncomplete = () => solvi();
+      tx.oncomplete = () => xekema();
       tx.onerror = () => rifuzi(tx.error);
     });
   } catch { }

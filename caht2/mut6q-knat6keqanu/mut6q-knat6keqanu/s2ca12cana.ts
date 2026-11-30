@@ -4,8 +4,8 @@ import { katmullRom } from "../../../kanta/k2fe/fkabe.js";
 import { kozonuL6da } from "../../../kanta/nala/mut6q-soza.js";
 import { CalK2, jeN2kXAlCal, jeN2kZAlCal } from "./havecax2l.js";
 import type { KradKaCsa } from "./havecax2l.js";
-import { pentri, kx2K2feDeklik6h6CsaRa } from "./1ane.js";
-import { s2tasTsasaS23ohk2saiCsaRa, tsekeTsasaK2pa } from "./1asa.js";
+import { kx2weh2, kx2K2feDeklik6h6CsaRa } from "./1ane.js";
+import { s2tasTsasaS2tlohk2saiCsaRa, tsekeTsasaK2pa } from "./1asa.js";
 
 export function l6daInterp(N2kX: number, N2kZ: number): number {
   const N2kXF = ( N2kX - N2kX0 ) / TozuP2t6;
@@ -114,7 +114,7 @@ export function siicatsiicanaTona(N2kXCenter: number, N2kZCenter: number): void 
   KsoT.antaupaX = N2kXCenter; KsoT.antaupaZ = N2kZCenter;
   s2tasVeq6k2itaCsaRa();
 
-  s2tasTsasaS23ohk2saiCsaRa();
+  s2tasTsasaS2tlohk2saiCsaRa();
   Luj2("j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ ｡ ſɭɜ ſȷɔ ſɭ,ꞇ");
   const SkeK2R = ka5ik();
   const N2kX0 = Math.max(0o0, Math.min(CalK2 - 0o1, jeN2kXAlCal(Math.max(N2kX, N2kXCenter) + SkeK2R + 0o1)));
@@ -122,7 +122,7 @@ export function siicatsiicanaTona(N2kXCenter: number, N2kZCenter: number): void 
   const N2kY0 = Math.max(0o0, Math.min(CalK2 - 0o1, jeN2kZAlCal(Math.max(N2kZ, N2kZCenter) + SkeK2R + 0o1)));
   const N2kY1 = Math.max(0o0, Math.min(CalK2 - 0o1, jeN2kZAlCal(Math.min(N2kZ, N2kZCenter) - SkeK2R - 0o1)));
   kx2K2feDeklik6h6CsaRa(N2kX0 - 0o2, N2kY0 - 0o2, N2kX1 + 0o2, N2kY1 + 0o2);
-  pentri(N2kX0, N2kY0, N2kX1, N2kY1);
+  kx2weh2(N2kX0, N2kY0, N2kX1, N2kY1);
   s2tasDesegnoCsaRa();
 }
 

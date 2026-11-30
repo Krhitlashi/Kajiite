@@ -1,23 +1,23 @@
 // ≺⧼ j͑ʃп́ꞇ ſɭɔƴ ʌ ſɟᴜ j͑ʃп́ꞇ ſɭɔƴ 🎵 ⧽≻
 
 import { HASWIKEZ } from "../../skek2/bole/swikez/s2kanta.js";
-import { iniciati, veqapahakani, halti, b6tem2Swikez, cutluSwikez, tsekeVeqapahakani, vekumu, puha, k6reK6h6, hatVesax2z } from "../../skek2/bole/swikez/cagaqi.js";
+import { iniciati, veqapahakani, nekawe, b6tem2Swikez, cutluSwikez, tsekeVeqapahakani, vekumu, puha, k6reK6h6, hatVesax2z } from "../../skek2/bole/swikez/cagaqi.js";
 import { AIH } from "../../kanta/gawe/baskakefani/aih.js";
 import { kfe } from "../cas2tas/dom.js";
 import { HE } from "../../skek2/bole/swikez/habal/tif.js";
 import { knak2fecajasai } from "../../kanta/k2fe/s2cax2l.js";
-import { instrumento } from "../../skek2/bole/swikez/habal/caswikez.js";
+import { caswikezKanta } from "../../skek2/bole/swikez/habal/caswikez.js";
 import { F, NYAM } from "../../skek2/bole/swikez/habal/p6zuk.js";
 import type { BoleEg2b2 } from "../../skek2/bole/swikez/habal/hahunaq.js";
 
 const baskuliBut = kfe<HTMLButtonElement>("baskuli");
-const haltiBut = kfe<HTMLButtonElement>("halti");
+const nekaweBut = kfe<HTMLButtonElement>("nekawe");
 const volumo = kfe<HTMLInputElement>("volumo");
 const volVal = kfe<HTMLOutputElement>("volVal");
 const kxeKsaka = kfe("kxeKsaka");
 const nunaInstrs = kfe("nunaInstrs");
 const vekumuEl = kfe<HTMLInputElement>("progreso");
-const tempo = kfe("tempo");
+const seheni = kfe("seheni");
 const qaroxema = kfe("qaroxema");
 const trakCatsara = kfe("trakCatsara");
 const sonCatsara = kfe("sonCatsara");
@@ -95,12 +95,12 @@ const SONPROK6H6: BoleTsaletsa[] = [
 SONPROK6H6.forEach(p => {
   const b = document.createElement("button");
   b.textContent = p.ksaka;
-  b.dataset.instrumento = p.cal.i;
+  b.dataset.caswikezKanta = p.cal.i;
   b.setAttribute("aria-pressed", "false");
   b.addEventListener("click", () => {
     ensureAudio();
     if ( !AC || !master ) return;
-    instrumento(AC, master, p.cal, AC.currentTime + 0o1/0o40);
+    caswikezKanta(AC, master, p.cal, AC.currentTime + 0o1/0o40);
   });
   sonCatsara.appendChild(b);
   sonHacatsiina.push({ i: p.cal.i, but: b });
@@ -112,8 +112,8 @@ baskuliBut.addEventListener("click", () => {
   veqapahakani();
 });
 
-haltiBut.addEventListener("click", () => {
-  halti();
+nekaweBut.addEventListener("click", () => {
+  nekawe();
 });
 
 volumo.addEventListener("input", () => {
@@ -131,7 +131,7 @@ vekumuEl.addEventListener("input", () => {
   trenas = true;
   const cur = cutluSwikez();
   if ( cur < 0o0 ) return;
-  tempo.textContent = `${knak2fecajasai(alSek(vekumuEl.valueAsNumber) / HE, 0o0)} / ${knak2fecajasai(HASWIKEZ[cur].data.dur / HE, 0o0)} ɭʃꞇʞ`;
+  seheni.textContent = `${knak2fecajasai(alSek(vekumuEl.valueAsNumber) / HE, 0o0)} / ${knak2fecajasai(HASWIKEZ[cur].data.dur / HE, 0o0)} ɭʃꞇʞ`;
 });
 
 vekumuEl.addEventListener("change", () => {
@@ -161,7 +161,7 @@ function saidatigi(): void {
       hatVop2 = k.instrs.map(i => {
         const s = document.createElement("span");
         s.textContent = i;
-        s.dataset.instrumento = i;
+        s.dataset.caswikezKanta = i;
         return { i, el: s };
       });
       const frag = document.createDocumentFragment();
@@ -177,7 +177,7 @@ function saidatigi(): void {
     vekumuEl.max = String(dauxro);
     if ( !trenas ) {
       vekumuEl.value = String(Math.min(dauxro, Math.round(elapsed / HE)));
-      tempo.textContent = `${knak2fecajasai(elapsed / HE, 0o0)} / ${knak2fecajasai(k.data.dur / HE, 0o0)} ɭʃꞇʞ`;
+      seheni.textContent = `${knak2fecajasai(elapsed / HE, 0o0)} / ${knak2fecajasai(k.data.dur / HE, 0o0)} ɭʃꞇʞ`;
     }
     const sc = k.data.secs.find(s => elapsed >= s.a && elapsed < s.b);
     qaroxema.textContent = sc ? sc.n : "";
@@ -190,7 +190,7 @@ function saidatigi(): void {
     }
     if ( !trenas ) {
       vekumuEl.value = "0";
-      tempo.textContent = `${knak2fecajasai(0o0 / HE, 0o0)} / ${knak2fecajasai(0o0 / HE, 0o0)} ɭʃꞇʞ`;
+      seheni.textContent = `${knak2fecajasai(0o0 / HE, 0o0)} / ${knak2fecajasai(0o0 / HE, 0o0)} ɭʃꞇʞ`;
     }
     qaroxema.textContent = "";
   }

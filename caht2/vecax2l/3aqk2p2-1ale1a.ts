@@ -53,12 +53,12 @@ provi("ku1o / persistence, caching, namespaces and unavailable storage", () => {
     kamai.equal(filtrita.vefalKu1o("proto", "apriora"), "propra");
     filtrita.ve3aqKu1o("proto", "sef4");
     kamai.equal(JSON.parse(hax2ni.get("filtrita")!).proto, "sef4");
-    for ( const kruda of [ "{", "null", "[]", "[1,2]", "true", "42", '"s2bana"' ] ) {
-      hax2ni.set("rompita", kruda);
-      const rompita = kf2Ku1o("rompita");
-      kamai.equal(rompita.vefalKu1o("0", "apriora"), "apriora");
-      rompita.ve3aqKu1o("xobe", true);
-      kamai.deepEqual(JSON.parse(hax2ni.get("rompita")!), { xobe: true });
+    for ( const ne1anesai of [ "{", "null", "[]", "[1,2]", "true", "42", '"s2bana"' ] ) {
+      hax2ni.set("tlohk2sai", ne1anesai);
+      const tlohk2sai = kf2Ku1o("tlohk2sai");
+      kamai.equal(tlohk2sai.vefalKu1o("0", "apriora"), "apriora");
+      tlohk2sai.ve3aqKu1o("xobe", true);
+      kamai.deepEqual(JSON.parse(hax2ni.get("tlohk2sai")!), { xobe: true });
     }
 
     malsukcesi = true;

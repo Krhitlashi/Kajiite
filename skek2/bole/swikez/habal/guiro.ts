@@ -22,15 +22,15 @@ export function guiro(ctx: AudioContext, out: AudioNode, t: number, dur: number,
   const tlakakDento = k6ta * ( opts.cresc ? 0o11/0o10 : 0o1 );
 
   const g = ctx.createGain();
-  const atako = 0o5/0o1000 * vap6zukani(0o2/0o10);
+  const sap2 = 0o5/0o1000 * vap6zukani(0o2/0o10);
   const malatako = 0o13/0o1000;
   const n2k = 0o33/0o100 * vel * vap6zukani(0o15/0o100);
   g.gain.setValueAtTime(ETA, t);
   if ( opts.cresc ) {
-    g.gain.linearRampToValueAtTime(n2k * 0o5/0o10, t + atako);
+    g.gain.linearRampToValueAtTime(n2k * 0o5/0o10, t + sap2);
     g.gain.linearRampToValueAtTime(n2k, tlakakani - malatako);
   } else {
-    g.gain.linearRampToValueAtTime(n2k, t + atako);
+    g.gain.linearRampToValueAtTime(n2k, t + sap2);
     g.gain.setValueAtTime(n2k, tlakakani - malatako);
   }
   g.gain.linearRampToValueAtTime(ETA, tlakakani);

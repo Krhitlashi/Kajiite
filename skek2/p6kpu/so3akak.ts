@@ -176,7 +176,7 @@ export function so3akakSrgbJS( tapu: number, l6da: number,
   return srgb + ( s2karanu - srgb ) * ku1o.s2karanu;
 }
 
-// Compatibility exports for out-of-scope rendering consumers.
+// ⟪ ֭ſɭɹ ſ͕ȷɹƽ ſɭɔ˞ᴜ ſɭᴜ 📃 ⟫
 export { qumuSotlakakC2c2k as "kf2SotlakakUnihaqoxan",
   kf2SotlakakC2c2kPukek as "c2kSotlakakUnihaqoxan",
   SO3AKAKC2CAK as "SO3AKAKKSAKAJ" };

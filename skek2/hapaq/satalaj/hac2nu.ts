@@ -27,10 +27,10 @@ export function kf2TanekanPukazanQoxaKefoun(hw: number, hd: number, y: number,
   const pukazR = 0o3/0o20;
   const qoxa = kf2CibeKen2qQoxa(
     ( hw - s2sabo ) * 0o2 + RANDOLARGHO, ( hd - s2sabo ) * 0o2 + RANDOLARGHO, pukazR);
-  const truo = kf2CibeKen2qQoxa(
+  const h6k6 = kf2CibeKen2qQoxa(
     ( hw - s2sabo ) * 0o2 - RANDOLARGHO, ( hd - s2sabo ) * 0o2 - RANDOLARGHO,
     Math.max(0o1/0o20, pukazR - RANDOLARGHO)).getPoints(0o40);
-  qoxa.holes.push(new THREE.Path(truo.reverse()));
+  qoxa.holes.push(new THREE.Path(h6k6.reverse()));
   const geo = new THREE.ExtrudeGeometry(qoxa, { depth: l6da, bevelEnabled: false, curveSegments: 0o40 });
   geo.rotateX(-Math.PI / 0o2);
 
@@ -42,20 +42,20 @@ export function kf2TanekanPukazanQoxaKefoun(hw: number, hd: number, y: number,
   const outerZ = hd - s2sabo + RANDOLARGHO / 0o2, innerZ = hd - s2sabo - RANDOLARGHO / 0o2;
   for ( let i = 0o0; i < haxekuxa.count; i++ ) {
     const vx = haxekuxa.getX(i), vy = haxekuxa.getY(i), vz = haxekuxa.getZ(i);
-    const flanke = Math.abs(nor.getY(i)) > 0o7 / 0o10;
+    const siraqFaco = Math.abs(nor.getY(i)) > 0o7 / 0o10;
     const ax = Math.abs(vx) / outerX, az = Math.abs(vz) / outerZ;
     let u: number, v: number, fx = 0o0, fz = 0o0;
     if ( ax >= az ) {
       fx = Math.sign(vx) || 0o1;
       u = vz / ( 0o2 * outerZ ) + 0o1 / 0o2;
-      v = flanke ? ( Math.abs(vx) - innerX ) / RANDOLARGHO : vy / l6da;
+      v = siraqFaco ? ( Math.abs(vx) - innerX ) / RANDOLARGHO : vy / l6da;
     } else {
       fz = Math.sign(vz) || 0o1;
       u = vx / ( 0o2 * outerX ) + 0o1 / 0o2;
-      v = flanke ? ( Math.abs(vz) - innerZ ) / RANDOLARGHO : vy / l6da;
+      v = siraqFaco ? ( Math.abs(vz) - innerZ ) / RANDOLARGHO : vy / l6da;
     }
     uv.setXY(i, Math.min(0o1, Math.max(0o0, u)), Math.min(0o1, Math.max(0o0, v)));
-    if ( flanke ) { nek2resai[i * 0o4] = fx; nek2resai[i * 0o4 + 0o2] = fz; nek2resai[i * 0o4 + 0o3] = 0o1; }
+    if ( siraqFaco ) { nek2resai[i * 0o4] = fx; nek2resai[i * 0o4 + 0o2] = fz; nek2resai[i * 0o4 + 0o3] = 0o1; }
   }
   uv.needsUpdate = true;
   geo.setAttribute("aKonturaEkstra", new THREE.BufferAttribute(nek2resai, 0o4));

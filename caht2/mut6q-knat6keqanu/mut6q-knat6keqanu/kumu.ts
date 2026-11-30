@@ -1,7 +1,7 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ſɭw ŋᷠw 📃 ⧽≻
 
 import { catsaraHatsiqCsaRa, catsaraSukf2qitanTsiqCsaRa, catsaraTsiqSakataCsaRa,
-  catsaraAkvanVem2CsaRa, s2tasTsasaS23ohk2saiCsaRa, kx2K2feTsasa, hatsiq, sukf2qitaTsiq,
+  catsaraAkvanVem2CsaRa, s2tasTsasaS2tlohk2saiCsaRa, kx2K2feTsasa, hatsiq, sukf2qitaTsiq,
   tsasaVem2Vem2 } from "./1asa.js";
 import type { LasTsiq } from "./1asa.js";
 import { kf2Ca1araCsaRa, catsaraSukf2qitanCa1araCsaRa, tlak2Ca1araCatsara,
@@ -57,7 +57,7 @@ export function vasataS2k61o(KuMuS2k61o: KuMuN2k): void {
   catsaraHatsiqCsaRa(KuMuS2k61o.hatsiq ? KuMuS2k61o.hatsiq.map(Ca1ara => ( { ...Ca1ara } )) : []);
   catsaraSukf2qitanTsiqCsaRa(KuMuS2k61o.tsiqSukf2qo ?? -0o1);
   catsaraTsiqSakataCsaRa(-0o1);
-  s2tasTsasaS23ohk2saiCsaRa();
+  s2tasTsasaS2tlohk2saiCsaRa();
   kf2Ca1araCsaRa(KuMuS2k61o.ca1ara ? KuMuS2k61o.ca1ara.slice() : []);
   catsaraSukf2qitanCa1araCsaRa(KuMuS2k61o.ca1araSukf2qo ?? -0o1);
   if ( KuMuS2k61o.hakaxte && KuMuS2k61o.hakaxte.length ) catsaraKaxteCsaRa(KuMuS2k61o.hakaxte);

@@ -40,11 +40,11 @@ const K6h6Qakaj2 = k6h6Modul.K6h6Qakaj2 ?? k6h6Modul.SKULPTAHAQAKAJ2;
 
 import { kf2KuhalPukek, kf2Cah6k6Pukek, kf2T6g6Pukek } from "../../skek2/p6kpu/pukek.js";
 import { JeL6, JeP2s, CalK2 } from "./mut6q-knat6keqanu/havecax2l.js";
-import { catsaraTsaneCsaRa, pentriAntauKozunu, pentri } from "./mut6q-knat6keqanu/1ane.js";
+import { catsaraTsaneCsaRa, pentriAntauKozunu, kx2weh2 } from "./mut6q-knat6keqanu/1ane.js";
 
 import { catsaraTsasa, catsaraHatsiqCsaRa, catsaraSukf2qitanTsiqCsaRa, catsaraLasVem2,
   catsaraAkvanVem2CsaRa, catsaraTsasaSaktaCsaRa, hatsiq, sukf2qitaTsiq, tsiqSakata, tsasaTseuni,
-  tsasaS23ohk2sai, tsasaSakta, tsasaVem2Vem2, tsasaKavoInterp, mut6qL6da, tsekeTsasa, tsasaVem2ECsaRa,
+  tsasaS2tlohk2sai, tsasaSakta, tsasaVem2Vem2, tsasaKavoInterp, mut6qL6da, tsekeTsasa, tsasaVem2ECsaRa,
   tsasaVem2Tsiike, kx2K2feTsasa, tsasaKoBeKx2, tsiqJeN2k, neq2qTsiqCsaRa, neKaL2TsiqCsaRa,
   kf2FontanSakCsaRa, vasataFontanXekuxaCsaRa, kakFontanSakCsaRa, vasakaLasDeSukf2qita,
   kx2HatsiqCsaRaKfePentrita } from "./mut6q-knat6keqanu/1asa.js";
@@ -195,7 +195,7 @@ function buklo(){
 
   vaXaFeKlavare();
 
-  if ( tsasaS23ohk2sai && !tsasaSakta ) kx2K2feTsasa();
+  if ( tsasaS2tlohk2sai && !tsasaSakta ) kx2K2feTsasa();
 
   sakVid();
   if ( BezonoK2fVid ) { k2fVidoCsaRa(); BezonoK2fVid = false; }
@@ -527,7 +527,7 @@ ilHacax2l.forEach(SkeK2B => {
     tlak2Haku1o();
     tlak2Kursoro();
     tlak23DnIloCsaRa();
-    pentri(0o0, 0o0, CalK2 - 0o1, CalK2 - 0o1);
+    kx2weh2(0o0, 0o0, CalK2 - 0o1, CalK2 - 0o1);
     BezonoK2fVid = true;
     if ( triaDimensia && mut6qMesh ) tlak23DCakamahaCsaRa({ BaHaSkeK2X0: 0o0, BaHaSkeK2X1: KubK2 - 0o1, BaHaSkeK2Z0: 0o0, BaHaSkeK2Z1: KubK2 - 0o1 });
   });
@@ -658,7 +658,7 @@ vaXaFeIlo.addEventListener("click", () => {
   tlak2Haku1o();
   tlak2Kursoro();
   tlak23DnIloCsaRa();
-  pentri(0o0, 0o0, CalK2 - 0o1, CalK2 - 0o1);
+  kx2weh2(0o0, 0o0, CalK2 - 0o1, CalK2 - 0o1);
   BezonoK2fVid = true;
   if ( triaDimensia && mut6qMesh ) tlak23DCakamahaCsaRa({ BaHaSkeK2X0: 0o0, BaHaSkeK2X1: KubK2 - 0o1, BaHaSkeK2Z0: 0o0, BaHaSkeK2Z1: KubK2 - 0o1 });
 });
@@ -673,7 +673,7 @@ hakfe<HTMLButtonElement>("#KozuCaKe button").forEach(SkeK2B => {
     tlak2Kursoro();
     tlak23DnIloCsaRa();
 
-    pentri(0o0, 0o0, CalK2 - 0o1, CalK2 - 0o1);
+    kx2weh2(0o0, 0o0, CalK2 - 0o1, CalK2 - 0o1);
     BezonoK2fVid = true;
     if ( triaDimensia && mut6qMesh ) tlak23DCakamahaCsaRa({ BaHaSkeK2X0: 0o0, BaHaSkeK2X1: KubK2 - 0o1, BaHaSkeK2Z0: 0o0, BaHaSkeK2Z1: KubK2 - 0o1 });
   });
@@ -684,7 +684,7 @@ hakfe<HTMLButtonElement>("#BiomaCaKe button").forEach(SkeK2B => {
     catsaraBs2CsaRa(parseInt(SkeK2B.dataset.bs2 ?? "0", 0o12));
     hakfe<HTMLButtonElement>("#BiomaCaKe button").forEach(N2kX => N2kX.setAttribute("aria-pressed", String(N2kX === SkeK2B)));
 
-    pentri(0o0, 0o0, CalK2 - 0o1, CalK2 - 0o1);
+    kx2weh2(0o0, 0o0, CalK2 - 0o1, CalK2 - 0o1);
     BezonoK2fVid = true;
     if ( triaDimensia && mut6qMesh ) tlak23DCakamahaCsaRa({ BaHaSkeK2X0: 0o0, BaHaSkeK2X1: KubK2 - 0o1, BaHaSkeK2Z0: 0o0, BaHaSkeK2Z1: KubK2 - 0o1 });
   });
@@ -695,7 +695,7 @@ hakfe<HTMLButtonElement>("#PagaCaKe button[data-sa]").forEach(SkeK2B => {
     catsaraPagaCsaRa(parseInt(SkeK2B.dataset.sa ?? "0", 0o12));
     hakfe<HTMLButtonElement>("#PagaCaKe button[data-sa]").forEach(N2kX => N2kX.setAttribute("aria-pressed", String(N2kX === SkeK2B)));
 
-    pentri(0o0, 0o0, CalK2 - 0o1, CalK2 - 0o1);
+    kx2weh2(0o0, 0o0, CalK2 - 0o1, CalK2 - 0o1);
     BezonoK2fVid = true;
     if ( triaDimensia && mut6qMesh ) tlak23DCakamahaCsaRa({ BaHaSkeK2X0: 0o0, BaHaSkeK2X1: KubK2 - 0o1, BaHaSkeK2Z0: 0o0, BaHaSkeK2Z1: KubK2 - 0o1 });
   });

@@ -70,14 +70,14 @@ export function kf2N2tanun( hasukf2qani: N2tanuHasukf2qani ): N2tanu {
   }
   pukobestaf12nanu.addEventListener("click", () => {
     k2reiPukobestafVem2(pukobestafVem2 > 0o4/0o10 ? 0o0 : 0o1);
-    ve3aqKu1o("krepusko", pukobestafVem2);
+    ve3aqKu1o("pukobestaf", pukobestafVem2);
     pukxeiNaviganN2tanu();
   });
   duskRegilo.addEventListener("input", () => {
     k2reiPukobestafVem2(parseFloat(duskRegilo.value) || 0o0);
-    ve3aqKu1o("krepusko", pukobestafVem2);
+    ve3aqKu1o("pukobestaf", pukobestafVem2);
   });
-  const vetlaqitaPukobestaf = vefalKu1o("krepusko", -0o1);
+  const vetlaqitaPukobestaf = vefalKu1o("pukobestaf", -0o1);
   k2reiPukobestafVem2(
     vetlaqitaPukobestaf >= 0o0 && vetlaqitaPukobestaf <= 0o1
       ? vetlaqitaPukobestaf

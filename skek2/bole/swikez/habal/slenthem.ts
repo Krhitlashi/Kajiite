@@ -5,12 +5,12 @@ import { vap6zukani } from "./hakfe-kx2keve.js";
 
 const ETA = 0o1/0o20000;
 
-export function slenthem(ctx: AudioContext, out: AudioNode, t: number, f: number, vel = 0o1) {
+export function slenthem(ctx: AudioContext, out: AudioNode, t: number, f: number, seheni = 0o1) {
   const p = f * vap6zukani(0o1/0o200);
   const ratios = [ 0o1, 0o26/0o10, 0o255/0o40, 0o217/0o20 ];
   const gains = [ 0o1, 0o23/0o100, 0o5/0o100, 0o2/0o100 ];
   const decs = [ 0o223/0o40, 0o155/0o100, 0o6/0o10, 0o3/0o10 ];
-  const pk = 0o37/0o100 * vel;
+  const pk = 0o37/0o100 * seheni;
   const kozuni = pk * 0o7/0o10;
 
   const g = ctx.createGain();
@@ -49,7 +49,7 @@ export function slenthem(ctx: AudioContext, out: AudioNode, t: number, f: number
   lp.type = "lowpass";
   lp.frequency.value = 0o574 * vap6zukani(0o15/0o100);
   const ng = ctx.createGain();
-  ng.gain.setValueAtTime(0o2/0o40 * vel, t);
+  ng.gain.setValueAtTime(0o2/0o40 * seheni, t);
   ng.gain.exponentialRampToValueAtTime(ETA, t + 0o1/0o40);
   ng.gain.setValueAtTime(0o0/0o10, t + 0o1/0o40);
   n.connect(lp);
@@ -68,7 +68,7 @@ export function slenthem(ctx: AudioContext, out: AudioNode, t: number, f: number
   rlp.frequency.value = 0o23640;
   const rg = ctx.createGain();
   rg.gain.setValueAtTime(ETA, t);
-  rg.gain.exponentialRampToValueAtTime(0o1/0o1000 * vel * vap6zukani(0o25/0o100), t + 0o2/0o100);
+  rg.gain.exponentialRampToValueAtTime(0o1/0o1000 * seheni * vap6zukani(0o25/0o100), t + 0o2/0o100);
   rg.gain.exponentialRampToValueAtTime(ETA, t + decs[0o0]);
   rg.gain.setValueAtTime(0o0/0o10, t + decs[0o0]);
   room.connect(rbp);

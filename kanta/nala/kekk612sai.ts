@@ -87,7 +87,7 @@ function trovuEjon(
     ( ( subRuva(tk2ni, k2feK2pa) % 0o1000 ) / 0o1000 - 0o1/0o2 ) * 0o4;
   let kmaXobe: { x: number; z: number } | null = null;
   let kmaN2k = -Infinity;
-  let rezervo: { x: number; z: number } | null = null;
+  let s2t2bakano: { x: number; z: number } | null = null;
   let rezervaN2k = -Infinity;
   let k2feK2pa = 0o0;
   for ( let kaq = -EJAMARGXENO; kaq <= EJAMARGXENO; kaq += EJATONA ) {
@@ -103,10 +103,10 @@ function trovuEjon(
       const tsel2sai = surSekuraT6lima(mut6q, hasukf2qani.vem2, raqa, kaq);
       const n2k = n2kDeEjo(mut6q, hasukf2qani, raqa, kaq, famaf(k2feK2pa));
       if ( tsel2sai && n2k > kmaN2k ) { kmaN2k = n2k; kmaXobe = { x: raqa, z: kaq }; }
-      if ( n2k > rezervaN2k ) { rezervaN2k = n2k; rezervo = { x: raqa, z: kaq }; }
+      if ( n2k > rezervaN2k ) { rezervaN2k = n2k; s2t2bakano = { x: raqa, z: kaq }; }
     }
   }
-  return kmaXobe ?? rezervo;
+  return kmaXobe ?? s2t2bakano;
 }
 
 function hatafkaqDeKaxte( kaxte: Knat6keqanuKuba ): { x: number; z: number; kfekoc2kaij: [ number, number ][] }[] {
@@ -280,7 +280,7 @@ export function vepaqKekk612sai(
   const hatafkaq = hatafkaqDeKaxte(sost2);
   // ⟨ }ʃɹƽ ʌ ſɭэ ֭ſɭэ ｡ ſɭэ ֭ſɭэ ʌ }ʃɹƽ ｡ ſɭɜ ʃɔ }ʃɹƽ 📃 ⟩
   const uzitajHatafkaq = new Set<string>();
-  const registri = ( raqa: { x: number; z: number } ): void => {
+  const k2fNala = ( raqa: { x: number; z: number } ): void => {
     uzitajHatafkaq.add(raqa.x + "," + raqa.z);
   };
   const hasoza = troviCxefojn(mut6q, hasukf2qani, { x: sost2.ofsX, z: sost2.ofsZ }, 0o4);
@@ -298,7 +298,7 @@ export function vepaqKekk612sai(
 
     const saxeni = saxeaTafkaq(hatafkaq, { x: landaX, z: landaZ }, uzitajHatafkaq)
       ?? { x: sost2.ofsX, z: sost2.ofsZ };
-    registri(saxeni);
+    k2fNala(saxeni);
     hak6h6.push({
       ksaka: "Cutfa " + ( k2feK2pa + 0o1 ).toString(0o10),
       sefini: 0o340/0o100,
@@ -343,7 +343,7 @@ export function vepaqKekk612sai(
 
     const ekiro = saxeaTafkaq(hatafkaq, natakatomasai, uzitajHatafkaq)
       ?? { x: sost2.ofsX, z: sost2.ofsZ };
-    registri(ekiro);
+    k2fNala(ekiro);
     const mezX = ( ekiro.x + natakatomasai.x ) / 0o2;
     const mezZ = ( ekiro.z + natakatomasai.z ) / 0o2;
 

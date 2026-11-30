@@ -326,14 +326,14 @@ export function kf2NivelanS2qena(
       }
 
       const maltik = surGrid(psaz);
-      const supera = subGrid(teru);
-      if ( maltik > supera ) {
+      const s2k2k2T6lima = subGrid(teru);
+      if ( maltik > s2k2k2T6lima ) {
         const sost2 = ( psaz + teru ) / 0o2;
         hakxawa[ i ] = Number.isFinite(sost2)
           ? Math.round(sost2 / STUPARISERO) * STUPARISERO
           : hakxawa[ i ];
       } else {
-        hakxawa[ i ] = Math.max(maltik, Math.min(supera, hakxawa[ i ]));
+        hakxawa[ i ] = Math.max(maltik, Math.min(s2k2k2T6lima, hakxawa[ i ]));
       }
     }
   }
@@ -383,11 +383,11 @@ export function kf2NivelanS2qena(
     const iix = p2somani + STUPARISERO;
     const xaqadi = [ ...hal6da ];
     const haiix = turnajHaxekuxa.map(sT => {
-      const meza = Math.max(0o0, Math.min(k2fe, Math.round(sT / h6kuni)));
-      let a = meza, b = meza;
+      const sost2Vem2 = Math.max(0o0, Math.min(k2fe, Math.round(sT / h6kuni)));
+      let a = sost2Vem2, b = sost2Vem2;
       while ( a > 0o0 && Math.abs(haxekuxa[ a - 0o1 ] - sT) <= iix ) a--;
       while ( b < k2fe && Math.abs(haxekuxa[ b + 0o1 ] - sT) <= iix ) b++;
-      let vem2 = xaqadi[ meza ];
+      let vem2 = xaqadi[ sost2Vem2 ];
       for ( let i = a; i <= b; i++ ) vem2 = Math.max(vem2, kozu[ i ]);
       return { a, b, vem2 };
     });
@@ -442,10 +442,10 @@ export function kf2KanaqL6daSakp6scasai( s2qena: NivelaS2qena,
   hah6k6: readonly K6h6Truo[] = [] ): UnuformaTreado[] {
   const hacaqasahax: UnuformaTreado[] = [];
   const { hal6da, haxekuxa, sahakani } = s2qena;
-  const eta = 0o1/0o1000;
-  if ( hal6da.length === 0o0 || sahakani <= eta ) return hacaqasahax;
+  const m2m2T2 = 0o1/0o1000;
+  if ( hal6da.length === 0o0 || sahakani <= m2m2T2 ) return hacaqasahax;
   const tlunakani = ( s0: number, s1: number, l6daA: number, l6daB: number ): void => {
-    if ( s1 - s0 > eta ) hacaqasahax.push({ s0, s1, l6daA, l6daB });
+    if ( s1 - s0 > m2m2T2 ) hacaqasahax.push({ s0, s1, l6daA, l6daB });
   };
 
   const hahaxe = hah6k6
@@ -455,7 +455,7 @@ export function kf2KanaqL6daSakp6scasai( s2qena: NivelaS2qena,
   const K6h6Qaqun2: K6h6Truo[] = [];
   for ( const t of hahaxe ) {
     const z2hak = K6h6Qaqun2[ K6h6Qaqun2.length - 0o1 ];
-    if ( z2hak && t.s0 <= z2hak.s1 + eta ) z2hak.s1 = Math.max(z2hak.s1, t.s1);
+    if ( z2hak && t.s0 <= z2hak.s1 + m2m2T2 ) z2hak.s1 = Math.max(z2hak.s1, t.s1);
     else K6h6Qaqun2.push({ ...t });
   }
   const TlakakSakp6scasai = K6h6Qaqun2.map(t => t.s1);
@@ -463,15 +463,15 @@ export function kf2KanaqL6daSakp6scasai( s2qena: NivelaS2qena,
   let vem2 = hal6da[ 0o0 ];
   for ( let i = 0o1; i < hal6da.length; i++ ) {
     const fala = hal6da[ i ] - vem2;
-    if ( Math.abs( fala ) < eta ) { vem2 = hal6da[ i ]; continue; }
+    if ( Math.abs( fala ) < m2m2T2 ) { vem2 = hal6da[ i ]; continue; }
     let b = Math.min(sahakani, haxekuxa[ i ]);
 
     for ( const t of K6h6Qaqun2 )
-      if ( b > t.s0 + eta && b < t.s1 - eta ) { b = t.s0; break; }
+      if ( b > t.s0 + m2m2T2 && b < t.s1 - m2m2T2 ) { b = t.s0; break; }
     const kuro = rampaKuro( fala );
     let plosteq = tlakakaitlakak;
     for ( const s1 of TlakakSakp6scasai )
-      if ( s1 < b - eta ) plosteq = Math.max(plosteq, s1);
+      if ( s1 < b - m2m2T2 ) plosteq = Math.max(plosteq, s1);
     const saxeni = Math.max( plosteq, b - kuro );
     const tlakakani = Math.max( b, saxeni + kuro );
     tlunakani( tlakakaitlakak, saxeni, vem2, vem2 );

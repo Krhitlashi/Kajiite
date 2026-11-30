@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { kozonuL6da } from "../../../kanta/nala/mut6q-soza.js";
 import { JeP2s, CalK2 } from "./havecax2l.js";
-import { pentri } from "./1ane.js";
+import { kx2weh2 } from "./1ane.js";
 import { tsasaVem2De, tsekeTsasaSoza } from "./1asa.js";
 import { triaDimensia, mut6qMesh, ca1araGrupo3D, YTROIGO,
   tlak23DCakamahaCsaRa, tlak23DnIloCsaRa } from "./vido3d.js";
@@ -47,7 +47,7 @@ const Ca1araHunaqCsaRa: Record<string, { ksaka: string; weh2: string }> = {
   temek:      { ksaka: "ſᶘɹ ſɭᴜ ɭʃɜ 🕊️",   weh2: "#e8e8e8" },
   npco:         { ksaka: "NPC 🧍",        weh2: "#e0b070" },
   qaman2:     { ksaka: "ſɭᴜ ſɭ,ɔ ŋᷠɹ ɽ͑ʃ'ꞇɔ˞ 🛕",   weh2: "#184038" },
-  turo:         { ksaka: "ſɭᴜ ᶅſw ſɭɹ 🏢",       weh2: "#205040" },
+  kawuk2:         { ksaka: "ſɭᴜ ᶅſw ſɭɹ 🏢",       weh2: "#205040" },
   kap2:         { ksaka: "ſɭᴜ ſןɹ 🏠",       weh2: "#184838" },
   geqqa:     { ksaka: "ſɭᴜ ɭʃɜ ʌ ſɭᴜ ɭʃɜ 🍽️",   weh2: "#584028" },
   kasafeo:      { ksaka: "ſᶘᴜ j͑ʃᴜ ʌ j͑ʃɹ ɭʃɜ 🏛️",   weh2: "#d8c898" },
@@ -255,7 +255,7 @@ export function fu36Ca1araSak(): void {
   s2tasDesegnoCsaRa();
 }
 
-const Ca1araKonstruCsaRa: Record<string, number> = { qaman2: 0o1, turo: 0o1, kap2: 0o1, geqqa: 0o1, kasafeo: 0o1, ka5asexaz: 0o1 };
+const Ca1araKonstruCsaRa: Record<string, number> = { qaman2: 0o1, kawuk2: 0o1, kap2: 0o1, geqqa: 0o1, kasafeo: 0o1, ka5asexaz: 0o1 };
 
 interface VepaqHasukf2qani {
   l6da?: ( N2kX: number, N2kZ: number ) => number;
@@ -301,13 +301,13 @@ function vepaqCa1ara(hate2: THREE.Object3D, Ca1ara: Neq2qObjekto, hasukf2qani: V
     vepaqKrasesxagxon(temp, Ca1ara.x, vaknesmiL6da, Ca1ara.z, ORAPUKEK, ENIRAPUKEK);
   } else if ( Ca1araKonstruCsaRa[Ca1ara.pudal] ) {
     const hunaq = Ca1ara.pudal === "ka5asexaz" ? "ka5asexazxipo" : Ca1ara.pudal;
-    const havem2 = hunaq === "ka5asexazxipo" ? TIPAJNIVELOJ.ka5asexazxipo : hunaq === "qaman2" ? 0o7 : hunaq === "turo" ? 0o10 : 0o4;
+    const havem2 = hunaq === "ka5asexazxipo" ? TIPAJNIVELOJ.ka5asexazxipo : hunaq === "qaman2" ? 0o7 : hunaq === "kawuk2" ? 0o10 : 0o4;
     const Hunaq = {
       x: Ca1ara.x, z: Ca1ara.z, type: hunaq, name: "zace",
       havem2, w: 0o10 * KuMuS2k61o, d: 0o10 * KuMuS2k61o,
-      b6k61oL6da: hunaq === "ka5asexazxipo" ? 0o155/0o40 : hunaq === "turo" ? 0o30/0o10 : hunaq === "kasafeo" ? 0o155/0o40 : 0o315/0o100,
+      b6k61oL6da: hunaq === "ka5asexazxipo" ? 0o155/0o40 : hunaq === "kawuk2" ? 0o30/0o10 : hunaq === "kasafeo" ? 0o155/0o40 : 0o315/0o100,
       rot: Ca1ara.s2sabo ?? 0o0, diamond: true, h0: L6DaH(Ca1ara.x, Ca1ara.z),
-      sube: hunaq === "ka5asexazxipo" ? 0o0 : havem2, b6k61oL6daSub: 0o123/0o40,
+      psaz: hunaq === "ka5asexazxipo" ? 0o0 : havem2, b6k61oL6daSub: 0o123/0o40,
     };
     vepaqPaq(Hunaq, temp, [], L6DaH);
   } else if ( Ca1ara.pudal === "hxeuxfo" || Ca1ara.pudal === "hxeuxfoPa12" ) {
@@ -504,7 +504,7 @@ export function tsiinanusabosaiHatca1ara(AktivaCsaRa: boolean): void {
   tlak23DnIloCsaRa();
   if ( !AktivaCsaRa ) { tlak2Haqan2k(null, null); sukf2qitaCa1ara = -0o1; tlak2Ca1araCatsara(); }
   vefalCa1araCsaRaHap2d2();
-  pentri(0o0, 0o0, CalK2 - 0o1, CalK2 - 0o1);
+  kx2weh2(0o0, 0o0, CalK2 - 0o1, CalK2 - 0o1);
   s2tasDesegnoCsaRa();
   if ( triaDimensia && mut6qMesh ) tlak23DCakamahaCsaRa({ BaHaSkeK2X0: 0o0, BaHaSkeK2X1: KubK2 - 0o1, BaHaSkeK2Z0: 0o0, BaHaSkeK2Z1: KubK2 - 0o1 });
 }

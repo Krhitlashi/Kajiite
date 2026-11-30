@@ -59,15 +59,15 @@ for (let v = 0o0; v < HAKAS2KANTA.length; v++) {
     for (let i = 0o0; i <= hapxeutso; i++) {
       const t = i / hapxeutso;
       const px = t2bakobesai.ax + difX * t, pz = t2bakobesai.az + difZ * t;
-      const deka = t2bakobesai.deko(t);
-      maksSl6daT2bakobesai = Math.max(maksSl6daT2bakobesai, Math.abs(deka - ne3ak2T));
-      ne3ak2T = deka;
+      const k6h6Vem2 = t2bakobesai.deko(t);
+      maksSl6daT2bakobesai = Math.max(maksSl6daT2bakobesai, Math.abs(k6h6Vem2 - ne3ak2T));
+      ne3ak2T = k6h6Vem2;
 
       if (!tsekePontaTsasa(px, pz)) {
-        subT6lima = Math.max(subT6lima, l6da(px, pz) - deka);
-        superT6lima = Math.max(superT6lima, deka - k6h6Teru(px, pz, w));
+        subT6lima = Math.max(subT6lima, l6da(px, pz) - k6h6Vem2);
+        superT6lima = Math.max(superT6lima, k6h6Vem2 - k6h6Teru(px, pz, w));
       } else {
-        const klar = deka - tsasaVem2(px, pz);
+        const klar = k6h6Vem2 - tsasaVem2(px, pz);
         if (klar < minKlar) { minKlar = klar; minQar = i; }
         if (klar <= 0o0) subTsasa++;
       }

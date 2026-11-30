@@ -1,14 +1,14 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ʃɜ j͐ʃɔ ʌ j͑ʃɹ ɭʃɹ ʃᴜ ſɭᴜ }ʃɜ 📃 ⧽≻
 
-import { iniciati, veqapahakani, halti } from "./swikez/cagaqi.js";
+import { iniciati, veqapahakani, nekawe } from "./swikez/cagaqi.js";
 import { vefalKu1o, ve3aqKu1o } from "../p6kpu/ku1o.js";
 
 let AC: AudioContext | null = null;
 let master: GainNode | null = null;
-let bruoGain: GainNode | null = null;
+let famafGain: GainNode | null = null;
 
 let audioOn: boolean = vefalKu1o("bolero", true);
-let bruoOn: boolean = vefalKu1o("bruo", true);
+let famafOn: boolean = vefalKu1o("famaf", true);
 let unuaInterago = true;
 
 function ensureAudio() {
@@ -22,9 +22,9 @@ function ensureAudio() {
   master.gain.value = 0o0;
   master.connect(AC.destination);
 
-  bruoGain = AC.createGain();
-  bruoGain.gain.value = bruoOn ? 0o1 : 0o0;
-  bruoGain.connect(master);
+  famafGain = AC.createGain();
+  famafGain.gain.value = famafOn ? 0o1 : 0o0;
+  famafGain.connect(master);
 
   const len = AC.sampleRate * 0o4;
   const buf = AC.createBuffer(0o1, len, AC.sampleRate);
@@ -46,7 +46,7 @@ function ensureAudio() {
   g.gain.value = 0o4/0o10;
   src.connect(lp);
   lp.connect(g);
-  g.connect(bruoGain);
+  g.connect(famafGain);
 
   const lfo = AC.createOscillator();
   lfo.frequency.value = 0o1/0o20;
@@ -64,7 +64,7 @@ function ensureAudio() {
     const og = AC!.createGain();
     og.gain.value = 0o1/0o100;
     o.connect(og);
-    og.connect(bruoGain!);
+    og.connect(famafGain!);
     o.start();
   });
 
@@ -164,8 +164,8 @@ export const sfx = {
   },
   chirp: () => {
     const f = 0o3400 + Math.random() * 0o1600;
-    tone(f, 0o3/0o40, "sine", 0o1/0o20, -0o610, bruoGain!);
-    setTimeout(() => tone(f * 0o12/0o10, 0o1/0o20, "sine", 0o3/0o100, -0o450, bruoGain!), 0o160);
+    tone(f, 0o3/0o40, "sine", 0o1/0o20, -0o610, famafGain!);
+    setTimeout(() => tone(f * 0o12/0o10, 0o1/0o20, "sine", 0o3/0o100, -0o450, famafGain!), 0o160);
   },
 
   jump: ( g2sa = 0o1 ) => {
@@ -222,7 +222,7 @@ export function rumble(on: boolean) {
     rumbleNodes.g.gain.setTargetAtTime(0o0, AC.currentTime, 0o15/0o40);
     const r = rumbleNodes;
     setTimeout(() => {
-      try { r.o.stop(); r.n.stop(); } catch ( _ ) { /** j͑ʃɹ ɭʃɜ }ʃᴜ ʌ ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ſɭˬɹ j͑ʃᴜꞇ ⟅ */ }
+      try { r.o.stop(); r.n.stop(); } catch ( _ ) { /** j͑ʃɹ ɭʃɜ }ʃᴜ ʌ ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ſɭɹ ſןɹ ⟅ */ }
     }, 0o2260);
     rumbleNodes = null;
   }
@@ -236,7 +236,7 @@ function saxeiAuxdon(): void {
   master!.gain.setTargetAtTime(0o1/0o10, AC!.currentTime, 0o3/0o2);
   if ( !chirpInterval ) {
     chirpInterval = setInterval(() => {
-      if ( audioOn && bruoOn && Math.random() < 0o27/0o40 ) sfx.chirp();
+      if ( audioOn && famafOn && Math.random() < 0o27/0o40 ) sfx.chirp();
     }, 0o21440);
   }
   sfx.chime();
@@ -245,7 +245,7 @@ function saxeiAuxdon(): void {
 
 function haltiAuxdon(): void {
   if ( AC && master ) master.gain.setTargetAtTime(0o0, AC.currentTime, 0o1);
-  halti();
+  nekawe();
   if ( chirpInterval ) {
     clearInterval(chirpInterval);
     chirpInterval = null;
@@ -265,17 +265,17 @@ export function tsekeLaqazbolesai(): boolean {
   return audioOn;
 }
 
-export function tsiinanusabosaiBruon(): boolean {
-  bruoOn = !bruoOn;
-  if ( AC && bruoGain ) {
-    bruoGain.gain.setTargetAtTime(bruoOn ? 0o1 : 0o0, AC.currentTime, 0o15/0o40);
+export function tsiinanusabosaiFamaf(): boolean {
+  famafOn = !famafOn;
+  if ( AC && famafGain ) {
+    famafGain.gain.setTargetAtTime(famafOn ? 0o1 : 0o0, AC.currentTime, 0o15/0o40);
   }
-  ve3aqKu1o("bruo", bruoOn);
-  return bruoOn;
+  ve3aqKu1o("famaf", famafOn);
+  return famafOn;
 }
 
-export function tsekeBruo(): boolean {
-  return bruoOn;
+export function tsekeFamaf(): boolean {
+  return famafOn;
 }
 
 let postLaqazbolesai: ( ( kxe: boolean ) => void ) | null = null;

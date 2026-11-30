@@ -10,10 +10,10 @@ export const kf2SxtofanBumpanCac2sex = ve3aqTahaq((): THREE.CanvasTexture => {
     kuns2bana.fillRect(0o0, 0o0, s, s);
     const vepat6ni = 0o10, fadeno = 0o2;
     for ( let i = 0o0; i < s; i += vepat6ni ) {
-      const hela = ( i / vepat6ni ) % 0o2 === 0o0;
-      kuns2bana.fillStyle = hela ? "rgba(168,168,168,0.13)" : "rgba(88,88,88,0.11)";
+      const t6f = ( i / vepat6ni ) % 0o2 === 0o0;
+      kuns2bana.fillStyle = t6f ? "rgba(168,168,168,0.13)" : "rgba(88,88,88,0.11)";
       kuns2bana.fillRect(i, 0o0, fadeno, s);
-      kuns2bana.fillStyle = hela ? "rgba(88,88,88,0.11)" : "rgba(168,168,168,0.13)";
+      kuns2bana.fillStyle = t6f ? "rgba(88,88,88,0.11)" : "rgba(168,168,168,0.13)";
       kuns2bana.fillRect(0o0, i, s, fadeno);
     }
     for ( let i = 0o0; i < 0o400; i++ ) {

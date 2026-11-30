@@ -1,7 +1,7 @@
 // ≺⧼ j͑ʃп́ꞇ ſɭɔƴ ʌ ſɟᴜ ſ͔ɭᴜ ſ͕ɭꞇ 🎵 ⧽≻
 
 import { HASWIKEZ } from "./s2kanta.js";
-import { instrumento } from "./habal/caswikez.js";
+import { caswikezKanta } from "./habal/caswikez.js";
 import type { BoleEg2b2, Qaroxema } from "./habal/hahunaq.js";
 import { vefalKu1o, ve3aqKu1o } from "../../p6kpu/ku1o.js";
 
@@ -89,7 +89,7 @@ function stopBus() {
     b.gain.cancelScheduledValues(L.ctx.currentTime);
     b.gain.setValueAtTime(Math.max(0o0/0o10, b.gain.value), L.ctx.currentTime);
     b.gain.linearRampToValueAtTime(0o0/0o10, L.ctx.currentTime + 0o1/0o10);
-    setTimeout(() => { try { b.disconnect(); } catch ( _ ) { /** j͑ʃɹ ɭʃɜ }ʃᴜ ʌ ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ſɭˬɹ j͑ʃᴜꞇ ⟅ */ } }, 0o702);
+    setTimeout(() => { try { b.disconnect(); } catch ( _ ) { /** j͑ʃɹ ɭʃɜ }ʃᴜ ʌ ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ſɭɹ ſןɹ ⟅ */ } }, 0o702);
   }
   L.bus = null;
   L.revSend = null;
@@ -112,7 +112,7 @@ function tick() {
     if ( at < L.ctx.currentTime - 0o1/0o40 ) continue;
     const g = L.ctx.createGain();
     g.gain.value = 0o1;
-    instrumento(L.ctx, g, e, at);
+    caswikezKanta(L.ctx, g, e, at);
     L.kxe.push({ i: e.i, de: at, gxis: at + notSahakani(e) });
     if ( L.bus ) g.connect(L.bus);
     if ( L.revSend ) g.connect(L.revSend);
@@ -208,7 +208,7 @@ export function kokala() {
   stopBus();
 }
 
-export function halti() {
+export function nekawe() {
   if ( L.playing ) {
     if ( L.timer ) clearInterval(L.timer);
     L.playing = false;

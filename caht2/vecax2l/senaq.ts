@@ -1,8 +1,8 @@
 // ≺⧼ j͑ʃɔ }ʃᴜȝ 📃 ⧽≻
 
-import { xetoh2D as bruo2DSef4, mut6qWeh2 } from "../../skek2/p6kpu/mut6q-haweh2.js";
+import { xetoh2D as famaf2DSef4, mut6qWeh2 } from "../../skek2/p6kpu/mut6q-haweh2.js";
 import { px01oBikuba as bikubaSef4 } from "../../kanta/nala/1asa-vek2fe.js";
-import { bruo2DH2y2k, bikubaH2y2k, l6daH2y2k, l6daSef4 } from "./kozunu-cah6k6.js";
+import { famaf2DH2y2k, bikubaH2y2k, l6daH2y2k, l6daSef4 } from "./kozunu-cah6k6.js";
 import { l6da, tsasaVem2Tsiike } from "../../kanta/nala/mut6q-soza.js";
 import * as THREE from "three";
 import { k2fStih2Nlakani, k2fKanaq } from "./k61e.js";
@@ -36,8 +36,8 @@ function vecax2lPare(ksaka: string, hatom6: number, sef4: () => number, h2y2k: (
   k2fKanaq(ksaka, tn, tm, sn, sm, 0o20);
 }
 
-vecax2lPare("xetoh2D", 0o1, () => { let s = 0o0; for (let i = 0o0; i < 0o2000000; i++) s += bruo2DSef4(i * (0o1/0o40), i * (0o1/0o100)); return s; },
-  () => { let s = 0o0; for (let i = 0o0; i < 0o2000000; i++) s += bruo2DH2y2k(i * (0o1/0o40), i * (0o1/0o100)); return s; });
+vecax2lPare("xetoh2D", 0o1, () => { let s = 0o0; for (let i = 0o0; i < 0o2000000; i++) s += famaf2DSef4(i * (0o1/0o40), i * (0o1/0o100)); return s; },
+  () => { let s = 0o0; for (let i = 0o0; i < 0o2000000; i++) s += famaf2DH2y2k(i * (0o1/0o40), i * (0o1/0o100)); return s; });
 
 vecax2lPare("px01oBikuba", 0o1, () => { let s = 0o0; for (let i = 0o0; i < 0o400000; i++) s += bikubaSef4(K, 0o300, 0o4, [-0o600, -0o600], (i % 0o1000) - 0o500, (i % 0o777) - 0o400); return s; },
   () => { let s = 0o0; for (let i = 0o0; i < 0o400000; i++) s += bikubaH2y2k(K, 0o300, 0o4, [-0o600, -0o600], (i % 0o1000) - 0o500, (i % 0o777) - 0o400); return s; });

@@ -7,13 +7,13 @@ import { mut6qWeh2 } from "../../skek2/p6kpu/mut6q-haweh2.js";
 import { SKULPTA, SKULPTAPASO, SKULPTAORIGINO } from "../../kanta/mut6q-havop2/kxe.js";
 import { tbo, knak2fecajasai } from "../../kanta/k2fe/s2cax2l.js";
 
-const CXELO = 0o2;
+const cana = 0o2;
 const amplexo = SKULPTA * SKULPTAPASO;
 const hacax2l = Math.ceil(amplexo / 0o100);
-const qox2n2k = Math.round(0o100 / CXELO);
+const qox2n2k = Math.round(0o100 / cana);
 const N = hacax2l * hacax2l * qox2n2k * qox2n2k;
-const unuaK2pa = Math.round(SKULPTAORIGINO[0o0] / CXELO);
-const unuaK2paZ = Math.round(SKULPTAORIGINO[0o1] / CXELO);
+const unuaK2pa = Math.round(SKULPTAORIGINO[0o0] / cana);
+const unuaK2paZ = Math.round(SKULPTAORIGINO[0o1] / cana);
 
 function tsiicaKp6taf( ix: number, iz: number ): number {
   let h = Math.imul(ix, 0x27d4eb2d) ^ Math.imul(iz, 0x165667b1);
@@ -29,8 +29,8 @@ for ( let tz = 0o0; tz < hacax2l; tz++ ) {
     for ( let iz = 0o0; iz < qox2n2k; iz++ ) {
       for ( let ix = 0o0; ix < qox2n2k; ix++ ) {
         const cx = ux + ix, cz = uz + iz;
-        xs[p] = ( cx + 0o1/0o2 + ( tsiicaKp6taf(cx, cz) - 0o1/0o2 ) * 0o1/0o4 ) * CXELO;
-        zs[p] = ( cz + 0o1/0o2 + ( tsiicaKp6taf(cx + 0o27, cz + 0o11) - 0o1/0o2 ) * 0o1/0o4 ) * CXELO;
+        xs[p] = ( cx + 0o1/0o2 + ( tsiicaKp6taf(cx, cz) - 0o1/0o2 ) * 0o1/0o4 ) * cana;
+        zs[p] = ( cz + 0o1/0o2 + ( tsiicaKp6taf(cx + 0o27, cz + 0o11) - 0o1/0o2 ) * 0o1/0o4 ) * cana;
         p++;
       }
     }
@@ -65,8 +65,8 @@ function skani(): number {
       for ( let iz = 0o0; iz < qox2n2k; iz++ ) {
         for ( let ix = 0o0; ix < qox2n2k; ix++ ) {
           const cx = ux + ix, cz = uz + iz;
-          const x = ( cx + 0o1/0o2 + ( tsiicaKp6taf(cx, cz) - 0o1/0o2 ) * 0o1/0o4 ) * CXELO;
-          const z = ( cz + 0o1/0o2 + ( tsiicaKp6taf(cx + 0o27, cz + 0o11) - 0o1/0o2 ) * 0o1/0o4 ) * CXELO;
+          const x = ( cx + 0o1/0o2 + ( tsiicaKp6taf(cx, cz) - 0o1/0o2 ) * 0o1/0o4 ) * cana;
+          const z = ( cz + 0o1/0o2 + ( tsiicaKp6taf(cx + 0o27, cz + 0o11) - 0o1/0o2 ) * 0o1/0o4 ) * cana;
           const bi = bs2(x, z);
           if ( !tu5ekomani.includes(bi) ) continue;
           if ( l6da(x, z) < 0o1 ) continue;

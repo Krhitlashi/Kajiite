@@ -141,7 +141,7 @@ export function kf2Pudalſsara(
   }
 }
 
-export const HAPAQHAXE = [ "kap2", "geqqa", "kasafeo", "ka5asexazxipo", "turo", "qaman2", ];
+export const HAPAQHAXE = [ "kap2", "geqqa", "kasafeo", "ka5asexazxipo", "kawuk2", "qaman2", ];
 
 export function kf2PaqHaxeſsara( ca1ara: HTMLElement ): void {
   ca1ara.innerHTML = "";
@@ -274,7 +274,7 @@ export function kf2VulaZegeni( hasukf2qani: VulaZegeniHasukf2qani ): VulaZegeni 
     const btLabelo = skakef(bt.labelKey);
     thalaChip.textContent = btLabelo;
     thalaChip.style.background = bt.chip;
-    thalaHavop2kekai.innerHTML = `<b>${skakef("thalaHavem2")}</b> ${spec.havem2} · <b>${skakef("thalaDiamanto")}</b> ${spec.sube ? skakef("thalaJes") + " (" + spec.sube + ")" : skakef("thalaNe")}<br><b>${skakef("thalaVepaqHunaq")}</b> ${btLabelo} · <b>${skakef("thalaXekuxa")}</b> X${Math.round(spec.x)} Z${Math.round(spec.z)}`;
+    thalaHavop2kekai.innerHTML = `<b>${skakef("thalaHavem2")}</b> ${spec.havem2} · <b>${skakef("thalaDiamanto")}</b> ${spec.psaz ? skakef("thalaJes") + " (" + spec.psaz + ")" : skakef("thalaNe")}<br><b>${skakef("thalaVepaqHunaq")}</b> ${btLabelo} · <b>${skakef("thalaXekuxa")}</b> X${Math.round(spec.x)} Z${Math.round(spec.z)}`;
     thalaFlavor.textContent = skakef(bt.flavorKey);
     thalaKfe.classList.add("laqazi");
     thalaEniri.onclick = () => ku3aPaq(spec);

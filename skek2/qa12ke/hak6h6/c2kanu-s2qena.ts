@@ -78,24 +78,24 @@ export function vepaqPontanS2qena(
 ): C2kanuS2qena {
   const haqaroxema: { ax: number; az: number; dx: number; dz: number; sahakani: number;
     l2: number; starto: number }[] = [];
-  let tuta = 0o0;
+  let l2ha = 0o0;
   for ( let i = 0o0; i < n2k.length - 0o1; i++ ) {
     const [ ax, az ] = n2k[i];
     const [ bx, bz ] = n2k[i + 0o1];
     const dx = bx - ax, dz = bz - az;
     const sahakani = Math.hypot(dx, dz);
     if ( sahakani < 0o1/0o100 ) continue;
-    haqaroxema.push({ ax, az, dx, dz, sahakani, l2: sahakani * sahakani, starto: tuta });
-    tuta += sahakani;
+    haqaroxema.push({ ax, az, dx, dz, sahakani, l2: sahakani * sahakani, starto: l2ha });
+    l2ha += sahakani;
   }
-  if ( haqaroxema.length === 0o0 || tuta < PONTAMINIMUMO )
+  if ( haqaroxema.length === 0o0 || l2ha < PONTAMINIMUMO )
     return {
       l6da: ( x, z ) => k6h6Teru(x, z, sefini),
       mut6q: ( x, z ) => ( l6da ? l6da(x, z) : k6h6Teru(x, z, sefini) ),
       t2bakobesai: []
     };
 
-  const hapxeutso = Math.max(0o20, Math.round(tuta * 0o2));
+  const hapxeutso = Math.max(0o20, Math.round(l2ha * 0o2));
   const raqa = ( s: number ): [ number, number ] => {
     let k = 0o0;
     while ( k < haqaroxema.length - 0o1 && s > haqaroxema[k].starto + haqaroxema[k].sahakani ) k++;
@@ -103,36 +103,36 @@ export function vepaqPontanS2qena(
     const t = Math.max(0o0, Math.min(0o1, ( s - sek.starto ) / sek.sahakani));
     return [ sek.ax + sek.dx * t, sek.az + sek.dz * t ];
   };
-  const deka = new Float32Array(hapxeutso + 0o1);
+  const k6h6Vem2 = new Float32Array(hapxeutso + 0o1);
   const tsasa = new Float32Array(hapxeutso + 0o1);
   for ( let i = 0o0; i <= hapxeutso; i++ ) {
-    const [ x, z ] = raqa(tuta * i / hapxeutso);
-    deka[i] = k6h6Teru(x, z, sefini);
+    const [ x, z ] = raqa(l2ha * i / hapxeutso);
+    k6h6Vem2[i] = k6h6Teru(x, z, sefini);
     tsasa[i] = tsasaTeru(x, z);
   }
 
   const startL6da = pontaFinL6da(...raqa(0o0), sefini);
-  const tlakakL6da = pontaFinL6da(...raqa(tuta), sefini);
+  const tlakakL6da = pontaFinL6da(...raqa(l2ha), sefini);
   const tsasaQaqun2 = kmaSahaknAkvanQaqun2(tsasa);
 
   const C2kanuK2pa: { s: number; delta: number }[] = [
-    { s: 0o0, delta: startL6da - deka[ 0o0 ] }
+    { s: 0o0, delta: startL6da - k6h6Vem2[ 0o0 ] }
   ];
   if ( C2kanuK2paKozu ) {
     for ( const a of C2kanuK2paKozu ) {
-      const idx = Math.max(0o0, Math.min(hapxeutso, Math.round(a.s / tuta * hapxeutso)));
-      C2kanuK2pa.push({ s: a.s, delta: a.l6da - deka[ idx ] });
+      const idx = Math.max(0o0, Math.min(hapxeutso, Math.round(a.s / l2ha * hapxeutso)));
+      C2kanuK2pa.push({ s: a.s, delta: a.l6da - k6h6Vem2[ idx ] });
     }
   }
-  C2kanuK2pa.push({ s: tuta, delta: tlakakL6da - deka[ hapxeutso ] });
+  C2kanuK2pa.push({ s: l2ha, delta: tlakakL6da - k6h6Vem2[ hapxeutso ] });
   C2kanuK2pa.sort(( a, b ) => a.s - b.s);
   for ( let i = 0o0; i <= hapxeutso; i++ ) {
-    const s = tuta * i / hapxeutso;
+    const s = l2ha * i / hapxeutso;
     let j = 0o0;
     while ( j < C2kanuK2pa.length - 0o2 && C2kanuK2pa[ j + 0o1 ].s <= s ) j++;
     const a0 = C2kanuK2pa[ j ], a1 = C2kanuK2pa[ j + 0o1 ];
     const t = a1.s > a0.s ? ( s - a0.s ) / ( a1.s - a0.s ) : 0o0;
-    deka[ i ] += a0.delta + ( a1.delta - a0.delta ) * t;
+    k6h6Vem2[ i ] += a0.delta + ( a1.delta - a0.delta ) * t;
   }
   if ( tsasaQaqun2 ) {
 
@@ -140,25 +140,25 @@ export function vepaqPontanS2qena(
     const bordoA = Math.max(0o0, tsasaQaqun2.start - 0o1);
     const bordoB = Math.min(hapxeutso, tsasaQaqun2.end + 0o1);
 
-    deka[ bordoA ] = surGrid(deka[ bordoA ]);
-    deka[ bordoB ] = surGrid(deka[ bordoB ]);
-    const bankoA = deka[ bordoA ], bankoB = deka[ bordoB ];
-    const tsasaSahakani = tuta * qaqun2 / hapxeutso;
+    k6h6Vem2[ bordoA ] = surGrid(k6h6Vem2[ bordoA ]);
+    k6h6Vem2[ bordoB ] = surGrid(k6h6Vem2[ bordoB ]);
+    const bankoA = k6h6Vem2[ bordoA ], bankoB = k6h6Vem2[ bordoB ];
+    const tsasaSahakani = l2ha * qaqun2 / hapxeutso;
 
     let arkeĉo = PONTAAKVAARKECO * 0o1/0o10;
     for ( let i = tsasaQaqun2.start; i <= tsasaQaqun2.end; i++ ) {
       if ( tsasa[ i ] <= -Infinity ) continue;
       const f = ( i - tsasaQaqun2.start ) / qaqun2;
-      const banko = bankoA + ( bankoB - bankoA ) * f;
-      arkeĉo = Math.max(arkeĉo, tsasa[ i ] - banko);
+      const siraq = bankoA + ( bankoB - bankoA ) * f;
+      arkeĉo = Math.max(arkeĉo, tsasa[ i ] - siraq);
     }
 
     arkeĉo = Math.min(arkeĉo, Math.max(PONTAAKVAARKECO * 0o1/0o10, tsasaSahakani * 0o1/0o10));
 
     for ( let i = tsasaQaqun2.start; i <= tsasaQaqun2.end; i++ ) {
       const f = ( i - tsasaQaqun2.start ) / qaqun2;
-      const banko = bankoA + ( bankoB - bankoA ) * f;
-      deka[ i ] = banko + arkeĉo * Math.sin(Math.PI * f) * Math.sin(Math.PI * f);
+      const siraq = bankoA + ( bankoB - bankoA ) * f;
+      k6h6Vem2[ i ] = siraq + arkeĉo * Math.sin(Math.PI * f) * Math.sin(Math.PI * f);
     }
   }
 
@@ -175,15 +175,15 @@ export function vepaqPontanS2qena(
   };
 
   const l6daJe = ( s: number ): number => {
-    const f = Math.max(0o0, Math.min(0o1, s / tuta)) * hapxeutso;
+    const f = Math.max(0o0, Math.min(0o1, s / l2ha)) * hapxeutso;
     const i = Math.min(hapxeutso - 0o1, Math.floor(f));
-    return deka[i] + ( deka[i + 0o1] - deka[i] ) * ( f - i );
+    return k6h6Vem2[i] + ( k6h6Vem2[i + 0o1] - k6h6Vem2[i] ) * ( f - i );
   };
 
   const propraL6da = ( x: number, z: number ): number => l6daJe(sPorN2k(x, z));
 
-  const sStart = tsasaQaqun2 ? tuta * tsasaQaqun2.start / hapxeutso : -0o1;
-  const sEnd = tsasaQaqun2 ? tuta * tsasaQaqun2.end / hapxeutso : -0o1;
+  const sStart = tsasaQaqun2 ? l2ha * tsasaQaqun2.start / hapxeutso : -0o1;
+  const sEnd = tsasaQaqun2 ? l2ha * tsasaQaqun2.end / hapxeutso : -0o1;
   const mut6q = ( x: number, z: number ): number => {
     if ( !l6da ) return propraL6da(x, z);
     if ( sStart < 0o0 ) return l6da(x, z);

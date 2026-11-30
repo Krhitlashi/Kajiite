@@ -122,7 +122,7 @@ export function kf2Caxlefkakai(qena: THREE.Scene, k2fK61e: ( k61e: string ) => v
       banaTif = 0o0;
     };
     c2kS2qena.onmessage = ( s2banani ) => vekoh6K61e(String(s2banani.data));
-    c2kS2qena.onerror = () => { try { c2kS2qena.close(); } catch { /** j͑ʃɹ ɭʃɜ }ʃᴜ ʌ ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ſɭˬɹ j͑ʃᴜꞇ ⟅ */ } };
+    c2kS2qena.onerror = () => { try { c2kS2qena.close(); } catch { /** j͑ʃɹ ɭʃɜ }ʃᴜ ʌ ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ſɭɹ ſןɹ ⟅ */ } };
     c2kS2qena.onclose = () => {
       if ( c2k !== c2kS2qena ) return;
       kxe = false;
@@ -260,7 +260,7 @@ export function kf2Caxlefkakai(qena: THREE.Scene, k2fK61e: ( k61e: string ) => v
   function kobe(): void {
     pukxe = true;
     if ( c2kGani !== null ) clearTimeout(c2kGani);
-    if ( c2k ) { try { c2k.close(); } catch { /** j͑ʃɹ ɭʃɜ }ʃᴜ ʌ ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ſɭˬɹ j͑ʃᴜꞇ ⟅ */ } }
+    if ( c2k ) { try { c2k.close(); } catch { /** j͑ʃɹ ɭʃɜ }ʃᴜ ʌ ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ſɭɹ ſןɹ ⟅ */ } }
     c2k = null;
     kxe = false;
     h2liHafeHate();

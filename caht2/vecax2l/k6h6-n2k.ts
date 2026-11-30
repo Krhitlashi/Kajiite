@@ -39,8 +39,8 @@ const hat6lima = HAQAKAJ2.map(d => {
   return { x: d.x + Math.sin(r) * (d.jufu / 0o2), z: d.z + Math.cos(r) * (d.jufu / 0o2) };
 });
 const hacaxlefkakai = HAKAS2KANTA.map(v => ({ n2k: v.n2k, sefini: v.sefini }));
-const antauxaj = t2bakanoK6h6Veb6kek(hacaxlefkakai, HAQAKAJ2);
-const hakxawaGluaj: [number, number][] = [...qox2n2kHaveb6kek, ...antauxaj.map(k => [k.x, k.z] as [number, number])];
+const s2hl2k = t2bakanoK6h6Veb6kek(hacaxlefkakai, HAQAKAJ2);
+const hakxawaGluaj: [number, number][] = [...qox2n2kHaveb6kek, ...s2hl2k.map(k => [k.x, k.z] as [number, number])];
 const qox2n2kHan2k = qox2n2kHavop2ni.map(d => d.pts as [number, number][]);
 const hascac6 = HAKAS2KANTA.map((v, i) => scac6K6h6Tlakak(v.n2k, hakxawaGluaj, hat6lima,
   [...qox2n2kHan2k, ...HAKAS2KANTA.filter(( _, j) => j !== i).map(o => o.n2k)]));

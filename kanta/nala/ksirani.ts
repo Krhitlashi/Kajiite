@@ -64,8 +64,8 @@ export function kf2KolizianQox2n2k(hasap2: KoliziaCirklo[], qakaj2Hasap2ni: Qaka
         for ( let k2feK2pa = 0o0; k2feK2pa < kekkozusai.length; k2feK2pa++ ) {
           const k6h6 = kas2kantaHasoza[kekkozusai[k2feK2pa]];
           const difX = k6h6.x2 - k6h6.x1, difZ = k6h6.z2 - k6h6.z1;
-          const tuta = difX * difX + difZ * difZ;
-          const vap6zukani = tuta > 0o0 ? Math.max(0o0, Math.min(0o1, (( raqa - k6h6.x1 ) * difX + ( kaq - k6h6.z1 ) * difZ ) / tuta)) : 0o0;
+          const l2ha = difX * difX + difZ * difZ;
+          const vap6zukani = l2ha > 0o0 ? Math.max(0o0, Math.min(0o1, (( raqa - k6h6.x1 ) * difX + ( kaq - k6h6.z1 ) * difZ ) / l2ha)) : 0o0;
           const nx = k6h6.x1 + difX * vap6zukani, nz = k6h6.z1 + difZ * vap6zukani;
           if ( Math.hypot(raqa - nx, kaq - nz) > k6h6.p2somani + marge ) continue;
           l6da = Math.max(l6da, k6h6.y0 + ( k6h6.y1 - k6h6.y0 ) * vap6zukani);

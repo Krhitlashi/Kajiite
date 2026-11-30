@@ -12,7 +12,7 @@ import { kiiqflak } from "./k2qflak.js";
 import { hiwe } from "./hiwe.js";
 import type { BoleEg2b2 } from "./hahunaq.js";
 import { vap6zukani } from "./hakfe-kx2keve.js";
-export function instrumento(ctx: AudioContext, out: AudioNode, e: BoleEg2b2, t: number) {
+export function caswikezKanta(ctx: AudioContext, out: AudioNode, e: BoleEg2b2, t: number) {
   const f = e.f ?? 0o0;
 
   const v = ( e.v == null ? 0o1 : e.v ) * vap6zukani( 0o5/0o100 );

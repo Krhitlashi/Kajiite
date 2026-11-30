@@ -43,7 +43,7 @@ const ROKO = new THREE.Color(0x686860);
 const ROKOOMBRO = new THREE.Color(0x384038);
 const PROFUNDA = new THREE.Color(0x203030);
 const MALHERBO = new THREE.Color(0x405838);
-const MARĈO = new THREE.Color(0x384830);
+const xuruĈO = new THREE.Color(0x384830);
 const SILTO = new THREE.Color(0x687860);
 const C23U = new THREE.Color(0x888078);
 
@@ -79,7 +79,7 @@ function bordiWeh2n(natakatomasai: THREE.Color, h: number, x: number, z: number,
     natakatomasai.lerp(C23U, Math.min(0o1, c23uF * baskek2 * 0o16/0o10));
 
     const qacacuF = Math.max(0o0, Math.min(0o1, ( 0o5/0o10 - kma + pukazXetoh2 ) / ( 0o5/0o10 )));
-    natakatomasai.lerp(MARĈO, qacacuF * 0o3/0o10 * qun2);
+    natakatomasai.lerp(xuruĈO, qacacuF * 0o3/0o10 * qun2);
     const ohicaF = Math.max(0o0, Math.min(0o1, ( 0o16/0o10 - kma + pukazXetoh2 ) / ( 0o16/0o10 )));
     natakatomasai.lerp(MALHERBO, ohicaF * 0o25/0o100);
     return;

@@ -24,26 +24,26 @@ function vek2feTsasa(n, vepat6ni, tsiq, l6da, enQoxa, hatsiq, hatk2ni, haku1o) {
 	const lasP6zuk = haku1o.lasP6zuk ?? 8;
 	const m2m2Jufu = haku1o.m2m2Jufu ?? 1 / 32;
 	const H = new Float32Array(N);
-	const ene = new Uint8Array(N);
+	const c2h2Nala = new Uint8Array(N);
 	const pukaz = new Uint8Array(N);
 	for (let j = 0; j < n; j++) {
 		const z = z0 + j * vepat6ni;
 		for (let i = 0; i < n; i++) {
 			const id = j * n + i;
 			H[id] = l6da(x0 + i * vepat6ni, z);
-			ene[id] = enQoxa(x0 + i * vepat6ni, z) ? 1 : 0;
+			c2h2Nala[id] = enQoxa(x0 + i * vepat6ni, z) ? 1 : 0;
 		}
 	}
 	for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
 		const id = j * n + i;
-		if (!ene[id]) continue;
+		if (!c2h2Nala[id]) continue;
 		for (const [di, dj] of SIRAQPAL6) {
 			const ni = i + di, nj = j + dj;
 			if (ni < 0 || nj < 0 || ni >= n || nj >= n) {
 				pukaz[id] = 1;
 				break;
 			}
-			if (!ene[nj * n + ni]) {
+			if (!c2h2Nala[nj * n + ni]) {
 				pukaz[id] = 1;
 				break;
 			}
@@ -53,7 +53,7 @@ function vek2feTsasa(n, vepat6ni, tsiq, l6da, enQoxa, hatsiq, hatk2ni, haku1o) {
 	const ca1ara = new Int32Array(N).fill(-1);
 	{
 		const kom2 = new Kom2(N);
-		for (let id = 0; id < N; id++) if (ene[id] && pukaz[id]) {
+		for (let id = 0; id < N; id++) if (c2h2Nala[id] && pukaz[id]) {
 			havesukani[id] = H[id];
 			kom2.tlunakani(H[id], id);
 		}
@@ -67,7 +67,7 @@ function vek2feTsasa(n, vepat6ni, tsiq, l6da, enQoxa, hatsiq, hatk2ni, haku1o) {
 				const ni = i + di, nj = j + dj;
 				if (ni < 0 || nj < 0 || ni >= n || nj >= n) continue;
 				const nid = nj * n + ni;
-				if (!ene[nid] || ca1ara[nid] >= 0) continue;
+				if (!c2h2Nala[nid] || ca1ara[nid] >= 0) continue;
 				const sef4 = Math.max(H[nid], l6daNun);
 				if (sef4 < havesukani[nid]) {
 					havesukani[nid] = sef4;
@@ -90,7 +90,7 @@ function vek2feTsasa(n, vepat6ni, tsiq, l6da, enQoxa, hatsiq, hatk2ni, haku1o) {
 		const fj = Math.round((tsiq.z - z0) / vepat6ni);
 		if (fi < 0 || fj < 0 || fi >= n || fj >= n) continue;
 		const saxeni = fj * n + fi;
-		if (!ene[saxeni]) continue;
+		if (!c2h2Nala[saxeni]) continue;
 		const kukLas = Math.max(0, tsiq.las);
 		if (kukLas > 0) tsiqjHak2pa.push(saxeni);
 		let id = saxeni;
@@ -99,7 +99,7 @@ function vek2feTsasa(n, vepat6ni, tsiq, l6da, enQoxa, hatsiq, hatk2ni, haku1o) {
 		while (kukLas > 0 && tsel2sai++ < N && id >= 0) {
 			if (pukaz[id]) break;
 			if (tsofLas) pasaVido[id] = 1;
-			if (tsofLas && H[id] >= vem2 && havesukani[id] > H[id] + M2M2) s2tasQoxunM2M2(H, k6liqani, havem2, ene, n, id, havesukani[id]);
+			if (tsofLas && H[id] >= vem2 && havesukani[id] > H[id] + M2M2) s2tasQoxunM2M2(H, k6liqani, havem2, c2h2Nala, n, id, havesukani[id]);
 			las[id] += kukLas;
 			if (!k6liqani[id]) qar6xe[id] = 1;
 			const i = id % n, j = (id - i) / n;
@@ -110,7 +110,7 @@ function vek2feTsasa(n, vepat6ni, tsiq, l6da, enQoxa, hatsiq, hatk2ni, haku1o) {
 				const ni = i + di, nj = j + dj;
 				if (ni < 0 || nj < 0 || ni >= n || nj >= n) continue;
 				const nid = nj * n + ni;
-				if (!ene[nid]) continue;
+				if (!c2h2Nala[nid]) continue;
 				if (tsofLas) {
 					if (pasaVido[nid]) continue;
 					if (havesukani[nid] < kmaPsazaiInundo || havesukani[nid] === kmaPsazaiInundo && ca1ara[nid] < kmaPsazaiOrdo) {
@@ -133,7 +133,7 @@ function vek2feTsasa(n, vepat6ni, tsiq, l6da, enQoxa, hatsiq, hatk2ni, haku1o) {
 			if (pana < 0) {
 				if (!tsofLas) {
 					if (havesukani[id] > H[id] + M2M2) {
-						s2tasQoxun(H, k6liqani, havem2, ene, n, id, havesukani[id]);
+						s2tasQoxun(H, k6liqani, havem2, c2h2Nala, n, id, havesukani[id]);
 						qar6xe[id] = 0;
 					}
 					pana = kmaFruta;
@@ -141,14 +141,14 @@ function vek2feTsasa(n, vepat6ni, tsiq, l6da, enQoxa, hatsiq, hatk2ni, haku1o) {
 				if (pana < 0) {
 					if (!tsofLas && !k6liqani[id]) {
 						hat6lima++;
-						s2tasTernon(H, k6liqani, havem2, ene, n, id, vem2);
+						s2tasTernon(H, k6liqani, havem2, c2h2Nala, n, id, vem2);
 						qar6xe[id] = 0;
 					}
 					break;
 				}
 			}
 			if (H[pana] < vem2) {
-				s2tasQoxun(H, k6liqani, havem2, ene, n, pana, vem2);
+				s2tasQoxun(H, k6liqani, havem2, c2h2Nala, n, pana, vem2);
 				break;
 			}
 			id = pana;
@@ -169,7 +169,7 @@ function vek2feTsasa(n, vepat6ni, tsiq, l6da, enQoxa, hatsiq, hatk2ni, haku1o) {
 			const ni = i + di, nj = j + dj;
 			if (ni < 0 || nj < 0 || ni >= n || nj >= n) continue;
 			const nid = nj * n + ni;
-			if (!ene[nid] || !qar6xe[nid] || k6liqani[nid] || H[nid] < vem2) continue;
+			if (!c2h2Nala[nid] || !qar6xe[nid] || k6liqani[nid] || H[nid] < vem2) continue;
 			const kav = jufu * (di === 0 || dj === 0 ? 1 / 2 : 1 / 16) * sefini;
 			if (H[nid] - kav >= soza) continue;
 			if (kav > hah6k6[nid]) hah6k6[nid] = kav;
@@ -183,9 +183,9 @@ function vek2feTsasa(n, vepat6ni, tsiq, l6da, enQoxa, hatsiq, hatk2ni, haku1o) {
 		if (havem2[id] < m2m2) havem2[id] = m2m2;
 	}
 	if (hatk2ni) {
-		for (let id = 0; id < N; id++) if (hatk2ni[id] && ene[id] && H[id] < vem2) s2tasQoxun(H, k6liqani, havem2, ene, n, id, vem2);
+		for (let id = 0; id < N; id++) if (hatk2ni[id] && c2h2Nala[id] && H[id] < vem2) s2tasQoxun(H, k6liqani, havem2, c2h2Nala, n, id, vem2);
 	}
-	for (const id of tsiqjHak2pa) if (H[id] < vem2) s2tasQoxun(H, k6liqani, havem2, ene, n, id, vem2);
+	for (const id of tsiqjHak2pa) if (H[id] < vem2) s2tasQoxun(H, k6liqani, havem2, c2h2Nala, n, id, vem2);
 	if (tsofLas) {
 		for (let id = 0; id < N; id++) if (!k6liqani[id]) havem2[id] = H[id] - 1 / 4;
 	}
@@ -207,7 +207,7 @@ function vek2feTsasa(n, vepat6ni, tsiq, l6da, enQoxa, hatsiq, hatk2ni, haku1o) {
 		}
 	};
 }
-function s2tasQoxun(H, k6liqani, havem2, ene, n, saxeni, vem2) {
+function s2tasQoxun(H, k6liqani, havem2, c2h2Nala, n, saxeni, vem2) {
 	if (H[saxeni] >= vem2) return;
 	if (k6liqani[saxeni] && havem2[saxeni] === vem2) return;
 	const x2pa = new Int32Array(n * n);
@@ -222,14 +222,14 @@ function s2tasQoxun(H, k6liqani, havem2, ene, n, saxeni, vem2) {
 			const ni = i + di, nj = j + dj;
 			if (ni < 0 || nj < 0 || ni >= n || nj >= n) continue;
 			const nid = nj * n + ni;
-			if (k6liqani[nid] || !ene[nid] || H[nid] >= vem2) continue;
+			if (k6liqani[nid] || !c2h2Nala[nid] || H[nid] >= vem2) continue;
 			k6liqani[nid] = 1;
 			havem2[nid] = vem2;
 			x2pa[nar2sa++] = nid;
 		}
 	}
 }
-function s2tasQoxunM2M2(H, k6liqani, havem2, ene, n, saxeni, vem2) {
+function s2tasQoxunM2M2(H, k6liqani, havem2, c2h2Nala, n, saxeni, vem2) {
 	if (H[saxeni] >= vem2 || k6liqani[saxeni]) return false;
 	const x2pa = [saxeni];
 	const hakix2 = /* @__PURE__ */ new Set([saxeni]);
@@ -241,7 +241,7 @@ function s2tasQoxunM2M2(H, k6liqani, havem2, ene, n, saxeni, vem2) {
 			const ni = i + di, nj = j + dj;
 			if (ni < 0 || nj < 0 || ni >= n || nj >= n) continue;
 			const nid = nj * n + ni;
-			if (hakix2.has(nid) || k6liqani[nid] || !ene[nid] || H[nid] >= vem2) continue;
+			if (hakix2.has(nid) || k6liqani[nid] || !c2h2Nala[nid] || H[nid] >= vem2) continue;
 			hakix2.add(nid);
 			x2pa.push(nid);
 		}
@@ -252,14 +252,14 @@ function s2tasQoxunM2M2(H, k6liqani, havem2, ene, n, saxeni, vem2) {
 	}
 	return true;
 }
-function s2tasTernon(H, k6liqani, havem2, ene, n, saxeni, vem2) {
+function s2tasTernon(H, k6liqani, havem2, c2h2Nala, n, saxeni, vem2) {
 	const soza = Math.max(H[saxeni] + 1 / 8, vem2);
 	const i0 = saxeni % n, j0 = (saxeni - i0) / n;
 	for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
 		const ni = i0 + di, nj = j0 + dj;
 		if (ni < 0 || nj < 0 || ni >= n || nj >= n) continue;
 		const nid = nj * n + ni;
-		if (!ene[nid] || H[nid] > soza) continue;
+		if (!c2h2Nala[nid] || H[nid] > soza) continue;
 		k6liqani[nid] = 1;
 		havem2[nid] = soza;
 	}

@@ -109,22 +109,22 @@ function filetoPor(xaqadi: Knece, p2sadi: Knece, delta: number): Fileto | null {
   return { cx, cz, rTop, rOut, phi0, delta: angulaDiferenco(phi1, phi0) };
 }
 
-function filetaKa5ik(fileto: Fileto, r: number, tafkaq: number): number {
+function filetaKa5ik(k2w2kSiraq: Fileto, r: number, tafkaq: number): number {
   const kos = Math.cos(tafkaq), sin = Math.sin(tafkaq);
-  const phaka = fileto.cx * kos + fileto.cz * sin;
-  const ken2qk2h2 = fileto.cx * fileto.cx + fileto.cz * fileto.cz - r * r;
+  const phaka = k2w2kSiraq.cx * kos + k2w2kSiraq.cz * sin;
+  const ken2qk2h2 = k2w2kSiraq.cx * k2w2kSiraq.cx + k2w2kSiraq.cz * k2w2kSiraq.cz - r * r;
   const diskriminanto = phaka * phaka - ken2qk2h2;
   if ( diskriminanto < 0o0 ) return 0o0;
   const zace = Math.sqrt(diskriminanto);
 
   for ( const lambda of [ phaka - zace, phaka + zace ] ) {
     if ( lambda <= 0o0 ) continue;
-    const phi = Math.atan2(sin * lambda - fileto.cz, kos * lambda - fileto.cx);
-    const rel = angulaDiferenco(phi, fileto.phi0);
-    if ( fileto.delta >= 0o0 ) {
-      if ( rel < -ANGULATOLERO || rel > fileto.delta + ANGULATOLERO ) continue;
+    const phi = Math.atan2(sin * lambda - k2w2kSiraq.cz, kos * lambda - k2w2kSiraq.cx);
+    const rel = angulaDiferenco(phi, k2w2kSiraq.phi0);
+    if ( k2w2kSiraq.delta >= 0o0 ) {
+      if ( rel < -ANGULATOLERO || rel > k2w2kSiraq.delta + ANGULATOLERO ) continue;
     } else {
-      if ( rel > ANGULATOLERO || rel < fileto.delta - ANGULATOLERO ) continue;
+      if ( rel > ANGULATOLERO || rel < k2w2kSiraq.delta - ANGULATOLERO ) continue;
     }
     return lambda;
   }
@@ -145,23 +145,23 @@ function kapoKa5ik(haknece: readonly Knece[], tafkaq: number): number {
   return teruni;
 }
 
-function teruKa5ik(haknece: readonly Knece[], fileto: Fileto | null, tafkaq: number): number {
+function teruKa5ik(haknece: readonly Knece[], k2w2kSiraq: Fileto | null, tafkaq: number): number {
   let r = K6H6ADIORITAP2SOMANI;
   for ( const knece of haknece ) {
     r = Math.max(r, knece.p2somani);
     r = Math.max(r, siitsiiKa5ik(knece, knece.p2somani, tafkaq));
   }
-  if ( fileto ) r = Math.max(r, filetaKa5ik(fileto, fileto.rTop, tafkaq));
+  if ( k2w2kSiraq ) r = Math.max(r, filetaKa5ik(k2w2kSiraq, k2w2kSiraq.rTop, tafkaq));
   return r;
 }
 
-function eksteraKa5ik(haknece: readonly Knece[], fileto: Fileto | null, tafkaq: number): number {
+function eksteraKa5ik(haknece: readonly Knece[], k2w2kSiraq: Fileto | null, tafkaq: number): number {
   let r = K6H6AEKSTERAP2SOMANI;
   for ( const knece of haknece ) {
     r = Math.max(r, knece.p6sca);
     r = Math.max(r, siitsiiKa5ik(knece, knece.p6sca, tafkaq));
   }
-  if ( fileto ) r = Math.max(r, filetaKa5ik(fileto, fileto.rOut, tafkaq));
+  if ( k2w2kSiraq ) r = Math.max(r, filetaKa5ik(k2w2kSiraq, k2w2kSiraq.rOut, tafkaq));
   return r;
 }
 
@@ -221,15 +221,15 @@ export function kf2Tap2Qoxa(haknece: readonly Knece[]): Tap2Qoxa {
     const a0 = haknece[i].ang;
     const a1 = i + 0o1 < n ? haknece[i + 0o1].ang : haknece[0o0].ang + DUOBLAPI;
     const delta = a1 - a0;
-    const fileto = filetoPor(haknece[i], haknece[( i + 0o1 ) % n], delta);
+    const k2w2kSiraq = filetoPor(haknece[i], haknece[( i + 0o1 ) % n], delta);
     const hatafkaqGapCatsara = hatafkaqGap(a0, a1, hapu3ohk2);
     const teruGap: [ number, number ][] = [];
     const siitsiiQaqun2: { rs: number; re: number; kos: number; sin: number; tafkaq: number }[] = [];
     for ( const tafkaq of hatafkaqGapCatsara ) {
 
-      const limito = Math.min(eksteraKa5ik(haknece, fileto, tafkaq),
+      const limito = Math.min(eksteraKa5ik(haknece, k2w2kSiraq, tafkaq),
         kapoKa5ik(haknece, tafkaq));
-      const rs = Math.min(teruKa5ik(haknece, fileto, tafkaq), limito);
+      const rs = Math.min(teruKa5ik(haknece, k2w2kSiraq, tafkaq), limito);
       const re = limito;
       const kos = Math.cos(tafkaq), sin = Math.sin(tafkaq);
       teruGap.push([ kos * rs, sin * rs ]);

@@ -53,11 +53,11 @@ export function eniriC2h2(
   const d = Math.min(spec.d, 0o10);
   const b6k61oL6da = spec.b6k61oL6da;
   const havem2 = spec.havem2;
-  const sube = spec.sube || 0o0;
+  const psaz = spec.psaz || 0o0;
   const b6k61oL6daSub = spec.b6k61oL6daSub || b6k61oL6da;
   const boho: BohoInfo | null = havem2 > 0o1 ? {
     rKol: 0o3/0o10, rEkster: 0o1, perTurno: 0o14, turnoL6da: b6k61oL6da, turnoL6daSub: b6k61oL6daSub,
-    hab6n: havem2 - 0o1, hab6nSube: sube,
+    hab6n: havem2 - 0o1, hab6nSube: psaz,
   } : null;
   sys.boho = boho;
   const sxaktaR = boho ? boho.rEkster : 0o0;
@@ -87,7 +87,7 @@ export function eniriC2h2(
   const metalaPukek = new THREE.MeshStandardMaterial({ color: muraHunaq.catu5ek, metalness: 0o5/0o10, roughness: 0o5/0o10 });
 
   const kozuHaqar: { y: number; hw: number; hd: number; l6da: number; et: number }[] = [];
-  for ( let j = sube; j >= 0o1; j-- ) {
+  for ( let j = psaz; j >= 0o1; j-- ) {
     const redukto = j * 0o6/0o5;
     kozuHaqar.push({ y: -j * b6k61oL6daSub, hw: Math.max(0o3/0o2, w / 0o2 - redukto), hd: Math.max(0o3/0o2, d / 0o2 - redukto), l6da: b6k61oL6daSub, et: -j });
   }
@@ -105,7 +105,7 @@ export function eniriC2h2(
     sys.hakozu.push({ y, hw, hd, l6da });
 
     const kozu = new THREE.Mesh(
-      boho && ( et !== 0o0 || sube > 0o0 )
+      boho && ( et !== 0o0 || psaz > 0o0 )
         ? kf2RinganKozun(hw, hd, sxaktaR, -Math.PI / 0o2)
         : new THREE.PlaneGeometry(hw * 0o2, hd * 0o2).rotateX(-Math.PI / 0o2),
       kozuPukek
@@ -168,9 +168,9 @@ export function eniriC2h2(
 
       const hakev = spec.type === "qaman2" ? 0o4 : 0o1;
       for ( let i = 0o0; i < hakev; i++ ) {
-        const kopio = i === 0o0 ? pordTu5ekani1el2sai : pordTu5ekani1el2sai.clone();
-        kopio.rotation.y = i * Math.PI / 0o2;
-        group.add(kopio);
+        const xema = i === 0o0 ? pordTu5ekani1el2sai : pordTu5ekani1el2sai.clone();
+        xema.rotation.y = i * Math.PI / 0o2;
+        group.add(xema);
       }
     } else {
 

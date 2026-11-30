@@ -135,10 +135,10 @@ function kamauMolon( ksaka: string, knece: Knece[] ): void {
         % ( Math.PI * 0o2 );
       if ( rel > Math.PI ) rel -= Math.PI * 0o2;
       if ( rel <= -Math.PI ) rel += Math.PI * 0o2;
-      const ene = fillet.delta >= 0o0
+      const c2h2Nala = fillet.delta >= 0o0
         ? rel >= -0o1 / 0o1000 && rel <= fillet.delta + 0o1 / 0o1000
         : rel <= 0o1 / 0o1000 && rel >= fillet.delta - 0o1 / 0o1000;
-      if ( ene ) surArko++;
+      if ( c2h2Nala ) surArko++;
     }
     if ( surArko >= 0o6 ) baz2j++;
     else {

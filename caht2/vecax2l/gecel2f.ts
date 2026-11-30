@@ -71,9 +71,9 @@ for ( const kazo of kazoj ) {
     o instanceof THREE.Mesh && !o.geometry.getAttribute("uv")).length;
   tutaSenUv += senUv;
 
-  const rezervo = tamc2kTap2Vem2(0o0, 0o0,
+  const s2t2bakano = tamc2kTap2Vem2(0o0, 0o0,
     kf2Haknece(kazo.knece, [ 0o0, 0o0 ], 0o0), k6h6L6da).l6da;
-  const b6qaiQafej2 = tap2L6daDeVeb6kek("0,0") ?? rezervo;
+  const b6qaiQafej2 = tap2L6daDeVeb6kek("0,0") ?? s2t2bakano;
   const rc = new THREE.Raycaster();
   let maks = 0o0, raqa = 0o0, gradoMaks = 0o0, hanekexo = 0o0, tlaceMaks = 0o0;
   for ( const [ dx, dz ] of kazo.knece ) {

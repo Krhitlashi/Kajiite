@@ -26,14 +26,14 @@ function enQox2n2k(pal6: number, laq: number, raq: number): boolean {
 export function hunaqDeT2q2(h6kuni: number, laq: number, raq: number): K2paHunaq {
   if ( h6kuni === 0o0 ) return "qaman2";
   if ( h6kuni === 0o1 ) return Math.abs(laq) === Math.abs(raq) ? "geqqa" : "kasafeo";
-  if ( h6kuni === 0o2 ) return Math.min(Math.abs(laq), Math.abs(raq)) === 0o0 ? "turo" : "kap2";
+  if ( h6kuni === 0o2 ) return Math.min(Math.abs(laq), Math.abs(raq)) === 0o0 ? "kawuk2" : "kap2";
   if ( h6kuni === 0o3 ) {
     if ( Math.abs(laq) + Math.abs(raq) === 0o5 ) {
       return ( laq * raq > 0o0 ) === ( Math.abs(laq) > Math.abs(raq) ) ? "kasafeo" : "geqqa";
     }
     return "kap2";
   }
-  return Math.min(Math.abs(laq), Math.abs(raq)) === 0o0 ? "turo" : "kap2";
+  return Math.min(Math.abs(laq), Math.abs(raq)) === 0o0 ? "kawuk2" : "kap2";
 }
 
 export function xafanitapuDeCelo(cx: number, cz: number): number {
@@ -52,8 +52,8 @@ export function hunaqDeK6liq(kozuni: K2paHunaq, cx: number, cz: number, ox: numb
   if ( kozuni === "qaman2" ) return kozuni;
   if ( kozuni === "ka5asexaz" ) return "ka5asexaz";
   if ( kozuni === "kap2" ) return "kap2";
-  const kozunuHahunaq: K2paHunaq[] = kozuni === "turo"
-    ? [ "kap2", "turo", "kasafeo", "turo" ]
+  const kozunuHahunaq: K2paHunaq[] = kozuni === "kawuk2"
+    ? [ "kap2", "kawuk2", "kasafeo", "kawuk2" ]
     : [ "kasafeo", "geqqa", "kasafeo", "geqqa" ];
   const xafanitapu = xafanitapuDeCelo(cx, cz);
   const k2feK2pa = ox > 0o0 ? ( oz > 0o0 ? 0o0 : 0o3 ) : ( oz > 0o0 ? 0o1 : 0o2 );

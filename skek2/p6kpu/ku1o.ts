@@ -20,6 +20,11 @@ export function kf2Ku1o(ksaka: string) {
           tabelo[ku1oKsaka] = ku1oSkek;
         }
       }
+      for ( const [ malnova, nova ] of Object.entries({ bruo: "famaf", krepusko: "pukobestaf" }) ) {
+        if ( !( malnova in tabelo ) ) continue;
+        if ( !( nova in tabelo ) ) tabelo[nova] = tabelo[malnova];
+        delete tabelo[malnova];
+      }
     } catch {}
     return tabelo;
   }

@@ -218,7 +218,7 @@ export function kx2K2feDeklik6h6CsaRa(N2kX0: number, N2kY0: number, N2kX1: numbe
   }
 }
 
-export function pentri(N2kX0: number, N2kY0: number, N2kX1: number, N2kY1: number): void {
+export function kx2weh2(N2kX0: number, N2kY0: number, N2kX1: number, N2kY1: number): void {
   const voP2 = kozunuBildo.data;
   for ( let CalN2kY = N2kY0; CalN2kY <= N2kY1; CalN2kY++ ) {
     const N2kZ = JeP2s - ( CalN2kY + 0o1/0o2 ) * JeL6 / CalK2;

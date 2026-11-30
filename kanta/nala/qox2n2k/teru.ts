@@ -1,6 +1,6 @@
 // ≺⧼ ɭʃᴜ }ʃɔƽ ʌ ɭʃɔ ɽ͑ʃ'w 🖌️ ⧽≻
 import type { K2paHunaq, Qox2n2kK2pa } from "./hahunaq.js";
-const CANAHUNAQ: K2paHunaq[] = [ "kap2", "turo", "geqqa", "kasafeo", "qaman2", "ka5asexaz" ];
+const CANAHUNAQ: K2paHunaq[] = [ "kap2", "kawuk2", "geqqa", "kasafeo", "qaman2", "ka5asexaz" ];
 
 export function nek2resaiVop2(vop2?: Record<string, string> | null): Map<string, K2paHunaq> | undefined {
   if ( !vop2 || typeof vop2 !== "object" ) return undefined;

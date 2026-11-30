@@ -37,21 +37,21 @@ export function kf2KozuK6h6L6da(
     ? ( x: number, z: number ): number => Math.max(l6da(x, z), tsasaSukf2q(x, z))
     : l6da;
 
-  const memoro = new Map<number, Map<number, number>>();
+  const hax2ni = new Map<number, Map<number, number>>();
   return ( x: number, z: number ): number => {
     const ix = Math.round(x * K6H6AALTECAKVANTO);
     const iz = Math.round(z * K6H6AALTECAKVANTO);
-    let x2pa = memoro.get(ix);
-    if ( x2pa === undefined ) { x2pa = new Map(); memoro.set(ix, x2pa); }
-    let milda = x2pa.get(iz);
-    if ( milda === undefined ) {
+    let x2pa = hax2ni.get(ix);
+    if ( x2pa === undefined ) { x2pa = new Map(); hax2ni.set(ix, x2pa); }
+    let baz2 = x2pa.get(iz);
+    if ( baz2 === undefined ) {
       const px = ix / K6H6AALTECAKVANTO, pz = iz / K6H6AALTECAKVANTO;
-      milda = teru(px, pz);
-      for ( const [ ofsX, ofsZ, falo ] of KOZUTAFKAQOFXETOCSARA )
-        milda = Math.max(milda, teru(px + ofsX, pz + ofsZ) - falo);
-      x2pa.set(iz, milda);
+      baz2 = teru(px, pz);
+      for ( const [ ofsX, ofsZ, ofsa ] of KOZUTAFKAQOFXETOCSARA )
+        baz2 = Math.max(baz2, teru(px + ofsX, pz + ofsZ) - ofsa);
+      x2pa.set(iz, baz2);
     }
-    return Math.max(teru(x, z), milda);
+    return Math.max(teru(x, z), baz2);
   };
 }
 
@@ -93,8 +93,8 @@ export function kf2Veb6kekK6h6L6da(
       const [ dx, dz ] = tonoq.c2w2qa[ brakaOfsa ];
       const sahakani = Math.hypot(dx, dz);
       if ( sahakani < 0o1/0o1000 ) continue;
-      const gajno = ( dx * tx + dz * tz ) / sahakani;
-      if ( gajno > maksGajno ) { maksGajno = gajno; s2cax2l = brakaOfsa; }
+      const s2cax2lVem2 = ( dx * tx + dz * tz ) / sahakani;
+      if ( s2cax2lVem2 > maksGajno ) { maksGajno = s2cax2lVem2; s2cax2l = brakaOfsa; }
     }
     return s2cax2l;
   };

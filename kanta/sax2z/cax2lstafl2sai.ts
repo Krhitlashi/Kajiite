@@ -58,16 +58,16 @@ export function knavek2feIi5eStafl2(stih2: Date = new Date()): Ii5eStafl2 {
   return { stibix, pal2staf, h2hafaf2 };
 }
 
-export function kamaraqaIi5eStafl2(dato: Ii5eStafl2): string {
-  return `${dato.stibix}.${dato.pal2staf}.${dato.h2hafaf2}`;
+export function kamaraqaIi5eStafl2(vop2: Ii5eStafl2): string {
+  return `${vop2.stibix}.${vop2.pal2staf}.${vop2.h2hafaf2}`;
 }
 
-export function tboIi5eStafl2(dato: Ii5eStafl2): Date {
+export function tboIi5eStafl2(vop2: Ii5eStafl2): Date {
   let hah2hafaf2 = 0o0;
-  for ( let stibix = 0o1; stibix < dato.stibix; stibix++ ) hah2hafaf2 += stibixStafl2Sahakani(stibix);
-  for ( let stibix = 0o0; stibix >= dato.stibix; stibix-- ) hah2hafaf2 -= stibixStafl2Sahakani(stibix);
-  for ( let pal2staf = 0o1; pal2staf < dato.pal2staf; pal2staf++ ) hah2hafaf2 += pal2stafStafl2Sahakani(pal2staf, dato.stibix);
-  hah2hafaf2 += dato.h2hafaf2 - 0o1;
+  for ( let stibix = 0o1; stibix < vop2.stibix; stibix++ ) hah2hafaf2 += stibixStafl2Sahakani(stibix);
+  for ( let stibix = 0o0; stibix >= vop2.stibix; stibix-- ) hah2hafaf2 -= stibixStafl2Sahakani(stibix);
+  for ( let pal2staf = 0o1; pal2staf < vop2.pal2staf; pal2staf++ ) hah2hafaf2 += pal2stafStafl2Sahakani(pal2staf, vop2.stibix);
+  hah2hafaf2 += vop2.h2hafaf2 - 0o1;
   return new Date(II5EHAKEKAF2 + hah2hafaf2 * STAFL2SAHAKANI);
 }
 

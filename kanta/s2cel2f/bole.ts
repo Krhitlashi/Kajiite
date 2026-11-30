@@ -1,6 +1,6 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ʃɜ j͐ʃɔ 📃 ⧽≻
 
-import { tsiinanusabosaiLaqazbolesain, tsekeLaqazbolesai, tsiinanusabosaiBruon, tsekeBruo, autoSaxei, registriPostLaqazbolesai } from "../../skek2/bole/bole-s2t2bakano.js";
+import { tsiinanusabosaiLaqazbolesain, tsekeLaqazbolesai, tsiinanusabosaiFamaf, tsekeFamaf, autoSaxei, registriPostLaqazbolesai } from "../../skek2/bole/bole-s2t2bakano.js";
 import { veqapahakani, b6tem2Swikez, cutluSwikez, tsekeVeqapahakani } from "../../skek2/bole/swikez/cagaqi.js";
 import { HASWIKEZ } from "../../skek2/bole/swikez/s2kanta.js";
 
@@ -12,7 +12,7 @@ export interface Bole {
 }
 
 const BOLE_CA1ARA = "[data-sonkama]";
-const BOLE_CA1ARA2 = '[data-sonkama="bolero"],[data-sonkama="bruo"],[data-sonkama="swikez"]';
+const BOLE_CA1ARA2 = '[data-sonkama="bolero"],[data-sonkama="famaf"],[data-sonkama="swikez"]';
 
 let boleUnu: Bole | null = null;
 
@@ -28,7 +28,7 @@ function kf2Bole(): Bole {
 
   function k2fCa12na(): void {
     const bole1 = tsekeLaqazbolesai();
-    const bole2 = tsekeBruo();
+    const bole2 = tsekeFamaf();
     const bole3 = cutluSwikez();
     const veqapahakani = tsekeVeqapahakani();
     for ( const kfeni of ca1ara.keys() ) {
@@ -59,7 +59,7 @@ function kf2Bole(): Bole {
       if ( okef === "bolero" ) {
         if ( !autoSaxei() ) tsiinanusabosaiLaqazbolesain();
       }
-      else if ( okef === "bruo" ) { autoSaxei(); tsiinanusabosaiBruon(); }
+      else if ( okef === "famaf" ) { autoSaxei(); tsiinanusabosaiFamaf(); }
       else if ( okef === "swikez" ) {
         autoSaxei();
         const ludantaKxe = tsekeVeqapahakani();

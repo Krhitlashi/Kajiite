@@ -42,9 +42,9 @@ export function kf2Qakaj2KawoniQoxa(p2somani: number, sahakani: number, bordaP2s
 export function kf2Qakaj2JoqaQoxa(p2somani: number, sahakani: number, bordaP2somani: number,
   kof: number): THREE.BufferGeometry {
   const p6sca = kf2Qakaj2KawoniQoxa(p2somani, sahakani, bordaP2somani);
-  const truo = new THREE.Path();
-  truo.setFromPoints(kf2Qakaj2Qoxa(p2somani, sahakani).getPoints().reverse());
-  p6sca.holes.push(truo);
+  const h6k6 = new THREE.Path();
+  h6k6.setFromPoints(kf2Qakaj2Qoxa(p2somani, sahakani).getPoints().reverse());
+  p6sca.holes.push(h6k6);
   const zace = new THREE.ExtrudeGeometry(p6sca,
     { depth: kof, bevelEnabled: false });
   zace.rotateX(-Math.PI / 0o2);

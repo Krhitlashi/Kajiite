@@ -23,9 +23,9 @@ const t6hna = new THREE.MeshStandardMaterial({ color: 0x0000f8 });
   vepaqHak6h6(qena, defs, () => 0o3, t6g6, t6hna, [ [ 0o0, 0o0 ] ]);
   const apud = kas2kantaHasoza.filter(s => Math.abs(s.x1) < K6H6ATRUAP2SOMANI + 0o1
     && Math.abs(s.z1) < 0o1 / 0o2 && Math.abs(s.x2) < K6H6ATRUAP2SOMANI + 0o1);
-  const meza = kas2kantaHasoza.filter(s => s.x1 > 0o10 && s.x1 < 0o14 && Math.abs(s.z1) < 0o1 / 0o2);
+  const sost2 = kas2kantaHasoza.filter(s => s.x1 > 0o10 && s.x1 < 0o14 && Math.abs(s.z1) < 0o1 / 0o2);
   const yApud = apud.length ? Math.max(...apud.map(s => s.y0)) : NaN;
-  const yMeza = meza.length ? Math.max(...meza.map(s => s.y0)) : NaN;
+  const yMeza = sost2.length ? Math.max(...sost2.map(s => s.y0)) : NaN;
   const xobe = Number.isFinite(yApud) && Number.isFinite(yMeza)
     && yApud > 0o2 && yMeza < 0o1 && yApud - yMeza > 0o1;
   if ( !xobe ) hatlohk2nik2p2++;

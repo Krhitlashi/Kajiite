@@ -4,7 +4,7 @@ function katmullRom(p0, p1, p2, p3, t) {
 	return 1 / 2 * (2 * p1 + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3);
 }
 // caht2/vecax2l/kozunu-cah6k6.ts
-function bruo2DH2y2k(x, z) {
+function famaf2DH2y2k(x, z) {
 	const ix = Math.floor(x), iz = Math.floor(z);
 	const fx = x - ix, fz = z - iz;
 	const h = (xi, zi) => {
@@ -51,4 +51,4 @@ function l6daSef4(T, n, vepat6ni, o, x, z) {
 	const r0 = fk(j0 - 1) * n, r1 = fk(j0) * n, r2 = fk(j0 + 1) * n, r3 = fk(j0 + 2) * n;
 	return katmullRom(katmullRom(T[r0 + c0], T[r0 + c1], T[r0 + c2], T[r0 + c3], u), katmullRom(T[r1 + c0], T[r1 + c1], T[r1 + c2], T[r1 + c3], u), katmullRom(T[r2 + c0], T[r2 + c1], T[r2 + c2], T[r2 + c3], u), katmullRom(T[r3 + c0], T[r3 + c1], T[r3 + c2], T[r3 + c3], u), v) / 16;
 }
-export { bikubaH2y2k, bruo2DH2y2k, l6daH2y2k, l6daSef4 };
+export { bikubaH2y2k, famaf2DH2y2k, l6daH2y2k, l6daSef4 };

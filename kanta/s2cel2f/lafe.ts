@@ -21,8 +21,8 @@ function tlak2Vop2Vula(): void {
   k2reiVacepu();
 }
 
-const vop2Vula = kf2S2k61o("informPagho", tlak2Vop2Vula);
-ligiHavula(document.getElementById("informPagho")!, "paq");
+const vop2Vula = kf2S2k61o("vop2Vula", tlak2Vop2Vula);
+ligiHavula(document.getElementById("vop2Vula")!, "paq");
 vop2vula12nanu.addEventListener("click", () => vop2Vula.h6w6i());
 
 const soqte = kf2SoqteHakama();

@@ -16,9 +16,9 @@ export function hiwe(ctx: AudioContext, out: AudioNode, t: number, dur: number, 
   const tlakakani = t + d;
 
   const p = f * vap6zukani(0o1/0o600);
-  const atako = 0o1/0o70 * vap6zukani(0o2/0o10);
+  const sap2 = 0o1/0o70 * vap6zukani(0o2/0o10);
   const malatako = 0o30/0o1000;
-  const vivo = 0o5/0o10 * vap6zukani(0o2/0o10);
+  const sesezani = 0o5/0o10 * vap6zukani(0o2/0o10);
 
   const gcamutsa = 0o1/0o600 * vap6zukani(0o5/0o10);
 
@@ -64,7 +64,7 @@ export function hiwe(ctx: AudioContext, out: AudioNode, t: number, dur: number, 
     m.connect(mg);
     mg.connect(trem.gain);
     m.start(t);
-    m.stop(tlakakani + vivo + 0o1/0o10);
+    m.stop(tlakakani + sesezani + 0o1/0o10);
   }
 
   const vibro = ctx.createGain();
@@ -82,7 +82,7 @@ export function hiwe(ctx: AudioContext, out: AudioNode, t: number, dur: number, 
     v.connect(vg);
     vg.connect(vibro);
     v.start(t);
-    v.stop(tlakakani + vivo + 0o1/0o10);
+    v.stop(tlakakani + sesezani + 0o1/0o10);
   }
 
   const hakek: { n: number; mul: number; s2karanu: number; detuno: number; malfruo: number }[] = [];
@@ -111,16 +111,16 @@ export function hiwe(ctx: AudioContext, out: AudioNode, t: number, dur: number, 
     vibro.connect(o.detune);
 
     o.frequency.setValueAtTime(fn * 0o77/0o100, t0);
-    o.frequency.exponentialRampToValueAtTime(fn, t0 + atako * 0o4);
-    const viva = Math.max(vivo * Math.pow(n, -0o5/0o10), 0o3/0o20);
+    o.frequency.exponentialRampToValueAtTime(fn, t0 + sap2 * 0o4);
+    const viva = Math.max(sesezani * Math.pow(n, -0o5/0o10), 0o3/0o20);
     o.frequency.linearRampToValueAtTime(fn * (0o1 + gcamutsa), tlakakani + viva * 0o6/0o10);
     const og = ctx.createGain();
     const amp = s2karanu * xiix2q * vap6zukani(0o5/0o100);
 
     const svelo = 0o1 + Math.random() * 0o12/0o100;
-    const tlakak2 = Math.min( t0 + atako + 0o6/0o100, tlakakani - 0o1/0o100 );
+    const tlakak2 = Math.min( t0 + sap2 + 0o6/0o100, tlakakani - 0o1/0o100 );
     og.gain.setValueAtTime(ETA, t0);
-    og.gain.exponentialRampToValueAtTime(Math.max(amp * svelo, ETA), t0 + atako);
+    og.gain.exponentialRampToValueAtTime(Math.max(amp * svelo, ETA), t0 + sap2);
     og.gain.exponentialRampToValueAtTime(Math.max(amp, ETA), tlakak2);
     og.gain.setValueAtTime(Math.max(amp, ETA), tlakakani);
     og.gain.exponentialRampToValueAtTime(Math.max(amp * 0o3/0o10, ETA), tlakakani + 0o1/0o10);
@@ -173,7 +173,7 @@ export function hiwe(ctx: AudioContext, out: AudioNode, t: number, dur: number, 
 
   const namp = 0o10/0o100 * dci * vap6zukani(0o25/0o100);
   ng.gain.setValueAtTime(ETA, t);
-  ng.gain.linearRampToValueAtTime(namp, t + atako);
+  ng.gain.linearRampToValueAtTime(namp, t + sap2);
   ng.gain.setValueAtTime(namp, tlakakani - malatako);
   ng.gain.linearRampToValueAtTime(ETA, tlakakani);
   ng.gain.setValueAtTime(0o0/0o10, tlakakani);

@@ -43,7 +43,7 @@ export interface TsaqWeh2 {
 export const TSAQWEH2J: TsaqWeh2[] = [
   { ksaka: "harWeh2Bruna",   weh2: 0x382018 },
   { ksaka: "harWeh2Hunasai",   weh2: 0x101008 },
-  { ksaka: "harWeh2Ruĝeta",  weh2: 0x783018 },
+  { ksaka: "harWeh2Ruĝm2m2T2",  weh2: 0x783018 },
   { ksaka: "harWeh2Kaŝtana", weh2: 0x583820 },
   { ksaka: "harWeh2Blonda",  weh2: 0xb08850 },
   { ksaka: "harWeh2Griza",   weh2: 0x889098 },

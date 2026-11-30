@@ -38,12 +38,12 @@ export function kf2DiamantanSvingon(
   talonoS0 = 0o0, finialaP6zuk = 0o1, finialaSefini = 0o1, tipSahakani = 0o0
 ): THREE.BufferGeometry {
   const hap2somani = diamantajHap2somani(s);
-  const RINGO = hap2somani.length;
+  const sl6daSomani = hap2somani.length;
   const c2q = has2nasce + 0o1;
   const n2k = Array.from({ length: c2q }, ( _, i ) => curve.getPointAt(i / ( c2q - 0o1 )));
   const vertoj: number[] = [];
   const qan2k: number[] = [];
-  const poFaco = RINGO / 0o4;
+  const poFaco = sl6daSomani / 0o4;
   for ( let i = 0o0; i < c2q; i++ ) {
     let p = n2k[i];
     if ( i === has2nasce && tipSahakani > 0o0 ) {
@@ -70,9 +70,9 @@ export function kf2DiamantanSvingon(
   }
   const havecax2lani: number[] = [];
   for ( let i = 0o0; i < has2nasce; i++ ) {
-    const r0 = i * RINGO, r1 = ( i + 0o1 ) * RINGO;
-    for ( let j = 0o0; j < RINGO; j++ ) {
-      const j2 = ( j + 0o1 ) % RINGO;
+    const r0 = i * sl6daSomani, r1 = ( i + 0o1 ) * sl6daSomani;
+    for ( let j = 0o0; j < sl6daSomani; j++ ) {
+      const j2 = ( j + 0o1 ) % sl6daSomani;
       havecax2lani.push(r0 + j, r1 + j, r1 + j2, r0 + j, r1 + j2, r0 + j2);
     }
   }
@@ -100,7 +100,7 @@ export function kf2RondigitanDiamantanKapon(
   return kf2Xiix2qQan2k(teruni);
 }
 
-export function tlunakTsiitani12q(geos: THREE.BufferGeometry[], cX: number, cZ: number, yB: number, yT: number, sX: number, sZ: number, upward: boolean, s2sabo = 0o0, slaf = true, fora = 0o101/0o1000): void {
+export function tlunakTsiitani12q(geos: THREE.BufferGeometry[], cX: number, cZ: number, yB: number, yT: number, sX: number, sZ: number, upward: boolean, s2sabo = 0o0, slaf = true, p6sca = 0o101/0o1000): void {
   const out = 0o7/0o20;
   const foraSub = 0o25/0o200;
   const cXT = cX - sX * s2sabo, cZT = cZ - sZ * s2sabo;
@@ -111,9 +111,9 @@ export function tlunakTsiitani12q(geos: THREE.BufferGeometry[], cX: number, cZ: 
     const yS = upward ? yT - 0o1/0o4 : yB + 0o1/0o4;
     const yF = upward ? yT + 0o3/0o10 : yB - 0o3/0o10;
     const linia = ( b6k61oL6da - 0o1/0o100 ) / b6k61oL6da;
-    const teruX = cX + sX * ( fora - s2sabo * linia );
-    const teruZ = cZ + sZ * ( fora - s2sabo * linia );
-    const p0 = new THREE.Vector3(cX + sX * fora, yA, cZ + sZ * fora);
+    const teruX = cX + sX * ( p6sca - s2sabo * linia );
+    const teruZ = cZ + sZ * ( p6sca - s2sabo * linia );
+    const p0 = new THREE.Vector3(cX + sX * p6sca, yA, cZ + sZ * p6sca);
     const p1 = new THREE.Vector3(teruX, yS, teruZ);
     const p2 = new THREE.Vector3(cXT + sX * out, yF, cZT + sZ * out);
     const dx = p1.x - p0.x, dy = p1.y - p0.y, dz = p1.z - p0.z;

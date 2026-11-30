@@ -6,7 +6,7 @@ export interface Qox2n2kPtalu {
   kekufxeso?: boolean;
   hahufwuk2?: boolean;
 }
-export type K2paHunaq = "kap2" | "turo" | "geqqa" | "kasafeo" | "qaman2" | "ka5asexaz";
+export type K2paHunaq = "kap2" | "kawuk2" | "geqqa" | "kasafeo" | "qaman2" | "ka5asexaz";
 export type Qox2n2kK2pa = [ number, number, K2paHunaq ];
 export interface Qox2n2kKekkozusai {
   x: number; z: number; rot: number; hunaq: K2paHunaq;

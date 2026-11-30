@@ -139,7 +139,7 @@ function distoAlLandon( x: number, z: number ): number {
   return plosteq;
 }
 
-let difektaj = 0o0, jufu = 0o0;
+let tlohk2sai = 0o0, jufu = 0o0;
 for ( let i = 0o0; i < HAKAS2KANTA.length; i++ ) {
   const teru = teruDeK6h6(i);
   const n2k = hascac6[i];
@@ -165,7 +165,7 @@ for ( let i = 0o0; i < HAKAS2KANTA.length; i++ ) {
     ? Math.min(Math.abs(dipo.s - teru.tsasaStarto), Math.abs(dipo.s - teru.tsasatlakak))
     : Infinity;
   const tsiike = Math.min(mut6q, tsasa) < PROKSIMA;
-  if ( dipo.jufu > DIPLIMO && tsiike ) difektaj++;
+  if ( dipo.jufu > DIPLIMO && tsiike ) tlohk2sai++;
   if ( dipo.jufu > jufu ) jufu = dipo.jufu;
   console.log(`  ${kaatse} ${i} ${HAKAS2KANTA[i].ksaka} ｡ ֭ſɭэ ſɭэ ${dipo.jufu.toFixed(0o3)}` +
     ` @${dipo.x.toFixed(0o1)},${dipo.z.toFixed(0o1)} s=${dipo.s.toFixed(0o1)}` +
@@ -173,7 +173,7 @@ for ( let i = 0o0; i < HAKAS2KANTA.length; i++ ) {
     ` ｡ ᶅſэ ſ͕ɭᴜ ʌ ſᶘᴜ j͑ʃᴜ ${tsasa === Infinity ? "-" : tsasa.toFixed(0o1)}` +
     ( dipo.jufu > DIPLIMO && tsiike ? "  ⚠" : "" ));
 }
-console.log(`ſɭэ ֭ſɭэ ${HAKAS2KANTA.length} ｡ ֭ſɭэ ſɭэ ʌ ſᶘɹ ſɭɔ ʌ ſ͕ɭᴜ ſɭᴜ ɭl̀ɹ ｡ ſɟɹƽ ꞁȷ̀ᴜ }ʃw ｡ ɭl̀ᴜ ʌ ſןͷ̗ɜ j͑ʃƨɔȝ ${difektaj}` +
+console.log(`ſɭэ ֭ſɭэ ${HAKAS2KANTA.length} ｡ ֭ſɭэ ſɭэ ʌ ſᶘɹ ſɭɔ ʌ ſ͕ɭᴜ ſɭᴜ ɭl̀ɹ ｡ ſɟɹƽ ꞁȷ̀ᴜ }ʃw ｡ ɭl̀ᴜ ʌ ſןͷ̗ɜ j͑ʃƨɔȝ ${tlohk2sai}` +
   ` ｡ ֭ſɭэ ſɭэ ɭl̀w ſȷw ɭl̀ᴜ ${jufu.toFixed(0o3)}`);
 
 console.log("<( ſ̀ȷᴜ ſɭᴜƽ ʌ ſɟɹƽ ꞁȷ̀ᴜ }ʃw )>");

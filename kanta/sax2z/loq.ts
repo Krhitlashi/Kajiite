@@ -163,7 +163,7 @@ export function kf2Katama( vop2k2we: KatamaVop2k2we ): Katama {
       masax2z.kmaTsiikeBero = tsiikeBero;
     }
     if ( masax2z.kmaTsiikeKev ) {
-      k2fAcik2(`<span class="catlaq">E</span> ` + skakef("eniri") + ` ` + paqKsaka(masax2z.kmaTsiikeKev.name, masax2z.kmaTsiikeKev.type));
+      k2fAcik2(`<span class="catlaq">E</span> ` + skakef("ku3a") + ` ` + paqKsaka(masax2z.kmaTsiikeKev.name, masax2z.kmaTsiikeKev.type));
       acik2Kfe.classList.add("laqazi");
     } else if ( tsiikeBero && !masax2z.surS2tani ) {
       const kefc2kai = skakef("agoGusti");

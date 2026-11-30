@@ -10378,7 +10378,7 @@ function px01oBikuba(qox2n2k, n, vepat6ni, tsiq, x, z) {
 	return Math.max(0, bikubaPx01o(qox2n2k, n, fx, fz));
 }
 // caht2/vecax2l/kozunu-cah6k6.ts
-function bruo2DH2y2k(x, z) {
+function famaf2DH2y2k(x, z) {
 	const ix = Math.floor(x), iz = Math.floor(z);
 	const fx = x - ix, fz = z - iz;
 	const h = (xi, zi) => {
@@ -10437,7 +10437,7 @@ let s1 = 1;
 const sakxo = () => ((s1 = Math.imul(s1, 1103515245) + 12345 | 0) >>> 0) / 4294967296;
 for (let i = 0; i < 32768; i++) {
 	const x = sakxo() * 2048 - 1024, z = sakxo() * 2048 - 1024;
-	kamau("xetoh2D", xetoh2D(x, z), bruo2DH2y2k(x, z));
+	kamau("xetoh2D", xetoh2D(x, z), famaf2DH2y2k(x, z));
 }
 const N = 192;
 const K = /* @__PURE__ */ new Float32Array(36864);

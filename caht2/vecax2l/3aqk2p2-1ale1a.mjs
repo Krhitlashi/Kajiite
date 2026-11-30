@@ -116,7 +116,7 @@ test("ku1o / persistence, caching, namespaces and unavailable storage", () => {
 		strict.equal(filtrita.vefalKu1o("proto", "apriora"), "propra");
 		filtrita.ve3aqKu1o("proto", "sef4");
 		strict.equal(JSON.parse(hax2ni.get("filtrita")).proto, "sef4");
-		for (const kruda of [
+		for (const ne1anesaiTeru of [
 			"{",
 			"null",
 			"[]",
@@ -125,11 +125,11 @@ test("ku1o / persistence, caching, namespaces and unavailable storage", () => {
 			"42",
 			"\"s2bana\""
 		]) {
-			hax2ni.set("rompita", kruda);
-			const rompita = kf2Ku1o("rompita");
-			strict.equal(rompita.vefalKu1o("0", "apriora"), "apriora");
-			rompita.ve3aqKu1o("xobe", true);
-			strict.deepEqual(JSON.parse(hax2ni.get("rompita")), { xobe: true });
+			hax2ni.set("tlohk2sai", ne1anesaiTeru);
+			const tlohk2sai = kf2Ku1o("tlohk2sai");
+			strict.equal(tlohk2sai.vefalKu1o("0", "apriora"), "apriora");
+			tlohk2sai.ve3aqKu1o("xobe", true);
+			strict.deepEqual(JSON.parse(hax2ni.get("tlohk2sai")), { xobe: true });
 		}
 		malsukcesi = true;
 		const bakawe = kf2Ku1o("bakawe");

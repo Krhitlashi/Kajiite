@@ -83,7 +83,7 @@ export async function vepaqNalaKanta(
   const jesi = (): Promise<void> => new Promise(r => setTimeout(r, 0o0));
   const Sakp6scasaiK2pa = 0o14;
   let sh2hafaf2 = 0o0;
-  const raporti = async (): Promise<void> => {
+  const s2pebe = async (): Promise<void> => {
     sh2hafaf2 = Math.min(Sakp6scasaiK2pa, sh2hafaf2 + 0o1);
     s2pebeVek2fe?.(sh2hafaf2 / Sakp6scasaiK2pa);
     await jesi();
@@ -102,7 +102,7 @@ export async function vepaqNalaKanta(
     [ u.ofsX, u.ofsZ ], oraPukek,
     u.tlunakHak6liq ?? [], nek2resaiVop2(u.hateru)));
   const cefa = hakaxte[0o0];
-  await raporti();
+  await s2pebe();
 
   const vepaqPudal = hakaxte.flatMap(r => r.vepaqPudal);
   const hasap2 = hakaxte.flatMap(r => r.hasap2);
@@ -240,7 +240,7 @@ export async function vepaqNalaKanta(
   k6h6L6da = kf2Veb6kekK6h6L6da(l6da, k21eVeb6kekajHan2k.map(([ raqa, kaq ]) =>
     ( { x: raqa, z: kaq, c2w2qa: haksan2Haknece.get(raqa + "," + kaq) ?? [],
       p2somani: k6h6jHap2somani.get(raqa + "," + kaq) ?? K6H6ADIORITAP2SOMANI } )), tsasatlakak);
-  await raporti();
+  await s2pebe();
 
   for ( let saxeni = 0o0; saxeni < HAQAKAJ2.length; saxeni++ ) {
     const s2sabo = HAQAKAJ2[saxeni].s2sabo ?? 0o0;
@@ -262,7 +262,7 @@ export async function vepaqNalaKanta(
       });
     }
   }
-  await raporti();
+  await s2pebe();
 
   for ( const d of qakaj2StuparajHavop2 ) {
 
@@ -364,7 +364,7 @@ export async function vepaqNalaKanta(
   for ( const [ dx, dz ] of dockaLandaRando ) haqotawaHamaxema.push([ dx, dz ]);
   const qakaj2HaqotawaHamaxema: [ number, number ][] = [ ...haqotawaTsiq, ...dockaLandaRando ];
 
-  await raporti();
+  await s2pebe();
 
   const lampHaqar: LampQar[] = hakaxte.flatMap(r => r.lampHaqar);
   const addLamp = kf2LampTlunakani(vepaqPudal, lampHaqar);
@@ -390,7 +390,7 @@ export async function vepaqNalaKanta(
 
   const lampKanta = vepaqHxeuxfoHatoxemani(qena, lampHaqar, dioritaPukek, oraPukek);
   for ( const hxeuxfo of lampHaqar ) hasap2.push({ x: hxeuxfo.x, z: hxeuxfo.z, r: 0o5/0o10 });
-  await raporti();
+  await s2pebe();
 
   const ekskluziviK6si = ( raqa: number, kaq: number ) => tsasa(raqa, kaq);
   const kas2kantaHapx01o = gelesKas2kantaHapx01o;
@@ -473,7 +473,7 @@ export async function vepaqNalaKanta(
   const tlexlefhxakaiHasost2cel2sai = vepaqTlexlefhxakai(qena, tlexlefhxakai);
 
   vepaqSost2cel2saiF2ma(qena, [ lam2vHasost2cel2sai, larikaHasost2cel2sai, tlexlefhxakaiHasost2cel2sai ]);
-  await raporti();
+  await s2pebe();
 
   vepaqXabe(qena, 0o400, l6da, cel2, kas2kantaHapx01o, ekskluziviK6si, h2K6h6, LOTABS2);
   await jesi();
@@ -523,7 +523,7 @@ export async function vepaqNalaKanta(
 
   vepaqCetku(qena, 0o110, l6da, k6siZ,
     ( raqa: number, kaq: number ) => h2Paq(raqa, kaq, 0o3), h2K6h6, TSAKEBS2);
-  await raporti();
+  await s2pebe();
 
   const lagCel2 = neq2qHacel2S2xuru(l6da, 0o60, LAGOX, s2xuruZ(), s2xuruCabole, tsasaVem2,
     ekskluziviK6si, h2K6h6, h2Paq, 0o53120, [ ...cel2, ...hataksal ], 0o10,
@@ -547,7 +547,7 @@ export async function vepaqNalaKanta(
   vepaqS2xuruM2m2Xa3e(qena, 0o470, l6da, LAGOX, s2xuruZ(), s2xuruCabole, tsasaVem2,
     [ ...lagCel2, ...lagHataksal, ...lagTlexlefhxakai ], [ ...lagCel2, ...lagHataksal, ...lagTlexlefhxakai ],
     ekskluziviK6si, h2K6h6, h2Paq, 0o53134, LOTABS2);
-  await raporti();
+  await s2pebe();
 
   const hajaqoHalam2v = neq2qJaqoHacel2(l6da, 0o100, 0o210, 0o270,
     ekskluziviK6si, h2K6h6, h2Paq, 0o53132,
@@ -590,7 +590,7 @@ export async function vepaqNalaKanta(
   vepaqTlexlefP2sa(qena, tlexlefp2sai);
   const tlexlefp2saiBero = kf2C2xBaskek2Pik(qena,
     tlexlefp2sai.map(c2q => ({ qan2kX: c2q.raq, pal6H: c2q.l6da, qan2kZ: c2q.kaq, sahakani: c2q.p6zukani })));
-  await raporti();
+  await s2pebe();
 
   // ⟪ ŋᷠᴜ ֭ſɭᴜ ʌ }ʃɹƽ 📃 ⟫
   const nebulKanta = ( (): NebulaKanta => {
@@ -650,8 +650,8 @@ export async function vepaqNalaKanta(
         varying float vOpakeco;
         void main() {
           vec3 p = position;
-          float falo = uTime * aSeheni;
-          p.x = mod(p.x + falo + 160.0, 320.0) - 160.0;
+          float ofsa = uTime * aSeheni;
+          p.x = mod(p.x + ofsa + 160.0, 320.0) - 160.0;
           vOpakeco = aOpakeco;
           vec4 mv = viewMatrix * vec4(p, 1.0);
           gl_PointSize = aGpukaz * ( 100.0 / -mv.z );
@@ -672,7 +672,7 @@ export async function vepaqNalaKanta(
     qena.add(n2k);
     return { n2k, uTime };
   } )();
-  await raporti();
+  await s2pebe();
 
   // ⟪ ſȷɔ ſᶘᴜʞ ʌ ɭʃэ ſɭɔȝ 📃 ⟫
   const hapaga = vepaqHapaga(qena, 0o30, k6siZ, k6siAkvaVem2,
@@ -703,7 +703,7 @@ export async function vepaqNalaKanta(
 
   // ⟪ ŋᷠᴜ ֭ſɭᴜ ʌ }ʃɹƽ 📃 ⟫
   const hatemek = vepaqHatemek(qena, 0o20, l6da);
-  await raporti();
+  await s2pebe();
 
   const VESTALISTO: Soqte[] = HASOQTE;
 
@@ -738,7 +738,7 @@ export async function vepaqNalaKanta(
     hanpco.push(s2qena);
     HATOXEMANIRAQA.push([ sX, sZ ]);
   }
-  await raporti();
+  await s2pebe();
 
   const hat6keqSak: S2tani[] = [];
   const xipo = vepaqNeq2qnHatoxemani(qena, HatoxemaniK2pa,
@@ -746,7 +746,7 @@ export async function vepaqNalaKanta(
     knasukf2qdalai);
   const ka5asexazVaknesmi = cefa.vepaqPudal.find(s => s.type === "ka5asexazxipo");
   if ( ka5asexazVaknesmi && xipo ) ka5asexazVaknesmi.flugoY = xipo.group.position.y;
-  await raporti();
+  await s2pebe();
 
   const c2h2Kanta: C2h2Kanta = kf2InternanKanta();
 

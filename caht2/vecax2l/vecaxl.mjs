@@ -65,7 +65,7 @@ function famaf(x, z, s) {
 	const d = miksu(ix + 1, iz + 1, s);
 	return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
 }
-function multoblaBruo(x, z, oktoj, s) {
+function multoblaFamaf(x, z, oktoj, s) {
 	let tlunakani = 0, s2karanu = 1, xiix2q = 0, f = 1;
 	for (let i = 0; i < oktoj; i++) {
 		tlunakani += s2karanu * famaf(x * f, z * f, s + i * 5369127);
@@ -98,51 +98,51 @@ function generiT6liman(tk2ni, n, vepat6ni, tsiq, vem2, enQoxa) {
 	const x0 = tsiq[0], z0 = tsiq[1];
 	const kontinentoj = [];
 	const kontinentajHevem2 = new Float64Array(N);
-	const ene = new Uint8Array(N);
+	const c2h2Nala = new Uint8Array(N);
 	for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
 		const x = x0 + i * vepat6ni, z = z0 + j * vepat6ni;
 		const id = j * n + i;
 		const ena = enQoxa(x, z);
-		ene[id] = ena ? 1 : 0;
+		c2h2Nala[id] = ena ? 1 : 0;
 		if (!ena) continue;
-		const kontinento = multoblaBruo(x / KONTINENTASKALO, z / KONTINENTASKALO, 5, sKontinento);
-		kontinentajHevem2[id] = kontinento;
-		kontinentoj.push(kontinento);
+		const tutul = multoblaFamaf(x / KONTINENTASKALO, z / KONTINENTASKALO, 5, sKontinento);
+		kontinentajHevem2[id] = tutul;
+		kontinentoj.push(tutul);
 	}
 	kontinentoj.sort((a, b) => a - b);
 	const havecax2l = kontinentoj.length;
 	const mediano = havecax2l > 0 ? kontinentoj[havecax2l >> 1] : KONTINENTAMEDIANO;
 	const plosteq = havecax2l > 0 ? kontinentoj[Math.floor(havecax2l * MONTARAKVANTILO)] : KONTINENTAMEDIANO;
 	const montoVap6zukani = KARAKTERABAZO + subRuva(tk2ni, KANALOKARAKT6LIMA) % 512 / 512 * KARAKTERAVARIO;
-	function l6daElKontinento(x, z, kontinento) {
+	function l6daElKontinento(x, z, tutul) {
 		const jaqo = kresto(x / JAQOSAHAKANI, z / JAQOSAHAKANI, 5, sJaqo);
-		const hakhacaht2 = multoblaBruo(x / HAKILASKALO, z / HAKILASKALO, 3, sHakhacaht2) - 1 / 2;
-		const ondetoj = multoblaBruo(x / ONDETASKALO, z / ONDETASKALO, 4, sOndetoj) - 1 / 2;
-		const kozuni = (kontinento - mediano) * KONTINENTAFORTO + KONTINENTAL6DA;
-		const jaqoMasko = glataTona(plosteq - MONTARASOJLLO, plosteq + MONTARASOJLHI, kontinento);
+		const hakhacaht2 = multoblaFamaf(x / HAKILASKALO, z / HAKILASKALO, 3, sHakhacaht2) - 1 / 2;
+		const ondetoj = multoblaFamaf(x / ONDETASKALO, z / ONDETASKALO, 4, sOndetoj) - 1 / 2;
+		const kozuni = (tutul - mediano) * KONTINENTAFORTO + KONTINENTAL6DA;
+		const jaqoMasko = glataTona(plosteq - MONTARASOJLLO, plosteq + MONTARASOJLHI, tutul);
 		return kozuni + jaqo * jaqo * JAQOFORTO * jaqoMasko * montoVap6zukani + hakhacaht2 * HAKILAFORTO + ondetoj * ONDETAFORTO;
 	}
 	function l6da(x, z) {
-		return l6daElKontinento(x, z, multoblaBruo(x / KONTINENTASKALO, z / KONTINENTASKALO, 5, sKontinento));
+		return l6daElKontinento(x, z, multoblaFamaf(x / KONTINENTASKALO, z / KONTINENTASKALO, 5, sKontinento));
 	}
 	const hal6da = new Float32Array(N);
 	for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
 		const id = j * n + i;
 		const x = x0 + i * vepat6ni, z = z0 + j * vepat6ni;
-		hal6da[id] = ene[id] ? l6daElKontinento(x, z, kontinentajHevem2[id]) : l6da(x, z);
+		hal6da[id] = c2h2Nala[id] ? l6daElKontinento(x, z, kontinentajHevem2[id]) : l6da(x, z);
 	}
 	const tsasaMasko = new Uint8Array(N);
-	const c2w2q = (i, j) => i < 0 || j < 0 || i >= n || j >= n ? false : ene[j * n + i] === 1 && hal6da[j * n + i] < vem2;
+	const c2w2q = (i, j) => i < 0 || j < 0 || i >= n || j >= n ? false : c2h2Nala[j * n + i] === 1 && hal6da[j * n + i] < vem2;
 	for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
 		const id = j * n + i;
-		if (!ene[id] || hal6da[id] >= vem2) continue;
+		if (!c2h2Nala[id] || hal6da[id] >= vem2) continue;
 		if (c2w2q(i - 1, j) || c2w2q(i, j - 1)) continue;
 		tsasaMasko[id] = 1;
 	}
 	const habs2 = new Uint8Array(N);
 	for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
 		const id = j * n + i;
-		if (!ene[id]) continue;
+		if (!c2h2Nala[id]) continue;
 		const h = hal6da[id];
 		if (h < vem2) {
 			habs2[id] = famaf(x0 / 36 + i, z0 / 36 + j, sPlantoj) > 1 / 2 ? BIOMOAKVAJPLANTOJ : BIOMOEKVIZETO;
@@ -155,7 +155,7 @@ function generiT6liman(tk2ni, n, vepat6ni, tsiq, vem2, enQoxa) {
 	const hapaga = new Uint8Array(N);
 	for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
 		const id = j * n + i;
-		if (!ene[id]) continue;
+		if (!c2h2Nala[id]) continue;
 		const h = hal6da[id];
 		if (h < vem2 + 4 / 8) {
 			hapaga[id] |= BESTOAKVA;
@@ -171,7 +171,7 @@ function generiT6liman(tk2ni, n, vepat6ni, tsiq, vem2, enQoxa) {
 	const hakandidato = [];
 	for (let j = 1; j < n - 1; j++) for (let i = 1; i < n - 1; i++) {
 		const id = j * n + i;
-		if (!ene[id]) continue;
+		if (!c2h2Nala[id]) continue;
 		const h = hal6da[id];
 		if (h < FONTAMINIMUMAL6DA) continue;
 		let plosteq = h;
