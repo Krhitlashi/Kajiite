@@ -1,28 +1,27 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ſᶘᴜȝ 📃 ⧽≻
 
 import * as THREE from "three";
-import { vas2flof, kf2P2t6zoTahaq, ve3aqTahaq } from "./pukek.js";
+import { kf2P2t6zoTahaq, ve3aqTahaq } from "./pukek.js";
+import { weh2Ruva } from "../haweh2.js";
+
+const N2K1AQVEK2FE = 0o10;
 
 export const kf2HaranCac2sex = ve3aqTahaq((): THREE.CanvasTexture => {
   const p2t6zoSefi = 0o400;
-  return kf2P2t6zoTahaq(p2t6zoSefi, p2t6zoSefi, p2t6zo => {
-    const weh2Ca1ara = [ "#606060", "#888888", "#d8d8d8", "#e8e8e8" ];
-    p2t6zo.fillStyle = "#b8b8b8";
+  const tahaq = kf2P2t6zoTahaq(p2t6zoSefi, p2t6zoSefi, p2t6zo => {
+    const weh2Ca1ara = [ 0xa8a8a8, 0xb8b8b8, 0xc8c8c8, 0xb8b8b8 ];
+    p2t6zo.fillStyle = weh2Ruva(0x989898);
     p2t6zo.fillRect(0o0, 0o0, p2t6zoSefi, p2t6zoSefi);
-    p2t6zo.lineCap = "round";
-    p2t6zo.lineJoin = "round";
-    for ( let bahaskek2 = 0o0; bahaskek2 < 0o100; bahaskek2++ ) {
-      const sefi = ( bahaskek2 + 0o1/0o2 ) * p2t6zoSefi / 0o100;
-      const s2sabo = Math.sin(bahaskek2 * 0o5) * p2t6zoSefi / 0o100;
-      p2t6zo.strokeStyle = weh2Ca1ara[bahaskek2 % weh2Ca1ara.length];
-      p2t6zo.lineWidth = bahaskek2 % 0o4 === 0o0 ? 0o2 : 0o1;
-      vas2flof(p2t6zo, p2t6zoSefi, () => {
-        p2t6zo.beginPath();
-        p2t6zo.moveTo(sefi, 0o0);
-        p2t6zo.bezierCurveTo(sefi + s2sabo, p2t6zoSefi * 0o1/0o4,
-          sefi - s2sabo, p2t6zoSefi * 0o3/0o4, sefi + s2sabo * 0o1/0o2, p2t6zoSefi);
-        p2t6zo.stroke();
-      });
+    const sefiTahaq = p2t6zoSefi / N2K1AQVEK2FE;
+    for ( let bahaskek2 = 0o0; bahaskek2 < N2K1AQVEK2FE; bahaskek2++ ) {
+      const kozonu = Math.min(bahaskek2, N2K1AQVEK2FE - 0o1 - bahaskek2);
+      p2t6zo.fillStyle = weh2Ruva(weh2Ca1ara[kozonu % 0o4]);
+      p2t6zo.fillRect(bahaskek2 * sefiTahaq + sefiTahaq * 0o1/0o10, 0o0,
+        sefiTahaq * 0o3/0o4, p2t6zoSefi);
     }
-  }, [ 0o3, 0o1 ], { s2haba: 0o4 });
+  }, [ 0o1, 0o1 ], { s2haba: 0o4 });
+  tahaq.magFilter = THREE.NearestFilter;
+  tahaq.minFilter = THREE.LinearMipmapLinearFilter;
+  tahaq.generateMipmaps = true;
+  return tahaq;
 });

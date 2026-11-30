@@ -1,8 +1,9 @@
 // ≺⧼ ſ͕ɭᴜ ſ̀ȷᴜȝ 👕 ⧽≻
 
-import { HASOQTE, HATSAQHAXE, TSAQWEH2J, kf2TsaqKix2,
+import { HASOQTE, HATSAQHAXE, TSAQWEH2J,
   vefalSoqte, vefalTsaqHaxe, vefalTsaqWeh2 } from "../../skek2/hasoqte/hasoqte.js";
 import { kf2SoqteKix2 } from "../../skek2/hasoqte/soqte-kix2.js";
+import { kf2TsaqKix2 } from "../../skek2/hasoqte/tsaq-kix2.js";
 import type { Soqte, TsaqHaxe } from "../../skek2/hasoqte/hasoqte.js";
 import { weh2Ruva } from "../../skek2/p6kpu/haweh2.js";
 import type { S2qena } from "../../skek2/pudal/hamaz.js";

@@ -49,6 +49,7 @@ export interface S2qena {
   tamasoqtesaiCtaHakek: THREE.Object3D[];
 
   c2h2Hate: THREE.Object3D;
+  wepo: THREE.Mesh;
 
   soqHakek: THREE.Object3D[];
   hasoqte: THREE.Object3D[];
@@ -256,6 +257,7 @@ export function vepaqS2qena(soqteHaxe: Soqte, tsaqCatlaq = "c2na1aq",
     tsaqHate,
     tamasoqtesaiCtaHakek,
     c2h2Hate,
+    wepo,
     soqHakek,
     hasoqte,
     catsaraSoqte(vem2: Soqte) {

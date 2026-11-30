@@ -1,6 +1,5 @@
 // ≺⧼ ֭ſɭᴜ j͑ʃɜ ſ͕ɭƨɔ 👕 ⧽≻
 
-import { weh2Ruva } from "../p6kpu/haweh2.js";
 import { baz2SexiaK6h6 } from "../p6kpu/cac2sex/pukek.js";
 
 export interface Soqte {
@@ -67,54 +66,5 @@ export function ausexi(kuns2bana: CanvasRenderingContext2D,
 ): void {
   kuns2bana.fillStyle = weh2;
   kuns2bana.fill(baz2SexiaK6h6(cX, cy, r, r));
-}
-
-export function kf2TsaqKix2(haxe: TsaqHaxe, weh2?: number): HTMLCanvasElement {
-  const p2t6zo = document.createElement("canvas");
-  p2t6zo.width = 0o210; p2t6zo.height = 0o300;
-  const kuns2bana = p2t6zo.getContext("2d")!;
-  const H = weh2Ruva(weh2 ?? haxe.weh2);
-  const tozaX = 0o104, wopoY = 0o66, wopoR = 0o20;
-
-  kuns2bana.fillStyle = "rgba(0,16,8,0.9)";
-  kuns2bana.fillRect(0o0, 0o0, 0o210, 0o300);
-
-  kuns2bana.fillStyle = "#282828";
-  kuns2bana.beginPath();
-  kuns2bana.moveTo(0o40, 0o300); kuns2bana.lineTo(0o150, 0o300);
-  kuns2bana.lineTo(0o140, 0o130); kuns2bana.quadraticCurveTo(0o126, 0o114, 0o104, 0o114);
-  kuns2bana.quadraticCurveTo(0o60, 0o114, 0o40, 0o130);
-  kuns2bana.closePath();
-  kuns2bana.fill();
-
-  kuns2bana.fillStyle = "#605050";
-  kuns2bana.fillRect(0o77, 0o102, 0o14, 0o20);
-
-  kuns2bana.beginPath();
-  kuns2bana.arc(tozaX, wopoY, wopoR, 0o0, Math.PI * 0o2);
-  kuns2bana.fill();
-
-  kuns2bana.fillStyle = H;
-  if ( haxe.ksaka === "saf" ) {
-    kuns2bana.beginPath();
-    kuns2bana.moveTo(tozaX - wopoR, wopoY - 0o2);
-    kuns2bana.lineTo(tozaX - wopoR - 0o6, 0o136);
-    kuns2bana.lineTo(tozaX - wopoR - 0o2, 0o130);
-    kuns2bana.lineTo(tozaX - wopoR - 0o6, 0o142);
-    kuns2bana.lineTo(tozaX - 0o3, 0o130);
-    kuns2bana.lineTo(tozaX + 0o3, 0o142);
-    kuns2bana.lineTo(tozaX + wopoR + 0o6, 0o130);
-    kuns2bana.lineTo(tozaX + wopoR + 0o2, 0o136);
-    kuns2bana.lineTo(tozaX + wopoR, wopoY - 0o2);
-    kuns2bana.closePath();
-    kuns2bana.fill();
-  }
-
-  kuns2bana.beginPath();
-  kuns2bana.arc(tozaX, wopoY, wopoR + 0o2, Math.PI, Math.PI * 0o2);
-  kuns2bana.closePath();
-  kuns2bana.fill();
-
-  return p2t6zo;
 }
 

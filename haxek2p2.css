@@ -182,7 +182,7 @@ body.ts2na #mobHakama { display:block; }
 /* ⟪ blur ｡ j͑ʃᴜ ｡ 📃 ⟫ */
 #saxeo.finita ~ #saxeoFono { visibility:hidden; }
 /* ⟨ .n2tase , .aih , .saxesukef , maxema ｡ button ｡ 📃 ⟩ */
-#saxeo, #mondPagho, #agordPagho, #informPagho, #hasoqtePagho, #lingvPagho { position:fixed; inset:0; box-sizing:border-box; display:flex; flex-flow:column; align-items:stretch; align-self:stretch; justify-content:center; padding:var(--អារេងព៏); overflow:auto; }
+#saxeo, #mondPagho, #agordPagho, #informPagho, #hasoqtePagho, #lingvPagho { position:fixed; inset:0; box-sizing:border-box; display:flex; flex-flow:column; align-items:stretch; align-self:stretch; justify-content:safe center; padding:var(--អារេងព៏); overflow:auto; }
 #saxeo { z-index:11; }
 /* ⟨ ſɟᴜ ſᶘɹ }ʃᴜ ｡ maxema ｡ ſɟƨᴜ ŋᷠᴜ j͑ʃᴜꞇ ｡
    j͑ʃэ ɭ(ᴜ ｡ 📃 ⟩ */
