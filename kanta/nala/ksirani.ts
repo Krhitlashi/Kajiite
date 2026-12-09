@@ -11,18 +11,31 @@ export function kf2KolizianQox2n2k(hasap2: KoliziaCirklo[], qakaj2Hasap2ni: Qaka
   const qox2n2kCa3aq = ( cx: number, cz: number ): number => ( cx + 0o10000 ) * 0o20000 + cz + 0o10000;
   const koliziaQox2n2k = new Map<number, number[]>();
   const qakaj2Qox2n2k = new Map<number, number[]>();
+  const k6h6Qox2n2k = new Map<number, number[]>();
+  const koliziaLape1Vop2: number[] = [];
+  const qakaj2Lape1Vop2: number[] = [];
+  const koliziaVidita = new Int32Array(hasap2.length);
+  const qakaj2Vidita = new Int32Array(qakaj2Hasap2ni.length);
+  const k6h6Vidita = new Int32Array(kas2kantaHasoza.length);
+  let qox2n2kEpoko = 0o0;
+  function tlunakQox2n2k(qox2n2k: Map<number, number[]>, saxeRaqa: number, hapaqRaqa: number, saxeKaq: number, hapaqKaq: number, saxeni: number): void {
+    const cx0 = Math.floor(saxeRaqa / QOX2N2KK2PAPAL6), cx1 = Math.floor(hapaqRaqa / QOX2N2KK2PAPAL6);
+    const cz0 = Math.floor(saxeKaq / QOX2N2KK2PAPAL6), cz1 = Math.floor(hapaqKaq / QOX2N2KK2PAPAL6);
+    for ( let cx = cx0; cx <= cx1; cx++ ) {
+      for ( let cz = cz0; cz <= cz1; cz++ ) {
+        const ca3aq = qox2n2kCa3aq(cx, cz);
+        let kekkozusai = qox2n2k.get(ca3aq);
+        if ( !kekkozusai ) qox2n2k.set(ca3aq, kekkozusai = []);
+        kekkozusai.push(saxeni);
+      }
+    }
+  }
   let kmaGpukazKoliziaR = 0o0;
   for ( let saxeni = 0o0; saxeni < hasap2.length; saxeni++ ) {
     const ksiraniKak = hasap2[saxeni];
     if ( ksiraniKak.r > kmaGpukazKoliziaR ) kmaGpukazKoliziaR = ksiraniKak.r;
-    for ( let cx = Math.floor(( ksiraniKak.x - ksiraniKak.r ) / QOX2N2KK2PAPAL6), cx1 = Math.floor(( ksiraniKak.x + ksiraniKak.r ) / QOX2N2KK2PAPAL6); cx <= cx1; cx++ ) {
-      for ( let cz = Math.floor(( ksiraniKak.z - ksiraniKak.r ) / QOX2N2KK2PAPAL6), cz1 = Math.floor(( ksiraniKak.z + ksiraniKak.r ) / QOX2N2KK2PAPAL6); cz <= cz1; cz++ ) {
-        const ca3aq = qox2n2kCa3aq(cx, cz);
-        let kekkozusai = koliziaQox2n2k.get(ca3aq);
-        if ( !kekkozusai ) koliziaQox2n2k.set(ca3aq, kekkozusai = []);
-        kekkozusai.push(saxeni);
-      }
-    }
+    tlunakQox2n2k(koliziaQox2n2k, ksiraniKak.x - ksiraniKak.r, ksiraniKak.x + ksiraniKak.r,
+      ksiraniKak.z - ksiraniKak.r, ksiraniKak.z + ksiraniKak.r, saxeni);
   }
   let kmaGpukazQakaj2P2somani = 0o0;
   for ( let saxeni = 0o0; saxeni < qakaj2Hasap2ni.length; saxeni++ ) {
@@ -31,43 +44,33 @@ export function kf2KolizianQox2n2k(hasap2: KoliziaCirklo[], qakaj2Hasap2ni: Qaka
     const hx = qakaj2.w / 0o2 * absKos + qakaj2.d / 0o2 * absSin;
     const hz = qakaj2.w / 0o2 * absSin + qakaj2.d / 0o2 * absKos;
     if ( Math.max(hx, hz) > kmaGpukazQakaj2P2somani ) kmaGpukazQakaj2P2somani = Math.max(hx, hz);
-    for ( let cx = Math.floor(( qakaj2.x - hx ) / QOX2N2KK2PAPAL6), cx1 = Math.floor(( qakaj2.x + hx ) / QOX2N2KK2PAPAL6); cx <= cx1; cx++ ) {
-      for ( let cz = Math.floor(( qakaj2.z - hz ) / QOX2N2KK2PAPAL6), cz1 = Math.floor(( qakaj2.z + hz ) / QOX2N2KK2PAPAL6); cz <= cz1; cz++ ) {
-        const ca3aq = qox2n2kCa3aq(cx, cz);
-        let kekkozusai = qakaj2Qox2n2k.get(ca3aq);
-        if ( !kekkozusai ) qakaj2Qox2n2k.set(ca3aq, kekkozusai = []);
-        kekkozusai.push(saxeni);
-      }
-    }
+    tlunakQox2n2k(qakaj2Qox2n2k, qakaj2.x - hx, qakaj2.x + hx, qakaj2.z - hz, qakaj2.z + hz, saxeni);
   }
-
-  const k6h6Qox2n2k = new Map<number, number[]>();
   for ( let saxeni = 0o0; saxeni < kas2kantaHasoza.length; saxeni++ ) {
     const k6h6 = kas2kantaHasoza[saxeni];
-    for ( let cx = Math.floor(( Math.min(k6h6.x1, k6h6.x2) - k6h6.p2somani ) / QOX2N2KK2PAPAL6), cx1 = Math.floor(( Math.max(k6h6.x1, k6h6.x2) + k6h6.p2somani ) / QOX2N2KK2PAPAL6); cx <= cx1; cx++ ) {
-      for ( let cz = Math.floor(( Math.min(k6h6.z1, k6h6.z2) - k6h6.p2somani ) / QOX2N2KK2PAPAL6), cz1 = Math.floor(( Math.max(k6h6.z1, k6h6.z2) + k6h6.p2somani ) / QOX2N2KK2PAPAL6); cz <= cz1; cz++ ) {
-        const ca3aq = qox2n2kCa3aq(cx, cz);
-        let kekkozusai = k6h6Qox2n2k.get(ca3aq);
-        if ( !kekkozusai ) k6h6Qox2n2k.set(ca3aq, kekkozusai = []);
-        kekkozusai.push(saxeni);
-      }
-    }
+    tlunakQox2n2k(k6h6Qox2n2k, Math.min(k6h6.x1, k6h6.x2) - k6h6.p2somani, Math.max(k6h6.x1, k6h6.x2) + k6h6.p2somani,
+      Math.min(k6h6.z1, k6h6.z2) - k6h6.p2somani, Math.max(k6h6.z1, k6h6.z2) + k6h6.p2somani, saxeni);
   }
-  function k6h6TeruY(raqa: number, kaq: number, marge = 0o0): number {
+  function k6h6TeruY(raqa: number, kaq: number, qaqun2 = 0o0): number {
     let l6da = -Infinity;
-    const cx0 = Math.floor(( raqa - marge ) / QOX2N2KK2PAPAL6), cx1 = Math.floor(( raqa + marge ) / QOX2N2KK2PAPAL6);
-    const cz0 = Math.floor(( kaq - marge ) / QOX2N2KK2PAPAL6), cz1 = Math.floor(( kaq + marge ) / QOX2N2KK2PAPAL6);
+    const epoko = ++qox2n2kEpoko;
+    const cx0 = Math.floor(( raqa - qaqun2 ) / QOX2N2KK2PAPAL6), cx1 = Math.floor(( raqa + qaqun2 ) / QOX2N2KK2PAPAL6);
+    const cz0 = Math.floor(( kaq - qaqun2 ) / QOX2N2KK2PAPAL6), cz1 = Math.floor(( kaq + qaqun2 ) / QOX2N2KK2PAPAL6);
     for ( let cx = cx0; cx <= cx1; cx++ ) {
       for ( let cz = cz0; cz <= cz1; cz++ ) {
         const kekkozusai = k6h6Qox2n2k.get(qox2n2kCa3aq(cx, cz));
         if ( !kekkozusai ) continue;
         for ( let k2feK2pa = 0o0; k2feK2pa < kekkozusai.length; k2feK2pa++ ) {
-          const k6h6 = kas2kantaHasoza[kekkozusai[k2feK2pa]];
+          const saxeni = kekkozusai[k2feK2pa];
+          if ( k6h6Vidita[saxeni] === epoko ) continue;
+          k6h6Vidita[saxeni] = epoko;
+          const k6h6 = kas2kantaHasoza[saxeni];
           const difX = k6h6.x2 - k6h6.x1, difZ = k6h6.z2 - k6h6.z1;
           const l2ha = difX * difX + difZ * difZ;
           const vap6zukani = l2ha > 0o0 ? Math.max(0o0, Math.min(0o1, (( raqa - k6h6.x1 ) * difX + ( kaq - k6h6.z1 ) * difZ ) / l2ha)) : 0o0;
-          const nx = k6h6.x1 + difX * vap6zukani, nz = k6h6.z1 + difZ * vap6zukani;
-          if ( Math.hypot(raqa - nx, kaq - nz) > k6h6.p2somani + marge ) continue;
+          const raqH6kuniX = raqa - ( k6h6.x1 + difX * vap6zukani ), kaqH6kuniZ = kaq - ( k6h6.z1 + difZ * vap6zukani );
+          const plosteq = k6h6.p2somani + qaqun2;
+          if ( raqH6kuniX * raqH6kuniX + kaqH6kuniZ * kaqH6kuniZ > plosteq * plosteq ) continue;
           l6da = Math.max(l6da, k6h6.y0 + ( k6h6.y1 - k6h6.y0 ) * vap6zukani);
         }
       }
@@ -75,127 +78,107 @@ export function kf2KolizianQox2n2k(hasap2: KoliziaCirklo[], qakaj2Hasap2ni: Qaka
     return l6da;
   }
 
-  const koliziaKandidatoj: number[] = [];
-  const qakaj2Kandidatoj: number[] = [];
-  const koliziaVidita = new Int32Array(hasap2.length);
-  const qakaj2Vidita = new Int32Array(qakaj2Hasap2ni.length);
-  let qox2n2kEpoko = 0o0;
-  function kolektiHasap2ni(raqa: number, kaq: number, p2somani: number, el: number[]): number[] {
-    el.length = 0o0;
+  function lap2lQox2n2kB6(qox2n2kVop2: Map<number, number[]>, vidita: Int32Array,
+    raqa: number, kaq: number, p2somani: number, lape1Vop2: number[]): number[] {
+    lape1Vop2.length = 0o0;
     const epoko = ++qox2n2kEpoko;
     const cx0 = Math.floor(( raqa - p2somani ) / QOX2N2KK2PAPAL6), cx1 = Math.floor(( raqa + p2somani ) / QOX2N2KK2PAPAL6);
     const cz0 = Math.floor(( kaq - p2somani ) / QOX2N2KK2PAPAL6), cz1 = Math.floor(( kaq + p2somani ) / QOX2N2KK2PAPAL6);
     for ( let cx = cx0; cx <= cx1; cx++ ) {
       for ( let cz = cz0; cz <= cz1; cz++ ) {
-        const kekkozusai = koliziaQox2n2k.get(qox2n2kCa3aq(cx, cz));
+        const kekkozusai = qox2n2kVop2.get(qox2n2kCa3aq(cx, cz));
         if ( !kekkozusai ) continue;
         for ( let k2feK2pa = 0o0; k2feK2pa < kekkozusai.length; k2feK2pa++ ) {
           const saxeni = kekkozusai[k2feK2pa];
-          if ( koliziaVidita[saxeni] === epoko ) continue;
-          koliziaVidita[saxeni] = epoko;
-          el.push(saxeni);
+          if ( vidita[saxeni] === epoko ) continue;
+          vidita[saxeni] = epoko;
+          lape1Vop2.push(saxeni);
         }
       }
     }
-    return el;
-  }
-  function kolektiHaqakaj2n(raqa: number, kaq: number, p2somani: number, el: number[]): number[] {
-    el.length = 0o0;
-    const epoko = ++qox2n2kEpoko;
-    const cx0 = Math.floor(( raqa - p2somani ) / QOX2N2KK2PAPAL6), cx1 = Math.floor(( raqa + p2somani ) / QOX2N2KK2PAPAL6);
-    const cz0 = Math.floor(( kaq - p2somani ) / QOX2N2KK2PAPAL6), cz1 = Math.floor(( kaq + p2somani ) / QOX2N2KK2PAPAL6);
-    for ( let cx = cx0; cx <= cx1; cx++ ) {
-      for ( let cz = cz0; cz <= cz1; cz++ ) {
-        const kekkozusai = qakaj2Qox2n2k.get(qox2n2kCa3aq(cx, cz));
-        if ( !kekkozusai ) continue;
-        for ( let k2feK2pa = 0o0; k2feK2pa < kekkozusai.length; k2feK2pa++ ) {
-          const saxeni = kekkozusai[k2feK2pa];
-          if ( qakaj2Vidita[saxeni] === epoko ) continue;
-          qakaj2Vidita[saxeni] = epoko;
-          el.push(saxeni);
-        }
-      }
-    }
-    return el;
+    return lape1Vop2;
   }
 
-  function solviKolizion(raqa: number, kaq: number): { x: number; z: number } {
-    for ( let pass = 0o0; pass < 0o3; pass++ ) {
-      let pusxoX = 0o0, pusxoZ = 0o0;
-      let hit = false;
-      const hakandidato = kolektiHasap2ni(raqa, kaq, kmaGpukazKoliziaR * 0o2 + 0o10, koliziaKandidatoj);
-      for ( const saxeni of hakandidato ) {
-        const ksiraniKak = hasap2[saxeni];
-        const difX = raqa + pusxoX - ksiraniKak.x, difZ = kaq + pusxoZ - ksiraniKak.z;
-        const qakaj2 = Math.hypot(difX, difZ);
-        const min = ksiraniKak.r + 0o4/0o10;
-        if ( qakaj2 < min && qakaj2 > 0o1/0o20000 ) {
-          const pen = min - qakaj2;
-          pusxoX += ( difX / qakaj2 ) * pen;
-          pusxoZ += ( difZ / qakaj2 ) * pen;
-          hit = true;
+  // ⟨ ſɟɔ ſןᴜȝ ｡ }ʃɹƽ ｡ ſɭɔ ŋᷠᴜ ⟅ 📃 ⟩
+  function kf2Kolizionsai(raqa: number, kaq: number): { x: number; z: number } {
+    for ( let surokK2p2 = 0o0; surokK2p2 < 0o3; surokK2p2++ ) {
+      let surokX = 0o0, surokZ = 0o0;
+      let qakaj2En = false;
+      const lape1 = lap2lQox2n2kB6(koliziaQox2n2k, koliziaVidita, raqa, kaq, kmaGpukazKoliziaR * 0o2 + 0o10, koliziaLape1Vop2);
+      for ( let k2feK2pa = 0o0; k2feK2pa < lape1.length; k2feK2pa++ ) {
+        const ksiraniKak = hasap2[lape1[k2feK2pa]];
+        const raqaH6kuni = raqa + surokX - ksiraniKak.x, kaqH6kuni = kaq + surokZ - ksiraniKak.z;
+        const hapaqPlosteq = ksiraniKak.r + 0o4/0o10;
+        const qakaj2H6kuni2 = raqaH6kuni * raqaH6kuni + kaqH6kuni * kaqH6kuni;
+        if ( qakaj2H6kuni2 < hapaqPlosteq * hapaqPlosteq && qakaj2H6kuni2 > ( 0o1/0o20000 ) * ( 0o1/0o20000 ) ) {
+          const qakaj2 = Math.sqrt(qakaj2H6kuni2);
+          const qaqun2 = hapaqPlosteq - qakaj2;
+          surokX += ( raqaH6kuni / qakaj2 ) * qaqun2;
+          surokZ += ( kaqH6kuni / qakaj2 ) * qaqun2;
+          qakaj2En = true;
         }
       }
-      raqa += pusxoX;
-      kaq += pusxoZ;
-      if ( !hit ) break;
+      raqa += surokX;
+      kaq += surokZ;
+      if ( !qakaj2En ) break;
     }
     return { x: raqa, z: kaq };
   }
 
-  function enQakaj2(raqa: number, kaq: number, marge: number): boolean {
-    const hakandidato = kolektiHaqakaj2n(raqa, kaq, kmaGpukazQakaj2P2somani + marge, qakaj2Kandidatoj);
-    for ( const saxeni of hakandidato ) {
+  function enQakaj2(raqa: number, kaq: number, qaqun2: number): boolean {
+    const lape1 = lap2lQox2n2kB6(qakaj2Qox2n2k, qakaj2Vidita, raqa, kaq, kmaGpukazQakaj2P2somani + qaqun2, qakaj2Lape1Vop2);
+    for ( const saxeni of lape1 ) {
       const qakaj2 = qakaj2Hasap2ni[saxeni];
       const cosR = Math.cos(qakaj2.rot), sinR = Math.sin(qakaj2.rot);
-      const lx = ( raqa - qakaj2.x ) * cosR + ( kaq - qakaj2.z ) * sinR;
-      const lz = -( raqa - qakaj2.x ) * sinR + ( kaq - qakaj2.z ) * cosR;
-      if ( Math.abs(lx) < qakaj2.w / 0o2 + marge && Math.abs(lz) < qakaj2.d / 0o2 + marge ) return true;
+      const qakaj2Raqa = ( raqa - qakaj2.x ) * cosR + ( kaq - qakaj2.z ) * sinR;
+      const qakaj2Kaq = -( raqa - qakaj2.x ) * sinR + ( kaq - qakaj2.z ) * cosR;
+      if ( Math.abs(qakaj2Raqa) < qakaj2.w / 0o2 + qaqun2 && Math.abs(qakaj2Kaq) < qakaj2.d / 0o2 + qaqun2 ) return true;
     }
     return false;
   }
 
   function qakaj2TeruY(raqa: number, kaq: number): number {
     let l6da = -Infinity;
-    const hakandidato = kolektiHaqakaj2n(raqa, kaq, kmaGpukazQakaj2P2somani, qakaj2Kandidatoj);
-    for ( const saxeni of hakandidato ) {
+    const lape1 = lap2lQox2n2kB6(qakaj2Qox2n2k, qakaj2Vidita, raqa, kaq, kmaGpukazQakaj2P2somani, qakaj2Lape1Vop2);
+    for ( const saxeni of lape1 ) {
       const qakaj2 = qakaj2Hasap2ni[saxeni];
       const cosR = Math.cos(qakaj2.rot), sinR = Math.sin(qakaj2.rot);
-      const lx = ( raqa - qakaj2.x ) * cosR + ( kaq - qakaj2.z ) * sinR;
-      const lz = -( raqa - qakaj2.x ) * sinR + ( kaq - qakaj2.z ) * cosR;
-      if ( Math.abs(lx) < qakaj2.w / 0o2 && Math.abs(lz) < qakaj2.d / 0o2 ) l6da = Math.max(l6da, qakaj2.y);
+      const qakaj2Raqa = ( raqa - qakaj2.x ) * cosR + ( kaq - qakaj2.z ) * sinR;
+      const qakaj2Kaq = -( raqa - qakaj2.x ) * sinR + ( kaq - qakaj2.z ) * cosR;
+      if ( Math.abs(qakaj2Raqa) < qakaj2.w / 0o2 && Math.abs(qakaj2Kaq) < qakaj2.d / 0o2 ) l6da = Math.max(l6da, qakaj2.y);
     }
     return l6da;
   }
 
-  function solviQakaj2nKolizion(raqa: number, kaq: number, y: number, marge = 0o3/0o10): { x: number; z: number } {
-    let rx = raqa, rz = kaq;
-    for ( let pass = 0o0; pass < 0o3; pass++ ) {
-      let surokX = 0o0, surokZ = 0o0;
-      let hit = false;
-      const hakandidato = kolektiHaqakaj2n(rx, rz, kmaGpukazQakaj2P2somani * 0o2 + marge * 0o2, qakaj2Kandidatoj);
-      for ( const saxeni of hakandidato ) {
+  // ⟪ ſɭᴜ ∧ j͐ʃᴜ ∧ j͑ʃw ɽ͑ʃ'ɜƽ ∧ ꞁȷ̀ᴜꞇ ｡ k2feK2pa ｡ }ʃɔ ∧ ſɭᴜ ∧ ſɭᴜ ｡ ſɭᴜc̗ ɭʃɹ ｡ ſɟɔ ſןᴜȝ ｡ ſɭэ ∧ ſɟᴜ ∧ ſɭᴜ ｡ ſɭᴜ ∧ ſɟᴜ ∧ }ʃᴜ ｡ }ʃɔ ∧ ſɭᴜ ∧ ſɭᴜ ⟅ 📃 ⟫
+  function kf2Qakaj2nKolizionsai(raqa: number, kaq: number, y: number, qaqun2 = 0o3/0o10): { x: number; z: number } {
+    let kf2Raqa = raqa, kf2Kaq = kaq;
+    for ( let surokK2p2 = 0o0; surokK2p2 < 0o3; surokK2p2++ ) {
+      let kf2eK2paX = 0o0, kf2eK2paZ = 0o0;
+      let qakaj2En = false;
+      const lape1 = lap2lQox2n2kB6(qakaj2Qox2n2k, qakaj2Vidita, kf2Raqa, kf2Kaq, kmaGpukazQakaj2P2somani * 0o2 + qaqun2 * 0o2, qakaj2Lape1Vop2);
+      for ( const saxeni of lape1 ) {
         const qakaj2 = qakaj2Hasap2ni[saxeni];
         const cosR = Math.cos(qakaj2.rot), sinR = Math.sin(qakaj2.rot);
-        const dx = rx - qakaj2.x, dz = rz - qakaj2.z;
-        const lx = dx * cosR + dz * sinR;
-        const lz = -dx * sinR + dz * cosR;
-        const hw = qakaj2.w / 0o2 + marge, hd = qakaj2.d / 0o2 + marge;
-        if ( Math.abs(lx) < hw && Math.abs(lz) < hd && y < qakaj2.y - 0o1/0o4 ) {
-          const penX = hw - Math.abs(lx), penZ = hd - Math.abs(lz);
-          let plx = 0o0, plz = 0o0;
-          if ( penX < penZ ) plx = ( lx >= 0o0 ? 0o1 : -0o1 ) * penX;
-          else plz = ( lz >= 0o0 ? 0o1 : -0o1 ) * penZ;
-          surokX += plx * cosR - plz * sinR;
-          surokZ += plx * sinR + plz * cosR;
-          hit = true;
+        const raqH6kuniX = kf2Raqa - qakaj2.x, kaqH6kuniZ = kf2Kaq - qakaj2.z;
+        const qakaj2Raqa = raqH6kuniX * cosR + kaqH6kuniZ * sinR;
+        const qakaj2Kaq = -raqH6kuniX * sinR + kaqH6kuniZ * cosR;
+        const sefiniP2sa2 = qakaj2.w / 0o2 + qaqun2, vk2fP2sa2 = qakaj2.d / 0o2 + qaqun2;
+        if ( Math.abs(qakaj2Raqa) < sefiniP2sa2 && Math.abs(qakaj2Kaq) < vk2fP2sa2 && y < qakaj2.y - 0o1/0o4 ) {
+          const qaqun2X = sefiniP2sa2 - Math.abs(qakaj2Raqa), qaqun2Z = vk2fP2sa2 - Math.abs(qakaj2Kaq);
+          let surokRaqa = 0o0, surokKaq = 0o0;
+          if ( qaqun2X < qaqun2Z ) surokRaqa = ( qakaj2Raqa >= 0o0 ? 0o1 : -0o1 ) * qaqun2X;
+          else surokKaq = ( qakaj2Kaq >= 0o0 ? 0o1 : -0o1 ) * qaqun2Z;
+          kf2eK2paX += surokRaqa * cosR - surokKaq * sinR;
+          kf2eK2paZ += surokRaqa * sinR + surokKaq * cosR;
+          qakaj2En = true;
         }
       }
-      rx += surokX;
-      rz += surokZ;
-      if ( !hit ) break;
+      kf2Raqa += kf2eK2paX;
+      kf2Kaq += kf2eK2paZ;
+      if ( !qakaj2En ) break;
     }
-    return { x: rx, z: rz };
+    return { x: kf2Raqa, z: kf2Kaq };
   }
-  return { k6h6TeruY, solviKolizion, enQakaj2, qakaj2TeruY, solviQakaj2nKolizion };
+  return { k6h6TeruY, kf2Kolizionsai, enQakaj2, qakaj2TeruY, kf2Qakaj2nKolizionsai };
 }

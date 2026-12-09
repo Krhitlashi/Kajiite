@@ -10364,17 +10364,17 @@ new Int8Array([
 	1,
 	1
 ]);
-function px01oX2pa2(qox2n2k, n, vepat6ni, tsiq, x, z) {
-	const fx = (x - tsiq[0]) / vepat6ni, fz = (z - tsiq[1]) / vepat6ni;
+function px01oX2pa2(qox2n2k, n, vepat6ni, tsiq, raqa, kaq) {
+	const fx = (raqa - tsiq[0]) / vepat6ni, fz = (kaq - tsiq[1]) / vepat6ni;
 	const i0 = Math.floor(fx), j0 = Math.floor(fz);
 	if (i0 < 0 || j0 < 0 || i0 + 1 >= n || j0 + 1 >= n) return 0;
-	const u = fx - i0, v = fz - j0;
-	const a = qox2n2k[j0 * n + i0], b = qox2n2k[j0 * n + i0 + 1];
-	const c = qox2n2k[(j0 + 1) * n + i0], d = qox2n2k[(j0 + 1) * n + i0 + 1];
-	return a * (1 - u) * (1 - v) + b * u * (1 - v) + c * (1 - u) * v + d * u * v;
+	const raqaVap6zukani = fx - i0, kaqVap6zukani = fz - j0;
+	const k2feA = qox2n2k[j0 * n + i0], k2feB = qox2n2k[j0 * n + i0 + 1];
+	const saxeni = qox2n2k[(j0 + 1) * n + i0], k2feD = qox2n2k[(j0 + 1) * n + i0 + 1];
+	return k2feA * (1 - raqaVap6zukani) * (1 - kaqVap6zukani) + k2feB * raqaVap6zukani * (1 - kaqVap6zukani) + saxeni * (1 - raqaVap6zukani) * kaqVap6zukani + k2feD * raqaVap6zukani * kaqVap6zukani;
 }
-function px01oBikuba(qox2n2k, n, vepat6ni, tsiq, x, z) {
-	const fx = (x - tsiq[0]) / vepat6ni, fz = (z - tsiq[1]) / vepat6ni;
+function px01oBikuba(qox2n2k, n, vepat6ni, tsiq, raqa, kaq) {
+	const fx = (raqa - tsiq[0]) / vepat6ni, fz = (kaq - tsiq[1]) / vepat6ni;
 	return Math.max(0, bikubaPx01o(qox2n2k, n, fx, fz));
 }
 // caht2/vecax2l/kozunu-cah6k6.ts

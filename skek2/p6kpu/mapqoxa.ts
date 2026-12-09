@@ -65,13 +65,33 @@ function pukazBsej2kuq( xiix2q: number[][], haka5ik: number[], x: number, z: num
   return true;
 }
 
-export function ka5ikH6kuni( qoxa: Bal2Qoxa, pal6: number, tafkaq: number ): number {
-  if ( qoxa === "c2q" ) return pal6;
-  const ux = Math.cos(tafkaq), uz = Math.sin(tafkaq);
+interface QoxaVop2 {
+  rc: number;
+  tltani: number[][];
+  xiix2q: number[][];
+  haka5ik: number[];
+  c2h2: number[][];
+}
+
+const qoxaVepabok = new Map<string, QoxaVop2>();
+
+function vefalQoxaVop2( qoxa: Bal2Qoxa, pal6: number ): QoxaVop2 {
+  const ca3aq = qoxa + "|" + pal6;
+  let vop2 = qoxaVepabok.get(ca3aq);
+  if ( vop2 !== undefined ) return vop2;
   const rc = qoxaPal6(qoxa, pal6);
   const tltani = qoxaTltani(qoxa, pal6);
   const { xiix2q, haka5ik } = pukazXiix2qKa5ik(tltani);
   const c2h2 = qoxaBsej2kuq(qoxa, pal6);
+  vop2 = { rc, tltani, xiix2q, haka5ik, c2h2 };
+  qoxaVepabok.set(ca3aq, vop2);
+  return vop2;
+}
+
+export function ka5ikH6kuni( qoxa: Bal2Qoxa, pal6: number, tafkaq: number ): number {
+  if ( qoxa === "c2q" ) return pal6;
+  const ux = Math.cos(tafkaq), uz = Math.sin(tafkaq);
+  const { rc, tltani, xiix2q, haka5ik, c2h2 } = vefalQoxaVop2(qoxa, pal6);
   let plosteq = 0o0;
   for ( let i = 0o0; i < tltani.length; i++ ) {
     const a = tltani[i], b = tltani[( i + 0o1 ) % tltani.length];
@@ -81,9 +101,11 @@ export function ka5ikH6kuni( qoxa: Bal2Qoxa, pal6: number, tafkaq: number ): num
     const t = ( a[0o0] * dz - a[0o1] * dx ) / determinanto;
     if ( t > plosteq && pukazBsej2kuq(xiix2q, haka5ik, ux * t, uz * t) ) plosteq = t;
   }
-  for ( const p of c2h2 ) {
-    const phaka = ux * p[0o0] + uz * p[0o1];
-    const c2w2q = phaka * phaka - ( p[0o0] * p[0o0] + p[0o1] * p[0o1] ) + rc * rc;
+  const rc2 = rc * rc;
+  for ( let saxeni = 0o0; saxeni < c2h2.length; saxeni++ ) {
+    const c2h2Vop2 = c2h2[saxeni];
+    const phaka = ux * c2h2Vop2[0o0] + uz * c2h2Vop2[0o1];
+    const c2w2q = phaka * phaka - ( c2h2Vop2[0o0] * c2h2Vop2[0o0] + c2h2Vop2[0o1] * c2h2Vop2[0o1] ) + rc2;
     if ( c2w2q < 0o0 ) continue;
     const t = phaka + Math.sqrt(c2w2q);
     if ( t > plosteq && pukazBsej2kuq(xiix2q, haka5ik, ux * t, uz * t) ) plosteq = t;

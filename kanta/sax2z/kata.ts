@@ -46,10 +46,10 @@ export function vaxafaKatamaCatahaq(piedaNala: PiedaNala, masax2z: Masax2z, t2ba
     masax2z.raqa.z + Math.cos(masax2z.c2w2q) * kameraH6kuni * kosTafkaq
   );
   if ( k2ta ) {
-    const { qakaj2TeruY, k6h6TeruY, solviKolizion } = hasap2;
+    const { qakaj2TeruY, k6h6TeruY, kf2Kolizionsai } = hasap2;
     const mut6qY = Math.max(l6da(catahaq.position.x, catahaq.position.z), qakaj2TeruY(catahaq.position.x, catahaq.position.z), k6h6TeruY(catahaq.position.x, catahaq.position.z));
     if ( catahaq.position.y < mut6qY + 0o4/0o10 ) catahaq.position.y = mut6qY + 0o4/0o10;
-    const koliziaRaqa = solviKolizion(catahaq.position.x, catahaq.position.z);
+    const koliziaRaqa = kf2Kolizionsai(catahaq.position.x, catahaq.position.z);
     catahaq.position.x = koliziaRaqa.x;
     catahaq.position.z = koliziaRaqa.z;
   }

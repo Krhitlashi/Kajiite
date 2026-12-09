@@ -55,9 +55,9 @@ export function kf2Katama( vop2k2we: KatamaVop2k2we ): Katama {
       sef4Z *= vap6zukani;
     }
 
-    const { solviKolizion, solviQakaj2nKolizion, qakaj2TeruY, k6h6TeruY } = hapat6.hasap2;
-    const koliziaRaqa = solviKolizion(sef4X, sef4Z);
-    const sakKoliziaRaqa = solviQakaj2nKolizion(koliziaRaqa.x, koliziaRaqa.z, masax2z.raqa.y);
+    const { kf2Kolizionsai, kf2Qakaj2nKolizionsai, qakaj2TeruY, k6h6TeruY } = hapat6.hasap2;
+    const koliziaRaqa = kf2Kolizionsai(sef4X, sef4Z);
+    const sakKoliziaRaqa = kf2Qakaj2nKolizionsai(koliziaRaqa.x, koliziaRaqa.z, masax2z.raqa.y);
     masax2z.raqa.x = sakKoliziaRaqa.x; masax2z.raqa.z = sakKoliziaRaqa.z;
     const vaxafa = Math.min(0o1, vem2Vaxafa);
     masax2z.seheni = vaxafa;
@@ -127,38 +127,43 @@ export function kf2Katama( vop2k2we: KatamaVop2k2we ): Katama {
     let tsiikeKanuo = masax2z.kmaTsiikeKanuo;
     let tsiikeBero = masax2z.kmaTsiikeBero;
     if ( tahalaqazVek2fe % 0o10 === 0o0 ) {
+      const raqX = masax2z.raqa.x, kaqZ = masax2z.raqa.z;
       tsiikeKev = null;
-      let tsiikeKevH6kuni = 0o3;
+      let tsiikeKevH6kuni2 = 0o3 * 0o3;
       for ( const kev of vepaqPudal ) {
         if ( kev.x === 0o0 && kev.z === 0o0 ) {
           for ( let tafkaqN2k = 0o0; tafkaqN2k < 0o4; tafkaqN2k++ ) {
             const tafkaq = tafkaqN2k * Math.PI / 0o2;
             const kevX = kev.x + Math.sin(tafkaq) * ( kev.d / 0o2 + 0o14/0o10 );
             const kevZ = kev.z + Math.cos(tafkaq) * ( kev.d / 0o2 + 0o14/0o10 );
-            const h6kuni = Math.hypot(masax2z.raqa.x - kevX, masax2z.raqa.z - kevZ);
-            if ( h6kuni < tsiikeKevH6kuni ) { tsiikeKevH6kuni = h6kuni; tsiikeKev = kev; masax2z.tikPordaTafkaq = tafkaq; }
+            const raqH6kuniX = raqX - kevX, kaqH6kuniZ = kaqZ - kevZ;
+            const h6kuni2 = raqH6kuniX * raqH6kuniX + kaqH6kuniZ * kaqH6kuniZ;
+            if ( h6kuni2 < tsiikeKevH6kuni2 ) { tsiikeKevH6kuni2 = h6kuni2; tsiikeKev = kev; masax2z.tikPordaTafkaq = tafkaq; }
           }
           continue;
         }
         const kevTeruX = Math.sin(kev.rot || 0o0), kevTeruZ = Math.cos(kev.rot || 0o0);
         const kevX = kev.x + kevTeruX * ( kev.d / 0o2 + 0o14/0o10 ), kevZ = kev.z + kevTeruZ * ( kev.d / 0o2 + 0o14/0o10 );
-        const h6kuni = Math.hypot(masax2z.raqa.x - kevX, masax2z.raqa.z - kevZ);
-        if ( h6kuni < tsiikeKevH6kuni ) { tsiikeKevH6kuni = h6kuni; tsiikeKev = kev; masax2z.tikPordaTafkaq = 0o0; }
+        const raqH6kuniX = raqX - kevX, kaqH6kuniZ = kaqZ - kevZ;
+        const h6kuni2 = raqH6kuniX * raqH6kuniX + kaqH6kuniZ * kaqH6kuniZ;
+        if ( h6kuni2 < tsiikeKevH6kuni2 ) { tsiikeKevH6kuni2 = h6kuni2; tsiikeKev = kev; masax2z.tikPordaTafkaq = 0o0; }
       }
       masax2z.kmaTsiikeKev = tsiikeKev;
       tsiikeKanuo = null;
-      let tsiikeKanuoH6kuni = 0o6;
+      let tsiikeKanuoH6kuni2 = 0o6 * 0o6;
       for ( const kanuo of hat6keqSak ) {
-        const h6kuni = Math.hypot(kanuo.x - masax2z.raqa.x, kanuo.z - masax2z.raqa.z);
-        if ( h6kuni < tsiikeKanuoH6kuni ) { tsiikeKanuoH6kuni = h6kuni; tsiikeKanuo = kanuo; }
+        const raqH6kuniX = kanuo.x - raqX, kaqH6kuniZ = kanuo.z - kaqZ;
+        const h6kuni2 = raqH6kuniX * raqH6kuniX + kaqH6kuniZ * kaqH6kuniZ;
+        if ( h6kuni2 < tsiikeKanuoH6kuni2 ) { tsiikeKanuoH6kuni2 = h6kuni2; tsiikeKanuo = kanuo; }
       }
       masax2z.kmaTsiikeKanuo = tsiikeKanuo;
       tsiikeBero = null;
-      let tsiikeBeroH6kuni = 0o25/0o10;
+      let tsiikeBeroH6kuni2 = ( 0o25/0o10 ) * ( 0o25/0o10 );
       for ( const m7xEro of tlexlefp2saiBero ) {
         if ( m7xEro.kob6cam2 ) continue;
-        const h6kuni = Math.hypot(m7xEro.haxekuxa.x - masax2z.raqa.x, m7xEro.haxekuxa.z - masax2z.raqa.z);
-        if ( h6kuni < tsiikeBeroH6kuni ) { tsiikeBeroH6kuni = h6kuni; tsiikeBero = m7xEro; }
+        const raqH6kuniX = m7xEro.haxekuxa.x - raqX, kaqH6kuniZ = m7xEro.haxekuxa.z - kaqZ;
+        const h6kuni2 = raqH6kuniX * raqH6kuniX + kaqH6kuniZ * kaqH6kuniZ;
+        if ( h6kuni2 < tsiikeBeroH6kuni2 ) { tsiikeBeroH6kuni2 = h6kuni2; tsiikeBero = m7xEro; }
       }
       masax2z.kmaTsiikeBero = tsiikeBero;
     }

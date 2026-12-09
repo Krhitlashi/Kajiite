@@ -1,10 +1,10 @@
 // kanta/nala/ruva.ts
 function subRuva(tk2ni, qar6xe) {
-	let h = tk2ni + Math.imul(qar6xe + 1, 2654435761) | 0;
-	h ^= h >>> 14;
-	h = Math.imul(h, 2246822519);
-	h ^= h >>> 11;
-	return h >>> 0;
+	let ruvaK2fe = tk2ni + Math.imul(qar6xe + 1, 2654435761) | 0;
+	ruvaK2fe ^= ruvaK2fe >>> 14;
+	ruvaK2fe = Math.imul(ruvaK2fe, 2246822519);
+	ruvaK2fe ^= ruvaK2fe >>> 11;
+	return ruvaK2fe >>> 0;
 }
 // kanta/k2fe/fkabe.ts
 function xaha(t) {
@@ -13,7 +13,7 @@ function xaha(t) {
 function glataTona(lo, hi, v) {
 	return xaha(Math.max(0, Math.min(1, (v - lo) / (hi - lo))));
 }
-// kanta/nala/casacakakcasai.ts
+// kanta/nala/csararuvasai.ts
 const KANALOKONTINENTO = 1;
 const KANALOJaqo = 2;
 const KANALOHAKHACAHT2 = 3;
@@ -87,7 +87,7 @@ function kresto(x, z, oktoj, s) {
 	}
 	return tlunakani / xiix2q;
 }
-function generiT6liman(tk2ni, n, vepat6ni, tsiq, vem2, enQoxa) {
+function vepaqNalaKozu(tk2ni, n, vepat6ni, tsiq, vem2, enQoxa) {
 	const sKontinento = subRuva(tk2ni, KANALOKONTINENTO);
 	const sJaqo = subRuva(tk2ni, KANALOJaqo);
 	const sHakhacaht2 = subRuva(tk2ni, KANALOHAKHACAHT2);
@@ -264,13 +264,28 @@ function pukazBsej2kuq(xiix2q, haka5ik, x, z) {
 	for (let i = 0; i < xiix2q.length; i++) if (xiix2q[i][0] * x + xiix2q[i][1] * z > haka5ik[i] + 1 / 512) return false;
 	return true;
 }
-function ka5ikH6kuni(qoxa, pal6, tafkaq) {
-	if (qoxa === "c2q") return pal6;
-	const ux = Math.cos(tafkaq), uz = Math.sin(tafkaq);
+const qoxaVepabok = /* @__PURE__ */ new Map();
+function vefalQoxaVop2(qoxa, pal6) {
+	const ca3aq = qoxa + "|" + pal6;
+	let vop2 = qoxaVepabok.get(ca3aq);
+	if (vop2 !== void 0) return vop2;
 	const rc = qoxaPal6(qoxa, pal6);
 	const tltani = qoxaTltani(qoxa, pal6);
 	const { xiix2q, haka5ik } = pukazXiix2qKa5ik(tltani);
-	const c2h2 = qoxaBsej2kuq(qoxa, pal6);
+	vop2 = {
+		rc,
+		tltani,
+		xiix2q,
+		haka5ik,
+		c2h2: qoxaBsej2kuq(qoxa, pal6)
+	};
+	qoxaVepabok.set(ca3aq, vop2);
+	return vop2;
+}
+function ka5ikH6kuni(qoxa, pal6, tafkaq) {
+	if (qoxa === "c2q") return pal6;
+	const ux = Math.cos(tafkaq), uz = Math.sin(tafkaq);
+	const { rc, tltani, xiix2q, haka5ik, c2h2 } = vefalQoxaVop2(qoxa, pal6);
 	let plosteq = 0;
 	for (let i = 0; i < tltani.length; i++) {
 		const a = tltani[i], b = tltani[(i + 1) % tltani.length];
@@ -280,9 +295,11 @@ function ka5ikH6kuni(qoxa, pal6, tafkaq) {
 		const t = (a[0] * dz - a[1] * dx) / determinanto;
 		if (t > plosteq && pukazBsej2kuq(xiix2q, haka5ik, ux * t, uz * t)) plosteq = t;
 	}
-	for (const p of c2h2) {
+	const rc2 = rc * rc;
+	for (let i = 0; i < c2h2.length; i++) {
+		const p = c2h2[i];
 		const phaka = ux * p[0] + uz * p[1];
-		const c2w2q = phaka * phaka - (p[0] * p[0] + p[1] * p[1]) + rc * rc;
+		const c2w2q = phaka * phaka - (p[0] * p[0] + p[1] * p[1]) + rc2;
 		if (c2w2q < 0) continue;
 		const t = phaka + Math.sqrt(c2w2q);
 		if (t > plosteq && pukazBsej2kuq(xiix2q, haka5ik, ux * t, uz * t)) plosteq = t;
@@ -327,7 +344,7 @@ const bal2 = kxeBal2();
 const NOMBRODAJXUROJ = 9;
 let kamasumo = 0;
 function kuri() {
-	const mut6q = generiT6liman(342391, 192, 4, SKULPTAORIGINO, SKULPTAAKVANIVELO, (x, z) => bsej2kuqQoxa(bal2.qoxa, bal2.pal6, x, z));
+	const mut6q = vepaqNalaKozu(342391, 192, 4, SKULPTAORIGINO, SKULPTAAKVANIVELO, (x, z) => bsej2kuqQoxa(bal2.qoxa, bal2.pal6, x, z));
 	let tlunakani = 0;
 	for (let i = 0; i < mut6q.tsasaMasko.length; i += 9) tlunakani += mut6q.tsasaMasko[i] + mut6q.habs2[i] * 3 + mut6q.hapaga[i] * 7;
 	for (let i = 0; i < 64; i++) tlunakani += mut6q.l6da(SKULPTAORIGINO[0] + i * 3, SKULPTAORIGINO[1] + i * 5);

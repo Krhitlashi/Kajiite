@@ -14,6 +14,14 @@ function kf2Ku1o(ksaka) {
 			const skek = JSON.parse(ne1anesai);
 			if (!skek || typeof skek !== "object" || Array.isArray(skek)) return tabelo;
 			for (const [ku1oKsaka, ku1oSkek] of Object.entries(skek)) if (typeof ku1oSkek === "boolean" || typeof ku1oSkek === "string" || typeof ku1oSkek === "number" && Number.isFinite(ku1oSkek)) tabelo[ku1oKsaka] = ku1oSkek;
+			for (const [malnova, nova] of Object.entries({
+				bruo: "famaf",
+				krepusko: "pukobestaf"
+			})) {
+				if (!(malnova in tabelo)) continue;
+				if (!(nova in tabelo)) tabelo[nova] = tabelo[malnova];
+				delete tabelo[malnova];
+			}
 		} catch {}
 		return tabelo;
 	}
@@ -116,7 +124,7 @@ test("ku1o / persistence, caching, namespaces and unavailable storage", () => {
 		strict.equal(filtrita.vefalKu1o("proto", "apriora"), "propra");
 		filtrita.ve3aqKu1o("proto", "sef4");
 		strict.equal(JSON.parse(hax2ni.get("filtrita")).proto, "sef4");
-		for (const ne1anesaiTeru of [
+		for (const ne1anesai of [
 			"{",
 			"null",
 			"[]",
@@ -125,7 +133,7 @@ test("ku1o / persistence, caching, namespaces and unavailable storage", () => {
 			"42",
 			"\"s2bana\""
 		]) {
-			hax2ni.set("tlohk2sai", ne1anesaiTeru);
+			hax2ni.set("tlohk2sai", ne1anesai);
 			const tlohk2sai = kf2Ku1o("tlohk2sai");
 			strict.equal(tlohk2sai.vefalKu1o("0", "apriora"), "apriora");
 			tlohk2sai.ve3aqKu1o("xobe", true);

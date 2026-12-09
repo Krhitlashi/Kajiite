@@ -266,6 +266,8 @@ export function vepaqS2qena(soqteHaxe: Soqte, tsaqCatlaq = "c2na1aq",
       p6sca.material = soqteHapukekHakek.sozaPukek;
       nasceteCta.material = soqteHapukekHakek.nascetePukek;
       nascetePta.material = soqteHapukekHakek.nascetePukek;
+      nasceteKotoCta.material = soqteHapukekHakek.nascetePukek;
+      nasceteKotoPta.material = soqteHapukekHakek.nascetePukek;
       for ( const tamasoqtesai of tamasoqtesaiHakek ) tamasoqtesai.material = soqteHapukekHakek.tamasoqtesaiPukek;
       const pat6HapukekHakek = pat6Hapukek(vem2);
       pat6Cta.material = pat6HapukekHakek.pat6Pukek; pat6Pta.material = pat6HapukekHakek.pat6Pukek;
@@ -280,6 +282,7 @@ export function vepaqS2qena(soqteHaxe: Soqte, tsaqCatlaq = "c2na1aq",
       for ( const cakamaha of tsaqHacakamaha.values() ) cakamaha.material = vem2;
 
       tezSak.material = vem2;
+      tu5ekanit2banusaiSak.material = vem2;
     },
   };
   return s2qena;
@@ -316,8 +319,8 @@ export function kataTahalaqaz(
 
   const kneceTafanitamcesaiFlak = ( tafkaq: number ) => -( 0o1/0o25
     + 0o1/0o50 * kataVap6zukani * ( 0o1/0o2 + 0o1/0o2 * Math.sin(tafkaq) ) );
-  s2qena.hatafanitamcesai[0o0].rotation.x = kneceTafanitamcesaiFlak(xafanitapu);
-  s2qena.hatafanitamcesai[0o1].rotation.x = kneceTafanitamcesaiFlak(xafanitapu + Math.PI);
+  s2qena.tafanitamcesaiHateCa1ara[0o0].rotation.x = kneceTafanitamcesaiFlak(xafanitapu);
+  s2qena.tafanitamcesaiHateCa1ara[0o1].rotation.x = kneceTafanitamcesaiFlak(xafanitapu + Math.PI);
 
   s2qena.soqCeqHate.rotation.y = -0o4/0o100 * kataVap6zukani * vepat6Vem2;
   s2qena.soqCeqHate.rotation.x = 0o5/0o100 * kataVap6zukani - 0o1/0o100 * kataVap6zukani * vepat6Fkabe;

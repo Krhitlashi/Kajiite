@@ -75,7 +75,7 @@ export function kf2Hap2d2( hasukf2qani: P2d2Hasukf2qani ): Hap2d2 {
 
   const k2fCa3aq = () => { for ( const k in ca3aq ) ca3aq[k] = false; };
   window.addEventListener("blur", k2fCa3aq);
-  window.addEventListener("visibilitychange", () => { if ( document.hidden ) k2fCa3aq(); });
+  document.addEventListener("visibilitychange", () => { if ( document.hidden ) k2fCa3aq(); });
   document.addEventListener("pointerlockchange", () => { if ( !document.pointerLockElement ) k2fCa3aq(); });
 
   function laqaziCaqaxema(ts2naX: number, ts2naY: number) {

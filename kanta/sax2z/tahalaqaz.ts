@@ -25,7 +25,7 @@ import type { PiedaNala } from "./kata.js";
 import { kf2Katama } from "./loq.js";
 import { kf2Ku3ama } from "./c2h2.js";
 import type { Kanuanto } from "./s2kaj2.js";
-import { veb6qaiQena, veb6qaiSef4Qena } from "../../skek2/p6kpu/haweh2.js";
+import { veb6qaiSef4Qena } from "../../skek2/p6kpu/haweh2.js";
 import { catsaraSwikezRaqa } from "../../skek2/bole/swikez/cagaqi.js";
 import { tikHakaxte } from "../mut6q-havop2/3ohk2ni52sai.js";
 import { tbo } from "../k2fe/s2cax2l.js";
@@ -91,8 +91,8 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
 // ⟪ ſɭᴜ ſןᴜ 📃 ⟫
 
   if ( ( import.meta as unknown as { env?: { DEV?: boolean } } ).env?.DEV === true ) {
-    ( window as unknown as { vop2kekai?: unknown } ).vop2kekai = {
-      catahaq, hakama, masax2z,
+    Object.assign(vop2kekai, {
+      hakama, masax2z,
       tlak2( x: number, y: number, z: number, h6kuni = 0o30, h2li = 0o20 ): void {
         masax2z.supknu = "h2se";
         masax2z.raqa.set(x, y, z);
@@ -100,7 +100,7 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
         catahaq.position.set(x + h6kuni, y + h2li, z + h6kuni);
         hakama.update();
       },
-    };
+    });
   }
 
   const pieda = kf2PiedanS2k61o();
@@ -211,9 +211,7 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
     s2tosax();
   });
 
-  let veb6qaiN2k = 0o0;
   let swikezTif = 0o0;
-  const VEB6QAIPERIODO = 0o14 * 0o20;
   function k2fCafas(): void {
     castih2Kanta.update();
     const deltaTifQoxa = castih2Kanta.getDelta();
@@ -359,7 +357,6 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
     if ( masax2z.supknu !== "c2h2" ) tlak2Kobe(catahaq.position.x, catahaq.position.z);
 
     veb6qaiSef4Qena(qena);
-    if ( ++veb6qaiN2k % VEB6QAIPERIODO === 0o0 ) veb6qaiQena(qena, true);
 
     k2fcakuk.render(qena, catahaq);
     vop2kekai.k3ak2(_3oheni);

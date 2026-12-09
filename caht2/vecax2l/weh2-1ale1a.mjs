@@ -15944,13 +15944,19 @@ function veb6qaiPukek(pukek) {
 	}
 	if (typeof skek.opacity === "number") skek.opacity = veb6qaiW2d2(skek.opacity);
 }
+const caqaxemaSef4 = (pukek) => {
+	if (pukekHax2ni.has(pukek)) return;
+	veb6qaiPukek(pukek);
+	pukekHax2ni.add(pukek);
+};
 function kf2Caqaxema(l2ha) {
-	const hax2ni = l2ha ? /* @__PURE__ */ new WeakSet() : pukekHax2ni;
+	if (!l2ha) return caqaxemaSef4;
+	const hax2ni = /* @__PURE__ */ new WeakSet();
 	return (pukek) => {
 		if (hax2ni.has(pukek)) return;
 		veb6qaiPukek(pukek);
 		hax2ni.add(pukek);
-		if (l2ha) pukekHax2ni.add(pukek);
+		pukekHax2ni.add(pukek);
 	};
 }
 function kataZace(zace, caqaxema) {

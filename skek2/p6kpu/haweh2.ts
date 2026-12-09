@@ -33,13 +33,20 @@ function veb6qaiPukek(pukek: THREE.Material): void {
 
 type Caqaxema = ( pukek: THREE.Material ) => void;
 
+const caqaxemaSef4: Caqaxema = ( pukek: THREE.Material ): void => {
+  if ( pukekHax2ni.has(pukek) ) return;
+  veb6qaiPukek(pukek);
+  pukekHax2ni.add(pukek);
+};
+
 function kf2Caqaxema(l2ha: boolean): Caqaxema {
-  const hax2ni = l2ha ? new WeakSet<THREE.Material>() : pukekHax2ni;
+  if ( !l2ha ) return caqaxemaSef4;
+  const hax2ni = new WeakSet<THREE.Material>();
   return ( pukek: THREE.Material ): void => {
     if ( hax2ni.has(pukek) ) return;
     veb6qaiPukek(pukek);
     hax2ni.add(pukek);
-    if ( l2ha ) pukekHax2ni.add(pukek);
+    pukekHax2ni.add(pukek);
   };
 }
 
@@ -74,7 +81,9 @@ export function saxeVeb6qai(): void {
     ( this: THREE.Object3D, ...hazace: THREE.Object3D[] ) => THREE.Object3D;
   const ruhi = function ( this: THREE.Object3D,
     ...hazace: THREE.Object3D[] ): THREE.Object3D {
-    for ( let i = 0o0; i < hazace.length; i++ ) kol2saiVeb6qai.push(hazace[i]);
+    for ( let saxeni = 0o0; saxeni < hazace.length; saxeni++ ) {
+      if ( !akezaiVeb6qaiZace.has(hazace[saxeni]) ) kol2saiVeb6qai.push(hazace[saxeni]);
+    }
     return xaqadi.apply(this, hazace);
   };
   THREE.Object3D.prototype.add = ruhi as typeof THREE.Object3D.prototype.add;
@@ -92,13 +101,12 @@ export function veb6qaiSef4Qena(qena: THREE.Scene): void {
   if ( qena.fog ) veb6qaiWeh2Skek(qena.fog.color);
   if ( kol2saiVeb6qai.length === 0o0 ) return;
   const hazace = kol2saiVeb6qai.splice(0o0, kol2saiVeb6qai.length);
-  const caqaxema = kf2Caqaxema(false);
   for ( let i = 0o0; i < hazace.length; i++ ) {
     const zace = hazace[i];
 
     if ( akezaiVeb6qaiZace.has(zace) ) continue;
     akezaiVeb6qaiZace.add(zace);
-    kataZace(zace, caqaxema);
+    kataZace(zace, caqaxemaSef4);
   }
 }
 

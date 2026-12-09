@@ -301,8 +301,8 @@ export function vepaqXa3eQoxaKefou(sefini = XA3EKXASAHAKANI, vek2fe = XA3EKAKOVE
   const hakxa: THREE.BufferGeometry[] = [];
   const xaqadiWeh2 = new THREE.Color();
   const nex2ca = new THREE.Color();
-  const p2somani = vek2fe * 0o1/0o2;
-  const vepat6ni = vek2fe / vek2fe;
+  const p2somani = sefini * 0o1/0o2;
+  const vepat6ni = sefini / vek2fe;
   for ( let kaqK2fe = 0o0; kaqK2fe < vek2fe; kaqK2fe++ ) {
     for ( let raqK2fe = 0o0; raqK2fe < vek2fe; raqK2fe++ ) {
       const raqKxa = -p2somani + ( raqK2fe + sakxo() ) * vepat6ni;
@@ -311,7 +311,7 @@ export function vepaqXa3eQoxaKefou(sefini = XA3EKXASAHAKANI, vek2fe = XA3EKAKOVE
       const tafkaq = Math.atan2(kaqKxa, raqKxa);
 
       const sahakani = 0o22/0o100 + sakxo() * 0o26/0o100;
-      const sefini = 0o4/0o100 + sakxo() * 0o2/0o100;
+      const kxaSefini = 0o4/0o100 + sakxo() * 0o2/0o100;
       const fkabeSahakani = sahakani * ( 0o5/0o100 + sakxo() * 0o15/0o100 )
         * ( 0o5/0o10 + h6kuni * 0o5/0o10 );
       const s2sabo = Math.cos(tafkaq) * fkabeSahakani
@@ -324,7 +324,7 @@ export function vepaqXa3eQoxaKefou(sefini = XA3EKXASAHAKANI, vek2fe = XA3EKAKOVE
       if ( klingaWeh2 ) klingaWeh2(nex2caKxa ? nex2ca : xaqadiWeh2, nex2caKxa, sakxo);
       else if ( nex2caKxa ) nex2caFe1afKekWeh2(nex2ca, sakxo);
       else fe1afKekWeh2(xaqadiWeh2, sakxo);
-      const kxa = kf2Xa3eKxa(sahakani, sefini, s2sabo, kekaf2, pabokTafkaq,
+      const kxa = kf2Xa3eKxa(sahakani, kxaSefini, s2sabo, kekaf2, pabokTafkaq,
         nex2caKxa ? nex2ca : xaqadiWeh2, has2nasce, 0o4/0o10, qoxaP2saVem2, false);
       kxa.translate(raqKxa, 0o0, kaqKxa);
       hakxa.push(kxa);

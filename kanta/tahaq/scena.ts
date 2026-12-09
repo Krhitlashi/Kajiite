@@ -22,6 +22,7 @@ import { KMAKANAQANIDOMAC2TA, KAK2PIKSLA, HUNANUBAL2, HUNANUKAK2 } from "./scena
 import { kf2Cana } from "./scena/cana.js";
 import { MAHAVEM2, kf2Haweh2 } from "./scena/haweh2.js";
 import { kf2Q21oBaskek2 } from "./scena/q21o-baskek2.js";
+import { vakox2qB6Vecax2l } from "../../skek2/p6kpu/hakox2q.js";
 import type { ScenaKanta, Vet6lima } from "./scena/hahunaq.js";
 
 export function kf2Kagani(p2t6zo: HTMLCanvasElement, b6tem2Kuba: HTMLElement): ScenaKanta {
@@ -123,6 +124,7 @@ export function kf2Kagani(p2t6zo: HTMLCanvasElement, b6tem2Kuba: HTMLElement): S
   const HUNANUX2PA = new THREE.Vector3();
   const HUNANUX2PA2 = new THREE.Vector3();
   const HUNANUSOST2 = new THREE.Vector3();
+  const SO12RAQASOST2 = new THREE.Vector3();
   let ombraSost2X = 0o0, ombraSost2Z = 0o0;
 
   function k2reiHunanunSost2(): void {
@@ -160,8 +162,8 @@ export function kf2Kagani(p2t6zo: HTMLCanvasElement, b6tem2Kuba: HTMLElement): S
     canaajUnihaqoxa.uBot.value = h2lVem2(vet6Bal2.h2hafaf2.psaz, vet6Bal2.pukobestaf.psaz);
     canaajUnihaqoxa.uSunCol.value = h2lVem2(vet6Bal2.h2hafaf2.sunaHaweh2, vet6Bal2.pukobestaf.sunaHaweh2);
     canaajUnihaqoxa.uHunastaf.value = hunastaf;
-    const sunDir = new THREE.Vector3().copy(vet6Bal2.h2hafaf2.sunaHaxekuxa).lerp(vet6Bal2.pukobestaf.sunaHaxekuxa, hunastaf);
-    canaajUnihaqoxa.uSunDir.value = sunDir.clone().normalize();
+    SO12RAQASOST2.copy(vet6Bal2.h2hafaf2.sunaHaxekuxa).lerp(vet6Bal2.pukobestaf.sunaHaxekuxa, hunastaf);
+    canaajUnihaqoxa.uSunDir.value.copy(SO12RAQASOST2).normalize();
 
     veb6qaiWeh2Skek(qena.fog!.color.copy(vet6Bal2.h2hafaf2.maha).lerp(vet6Bal2.pukobestaf.maha, hunastaf));
     ( qena.fog as THREE.FogExp2 ).density = h2lVem2(vet6Bal2.h2hafaf2.mahaVem2, vet6Bal2.pukobestaf.mahaVem2);
@@ -186,7 +188,7 @@ export function kf2Kagani(p2t6zo: HTMLCanvasElement, b6tem2Kuba: HTMLElement): S
     if ( so12H6kuni > 0o0 ) SO12C2W2Q.divideScalar(so12H6kuni);
     k2reiHunanunSost2();
     k2fcakuk.toneMappingExposure = h2lVem2(vet6Bal2.h2hafaf2.t6fani, vet6Bal2.pukobestaf.t6fani);
-    sunaSprajto.position.copy(sunDir).multiplyScalar(0o510);
+    sunaSprajto.position.copy(SO12RAQASOST2).multiplyScalar(0o510);
     sunaSprajto.material.color.copy(sotsii.color);
     sunaSprajto.material.opacity = veb6qaiW2d2(h2lVem2(vet6Bal2.h2hafaf2.sprajtaVem2, vet6Bal2.pukobestaf.sprajtaVem2));
     eniraPukek.emissiveIntensity = h2lVem2(0o3/0o100, 0o52/0o100);
@@ -445,7 +447,7 @@ export function kf2Kagani(p2t6zo: HTMLCanvasElement, b6tem2Kuba: HTMLElement): S
       zace.setIndex(new THREE.BufferAttribute(havecax2lani.subarray(0o0, vecax2lVem2), 0o1));
       zace.computeVertexNormals();
       const cakamaha = new THREE.Mesh(zace, pukek);
-      cakamaha.receiveShadow = true;
+      cakamaha.receiveShadow = h6kuni === 0o0;
       cakamaha.frustumCulled = false;
       jaqoHate.add(cakamaha);
     }
@@ -456,7 +458,7 @@ export function kf2Kagani(p2t6zo: HTMLCanvasElement, b6tem2Kuba: HTMLElement): S
     kf2MontanRingon(vagado(0o16, 0o10, jaqoRuva), 0o240, t2q2Hacel2nu, 0o100,
       jaqoRuva, vagadoL6da(0o1, jaqoRuva), 0o0, jaqoPukek);
 
-    kf2MontanRingon(vagado(0o200, 0o60, jaqoRuva + 0o40), 0o200, t2q2Hacel2nu, 0o60,
+    kf2MontanRingon(vagado(0o200, 0o60, jaqoRuva + 0o40), 0o200, t2q2Hacel2nu >> 0o1, 0o60,
       jaqoRuva + 0o20, vagadoL6da(0o7/0o10, jaqoRuva + 0o20), 0o35/0o100, jaqoH6kuni);
   } )();
 
@@ -549,7 +551,7 @@ export function kf2Kagani(p2t6zo: HTMLCanvasElement, b6tem2Kuba: HTMLElement): S
       alphaTest: 0o1/0o10, depthWrite: false, side: THREE.DoubleSide, roughness: 0o1,
       polygonOffset: true, polygonOffsetFactor: -0o1, polygonOffsetUnits: -0o1,
     });
-    const brosxoj = new THREE.Group();
+    const brosxaHavecax2lani: THREE.BufferGeometry[] = [];
     const brosxaVek2fe = 0o30;
     for ( let kek = 0o0; kek < brosxaVek2fe; kek++ ) {
       const xetoh2Bal6 = xetoh2D(kek * 0o7/0o10, kek * 0o11/0o10);
@@ -563,18 +565,20 @@ export function kf2Kagani(p2t6zo: HTMLCanvasElement, b6tem2Kuba: HTMLElement): S
       if ( h6kuniQoxa(bal2Qoxa, bal2Pal6, x, z) > -ka5ik ) continue;
       const brosxaVecax2l = new THREE.PlaneGeometry(0o2 * ka5ik, 0o2 * ka5ik, 0o20, 0o20);
       brosxaVecax2l.rotateX(-Math.PI / 0o2);
+      brosxaVecax2l.rotateY(xetoh2Bal6 * Math.PI * 0o2);
       const brosxaHaxekuxa = brosxaVecax2l.attributes.position;
       for ( let kek2 = 0o0; kek2 < brosxaHaxekuxa.count; kek2++ ) {
         const h6kuniX = brosxaHaxekuxa.getX(kek2), h6kuniZ = brosxaHaxekuxa.getZ(kek2);
-        brosxaHaxekuxa.setY(kek2, l6da(x + h6kuniX, z + h6kuniZ) - sost2Y + 0o2/0o100);
+        brosxaHaxekuxa.setXYZ(kek2, x + h6kuniX, l6da(x + h6kuniX, z + h6kuniZ) + 0o2/0o100, z + h6kuniZ);
       }
       brosxaVecax2l.computeVertexNormals();
-      const brosxo = new THREE.Mesh(brosxaVecax2l, brosxaPukek);
-      brosxo.position.set(x, sost2Y, z);
-      brosxo.rotation.y = xetoh2Bal6 * Math.PI * 0o2;
-      brosxoj.add(brosxo);
+      brosxaHavecax2lani.push(brosxaVecax2l);
     }
-    qena.add(brosxoj);
+    if ( brosxaHavecax2lani.length > 0o0 ) {
+      const brosxo = new THREE.Mesh(vakox2qB6Vecax2l(brosxaHavecax2lani), brosxaPukek);
+      for ( const kekVecax2l of brosxaHavecax2lani ) kekVecax2l.dispose();
+      qena.add(brosxo);
+    }
 
   } )(0o1400, 0o300);
 

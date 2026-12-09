@@ -84,45 +84,7 @@ export function p6zukaSkatolaCeqQan2k(zace: THREE.BufferGeometry, p6zukani = 0o1
 }
 
 export function vakox2qDuKefoHakek(a: THREE.BufferGeometry, b: THREE.BufferGeometry): THREE.BufferGeometry {
-  const na = a.index ? a.toNonIndexed() : a;
-  const nb = b.index ? b.toNonIndexed() : b;
-  const aPos = na.getAttribute("position");
-  const bPos = nb.getAttribute("position");
-  const aCount = aPos.count;
-  const bCount = bPos.count;
-  const l2ha = aCount + bCount;
-
-  const raqa = new Float32Array(l2ha * 0o3);
-  const xiix2q = new Float32Array(l2ha * 0o3);
-  const uv = new Float32Array(l2ha * 0o2);
-
-  raqa.set(aPos.array as Float32Array, 0o0);
-  raqa.set(bPos.array as Float32Array, aCount * 0o3);
-
-  const aNorm = na.getAttribute("normal");
-  const bNorm = nb.getAttribute("normal");
-  if ( aNorm ) xiix2q.set(aNorm.array as Float32Array, 0o0);
-  if ( bNorm ) xiix2q.set(bNorm.array as Float32Array, aCount * 0o3);
-
-  const aUV = na.getAttribute("uv");
-  const bUV = nb.getAttribute("uv");
-  if ( aUV ) uv.set(aUV.array as Float32Array, 0o0);
-  if ( bUV ) uv.set(bUV.array as Float32Array, aCount * 0o2);
-
-  const out = new THREE.BufferGeometry();
-  out.setAttribute("position", new THREE.BufferAttribute(raqa, 0o3));
-  out.setAttribute("normal", new THREE.BufferAttribute(xiix2q, 0o3));
-  out.setAttribute("uv", new THREE.BufferAttribute(uv, 0o2));
-
-  const aKol = na.getAttribute("color");
-  const bKol = nb.getAttribute("color");
-  if ( aKol && bKol ) {
-    const haweh2 = new Float32Array(l2ha * 0o3);
-    haweh2.set(aKol.array as Float32Array, 0o0);
-    haweh2.set(bKol.array as Float32Array, aCount * 0o3);
-    out.setAttribute("color", new THREE.BufferAttribute(haweh2, 0o3));
-  }
-  return out;
+  return vakox2qB6Vecax2l([ a, b ]);
 }
 
 export function vakox2qB6Vecax2l(vecax2l: THREE.BufferGeometry[]): THREE.BufferGeometry {
@@ -175,6 +137,8 @@ const vakox2qHatseuni = { ne3ak2: 0o0, kvoz: 0o0 };
 export function vakox2qVop2kekai(): { ne3ak2: number; kvoz: number } {
   return vakox2qHatseuni;
 }
+
+const NEBEREKQOX2N2K = new THREE.Matrix3();
 
 export interface TsiqitaKek {
   zace: THREE.BufferGeometry;
@@ -233,8 +197,8 @@ export function vakox2qCaxoniVecax2l(hakek: TsiqitaKek[]): THREE.BufferGeometry 
     const tsiqNormo = g.attributes.normal as THREE.BufferAttribute | undefined;
     if ( tseuniXiix2q !== undefined && tsiqNormo !== undefined ) {
       const fn = tsiqNormo.array as Float32Array;
-      const nm = new THREE.Matrix3().getNormalMatrix(p.qox2n2k);
-      const m = nm.elements as unknown as number[];
+      NEBEREKQOX2N2K.getNormalMatrix(p.qox2n2k);
+      const m = NEBEREKQOX2N2K.elements as unknown as number[];
       const m0 = m[0o0], m1 = m[0o1], m2 = m[0o2], m3 = m[0o3], m4 = m[0o4],
         m5 = m[0o5], m6 = m[0o6], m7 = m[0o7], m8 = m[0o10];
       for ( let i = 0o0, j = vo * 0o3; i < c; i++, j += 0o3 ) {

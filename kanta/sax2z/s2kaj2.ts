@@ -46,7 +46,7 @@ export function kf2Kanuanton( hasukf2qani: KanuajHasukf2qani ): Kanuanto {
 
   function tona( deltaTif: number, t: number ): void {
     const catahaq = hapat6.catahaq;
-    const { solviQakaj2nKolizion } = hapat6.hasap2;
+    const { kf2Qakaj2nKolizionsai } = hapat6.hasap2;
 
     const s2tani = masax2z.surS2tani;
     if ( s2tani ) {
@@ -87,8 +87,8 @@ export function kf2Kanuanton( hasukf2qani: KanuajHasukf2qani ): Kanuanto {
       s2tani.x += s2tani.vx * deltaTif;
       s2tani.z += s2tani.vz * deltaTif;
 
-      const dk = solviQakaj2nKolizion(s2tani.x, s2tani.z, -0o1747, 0o5/0o4);
-      s2tani.x = dk.x; s2tani.z = dk.z;
+      const kf2Qakaj2Raqa = kf2Qakaj2nKolizionsai(s2tani.x, s2tani.z, -0o1747, 0o5/0o4);
+      s2tani.x = kf2Qakaj2Raqa.x; s2tani.z = kf2Qakaj2Raqa.z;
       const kx = s2tani.x, kz = s2tani.z;
       const angK2 = Math.atan2(kz - s2xuruZ(), kx - LAGOX);
       const enS2xuruK2 = Math.hypot(kx - LAGOX, kz - s2xuruZ()) < s2xuruCabole(angK2) + 0o2;

@@ -18620,33 +18620,33 @@ function k6h6SefiniP2somani(sefini) {
 	return (sefini || 7 / 2) / 4 + K6H6ABORDASEFINI;
 }
 // skek2/qa12ke/qakaj2/c2kanu.ts
-const PONTSEFINI = K6H6ASEFINI;
-const PONTKORPADIKECO = 6 / 8;
-const PONTTERAPROFUNDECO = 1 / 8;
-const PONTK6H6AKMAERPONO = 1 / 2;
-const PONTFINAORDO = 1 / 5;
-const PONTFINAORDOMAKSO = 1 / 2;
-const PONTHAPX01OPORMETRO = 4;
-const PONTHAPX01OMINIMUME = 16;
-const PONTHAPX01OMAKSIMUME = 128;
-function pontaFinaOrdo(sahakani, jufu) {
-	if (sahakani <= 0) return PONTFINAORDOMAKSO;
-	return Math.min(PONTFINAORDOMAKSO, Math.max(PONTFINAORDO, jufu / sahakani * 1 / 2));
+const C2KANUSEFINI = K6H6ASEFINI;
+const C2KANUKORPADIKECO = 6 / 8;
+const C2KANUTERAPROFUNDECO = 1 / 8;
+const C2KANUK6H6AKMAERPONO = 1 / 2;
+const C2KANUFINAORDO = 1 / 5;
+const C2KANUFINAORDOMAKSO = 1 / 2;
+const C2KANUHAPX01OPORMETRO = 4;
+const C2KANUHAPX01OMINIMUME = 16;
+const C2KANUHAPX01OMAKSIMUME = 128;
+function c2kanuFinaOrdo(sahakani, jufu) {
+	if (sahakani <= 0) return C2KANUFINAORDOMAKSO;
+	return Math.min(C2KANUFINAORDOMAKSO, Math.max(C2KANUFINAORDO, jufu / sahakani * 1 / 2));
 }
-function kf2PontanSubon(sahakani, teru, psaz) {
-	const arkaKof = Math.min(PONTKORPADIKECO, sahakani / 4);
+function kf2C2kanuKozu(sahakani, teru, psaz) {
+	const arkaKof = Math.min(C2KANUKORPADIKECO, sahakani / 4);
 	const jufuSaxeo = psaz ? Math.max(0, teru(0) - psaz(0)) : 0;
-	const jufutlakak = psaz ? Math.max(0, teru(1) - psaz(1)) : 0;
-	const ordoSaxeo = pontaFinaOrdo(sahakani, jufuSaxeo);
-	const ordotlakak = pontaFinaOrdo(sahakani, jufutlakak);
-	return (t) => {
-		const teruo = teru(t);
-		if (!psaz) return teruo - arkaKof;
-		const l2ha = teruo - psaz(t);
+	const jufuSefini = psaz ? Math.max(0, teru(1) - psaz(1)) : 0;
+	const ordoSaxeo = c2kanuFinaOrdo(sahakani, jufuSaxeo);
+	const ordoSefini = c2kanuFinaOrdo(sahakani, jufuSefini);
+	return (raqa) => {
+		const teruL6da = teru(raqa);
+		if (!psaz) return teruL6da - arkaKof;
+		const l2ha = teruL6da - psaz(raqa);
 		const bando = Math.max(0, Math.min(arkaKof, l2ha));
-		const u = Math.max(0, Math.min(1, t / ordoSaxeo, (1 - t) / ordotlakak));
-		const xaha = u * u * (3 - 2 * u);
-		return teruo - (l2ha + (bando - l2ha) * xaha);
+		const kof = Math.max(0, Math.min(1, raqa / ordoSaxeo, (1 - raqa) / ordoSefini));
+		const xaha = kof * kof * (3 - 2 * kof);
+		return teruL6da - (l2ha + (bando - l2ha) * xaha);
 	};
 }
 function vepaqC2kanu(qena, ax, az, bx, bz, sefini, andezitaPukek, deko, mut6qL6da) {
@@ -18668,39 +18668,39 @@ function vepaqC2kanu(qena, ax, az, bx, bz, sefini, andezitaPukek, deko, mut6qL6d
 	const p2somani = k6h6SefiniP2somani(sefini);
 	const fasadaSefini = Math.min(K6H6ABORDASEFINI, p2somani);
 	const kernoP2somani = p2somani - fasadaSefini;
-	const havepat6ni = Math.max(PONTHAPX01OMINIMUME, Math.min(PONTHAPX01OMAKSIMUME, Math.round(sahakani * PONTHAPX01OPORMETRO)));
-	const teruL6da = (t) => deko(t) - PONTSEFINI + 1 / 128;
-	const maltikL6da = kf2PontanSubon(sahakani, teruL6da, mut6qL6da ? (t) => Math.min(teruL6da(t), mut6qL6da(ax + ndx * sahakani * t, az + ndz * sahakani * t) - PONTTERAPROFUNDECO) : void 0);
-	const suboJe = (s) => {
-		const t = Math.max(0, Math.min(1, s / sahakani));
-		let psaz = maltikL6da(t);
-		if (mut6qL6da && (s < 0 || s > sahakani)) {
-			const mut6q = mut6qL6da(ax + ndx * s, az + ndz * s) - PONTTERAPROFUNDECO;
+	const havepat6ni = Math.max(C2KANUHAPX01OMINIMUME, Math.min(C2KANUHAPX01OMAKSIMUME, Math.round(sahakani * C2KANUHAPX01OPORMETRO)));
+	const teruL6da = (raqa) => deko(raqa) - C2KANUSEFINI + 1 / 128;
+	const maltikL6da = kf2C2kanuKozu(sahakani, teruL6da, mut6qL6da ? (raqa) => Math.min(teruL6da(raqa), mut6qL6da(ax + ndx * sahakani * raqa, az + ndz * sahakani * raqa) - C2KANUTERAPROFUNDECO) : void 0);
+	const kozuL6daJe = (sahakaniJe) => {
+		const raqa = Math.max(0, Math.min(1, sahakaniJe / sahakani));
+		let psaz = maltikL6da(raqa);
+		if (mut6qL6da && (sahakaniJe < 0 || sahakaniJe > sahakani)) {
+			const mut6q = mut6qL6da(ax + ndx * sahakaniJe, az + ndz * sahakaniJe) - C2KANUTERAPROFUNDECO;
 			psaz = Math.min(psaz, mut6q);
 		}
 		return psaz;
 	};
-	const kf2S2qena = (teru) => {
+	const kf2KozuS2qena = (teru) => {
 		const s2qena = new Shape();
-		s2qena.moveTo(-.5, suboJe(-.5));
+		s2qena.moveTo(-.5, kozuL6daJe(-.5));
 		s2qena.lineTo(0, maltikL6da(0));
-		for (let i = 1; i <= havepat6ni; i++) {
-			const t = i / havepat6ni;
-			s2qena.lineTo(sahakani * t, maltikL6da(t));
+		for (let s2cax2l = 1; s2cax2l <= havepat6ni; s2cax2l++) {
+			const raqa = s2cax2l / havepat6ni;
+			s2qena.lineTo(sahakani * raqa, maltikL6da(raqa));
 		}
-		s2qena.lineTo(sahakani + PONTK6H6AKMAERPONO, suboJe(sahakani + PONTK6H6AKMAERPONO));
-		s2qena.lineTo(sahakani + PONTK6H6AKMAERPONO, teru(1));
+		s2qena.lineTo(sahakani + C2KANUK6H6AKMAERPONO, kozuL6daJe(sahakani + C2KANUK6H6AKMAERPONO));
+		s2qena.lineTo(sahakani + C2KANUK6H6AKMAERPONO, teru(1));
 		s2qena.lineTo(sahakani, teru(1));
-		for (let i = havepat6ni - 1; i >= 0; i--) {
-			const t = i / havepat6ni;
-			s2qena.lineTo(sahakani * t, teru(t));
+		for (let s2cax2l = havepat6ni - 1; s2cax2l >= 0; s2cax2l--) {
+			const raqa = s2cax2l / havepat6ni;
+			s2qena.lineTo(sahakani * raqa, teru(raqa));
 		}
 		s2qena.lineTo(-.5, teru(0));
 		s2qena.closePath();
 		return s2qena;
 	};
-	const qoxa = kf2S2qena(teruL6da);
-	const kf2SahaknQoxaKefoun = (s2qena, sefini, ofseto) => {
+	const qoxa = kf2KozuS2qena(teruL6da);
+	const kf2SahakaniQoxaKefo = (s2qena, sefini, ofseto) => {
 		const zace = new ExtrudeGeometry(s2qena, {
 			depth: sefini,
 			bevelEnabled: false
@@ -18713,17 +18713,17 @@ function vepaqC2kanu(qena, ax, az, bx, bz, sefini, andezitaPukek, deko, mut6qL6d
 	hate2.position.set(ax, 0, az);
 	hate2.rotation.y = Math.atan2(dx, dz);
 	if (kernoP2somani > 1 / 512) {
-		const cakamaha = new Mesh(kf2SahaknQoxaKefoun(qoxa, kernoP2somani * 2, kernoP2somani), pontaPukek);
+		const cakamaha = new Mesh(kf2SahakaniQoxaKefo(qoxa, kernoP2somani * 2, kernoP2somani), pontaPukek);
 		cakamaha.castShadow = true;
 		cakamaha.receiveShadow = true;
 		hate2.add(cakamaha);
 	}
-	const fasado = kf2S2qena((t) => deko(t) + 1 / 128);
+	const fasado = kf2KozuS2qena((raqa) => deko(raqa) + 1 / 128);
 	for (const ofseto of [p2somani, -kernoP2somani]) {
-		const fasadaMaŝo = new Mesh(kf2SahaknQoxaKefoun(fasado, fasadaSefini, ofseto), pontaPukek);
-		fasadaMaŝo.castShadow = true;
-		fasadaMaŝo.receiveShadow = true;
-		hate2.add(fasadaMaŝo);
+		const fasadaCaxlefkakai = new Mesh(kf2SahakaniQoxaKefo(fasado, fasadaSefini, ofseto), pontaPukek);
+		fasadaCaxlefkakai.castShadow = true;
+		fasadaCaxlefkakai.receiveShadow = true;
+		hate2.add(fasadaCaxlefkakai);
 	}
 	qena.add(hate2);
 }
@@ -18755,8 +18755,8 @@ function kofJe(teru, psaz, t) {
 let difektoj = 0;
 for (const sahakani of NASA) {
 	const teru = Teru(sahakani);
-	const psaz = kf2PontanSubon(sahakani, teru, () => FUNDO);
-	const bando = Math.min(PONTKORPADIKECO, sahakani / 4);
+	const psaz = kf2C2kanuKozu(sahakani, teru, () => FUNDO);
+	const bando = Math.min(C2KANUKORPADIKECO, sahakani / 4);
 	const hajeqani = [];
 	for (const t of KMARAJ) {
 		if (!s2l2me(psaz(t)) || !s2l2me(teru(t))) {
@@ -18781,7 +18781,7 @@ for (const sahakani of NASA) {
 		break;
 	}
 	const tolero = .02;
-	const ca1ara = pontaFinaOrdo(sahakani, teru(0) - FUNDO);
+	const ca1ara = c2kanuFinaOrdo(sahakani, teru(0) - FUNDO);
 	let arkaStarto = 0, arkatlakak = 1;
 	for (const t of KMARAJ) {
 		if (Math.abs(kofJe(teru, psaz, t) - bando) > tolero) continue;
@@ -18829,7 +18829,7 @@ for (const sahakani of NASA) {
 		if (!n2kValidaj) hajeqani.push("}ʃɹƽ ʌ ſ̀ȷɜᴜ̩ ſɭɹ j͑ʃᴜꞇ");
 		if (Math.abs(bbox.min.y - 1.875) > .05) hajeqani.push("ɭl̀ᴜȝ ſןᴜ ɭʃɔ ʌ ſןɔ ʌ ſɭɜ ſɭ,w");
 		if (Math.abs(bbox.max.y - (teru(1 / 2) + 1 / 128)) > .05) hajeqani.push("ſןͷ̗ɜ j͑ʃƨɔȝ ʌ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ");
-		const tutaSahakani = sahakani + PONTK6H6AKMAERPONO * 2;
+		const tutaSahakani = sahakani + C2KANUK6H6AKMAERPONO * 2;
 		if (Math.abs(bbox.max.x - bbox.min.x - tutaSahakani) > .05 && Math.abs(bbox.max.z - bbox.min.z - tutaSahakani) > .05) hajeqani.push("ſɭэ }ʃᴜ ʌ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ");
 	}
 	if (hajeqani.length) difektoj++;

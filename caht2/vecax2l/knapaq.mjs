@@ -19140,6 +19140,7 @@ function vakox2qKefoHakek(geos) {
 	out.setIndex(new BufferAttribute(idxArr, 1));
 	return out;
 }
+new Matrix3();
 function vakox2qKajVeldoi(geos) {
 	if (geos.length === 0) return new BufferGeometry();
 	const vakox2qita = vakox2qKefoHakek(geos);
@@ -20592,7 +20593,7 @@ function kf2Hakula(b6k61oL6da) {
 	}
 	return hakula;
 }
-function tlunakEnirejon(group, d, joqaPukek, eniraPukek, vek2fe = 1, b6k61oL6da = 0, hakula = false) {
+function tlunakKu3aKev(group, d, joqaPukek, eniraPukek, vek2fe = 1, b6k61oL6da = 0, hakula = false) {
 	const geo = bokEnirejajnQoxaKefoujn();
 	const pordHate = new Group();
 	const klinHate = new Group();
@@ -20721,7 +20722,7 @@ function kf2TanekanPukazanQoxaKefoun(hw, hd, y, s2sabo, l6da = RANDOL6DA) {
 	geo.translate(0, y, 0);
 	return geo;
 }
-function tlunakTavolanRandon(geos, hw, hd, y, s2sabo, b6k61oL6da) {
+function tlunakKofaKukaz(geos, hw, hd, y, s2sabo, b6k61oL6da) {
 	const lipoL6da = 1 / 40;
 	geos.push(kf2TanekanPukazanQoxaKefoun(hw, hd, y + b6k61oL6da - RANDOL6DA, s2sabo));
 	geos.push(kf2TanekanPukazanQoxaKefoun(hw, hd, y + b6k61oL6da, s2sabo, lipoL6da));
@@ -20807,7 +20808,7 @@ function kf2RondigitanDiamantanKapon(p, ta, n, b, s, sahakaniP6zuk, largxaP6zuk,
 	teruni.translate(p.x, p.y, p.z);
 	return kf2Xiix2qQan2k(teruni);
 }
-function tlunakJoqanTubon(geos, cX, cZ, yB, yT, sX, sZ, upward, s2sabo = 0, slaf = true, p6scaVem2 = 65 / 512) {
+function tlunakTsiitani12q(geos, cX, cZ, yB, yT, sX, sZ, upward, s2sabo = 0, slaf = true, p6sca = 65 / 512) {
 	const out = 7 / 16;
 	const foraSub = 21 / 128;
 	const cXT = cX - sX * s2sabo, cZT = cZ - sZ * s2sabo;
@@ -20817,9 +20818,9 @@ function tlunakJoqanTubon(geos, cX, cZ, yB, yT, sX, sZ, upward, s2sabo = 0, slaf
 		const yS = upward ? yT - 1 / 4 : yB + 1 / 4;
 		const yF = upward ? yT + 3 / 8 : yB - 3 / 8;
 		const linia = (b6k61oL6da - 1 / 64) / b6k61oL6da;
-		const teruX = cX + sX * (p6scaVem2 - s2sabo * linia);
-		const teruZ = cZ + sZ * (p6scaVem2 - s2sabo * linia);
-		const p0 = new Vector3(cX + sX * p6scaVem2, yA, cZ + sZ * p6scaVem2);
+		const teruX = cX + sX * (p6sca - s2sabo * linia);
+		const teruZ = cZ + sZ * (p6sca - s2sabo * linia);
+		const p0 = new Vector3(cX + sX * p6sca, yA, cZ + sZ * p6sca);
 		const p1 = new Vector3(teruX, yS, teruZ);
 		const p2 = new Vector3(cXT + sX * out, yF, cZT + sZ * out);
 		const c2w2q = new Vector3(p1.x - p0.x, p1.y - p0.y, p1.z - p0.z).normalize();
@@ -21695,20 +21696,20 @@ const s2k61oBal2 = /* @__PURE__ */ new Map();
 const h6w6iCa1ara = /* @__PURE__ */ new Map();
 let stih2Id = null;
 let tlakakaiId = null;
-function kf2S2k61o(id, onH6w6i, jeVasaka) {
+function kf2S2k61o(id, tlak2H6w6i, tlak2Vasaka) {
 	const kxe = s2k61oBal2.get(id);
 	if (kxe) {
-		if (onH6w6i) h6w6iCa1ara.get(id).push(onH6w6i);
+		if (tlak2H6w6i) h6w6iCa1ara.get(id).push(tlak2H6w6i);
 		return kxe;
 	}
 	const kfe = document.getElementById(id);
 	if (!kfe) throw new Error("j͑ʃɹ ɭʃɜ }ʃᴜ ʌ }ʃɹ ɭʃᴜ }ʃw ｡ " + id);
-	h6w6iCa1ara.set(id, onH6w6i ? [onH6w6i] : []);
+	h6w6iCa1ara.set(id, tlak2H6w6i ? [tlak2H6w6i] : []);
 	function kobe() {
 		if (!kfe.classList.contains("laqazi")) return;
 		kfe.classList.remove("laqazi");
 		if (stih2Id === id) stih2Id = null;
-		jeVasaka?.();
+		tlak2Vasaka?.();
 	}
 	const s2k61o = {
 		h6w6i() {
@@ -21720,7 +21721,7 @@ function kf2S2k61o(id, onH6w6i, jeVasaka) {
 			} else tlakakaiId = null;
 			stih2Id = id;
 			kfe.classList.add("laqazi");
-			jeVasaka?.();
+			tlak2Vasaka?.();
 			for (const f of h6w6iCa1ara.get(id)) f();
 		},
 		pukxei() {
@@ -21729,7 +21730,7 @@ function kf2S2k61o(id, onH6w6i, jeVasaka) {
 			kfe.classList.remove("laqazi");
 			if (stih2Id === id) stih2Id = null;
 			tlakakaiId = null;
-			jeVasaka?.();
+			tlak2Vasaka?.();
 			if (ca12na) s2k61oBal2.get(ca12na)?.h6w6i();
 		},
 		kobe,
@@ -21749,8 +21750,8 @@ const skakefani = {
 		"hate2Kaxte": "ſɭᴜ ɭl̀ɹ ɭʃɔ",
 		"ksakat2xaKaxte": "j͐ʃɜ ɭʃᴜ ʌ ꞁȷ̀ɹ ֭ſɭɹɔ˞ ⟅ j͐ʃᴜ ŋᷠɹⰱ ꞁȷ̀ᴜꞇ ʌ ſɭᴜ ı],ƨɔ",
 		"ku3a": "ſɭw ſ̀ȷᴜ",
-		"catsiinaPromeni": "ſɭᴜ ɭʃᴜ",
-		"catsiinaOrbiti": "֭ſɭɹ j͑ʃɔ",
+		"catsiinaKata": "ſɭᴜ ɭʃᴜ",
+		"catsiinaH2se": "֭ſɭɹ j͑ʃɔ",
 		"catsiinaHasoqte": "ſ͕ɭᴜ j͑ʃɜȝ ɭʃɔ",
 		"catsiinaHelpo": "ſȷɔ ſɭ,ꞇ",
 		"hate2Teksilo": "ſɟᴜ j͑ʃ'ᴜ ı],ͷ̗ɔʞ",
@@ -21785,20 +21786,20 @@ const skakefani = {
 		"ksakat2xaHelpo": "j͑ʃп́ɔ ſɭᴜ ı],ƨɔ ʌ ſᶘᴜ j͐ʃɹ",
 		"caxlefkakaiP2d2": "ſɭw ſ̀ȷᴜ ʌ ⺓ ʌ ŋᷠᴜ ɽ͑ʃ'ɔ ɽ͑ʃ'ɹ j͑ʃᴜꞇ ⟅",
 		"caxlefkakaiSunta": "j͑ʃwc̗ ɭʃᴜ ʌ ⺓ ʌ ŋᷠᴜ ɽ͑ʃ'ɔ ɽ͑ʃ'ɹ j͑ʃᴜꞇ ⟅",
-		"manĝFok0": "ſȷɜƽ ꞁȷ̀ɹ ŋᷠᴜ j͑ʃᴜꞇ • ı],ꞇƽ",
-		"manĝFok1": "ſȷɜƽ ꞁȷ̀ɹ ŋᷠᴜ j͑ʃᴜꞇ • ſ͕ɭᴜ ɭʃɹ ᶅſᴜ",
-		"manĝFok2": "ſȷɜƽ ꞁȷ̀ɹ ŋᷠᴜ j͑ʃᴜꞇ • ɭʃɜͷ̗ ı],w",
-		"manĝTla0": "ſ̀ȷᴜ ɭʃɹ ᶅſᴜ • ɭʃɜ ſɭɹ",
-		"manĝTla1": "ſ̀ȷᴜ ɭʃɹ ᶅſᴜ • ɭʃɹƽ",
-		"manĝTla2": "ſ̀ȷᴜ ɭʃɹ ᶅſᴜ • j͐ʃᴜ ŋᷠɹⰱ",
-		"manĝPuss0": "ſןꞇƽ j͑ʃɔ ſ̀ȷɔ ı],ͷ̗ɔʞ ſןɹɔ˞ ꞁȷ̀ᴜꞇ",
-		"manĝFok0Gusto": "ſᶘэ ꞁȷ̀ɹ ŋᷠᴜ j͑ʃᴜꞇ ｡ ı],ꞇƽ ⟅",
-		"manĝFok1Gusto": "ſᶘᴜ ֭ſɭᴜͷ̗ ｡ ſ͕ɭᴜ ɭʃɹ ᶅſᴜ ⟅",
-		"manĝFok2Gusto": "ſᶘᴜ ֭ſɭᴜͷ̗ ｡ ɭʃɜͷ̗ ı],w ｡ ſ͕ɭᴜ ɭʃɹ ᶅſᴜ ｡ ſ̀ȷɔ ı],ͷ̗ɔʞ ⟅",
-		"manĝTla0Gusto": "ſᶘᴜ ֭ſɭᴜͷ̗ ｡ ſ̀ȷᴜ ſɭɔͷ̗ ｡ ſɭɜ ſᶘɹᶗ‹ ｡ ſᶘᴜ v ſ͔ɭɔ ſןɹ j͑ʃᴜꞇ ⟅",
-		"manĝTla1Gusto": "ſᶘᴜ ֭ſɭᴜͷ̗ ｡ ɭʃɹƽ ｡ ſɟɔ ɭl̀ɹ ｡ ſɭɜ ſᶘɹᶗ‹ ｡ ſᶘᴜ v ſ͔ɭɔ ſןɹ j͑ʃᴜꞇ ⟅",
-		"manĝTla2Gusto": "ſᶘᴜ ֭ſɭᴜͷ̗ ｡ ſɭᶗ‹ɹ j͐ʃᴜ ŋᷠɹⰱ ｡ ſɭɜ ſᶘɹᶗ‹ ｡ ſɟɔ ɭl̀ɹ v ֭ſɭᴜ }ʃɔ j͑ʃᴜꞇ ( ſᶘᴜ j͑ʃͷ̗ᴜʞ ꞁȷ̀ᴜꞇ ) ⟅",
-		"manĝPuss0Gusto": "ſᶘᴜ j͑ʃᴜꞇ ʌ j͐ʃᴜ ſɟɹ ⟅ ſɭɔ˞ɜƴ ʌ ſɭᴜ j͑ʃᴜ ʌ ı],ꞇͷ̗ ⟅",
+		"m7xFok0": "ſȷɜƽ ꞁȷ̀ɹ ŋᷠᴜ j͑ʃᴜꞇ • ı],ꞇƽ",
+		"m7xFok1": "ſȷɜƽ ꞁȷ̀ɹ ŋᷠᴜ j͑ʃᴜꞇ • ſ͕ɭᴜ ɭʃɹ ᶅſᴜ",
+		"m7xFok2": "ſȷɜƽ ꞁȷ̀ɹ ŋᷠᴜ j͑ʃᴜꞇ • ɭʃɜͷ̗ ı],w",
+		"m7xTla0": "ſ̀ȷᴜ ɭʃɹ ᶅſᴜ • ɭʃɜ ſɭɹ",
+		"m7xTla1": "ſ̀ȷᴜ ɭʃɹ ᶅſᴜ • ɭʃɹƽ",
+		"m7xTla2": "ſ̀ȷᴜ ɭʃɹ ᶅſᴜ • j͐ʃᴜ ŋᷠɹⰱ",
+		"m7xPuss0": "ſןꞇƽ j͑ʃɔ ſ̀ȷɔ ı],ͷ̗ɔʞ ſןɹɔ˞ ꞁȷ̀ᴜꞇ",
+		"m7xFok0Gusto": "ſᶘэ ꞁȷ̀ɹ ŋᷠᴜ j͑ʃᴜꞇ ｡ ı],ꞇƽ ⟅",
+		"m7xFok1Gusto": "ſᶘᴜ ֭ſɭᴜͷ̗ ｡ ſ͕ɭᴜ ɭʃɹ ᶅſᴜ ⟅",
+		"m7xFok2Gusto": "ſᶘᴜ ֭ſɭᴜͷ̗ ｡ ɭʃɜͷ̗ ı],w ｡ ſ͕ɭᴜ ɭʃɹ ᶅſᴜ ｡ ſ̀ȷɔ ı],ͷ̗ɔʞ ⟅",
+		"m7xTla0Gusto": "ſᶘᴜ ֭ſɭᴜͷ̗ ｡ ſ̀ȷᴜ ſɭɔͷ̗ ｡ ſɭɜ ſᶘɹᶗ‹ ｡ ſᶘᴜ v ſ͔ɭɔ ſןɹ j͑ʃᴜꞇ ⟅",
+		"m7xTla1Gusto": "ſᶘᴜ ֭ſɭᴜͷ̗ ｡ ɭʃɹƽ ｡ ſɟɔ ɭl̀ɹ ｡ ſɭɜ ſᶘɹᶗ‹ ｡ ſᶘᴜ v ſ͔ɭɔ ſןɹ j͑ʃᴜꞇ ⟅",
+		"m7xTla2Gusto": "ſᶘᴜ ֭ſɭᴜͷ̗ ｡ ſɭᶗ‹ɹ j͐ʃᴜ ŋᷠɹⰱ ｡ ſɭɜ ſᶘɹᶗ‹ ｡ ſɟɔ ɭl̀ɹ v ֭ſɭᴜ }ʃɔ j͑ʃᴜꞇ ( ſᶘᴜ j͑ʃͷ̗ᴜʞ ꞁȷ̀ᴜꞇ ) ⟅",
+		"m7xPuss0Gusto": "ſᶘᴜ j͑ʃᴜꞇ ʌ j͐ʃᴜ ſɟɹ ⟅ ſɭɔ˞ɜƴ ʌ ſɭᴜ j͑ʃᴜ ʌ ı],ꞇͷ̗ ⟅",
 		"vepaqHunaqKap2": "ſɭᴜ ſןɹ",
 		"vepaqHunaqGeqqa": "ſɭᴜ ſ͔ɭɔȝ",
 		"vepaqHunaqKasafeo": "ſɭᴜ j͑ʃᴜ ſȷɔ",
@@ -21856,7 +21857,7 @@ const skakefani = {
 		"ariaInqoxaCatsiina": "ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ",
 		"ariaPukxeiCatsiina": "}ʃɔƣ̋ ꞁȷ̀ᴜ ſ̀ȷɔ",
 		"cax2lPaq": "ſןᴜȝ",
-		"cax2lMangxajxoj": "ŋᷠɜⅎᶗ‹",
+		"m7x": "ŋᷠɜⅎᶗ‹",
 		"cax2lHapudal": "ɭ(ᴜͷ̗",
 		"hatePaga": "ſןᴜ ſ͔ɭᴜ",
 		"pudalLiixkupukai": "j͐ʃɹᶗ‹ ſɭw ſןwƽ ꞁȷ̀ᴜꞇ",
@@ -21958,8 +21959,8 @@ const skakefani = {
 		"hate2Kaxte": "Kajteo",
 		"ksakat2xaKaxte": "Ĥusa Lotao, Lamuza Kajteo",
 		"ku3a": "Eniri",
-		"catsiinaPromeni": "PROMENI",
-		"catsiinaOrbiti": "ORBITI",
+		"catsiinaKata": "PROMENI",
+		"catsiinaH2se": "ORBITI",
 		"catsiinaHasoqte": "VESTARO",
 		"catsiinaHelpo": "Helpo",
 		"hate2Teksilo": "Teksilo",
@@ -21994,14 +21995,14 @@ const skakefani = {
 		"ksakat2xaHelpo": "Urbaj hatsalii",
 		"caxlefkakaiP2d2": "Iu aliĝis.",
 		"caxlefkakaiSunta": "Iu foriris.",
-		"manĝPuss0": "Pusŝlefo-bero",
-		"manĝFok0Gusto": "Pano el f2ma kun anasa baozi.",
-		"manĝFok1Gusto": "Tsahal-vinagro kaj glacifiŝo.",
-		"manĝFok2Gusto": "Tsahal-vinagro, mara araneo, glacifiŝo kaj ŝlefo.",
-		"manĝTla0Gusto": "Vinagro, lakto, mento kaj ŝaŭmtsasa.",
-		"manĝTla1Gusto": "Vinagro, kapsiko, juzuo, mento kaj ŝaŭmtsasa.",
-		"manĝTla2Gusto": "Vinagro, lam2v suko, mento kaj bergamota teo.",
-		"manĝPuss0Gusto": "Malvarmeta, tsasa krispo kun sukereta postgusto.",
+		"m7xPuss0": "Pusŝlefo-bero",
+		"m7xFok0Gusto": "Pano el f2ma kun anasa baozi.",
+		"m7xFok1Gusto": "Tsahal-vinagro kaj glacifiŝo.",
+		"m7xFok2Gusto": "Tsahal-vinagro, mara araneo, glacifiŝo kaj ŝlefo.",
+		"m7xTla0Gusto": "Vinagro, lakto, mento kaj ŝaŭmtsasa.",
+		"m7xTla1Gusto": "Vinagro, kapsiko, juzuo, mento kaj ŝaŭmtsasa.",
+		"m7xTla2Gusto": "Vinagro, lam2v suko, mento kaj bergamota teo.",
+		"m7xPuss0Gusto": "Malvarmeta, tsasa krispo kun sukereta postgusto.",
 		"vepaqPriskriboKap2": "Kap2.",
 		"vepaqPriskriboGeqqa": "Restoracio.",
 		"vepaqPriskriboKasafeo": "Kunvenejo.",
@@ -22019,7 +22020,7 @@ const skakefani = {
 		"ariaInqoxaCatsiina": "Inhaqoxa",
 		"ariaPukxeiCatsiina": "Pukxei",
 		"cax2lPaqj": "Vepaqĵoj",
-		"cax2lMangxajxoj": "Manĝaĵoj",
+		"m7x": "Manĝaĵoj",
 		"cax2lHapudal": "Hapudal",
 		"hatePaga": "Paga",
 		"pudalLiixkupukai": "Beroo",
@@ -22113,8 +22114,8 @@ const skakefani = {
 		"hate2Kaxte": "Kajiite",
 		"ksakat2xaKaxte": "Khiss Lhota, Lhammithai Kayitteh",
 		"ku3a": "Enter",
-		"catsiinaPromeni": "Walk",
-		"catsiinaOrbiti": "Orbit",
+		"catsiinaKata": "Walk",
+		"catsiinaH2se": "Orbit",
 		"catsiinaHasoqte": "Wardrobe",
 		"catsiinaHelpo": "Help",
 		"hate2Teksilo": "Loom",
@@ -22149,14 +22150,14 @@ const skakefani = {
 		"ksakat2xaHelpo": "City notes",
 		"caxlefkakaiP2d2": "Someone joined.",
 		"caxlefkakaiSunta": "Someone left.",
-		"manĝPuss0": "Shlef Piisu berry",
-		"manĝFok0Gusto": "Lichen bread with duck baozi.",
-		"manĝFok1Gusto": "Tsahal vinegar and icefish.",
-		"manĝFok2Gusto": "Tsahal vinegar, sea spider, icefish, and shlef.",
-		"manĝTla0Gusto": "Vinegar, milk, mint, and sparkling water.",
-		"manĝTla1Gusto": "Vinegar, chili, yuzu, mint, and sparkling water.",
-		"manĝTla2Gusto": "Vinegar, birch sap, mint, and bergamot tea.",
-		"manĝPuss0Gusto": "A cool, watery pop with a faint sweet aftertaste.",
+		"m7xPuss0": "Shlef Piisu berry",
+		"m7xFok0Gusto": "Lichen bread with duck baozi.",
+		"m7xFok1Gusto": "Tsahal vinegar and icefish.",
+		"m7xFok2Gusto": "Tsahal vinegar, sea spider, icefish, and shlef.",
+		"m7xTla0Gusto": "Vinegar, milk, mint, and sparkling water.",
+		"m7xTla1Gusto": "Vinegar, chili, yuzu, mint, and sparkling water.",
+		"m7xTla2Gusto": "Vinegar, birch sap, mint, and bergamot tea.",
+		"m7xPuss0Gusto": "A cool, watery pop with a faint sweet aftertaste.",
 		"vepaqPriskriboKap2": "House.",
 		"vepaqPriskriboGeqqa": "Restaurant.",
 		"vepaqPriskriboKasafeo": "Meeting room.",
@@ -22174,7 +22175,7 @@ const skakefani = {
 		"ariaInqoxaCatsiina": "Information",
 		"ariaPukxeiCatsiina": "Close",
 		"cax2lPaq": "Buildings",
-		"cax2lMangxajxoj": "Food",
+		"m7x": "Food",
 		"cax2lHapudal": "Species",
 		"hatePaga": "Animal",
 		"pudalLiixkupukai": "Liixkupukai",
@@ -22268,8 +22269,8 @@ const skakefani = {
 		"hate2Kaxte": "カユウテ",
 		"ksakat2xaKaxte": "ロタ・ウホウス、ラムウスア・カシテ",
 		"ku3a": "入る",
-		"catsiinaPromeni": "歩く",
-		"catsiinaOrbiti": "周回",
+		"catsiinaKata": "歩く",
+		"catsiinaH2se": "周回",
 		"catsiinaHasoqte": "ワードローブ",
 		"catsiinaHelpo": "ヘルプ",
 		"hate2Teksilo": "ザ・ルーム",
@@ -22304,20 +22305,20 @@ const skakefani = {
 		"ksakat2xaHelpo": "街のノート",
 		"caxlefkakaiP2d2": "誰かが加わりました。",
 		"caxlefkakaiSunta": "誰かが去りました。",
-		"manĝFok0": "フォクウマスア • シク",
-		"manĝFok1": "フォクウマスア • ンアトウワ",
-		"manĝFok2": "フォクウマスア • トラシア",
-		"manĝTla0": "トラトウワ • トクウ",
-		"manĝTla1": "トラトウワ • トウク",
-		"manĝTla2": "トラトウワ • ラムウス",
-		"manĝPuss0": "ピクセトレシレフプウスア",
-		"manĝFok0Gusto": "リケンパンの鴨入り包子。",
-		"manĝFok1Gusto": "ツァハラ酢とアイスフィッシュ。",
-		"manĝFok2Gusto": "ツァハラ酢、ウミグモ、アイスフィッシュ、シュレフ。",
-		"manĝTla0Gusto": "酢、牛乳、ミント、炭酸水。",
-		"manĝTla1Gusto": "酢、唐辛子、柚子、ミント、炭酸水。",
-		"manĝTla2Gusto": "酢、白樺樹液、ミント、ベルガモット茶。",
-		"manĝPuss0Gusto": "ひんやりと水気のある食感で、ほのかに甘い。",
+		"m7xFok0": "フォクウマスア • シク",
+		"m7xFok1": "フォクウマスア • ンアトウワ",
+		"m7xFok2": "フォクウマスア • トラシア",
+		"m7xTla0": "トラトウワ • トクウ",
+		"m7xTla1": "トラトウワ • トウク",
+		"m7xTla2": "トラトウワ • ラムウス",
+		"m7xPuss0": "ピクセトレシレフプウスア",
+		"m7xFok0Gusto": "リケンパンの鴨入り包子。",
+		"m7xFok1Gusto": "ツァハラ酢とアイスフィッシュ。",
+		"m7xFok2Gusto": "ツァハラ酢、ウミグモ、アイスフィッシュ、シュレフ。",
+		"m7xTla0Gusto": "酢、牛乳、ミント、炭酸水。",
+		"m7xTla1Gusto": "酢、唐辛子、柚子、ミント、炭酸水。",
+		"m7xTla2Gusto": "酢、白樺樹液、ミント、ベルガモット茶。",
+		"m7xPuss0Gusto": "ひんやりと水気のある食感で、ほのかに甘い。",
 		"vepaqPriskriboKap2": "家。",
 		"vepaqPriskriboGeqqa": "共同の食事処。",
 		"vepaqPriskriboKasafeo": "会議室。",
@@ -22335,7 +22336,7 @@ const skakefani = {
 		"ariaInqoxaCatsiina": "情報を開く",
 		"ariaPukxeiCatsiina": "閉じる",
 		"cax2lPaq": "建物",
-		"cax2lMangxajxoj": "食べ物",
+		"m7x": "食べ物",
 		"cax2lHapudal": "種族",
 		"hatePaga": "動物",
 		"pudalLiixkupukai": "ベロー",
@@ -22429,8 +22430,8 @@ const skakefani = {
 		"hate2Kaxte": "កាយិតេ",
 		"ksakat2xaKaxte": "លុតា-អិហិស, លាមិថឺ-កាឆតេ",
 		"ku3a": "ចូល",
-		"catsiinaPromeni": "ដើរ",
-		"catsiinaOrbiti": "ទស្សនា",
+		"catsiinaKata": "ដើរ",
+		"catsiinaH2se": "ទស្សនា",
 		"catsiinaHasoqte": "សម្លៀកបំពាក់",
 		"catsiinaHelpo": "ជំនួយ",
 		"hate2Teksilo": "តម្បាញ",
@@ -22465,20 +22466,20 @@ const skakefani = {
 		"ksakat2xaHelpo": "កំណត់ត្រាជំនួយអំពីទីក្រុង",
 		"caxlefkakaiP2d2": "នរណាម្នាក់បានចូលរួម។",
 		"caxlefkakaiSunta": "នរណាម្នាក់បានចាកចេញ។",
-		"manĝFok0": "ផុកិមាសឺ • ឆីក",
-		"manĝFok1": "ផុកិមាសឺ • ងាតិវា",
-		"manĝFok2": "ផុកិមាសឺ • តុលឆឺ",
-		"manĝTla0": "ត្លាតិវា • តុកិ",
-		"manĝTla1": "ត្លាតិវា • តិក",
-		"manĝTla2": "ត្លាតិវា • លាមិថ",
-		"manĝPuss0": "ពីកសេត្លេឆលេផពិសឺ",
-		"manĝFok0Gusto": "នំប៉័ងលីខេន មានប៉ាវសាច់ទាខាងក្នុង។",
-		"manĝFok1Gusto": "ទឹកខ្មេះត្សាហាល និងត្រីទឹកកក។",
-		"manĝFok2Gusto": "ទឹកខ្មេះត្សាហាល ពីងពាងសមុទ្រ ត្រីទឹកកក និងស្លេហ្វ។",
-		"manĝTla0Gusto": "ទឹកខ្មេះ ទឹកដោះគោ ជីអង្កាម និងទឹកមានពពុះ។",
-		"manĝTla1Gusto": "ទឹកខ្មេះ ម្ទេស យូស៊ុ ជីអង្កាម និងទឹកមានពពុះ។",
-		"manĝTla2Gusto": "ទឹកខ្មេះ ទឹកប៊ីច ជីអង្កាម និងតែប៊ឺហ្គាម៉ុត។",
-		"manĝPuss0Gusto": "ត្រជាក់ មានទឹក និងផ្អែមបន្តិច។",
+		"m7xFok0": "ផុកិមាសឺ • ឆីក",
+		"m7xFok1": "ផុកិមាសឺ • ងាតិវា",
+		"m7xFok2": "ផុកិមាសឺ • តុលឆឺ",
+		"m7xTla0": "ត្លាតិវា • តុកិ",
+		"m7xTla1": "ត្លាតិវា • តិក",
+		"m7xTla2": "ត្លាតិវា • លាមិថ",
+		"m7xPuss0": "ពីកសេត្លេឆលេផពិសឺ",
+		"m7xFok0Gusto": "នំប៉័ងលីខេន មានប៉ាវសាច់ទាខាងក្នុង។",
+		"m7xFok1Gusto": "ទឹកខ្មេះត្សាហាល និងត្រីទឹកកក។",
+		"m7xFok2Gusto": "ទឹកខ្មេះត្សាហាល ពីងពាងសមុទ្រ ត្រីទឹកកក និងស្លេហ្វ។",
+		"m7xTla0Gusto": "ទឹកខ្មេះ ទឹកដោះគោ ជីអង្កាម និងទឹកមានពពុះ។",
+		"m7xTla1Gusto": "ទឹកខ្មេះ ម្ទេស យូស៊ុ ជីអង្កាម និងទឹកមានពពុះ។",
+		"m7xTla2Gusto": "ទឹកខ្មេះ ទឹកប៊ីច ជីអង្កាម និងតែប៊ឺហ្គាម៉ុត។",
+		"m7xPuss0Gusto": "ត្រជាក់ មានទឹក និងផ្អែមបន្តិច។",
 		"vepaqPriskriboKap2": "ផ្ទះ។",
 		"vepaqPriskriboGeqqa": "កន្លែងបរិភោគអាហាររួម។",
 		"vepaqPriskriboKasafeo": "បន្ទប់ប្រជុំ។",
@@ -22496,7 +22497,7 @@ const skakefani = {
 		"ariaInqoxaCatsiina": "បើកព័ត៌មាន",
 		"ariaPukxeiCatsiina": "បិទ",
 		"cax2lPaq": "អាគារ",
-		"cax2lMangxajxoj": "អាហារ",
+		"m7x": "អាហារ",
 		"cax2lHapudal": "ប្រភេទ",
 		"hatePaga": "សត្វ",
 		"pudalLiixkupukai": "បេរ៉ូ",
@@ -22617,7 +22618,7 @@ const VEPAQKSKAOJ = /* @__PURE__ */ new Set([
 ]);
 function ksan2Ksaka(ca3aq) {
 	if (tikGawe === "aih") return null;
-	if (!/^(vepaqKsaka|swikez|manĝFok|manĝTla|manĝPuss)\d+$/.test(ca3aq) && !G6ZXA3EKSKAOJ.has(ca3aq) && !VEPAQKSKAOJ.has(ca3aq)) return null;
+	if (!/^(vepaqKsaka|swikez|m7xFok|m7xTla|m7xPuss)\d+$/.test(ca3aq) && !G6ZXA3EKSKAOJ.has(ca3aq) && !VEPAQKSKAOJ.has(ca3aq)) return null;
 	const aihQoxa = skakefani.aih[ca3aq];
 	if (!aihQoxa) return null;
 	const ksaka = aihQoxa.split("•").map((p) => ipaAlGawe(gkAlIpa(p.trim()), tikGawe)).join(" • ");
@@ -22675,7 +22676,7 @@ function k2reiGawe(gawe) {
 		} catch {}
 	});
 	k2reiVacepuSe();
-	window.dispatchEvent(new CustomEvent("lingvovasaka"));
+	window.dispatchEvent(new CustomEvent("gaweVasaka"));
 }
 function k2reiVacepuSe() {
 	if (tikGawe !== "aih" || typeof vacepu !== "function") return;
@@ -22745,7 +22746,7 @@ function saxeGawe() {
 	document.getElementById("butAgordGawe")?.addEventListener("click", () => gaweVula?.h6w6i());
 	s2tasCe3eGawe();
 	window.addEventListener("popstate", () => k2reiGawe(b6keweGawe()));
-	window.addEventListener("lingvovasaka", s2tasCe3eGawe);
+	window.addEventListener("gaweVasaka", s2tasCe3eGawe);
 }
 if (typeof document !== "undefined") {
 	if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", saxeGawe);
@@ -22783,8 +22784,8 @@ function hatanekHavecax2lani(w, d, tiers, b6k61oL6da) {
 		const tanek = kf2S2saboTavolon(hw, hd, hw - s2sabo, hd - s2sabo, b6k61oL6da, [teruK6liq, subaK6liq]);
 		tanek.translate(0, y + b6k61oL6da / 2, 0);
 		murajHavecax2lani.push(tanek);
-		for (const sX of [-1, 1]) for (const sZ of [-1, 1]) tlunakJoqanTubon(joqajHavecax2lani, sX * hw, sZ * hd, y, y + b6k61oL6da, sX, sZ, true, s2sabo);
-		tlunakTavolanRandon(joqajHavecax2lani, hw, hd, y, s2sabo, b6k61oL6da);
+		for (const sX of [-1, 1]) for (const sZ of [-1, 1]) tlunakTsiitani12q(joqajHavecax2lani, sX * hw, sZ * hd, y, y + b6k61oL6da, sX, sZ, true, s2sabo);
+		tlunakKofaKukaz(joqajHavecax2lani, hw, hd, y, s2sabo, b6k61oL6da);
 	}
 	return {
 		hatu5ekani1el2sai: vakox2qKefoHakek(murajHavecax2lani),
@@ -22810,36 +22811,36 @@ function knak2fecajasai(k2fe, kuxa = 2) {
 	return (neni ? "-" : "") + "ꞙɭ" + k2feXa.toString(8).replace(/[0-7]/g, (okef) => KNAK2FECAJASAI[Number(okef)]) + okef;
 }
 // caht2/vecax2l/knapaq.ts
-function vecax2lZacen(kek) {
-	const vecax2l = {
+function vecax2l1iq(kek) {
+	const vecax2la = {
 		hakekuxa: 0,
 		haqotiixe: 0,
 		vecax2l: 0
 	};
-	kek.traverse((o) => {
-		const cakamaha = o;
+	kek.traverse((kak2) => {
+		const cakamaha = kak2;
 		if (!cakamaha.isMesh) return;
-		const qox2 = cakamaha.geometry;
-		vecax2l.hakekuxa += qox2.getAttribute("position").count;
-		vecax2l.haqotiixe += (qox2.index?.count ?? qox2.getAttribute("position").count) / 3;
-		vecax2l.vecax2l++;
+		const kax2 = cakamaha.geometry;
+		vecax2la.hakekuxa += kax2.getAttribute("position").count;
+		vecax2la.haqotiixe += (kax2.index?.count ?? kax2.getAttribute("position").count) / 3;
+		vecax2la.vecax2l++;
 	});
-	return vecax2l;
+	return vecax2la;
 }
-function s2pebe(ksaka, zace) {
-	const vecax2l = vecax2lZacen(zace);
-	console.log(`( ɭʃɹ ʃᴜ ſɭɹ ſןɹ ) ${ksaka} | ſɟɔ ɭʃɹ ${knak2fecajasai(vecax2l.hakekuxa, 0)} | ſ͕ɭɜ ɭʃɹ ı],ɔ ${knak2fecajasai(vecax2l.haqotiixe, 0)} | ſןᴜ j͐ʃэ ${knak2fecajasai(vecax2l.vecax2l, 0)}`);
-	return vecax2l;
+function s2cebe(ksaka, zace) {
+	const vecax2la = vecax2l1iq(zace);
+	console.log(`( ɭʃɹ ʃᴜ ſɭɹ ſןɹ ) ${ksaka} | ſɟɔ ɭʃɹ ${knak2fecajasai(vecax2la.hakekuxa, 0)} | ſ͕ɭɜ ɭʃɹ ı],ɔ ${knak2fecajasai(vecax2la.haqotiixe, 0)} | ſןᴜ j͐ʃэ ${knak2fecajasai(vecax2la.vecax2l, 0)}`);
+	return vecax2la;
 }
 const hatanek = bokTavolajnQoxaKefoujn("kap2", 8, 8, 4, 4);
 const tavolaHate = new Group();
 tavolaHate.add(new Mesh(hatanek.hatu5ekani1el2sai, new MeshStandardMaterial()));
 tavolaHate.add(new Mesh(hatanek.hajoqa, new MeshStandardMaterial()));
-s2pebe("ɭʃᴜ }ʃɔƽ ꞙɭэ", tavolaHate);
+s2cebe("ɭʃᴜ }ʃɔƽ ꞙɭэ", tavolaHate);
 const eniraHate = new Group();
-tlunakEnirejon(eniraHate, 8, new MeshStandardMaterial(), new MeshStandardMaterial());
-s2pebe("ſȷwɔ˞", eniraHate);
+tlunakKu3aKev(eniraHate, 8, new MeshStandardMaterial(), new MeshStandardMaterial());
+s2cebe("ſȷwɔ˞", eniraHate);
 const fenestraHate = new Group();
 tlunakPilolCah6k6(fenestraHate, new MeshStandardMaterial(), new MeshStandardMaterial(), 0, 0, 4, 1, 4, 1);
-s2pebe("ſɟᴜ ֭ſɭэ ſɭэ", fenestraHate);
+s2cebe("ſɟᴜ ֭ſɭэ ſɭэ", fenestraHate);
 export {};
