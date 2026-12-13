@@ -25,6 +25,8 @@ import { kf2Q21oBaskek2 } from "./scena/q21o-baskek2.js";
 import { vakox2qB6Vecax2l } from "../../skek2/p6kpu/hakox2q.js";
 import type { ScenaKanta, Vet6lima } from "./scena/hahunaq.js";
 
+export const KOZUNUQOXA = "kozunuQoxa";
+
 export function kf2Kagani(p2t6zo: HTMLCanvasElement, b6tem2Kuba: HTMLElement): ScenaKanta {
 
   let k2fcakuk: THREE.WebGLRenderer;
@@ -539,6 +541,7 @@ export function kf2Kagani(p2t6zo: HTMLCanvasElement, b6tem2Kuba: HTMLElement): S
       vertexColors: true, roughness: 0o1, metalness: 0o0,
     });
     const kozunuMesh = new THREE.Mesh(qoxaKozunu.qoxa, kozunuPukek);
+    kozunuMesh.name = KOZUNUQOXA;
     kozunuMesh.receiveShadow = true;
     kozunuMesh.castShadow = true;
     kozunuMesh.frustumCulled = false;

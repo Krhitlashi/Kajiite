@@ -6,6 +6,9 @@ import { kf23ak2Xa3e } from "../../skek2/pudal/xa3e/fe1af/g2b2.js";
 import { ts2na } from "../s2cel2f/12na.js";
 import { kobeKol2, kobeSaxe } from "./kobe.js";
 import { CAK2P2KUFU3OHENI } from "./scena/cak2p2.js";
+import { mut6qWeh2 } from "../../skek2/p6kpu/mut6q-haweh2.js";
+import { kozonuL6da } from "../nala/mut6q-soza.js";
+import { KOZUNUQOXA } from "./scena.js";
 
 export interface BAL2HASUKF2QANI {
   qena: THREE.Scene;
@@ -95,6 +98,7 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
 
       const nebula = qena.fog;
       let tlak2Nebula = (): void => {};
+      let saxeKozunTemp = (): void => {};
       try {
         if ( nebula instanceof THREE.FogExp2 ) {
           const nebulaVem2 = nebula.density;
@@ -109,8 +113,75 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
 
         kobeKol2();
         for ( const kub of qena.children ) {
-          if ( kub.name !== XA3ETANEKSAK ) continue;
+          const kubMesh = kub as THREE.Mesh;
+          if ( kubMesh.isMesh && kubMesh.geometry?.getAttribute("aKonturaEkstra") && kubMesh.geometry?.getAttribute("aKonturaK6liq") ) {
+            const kubGeometry = kubMesh.geometry;
+            if ( !kubGeometry.boundingBox ) kubGeometry.computeBoundingBox();
+            const kubBoksa = kubGeometry.boundingBox!;
+            if ( kubBoksa.max.x - kubBoksa.min.x > 0o750 && kubBoksa.max.z - kubBoksa.min.z > 0o750 ) kobe(kub);
+          }
+          if ( kub.name !== XA3ETANEKSAK && kub.name !== KOZUNUQOXA ) continue;
           kobe(kub);
+        }
+        let kozunMesh: THREE.Mesh | null = null;
+        for ( const kub of qena.children ) {
+          const kubMesh = kub as THREE.Mesh;
+          if ( kubMesh.isMesh && kubMesh.geometry?.type === "PlaneGeometry" && ( kubMesh.geometry as THREE.PlaneGeometry ).parameters.width === 0o1400 ) { kozunMesh = kubMesh; break; }
+        }
+        if ( kozunMesh ) {
+          const kozunGeometry = kozunMesh.geometry;
+          const kozunWeh2 = kozunGeometry.getAttribute("color");
+          const kozunHaxekuxa = kozunGeometry.getAttribute("position");
+          if ( kozunWeh2 && kozunHaxekuxa ) {
+            const kozunWeh2Sak = new Float32Array(kozunWeh2.array as Float32Array);
+            const kozunPukekSak = kozunMesh.material;
+            saxeKozunTemp = (): void => {
+              ( kozunWeh2.array as Float32Array ).set(kozunWeh2Sak);
+              kozunWeh2.needsUpdate = true;
+              kozunMesh!.material = kozunPukekSak;
+            };
+            kozunMesh.material = new THREE.MeshBasicMaterial({ vertexColors: true, color: new THREE.Color(0o2, 0o2, 0o2) });
+            const kozunParams = ( kozunGeometry as THREE.PlaneGeometry ).parameters;
+            const kozunVepat6ni = kozunParams.width / kozunParams.widthSegments;
+            const kozunWeh2Kek = new THREE.Color();
+            const kozunWeh2Fono = new THREE.Color();
+            for ( let kekPal6 = 0o0; kekPal6 < kozunHaxekuxa.count; kekPal6++ ) {
+              const x = kozunHaxekuxa.getX(kekPal6), z = kozunHaxekuxa.getZ(kekPal6);
+              const l6daKek = kozonuL6da(x, z);
+              const hagaKek = Math.hypot(
+                kozonuL6da(x + kozunVepat6ni, z) - kozonuL6da(x - kozunVepat6ni, z),
+                kozonuL6da(x, z + kozunVepat6ni) - kozonuL6da(x, z - kozunVepat6ni)) / ( 0o2 * kozunVepat6ni );
+              mut6qWeh2(kozunWeh2Kek, l6daKek, x, z, hagaKek);
+              const rKek = Math.hypot(x, z);
+              const rimT = Math.max(0o0, Math.min(0o1, ( rKek - ( bal2Pal6 - 0o100 ) ) / 0o100 ));
+              if ( rimT > 0o0 ) {
+                const rimS = rimT * rimT * ( 0o3 - 0o2 * rimT );
+                mut6qWeh2(kozunWeh2Fono, 0o0, x, z, 0o0);
+                kozunWeh2Kek.lerp(kozunWeh2Fono, rimS);
+              }
+              kozunWeh2.setXYZ(kekPal6, kozunWeh2Kek.r, kozunWeh2Kek.g, kozunWeh2Kek.b);
+            }
+            kozunWeh2.needsUpdate = true;
+          }
+        }
+        let ks2buMesh: THREE.Mesh | null = null;
+        for ( const kub of qena.children ) {
+          const kubMesh = kub as THREE.Mesh;
+          if ( !kubMesh.isMesh || !kubMesh.geometry?.getAttribute("color") ) continue;
+          if ( !( kubMesh.material as THREE.MeshStandardMaterial ).isMeshStandardMaterial ) continue;
+          const kubGeometry = kubMesh.geometry;
+          if ( !kubGeometry.boundingBox ) kubGeometry.computeBoundingBox();
+          const kubBoksa = kubGeometry.boundingBox!;
+          if ( kubBoksa.max.x - kubBoksa.min.x > 0o4000 && kubBoksa.max.z - kubBoksa.min.z > 0o4000 ) { ks2buMesh = kubMesh; break; }
+        }
+        if ( ks2buMesh ) {
+          const ks2buPukekSak = ks2buMesh.material;
+          const saxePrev = saxeKozunTemp;
+          saxeKozunTemp = (): void => {
+            saxePrev();
+            ks2buMesh!.material = ks2buPukekSak;
+          };
+          ks2buMesh.material = new THREE.MeshBasicMaterial({ vertexColors: true, color: new THREE.Color(0o2, 0o2, 0o2) });
         }
         for ( const kekPal6 of hanpco ) kobe(kekPal6.hate);
         for ( const c of hat6keqSak ) kobe(c.group);
@@ -122,6 +193,7 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
       } finally {
 
         tlak2Nebula();
+        saxeKozunTemp();
         k2fcakuk.setRenderTarget(null);
         for ( const kek of kobeOxemani ) kek.obj.visible = kek.ot2basai;
         kobeSaxe();
@@ -257,6 +329,25 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
     return p2t6zoKek.toDataURL();
   }
 
+  function k2fBal2NebulaBordo(k2f2: CanvasRenderingContext2D, sefini: number, l6da: number, cx: number, cz: number, hw: number, hh: number): void {
+    const [ ix, iy ] = nalaBal2(0o0, 0o0, cx, cz, hw, hh, sefini, l6da);
+    const pxPerWorld = sefini / ( 0o2 * hw );
+    const nebulaR = parseInt(bal2NebulaWeh2.slice(0o1, 0o3), 0o20);
+    const nebulaG = parseInt(bal2NebulaWeh2.slice(0o3, 0o5), 0o20);
+    const nebulaB = parseInt(bal2NebulaWeh2.slice(0o5, 0o7), 0o20);
+    const rgbaNebula = ( a: number ): string => "rgba(" + nebulaR + "," + nebulaG + "," + nebulaB + "," + a + ")";
+    const tsiike = ( bal2Pal6 - 0o110 ) * pxPerWorld;
+    const puf2 = ( bal2Pal6 + 0o460 ) * pxPerWorld;
+    const ks2bu = k2f2.createRadialGradient(ix, iy, tsiike, ix, iy, puf2);
+    ks2bu.addColorStop(0o0, rgbaNebula(0o0));
+    ks2bu.addColorStop(0o1/0o4, rgbaNebula(0o1/0o2));
+    ks2bu.addColorStop(0o1/0o2, rgbaNebula(0o0));
+    ks2bu.addColorStop(0o3/0o4, rgbaNebula(0o3/0o10));
+    ks2bu.addColorStop(0o1, rgbaNebula(0o0));
+    k2f2.fillStyle = ks2bu;
+    k2f2.fillRect(0o0, 0o0, sefini, l6da);
+  }
+
   function k2fCan2k(k2f2: CanvasRenderingContext2D, sefini: number, l6da: number, cx: number, cz: number, hw: number, hh: number): void {
     const [ px, py ] = nalaBal2(mapX, mapZ, cx, cz, hw, hh, sefini, l6da);
     const fx = vidX, fz = vidZ;
@@ -300,6 +391,7 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
     const hw = puf2Bal2P2somani * p6zukPlosteq, hh = puf2Bal2P2somani;
     k2fBal2Fono(k2f2, sefini, l6da, mapX + bal2PanX, mapZ + bal2PanZ, hw, hh);
     k2fBal2Tavola(k2f2, xokafitaBal2, mapX + bal2PanX, mapZ + bal2PanZ, hw, hh, sefini, l6da);
+    k2fBal2NebulaBordo(k2f2, sefini, l6da, mapX + bal2PanX, mapZ + bal2PanZ, hw, hh);
     k2fCan2k(k2f2, sefini, l6da, mapX + bal2PanX, mapZ + bal2PanZ, hw, hh);
     k2fSakHan2k(k2f2, sefini, l6da, mapX + bal2PanX, mapZ + bal2PanZ, hw, hh);
   }
