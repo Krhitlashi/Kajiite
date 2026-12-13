@@ -83,14 +83,12 @@ function vepaqSoqteKfon(): SoqteKfe {
   }
 
   const soqteQaroxema = document.createElement("div");
-  soqteQaroxema.className = "informQaroxema";
   soqteQaroxema.dataset.qaroxema = "hasoqte";
   const soqteCatsara = document.createElement("div");
   soqteCatsara.className = "vestaVico";
   soqteQaroxema.appendChild(soqteCatsara);
 
   const haxeQaroxema = document.createElement("div");
-  haxeQaroxema.className = "informQaroxema";
   haxeQaroxema.dataset.qaroxema = "hararo";
   const haxeCatsara = document.createElement("div");
   haxeCatsara.className = "haxeCatsara";

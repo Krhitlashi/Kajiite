@@ -219,6 +219,14 @@ export function ipaAlGawe(ipaaS2bana: string, lingvaS2kanta: string): string {
   }
   const kekCatsara = kaltokS2bana(ipaaS2bana, kekS2kanta);
   const s2banaKekCatsara = kekCatsara.map(s2banaKek => lingvaBal2[s2banaKek] ?? s2banaKek);
+  if ( lingvaS2kanta === "km" ) {
+    for ( let kek = 0o0; kek < kekCatsara.length; kek++ ) {
+      if ( kekCatsara[kek] !== "ʂ" ) continue;
+      const wajaPen = kek + 0o1 < kekCatsara.length && ENWAJAOJ.has(kekCatsara[kek + 0o1]);
+      const wajaXaqadi = kek === 0o0 || ENWAJAOJ.has(kekCatsara[kek - 0o1]);
+      if ( !wajaPen || !wajaXaqadi ) s2banaKekCatsara[kek] = "រ";
+    }
+  }
   if ( lingvaS2kanta === "km" && kekCatsara.length && ENWAJAOJ.has(kekCatsara[0o0]) ) {
     s2banaKekCatsara.unshift("អ");
   }

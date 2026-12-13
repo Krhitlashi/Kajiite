@@ -58,7 +58,7 @@ export function catsaraCax2l( kfeni: HTMLElement, cax2l: string ): void {
   kfeni.querySelectorAll("button[data-cax2l]").forEach(b => {
     b.setAttribute("aria-pressed", String(( b as HTMLElement ).dataset.cax2l === cax2l));
   });
-  kfeni.querySelectorAll(".informQaroxema").forEach(s => {
+  kfeni.querySelectorAll("[data-qaroxema]").forEach(s => {
     const qaroxema = s as HTMLElement;
     qaroxema.style.display = qaroxema.dataset.qaroxema === cax2l ? "" : "none";
   });

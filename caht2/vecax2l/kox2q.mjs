@@ -13699,6 +13699,14 @@ function ipaAlGawe(ipaaS2bana, lingvaS2kanta) {
 	}
 	const kekCatsara = kaltokS2bana(ipaaS2bana, kekS2kanta);
 	const s2banaKekCatsara = kekCatsara.map((s2banaKek) => lingvaBal2[s2banaKek] ?? s2banaKek);
+	if (lingvaS2kanta === "km") {
+		for (let kek = 0; kek < kekCatsara.length; kek++) {
+			if (kekCatsara[kek] !== "ʂ") continue;
+			const wajaPen = kek + 1 < kekCatsara.length && ENWAJAOJ.has(kekCatsara[kek + 1]);
+			const wajaXaqadi = kek === 0 || ENWAJAOJ.has(kekCatsara[kek - 1]);
+			if (!wajaPen || !wajaXaqadi) s2banaKekCatsara[kek] = "រ";
+		}
+	}
 	if (lingvaS2kanta === "km" && kekCatsara.length && ENWAJAOJ.has(kekCatsara[0])) s2banaKekCatsara.unshift("អ");
 	return s2banaKekCatsara.join("");
 }
