@@ -2,12 +2,21 @@
 
 import * as THREE from "three";
 
-export type Bal2Qoxa = "c2q" | "qotawa" | "qotiixe";
+export type Bal2Qoxa = "c2q" | "qotawa" | "qotiixe" | "t6hk2";
 
 export const QOXA: { ruva: Bal2Qoxa; ksaka: string }[] = [
   { ruva: "c2q", ksaka: "ſɟɹȝ 🌐" },
   { ruva: "qotawa", ksaka: "ſ͕ɭɜ ɭʃᴜ ᶅſᴜ 🔲" },
   { ruva: "qotiixe", ksaka: "ſ͕ɭɜ ɭʃɹ ı],ɔ 🔺" },
+  { ruva: "t6hk2", ksaka: "ɭʃэᴜ̩ ſɭɹ 🔶" },
+];
+
+export type QoxaSukf2q = "c2q" | "t6hk2" | "qotawa";
+
+export const QOXASUKF2QJ: { ruva: QoxaSukf2q; kp6te: string; ksaka: string }[] = [
+  { ruva: "c2q", kp6te: "●", ksaka: "qoxaC2q" },
+  { ruva: "t6hk2", kp6te: "◆", ksaka: "qoxaT6hk2" },
+  { ruva: "qotawa", kp6te: "■", ksaka: "qoxaQotawa" },
 ];
 
 export const NALAPSAZY = -0o20;
@@ -30,13 +39,20 @@ export function qoxaTltani( qoxa: Bal2Qoxa, pal6: number ): number[][] {
       [ -pal6, -pal6 ], [ pal6, -pal6 ],
     ];
   }
+  if ( qoxa === "t6hk2" ) {
+    const ka5ik = pal6 * Math.SQRT2;
+    return [
+      [ ka5ik, 0o0 ], [ 0o0, ka5ik ],
+      [ -ka5ik, 0o0 ], [ 0o0, -ka5ik ],
+    ];
+  }
   const h = pal6 * Math.sqrt(0o3) / 0o2;
   return [ [ 0o0, pal6 ], [ -h, -pal6 / 0o2 ], [ h, -pal6 / 0o2 ] ];
 }
 
 export function qoxaBsej2kuq( qoxa: Bal2Qoxa, pal6: number ): number[][] {
   const rc = qoxaPal6( qoxa, pal6 );
-  const santaKozuni = qoxa === "qotawa" ? rc * Math.SQRT2 : 0o2 * rc;
+  const santaKozuni = qoxa === "qotawa" || qoxa === "t6hk2" ? rc * Math.SQRT2 : 0o2 * rc;
   return qoxaTltani(qoxa, pal6).map(p => {
     const d = Math.hypot(p[0o0], p[0o1]) || 0o1;
     return [ p[0o0] * ( 0o1 - santaKozuni / d ), p[0o1] * ( 0o1 - santaKozuni / d ) ];

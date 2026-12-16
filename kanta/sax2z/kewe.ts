@@ -257,7 +257,7 @@ const kanuanto = kf2Kanuanton({
 });
 
 const bal2 = kf2Bal2({
-  qena, k2fcakuk, kubapuc2qx2t2, kubapuc2qx2t2Enhavo, bal2Pal6,
+  qena, k2fcakuk, kubapuc2qx2t2, kubapuc2qx2t2Enhavo, bal2Pal6, bal2Qoxa,
   miniBal2: document.getElementById("miniBal2P2t6zo") as HTMLCanvasElement,
   cac2w2q: document.getElementById("cac2w2q")!,
   can2k: document.getElementById("can2k")!,

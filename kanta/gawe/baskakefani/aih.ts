@@ -47,6 +47,9 @@ export const AIH: Record<string, string> = {
 
   // ⟪ ʃᴜ j͐ʃɹ 📃 ⟫
   "hate2Bal2": "ʃᴜ j͐ʃɹ",
+  "qoxaC2q": "ſɟɹȝ",
+  "qoxaT6hk2": "ɭʃэᴜ̩ ſɭɹ",
+  "qoxaQotawa": "ſ͕ɭɜ ɭʃᴜ ᶅſᴜ",
 
   // ⟪ j͑ʃ'ɜ ſןɹ j͐ʃc̗ᴜ 📃 ⟫
   "hate2Hak6h6": "ſɭэ ֭ſɭэ",

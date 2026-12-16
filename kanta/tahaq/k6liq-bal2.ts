@@ -9,6 +9,7 @@ import { CAK2P2KUFU3OHENI } from "./scena/cak2p2.js";
 import { mut6qWeh2 } from "../../skek2/p6kpu/mut6q-haweh2.js";
 import { kozonuL6da } from "../nala/mut6q-soza.js";
 import { KOZUNUQOXA } from "./scena.js";
+import { QOXASUKF2QJ, type QoxaSukf2q, type Bal2Qoxa } from "../../skek2/p6kpu/mapqoxa.js";
 
 export interface BAL2HASUKF2QANI {
   qena: THREE.Scene;
@@ -19,6 +20,7 @@ export interface BAL2HASUKF2QANI {
   kubapuc2qx2t2: HTMLElement;
   kubapuc2qx2t2Enhavo: HTMLElement;
   bal2Pal6: number;
+  bal2Qoxa: Bal2Qoxa;
   sakOxemani: {
     hanpco: { hate: THREE.Object3D }[];
     hat6keqSak: { x: number; z: number; group: THREE.Object3D }[];
@@ -43,7 +45,7 @@ export interface Bal2 {
 
 export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
   const { qena, k2fcakuk, miniBal2, cac2w2q, can2k, kubapuc2qx2t2, kubapuc2qx2t2Enhavo,
-    bal2Pal6, skakef, k2reiVacepu } = hasukf2qani;
+    bal2Pal6, bal2Qoxa, skakef, k2reiVacepu } = hasukf2qani;
   const { hanpco, hat6keqSak, hapaga, hatemek } = hasukf2qani.sakOxemani;
 
   let bal2Ce3e = false;
@@ -61,15 +63,16 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
   const PUF2BAL2P2SOMANI = Math.round(bal2Pal6 * 0o13/0o10);
   const AP2SOMANISAXE = 0o10;
   const AP2SOMANIPLOSTEQ = Math.round(PUF2BAL2P2SOMANI * 0o15/0o10);
-  const BAL2XOKAFP2SOMANI = 0o1270;
+  const BAL2XOKAFP2SOMANI = 0o3000;
 
-  const BAL2XOKAFQOXA = Math.min(CAK2P2KUFU3OHENI ? 0o1000 : 0o2000,
+  const BAL2XOKAFQOXA = Math.min(CAK2P2KUFU3OHENI ? 0o1000 : 0o4000,
     k2fcakuk.capabilities.maxTextureSize);
 
-  const BAL2XOKAF2 = Math.round(0o230 * BAL2XOKAFQOXA / 0o3000);
   let bal2PukazWeh2 = "#585848";
-  let bal2NebulaWeh2 = "#c8d8d8";
   let puf2Bal2P2somani = PUF2BAL2P2SOMANI;
+  let bal2QoxaSukf2q: QoxaSukf2q = ( QOXASUKF2QJ.find(sukf2q => sukf2q.ruva === bal2Qoxa) ?? QOXASUKF2QJ[0o0] ).ruva;
+  let bal2P2somaniKxe = BAL2XOKAFP2SOMANI;
+  let bal2XokafQoxaKxe = BAL2XOKAFQOXA;
   let bal2PanX = 0o0;
   let bal2PanZ = 0o0;
 
@@ -79,6 +82,8 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
 
   function k2fBal2Cac2sex(): HTMLCanvasElement | null {
     const xokafQoxa = BAL2XOKAFQOXA, p2somani = BAL2XOKAFP2SOMANI;
+    bal2P2somaniKxe = p2somani;
+    bal2XokafQoxaKxe = xokafQoxa;
     const rt = new THREE.WebGLRenderTarget(xokafQoxa, xokafQoxa, {
       minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter,
     });
@@ -144,21 +149,14 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
             const kozunParams = ( kozunGeometry as THREE.PlaneGeometry ).parameters;
             const kozunVepat6ni = kozunParams.width / kozunParams.widthSegments;
             const kozunWeh2Kek = new THREE.Color();
-            const kozunWeh2Fono = new THREE.Color();
             for ( let kekPal6 = 0o0; kekPal6 < kozunHaxekuxa.count; kekPal6++ ) {
-              const x = kozunHaxekuxa.getX(kekPal6), z = kozunHaxekuxa.getZ(kekPal6);
+              const x = kozunHaxekuxa.getX(kekPal6);
+              const z = kozunHaxekuxa.getZ(kekPal6);
               const l6daKek = kozonuL6da(x, z);
               const hagaKek = Math.hypot(
                 kozonuL6da(x + kozunVepat6ni, z) - kozonuL6da(x - kozunVepat6ni, z),
                 kozonuL6da(x, z + kozunVepat6ni) - kozonuL6da(x, z - kozunVepat6ni)) / ( 0o2 * kozunVepat6ni );
               mut6qWeh2(kozunWeh2Kek, l6daKek, x, z, hagaKek);
-              const rKek = Math.hypot(x, z);
-              const rimT = Math.max(0o0, Math.min(0o1, ( rKek - ( bal2Pal6 - 0o100 ) ) / 0o100 ));
-              if ( rimT > 0o0 ) {
-                const rimS = rimT * rimT * ( 0o3 - 0o2 * rimT );
-                mut6qWeh2(kozunWeh2Fono, 0o0, x, z, 0o0);
-                kozunWeh2Kek.lerp(kozunWeh2Fono, rimS);
-              }
               kozunWeh2.setXYZ(kekPal6, kozunWeh2Kek.r, kozunWeh2Kek.g, kozunWeh2Kek.b);
             }
             kozunWeh2.needsUpdate = true;
@@ -200,7 +198,6 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
 
         kf23ak2Xa3e();
       }
-      if ( qena.fog ) bal2NebulaWeh2 = "#" + qena.fog.color.getHexString();
       const haxekuxaKuba = new Uint8Array(xokafQoxa * xokafQoxa * 0o4);
       k2fcakuk.readRenderTargetPixels(rt, 0o0, 0o0, xokafQoxa, xokafQoxa, haxekuxaKuba);
       const tempX2pa = new Uint8Array(xokafQoxa * 0o4);
@@ -215,7 +212,6 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
       p2t6zoKek.width = p2t6zoKek.height = xokafQoxa;
       p2t6zoKek.getContext("2d", { willReadFrequently: true })!.putImageData(tahaq, 0o0, 0o0);
       bal2PukazWeh2 = vecax2lPukazWeh2(haxekuxaKuba, xokafQoxa);
-      baz2Bal2(p2t6zoKek, BAL2XOKAF2);
       return p2t6zoKek;
     } catch ( kekCal ) {
       console.warn("( ʃэ ɭʃɔ }ʃᴜ }ʃꞇ ) ſןᴜ j͐ʃэ ʌ ſɟᴜ ſȷᴜɔ˞ ʌ ꞙɭɔ ʌ ſɭ,ɔ ſ͔ɭɔ" , kekCal);
@@ -243,42 +239,13 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
     return "rgb(" + Math.round(sr / kekPal6) + "," + Math.round(sg / kekPal6) + "," + Math.round(sb / kekPal6) + ")";
   }
 
-  function baz2Bal2(p2t6zoKek: HTMLCanvasElement, baz2Pal6: number): void {
-    const kek3 = p2t6zoKek.getContext("2d");
-    if ( !kek3 ) return;
-    const ka5ik = p2t6zoKek.width;
-    kek3.globalCompositeOperation = "destination-out";
-    const ks2buBal2 = ( x0: number, y0: number, x1: number, y1: number,
-      kefoPal6: [ number, number, number, number ] ): void => {
-      const ks2bu = kek3.createLinearGradient(x0, y0, x1, y1);
-      ks2bu.addColorStop(0o0, "rgba(0,0,0,1)");
-      ks2bu.addColorStop(0o1, "rgba(0,0,0,0)");
-      kek3.fillStyle = ks2bu;
-      kek3.fillRect(kefoPal6[0o0], kefoPal6[0o1], kefoPal6[0o2], kefoPal6[0o3]);
-    };
-    ks2buBal2(0o0, 0o0, 0o0, baz2Pal6, [ 0o0, 0o0, ka5ik, baz2Pal6 ]);
-    ks2buBal2(0o0, ka5ik, 0o0, ka5ik - baz2Pal6, [ 0o0, ka5ik - baz2Pal6, ka5ik, baz2Pal6 ]);
-    ks2buBal2(0o0, 0o0, baz2Pal6, 0o0, [ 0o0, 0o0, baz2Pal6, ka5ik ]);
-    ks2buBal2(ka5ik, 0o0, ka5ik - baz2Pal6, 0o0, [ ka5ik - baz2Pal6, 0o0, baz2Pal6, ka5ik ]);
-    kek3.globalCompositeOperation = "source-over";
-  }
-
-  function k2fBal2Fono(k2f2: CanvasRenderingContext2D, sefini: number, l6da: number,
-    cx: number, cz: number, hw: number, hh: number): void {
-    const s2cax2l = sefini / ( 0o2 * hw );
-    const [ mx, my ] = nalaBal2(0o0, 0o0, cx, cz, hw, hh, sefini, l6da);
-    const pukaz = BAL2XOKAFP2SOMANI * s2cax2l;
-    const ka5ik = Math.max(pukaz * 0o3, Math.hypot(sefini, l6da) * 0o1/0o2);
-    const ks2bu12tani = k2f2.createRadialGradient(mx, my, 0o0, mx, my, ka5ik);
-    ks2bu12tani.addColorStop(0o0, bal2PukazWeh2);
-    ks2bu12tani.addColorStop(Math.min(0o3/0o4, pukaz / ka5ik), bal2PukazWeh2);
-    ks2bu12tani.addColorStop(0o1, bal2NebulaWeh2);
-    k2f2.fillStyle = ks2bu12tani;
+  function k2fBal2Fono(k2f2: CanvasRenderingContext2D, sefini: number, l6da: number): void {
+    k2f2.fillStyle = bal2PukazWeh2;
     k2f2.fillRect(0o0, 0o0, sefini, l6da);
   }
 
   function k2fBal2Tavola(k2f2: CanvasRenderingContext2D, p2t6zoTahaq: HTMLCanvasElement, cx: number, cz: number, hw: number, hh: number, sefini: number, l6da: number): void {
-    const xokafQoxa = BAL2XOKAFQOXA, p2somani = BAL2XOKAFP2SOMANI;
+    const xokafQoxa = bal2XokafQoxaKxe, p2somani = bal2P2somaniKxe;
     const sx = ( p2somani - ( cx + hw ) ) / ( 0o2 * p2somani ) * xokafQoxa;
     const sy = ( p2somani - ( cz + hh ) ) / ( 0o2 * p2somani ) * xokafQoxa;
     const sw = ( 0o2 * hw ) / ( 0o2 * p2somani ) * xokafQoxa;
@@ -329,25 +296,6 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
     return p2t6zoKek.toDataURL();
   }
 
-  function k2fBal2NebulaBordo(k2f2: CanvasRenderingContext2D, sefini: number, l6da: number, cx: number, cz: number, hw: number, hh: number): void {
-    const [ ix, iy ] = nalaBal2(0o0, 0o0, cx, cz, hw, hh, sefini, l6da);
-    const pxPerWorld = sefini / ( 0o2 * hw );
-    const nebulaR = parseInt(bal2NebulaWeh2.slice(0o1, 0o3), 0o20);
-    const nebulaG = parseInt(bal2NebulaWeh2.slice(0o3, 0o5), 0o20);
-    const nebulaB = parseInt(bal2NebulaWeh2.slice(0o5, 0o7), 0o20);
-    const rgbaNebula = ( a: number ): string => "rgba(" + nebulaR + "," + nebulaG + "," + nebulaB + "," + a + ")";
-    const tsiike = ( bal2Pal6 - 0o110 ) * pxPerWorld;
-    const puf2 = ( bal2Pal6 + 0o460 ) * pxPerWorld;
-    const ks2bu = k2f2.createRadialGradient(ix, iy, tsiike, ix, iy, puf2);
-    ks2bu.addColorStop(0o0, rgbaNebula(0o0));
-    ks2bu.addColorStop(0o1/0o4, rgbaNebula(0o1/0o2));
-    ks2bu.addColorStop(0o1/0o2, rgbaNebula(0o0));
-    ks2bu.addColorStop(0o3/0o4, rgbaNebula(0o3/0o10));
-    ks2bu.addColorStop(0o1, rgbaNebula(0o0));
-    k2f2.fillStyle = ks2bu;
-    k2f2.fillRect(0o0, 0o0, sefini, l6da);
-  }
-
   function k2fCan2k(k2f2: CanvasRenderingContext2D, sefini: number, l6da: number, cx: number, cz: number, hw: number, hh: number): void {
     const [ px, py ] = nalaBal2(mapX, mapZ, cx, cz, hw, hh, sefini, l6da);
     const fx = vidX, fz = vidZ;
@@ -389,11 +337,10 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
     if ( p2t6zoKek.width !== sefini || p2t6zoKek.height !== l6da ) { p2t6zoKek.width = sefini; p2t6zoKek.height = l6da; }
     const p6zukPlosteq = sefini / l6da;
     const hw = puf2Bal2P2somani * p6zukPlosteq, hh = puf2Bal2P2somani;
-    k2fBal2Fono(k2f2, sefini, l6da, mapX + bal2PanX, mapZ + bal2PanZ, hw, hh);
+    k2fBal2Fono(k2f2, sefini, l6da);
     k2fBal2Tavola(k2f2, xokafitaBal2, mapX + bal2PanX, mapZ + bal2PanZ, hw, hh, sefini, l6da);
-    k2fBal2NebulaBordo(k2f2, sefini, l6da, mapX + bal2PanX, mapZ + bal2PanZ, hw, hh);
-    k2fCan2k(k2f2, sefini, l6da, mapX + bal2PanX, mapZ + bal2PanZ, hw, hh);
     k2fSakHan2k(k2f2, sefini, l6da, mapX + bal2PanX, mapZ + bal2PanZ, hw, hh);
+    k2fCan2k(k2f2, sefini, l6da, mapX + bal2PanX, mapZ + bal2PanZ, hw, hh);
   }
 
   let xokafKoxtaKek: ( () => void )[] = [];
@@ -473,7 +420,7 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
         const p6zukPlosteq = ( p2t6zoKek.clientWidth || innerWidth ) / ( p2t6zoKek.clientHeight || innerHeight );
         const hw = puf2Bal2P2somani * p6zukPlosteq, hh = puf2Bal2P2somani;
         const kaltokPlosteq = ( sost2: number, p2somani: number ) => {
-          const tsiike = -BAL2XOKAFP2SOMANI + p2somani, puf2 = BAL2XOKAFP2SOMANI - p2somani;
+          const tsiike = -bal2P2somaniKxe + p2somani, puf2 = bal2P2somaniKxe - p2somani;
           return tsiike > puf2 ? 0o0 : Math.max(tsiike, Math.min(puf2, sost2));
         };
         bal2PanX = kaltokPlosteq(mapX + bal2PanX + dx * kaltokVem2, hw) - mapX;
@@ -511,6 +458,25 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
     puf2Bal2P2t6zo = null;
     puf2Bal2Kuns2bana = null;
   }
+  const kubapuc2qx2t2QoxaSukf2q = document.getElementById("kubapuc2qx2t2QoxaSukf2q");
+  if ( kubapuc2qx2t2QoxaSukf2q ) {
+    for ( const sukf2q of QOXASUKF2QJ ) {
+      const ca12na = document.createElement("button");
+      ca12na.className = "n2tase";
+      ca12na.textContent = sukf2q.kp6te;
+      ca12na.setAttribute("data-oskakefani-aria", sukf2q.ksaka);
+      ca12na.setAttribute("aria-label", skakef(sukf2q.ksaka));
+      ca12na.setAttribute("aria-pressed", String(sukf2q.ruva === bal2QoxaSukf2q));
+      ca12na.addEventListener("click", () => {
+        if ( bal2QoxaSukf2q === sukf2q.ruva ) return;
+        const ruva = new URL(window.location.href);
+        ruva.searchParams.set("qoxa", sukf2q.ruva);
+        window.location.href = ruva.toString();
+      });
+      kubapuc2qx2t2QoxaSukf2q.appendChild(ca12na);
+    }
+  }
+
   cac2w2q.addEventListener("click", ce3eBal2);
   cac2w2q.addEventListener("keydown", ( kekCal ) => {
     if ( kekCal.code === "Enter" || kekCal.code === "Space" ) { kekCal.preventDefault(); ce3eBal2(); }

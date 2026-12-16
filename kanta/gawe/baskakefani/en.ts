@@ -42,6 +42,9 @@ export const EN: Record<string, string> = {
   "agoLevi": "Get up",
 
   "hate2Bal2": "Map",
+  "qoxaC2q": "Circle",
+  "qoxaT6hk2": "Diamond",
+  "qoxaQotawa": "Square",
 
   "hate2Hak6h6": "Paths",
   "ksakat2xaHelpo": "City notes",

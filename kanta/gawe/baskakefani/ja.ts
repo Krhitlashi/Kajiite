@@ -42,6 +42,9 @@ export const JA: Record<string, string> = {
   "agoLevi": "起きる",
 
   "hate2Bal2": "地図",
+  "qoxaC2q": "円",
+  "qoxaT6hk2": "ひし形",
+  "qoxaQotawa": "四角形",
 
   "hate2Hak6h6": "道",
   "ksakat2xaHelpo": "街のノート",

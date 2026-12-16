@@ -42,6 +42,9 @@ export const KM: Record<string, string> = {
   "agoLevi": "ក្រោក",
 
   "hate2Bal2": "ផែនទី",
+  "qoxaC2q": "រង្វង់",
+  "qoxaT6hk2": "ពេជ្រ",
+  "qoxaQotawa": "ការ៉េ",
 
   "hate2Hak6h6": "ផ្លូវ",
   "ksakat2xaHelpo": "កំណត់ត្រាជំនួយអំពីទីក្រុង",

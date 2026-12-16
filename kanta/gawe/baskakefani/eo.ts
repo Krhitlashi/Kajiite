@@ -42,6 +42,9 @@ export const EO: Record<string, string> = {
   "agoLevi": "Leviĝi",
 
   "hate2Bal2": "Bal2",
+  "qoxaC2q": "Cirklo",
+  "qoxaT6hk2": "Diamanto",
+  "qoxaQotawa": "Kvadrato",
 
   "hate2Hak6h6": "Hak6h6",
   "ksakat2xaHelpo": "Urbaj hatsalii",

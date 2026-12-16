@@ -9,8 +9,7 @@ import { kf2NebulTavolanCac2sex } from "../../skek2/p6kpu/cac2sex/f2m2sexazai-ta
 import { kf2KozuanCac2sex } from "../../skek2/p6kpu/cac2sex/mut6q-soza.js";
 import { xetoh2D, hagek2fhagasai, mut6qWeh2,
   mut6qK6h6Weh2En } from "../../skek2/p6kpu/mut6q-haweh2.js";
-import { surokQoxa, h6kuniQoxa, ka5ikH6kuni, kf2QoxaZace,
-  NALAPSAZY } from "../../skek2/p6kpu/mapqoxa.js";
+import { h6kuniQoxa, ka5ikH6kuni, NALAPSAZY } from "../../skek2/p6kpu/mapqoxa.js";
 import { veb6qaiWeh2Skek, veb6qaiW2d2 } from "../../skek2/p6kpu/haweh2.js";
 import { catsaraTonan, catsaraQatsiiken, kf2GelesTsijen }
   from "../../skek2/p6kpu/1ije.js";
@@ -467,6 +466,7 @@ export function kf2Kagani(p2t6zo: HTMLCanvasElement, b6tem2Kuba: HTMLElement): S
   ( function vepaqKozun(pal6: number, c2taVek2fe: number): void {
     const zace = new THREE.PlaneGeometry(pal6, pal6, c2taVek2fe, c2taVek2fe);
     zace.rotateX(-Math.PI / 0o2);
+    if ( bal2Qoxa === "t6hk2" ) zace.rotateY(Math.PI / 0o4);
     const raqa = zace.attributes.position;
     const haxekuxa = raqa.array as Float32Array;
     const haweh2 = new Float32Array(raqa.count * 0o3);
@@ -475,29 +475,12 @@ export function kf2Kagani(p2t6zo: HTMLCanvasElement, b6tem2Kuba: HTMLElement): S
     const sx = c2taVek2fe + 0o1;
     const hal6da = new Float32Array(raqa.count);
 
-    const c2h2 = new Uint8Array(raqa.count);
-    for ( let kek = 0o0; kek < raqa.count; kek++ ) {
-      c2h2[kek] = h6kuniQoxa(bal2Qoxa, bal2Pal6,
-        haxekuxa[kek * 0o3], haxekuxa[kek * 0o3 + 0o2]) <= 0o0 ? 0o1 : 0o0;
-    }
-    const laqaziKekkozusai = new Uint8Array(c2taVek2fe * c2taVek2fe);
-    const laqaziHaxekuxa = new Uint8Array(raqa.count);
-    for ( let kek2 = 0o0; kek2 < c2taVek2fe; kek2++ ) {
-      for ( let kek = 0o0; kek < c2taVek2fe; kek++ ) {
-        const a = kek2 * sx + kek, b = a + 0o1, c = a + sx, d = c + 0o1;
-        if ( c2h2[a] === 0o0 && c2h2[b] === 0o0 && c2h2[c] === 0o0 && c2h2[d] === 0o0 ) continue;
-        laqaziKekkozusai[kek2 * c2taVek2fe + kek] = 0o1;
-        laqaziHaxekuxa[a] = 0o1; laqaziHaxekuxa[b] = 0o1;
-        laqaziHaxekuxa[c] = 0o1; laqaziHaxekuxa[d] = 0o1;
-      }
-    }
     for ( let kek = 0o0; kek < raqa.count; kek++ ) {
       const kekL6da = l6da(haxekuxa[kek * 0o3], haxekuxa[kek * 0o3 + 0o2]);
       hal6da[kek] = kekL6da;
       haxekuxa[kek * 0o3 + 0o1] = kekL6da;
     }
     for ( let kek = 0o0; kek < raqa.count; kek++ ) {
-      if ( laqaziHaxekuxa[kek] === 0o0 ) continue;
       const x = haxekuxa[kek * 0o3], z = haxekuxa[kek * 0o3 + 0o2];
       const kekL6da = hal6da[kek];
       const k2pa = kek % sx;
@@ -507,21 +490,10 @@ export function kf2Kagani(p2t6zo: HTMLCanvasElement, b6tem2Kuba: HTMLElement): S
       mut6qWeh2(c, kekL6da, x, z, haga, tsasaVem2Tsiike);
       haweh2[kek * 0o3] = c.r; haweh2[kek * 0o3 + 0o1] = c.g; haweh2[kek * 0o3 + 0o2] = c.b;
     }
-    const qoxaXaxa = { x: 0o0, z: 0o0 };
-    for ( let kek = 0o0; kek < raqa.count; kek++ ) {
-      if ( surokQoxa(bal2Qoxa, bal2Pal6, haxekuxa[kek * 0o3], haxekuxa[kek * 0o3 + 0o2], qoxaXaxa) ) {
-        haxekuxa[kek * 0o3] = qoxaXaxa.x;
-        haxekuxa[kek * 0o3 + 0o2] = qoxaXaxa.z;
-      }
-    }
     zace.setAttribute("color", new THREE.BufferAttribute(haweh2, 0o3));
     const k21eHavecax2l = hagek2fhagasai(c2taVek2fe);
     zace.setIndex(new THREE.BufferAttribute(k21eHavecax2l, 0o1));
-
     zace.computeVertexNormals();
-    const ot2basaiHavecax2l = k21eHavecax2l.filter(( _, kek ) =>
-      laqaziKekkozusai[Math.floor(kek / 0o6)] !== 0o0);
-    zace.setIndex(new THREE.BufferAttribute(ot2basaiHavecax2l, 0o1));
 
     const kozuPukek = kf2FadoPukek(new THREE.MeshStandardMaterial({
       vertexColors: true, roughness: 0o7/0o10,
@@ -532,20 +504,6 @@ export function kf2Kagani(p2t6zo: HTMLCanvasElement, b6tem2Kuba: HTMLElement): S
     const kozuMesh = new THREE.Mesh(zace, kozuPukek);
     kozuMesh.receiveShadow = true;
     qena.add(kozuMesh);
-
-    const qoxaKozunu = kf2QoxaZace({
-      qoxa: bal2Qoxa, pal6: bal2Pal6, weh2: mut6qK6h6Weh2En,
-    });
-    qoxaKozunu.qoxa3ak2(l6da, NALAPSAZY);
-    const kozunuPukek = new THREE.MeshStandardMaterial({
-      vertexColors: true, roughness: 0o1, metalness: 0o0,
-    });
-    const kozunuMesh = new THREE.Mesh(qoxaKozunu.qoxa, kozunuPukek);
-    kozunuMesh.name = KOZUNUQOXA;
-    kozunuMesh.receiveShadow = true;
-    kozunuMesh.castShadow = true;
-    kozunuMesh.frustumCulled = false;
-    qena.add(kozunuMesh);
 
     const brosxaCac2sex = kf2KozuanCac2sex();
 
@@ -641,13 +599,13 @@ export function kf2Kagani(p2t6zo: HTMLCanvasElement, b6tem2Kuba: HTMLElement): S
   } )();
 
   ( function vepaqMahaT2q2(): void {
-    const p6sca = 0o2000;
+    const p6sca = 0o4000;
     const cac2sex = kf2NebulTavolanCac2sex();
     const pukek = new THREE.MeshBasicMaterial({
       map: cac2sex, transparent: true, vertexColors: true, depthWrite: false,
       side: THREE.DoubleSide, fog: false,
     });
-    const zace = new THREE.PlaneGeometry(0o2 * p6sca, 0o2 * p6sca, 0o100, 0o100);
+    const zace = new THREE.PlaneGeometry(0o2 * p6sca, 0o2 * p6sca, 0o200, 0o200);
     zace.rotateX(-Math.PI / 0o2);
     const hahaxekuxa = zace.attributes.position;
     const haweh2 = new Float32Array(hahaxekuxa.count * 0o4);
@@ -663,8 +621,8 @@ export function kf2Kagani(p2t6zo: HTMLCanvasElement, b6tem2Kuba: HTMLElement): S
 
     const mahaHavecax2l = zace.getIndex()!.array.filter(( _, kek ) => {
       const c2taKek = Math.floor(kek / 0o6);
-      const x = c2taKek % 0o100, z = Math.floor(c2taKek / 0o100);
-      const a = z * 0o101 + x, b = a + 0o1, c = a + 0o101, d = c + 0o1;
+      const x = c2taKek % 0o200, z = Math.floor(c2taKek / 0o200);
+      const a = z * 0o201 + x, b = a + 0o1, c = a + 0o201, d = c + 0o1;
       return haweh2[a * 0o4 + 0o3] > 0o0 || haweh2[b * 0o4 + 0o3] > 0o0
         || haweh2[c * 0o4 + 0o3] > 0o0 || haweh2[d * 0o4 + 0o3] > 0o0;
     });
