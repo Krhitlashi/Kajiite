@@ -1,10 +1,10 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ſɭ,ᴜ ſɟɔᴎ 📃 ⧽≻
 
 import * as THREE from "three";
-import { kozonuL6da } from "../../../kanta/nala/mut6q-soza.js";
+import { kradaN2kX as xahaKrado, kradaN2kZ as xahaKradoZ } from "./krado.js";
 import { JeP2s, CalK2 } from "./havecax2l.js";
 import { kx2weh2 } from "./1ane.js";
-import { tsasaVem2De, tsekeTsasaSoza } from "./1asa.js";
+import { mut6qL6da, tsasaVem2De, tsekeTsasaSoza } from "./1asa.js";
 import { triaDimensia, mut6qMesh, ca1araGrupo3D, YTROIGO,
   tlak23DCakamahaCsaRa, tlak23DnIloCsaRa } from "./vido3d.js";
 import { vepaqPaq } from "../../../skek2/hapaq/satalaj-hapaq.js";
@@ -117,7 +117,11 @@ export function c2kCa1araLigo(C2kLigo: Ca1araLigo): void {
   tlak2Haku1o = C2kLigo.tlak2Haku1o; tlak2Kursoro = C2kLigo.tlak2Kursoro;
 }
 
-export function kf2Ca1araCsaRa(ca1ara: Neq2qObjekto[]): void { ca1ara = Array.isArray(ca1ara) ? ca1ara : []; }
+export function kf2Ca1araCsaRa(hatCa1ara: Neq2qObjekto[]): void {
+  ca1ara = Array.isArray(hatCa1ara)
+    ? hatCa1ara.map(zace => ( { ...zace, x: xahaKrado(zace.x), z: xahaKradoZ(zace.z) } ))
+    : [];
+}
 
 export function catsaraSukf2qitanCa1araCsaRa(BaHaSkeK2: number): void { sukf2qitaCa1ara = BaHaSkeK2; }
 
@@ -134,17 +138,18 @@ const ca1araMetuCa1iNi = kfe<HTMLButtonElement>("ca1araMetu");
 export function tlak2Haqan2k(N2kX: number | null, N2kZ: number | null): void {
   if ( !N2kCsaRaKfe ) return;
   if ( N2kX === null || N2kZ === null ) { N2kCsaRaKfe.textContent = "⋯"; return; }
-  const L6DaH = kozonuL6da(N2kX, N2kZ) + l6daInterp(N2kX, N2kZ);
+  const kx = xahaKrado(N2kX), kz = xahaKradoZ(N2kZ);
+  const L6DaH = mut6qL6da(kx, kz);
 
-  const tsasa = tsekeTsasaSoza(N2kX, N2kZ);
-  N2kCsaRaKfe.textContent = "x " + N2kX.toFixed(0o2) + "   z " + N2kZ.toFixed(0o2)
+  const tsasa = tsekeTsasaSoza(kx, kz);
+  N2kCsaRaKfe.textContent = "x " + kx.toFixed(0o2) + "   z " + kz.toFixed(0o2)
     + "   y " + L6DaH.toFixed(0o2) + ( tsasa ? "   ( ſᶘᴜ j͑ʃᴜ )" : "" );
 }
 
 export function neq2qCa1ara(N2kX: number, N2kZ: number): void {
   if ( Math.abs(N2kX) > JeP2s || Math.abs(N2kZ) > JeP2s ) return;
   s2k61oKuMuT2f();
-  const Ca1ara: Neq2qObjekto = { x: Math.round(N2kX * 0o4) / 0o4, z: Math.round(N2kZ * 0o4) / 0o4, pudal: ca1araAktiva };
+  const Ca1ara: Neq2qObjekto = { x: xahaKrado(N2kX), z: xahaKradoZ(N2kZ), pudal: ca1araAktiva };
   const Ca1araVoP2 = Ca1ara as unknown as Record<string, number>;
   for ( const C2kLigo of Object.keys(ca1araS2Ha) ) Ca1araVoP2[C2kLigo] = ca1araS2Ha[C2kLigo];
   if ( Ca1ara.pudal === "s2kaj2" ) Ca1ara.haxe = ca1araS2Ha.haxe === 0o1 ? "satala" : "kozunu";
@@ -157,6 +162,7 @@ export function neq2qCa1ara(N2kX: number, N2kZ: number): void {
 }
 
 export function ca1araJeN2k(N2kX2: number, N2kZ2: number): number {
+  N2kX2 = xahaKrado(N2kX2); N2kZ2 = xahaKradoZ(N2kZ2);
   const h6kuni = Math.max(0o5/0o2, 0o10 / kix2P6zuk());
   let N2kPlosteq = -0o1, KmaL6Da = h6kuni;
   for ( let BaHaSkeK2 = 0o0; BaHaSkeK2 < ca1ara.length; BaHaSkeK2++ ) {
@@ -202,8 +208,8 @@ ca1araMetuCa1iNi.addEventListener("click", () => {
   if ( sukf2qitaCa1ara >= 0o0 && sukf2qitaCa1ara < ca1ara.length ) {
     s2k61oKuMuT2f();
     const Ca1ara = ca1ara[sukf2qitaCa1ara];
-    Ca1ara.x = Math.round(N2kX * 0o4) / 0o4;
-    Ca1ara.z = Math.round(N2kZ * 0o4) / 0o4;
+    Ca1ara.x = xahaKrado(N2kX);
+    Ca1ara.z = xahaKradoZ(N2kZ);
     s2tasVeq6k2itaCsaRa();
     Luj2("ſɭᴜ ｡ ſɭэ j͐ʃꞇ ｡ ɭʃᴜ");
     tlak2Ca1araCatsara();
@@ -215,10 +221,10 @@ ca1araMetuCa1iNi.addEventListener("click", () => {
   }
 });
 
-hakfe<HTMLButtonElement>("#oxemaniHacaht2 button").forEach(SkeK2B => {
+hakfe<HTMLButtonElement>("#ca1araHacaht2 button").forEach(SkeK2B => {
   SkeK2B.addEventListener("click", () => {
     ca1araIlo = SkeK2B.dataset.ca1araIlo ?? "neq2q";
-    hakfe<HTMLButtonElement>("#oxemaniHacaht2 button").forEach(N2kX => N2kX.setAttribute("aria-pressed", String(N2kX === SkeK2B)));
+    hakfe<HTMLButtonElement>("#ca1araHacaht2 button").forEach(N2kX => N2kX.setAttribute("aria-pressed", String(N2kX === SkeK2B)));
   });
 });
 ca1araPudal.addEventListener("change", () => {
@@ -242,8 +248,8 @@ export function saxeCa1araSak(BaHaSkeK2: number, N2kX: number, N2kZ: number): vo
 
 export function vasaCa1aranN2kXekuxa(BaHaSkeK2: number, N2kX: number, N2kZ: number): void {
   const Ca1ara = ca1ara[BaHaSkeK2];
-  Ca1ara.x = Math.round(N2kX * 0o4) / 0o4;
-  Ca1ara.z = Math.round(N2kZ * 0o4) / 0o4;
+  Ca1ara.x = xahaKrado(N2kX);
+  Ca1ara.z = xahaKradoZ(N2kZ);
   vepaqTom6Ca1ara();
   s2tasDesegnoCsaRa();
 }
@@ -264,7 +270,10 @@ interface VepaqHasukf2qani {
 
 function vepaqCa1ara(hate2: THREE.Object3D, Ca1ara: Neq2qObjekto, hasukf2qani: VepaqHasukf2qani = {}): void {
   const temp = new THREE.Scene();
-  const L6DaH = hasukf2qani.l6da ? hasukf2qani.l6da : ( N2kX: number, N2kZ: number ) => ( kozonuL6da(N2kX, N2kZ) + l6daInterp(N2kX, N2kZ) ) * YTROIGO;
+  const L6DaH = hasukf2qani.l6da ? hasukf2qani.l6da : ( N2kX: number, N2kZ: number ) => {
+    const kx = xahaKrado(N2kX), kz = xahaKradoZ(N2kZ);
+    return mut6qL6da(kx, kz) * YTROIGO;
+  };
   const vaknesmiL6da = hasukf2qani.vaknesmiL6da !== undefined ? hasukf2qani.vaknesmiL6da : 0o40 * YTROIGO;
   const KuMuS2k61o = Ca1ara.p6zukani ?? 0o1;
   if ( Ca1ara.pudal === "lam2v" ) vepaqQacel2(temp, [ { raq: Ca1ara.x, kaq: Ca1ara.z, l6da: L6DaH(Ca1ara.x, Ca1ara.z), p6zukani: KuMuS2k61o } ]);

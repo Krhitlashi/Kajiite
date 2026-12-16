@@ -10,6 +10,7 @@ import { hatsiq, sukf2qitaTsiq } from "./1asa.js";
 import { ca1ara, ca1araModo, sukf2qitaCa1ara, ca1araBakaP2t6zo } from "./hazace.js";
 import { HunaqPukazCsaRa } from "./caqavop2.js";
 import { kfe, kuns2bana2d } from "../../cas2tas/dom.js";
+import { kradaPaso, kradaOrigeno } from "./krado.js";
 
 export const bal2 = kfe<HTMLCanvasElement>("bal2");
 export const bal2Kuns2bana = kuns2bana2d(bal2);
@@ -37,6 +38,32 @@ export function k2fVidoCsaRa(): void {
   C2kLigo.fillRect(0o0, 0o0, bal2.width, bal2.height);
 
   C2kLigo.drawImage(kozunuCanvas, sxNala(JeP2s), syNala(JeP2s), JeL6 * kix2P6zuk, JeL6 * kix2P6zuk);
+
+  const kradoPaso = kradaPaso();
+  const [ kradoXBase, kradoZBase ] = kradaOrigeno();
+  const kradoX0 = kradoXBase + Math.floor(( vidN2kX - P2sW / kix2P6zuk - kradoXBase ) / kradoPaso) * kradoPaso;
+  const kradoX1 = kradoXBase + Math.ceil(( vidN2kX + P2sW / kix2P6zuk - kradoXBase ) / kradoPaso) * kradoPaso;
+  const kradoZ0 = kradoZBase + Math.floor(( vidN2kZ - P2sH / kix2P6zuk - kradoZBase ) / kradoPaso) * kradoPaso;
+  const kradoZ1 = kradoZBase + Math.ceil(( vidN2kZ + P2sH / kix2P6zuk - kradoZBase ) / kradoPaso) * kradoPaso;
+  C2kLigo.lineWidth = 0o1;
+  for ( let kx = kradoX0; kx <= kradoX1; kx += kradoPaso ) {
+    const sx = sxNala(kx);
+    const kc = Math.round(( kx - kradoXBase ) / kradoPaso);
+    C2kLigo.strokeStyle = kc % 0o4 === 0o0 ? "rgba(255,255,255,0.34)" : "rgba(255,255,255,0.16)";
+    C2kLigo.beginPath();
+    C2kLigo.moveTo(sx, 0o0);
+    C2kLigo.lineTo(sx, bal2.height);
+    C2kLigo.stroke();
+  }
+  for ( let kz = kradoZ0; kz <= kradoZ1; kz += kradoPaso ) {
+    const sy = syNala(kz);
+    const kc = Math.round(( kz - kradoZBase ) / kradoPaso);
+    C2kLigo.strokeStyle = kc % 0o4 === 0o0 ? "rgba(255,255,255,0.34)" : "rgba(255,255,255,0.16)";
+    C2kLigo.beginPath();
+    C2kLigo.moveTo(0o0, sy);
+    C2kLigo.lineTo(bal2.width, sy);
+    C2kLigo.stroke();
+  }
 
   const qoxaK6h6 = new Path2D();
   const qoxaSiraqL6 = new Path2D();

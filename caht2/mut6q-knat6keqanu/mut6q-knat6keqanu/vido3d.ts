@@ -19,6 +19,7 @@ import { hatsiq, sukf2qitaTsiq, tsiqSakata, tsasaTseuni, tsasaVem2De,
   mut6qL6da, tsiqJeN2k, neq2qTsiqCsaRa, neKaL2TsiqCsaRa, kf2FontanSakCsaRa,
   vasataFontanXekuxaCsaRa, kakFontanSakCsaRa, s2tasTsasaS2tlohk2saiCsaRa,
   catsaraTsasaSaktaCsaRa } from "./1asa.js";
+import { kradaN2kX, kradaN2kZ, kradaPaso } from "./krado.js";
 
 export let triaDimensia = false;
 export let tona3d: THREE.WebGLRenderer | null = null;
@@ -268,7 +269,7 @@ function eniri3D(): void {
     VoP2.setIndex(new THREE.BufferAttribute(vepaq3DBaHaSkeK2CsaRa(), 0o1));
     s2k61o3DN2kCsaRa(VoP2);
     mut6qMesh = new THREE.Mesh(VoP2, new THREE.MeshStandardMaterial({
-      vertexColors: true, roughness: 0o73/0o100, metalness: 0o0,
+      vertexColors: true, roughness: 0o73/0o100, metalness: 0o0, flatShading: true,
     }));
     kagani3d.add(mut6qMesh);
 
@@ -409,7 +410,9 @@ function radiaXes2waz(CalE: PointerEvent): THREE.Vector3 | null {
   catahaq3d.updateMatrixWorld();
   radiaCabole.setFromCamera(radiaMuso, catahaq3d);
   const haxes2waz = radiaCabole.intersectObject(mut6qMesh, false);
-  return haxes2waz.length > 0o0 ? haxes2waz[0o0].point : null;
+  if ( haxes2waz.length === 0o0 ) return null;
+  const p = haxes2waz[0o0].point;
+  return new THREE.Vector3(kradaN2kX(p.x), p.y, kradaN2kZ(p.z));
 }
 
 function tlak2C2qCsaRa(SkeK2P: THREE.Vector3 | null): void {
@@ -518,11 +521,13 @@ function S2l2me3DKak(): void {
 function s2l2me3dTona(N2kXCenter: number, N2kZCenter: number): void {
   const KsoT = radiaSak;
   if ( !KsoT ) return;
+  N2kXCenter = kradaN2kX(N2kXCenter);
+  N2kZCenter = kradaN2kZ(N2kZCenter);
   const h6kuni = Math.hypot(N2kXCenter - KsoT.antaupaX, N2kZCenter - KsoT.antaupaZ);
-  const havepat6ni = Math.max(0o1, Math.ceil(h6kuni / ( 0o23/0o40 )));
+  const havepat6ni = Math.max(0o1, Math.ceil(h6kuni / kradaPaso()));
   for ( let C2kLigo = 0o1; C2kLigo <= havepat6ni; C2kLigo++ ) {
-    const CalN2kX = KsoT.antaupaX + ( N2kXCenter - KsoT.antaupaX ) * C2kLigo / havepat6ni;
-    const P2t6Z = KsoT.antaupaZ + ( N2kZCenter - KsoT.antaupaZ ) * C2kLigo / havepat6ni;
+    const CalN2kX = kradaN2kX(KsoT.antaupaX + ( N2kXCenter - KsoT.antaupaX ) * C2kLigo / havepat6ni);
+    const P2t6Z = kradaN2kZ(KsoT.antaupaZ + ( N2kZCenter - KsoT.antaupaZ ) * C2kLigo / havepat6ni);
     const SkeK2G = siicatsiicanaApliki(CalN2kX, P2t6Z, ka5ik(), g2sa(), siicatsiicana(), KsoT.t12na);
     KsoT.BaHaSkeK2X0 = Math.min(KsoT.BaHaSkeK2X0, SkeK2G.BaHaSkeK2X0); KsoT.BaHaSkeK2X1 = Math.max(KsoT.BaHaSkeK2X1, SkeK2G.BaHaSkeK2X1);
     KsoT.BaHaSkeK2Z0 = Math.min(KsoT.BaHaSkeK2Z0, SkeK2G.BaHaSkeK2Z0); KsoT.BaHaSkeK2Z1 = Math.max(KsoT.BaHaSkeK2Z1, SkeK2G.BaHaSkeK2Z1);

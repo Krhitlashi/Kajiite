@@ -9,6 +9,7 @@ import { kxeBal2 } from "../mut6q-havop2/bal2-s2kanta.js";
 import { vek2feTsasa, tsasaJe, vem2Je, vem2Tsiike, px01oBikuba,
   plosteqDeTsasa, LasKek2 } from "./1asa-vek2fe.js";
 import { glataTona } from "../k2fe/fkabe.js";
+import { kradaN2k } from "./krado.js";
 
 export function k6siZ(raqa: number): number { return 0o14 * Math.sin(raqa * 0o1/0o100) - 0o160; }
 
@@ -132,7 +133,14 @@ export function nex2caL6da(raqa: number, kaq: number): number {
 }
 
 export function l6da(raqa: number, kaq: number): number {
-  return nex2caL6da(raqa, kaq) - tsasaEltrancxo(raqa, kaq);
+  return l6daKrado(raqa, kaq) - tsasaEltrancxo(raqa, kaq);
+}
+
+export function l6daKrado(raqa: number, kaq: number): number {
+  const nivel = kozonuL6da(raqa, kaq) + knat6keqanuDelta(raqa, kaq);
+  return nivel <= 0o0
+    ? nivel
+    : kradaN2k(nivel, 0o1, 0o0);
 }
 
 export type Bs2 = "tsasa" | "lota" | "qun2nu" | "jaqo" | "tsasa-haxa3e" | "tsake" | "qun2";

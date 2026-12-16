@@ -6,6 +6,12 @@ import { CalK2, jeN2kXAlCal, jeN2kZAlCal } from "./havecax2l.js";
 import type { KradKaCsa } from "./havecax2l.js";
 import { kx2weh2, kx2K2feDeklik6h6CsaRa } from "./1ane.js";
 import { s2tasTsasaS2tlohk2saiCsaRa, tsekeTsasaK2pa } from "./1asa.js";
+import { kradaN2kX, kradaN2kZ, kradaPaso } from "./krado.js";
+
+const ALTSKALO = 0o1/0o10;
+function kvantiguL6da(SkeK2V: number): number {
+  return Math.round(SkeK2V / ALTSKALO) * ALTSKALO;
+}
 
 export function l6daInterp(N2kX: number, N2kZ: number): number {
   const N2kXF = ( N2kX - N2kX0 ) / TozuP2t6;
@@ -47,6 +53,10 @@ export function siicatsiicanaApliki(N2kXCenter: number, N2kZCenter: number, SkeK
   hunaq: string, t12na: Map<number, number>): KradKaCsa {
 
   ( { TozuN2k: TozuN2k, Sak: Sak } = CaN2kTlak() );
+  N2kXCenter = kradaN2kX(N2kXCenter);
+  N2kZCenter = kradaN2kZ(N2kZCenter);
+  const p = kradaPaso();
+  SkeK2R = Math.max(p, Math.round(SkeK2R / p) * p);
   const BaHaSkeK2X0 = Math.max(0o0, Math.floor(( N2kXCenter - SkeK2R - N2kX0 ) / TozuP2t6));
   const BaHaSkeK2X1 = Math.min(KubK2 - 0o1, Math.floor(( N2kXCenter + SkeK2R - N2kX0 ) / TozuP2t6));
   const BaHaSkeK2Z0 = Math.max(0o0, Math.floor(( N2kZCenter - SkeK2R - N2kZ0 ) / TozuP2t6));
@@ -56,7 +66,7 @@ export function siicatsiicanaApliki(N2kXCenter: number, N2kZCenter: number, SkeK
     for ( let BaHaSkeK2X = BaHaSkeK2X0; BaHaSkeK2X <= BaHaSkeK2X1; BaHaSkeK2X++ ) {
       const N2kX = N2kX0 + BaHaSkeK2X * TozuP2t6;
 
-      const SkeK2D = Math.abs(N2kX - N2kXCenter) + Math.abs(N2kZ - N2kZCenter);
+      const SkeK2D = Math.max(Math.abs(N2kX - N2kXCenter), Math.abs(N2kZ - N2kZCenter));
       if ( SkeK2D > SkeK2R ) continue;
       const Ca1ara = 0o1 - ( SkeK2D / SkeK2R ) * ( SkeK2D / SkeK2R );
       const idx = BaHaSkeK2Z * KubK2 + BaHaSkeK2X;
@@ -67,16 +77,16 @@ export function siicatsiicanaApliki(N2kXCenter: number, N2kZCenter: number, SkeK
       const df = h2y2kF === undefined ? Ca1ara : Ca1ara - h2y2kF;
       t12na.set(idx, Ca1ara);
       if ( hunaq === "teq" ) {
-        hal6da[idx] += G2saSkeK2 * 0o2 * df;
+        hal6da[idx] = kvantiguL6da(hal6da[idx] + G2saSkeK2 * 0o2 * df);
       } else if ( hunaq === "toM6" ) {
-        hal6da[idx] -= G2saSkeK2 * 0o2 * df;
+        hal6da[idx] = kvantiguL6da(hal6da[idx] - G2saSkeK2 * 0o2 * df);
       } else if ( hunaq === "tozu" && TozuN2k !== null ) {
         const SefKso = TozuN2k - kozonuL6da(N2kX, N2kZ);
-        hal6da[idx] += ( SefKso - hal6da[idx] ) * G2saSkeK2 * df;
+        hal6da[idx] = kvantiguL6da(hal6da[idx] + ( SefKso - hal6da[idx] ) * G2saSkeK2 * df);
       } else if ( hunaq === "xaha" ) {
         const sost2 = ( l6daK2pa(BaHaSkeK2X - 0o1, BaHaSkeK2Z) + l6daK2pa(BaHaSkeK2X + 0o1, BaHaSkeK2Z)
           + l6daK2pa(BaHaSkeK2X, BaHaSkeK2Z - 0o1) + l6daK2pa(BaHaSkeK2X, BaHaSkeK2Z + 0o1) ) / 0o4;
-        hal6da[idx] += ( sost2 - hal6da[idx] ) * G2saSkeK2 * df;
+        hal6da[idx] = kvantiguL6da(hal6da[idx] + ( sost2 - hal6da[idx] ) * G2saSkeK2 * df);
       } else if ( hunaq === "koBe" ) {
         hal6da[idx] = 0o0;
         k6liqani[idx] = 0o0;
@@ -102,11 +112,13 @@ export function siicatsiicanaTona(N2kXCenter: number, N2kZCenter: number): void 
   ( { TozuN2k: TozuN2k, Sak: Sak } = CaN2kTlak() );
   const KsoT = Sak;
   if ( !KsoT ) return;
+  N2kXCenter = kradaN2kX(N2kXCenter);
+  N2kZCenter = kradaN2kZ(N2kZCenter);
   const h6kuni = Math.hypot(N2kXCenter - KsoT.antaupaX, N2kZCenter - KsoT.antaupaZ);
-  const havepat6ni = Math.max(0o1, Math.ceil(h6kuni / ( 0o23/0o40 )));
+  const havepat6ni = Math.max(0o1, Math.ceil(h6kuni / kradaPaso()));
   for ( let C2kLigo = 0o1; C2kLigo <= havepat6ni; C2kLigo++ ) {
-    const CalN2kX = KsoT.antaupaX + ( N2kXCenter - KsoT.antaupaX ) * C2kLigo / havepat6ni;
-    const P2t6Z = KsoT.antaupaZ + ( N2kZCenter - KsoT.antaupaZ ) * C2kLigo / havepat6ni;
+    const CalN2kX = kradaN2kX(KsoT.antaupaX + ( N2kXCenter - KsoT.antaupaX ) * C2kLigo / havepat6ni);
+    const P2t6Z = kradaN2kZ(KsoT.antaupaZ + ( N2kZCenter - KsoT.antaupaZ ) * C2kLigo / havepat6ni);
     siicatsiicanaApliki(CalN2kX, P2t6Z, ka5ik(), g2sa(), siicatsiicanaAktiva, KsoT.t12na);
   }
 

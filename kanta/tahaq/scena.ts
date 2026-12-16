@@ -1,6 +1,6 @@
 // ≺⧼ ſ͕ɭɔ }ʃᴜ ʌ j͑ʃᴜ̭ɔ }ʃᴜ 🎬 ⧽≻
 import * as THREE from "three";
-import { l6da, tsasaVem2, tsasaVem2Tsiike } from "../nala/mut6q-soza.js";
+import { l6da, tsasaVem2, tsasaVem2Tsiike, SKULPTAPASO, SKULPTAORIGINO } from "../nala/mut6q-soza.js";
 import { glataTona } from "../k2fe/fkabe.js";
 import { kf2T6g6Pukek, kf2T6hnaPukek, kf2Cah6k6Pukek, kf2KuhalPukek } from "../../skek2/p6kpu/pukek.js";
 import { kf2GrundanCac2sex } from "../../skek2/p6kpu/cac2sex/kozu-cac2sex.js";
@@ -478,7 +478,8 @@ export function kf2Kagani(p2t6zo: HTMLCanvasElement, b6tem2Kuba: HTMLElement): S
     const hal6da = new Float32Array(raqa.count);
 
     for ( let kek = 0o0; kek < raqa.count; kek++ ) {
-      const kekL6da = l6da(haxekuxa[kek * 0o3], haxekuxa[kek * 0o3 + 0o2]);
+      const x = haxekuxa[kek * 0o3], z = haxekuxa[kek * 0o3 + 0o2];
+      const kekL6da = l6da(x, z);
       hal6da[kek] = kekL6da;
       haxekuxa[kek * 0o3 + 0o1] = kekL6da;
     }
@@ -498,7 +499,7 @@ export function kf2Kagani(p2t6zo: HTMLCanvasElement, b6tem2Kuba: HTMLElement): S
     zace.computeVertexNormals();
 
     const kozuPukek = kf2FadoPukek(new THREE.MeshStandardMaterial({
-      vertexColors: true, roughness: 0o7/0o10,
+      vertexColors: true, roughness: 0o7/0o10, flatShading: true,
       map: kf2GrundanCac2sex(),
       bumpMap: kf2GrundanBumpanCac2sex(),
       bumpScale: 0o2/0o10,
@@ -518,10 +519,10 @@ export function kf2Kagani(p2t6zo: HTMLCanvasElement, b6tem2Kuba: HTMLElement): S
     const brosxaVek2fe = 0o30;
     for ( let kek = 0o0; kek < brosxaVek2fe; kek++ ) {
       const xetoh2Bal6 = xetoh2D(kek * 0o7/0o10, kek * 0o11/0o10);
-      const tafkaq = kek * 0o115/0o40 + xetoh2Bal6 * 0o1/0o2;
+      const tafkaq = Math.floor(kek * 0o115/0o40 / ( Math.PI / 0o2 )) * ( Math.PI / 0o2 ) + xetoh2Bal6 * 0o1/0o2;
       const h6kuni = 0o30 + xetoh2D(kek * 0o13/0o10, kek * 0o17/0o10) * 0o300;
-      const x = Math.cos(tafkaq) * h6kuni;
-      const z = Math.sin(tafkaq) * h6kuni;
+      const x = Math.round(Math.cos(tafkaq) * h6kuni / SKULPTAPASO) * SKULPTAPASO;
+      const z = Math.round(Math.sin(tafkaq) * h6kuni / SKULPTAPASO) * SKULPTAPASO;
       const sost2Y = l6da(x, z);
       if ( sost2Y < tsasaVem2(x, z) + 0o1/0o10 ) continue;
       const ka5ik = 0o1 + xetoh2D(x / 0o20, z / 0o20) * 0o2;

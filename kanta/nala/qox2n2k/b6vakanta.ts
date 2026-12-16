@@ -101,8 +101,8 @@ export function kf2Qox2n2kB6vakanta(ptalu: Qox2n2kPtalu, hateru?: Map<string, K2
       for ( const hxeuxfo of hahufwuk2 ) if ( Math.hypot(hxeuxfo.x - raqa, hxeuxfo.z - kaq) < LAMPADEDUPO ) return;
       hahufwuk2.push({ x: raqa, z: kaq });
     };
-    const qotawaKvaropo = 0o21/0o10;
-    const krucaKvaropo = 0o23/0o10;
+    const qotawaKvaropo = 0o4;
+    const krucaKvaropo = 0o4;
     const qotawaKvaropoOfsetoj = [ [ -qotawaKvaropo, -qotawaKvaropo ], [ qotawaKvaropo, -qotawaKvaropo ], [ -qotawaKvaropo, qotawaKvaropo ], [ qotawaKvaropo, qotawaKvaropo ] ];
     const krucaKvaropoOfsetoj = [ [ -krucaKvaropo, -krucaKvaropo ], [ krucaKvaropo, -krucaKvaropo ], [ -krucaKvaropo, krucaKvaropo ], [ krucaKvaropo, krucaKvaropo ] ];
     for ( const [ raqa, [ l6, sai ] ] of NSekstentoj ) {

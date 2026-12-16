@@ -6,13 +6,22 @@ import { bal2Vop2, bal2Qoxa, bal2Pal6, catsaraHacaqavop,
   b6tem2VoP2nKfeS2kanta, vefalQaVoP2ElCaht2 } from "./mut6q-knat6keqanu/caqavop2.js";
 
 const MAPAJMODULCsaRa = import.meta.glob(
-  "../../kanta/mut6q-havop2/*/{qox2n2k,tsasa,tsasahatsiq,habs2,hapaga,hazace,hakaxte,hak6h6}.ts");
+  "../../kanta/mut6q-havop2/*/{qox2n2k,1asa,tsasa,1asaha1iq,tsasahatsiq,habs2,hapaga,hazace,ca1ara,hakaxte,hak6h6}.ts");
+
+const MAPAJMODUL_ALIASOJ: Record<string, string[]> = {
+  tsasa: [ "tsasa", "1asa" ],
+  tsasahatsiq: [ "tsasahatsiq", "1asaha1iq" ],
+  ca1ara: [ "ca1ara", "hazace" ],
+};
 
 async function ʃэɭʃɔModul(ksaka: string): Promise<any> {
+  for ( const s2kanta of MAPAJMODUL_ALIASOJ[ksaka] ?? [ ksaka ] ) {
+    const ca3aq = "../../kanta/mut6q-havop2/" + bal2Vop2.s2kanta + "/" + s2kanta + ".ts";
+    const vefal = MAPAJMODULCsaRa[ca3aq];
+    if ( vefal ) return await vefal();
+  }
   const ca3aq = "../../kanta/mut6q-havop2/" + bal2Vop2.s2kanta + "/" + ksaka + ".ts";
-  const vefal = MAPAJMODULCsaRa[ca3aq];
-  if ( !vefal ) throw new Error("( ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ) ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ｡ " + ca3aq);
-  return await vefal();
+  throw new Error("( ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ) ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ｡ " + ca3aq);
 }
 const qox2n2kModul = await ʃэɭʃɔModul("qox2n2k");
 const K6h6Sak = qox2n2kModul.K6h6Sak ?? qox2n2kModul.SKULPTAPASO;
@@ -77,6 +86,7 @@ import * as THREE from "three";
 const TozuP2t6 = K6h6Sak;
 const KubK2 = K6h6;
 const N2kX0 = K6h6SoSt2[0o0], N2kZ0 = K6h6SoSt2[0o1];
+catsaraKradoCsaRa({ TozuP2t6, N2kX0, N2kZ0 });
 const hal6da = new Float32Array(KubK2 * KubK2);
 const k6liqani = new Uint8Array(KubK2 * KubK2);
 
@@ -180,6 +190,7 @@ let BezonoK2fVid = true;
 
 import { KuMu, NeKaL2S2KuMu, s2k61oKuMuT2f, neKaL2KufKuMu, neKaL2S2, c2kKuMuLigo } from "./mut6q-knat6keqanu/kumu.js";
 import { kfe, hakfe } from "../cas2tas/dom.js";
+import { catsaraKradoCsaRa, kradaN2kPunkto } from "./mut6q-knat6keqanu/krado.js";
 
 import { l6daInterp, ka5ik, g2sa, siicatsiicanaAktiva, bs2Aktiva, pagaAktiva, pagaKoBe,
   tsekeVaXaFe, siicatsiicanaApliki, siicatsiicanaTona, catsaraSiicatsiicana, catsaraBs2CsaRa, catsaraPagaCsaRa,
@@ -280,84 +291,86 @@ bal2.addEventListener("pointerdown", ( CalE ) => {
     return;
   }
   if ( CalE.button !== 0o0 ) return;
+  const K2feK = kradaN2kPunkto(K2feM.N2kX, K2feM.N2kZ);
 
   if ( hak6h6Aktiva() ) {
-    vasakaK6h6CeloCsaRa(K2feM.N2kX, K2feM.N2kZ);
+    vasakaK6h6CeloCsaRa(K2feK.N2kX, K2feK.N2kZ);
     return;
   }
 
   if ( tikCax2l === "qox2n2k" ) {
 
-    const Ca1ara = kaxteJeN2k(K2feM.N2kX, K2feM.N2kZ);
+    const Ca1ara = kaxteJeN2k(K2feK.N2kX, K2feK.N2kZ);
     if ( Ca1ara >= 0o0 ) { sukf2qiKaxteCsaRa(Ca1ara); return; }
-    const BaHaSkeK2K6h6 = tlunakK6liqJeN2k(K2feM.N2kX, K2feM.N2kZ);
+    const BaHaSkeK2K6h6 = tlunakK6liqJeN2k(K2feK.N2kX, K2feK.N2kZ);
     if ( BaHaSkeK2K6h6 >= 0o0 ) {
       sukf2qitaT2fSaKuba(BaHaSkeK2K6h6);
       kf2AldonaSakCsaRa(BaHaSkeK2K6h6);
       tlak2AldonaHak6liq();
       return;
     }
-    vasakaKradanCeloCsaRa(K2feM.N2kX, K2feM.N2kZ);
+    vasakaKradanCeloCsaRa(K2feK.N2kX, K2feK.N2kZ);
     return;
   }
 
   if ( ca1araModo ) {
     if ( ca1araIlo === "vaXaFe" ) {
-      const BaHaSkeK2 = ca1araJeN2k(K2feM.N2kX, K2feM.N2kZ);
-      if ( BaHaSkeK2 >= 0o0 ) saxeCa1araSak(BaHaSkeK2, K2feM.N2kX, K2feM.N2kZ);
+      const BaHaSkeK2 = ca1araJeN2k(K2feK.N2kX, K2feK.N2kZ);
+      if ( BaHaSkeK2 >= 0o0 ) saxeCa1araSak(BaHaSkeK2, K2feK.N2kX, K2feK.N2kZ);
       return;
     }
     if ( ca1araIlo === "neKaL2" ) {
-      const BaHaSkeK2 = ca1araJeN2k(K2feM.N2kX, K2feM.N2kZ);
+      const BaHaSkeK2 = ca1araJeN2k(K2feK.N2kX, K2feK.N2kZ);
       if ( BaHaSkeK2 >= 0o0 ) neKaL2Ca1ara(BaHaSkeK2);
       return;
     }
-    const BaHaSkeK2 = ca1araJeN2k(K2feM.N2kX, K2feM.N2kZ);
+    const BaHaSkeK2 = ca1araJeN2k(K2feK.N2kX, K2feK.N2kZ);
     if ( BaHaSkeK2 >= 0o0 ) {
       catsaraSukf2qitanCa1araCsaRa(sukf2qitaCa1ara === BaHaSkeK2 ? -0o1 : BaHaSkeK2);
       tlak2Ca1araCatsara();
       vefalCa1araCsaRaHap2d2();
       BezonoK2fVid = true;
     } else {
-      neq2qCa1ara(K2feM.N2kX, K2feM.N2kZ);
+      neq2qCa1ara(K2feK.N2kX, K2feK.N2kZ);
     }
     return;
   }
 
   if ( siicatsiicanaAktiva === "tsasa" ) {
-    const BaHaSkeK2 = tsiqJeN2k(K2feM.N2kX, K2feM.N2kZ);
-    if ( BaHaSkeK2 >= 0o0 ) kf2FontanSakCsaRa(BaHaSkeK2, K2feM.N2kX, K2feM.N2kZ);
-    else neq2qTsiqCsaRa(K2feM.N2kX, K2feM.N2kZ);
+    const BaHaSkeK2 = tsiqJeN2k(K2feK.N2kX, K2feK.N2kZ);
+    if ( BaHaSkeK2 >= 0o0 ) kf2FontanSakCsaRa(BaHaSkeK2, K2feK.N2kX, K2feK.N2kZ);
+    else neq2qTsiqCsaRa(K2feK.N2kX, K2feK.N2kZ);
     return;
   }
   if ( siicatsiicanaAktiva === "tsasaforvisxi" ) {
-    const BaHaSkeK2 = tsiqJeN2k(K2feM.N2kX, K2feM.N2kZ);
+    const BaHaSkeK2 = tsiqJeN2k(K2feK.N2kX, K2feK.N2kZ);
     if ( BaHaSkeK2 >= 0o0 ) neKaL2TsiqCsaRa(BaHaSkeK2);
     return;
   }
   s2k61oKuMuT2f();
   catsaraTsasaSaktaCsaRa(true);
-  TozuN2k = siicatsiicanaAktiva === "tozu" ? kozonuL6da(K2feM.N2kX, K2feM.N2kZ) + l6daInterp(K2feM.N2kX, K2feM.N2kZ) : null;
-  Sak = { hunaq: "siicatsiicana", antaupaX: K2feM.N2kX, antaupaZ: K2feM.N2kZ, t12na: new Map()};
-  siicatsiicanaTona(K2feM.N2kX, K2feM.N2kZ);
+  TozuN2k = siicatsiicanaAktiva === "tozu" ? kozonuL6da(K2feK.N2kX, K2feK.N2kZ) + l6daInterp(K2feK.N2kX, K2feK.N2kZ) : null;
+  Sak = { hunaq: "siicatsiicana", antaupaX: K2feK.N2kX, antaupaZ: K2feK.N2kZ, t12na: new Map()};
+  siicatsiicanaTona(K2feK.N2kX, K2feK.N2kZ);
 });
 bal2.addEventListener("pointermove", ( CalE ) => {
   const K2feM = nalaElCal(CalE);
-  caN2k = K2feM;
+  const K2feK = kradaN2kPunkto(K2feM.N2kX, K2feM.N2kZ);
+  caN2k = K2feK;
 
   if ( tikCax2l === "qox2n2k" && tlunakSakata >= 0o0 ) {
-    vasataAldonaXekuxaCsaRa(K2feM.N2kX, K2feM.N2kZ);
+    vasataAldonaXekuxaCsaRa(K2feK.N2kX, K2feK.N2kZ);
     return;
   }
 
   if ( hak6h6Aktiva() && k6h6Sakata ) {
-    vasataK6h6XekuxaCsaRa(K2feM.N2kX, K2feM.N2kZ);
+    vasataK6h6XekuxaCsaRa(K2feK.N2kX, K2feK.N2kZ);
     return;
   }
   if ( ca1araModo ) {
-    tlak2Haqan2k(K2feM.N2kX, K2feM.N2kZ);
+    tlak2Haqan2k(K2feK.N2kX, K2feK.N2kZ);
 
-    if ( ca1araSakata >= 0o0 ) vasaCa1aranN2kXekuxa(ca1araSakata, K2feM.N2kX, K2feM.N2kZ);
+    if ( ca1araSakata >= 0o0 ) vasaCa1aranN2kXekuxa(ca1araSakata, K2feK.N2kX, K2feK.N2kZ);
   }
   if ( Sak && Sak.hunaq === "mov" ) {
     const N2kXD = CalE.clientX - Sak.antaupaX, N2kYD = CalE.clientY - Sak.antaupaY;
@@ -368,11 +381,11 @@ bal2.addEventListener("pointermove", ( CalE ) => {
     return;
   }
   if ( siicatsiicanaAktiva === "tsasa" && tsiqSakata >= 0o0 ) {
-    vasataFontanXekuxaCsaRa(tsiqSakata, K2feM.N2kX, K2feM.N2kZ);
+    vasataFontanXekuxaCsaRa(tsiqSakata, K2feK.N2kX, K2feK.N2kZ);
     return;
   }
   if ( Sak && Sak.hunaq === "siicatsiicana" ) {
-    siicatsiicanaTona(K2feM.N2kX, K2feM.N2kZ);
+    siicatsiicanaTona(K2feK.N2kX, K2feK.N2kZ);
     return;
   }
   BezonoK2fVid = true;
@@ -533,8 +546,13 @@ ilHacax2l.forEach(SkeK2B => {
   });
 });
 
+function c2w2qButonoj(prefikso: string): string {
+  return prefikso === "qox2n2k"
+    ? "#qox2n2kCaKe button[data-qox2n2k-c2w2q]"
+    : "#k6h6C2w2qHacax2l button[data-k6h6-c2w2q]";
+}
 function qox2n2kC2w2qAktiva(): string | null {
-  const SkeK2B = document.querySelector<HTMLButtonElement>("#qox2n2kC2w2qHacax2l button[aria-pressed=\"true\"]");
+  const SkeK2B = document.querySelector<HTMLButtonElement>(`${c2w2qButonoj("qox2n2k")}[aria-pressed="true"]`);
   return SkeK2B ? SkeK2B.dataset.qox2n2kC2w2q ?? null : null;
 }
 function hak6h6Aktiva() {
@@ -546,7 +564,7 @@ function k6h6C2w2qAktiva(): string | null {
 }
 
 function tsiinanusabosaiC2w2qVuLa(prefikso: string): void {
-  const kxe = document.querySelector<HTMLButtonElement>(`#${prefikso}SubHacax2l button[aria-pressed="true"]`);
+  const kxe = document.querySelector<HTMLButtonElement>(`${c2w2qButonoj(prefikso)}[aria-pressed="true"]`);
   const cax2l = kxe ? kxe.dataset[prefikso + "C2w2q"] : null;
 
   tlak2CaKeCsaRa();
@@ -554,11 +572,11 @@ function tsiinanusabosaiC2w2qVuLa(prefikso: string): void {
     if ( cax2l === "hak6h6" ) tlak2K6h6HakamaCsaRa();
   }
 }
-hakfe<HTMLButtonElement>("#qox2n2kC2w2qHacax2l button, #k6h6C2w2qHacax2l button").forEach(SkeK2B => {
+hakfe<HTMLButtonElement>(`${c2w2qButonoj("qox2n2k")}, ${c2w2qButonoj("k6h6")}`).forEach(SkeK2B => {
   SkeK2B.addEventListener("click", () => {
     const prefikso = SkeK2B.dataset.qox2n2kC2w2q !== undefined ? "qox2n2k" : "k6h6";
     const cax2l = SkeK2B.dataset[prefikso + "C2w2q"];
-    hakfe<HTMLButtonElement>(`#${prefikso}SubHacax2l button`).forEach(N2kX => {
+    hakfe<HTMLButtonElement>(c2w2qButonoj(prefikso)).forEach(N2kX => {
       const SkeK2V = N2kX.dataset[prefikso + "C2w2q"];
       if ( SkeK2V ) N2kX.setAttribute("aria-pressed", String(SkeK2V === cax2l));
     });
@@ -596,7 +614,7 @@ function tlak2Vid(): void {
     });
     kix2HakaxteKfe.appendChild(SkeK2B);
   });
-  hakfe<HTMLButtonElement>("#kix2Tavoloj button").forEach(SkeK2B => {
+  hakfe<HTMLButtonElement>("#KaNekTavoloCsaRa button").forEach(SkeK2B => {
     const pudal = SkeK2B.dataset.kaNekPudal as KaNekPudal | undefined;
     if ( pudal ) SkeK2B.setAttribute("aria-pressed", String(tsekeMo(pudal)));
   });
@@ -605,7 +623,7 @@ function tlak2Vid(): void {
   kix2VoP2kekaiKfe.textContent = "ſɭᴜ ſןᴜ " + kobeKaxteCsaRa().length + " / " + hakaxte.length
     + " ſɭᴜ ı],ƨɔ · " + SxaltCsaRa + " ſɭɹ ſןᴜ";
 }
-hakfe<HTMLButtonElement>("#kix2Tavoloj button").forEach(SkeK2B => {
+hakfe<HTMLButtonElement>("#KaNekTavoloCsaRa button").forEach(SkeK2B => {
   SkeK2B.addEventListener("click", () => {
     const pudal = SkeK2B.dataset.kaNekPudal as KaNekPudal | undefined;
     if ( !pudal ) return;
@@ -848,7 +866,7 @@ window.knat6keqanu = {
   vem2: ( SkeK2V: number ) => { catsaraAkvanVem2CsaRa(SkeK2V); tsasaKoBeKx2(); },
   siicatsiicana: ( ksaka: string ) => { catsaraSiicatsiicana(ksaka); tlak2S2l2meSak(); tlak2Haku1o(); },
   tsasa: ( N2kX: number, N2kZ: number ) => ( { tsasa: tsekeTsasa(N2kX, N2kZ), vem2: tsasaVem2ECsaRa(N2kX, N2kZ),
-    l6da: mut6qL6da(N2kX, N2kZ), nex2caL6da: kozonuL6da(N2kX, N2kZ) + l6daInterp(N2kX, N2kZ) } ),
+    l6da: mut6qL6da(N2kX, N2kZ), nex2caL6da: mut6qL6da(N2kX, N2kZ) } ),
   kix23d: ( AktivaCsaRa: boolean ) => { tsiinanusabosaiVid(!!AktivaCsaRa); return !!tona3d; },
   kamera: ( N2kX: number, N2kY: number, N2kZ: number, N2kXCenter = 0o0, cy = 0o0, N2kZCenter = 0o0 ) => {
     if ( !catahaq3d || !hakama3d ) return false;

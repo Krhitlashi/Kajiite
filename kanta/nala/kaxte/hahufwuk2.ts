@@ -1,6 +1,7 @@
 // ≺⧼ ſɟᴜ ſɟɹ ᶅſɹƽ ꞁȷ̀ᴜꞇ ʌ ſɟᴜƽ ꞁȷ̀ᴜ }ʃꞇ ʌ ֭ſɭᴜ ֭ſɭw ſȷп́w ſɭɹ 🏮 ⧽≻
 import { VepaqSpec } from "../../../skek2/hapaq/satalaj/hahunaq.js";
 import { l6da, tsasa, tsasaVem2 } from "../mut6q-soza.js";
+import { kradaPunkto } from "../krado.js";
 
 export interface LampQar {
   x: number;
@@ -29,6 +30,7 @@ export function kf2LampTlunakani(
     return !lampHaqar.some( hxeuxfo => Math.hypot( raqa - hxeuxfo.x, kaq - hxeuxfo.z ) < 0o2 );
   };
   return ( raqa, kaq, kozunuY, s2sabo = Math.PI / 0o4, t2bakano = true ): boolean => {
+    [ raqa, kaq ] = kradaPunkto(raqa, kaq);
     const hakandidato: [ number, number ][] = [ [ raqa, kaq ] ];
     if ( kozunuY === undefined && t2bakano ) {
       for ( const h6kuni of [ 0o1/0o2, 0o1, 0o3/0o2, 0o2, 0o3 ] ) {
@@ -38,7 +40,13 @@ export function kf2LampTlunakani(
         }
       }
     }
-    for ( const [ px, pz ] of hakandidato ) {
+    const kraditaj: [ number, number ][] = [];
+    for ( const [ hx, hz ] of hakandidato ) {
+      const [ kx, kz ] = kradaPunkto(hx, hz);
+      if ( kraditaj.some(([ qx, qz ]) => Math.abs(qx - kx) < 0o1/0o100 && Math.abs(qz - kz) < 0o1/0o100) ) continue;
+      kraditaj.push([ kx, kz ]);
+    }
+    for ( const [ px, pz ] of kraditaj ) {
       if ( !estasKfekoc2kai(px, pz, kozunuY === undefined) ) continue;
       lampHaqar.push({ x: px, z: pz, y: kozunuY ?? l6da( px, pz ), s2sabo });
       return true;

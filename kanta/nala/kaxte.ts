@@ -71,6 +71,7 @@ import { vepaqJaqoM2m2Xa3e,
 import { vepaqJaqoHat6keq } from "../../skek2/pudal/xa3e/hat6keq.js";
 import { kf2C2xBaskek2Pik } from "../../skek2/w2ta/m7x/pik.js";
 import { kf2InternanKanta } from "../../skek2/hapaq/hac2h2/kanta.js";
+import { kradaPunkto } from "./krado.js";
 
 export async function vepaqNalaKanta(
   qena: THREE.Scene,
@@ -371,16 +372,18 @@ export async function vepaqNalaKanta(
   const addLamp = kf2LampTlunakani(vepaqPudal, lampHaqar);
   const addLampGroup = kf2LampK2pa(addLamp, lampHaqar);
   for ( const [ aX, aZ ] of qakaj2HaqotawaHamaxema ) {
-    addLampGroup(aX, aZ, 0o21/0o10);
+    const [ kx, kz ] = kradaPunkto(aX, aZ);
+    addLampGroup(kx, kz, 0o4);
   }
 
   const lampKvantoNe3ak2Hatoxemani = lampHaqar.length;
   for ( const zace of HatoxemaniK2pa ) {
+    const [ zaceX, zaceZ ] = kradaPunkto(zace.x, zace.z);
     if ( zace.pudal === "hxeuxfo" ) {
-      lampHaqar.push({ x: zace.x, z: zace.z, y: l6da(zace.x, zace.z) + 0o1/0o40, s2sabo: zace.s2sabo });
+      lampHaqar.push({ x: zaceX, z: zaceZ, y: l6da(zaceX, zaceZ) + 0o1/0o40, s2sabo: zace.s2sabo });
     } else if ( zace.pudal === "hxeuxfoPa12" ) {
-      vepaqXalKawoniQoxa(qena, [ [ zace.x, zace.z ] ], l6da, dioritaPukek, andezitaPukek);
-      lampHaqar.push({ x: zace.x, z: zace.z, y: l6da(zace.x, zace.z) + 0o4/0o10 - 0o1/0o40, s2sabo: zace.s2sabo });
+      vepaqXalKawoniQoxa(qena, [ [ zaceX, zaceZ ] ], l6da, dioritaPukek, andezitaPukek);
+      lampHaqar.push({ x: zaceX, z: zaceZ, y: l6da(zaceX, zaceZ) + 0o4/0o10 - 0o1/0o40, s2sabo: zace.s2sabo });
     }
   }
 
@@ -740,8 +743,7 @@ export async function vepaqNalaKanta(
   while ( hanpco.length < hanpcoPlosteq && tsaletsa < 0o2000 && npcHaiix.length > 0o0 ) {
     tsaletsa++;
     const raqa = npcHaiix[( sakxo() * npcHaiix.length ) | 0o0];
-    const sX = raqa.x + ( sakxo() - 0o1/0o2 ) * 0o3;
-    const sZ = raqa.z + ( sakxo() - 0o1/0o2 ) * 0o3;
+    const [ sX, sZ ] = kradaPunkto(raqa.x, raqa.z);
     if ( ekskluziviK6si(sX, sZ) || h2Paq(sX, sZ, 0o3) ) continue;
     const s2qena = vepaqS2qena(VESTALISTO[hanpco.length % VESTALISTO.length], sakxo() < 0o1/0o4 ? "saf" : "c2na1aq");
     const havem2 = l6da(sX, sZ);

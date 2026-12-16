@@ -156,14 +156,25 @@ export function vepaqNalaKozu(
     return l6daElKontinento(x, z, tutul);
   }
 
+  function kvantiguL6da( l6daV: number ): number {
+    return l6daV <= 0o0 ? l6daV : Math.round(l6daV / 0o1) * 0o1;
+  }
+
+  function l6daKrado( x: number, z: number ): number {
+    const kx = x0 + Math.round(( x - x0 ) / vepat6ni) * vepat6ni;
+    const kz = z0 + Math.round(( z - z0 ) / vepat6ni) * vepat6ni;
+    const tutul = multoblaFamaf(kx / KONTINENTASKALO, kz / KONTINENTASKALO, 0o5, sKontinento);
+    return kvantiguL6da(l6daElKontinento(kx, kz, tutul));
+  }
+
   const hal6da = new Float32Array(N);
   for ( let j = 0o0; j < n; j++ ) {
     for ( let i = 0o0; i < n; i++ ) {
       const id = j * n + i;
       const x = x0 + i * vepat6ni, z = z0 + j * vepat6ni;
-      hal6da[id] = c2h2Nala[id]
+      hal6da[id] = kvantiguL6da(c2h2Nala[id]
         ? l6daElKontinento(x, z, kontinentajHevem2[id])
-        : l6da(x, z);
+        : l6da(x, z));
     }
   }
 
@@ -250,5 +261,5 @@ export function vepaqNalaKozu(
   const ruvaKozunu = subRuva(tk2ni, KANALOMONTARASEMO);
   const jaqoRuvaKozunu = 0o123/0o100 + ( ruvaKozunu % 0o4000 ) / 0o4000 * 0o100;
 
-  return { ruva: tk2ni, l6da, tsasaMasko, habs2, hapaga, hatsiq, jaqoRuvaKozunu };
+  return { ruva: tk2ni, l6da: l6daKrado, tsasaMasko, habs2, hapaga, hatsiq, jaqoRuvaKozunu };
 }
