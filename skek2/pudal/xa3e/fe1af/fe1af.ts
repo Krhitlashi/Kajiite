@@ -10,6 +10,7 @@ import { bs2, tsasaVem2, tsasaVem2Tsiike, SKULPTA as SKULPTAVEM2, SKULPTAPASO, S
   type Bs2 } from "../../../../kanta/nala/mut6q-soza.js";
 import { kf2Xa3eKxa } from "./hakxa.js";
 import { kf2Xa3ePukek, hatTsiicaTanek, kf23ak2Xa3e } from "./g2b2.js";
+import { CAK2P2KUFU3OHENI } from "../../../../kanta/tahaq/scena/cak2p2.js";
 
 export interface TsiicaXa3e {
   raq: number; kaq: number; l6da: number;
@@ -27,7 +28,7 @@ export const XA3EPAL6 = 0o2;
 export const XA3ETANEKSAK = "tsiicaTanek";
 const XA3ECECAX2L = 0o40;
 
-const XA3EPLOSTEQ = 0o40;
+const XA3EPLOSTEQ = CAK2P2KUFU3OHENI ? 0o24 : 0o40;
 
 export const XA3EKXASAHAKANI = 0o26/0o10;
 const XA3EPAL6XAFANITAPU = 0o1/0o4;
@@ -40,7 +41,7 @@ export const XA3ECUK = 0o2715;
 export const XA3ECUKH6KUNI = 0o1436;
 const XA3ECECAX2LKOL2 = 0o4;
 
-const XA3EMALTSIIKEH6KUNI = 0o12;
+const XA3EMALTSIIKEH6KUNI = CAK2P2KUFU3OHENI ? 0o6 : 0o12;
 const XA3EMALTSIIKETANEKVEM2 = 0o1;
 const XA3EMALTSIIKEQOXAP2SAVEM2 = 0o3;
 

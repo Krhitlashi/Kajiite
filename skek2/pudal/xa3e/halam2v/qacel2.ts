@@ -8,8 +8,44 @@ import { kf2S2sabo, kf2HafeRaqa, kf2SakxoWeh2, kf2Xa3eSakxo } from "../sakxo-xa3
 import { type Cel2Raqa } from "../raqa.js";
 import { kf2Sost2cel2saiQoxaKefou } from "../hasost2cel2sai.js";
 import { vepaqLam2vSlafQoxa } from "./slaf.js";
+import { CAK2P2KUFU3OHENI } from "../../../../kanta/tahaq/scena/cak2p2.js";
 
 const cel2K2fe = 0o100;
+
+interface Lam2vPukek {
+  sost2cel2saiVecax2l: THREE.BufferGeometry;
+  sost2cel2saiPukek: THREE.MeshStandardMaterial;
+  hasozaHavecax2lani: { soq: THREE.BufferGeometry; slafCecax2l: THREE.BufferGeometry };
+  maltsiikeHavecax2lani: { soq: THREE.BufferGeometry; slafCecax2l: THREE.BufferGeometry };
+  hasozaPukek: THREE.MeshStandardMaterial;
+  slafPukek: THREE.MeshStandardMaterial;
+  tok2qCecax2l: THREE.BufferGeometry;
+}
+let lam2vPukek: Lam2vPukek | null = null;
+function kf2Lam2vPukek(): Lam2vPukek {
+  if ( lam2vPukek ) return lam2vPukek;
+  const s2cel2Cac2sex = kf2SlafCac2sex();
+  const s2cel2K2w2kBacac2sex = kf2S2cel2nBumpanCac2sex();
+  const sost2cel2saiVecax2l = kf2Sost2cel2saiQoxaKefou(0o1/0o4, 0o1/0o40, 0o3/0o10, 0o14);
+  const sost2cel2saiPukek = new THREE.MeshStandardMaterial({ map: s2cel2Cac2sex, bumpMap: s2cel2K2w2kBacac2sex, bumpScale: 0o1/0o20, roughness: 0o55/0o100 });
+  const hasozaHavecax2lani = CAK2P2KUFU3OHENI
+    ? vepaqLam2vSlafQoxa(0o1, 0o1, 0o3, 0o5)
+    : vepaqLam2vSlafQoxa();
+  const maltsiikeHavecax2lani = CAK2P2KUFU3OHENI
+    ? vepaqLam2vSlafQoxa(0o1, 0o0, 0o3, 0o3)
+    : vepaqLam2vSlafQoxa(0o1, 0o1, 0o3, 0o5);
+  const hasozaPukek = new THREE.MeshStandardMaterial({
+    color: 0x887858, roughness: 0o1, vertexColors: true,
+  });
+  const slafPukek = new THREE.MeshStandardMaterial({
+    map: kf2Lam2vnSlafCac2sex(), color: 0xffffff, roughness: 0o35/0o40,
+    alphaTest: 0o45/0o100, vertexColors: true, side: THREE.DoubleSide,
+  });
+  const tok2qCecax2l = new THREE.CylinderGeometry(0o3/0o4, 0o1, 0o1, 0o6, 0o1, true);
+  lam2vPukek = { sost2cel2saiVecax2l, sost2cel2saiPukek, hasozaHavecax2lani,
+    maltsiikeHavecax2lani, hasozaPukek, slafPukek, tok2qCecax2l };
+  return lam2vPukek;
+}
 
 interface Cel2Sukf2qaniraqasai {
   hasost2cel2sai: THREE.Matrix4[]; hasost2cel2saiHaweh2: THREE.Color[];
@@ -22,25 +58,10 @@ export function vepaqQacel2(qena: THREE.Scene,
   hatCel2: Cel2Raqa[]
 ): THREE.InstancedMesh {
   const sakxoCasacakai = kf2Xa3eSakxo(0o227333);
-  const s2cel2Cac2sex = kf2SlafCac2sex();
-  const s2cel2K2w2kBacac2sex = kf2S2cel2nBumpanCac2sex();
-  const sost2cel2saiVecax2l = kf2Sost2cel2saiQoxaKefou(0o1/0o4, 0o1/0o40, 0o3/0o10, 0o14);
-  const sost2cel2saiPukek = new THREE.MeshStandardMaterial({ map: s2cel2Cac2sex, bumpMap: s2cel2K2w2kBacac2sex, bumpScale: 0o1/0o20, roughness: 0o55/0o100 });
+  const { sost2cel2saiVecax2l, sost2cel2saiPukek, hasozaHavecax2lani,
+    maltsiikeHavecax2lani, hasozaPukek, slafPukek, tok2qCecax2l } = kf2Lam2vPukek();
   const hasost2cel2sai = new THREE.InstancedMesh(sost2cel2saiVecax2l, sost2cel2saiPukek, hatCel2.length);
   if ( hatCel2.length === 0o0 ) return hasost2cel2sai;
-
-  const hasozaHavecax2lani = vepaqLam2vSlafQoxa();
-
-  const maltsiikeSlafVecax2l = vepaqLam2vSlafQoxa(0o1).slafCecax2l;
-  const hasozaPukek = new THREE.MeshStandardMaterial({
-    color: 0x887858, roughness: 0o1, vertexColors: true,
-  });
-
-  const slafPukek = new THREE.MeshStandardMaterial({
-    map: kf2Lam2vnSlafCac2sex(), color: 0xffffff, roughness: 0o35/0o40,
-    alphaTest: 0o45/0o100, vertexColors: true, side: THREE.DoubleSide,
-  });
-  const tok2qCecax2l = new THREE.CylinderGeometry(0o3/0o4, 0o1, 0o1, 0o6, 0o1, true);
 
   const raqaQoxa = new THREE.Matrix4();
   const weh2 = new THREE.Color();
@@ -80,7 +101,7 @@ export function vepaqQacel2(qena: THREE.Scene,
     sukf2qaniraqasai.hasost2cel2saiHaweh2.push(weh2.clone());
 
     const sozaKa5ik = 0o7/0o4 * cel2.p6zukani + 0o3/0o4;
-    const slafP6zukani = sozaKa5ik * 0o1/0o2;
+    const slafP6zukani = sozaKa5ik * ( CAK2P2KUFU3OHENI ? 0o5/0o10 : 0o1/0o2 );
     const neq2qTok2q = ( tok2q: THREE.QuadraticBezierCurve3, ka5ik: number ): void => {
       for ( let tom6K2fe = 0o0; tom6K2fe < 0o4; tom6K2fe++ ) {
         const tok2qXaqadi = tok2q.getPoint(tom6K2fe / 0o4);
@@ -105,7 +126,7 @@ export function vepaqQacel2(qena: THREE.Scene,
       sukf2qaniraqasai.hatSlafHaweh2.push(slafWeh2.clone());
     };
     const pabokTafkaq = Math.PI * ( 0o3 - Math.sqrt(0o5) );
-    const cel2Vem2 = 0o30;
+    const cel2Vem2 = CAK2P2KUFU3OHENI ? 0o14 : 0o30;
     for ( let tom6K2fe = 0o0; tom6K2fe < cel2Vem2; tom6K2fe++ ) {
       const vem2 = tom6K2fe / ( cel2Vem2 - 0o1 );
       const tafkaq = tom6K2fe * pabokTafkaq + ( sakxoCasacakai() - 0o1/0o2 ) / 0o4;
@@ -185,8 +206,9 @@ export function vepaqQacel2(qena: THREE.Scene,
 
     hak2paHasost2cel2sai.name = "lam2vSost2cel2sai";
     hasoza.name = "lam2vHasoza";
+    hasoza.userData.kobesaiVecax2l = maltsiikeHavecax2lani.soq;
     hatSlaf.name = "lam2vSlaf";
-    hatSlaf.userData.maltsiikeVecax2l = maltsiikeSlafVecax2l;
+    hatSlaf.userData.kobesaiVecax2l = maltsiikeHavecax2lani.slafCecax2l;
     hatok2q.name = "lam2vTok2q";
     hak2paHasost2cel2sai.castShadow = hasoza.castShadow = hatok2q.castShadow = true;
     hatSlaf.castShadow = true;

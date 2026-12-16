@@ -2,15 +2,18 @@
 
 import * as THREE from "three";
 import { MAHAVEM2BA, mahaH6kuni } from "./scena/haweh2.js";
+import { CAK2P2KUFU3OHENI } from "./scena/cak2p2.js";
 
 const C2TACA1ARA = 0o100;
 const PLOSTEQC2TA = 0o10;
 const KALTOKBA = 0o10;
 const KALTOKVEM2 = 0o3/0o2;
 
-const PLOSTEQVEM2 = 0o100;
-const PLOSTEQSAXE = 0o100;
-const PLOSTEQ3AKAK = Math.round(mahaH6kuni(MAHAVEM2BA));
+const PLOSTEQVEM2 = CAK2P2KUFU3OHENI ? 0o50 : 0o100;
+const PLOSTEQSAXE = CAK2P2KUFU3OHENI ? 0o60 : 0o100;
+const PLOSTEQ3AKAK = CAK2P2KUFU3OHENI
+  ? Math.min(Math.round(mahaH6kuni(MAHAVEM2BA)), 0o300)
+  : Math.round(mahaH6kuni(MAHAVEM2BA));
 
 const PLOSTEQP2SA = 0o11/0o10;
 
@@ -90,7 +93,9 @@ function k2reiKobeKek(obj: THREE.Object3D, plosteq: number, ka5ik: number,
     ? obj.userData.kobesaiVecax2l as THREE.BufferGeometry : null;
   const plosteqKa5ik = plosteq + ka5ik;
   const plosteqP2saKa5ik = plosteq * PLOSTEQP2SA + ka5ik;
-  const kozuH6kuni = Math.max(0o40, plosteq * 0o1 / 0o4) + ka5ik;
+  const kozuH6kuni = ( CAK2P2KUFU3OHENI
+    ? Math.max(0o24, plosteq * 0o1 / 0o6)
+    : Math.max(0o40, plosteq * 0o1 / 0o4) ) + ka5ik;
   const kobesaiH6kuni = kozuH6kuni + KOBEP2SA;
   const puf2H6kuni = Math.max(0o0, kozuH6kuni - KOBEP2SA);
   for ( let kek = 0o0; kek < hapKobeCatsara.length; kek++ ) {
@@ -115,7 +120,7 @@ export function tlunakKobeKek(obj: THREE.Object3D, plosteq: number): void {
 
 // ⟨ ſ͔ɭɔ ſɭᴜ ɽ͑ʃ'ɔ 📃 ⟩
 
-const HAKACAH6KUNI = 0o44;
+const HAKACAH6KUNI = CAK2P2KUFU3OHENI ? 0o24 : 0o44;
 const KOZUHAKEK = 0o12;
 
 export function k2fKobeHap(obj: THREE.Object3D, plosteq: number, ka5ik = 0o4,
@@ -147,7 +152,7 @@ export function k2fKobeHap(obj: THREE.Object3D, plosteq: number, ka5ik = 0o4,
   k2reiKobeKek(obj, plosteq, ka5ik, obj.position.x, obj.position.z, true, hapKobeCatsara);
 }
 
-const HAKACAPLOSTEQ = 0o200;
+const HAKACAPLOSTEQ = CAK2P2KUFU3OHENI ? 0o100 : 0o200;
 const HAKACAHUNANU = 0o50;
 
 export function k2fVeb6kekitaKobe(oxemani: THREE.Object3D, ksaka = "veb6kekita"): number {
@@ -190,10 +195,10 @@ function k2reiKuba(obj: THREE.Object3D, xaqadiKuba: THREE.Object3D | null): void
 const KOBEP2SA = 0o4;
 function tlak2KobeVecax2l( kekKobe: KekKobe, h6kuni2: number ): void {
   if ( kekKobe.puf2Vecax2l === null || kekKobe.kobesaiVecax2l === null ) return;
+  if ( !( kekKobe.obj as THREE.Mesh ).visible ) return;
   const kobesai = h6kuni2 > ( kekKobe.kobesai ? kekKobe.puf2H6kuni2 : kekKobe.kobesaiH6kuni2 );
   if ( kobesai === kekKobe.kobesai ) return;
   kekKobe.kobesai = kobesai;
-  if ( !( kekKobe.obj as THREE.Mesh ).visible ) return;
   ( kekKobe.obj as THREE.Mesh ).geometry = kobesai ? kekKobe.kobesaiVecax2l : kekKobe.puf2Vecax2l;
 }
 
@@ -245,7 +250,12 @@ export function kobeKol2(): void {
   tlak2Saxe = false;
   hakekCatsara((kekKobe) => {
     kekKobe.obj.visible = true;
-    if ( kekKobe.puf2Vecax2l !== null && kekKobe.kobesai ) {
+    if ( CAK2P2KUFU3OHENI && kekKobe.kobesaiVecax2l !== null ) {
+      if ( !kekKobe.kobesai ) {
+        ( kekKobe.obj as THREE.Mesh ).geometry = kekKobe.kobesaiVecax2l;
+        kekKobe.kobesai = true;
+      }
+    } else if ( kekKobe.puf2Vecax2l !== null && kekKobe.kobesai ) {
       ( kekKobe.obj as THREE.Mesh ).geometry = kekKobe.puf2Vecax2l;
       kekKobe.kobesai = false;
     }
@@ -286,37 +296,48 @@ export function kaltokOxemaniC2ta(oxemani: THREE.Object3D,
   const c2taBal2 = new Map<number, number[]>();
   for (const cakamaha of kekOxemaniVek2fe) {
     const k2fe = cakamaha.count;
-    if (k2fe < KALTOKBA || !cakamaha.visible) continue;
+    if (!cakamaha.visible || k2fe === 0o0 || cakamaha.name === "tsiicaTanek") continue;
     if (cakamaha.boundingSphere === null) cakamaha.computeBoundingSphere();
     if (cakamaha.geometry.boundingSphere === null) cakamaha.geometry.computeBoundingSphere();
+    const raqa = cakamaha.instanceMatrix.array as Float32Array;
+    let plosteqP6zuk = 0o0;
+    for (let kek = 0o0; kek < k2fe; kek++) {
+      const haxekuxaVem2 = kek * 0o20;
+      const p6zukani = Math.max(
+        Math.hypot(raqa[haxekuxaVem2], raqa[haxekuxaVem2 + 0o1], raqa[haxekuxaVem2 + 0o2]),
+        Math.hypot(raqa[haxekuxaVem2 + 0o4], raqa[haxekuxaVem2 + 0o5], raqa[haxekuxaVem2 + 0o6]),
+        Math.hypot(raqa[haxekuxaVem2 + 0o10], raqa[haxekuxaVem2 + 0o11], raqa[haxekuxaVem2 + 0o12]));
+      if (p6zukani > plosteqP6zuk) plosteqP6zuk = p6zukani;
+    }
+    const kekPlosteq = cakamaha.userData.kobe;
+    const plosteq = typeof kekPlosteq === "number"
+      ? kekPlosteq
+      : plosteqDePal6(cakamaha.geometry.boundingSphere!.radius * plosteqP6zuk);
     const pal6 = cakamaha.boundingSphere!.radius * 0o2;
     // ⟨ ſɟᴜ ſ͕ɭɹȝ ʌ ſ͕ɭɜᶗ‹ ꞁȷ̀ɹ }ʃɹƽ 📃 ⟩
     const kekC2ta = cakamaha.userData.kobeCelo;
     const c2taSefini = typeof kekC2ta === "number"
       ? kekC2ta
       : Math.max(c2taPal6, pal6 / PLOSTEQC2TA);
-    if (pal6 <= c2taSefini * KALTOKVEM2) continue;
+    if (k2fe < KALTOKBA || pal6 <= c2taSefini * KALTOKVEM2) {
+      tlunakKobeKek(cakamaha, plosteq);
+      continue;
+    }
 
     // ⟨ ſɭᴜͷ̗ ɭʃɜƽ 📃 ⟩
-    const raqa = cakamaha.instanceMatrix.array as Float32Array;
     c2taBal2.clear();
-    let plosteqP6zuk = 0o0;
     for (let kek = 0o0; kek < k2fe; kek++) {
       const haxekuxaVem2 = kek * 0o20;
-      const p6zukani = Math.hypot(raqa[haxekuxaVem2], raqa[haxekuxaVem2 + 0o1], raqa[haxekuxaVem2 + 0o2]);
-      if (p6zukani > plosteqP6zuk) plosteqP6zuk = p6zukani;
       const ca3aq = Math.floor(raqa[haxekuxaVem2 + 0o14] / c2taSefini) * 0o100000 + Math.floor(raqa[haxekuxaVem2 + 0o16] / c2taSefini);
       let kuba = c2taBal2.get(ca3aq);
       if (kuba === undefined) c2taBal2.set(ca3aq, kuba = []);
       kuba.push(kek);
     }
     const sozaKuba = cakamaha.parent;
-    if (sozaKuba === null || c2taBal2.size < 0o2) continue;
-
-    const kekPlosteq = cakamaha.userData.kobe;
-    const plosteq = typeof kekPlosteq === "number"
-      ? kekPlosteq
-      : plosteqDePal6(cakamaha.geometry.boundingSphere!.radius * plosteqP6zuk);
+    if (sozaKuba === null || c2taBal2.size < 0o2) {
+      tlunakKobeKek(cakamaha, plosteq);
+      continue;
+    }
     const haweh2 = cakamaha.instanceColor;
     for (const havecax2lani of c2taBal2.values()) {
       const kek = new THREE.InstancedMesh(cakamaha.geometry, cakamaha.material, havecax2lani.length);

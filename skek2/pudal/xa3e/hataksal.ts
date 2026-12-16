@@ -9,8 +9,9 @@ import { kf2S2sabo, kf2HafeRaqa, kf2SakxoWeh2, kf2Xa3eSakxo } from "./sakxo-xa3e
 import type { Cel2Raqa } from "./raqa.js";
 import { kf2Sost2cel2saiQoxaKefou } from "./hasost2cel2sai.js";
 import { hunanuWeh2 } from "../../p6kpu/haweh2.js";
+import { CAK2P2KUFU3OHENI } from "../../../kanta/tahaq/scena/cak2p2.js";
 
-function vepaqLarikaSlafQoxa(tohtaTanekVem2 = 0o3): { slafCecax2l: THREE.BufferGeometry; hatok2q: THREE.BufferGeometry } {
+function vepaqLarikaSlafQoxa(tohtaTanekVem2 = 0o3, pabokVem2 = 0o10, kekPoPabok = 0o7): { slafCecax2l: THREE.BufferGeometry; hatok2q: THREE.BufferGeometry } {
   const hakek: THREE.BufferGeometry[] = [];
   const hatTok2qHakek: THREE.BufferGeometry[] = [];
 
@@ -76,8 +77,6 @@ function vepaqLarikaSlafQoxa(tohtaTanekVem2 = 0o3): { slafCecax2l: THREE.BufferG
     return kek(0o0);
   };
 
-  const pabokVem2 = 0o10;
-  const kekPoPabok = 0o7;
   for ( let tom6K2fe = 0o0; tom6K2fe < pabokVem2 * kekPoPabok; tom6K2fe++ ) {
     const pabokK2fe = Math.floor(tom6K2fe / kekPoPabok);
     const pabokKozu = tom6K2fe % kekPoPabok;
@@ -117,32 +116,53 @@ function vepaqLarikaSlafQoxa(tohtaTanekVem2 = 0o3): { slafCecax2l: THREE.BufferG
     hatok2q: vakox2qB6Vecax2l(hatTok2qHakek) };
 }
 
-export function vepaqLarika(qena: THREE.Scene,
-  hatCel2: Cel2Raqa[]
-): THREE.InstancedMesh {
-  const sakxoCasacakai = kf2Xa3eSakxo(0o101666);
+interface LarikaPukek {
+  sost2cel2saiVecax2l: THREE.BufferGeometry;
+  sost2cel2saiPukek: THREE.MeshStandardMaterial;
+  hasozaHavecax2lani: { slafCecax2l: THREE.BufferGeometry; hatok2q: THREE.BufferGeometry };
+  maltsiikeHasozaCecax2l: THREE.BufferGeometry;
+  hasozaPukek: THREE.MeshStandardMaterial;
+  tok2qCecax2l: THREE.BufferGeometry;
+}
+let larikaPukek: LarikaPukek | null = null;
+function kf2LarikaPukek(): LarikaPukek {
+  if ( larikaPukek ) return larikaPukek;
   const larikaCac2sex = kf2LarikanS2cel2nCac2sex();
   const larikaK2w2kBacac2sex = kf2LarikanS2cel2nBumpanCac2sex();
   const sost2cel2saiVecax2l = kf2Sost2cel2saiQoxaKefou(0o5/0o20, 0o11/0o100, 0o5/0o20 * 0o13/0o10, 0o11);
   const sost2cel2saiPukek = new THREE.MeshStandardMaterial({ map: larikaCac2sex, bumpMap: larikaK2w2kBacac2sex, bumpScale: 0o1/0o20, roughness: 0o55/0o100 });
-  const hasost2cel2sai = new THREE.InstancedMesh(sost2cel2saiVecax2l, sost2cel2saiPukek, hatCel2.length);
-  if ( hatCel2.length === 0o0 ) return hasost2cel2sai;
-
-  const hasozaHavecax2lani = vepaqLarikaSlafQoxa();
-  const maltsiikeHasozaCecax2l = vepaqLarikaSlafQoxa(0o1).slafCecax2l;
-  const hasozaCecax2l = hasozaHavecax2lani.slafCecax2l;
-  hasozaCecax2l.computeBoundingBox();
-
+  const hasozaHavecax2lani = CAK2P2KUFU3OHENI
+    ? vepaqLarikaSlafQoxa(0o1, 0o6, 0o5)
+    : vepaqLarikaSlafQoxa();
+  const maltsiikeHasozaCecax2l = ( CAK2P2KUFU3OHENI
+    ? vepaqLarikaSlafQoxa(0o1, 0o4, 0o4)
+    : vepaqLarikaSlafQoxa(0o1, 0o6, 0o5) ).slafCecax2l;
+  hasozaHavecax2lani.slafCecax2l.computeBoundingBox();
   const hasozaPukek = new THREE.MeshStandardMaterial({
     color: 0xc8c068, roughness: 0o1,
     side: THREE.DoubleSide,
   });
+  const tok2qCecax2l = new THREE.CylinderGeometry(0o1/0o100, 0o5/0o100, 0o1, 0o4)
+    .translate(0o0, 0o1/0o2, 0o0);
+  larikaPukek = { sost2cel2saiVecax2l, sost2cel2saiPukek, hasozaHavecax2lani,
+    maltsiikeHasozaCecax2l, hasozaPukek, tok2qCecax2l };
+  return larikaPukek;
+}
+
+export function vepaqLarika(qena: THREE.Scene,
+  hatCel2: Cel2Raqa[]
+): THREE.InstancedMesh {
+  const sakxoCasacakai = kf2Xa3eSakxo(0o101666);
+  const { sost2cel2saiVecax2l, sost2cel2saiPukek, hasozaHavecax2lani,
+    maltsiikeHasozaCecax2l, hasozaPukek, tok2qCecax2l } = kf2LarikaPukek();
+  const hasost2cel2sai = new THREE.InstancedMesh(sost2cel2saiVecax2l, sost2cel2saiPukek, hatCel2.length);
+  if ( hatCel2.length === 0o0 ) return hasost2cel2sai;
+
+  const hasozaCecax2l = hasozaHavecax2lani.slafCecax2l;
   const tanekVem2Puf2 = 0o4;
   const tanekP6zukani = 0o3/0o4;
 
   const tok2qVem2 = 0o3;
-  const tok2qCecax2l = new THREE.CylinderGeometry(0o1/0o100, 0o5/0o100, 0o1, 0o4)
-    .translate(0o0, 0o1/0o2, 0o0);
 
   interface LarikaSukf2qaniraqasai {
     hasost2cel2sai: THREE.Matrix4[]; hasost2cel2saiHaweh2: THREE.Color[];
@@ -272,7 +292,7 @@ export function vepaqLarika(qena: THREE.Scene,
     }
     hak2paHasost2cel2sai.name = "larikaSost2cel2sai";
     hasoza.name = "larikaHasoza";
-    hasoza.userData.maltsiikeVecax2l = maltsiikeHasozaCecax2l;
+    hasoza.userData.kobesaiVecax2l = maltsiikeHasozaCecax2l;
     slafTok2q.name = "larikaSlafTok2q";
     slafTok2q.instanceMatrix.needsUpdate = true;
     slafTok2q.castShadow = true;

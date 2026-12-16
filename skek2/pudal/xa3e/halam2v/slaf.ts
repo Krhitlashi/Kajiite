@@ -3,7 +3,8 @@ import * as THREE from "three";
 import { vakox2qB6Vecax2l } from "../../../p6kpu/hakox2q.js";
 import { kf2Xa3eSakxo } from "../sakxo-xa3e.js";
 
-export function vepaqLam2vSlafQoxa(slafTanekVem2 = 0o2): { soq: THREE.BufferGeometry; slafCecax2l: THREE.BufferGeometry } {
+export function vepaqLam2vSlafQoxa(slafTanekVem2 = 0o2, tok2qVem2 = 0o3,
+  tok2qK2fe = 0o4, slafK2fe = 0o10): { soq: THREE.BufferGeometry; slafCecax2l: THREE.BufferGeometry } {
   const sakxo = kf2Xa3eSakxo(0o227334);
   const hakek: THREE.BufferGeometry[] = [];
   const hatSlafHakek: THREE.BufferGeometry[] = [];
@@ -35,7 +36,7 @@ export function vepaqLam2vSlafQoxa(slafTanekVem2 = 0o2): { soq: THREE.BufferGeom
   const neq2qTok2q = ( saxeni: THREE.Vector3, tlakakani: THREE.Vector3,
     ka5ik: number, pintaKa5ik: number ): void => {
     const c2w2q = tlakakani.clone().sub(saxeni);
-    const tok2q = new THREE.CylinderGeometry(pintaKa5ik, ka5ik, c2w2q.length(), 0o4, 0o1, true);
+    const tok2q = new THREE.CylinderGeometry(pintaKa5ik, ka5ik, c2w2q.length(), tok2qK2fe, 0o1, true);
     tok2q.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(
       new THREE.Quaternion().setFromUnitVectors(sozasai, c2w2q.clone().normalize())));
     const sost2 = saxeni.clone().add(tlakakani).multiplyScalar(0o1/0o2);
@@ -58,13 +59,13 @@ export function vepaqLam2vSlafQoxa(slafTanekVem2 = 0o2): { soq: THREE.BufferGeom
       -0o1/0o20 - p6zukaniPabok / 0o20, vek2fe * h6kuni));
     const tok2q = new THREE.QuadraticBezierCurve3(saxeni,
       saxeni.clone().lerp(tlakakani, 0o1/0o2).add(new THREE.Vector3(0o0, 0o1/0o20, 0o0)), tlakakani);
-    for ( let tom6K2feP2sadi = 0o0; tom6K2feP2sadi < 0o3; tom6K2feP2sadi++ ) {
-      neq2qTok2q(tok2q.getPoint(tom6K2feP2sadi / 0o3), tok2q.getPoint(( tom6K2feP2sadi + 0o1 ) / 0o3),
+    for ( let tom6K2feP2sadi = 0o0; tom6K2feP2sadi < tok2qVem2; tom6K2feP2sadi++ ) {
+      neq2qTok2q(tok2q.getPoint(tom6K2feP2sadi / tok2qVem2), tok2q.getPoint(( tom6K2feP2sadi + 0o1 ) / tok2qVem2),
         ( 0o4 - tom6K2feP2sadi ) / 0o2000, ( 0o3 - tom6K2feP2sadi ) / 0o2000);
     }
     const tafkaq = Math.atan2(tlakakani.z - saxeni.z, tlakakani.x - saxeni.x);
-    for ( let tom6K2feP2sadi = 0o1; tom6K2feP2sadi <= 0o10; tom6K2feP2sadi++ ) {
-      const p6zukani = tom6K2feP2sadi / 0o11;
+    for ( let tom6K2feP2sadi = 0o1; tom6K2feP2sadi <= slafK2fe; tom6K2feP2sadi++ ) {
+      const p6zukani = tom6K2feP2sadi / ( slafK2fe + 0o1 );
       const xafanitapu = tom6K2feP2sadi % 0o2 === 0o0 ? 0o1 : -0o1;
       neq2qSlaf(tok2q.getPoint(p6zukani), tafkaq + xafanitapu * 0o3/0o4,
         -0o1/0o10 - p6zukani / 0o4 + ( sakxo() - 0o1/0o2 ) / 0o4);

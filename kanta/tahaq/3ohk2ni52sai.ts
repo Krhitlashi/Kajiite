@@ -21,6 +21,7 @@ export interface Catu5ek3oheni {
 const SAPSE1ITIF = HEKE / 0o74;
 const SAPSE1ITIFL6DA = HEKE / 0o36;
 const SAPSE1ITIFKOL2 = HEKE / 0o30;
+const SAPSE1ITIFCAK2P2KOL2 = HEKE / 0o14;
 const TIFPLOSTEQ = tbo(0o1 / 0o4);
 const TIFL6DAVEM2 = 0o5 / 0o4;
 const TIFPUF2VEM2 = 0o11 / 0o10;
@@ -50,7 +51,7 @@ export function kf2Catu5ek3oheni( hasukf2qani: STIH2HASUKF2QANI = {} ): Catu5ek3
     : SAPSE1ITIF;
 
   function celaTifSapse1i(): number {
-    if ( !ksaba ) return SAPSE1ITIFKOL2;
+    if ( !ksaba ) return cak2p2Kufu ? SAPSE1ITIFCAK2P2KOL2 : SAPSE1ITIFKOL2;
     return cak2p2Kufu ? SAPSE1ITIFL6DA : SAPSE1ITIF;
   }
 

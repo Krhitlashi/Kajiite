@@ -3,6 +3,7 @@
 import * as THREE from "three";
 import { kf2Veb6qaiKs2bu, veb6qaiCss, hunanu, hunanuWeh2 } from "../haweh2.js";
 import { kf2Sakxo } from "../caq2q.js";
+import { CAK2P2KUFU3OHENI } from "../../../kanta/tahaq/scena/cak2p2.js";
 
 export function k2fSiraq(kumukalasai: CanvasRenderingContext2D, k6h6: Path2D,
   weh2: number, sefini: number, siraqSefini: number): void {
@@ -400,11 +401,21 @@ export function kf2P2t6zoTahaq(sefini: number, l6da: number,
   p2t6zo.width = sefini; p2t6zo.height = l6da;
   const kumukalasai = p2t6zo.getContext("2d")!;
   k2f(kumukalasai);
-  const tahaq = new THREE.CanvasTexture(p2t6zo);
+  let tahaqP2t6zo = p2t6zo;
+  if ( CAK2P2KUFU3OHENI && ( sefini >= 0o1000 || l6da >= 0o1000 ) ) {
+    const maltsiikeSefini = sefini >= 0o1000 ? sefini >> 0o1 : sefini;
+    const maltsiikeL6da = l6da >= 0o1000 ? l6da >> 0o1 : l6da;
+    tahaqP2t6zo = document.createElement("canvas");
+    tahaqP2t6zo.width = maltsiikeSefini;
+    tahaqP2t6zo.height = maltsiikeL6da;
+    tahaqP2t6zo.getContext("2d")!.drawImage(p2t6zo, 0o0, 0o0, maltsiikeSefini, maltsiikeL6da);
+    p2t6zo.width = p2t6zo.height = 0o0;
+  }
+  const tahaq = new THREE.CanvasTexture(tahaqP2t6zo);
   if ( ku1o.sRGB !== false ) tahaq.colorSpace = THREE.SRGBColorSpace;
   tahaq.wrapS = tahaq.wrapT = ku1o.vas2flof ?? THREE.RepeatWrapping;
   tahaq.repeat.set(vek2fe[0o0], vek2fe[0o1]);
-  if ( ku1o.s2haba ) tahaq.anisotropy = ku1o.s2haba;
+  if ( ku1o.s2haba ) tahaq.anisotropy = CAK2P2KUFU3OHENI ? 0o1 : ku1o.s2haba;
   return tahaq;
 }
 

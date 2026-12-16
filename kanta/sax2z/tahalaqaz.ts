@@ -313,11 +313,13 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
     const hakaxteZ = masax2z.supknu === "h2se" ? hakama.target.z : masax2z.raqa.z;
     bal2.tlak2(bal2C2w2qX, bal2C2w2qZ, hakaxteX, hakaxteZ);
 
-    const vaxafa = masax2z.seheni > 0o1/0o100;
-    const hunanuPeriodo = vaxafa ? ( deltaTif > 0o1/0o40 ? 0o4 : 0o2 ) : 0o6;
-    hunanuN2k = ( hunanuN2k + 0o1 ) % hunanuPeriodo;
-    const hunanuVaxafa = tlak2Hunanu(hakaxteX, hakaxteZ);
-    if ( hunanuVaxafa || hunanuN2k === 0o0 ) k2fcakuk.shadowMap.needsUpdate = true;
+    if ( k2fcakuk.shadowMap.enabled ) {
+      const vaxafa = masax2z.seheni > 0o1/0o100;
+      const hunanuPeriodo = vaxafa ? ( deltaTif > 0o1/0o40 ? 0o4 : 0o2 ) : 0o6;
+      hunanuN2k = ( hunanuN2k + 0o1 ) % hunanuPeriodo;
+      const hunanuVaxafa = tlak2Hunanu(hakaxteX, hakaxteZ);
+      if ( hunanuVaxafa || hunanuN2k === 0o0 ) k2fcakuk.shadowMap.needsUpdate = true;
+    }
     lampKanta.panaiTsije(hakaxteX, hakaxteZ);
 
     if ( masax2z.supknu !== "c2h2" ) {

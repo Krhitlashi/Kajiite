@@ -58,7 +58,7 @@ import { vepaqPontanS2qena, s2l2me1asaSakp6scasai, kf2C2kanu1asaS2l2me,
   type C2kanuT2bakobesai } from "../../skek2/qa12ke/hak6h6/c2kanu-s2qena.js";
 import { kf2Haknece, tamc2kTap2L6da } from "../../skek2/qa12ke/hak6h6/hapa12.js";
 import { qakaj2L6daJe } from "../../skek2/qa12ke/hak6h6/veb6kek-havem2.js";
-import { cak2p2CatamaSak } from "../tahaq/scena/cak2p2.js";
+import { CAK2P2KUFU3OHENI } from "../tahaq/scena/cak2p2.js";
 import { knat6keqanuPaga, tikHakaxte, tikHak6h6, tikHaqakaj2,
   tikHatoxemani, s2l2meKekk612sai, nalaK2ma } from "../mut6q-havop2/3ohk2ni52sai.js";
 import { vepaqHxeuxfoHatoxemani } from "../../skek2/hapaq/hx0xfa/hahufwuk2.js";
@@ -526,7 +526,7 @@ export async function vepaqNalaKanta(
 
   await vepaqXa3eTanek(qena, jesi, l6da, ekskluziviK6si, h2K6h6,
     h2Paq, [ ...LOTABS2, ...QUN2NUBS2 ],
-    cak2p2CatamaSak ? 0o11 : 0o13, k6h6Klaro, kekufxesoKlaro);
+    CAK2P2KUFU3OHENI ? 0o7 : 0o13, k6h6Klaro, kekufxesoKlaro);
 
   // ⟪ ᶅſɔ ɽ͑ʃ'ɔ 📃 ⟩
   await jesi();
@@ -735,8 +735,9 @@ export async function vepaqNalaKanta(
 
   const HATOXEMANIRAQA: [ number, number ][] = [];
   const hanpco: S2qena[] = [];
+  const hanpcoPlosteq = CAK2P2KUFU3OHENI ? 0o60 : 0o230;
   let tsaletsa = 0o0;
-  while ( hanpco.length < 0o230 && tsaletsa < 0o2000 && npcHaiix.length > 0o0 ) {
+  while ( hanpco.length < hanpcoPlosteq && tsaletsa < 0o2000 && npcHaiix.length > 0o0 ) {
     tsaletsa++;
     const raqa = npcHaiix[( sakxo() * npcHaiix.length ) | 0o0];
     const sX = raqa.x + ( sakxo() - 0o1/0o2 ) * 0o3;
