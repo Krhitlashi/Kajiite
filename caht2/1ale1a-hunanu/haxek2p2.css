@@ -1,0 +1,13 @@
+/* ≺⧼ ſɭᴜ ſןᴜ ʌ ֭ſɭw }ʃᴜ }ʃw 🏮 ｡ ſɭᴜ ſןɹ 📃 ⧽≻ */
+
+/* ⟪ ſɭᴜ ſןɹ ｡ ʃᴜ j͐ʃɹ ʌ ſɭɜ ſɭ,w 📃 ⟫ */
+#vula > [data-vula-panel] { display: flex; flex-direction: column; align-items: stretch; overflow: visible; padding: 0; border: 0; border-radius: 0; background: none; backdrop-filter: none; box-shadow: none; gap: var(--អារេងមិ); }
+#vula > [data-vula-panel] > thala { flex: 0 1 auto; min-block-size: 0; align-self: center; block-size: auto; inline-size: auto; max-block-size: min(32rem, 40vw); max-inline-size: min(32rem, 70vh); overflow: auto; gap: var(--អារេងមិ); }
+#vula > [data-vula-panel] > * { flex: none; }
+@media (orientation: landscape) {
+  #vula > [data-vula-panel] { position: fixed; inset-block-start: calc(var(--អារេង) * 9 + var(--ព្សារ)); inset-block-end: calc(var(--អារេង) + var(--សុហ្រា)); inset-inline: calc(var(--អារេង) + var(--ព្សារ)) calc(var(--អារេង) + var(--សុហ្រា)); block-size: auto; inline-size: auto; max-block-size: none; max-inline-size: none; }
+}
+@media (orientation: portrait) {
+  #vula > [data-vula-panel] { inset-inline-start: calc(100% + var(--អារេង)); inset-inline-end: auto; inset-block-start: 0; inset-block-end: auto; block-size: auto; max-block-size: calc(100vw - var(--អារេង) * 2); inline-size: calc(100vh - 11rem - var(--អារេង) * 2); max-inline-size: none; }
+  #vula > [data-vula-panel] > thala { flex: 0 1 auto; min-block-size: 0; max-block-size: min(32rem, calc(100vw - var(--អារេង) * 13)); max-inline-size: min(32rem, 60vh); }
+}

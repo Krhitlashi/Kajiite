@@ -1,4 +1,23 @@
-/* ≺⧼ ֭ſɭᴜ ı],ɔ ſɭɹ ſןɹ 📃 ⧽≻ */
+/* ≺⧼ ſɭᴜ ſןɹ ｡ j͑ʃᴜ ʌ ſɭᴜ ſןᴜ 📃 ⧽≻ */
+
+/* ⟪ ſɭɹʞ ᶅſɔ 📃 ⟫ */
+body { display: block; overflow: hidden; overscroll-behavior: none; user-select: none; }
+body > canvas { display: block; position: fixed; inset: 0; inline-size: 100%; block-size: 100%; border: 0; border-radius: 0; }
+
+/* ⟪ ſɭᴜ ſןɹ ｡ j͑ʃᴜ 📃 ⟫ */
+#vula { position: fixed; z-index: 3; overflow: visible; padding: 0; border: 0; background: none; backdrop-filter: none; gap: var(--អារេងមិ); align-items: stretch; pointer-events: none; }
+#vula > * { flex: none; }
+#vula > button[data-vula-tabo] { flex: 1 1 0; justify-content: center; align-items: center; pointer-events: auto; }
+#vula > [data-vula-panel] { position: absolute; overflow: auto; pointer-events: none; }
+#vula > [data-vula-panel] > * { pointer-events: auto; }
+@media (orientation: landscape) {
+  #vula { inset-block-start: calc(var(--អារេង) + var(--ច្តាមា)); inset-block-end: auto; inset-inline: calc(var(--អារេង) + var(--ព្សារ)) calc(var(--អារេង) + var(--សុហ្រា)); block-size: auto; inline-size: auto; flex-direction: row; align-items: center; }
+  #vula > [data-vula-panel] { inset-block-start: calc(100% + var(--អារេង)); inset-block-end: auto; inset-inline-end: 0; inset-inline-start: auto; block-size: auto; max-block-size: min(32rem, 40vw); inline-size: auto; max-inline-size: min(32rem, 70vh); }
+}
+@media (orientation: portrait) {
+  #vula { inset-inline-start: calc(var(--អារេង) + var(--ព្សារ)); inset-inline-end: auto; inset-block: calc(var(--អារេង) + var(--ច្តាមា)) calc(var(--អារេង) + var(--ព្តាមា)); block-size: auto; inline-size: auto; flex-direction: column; align-items: stretch; }
+  #vula > [data-vula-panel] { inset-inline-start: calc(100% + var(--អារេង)); inset-inline-end: auto; inset-block-start: 0; inset-block-end: auto; block-size: auto; max-block-size: min(32rem, calc(100vw - var(--អារេង) * 5)); inline-size: auto; max-inline-size: min(32rem, 60vh); }
+}
 
 body > canvas[data-ilo] { inline-size: min(100%, 72vh); aspect-ratio: 16 / 9; align-self: center; border-radius: var(--អិត្ភេ); border: var(--សាកព៏); clip-path: inset(0 round var(--អិត្ភេ)); }
 body > canvas[data-ilo="sukf2qi"] { cursor: default; }

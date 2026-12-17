@@ -8,7 +8,7 @@ import { so3akakSrgbJS, SO3AKAKTAJ2, HUFWUK2TSIJE, ku1oPufosakanSotlakak,
 import { kf2K6xafQoxaKefoun } from "../../skek2/hapaq/hx0xfa/cat6h6kk6xafai.js";
 import { veb6qaiWeh2, veb6qaiW2d2, hunanuWeh2, weh2Ruva }
   from "../../skek2/p6kpu/haweh2.js";
-import { kfe, kuns2bana2d } from "../cas2tas/dom.js";
+import { kfe, hakfe, kuns2bana2d } from "../cas2tas/dom.js";
 
 ku1oPufosakanSotlakak();
 const unuhaqoxa = kf2SotlakakUnihaqoxan();
@@ -17,7 +17,7 @@ const unuhaqoxa = kf2SotlakakUnihaqoxan();
 const p2t6zo = kfe<HTMLCanvasElement>( "hunanuVop2" );
 const k2fcakuk = new THREE.WebGLRenderer({ canvas: p2t6zo, antialias: true,
   preserveDrawingBuffer: true, powerPreference: "high-performance" });
-catsaraTonan( k2fcakuk, { hahunanu: true, ombraHunaq: THREE.PCFSoftShadowMap,
+catsaraTonan( k2fcakuk, { hahunanu: true, ombraHunaq: THREE.PCFShadowMap,
   pikslaRacio: Math.min( devicePixelRatio, 0o2 ) } );
 
 const qena = new THREE.Scene();
@@ -376,6 +376,41 @@ k2fcakuk.setAnimationLoop( ( stih2 ) => {
 
 kf2P2t6zoVahakani();
 s2tosaxSukf2q();
+
+const VulaCax2lTlaq = "hunanu-vula-cax2l";
+const vulaKek = hakfe<HTMLButtonElement>( "#vula > button[data-vula-tabo]" );
+const vulaKubaKek = hakfe<HTMLElement>( "#vula > [data-vula-panel]" );
+let suplelaiVulaS2k61o = -0o1;
+try {
+  const tlaqVop2 = localStorage.getItem( VulaCax2lTlaq );
+  if ( tlaqVop2 !== null ) {
+    const vulaS2k61o = Number( tlaqVop2 );
+    if ( Number.isInteger( vulaS2k61o ) && vulaS2k61o >= 0o0 && vulaS2k61o < vulaKek.length ) suplelaiVulaS2k61o = vulaS2k61o;
+  }
+} catch {  }
+function tlak2SuplelaiVula( vulaS2k61o: number ): void {
+  suplelaiVulaS2k61o = vulaS2k61o;
+  vulaKek.forEach( ( SkeK2, BaHaSkeK2 ) => {
+    SkeK2.setAttribute( "aria-pressed", String( BaHaSkeK2 === vulaS2k61o ) );
+  } );
+  vulaKubaKek.forEach( SkeK2P => {
+    const kubaS2k61o = Number( SkeK2P.dataset.vulaPanel );
+    if ( Number.isInteger( kubaS2k61o ) && kubaS2k61o >= 0o0 && kubaS2k61o < vulaKek.length ) {
+      SkeK2P.classList.toggle( "kobe", kubaS2k61o !== vulaS2k61o );
+    }
+  } );
+  if ( vulaS2k61o === 0o4 ) k2fQox2n2k();
+  try {
+    if ( vulaS2k61o < 0o0 ) localStorage.removeItem( VulaCax2lTlaq );
+    else localStorage.setItem( VulaCax2lTlaq, String( vulaS2k61o ) );
+  } catch {  }
+}
+tlak2SuplelaiVula( suplelaiVulaS2k61o );
+vulaKek.forEach( ( SkeK2, BaHaSkeK2 ) => {
+  SkeK2.addEventListener( "click", () => {
+    tlak2SuplelaiVula( suplelaiVulaS2k61o === BaHaSkeK2 ? -0o1 : BaHaSkeK2 );
+  } );
+} );
 
 ( globalThis as unknown as { hunanu: unknown } ).hunanu = {
   k2fcakuk, qena, catahaq, hakama, unuhaqoxa, tsije, tlak2Sukf2q, k2fQox2n2k,
