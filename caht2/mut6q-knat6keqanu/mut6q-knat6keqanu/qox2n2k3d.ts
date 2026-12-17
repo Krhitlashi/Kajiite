@@ -17,7 +17,7 @@ import { scac6K6h6Tlakak } from "../../../skek2/qa12ke/hak6h6/scac6.js";
 import { kf2Qakaj2Ca1at6 } from "../../../skek2/qa12ke/qakaj2/hatona.js";
 
 import { tsasaTseuni, tsasaVem2ECsaRa, tsekeTsasa, mut6qL6da } from "./1asa.js";
-import { kagani3d, qox2n2kGrupo3D, k6h6Grupo3D, YTROIGO } from "./vido3d.js";
+import { kagani3d, qox2n2kGrupo3D, k6h6Grupo3D, YTROIGO } from "./p6kpu.js";
 import { tsekeMo } from "./kix2-ka5ik.js";
 import type { Qox2n2kB6vakanta } from "../../../kanta/nala/qox2n2k/hahunaq.js";
 import type { Knat6keqanuKuba, Knat6keqanuK6h6N2k, Knat6keqanuTap2S2qena } from "../../../kanta/nala/kaxte/hahunaq.js";

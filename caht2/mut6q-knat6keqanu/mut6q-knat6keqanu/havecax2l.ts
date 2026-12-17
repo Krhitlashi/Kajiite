@@ -2,7 +2,7 @@
 
 export const JeL6 = 0o1400;
 export const JeP2s = 0o600;
-export const CalK2 = 0o1400;
+export const CalK2 = 0o1000;
 
 export interface KradKaCsa {
   BaHaSkeK2X0: number;

@@ -2,7 +2,7 @@
 
 import { JeP2s } from "./havecax2l.js";
 import { tsasaTseuni, tsekeTsasa } from "./1asa.js";
-import { tona3d } from "./vido3d.js";
+import { tona3d } from "./p6kpu.js";
 import { vepaqTom6Qox2n2kCsaRa3D, vepaqTom6K6h6CsaRa3D } from "./qox2n2k3d.js";
 import { kf2Qox2n2kB6vakanta } from "../../../kanta/nala/qox2n2k/b6vakanta.js";
 import { validiQox2n2k } from "../../../kanta/nala/qox2n2k/senaq-1ale1a.js";

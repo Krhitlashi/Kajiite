@@ -11,7 +11,7 @@ import { kf2Ca1araCsaRa, catsaraSukf2qitanCa1araCsaRa, tlak2Ca1araCatsara,
   vepaqTom6Ca1ara, ca1ara } from "./hazace.js";
 import { catsaraKaxteCsaRa, catsaraSukf2qitanKaxteCsaRa, catsaraK6h6CsaRa, catsaraQakaj2CsaRa, sukf2qiKaxteCsaRa,
   tlak2K6h6HakamaCsaRa, kx2Hateru, hakaxte, hak6h6, haqakaj2, sukf2qitaKaxte } from "./haqox2n2k.js";
-import { tlak2N2k3D } from "./vido3d.js";
+import { tlak2N2k3D } from "./p6kpu.js";
 import { kfe } from "../../cas2tas/dom.js";
 import { knak2fecajasai, KNAK2FECAJASAI } from "../../../kanta/k2fe/s2cax2l.js";
 import type { Bal2Qoxa } from "../../../skek2/p6kpu/mapqoxa.js";
