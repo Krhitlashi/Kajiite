@@ -16071,8 +16071,8 @@ function veb6qaiHsl(h, s, l) {
 }
 // skek2/p6kpu/mut6q-haweh2.ts
 const T6LIMAHAWEH2 = {
-	fe1afA: new Color(16424),
-	fe1afB: new Color(4223064),
+	fe1afSaxe: new Color(16424),
+	fe1afTlakak: new Color(4223064),
 	nex2caFe1af: new Color(3178600),
 	t6keq: new Color(6842464),
 	t6keqHunanu: new Color(hunanuWeh2(6842464, 3)),

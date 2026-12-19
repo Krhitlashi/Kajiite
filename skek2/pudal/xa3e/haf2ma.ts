@@ -8,7 +8,7 @@ import { kf2LikenanBumpanCac2sex } from "../../p6kpu/cac2sex/f2ma-tok.js";
 import { kf2Bufehazace, vakox2qDuKefoHakek, vakox2qB6Vecax2l } from "../../p6kpu/hakox2q.js";
 import { kf2Xa3eSakxo } from "./sakxo-xa3e.js";
 import { N2kKp6taf, n2kKfekoc2kai, sefiniP2somani, type Cel2Raqa } from "./raqa.js";
-import { glataTona as s2qenaTona } from "../../../kanta/k2fe/fkabe.js";
+import { baz2Tona as s2qenaTona } from "../../../kanta/k2fe/fkabe.js";
 
 export function vepaqF2maSoqQoxa(): THREE.BufferGeometry {
   const has2nasce = 0o40, c2q = 0o4;

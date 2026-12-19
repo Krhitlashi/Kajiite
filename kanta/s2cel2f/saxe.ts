@@ -10,11 +10,16 @@ import {
 
 import "./lafe.js";
 import { kf2S2k61o, pukxeiCa1araVula } from "./vula.js";
-import { bole } from "./bole.js";
+import type { Bole } from "./bole.js";
 import { laqaziSargxaTlohk2nik2p2 } from "../tahaq/scena/3ohk2nik2p2.js";
 
+let boleK2fe: Promise<Bole> | null = null;
+function vefalBole(): Promise<Bole> {
+  return boleK2fe ??= import("./bole.js").then(boleVop2 => boleVop2.bole());
+}
+
 // ⟪ ſɭʞɔ }ʃꞇ 📃 ⟫
-const vulaSaxe = document.getElementById("saxeo")!;
+const vulaSaxe = document.getElementById("saxe")!;
 const ca12naAranis = document.getElementById("butAranis")!;
 const ca12naNala = document.getElementById("butNala")!;
 const ksakaEnigo = document.getElementById("sxonoEnigo") as HTMLInputElement;
@@ -99,7 +104,7 @@ mondCa1ara.addEventListener("click", ( e ) => {
   const id = ca12na.dataset.id || "";
   const ksakaJaqaz = ca12na.dataset.ksakaJaqaz || "";
   if ( ksakaJaqaz === "eni" ) {
-    const nala = vefalHanala().find(m => m.id === id);
+    const nala = vefalHanala().find(nalaKek => nalaKek.id === id);
     if ( nala ) bokNala(nala);
   } else if ( ksakaJaqaz === "h2li" ) {
     h2liNala(id);
@@ -114,9 +119,11 @@ mondCa1ara.addEventListener("click", ( e ) => {
 window.addEventListener("gaweVasaka", k2fCa1ara);
 
 const agordVula = kf2S2k61o("ku1oVula", () => {
-  bole().k2fCa12na();
   ( ca12naGawe as HTMLButtonElement | null )?.focus();
+  void vefalBole().then(bole => {
+    bole.bokKfeni(document.getElementById("ku1oVula")!);
+    bole.k2fCa12na();
+  });
 });
-bole().bokKfeni(document.getElementById("ku1oVula")!);
 
 ca12naHaku1o.addEventListener("click", () => agordVula.h6w6i());

@@ -151,10 +151,10 @@ export function tahalaqazKrasesxagxa(krasesxagxa: Krasesxagxo,
   vaxafa: boolean
 ): void {
   if ( !vaxafa ) {
-    if ( krasesxagxa.group.userData.kozunuY === undefined ) {
-      krasesxagxa.group.userData.kozunuY = krasesxagxa.group.position.y;
+    if ( krasesxagxa.group.userData.kozunuHal6da === undefined ) {
+      krasesxagxa.group.userData.kozunuHal6da = krasesxagxa.group.position.y;
     }
-    krasesxagxa.group.position.y = ( krasesxagxa.group.userData.kozunuY as number ) + Math.sin(stih2 * 0o23/0o100) * 0o1/0o20;
+    krasesxagxa.group.position.y = ( krasesxagxa.group.userData.kozunuHal6da as number ) + Math.sin(stih2 * 0o23/0o100) * 0o1/0o20;
   }
   krasesxagxa.group.rotation.y += 0o0/0o10;
   krasesxagxa.group.rotation.z = Math.sin(stih2 * 0o2/0o10) * 0o1/0o40;

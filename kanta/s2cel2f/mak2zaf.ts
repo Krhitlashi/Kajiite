@@ -9,14 +9,14 @@ import type { S2k61o } from "./vula.js";
 
 export function kf2Ksakap2sa( ksaka: string ): HTMLParagraphElement {
   const hate2 = document.createElement("p");
-  hate2.className = "ksakap2sa aih";
+  hate2.className = "ksakap2sa";
   hate2.textContent = skakef(ksaka);
   return hate2;
 }
 
 export function kf2PanelThala(enhavo: HTMLElement[], klako?: () => void, sukf2qita?: boolean): HTMLElement {
   const card = document.createElement("ciihii");
-  card.className = "vestaKardo aih";
+  card.className = "vestaKardo";
   card.append(...enhavo);
   if ( sukf2qita !== undefined ) {
     card.classList.toggle("sukf2qita", sukf2qita);
@@ -28,10 +28,10 @@ export function kf2PanelThala(enhavo: HTMLElement[], klako?: () => void, sukf2qi
 }
 
 export function kf2KsakaSak(ksakaNom: string): HTMLParagraphElement {
-  const ksakaP = document.createElement("p");
-  ksakaP.className = "vn";
-  ksakaP.textContent = ksakaNom;
-  return ksakaP;
+  const ksakaSak = document.createElement("p");
+  ksakaSak.className = "vn";
+  ksakaSak.textContent = ksakaNom;
+  return ksakaSak;
 }
 
 function kf2S2tas(weh2: string, ksaka: string): HTMLSpanElement {
@@ -55,19 +55,19 @@ export function m7xCatlaq(ksaka: string): string {
 }
 
 export function catsaraCax2l( kfeni: HTMLElement, cax2l: string ): void {
-  kfeni.querySelectorAll("button[data-cax2l]").forEach(b => {
-    b.setAttribute("aria-pressed", String(( b as HTMLElement ).dataset.cax2l === cax2l));
+  kfeni.querySelectorAll("button[data-cax2l]").forEach(vet6lima => {
+    vet6lima.setAttribute("aria-pressed", String(( vet6lima as HTMLElement ).dataset.cax2l === cax2l));
   });
-  kfeni.querySelectorAll("[data-qaroxema]").forEach(s => {
-    const qaroxema = s as HTMLElement;
+  kfeni.querySelectorAll("[data-qaroxema]").forEach(qaroxemaSak => {
+    const qaroxema = qaroxemaSak as HTMLElement;
     qaroxema.style.display = qaroxema.dataset.qaroxema === cax2l ? "" : "none";
   });
 }
 
 export function ligiHavula( kfeni: HTMLElement, saxeaCax2l: string ): void {
-  kfeni.querySelectorAll("button[data-cax2l]").forEach(b => {
-    const cax2l = ( b as HTMLElement ).dataset.cax2l || saxeaCax2l;
-    b.addEventListener("click", () => catsaraCax2l(kfeni, cax2l));
+  kfeni.querySelectorAll("button[data-cax2l]").forEach(vet6lima => {
+    const cax2l = ( vet6lima as HTMLElement ).dataset.cax2l || saxeaCax2l;
+    vet6lima.addEventListener("click", () => catsaraCax2l(kfeni, cax2l));
   });
   catsaraCax2l(kfeni, saxeaCax2l);
 }
@@ -76,26 +76,26 @@ export interface SpeciaVop2 {
   key: string;
   flavorKey: string;
   hate2: "paga" | "xa3e";
-  col: string;
+  weh2: string;
 }
 const HAPUDAL: SpeciaVop2[] = [
-  { key: "pudalLiixkupukai", flavorKey: "pudalPriskriboLiixkupukai", hate2: "paga", col: "#e8d8e080" },
-  { key: "pudalLiixcaxlefai", flavorKey: "pudalPriskriboLiixcaxlefai", hate2: "paga", col: "#d8e8f080" },
-  { key: "pudalPleŭrobrakia", flavorKey: "pudalPriskriboPleŭrobrakia", hate2: "paga", col: "#d8f0e880" },
-  { key: "pudalTq2wa", flavorKey: "pudalPriskriboTq2wa", hate2: "paga", col: "#d0e8e880" },
-  { key: "pudalTolxu", flavorKey: "pudalPriskriboTolxu", hate2: "paga", col: "#c8b09080" },
-  { key: "pudalNeĝotemek", flavorKey: "pudalPriskriboNeĝotemek", hate2: "paga", col: "#f0f4f680" },
-  { key: "pudalBetulo", flavorKey: "pudalPriskriboBetulo", hate2: "xa3e", col: "#a0b88880" },
-  { key: "pudalLariko", flavorKey: "pudalPriskriboLariko", hate2: "xa3e", col: "#c8b85880" },
-  { key: "pudalTlexlefhxakai", flavorKey: "pudalPriskriboTlexlefhxakai", hate2: "xa3e", col: "#a868c880" },
-  { key: "pudalTlexlefp2sai", flavorKey: "pudalPriskriboTlexlefp2sai", hate2: "xa3e", col: "#c8b8e880" },
-  { key: "pudalXabe", flavorKey: "pudalPriskriboXabe", hate2: "xa3e", col: "#78a86880" },
-  { key: "pudalAsfaXabe", flavorKey: "pudalPriskriboAsfaXabe", hate2: "xa3e", col: "#9858b880" },
-  { key: "pudalF2ma", flavorKey: "pudalPriskriboF2ma", hate2: "xa3e", col: "#b8b08880" },
-  { key: "pudalFe1af", flavorKey: "pudalPriskriboFe1af", hate2: "xa3e", col: "#88a85880" },
-  { key: "pudalC6x", flavorKey: "pudalPriskriboC6x", hate2: "xa3e", col: "#68884880" },
-  { key: "pudalCetkuo", flavorKey: "pudalPriskriboCetkuo", hate2: "xa3e", col: "#78986880" },
-  { key: "pudalCakeo", flavorKey: "pudalPriskriboCakeo", hate2: "xa3e", col: "#68885880" },
+  { key: "pudalLiixkupukai", flavorKey: "pudalPriskriboLiixkupukai", hate2: "paga", weh2: "#e8d8e080" },
+  { key: "pudalLiixcaxlefai", flavorKey: "pudalPriskriboLiixcaxlefai", hate2: "paga", weh2: "#d8e8f080" },
+  { key: "pudalPleŭrobrakia", flavorKey: "pudalPriskriboPleŭrobrakia", hate2: "paga", weh2: "#d8f0e880" },
+  { key: "pudalTq2wa", flavorKey: "pudalPriskriboTq2wa", hate2: "paga", weh2: "#d0e8e880" },
+  { key: "pudalTolxu", flavorKey: "pudalPriskriboTolxu", hate2: "paga", weh2: "#c8b09080" },
+  { key: "pudalNeĝotemek", flavorKey: "pudalPriskriboNeĝotemek", hate2: "paga", weh2: "#f0f4f680" },
+  { key: "pudalBetulo", flavorKey: "pudalPriskriboBetulo", hate2: "xa3e", weh2: "#a0b88880" },
+  { key: "pudalLariko", flavorKey: "pudalPriskriboLariko", hate2: "xa3e", weh2: "#c8b85880" },
+  { key: "pudalTlexlefhxakai", flavorKey: "pudalPriskriboTlexlefhxakai", hate2: "xa3e", weh2: "#a868c880" },
+  { key: "pudalTlexlefp2sai", flavorKey: "pudalPriskriboTlexlefp2sai", hate2: "xa3e", weh2: "#c8b8e880" },
+  { key: "pudalXabe", flavorKey: "pudalPriskriboXabe", hate2: "xa3e", weh2: "#78a86880" },
+  { key: "pudalAsfaXabe", flavorKey: "pudalPriskriboAsfaXabe", hate2: "xa3e", weh2: "#9858b880" },
+  { key: "pudalF2ma", flavorKey: "pudalPriskriboF2ma", hate2: "xa3e", weh2: "#b8b08880" },
+  { key: "pudalFe1af", flavorKey: "pudalPriskriboFe1af", hate2: "xa3e", weh2: "#88a85880" },
+  { key: "pudalC6x", flavorKey: "pudalPriskriboC6x", hate2: "xa3e", weh2: "#68884880" },
+  { key: "pudalCetkuo", flavorKey: "pudalPriskriboCetkuo", hate2: "xa3e", weh2: "#78986880" },
+  { key: "pudalCakeo", flavorKey: "pudalPriskriboCakeo", hate2: "xa3e", weh2: "#68885880" },
 ];
 
 export function kf2Paqſsara(
@@ -117,8 +117,8 @@ export function kf2M7xſsara(
   m7xſsara: HTMLElement, laqaziThala?: ( nomCatlaq: string ) => void,
 ): void {
   m7xſsara.innerHTML = "";
-  for ( const f of [ ...FOKS, ...TLAS ] ) {
-    const nomCatlaq = m7xCatlaq(f.key);
+  for ( const spec of [ ...FOKS, ...TLAS ] ) {
+    const nomCatlaq = m7xCatlaq(spec.key);
     const card = kf2PanelThala([
       kf2KsakaSak(skakef(nomCatlaq)),
       kf2Lac2Sak(nomCatlaq + "Gusto"),
@@ -133,7 +133,7 @@ export function kf2Pudalſsara(
   pudalſsara.innerHTML = "";
   for ( const spec of HAPUDAL ) {
     const card = kf2PanelThala([
-      kf2S2tas(spec.col, skakef(spec.hate2 === "paga" ? "hatePaga" : "hatePlanto")),
+      kf2S2tas(spec.weh2, skakef(spec.hate2 === "paga" ? "hatePaga" : "hatePlanto")),
       kf2KsakaSak(skakef(spec.key)),
       kf2Lac2Sak(spec.flavorKey),
     ], laqaziThala ? () => laqaziThala(spec) : undefined);
@@ -170,8 +170,8 @@ export interface VulaZegeniHasukf2qani {
   vepaqPudal: VepaqSpec[];
   vefalSupknu: () => "h2se" | "kata" | "c2h2";
   tlak2Supknu: () => void;
-  hakama: { enabled: boolean; target: { set( x: number, y: number, z: number ): void }; update(): void };
-  catahaq: { position: { set( x: number, y: number, z: number ): void } };
+  hakama: { enabled: boolean; target: { set( pukazSefini: number, pukazHal6da: number, pukazL6da: number ): void }; update(): void };
+  catahaq: { position: { set( pukazSefini: number, pukazHal6da: number, pukazL6da: number ): void } };
   tlak2Qox2n2k: () => void;
   ve3aqFal1iq: ( spec: VepaqSpec | null ) => void;
   ku3aPaq: ( spec: VepaqSpec ) => void;
@@ -248,7 +248,7 @@ export function kf2VulaZegeni( hasukf2qani: VulaZegeniHasukf2qani ): VulaZegeni 
     laqaziNeEnireblanThala(
       skakef(spec.key),
       skakef(spec.hate2 === "paga" ? "hatePaga" : "hatePlanto"),
-      spec.col,
+      spec.weh2,
       spec.flavorKey
   );
   }
@@ -259,9 +259,9 @@ export function kf2VulaZegeni( hasukf2qani: VulaZegeniHasukf2qani ): VulaZegeni 
     if ( supknu === "c2h2" ) return;
     if ( supknu === "kata" ) tlak2Supknu();
     hakama.enabled = true;
-    const h0 = spec.h0 || 0o0;
-    hakama.target.set(spec.x, h0 + 0o14, spec.z);
-    catahaq.position.set(spec.x, h0 + 0o20, spec.z + 0o14);
+    const specHal6da = spec.h0 || 0o0;
+    hakama.target.set(spec.x, specHal6da + 0o14, spec.z);
+    catahaq.position.set(spec.x, specHal6da + 0o20, spec.z + 0o14);
     hakama.update();
     laqaziThala(spec, bt);
     tlak2Qox2n2k();

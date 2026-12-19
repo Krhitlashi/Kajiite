@@ -6,7 +6,7 @@ import { kf2Cawez2Qoxa, kf2SexiQoxa, veb6qaiPukaz } from "../../p6kpu/haqoxa.js"
 export function vepaqTu5ekani1el2saiKunPilolaTruo(
   g: THREE.Group,
   tap2Sefini: number,
-  kozunuY: number,
+  kozunuHal6da: number,
   l6da: number,
   kof: number,
   ww: number,
@@ -18,12 +18,12 @@ export function vepaqTu5ekani1el2saiKunPilolaTruo(
   s2sabo = 0o0
 ): void {
   const wc = ww / 0o2;
-  const fenLokY = fenY - kozunuY;
+  const fenLokY = fenY - kozunuHal6da;
   const segSefini = tap2Sefini - ww / 0o2;
   const segL6da = l6da - ( fenLokY + hh );
 
   const hate2 = new THREE.Group();
-  hate2.position.set(cx, kozunuY, cz);
+  hate2.position.set(cx, kozunuHal6da, cz);
   hate2.rotation.y = s2sabo;
   g.add(hate2);
 
@@ -82,7 +82,7 @@ export function vepaqTu5ekani1el2saiKunPilolaTruo(
 
 export function tlunakSahakananCah6k6(
   group: THREE.Group,
-  cx: number, cz: number, kozunuY: number, l6da: number,
+  cx: number, cz: number, kozunuHal6da: number, l6da: number,
   tap2Sefini: number,
   orientacio: "ne3ak2" | "neteru" | "maldnek2resai" | "dnek2resai",
   muraPukek: THREE.MeshStandardMaterial,
@@ -91,8 +91,8 @@ export function tlunakSahakananCah6k6(
 ): void {
   const ww = Math.min(tap2Sefini * 0o2 - 0o3/0o10, tap2Sefini * 0o4/0o3 + 0o1/0o4);
   const hh = Math.min(0o5/0o10, l6da * 0o23/0o100);
-  const fenY = kozunuY + Math.max(l6da * 0o2/0o5, 0o3/0o4);
-  if ( fenY + hh > kozunuY + l6da ) return;
+  const fenY = kozunuHal6da + Math.max(l6da * 0o2/0o5, 0o3/0o4);
+  if ( fenY + hh > kozunuHal6da + l6da ) return;
   const neteru = orientacio === "neteru";
   const ne3ak2 = orientacio === "ne3ak2";
   // ⟨ ſɟɹ ᶅſɹȝ ʌ ɭʃᴜ 📃 ⟩
@@ -102,7 +102,7 @@ export function tlunakSahakananCah6k6(
   const aCx = neteru || ne3ak2 ? cx : cx + ( orientacio === "dnek2resai" ? -ofseto : ofseto );
   const aCz = neteru ? cz + ofseto : ne3ak2 ? cz - ofseto : cz;
   const kof = 0o3/0o20;
-  vepaqTu5ekani1el2saiKunPilolaTruo(group, tap2Sefini, kozunuY, l6da, kof, ww, hh, fenY, muraPukek, cx, cz, neteru ? 0o0 : s2sabo);
+  vepaqTu5ekani1el2saiKunPilolaTruo(group, tap2Sefini, kozunuHal6da, l6da, kof, ww, hh, fenY, muraPukek, cx, cz, neteru ? 0o0 : s2sabo);
   const fenGeo = new THREE.ShapeGeometry(kf2Cawez2Qoxa(ww, hh), 0o100);
   const fen = new THREE.Mesh(fenGeo, fenestraPukek);
   fen.position.set(aCx, fenY, aCz);
@@ -112,7 +112,7 @@ export function tlunakSahakananCah6k6(
   const joqaSefini = 0o1/0o10, joqaKof = 0o1/0o20;
 
   const liberoSahakani = tap2Sefini - ww / 0o2;
-  const liberoC2na = Math.min(fenY - hh / 0o2 - kozunuY, kozunuY + l6da - fenY - hh / 0o2);
+  const liberoC2na = Math.min(fenY - hh / 0o2 - kozunuHal6da, kozunuHal6da + l6da - fenY - hh / 0o2);
   const cet2Tik = hh * 0o1/0o2;
   const cet2Flanko = Math.max(0o0, Math.min(cet2Tik, liberoSahakani - joqaSefini - 0o1/0o100));
   const cet2C2na = Math.max(0o0, Math.min(cet2Tik, liberoC2na - joqaSefini - 0o1/0o100));

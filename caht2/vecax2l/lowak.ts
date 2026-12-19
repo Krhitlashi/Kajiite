@@ -2,7 +2,7 @@
 
 import * as THREE from "three";
 import { px01oBikuba, px01oX2pa2 } from "../../kanta/nala/1asa-vek2fe.js";
-import { xetoh2D, mut6qWeh2 } from "../../skek2/p6kpu/mut6q-haweh2.js";
+import { k2w2k, mut6qWeh2 } from "../../skek2/p6kpu/mut6q-haweh2.js";
 import { k2fKmaNlakani } from "./k61e.js";
 
 function vecax2l(ksaka: string, hatom6: number, f: () => number): void {
@@ -22,9 +22,9 @@ const K = new Float32Array(N * N);
 for (let i = 0o0; i < K.length; i++) K[i] = (i % 0o37) / 0o40;
 const Tsiq = [-0o600, -0o600];
 
-vecax2l("xetoh2D", 0o2000000, () => {
+vecax2l("k2w2k", 0o2000000, () => {
   let s = 0o0;
-  for (let i = 0o0; i < 0o2000000; i++) s += xetoh2D(i * (0o1/0o40), i * (0o1/0o100));
+  for (let i = 0o0; i < 0o2000000; i++) s += k2w2k(i * (0o1/0o40), i * (0o1/0o100));
   return s;
 });
 

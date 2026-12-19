@@ -20,13 +20,13 @@ export interface Catu5ek3oheni {
 
 const SAPSE1ITIF = HEKE / 0o74;
 const SAPSE1ITIFL6DA = HEKE / 0o36;
-const SAPSE1ITIFKOL2 = HEKE / 0o30;
-const SAPSE1ITIFCAK2P2KOL2 = HEKE / 0o14;
+const SAPSE1ITIFKOL2 = HEKE / 0o6;
+const SAPSE1ITIFCAK2P2KOL2 = HEKE / 0o4;
 const TIFPLOSTEQ = tbo(0o1 / 0o4);
 const TIFL6DAVEM2 = 0o5 / 0o4;
 const TIFPUF2VEM2 = 0o11 / 0o10;
 const K2FETIFN2K = 0o10;
-const TIFL6DAN2K = 0o10;
+const TIFL6DAN2K = 0o4;
 const TIFPUF2N2K = 0o1000;
 const P6ZUKPAL6 = 0o1 / 0o10;
 const P6ZUKPUF2 = 0o1 / 0o2;

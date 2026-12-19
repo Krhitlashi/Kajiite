@@ -21662,7 +21662,7 @@ function bokEnirejajnQoxaKefoujn() {
 	return enirejajKashmemoro;
 }
 function kf2Hakula(b6k61oL6da) {
-	const kozunuX = BLOKALARGHO / 2;
+	const kozunuSefini = BLOKALARGHO / 2;
 	const teruX = TW / 2;
 	const nagetaKof = 1 / 16;
 	const zMebl = .0390625;
@@ -21673,9 +21673,9 @@ function kf2Hakula(b6k61oL6da) {
 	const lokaCelZ = -sin * SANKTEJABAZPA12L6DA + kos * celZ;
 	const hakula = [];
 	for (const sX of [-1, 1]) {
-		const maltik = new Vector3(sX * kozunuX, 0, zMebl);
+		const maltik = new Vector3(sX * kozunuSefini, 0, zMebl);
 		const teru = new Vector3(sX * teruX, EH, zMebl);
-		const p6sca = new Vector3(sX * kozunuX, celY, lokaCelZ);
+		const p6sca = new Vector3(sX * kozunuSefini, celY, lokaCelZ);
 		const unuo = teru.clone().sub(maltik).normalize();
 		const p6kpu = new Vector3().crossVectors(unuo, new Vector3(0, 0, 1)).normalize();
 		const n2k = [];
@@ -21922,46 +21922,46 @@ function k2fSiraqTahaq(kumukalasai, weh2Ks2bu, ruva, tapuVek2fe = 4, cepuVek2fe 
 	if (!vop2) {
 		const sukf2qi = kf2Sakxo(ruva);
 		const sost2N2k = Array.from({ length: tapuVek2fe * cepuVek2fe }, (_skek2, vecax2lani) => ({
-			n2kx: vecax2lani % tapuVek2fe + 1 / 2 + (sukf2qi() - 1 / 2) * 3 / 4,
-			n2ky: Math.floor(vecax2lani / tapuVek2fe) + 1 / 2 + (sukf2qi() - 1 / 2) * 3 / 4
+			n2kSefini: vecax2lani % tapuVek2fe + 1 / 2 + (sukf2qi() - 1 / 2) * 3 / 4,
+			n2kL6da: Math.floor(vecax2lani / tapuVek2fe) + 1 / 2 + (sukf2qi() - 1 / 2) * 3 / 4
 		}));
 		const n2kRuvaVop2 = new Uint16Array(sefini * l6da);
 		const hah6kuni = new Float32Array(sefini * l6da);
 		const tafkaqL2ha = Math.PI * 2;
-		for (let n2ky = 0; n2ky < l6da; n2ky++) for (let n2kx = 0; n2kx < sefini; n2kx++) {
-			const tapuVem2 = n2kx / sefini * tapuVek2fe + Math.sin(n2ky / l6da * tafkaqL2ha) * 3 / 4 + Math.sin((n2kx / sefini + n2ky / l6da) * tafkaqL2ha) * 1 / 4;
-			const cepuVem2 = n2ky / l6da * cepuVek2fe + Math.sin(n2kx / sefini * tafkaqL2ha) * 3 / 4 - Math.cos((n2kx / sefini - n2ky / l6da) * tafkaqL2ha) * 1 / 4;
+		for (let n2kL6da = 0; n2kL6da < l6da; n2kL6da++) for (let n2kSefini = 0; n2kSefini < sefini; n2kSefini++) {
+			const tapuVem2 = n2kSefini / sefini * tapuVek2fe + Math.sin(n2kL6da / l6da * tafkaqL2ha) * 3 / 4 + Math.sin((n2kSefini / sefini + n2kL6da / l6da) * tafkaqL2ha) * 1 / 4;
+			const cepuVem2 = n2kL6da / l6da * cepuVek2fe + Math.sin(n2kSefini / sefini * tafkaqL2ha) * 3 / 4 - Math.cos((n2kSefini / sefini - n2kL6da / l6da) * tafkaqL2ha) * 1 / 4;
 			let m2m2Hah6kuni = Infinity;
 			for (let cepuKanto = -1; cepuKanto <= 1; cepuKanto++) for (let tapuKanto = -1; tapuKanto <= 1; tapuKanto++) {
 				const tapuSost2 = Math.floor(tapuVem2) + tapuKanto, cepuSost2 = Math.floor(cepuVem2) + cepuKanto;
 				const vecax2lani = (cepuSost2 % cepuVek2fe + cepuVek2fe) % cepuVek2fe * tapuVek2fe + (tapuSost2 % tapuVek2fe + tapuVek2fe) % tapuVek2fe;
 				const sost2 = sost2N2k[vecax2lani];
-				const tapuN2k = sost2.n2kx + Math.floor(tapuSost2 / tapuVek2fe) * tapuVek2fe - tapuVem2;
-				const cepuN2k = sost2.n2ky + Math.floor(cepuSost2 / cepuVek2fe) * cepuVek2fe - cepuVem2;
+				const tapuN2k = sost2.n2kSefini + Math.floor(tapuSost2 / tapuVek2fe) * tapuVek2fe - tapuVem2;
+				const cepuN2k = sost2.n2kL6da + Math.floor(cepuSost2 / cepuVek2fe) * cepuVek2fe - cepuVem2;
 				const h6kuni = tapuN2k * tapuN2k + cepuN2k * cepuN2k;
 				if (h6kuni < m2m2Hah6kuni) {
 					m2m2Hah6kuni = h6kuni;
-					n2kRuvaVop2[n2ky * sefini + n2kx] = vecax2lani;
+					n2kRuvaVop2[n2kL6da * sefini + n2kSefini] = vecax2lani;
 				}
 			}
 		}
-		const qumuVecax2lani = (n2kx, n2ky) => (n2ky + l6da) % l6da * sefini + (n2kx + sefini) % sefini;
-		for (let n2ky = 0; n2ky < l6da; n2ky++) for (let n2kx = 0; n2kx < sefini; n2kx++) {
-			const vecax2lani = qumuVecax2lani(n2kx, n2ky), n2kRuva = n2kRuvaVop2[vecax2lani];
-			hah6kuni[vecax2lani] = n2kRuva !== n2kRuvaVop2[qumuVecax2lani(n2kx - 1, n2ky)] || n2kRuva !== n2kRuvaVop2[qumuVecax2lani(n2kx + 1, n2ky)] || n2kRuva !== n2kRuvaVop2[qumuVecax2lani(n2kx, n2ky - 1)] || n2kRuva !== n2kRuvaVop2[qumuVecax2lani(n2kx, n2ky + 1)] ? 0 : vepat6ni;
+		const qumuVecax2lani = (n2kSefini, n2kL6da) => (n2kL6da + l6da) % l6da * sefini + (n2kSefini + sefini) % sefini;
+		for (let n2kL6da = 0; n2kL6da < l6da; n2kL6da++) for (let n2kSefini = 0; n2kSefini < sefini; n2kSefini++) {
+			const vecax2lani = qumuVecax2lani(n2kSefini, n2kL6da), n2kRuva = n2kRuvaVop2[vecax2lani];
+			hah6kuni[vecax2lani] = n2kRuva !== n2kRuvaVop2[qumuVecax2lani(n2kSefini - 1, n2kL6da)] || n2kRuva !== n2kRuvaVop2[qumuVecax2lani(n2kSefini + 1, n2kL6da)] || n2kRuva !== n2kRuvaVop2[qumuVecax2lani(n2kSefini, n2kL6da - 1)] || n2kRuva !== n2kRuvaVop2[qumuVecax2lani(n2kSefini, n2kL6da + 1)] ? 0 : vepat6ni;
 		}
 		for (let vek2fe = 0; vek2fe < 2; vek2fe++) for (const c2w2q of [1, -1]) for (let cepuVecax2lani = 0; cepuVecax2lani < l6da; cepuVecax2lani++) {
-			const n2ky = c2w2q > 0 ? cepuVecax2lani : l6da - 1 - cepuVecax2lani;
+			const n2kL6da = c2w2q > 0 ? cepuVecax2lani : l6da - 1 - cepuVecax2lani;
 			for (let tapuVecax2lani = 0; tapuVecax2lani < sefini; tapuVecax2lani++) {
-				const n2kx = c2w2q > 0 ? tapuVecax2lani : sefini - 1 - tapuVecax2lani;
-				const vecax2lani = qumuVecax2lani(n2kx, n2ky);
-				hah6kuni[vecax2lani] = Math.min(hah6kuni[vecax2lani], hah6kuni[qumuVecax2lani(n2kx - c2w2q, n2ky)] + 1, hah6kuni[qumuVecax2lani(n2kx, n2ky - c2w2q)] + 1, hah6kuni[qumuVecax2lani(n2kx - c2w2q, n2ky - c2w2q)] + Math.SQRT2, hah6kuni[qumuVecax2lani(n2kx + c2w2q, n2ky - c2w2q)] + Math.SQRT2);
+				const n2kSefini = c2w2q > 0 ? tapuVecax2lani : sefini - 1 - tapuVecax2lani;
+				const vecax2lani = qumuVecax2lani(n2kSefini, n2kL6da);
+				hah6kuni[vecax2lani] = Math.min(hah6kuni[vecax2lani], hah6kuni[qumuVecax2lani(n2kSefini - c2w2q, n2kL6da)] + 1, hah6kuni[qumuVecax2lani(n2kSefini, n2kL6da - c2w2q)] + 1, hah6kuni[qumuVecax2lani(n2kSefini - c2w2q, n2kL6da - c2w2q)] + Math.SQRT2, hah6kuni[qumuVecax2lani(n2kSefini + c2w2q, n2kL6da - c2w2q)] + Math.SQRT2);
 			}
 		}
 		const hah6kuniTanek = new Float32Array(hah6kuni.length);
 		for (let vek2fe = 0; vek2fe < 4; vek2fe++) {
-			for (let n2ky = 0; n2ky < l6da; n2ky++) for (let n2kx = 0; n2kx < sefini; n2kx++) {
-				const vecax2lani = qumuVecax2lani(n2kx, n2ky);
+			for (let n2kL6da = 0; n2kL6da < l6da; n2kL6da++) for (let n2kSefini = 0; n2kSefini < sefini; n2kSefini++) {
+				const vecax2lani = qumuVecax2lani(n2kSefini, n2kL6da);
 				let tlunakani = 0;
 				for (const cepuKanto of [
 					-2,
@@ -21972,7 +21972,7 @@ function k2fSiraqTahaq(kumukalasai, weh2Ks2bu, ruva, tapuVek2fe = 4, cepuVek2fe 
 					0,
 					2
 				]) {
-					const tsiikeVecax2lani = qumuVecax2lani(n2kx + tapuKanto, n2ky + cepuKanto);
+					const tsiikeVecax2lani = qumuVecax2lani(n2kSefini + tapuKanto, n2kL6da + cepuKanto);
 					const s2karanu = (tapuKanto === 0 ? 2 : 1) * (cepuKanto === 0 ? 2 : 1);
 					tlunakani += hah6kuni[tsiikeVecax2lani] * s2karanu * (n2kRuvaVop2[tsiikeVecax2lani] === n2kRuvaVop2[vecax2lani] ? 1 : -1);
 				}
@@ -25436,9 +25436,9 @@ function kf2Raqa(haqaroxema, sahakani) {
 			latZ: 0
 		};
 		let k = 0;
-		while (k < haqaroxema.length - 1 && s > haqaroxema[k].starto + haqaroxema[k].sahakani) k++;
+		while (k < haqaroxema.length - 1 && s > haqaroxema[k].pontaSaxe + haqaroxema[k].sahakani) k++;
 		const cutlu = haqaroxema[k];
-		const t = Math.max(0, Math.min(1, (Math.max(0, Math.min(sahakani, s)) - cutlu.starto) / cutlu.sahakani));
+		const t = Math.max(0, Math.min(1, (Math.max(0, Math.min(sahakani, s)) - cutlu.pontaSaxe) / cutlu.sahakani));
 		const ndx = cutlu.dx / cutlu.sahakani, ndz = cutlu.dz / cutlu.sahakani;
 		return {
 			x: cutlu.ax + cutlu.dx * t,
@@ -25549,7 +25549,7 @@ function kf2K6h6L6daS2qena(n2k, p2somani, l6daSukf2q, tsasaSukf2q) {
 			dx,
 			dz,
 			sahakani: sahakani2,
-			starto: sahakani
+			pontaSaxe: sahakani
 		});
 		sahakani += sahakani2;
 	}

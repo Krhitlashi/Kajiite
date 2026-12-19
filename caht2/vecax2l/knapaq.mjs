@@ -20541,7 +20541,7 @@ function bokEnirejajnQoxaKefoujn() {
 	return enirejajKashmemoro;
 }
 function kf2Hakula(b6k61oL6da) {
-	const kozunuX = BLOKALARGHO / 2;
+	const kozunuSefini = BLOKALARGHO / 2;
 	const teruX = TW / 2;
 	const nagetaKof = 1 / 16;
 	const zMebl = .0390625;
@@ -20552,9 +20552,9 @@ function kf2Hakula(b6k61oL6da) {
 	const lokaCelZ = -sin * SANKTEJABAZPA12L6DA + kos * celZ;
 	const hakula = [];
 	for (const sX of [-1, 1]) {
-		const maltik = new Vector3(sX * kozunuX, 0, zMebl);
+		const maltik = new Vector3(sX * kozunuSefini, 0, zMebl);
 		const teru = new Vector3(sX * teruX, EH, zMebl);
-		const p6sca = new Vector3(sX * kozunuX, celY, lokaCelZ);
+		const p6sca = new Vector3(sX * kozunuSefini, celY, lokaCelZ);
 		const unuo = teru.clone().sub(maltik).normalize();
 		const p6kpu = new Vector3().crossVectors(unuo, new Vector3(0, 0, 1)).normalize();
 		const n2k = [];

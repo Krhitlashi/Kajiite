@@ -10332,7 +10332,7 @@ function xetoh2Qox2n2k(xi, zi) {
 	n = (n ^ n >>> 13) * 4759592;
 	return ((n ^ n >>> 16) >>> 0) / 4294967296;
 }
-function xetoh2D(x, z) {
+function k2w2k(x, z) {
 	const ix = Math.floor(x), iz = Math.floor(z);
 	const fx = x - ix, fz = z - iz;
 	const a = xetoh2Qox2n2k(ix, iz), b = xetoh2Qox2n2k(ix + 1, iz);
@@ -10437,7 +10437,7 @@ let s1 = 1;
 const sakxo = () => ((s1 = Math.imul(s1, 1103515245) + 12345 | 0) >>> 0) / 4294967296;
 for (let i = 0; i < 32768; i++) {
 	const x = sakxo() * 2048 - 1024, z = sakxo() * 2048 - 1024;
-	kamau("xetoh2D", xetoh2D(x, z), famaf2DH2y2k(x, z));
+	kamau("k2w2k", k2w2k(x, z), famaf2DH2y2k(x, z));
 }
 const N = 192;
 const K = /* @__PURE__ */ new Float32Array(36864);

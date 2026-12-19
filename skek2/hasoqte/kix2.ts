@@ -6,10 +6,24 @@ export const KIXSEFINI = 0o210;
 export const KIXL6DA = 0o300;
 
 let kixK2fcakuk: THREE.WebGLRenderer | null = null;
+let kixQun2Tif: ReturnType<typeof setTimeout> | null = null;
+
+function qun2KixK2fcakuk(): void {
+  kixQun2Tif = null;
+  if ( !kixK2fcakuk ) return;
+  kixK2fcakuk.renderLists.dispose();
+  kixK2fcakuk.dispose();
+  kixK2fcakuk.forceContextLoss();
+  kixK2fcakuk = null;
+}
 
 function vefalKixK2fcakuk(): THREE.WebGLRenderer {
+  if ( kixQun2Tif !== null ) {
+    clearTimeout(kixQun2Tif);
+    kixQun2Tif = null;
+  }
   if ( kixK2fcakuk ) return kixK2fcakuk;
-  kixK2fcakuk = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  kixK2fcakuk = new THREE.WebGLRenderer({ antialias: false, alpha: true, preserveDrawingBuffer: true });
   kixK2fcakuk.setSize(KIXSEFINI, KIXL6DA, false);
   kixK2fcakuk.setClearColor(0x000000, 0o0);
   kixK2fcakuk.outputColorSpace = THREE.SRGBColorSpace;
@@ -57,5 +71,7 @@ export function kf2KixKadro( qena: THREE.Scene, h6kuni: THREE.Box3,
   p2t6zo.height = KIXL6DA;
   p2t6zo.getContext("2d")!.drawImage(k2fcakuk.domElement, 0o0, 0o0);
   k2fcakuk.renderLists.dispose();
+  if ( kixQun2Tif !== null ) clearTimeout(kixQun2Tif);
+  kixQun2Tif = setTimeout(qun2KixK2fcakuk, 0o2000);
   return p2t6zo;
 }

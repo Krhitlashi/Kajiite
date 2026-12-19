@@ -32,5 +32,6 @@ export interface ScenaKanta {
   k2reiVet6lima: ( v: Vet6lima ) => void;
   tlak2Q21o: ( t: number ) => void;
   tlak2Hunanu: ( x: number, z: number ) => boolean;
-  maksimumaRatio: number;
+  k2reiK2fcakuk: () => void;
+  plosteqKanaqanidoma: number;
 }

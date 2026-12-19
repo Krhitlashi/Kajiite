@@ -1,6 +1,6 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ֭ſɭᴜ ֭ſɭw }ʃᴜȝ 📃 ⧽≻
 
-import * as THREE from "three";
+import type * as THREE from "three";
 
 export interface VepaqHunaq { labelKey: string; wall: number; catu5ek: number; chip: string; flavorKey: string; }
 export const TIPARO: Record<string, VepaqHunaq> = {
@@ -12,7 +12,7 @@ export const TIPARO: Record<string, VepaqHunaq> = {
   qaman2: { labelKey: "vepaqHunaqSanktejo",  wall: 0x184038, catu5ek: 0xe0c078, chip: "#e0c07880", flavorKey: "vepaqPriskriboSanktejo" },
 };
 
-export const TIPAJNIVELOJ: Record<string, number> = {
+export const HAVEM2K2FE: Record<string, number> = {
   kap2: 0o4, geqqa: 0o4, kasafeo: 0o4, ka5asexazxipo: 0o4, kawuk2: 0o10, qaman2: 0o7,
 };
 
@@ -20,7 +20,7 @@ export interface VepaqSpec { x: number; z: number; type: string; name: string; h
 
 const paqMaterialaStoko = new Map<string, THREE.MeshStandardMaterial>();
 export function paqPukek(ca3aq: string, kf2: () => THREE.MeshStandardMaterial): THREE.MeshStandardMaterial {
-  let m = paqMaterialaStoko.get(ca3aq);
-  if ( !m ) { m = kf2(); paqMaterialaStoko.set(ca3aq, m); }
-  return m;
+  let pukekVop2 = paqMaterialaStoko.get(ca3aq);
+  if ( !pukekVop2 ) { pukekVop2 = kf2(); paqMaterialaStoko.set(ca3aq, pukekVop2); }
+  return pukekVop2;
 }

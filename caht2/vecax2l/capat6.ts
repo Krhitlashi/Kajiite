@@ -57,16 +57,16 @@ for ( let i = 0o0; i < HAQAKAJ2.length; i++ ) {
 
   const qakaj2 = vepaqQakaj2(qena, d.x, d.z, r, k6h6L6da, tsasaVem2, d.jufu, l6da);
   if ( qakaj2.qakaj2Ca1at6N2k.length < 0o2 ) {
-    console.log(`  ｡ ſ͕ɭᴜ ſɭᴜ ɭl̀ɹ ${i} ｡ ſןɔ ʌ ſɟᴜ ſןᴜ ɭʃэ ｡ ɽ͑ʃ'ᴜ ſ͕ɭᴜ ${qakaj2.kozunuY.toFixed(0o2)} ｡ ᶅſэ ſ͕ɭᴜ ʌ ſ͕ɭᴜ ſɭᴜ ɭl̀ɹ ${qakaj2.landejaY.toFixed(0o2)}`);
+    console.log(`  ｡ ſ͕ɭᴜ ſɭᴜ ɭl̀ɹ ${i} ｡ ſןɔ ʌ ſɟᴜ ſןᴜ ɭʃэ ｡ ɽ͑ʃ'ᴜ ſ͕ɭᴜ ${qakaj2.kozunuHal6da.toFixed(0o2)} ｡ ᶅſэ ſ͕ɭᴜ ʌ ſ͕ɭᴜ ſɭᴜ ɭl̀ɹ ${qakaj2.qakaj2Hal6da.toFixed(0o2)}`);
     continue;
   }
-  const landaX = d.x + Math.sin(r) * ( d.jufu / 0o2 );
-  const landaZ = d.z + Math.cos(r) * ( d.jufu / 0o2 );
+  const qakaj2Sefini = d.x + Math.sin(r) * ( d.jufu / 0o2 );
+  const qakaj2L6da = d.z + Math.cos(r) * ( d.jufu / 0o2 );
   const sefini = qakaj2.kozunuSefini;
 
-  const starto = qakaj2L6daJe(landaX, landaZ) ?? finL6da(landaX, landaZ, sefini);
+  const pontaSaxe = qakaj2L6daJe(qakaj2Sefini, qakaj2L6da) ?? finL6da(qakaj2Sefini, qakaj2L6da, sefini);
 
-  const veb6kek = tsiike(landaX, landaZ, K6H6ATRUAP2SOMANI);
+  const veb6kek = tsiike(qakaj2Sefini, qakaj2L6da, K6H6ATRUAP2SOMANI);
   let saxeni = qakaj2.qakaj2Ca1at6N2k[0o0];
   const tlakakani = qakaj2.qakaj2Ca1at6N2k[0o1];
   if ( veb6kek ) {
@@ -76,19 +76,19 @@ for ( let i = 0o0; i < HAQAKAJ2.length; i++ ) {
       saxeni = [ veb6kek.x + dx * K6H6ATRUAP2SOMANI / sahakani, veb6kek.z + dz * K6H6ATRUAP2SOMANI / sahakani ];
   }
 
-  const capat6 = kf2Qakaj2Ca1at6(saxeni, tlakakani, starto, qakaj2.landejaY);
+  const capat6 = kf2Qakaj2Ca1at6(saxeni, tlakakani, pontaSaxe, qakaj2.qakaj2Hal6da);
   if ( !capat6 ) {
-    console.log(`  ｡ ſ͕ɭᴜ ſɭᴜ ɭl̀ɹ ${i} ｡ ſןɔ ʌ ſɟᴜ ſןᴜ ɭʃэ ｡ ɽ͑ʃ'ᴜ ſ͕ɭᴜ ${qakaj2.landejaY.toFixed(0o3)}`);
+    console.log(`  ｡ ſ͕ɭᴜ ſɭᴜ ɭl̀ɹ ${i} ｡ ſןɔ ʌ ſɟᴜ ſןᴜ ɭʃэ ｡ ɽ͑ʃ'ᴜ ſ͕ɭᴜ ${qakaj2.qakaj2Hal6da.toFixed(0o3)}`);
     continue;
   }
   const xaqadi = capat6.l6da(saxeni[0o0], saxeni[0o1]) + K6H6AKMARL6DA;
   const z2hak = capat6.l6da(tlakakani[0o0], tlakakani[0o1]) + K6H6AKMARL6DA;
   console.log(`  ｡ ſ͕ɭᴜ ſɭᴜ ɭl̀ɹ ${i} ( ${d.x.toFixed(0o1)}, ${d.z.toFixed(0o1)} )` +
-    ` ｡ ſןᴜ ſᶘɹ ${starto.toFixed(0o3)} ｡ ɭʃɜ }ʃᴜ ${capat6.k2fe}` +
+    ` ｡ ſןᴜ ſᶘɹ ${pontaSaxe.toFixed(0o3)} ｡ ɭʃɜ }ʃᴜ ${capat6.k2fe}` +
     ` ｡ ɭl̀ᴜ ${xaqadi.toFixed(0o3)} ｡ ɭl̀ᴜȝ ${z2hak.toFixed(0o3)}` +
-    ` ｡ ᶅſэ ſ͕ɭᴜ ʌ ſ͕ɭᴜ ſɭᴜ ɭl̀ɹ ${qakaj2.landejaY.toFixed(0o3)}` +
-    ` ｡ ſ̀ȷᴜ ſɭᴜƽ ʌ ſ̀ȷɜᴜ̩ ſɭɹ j͑ʃᴜꞇ ${( z2hak - qakaj2.landejaY ).toFixed(0o3)}` +
-    ` ｡ j͑ʃᴜ ı],ɔ ʌ ſ̀ȷɜᴜ̩ ſɭɹ j͑ʃᴜꞇ ${( starto - xaqadi ).toFixed(0o3)}` +
+    ` ｡ ᶅſэ ſ͕ɭᴜ ʌ ſ͕ɭᴜ ſɭᴜ ɭl̀ɹ ${qakaj2.qakaj2Hal6da.toFixed(0o3)}` +
+    ` ｡ ſ̀ȷᴜ ſɭᴜƽ ʌ ſ̀ȷɜᴜ̩ ſɭɹ j͑ʃᴜꞇ ${( z2hak - qakaj2.qakaj2Hal6da ).toFixed(0o3)}` +
+    ` ｡ j͑ʃᴜ ı],ɔ ʌ ſ̀ȷɜᴜ̩ ſɭɹ j͑ʃᴜꞇ ${( pontaSaxe - xaqadi ).toFixed(0o3)}` +
     ` ｡ ֭ſɭэ ſɭw }ʃꞇ ${Math.hypot(saxeni[0o0] - qakaj2.qakaj2Ca1at6N2k[0o0][0o0],
       saxeni[0o1] - qakaj2.qakaj2Ca1at6N2k[0o0][0o1]).toFixed(0o2)}`);
 }

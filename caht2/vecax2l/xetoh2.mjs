@@ -10315,7 +10315,7 @@ function xetoh2Qox2n2k(xi, zi) {
 	n = (n ^ n >>> 13) * 4759592;
 	return ((n ^ n >>> 16) >>> 0) / 4294967296;
 }
-function xetoh2D(x, z) {
+function k2w2k(x, z) {
 	const ix = Math.floor(x), iz = Math.floor(z);
 	const fx = x - ix, fz = z - iz;
 	const a = xetoh2Qox2n2k(ix, iz), b = xetoh2Qox2n2k(ix + 1, iz);
@@ -10363,10 +10363,10 @@ function vecax2l(ksaka, f) {
 	console.log(`( ɭʃɹ ʃᴜ ſɭɹ ſןɹ ) ${ksaka} ${knak2fecajasai(tbo(dt), 6)} He  ȏoͩſ̀ȷᴜƽ ꞁȷ̀ᴜ }ʃꞇ = ${tlunakani.toFixed(3)}`);
 	return dt;
 }
-for (let i = 0; i < 3; i++) xetoh2D(i, i);
+for (let i = 0; i < 3; i++) k2w2k(i, i);
 const c = vecax2l("famaf2D", famaf2DClosure);
-const n = vecax2l("xetoh2D", xetoh2D);
+const n = vecax2l("k2w2k", k2w2k);
 const c2 = vecax2l("famaf2D", famaf2DClosure);
-const n2 = vecax2l("xetoh2D", xetoh2D);
-console.log(`( ɭʃɹ ʃᴜ ſɭɹ ſןɹ ) sost2 famaf2D=${knak2fecajasai(tbo((c + c2) / 2), 6)} He xetoh2D=${knak2fecajasai(tbo((n + n2) / 2), 6)} He`);
+const n2 = vecax2l("k2w2k", k2w2k);
+console.log(`( ɭʃɹ ʃᴜ ſɭɹ ſןɹ ) sost2 famaf2D=${knak2fecajasai(tbo((c + c2) / 2), 6)} He k2w2k=${knak2fecajasai(tbo((n + n2) / 2), 6)} He`);
 export {};

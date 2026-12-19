@@ -65,8 +65,8 @@ const ca12naSupknu = document.getElementById("ca12naSupknu")!;
 const mobCaqaxemaZono = document.getElementById("mobCaqaxemaZono")!;
 const mobCaqaxemaKozunu = document.getElementById("mobCaqaxemaKozunu")!;
 const mobCaqaxemaKfe = document.getElementById("mobCaqaxemaKfe")!;
-const mobButKama = document.getElementById("mobButKama")!;
-const mobButPuha = document.getElementById("mobButPuha")!;
+const mobVet6limaKama = document.getElementById("mobVet6limaKama")!;
+const mobVet6limaPuha = document.getElementById("mobVet6limaPuha")!;
 
 const vop212nanu = document.getElementById("vop212nanu")!;
 const vop2 = document.getElementById("vop2")!;
@@ -78,7 +78,7 @@ const { laqaziK61e, catsaraX2pa, kf2Kufu, pulsiCafas } = kf2Vop2Kanta({ k61e, x2
 const { b6tem2K2fe } = kf2B6tem2({ p2t6zoHav6w6i, b6tem2Kfe });
 
 const scena: ScenaKanta = kf2Kagani(p2t6zo, b6tem2Kfe);
-const { k2fcakuk, catahaq, qena, dioritaPukek, andezitaPukek, eniraPukek, oraPukek, k2reiSupknu, k2reiVet6lima, tlak2Q21o, tlak2Hunanu, maksimumaRatio } = scena;
+const { k2fcakuk, catahaq, qena, dioritaPukek, andezitaPukek, eniraPukek, oraPukek, k2reiSupknu, k2reiVet6lima, tlak2Q21o, tlak2Hunanu, k2reiK2fcakuk, plosteqKanaqanidoma } = scena;
 
 ( window as unknown as { kagani?: typeof qena; catahaq?: typeof catahaq } ).kagani = qena;
 ( window as unknown as { kagani?: typeof qena; catahaq?: typeof catahaq } ).catahaq = catahaq;
@@ -88,7 +88,7 @@ const vop2kekai = kf2Vop2kekai(k2fcakuk, qena, catahaq);
 
 const enkonduko = kf2Enkonduko({
   p2t6zo, b6tem2Kfe, p2t6zoHav6w6i, b6tem2Ksaka,
-  k2fcakuk, catahaq, qena, p6zukPlosteq: maksimumaRatio,
+  k2fcakuk, catahaq, qena, p6zukPlosteq: plosteqKanaqanidoma,
   skakef, k2reiVacepu,
 });
 enkonduko.saxe();
@@ -154,13 +154,13 @@ const { kobeVop2, laqaziThala, kobesaiThala } = kf2VulaZegeni({
 
 const pukobestaf12nanu = document.getElementById("pukobestaf12nanu")!;
 const duskRegilo = document.getElementById("duskRegilo") as HTMLInputElement;
-const butVet6lima = document.getElementById("butVet6lima")!;
+const vet6limaSak = document.getElementById("vet6limaSak")!;
 const vet6limaEtikedo = document.getElementById("vet6limaEtikedo")!;
-const butVetlaqiEliri = document.getElementById("butVetlaqiEliri")!;
+const vetlaqiEliriKfe = document.getElementById("vetlaqiEliriKfe")!;
 const menuo = kf2N2tanun({
   navPopUp, navCatsiina,
-  pukobestaf12nanu, duskRegilo, butVet6lima, vet6limaEtikedo,
-  butVetlaqiEliri, vetlaqiEliri: vetlaqiEliriNala,
+  pukobestaf12nanu, duskRegilo, vet6limaSak, vet6limaEtikedo,
+  vetlaqiEliriKfe, vetlaqiEliri: vetlaqiEliriNala,
   tsekeHasoqteH6w6ita: () => soqte.tsekeH6w6ita(), vop2,
   pukxeiHasoqte: () => soqte.kobe(), kobeVop2,
   skakef, k2reiVacepu,
@@ -181,7 +181,7 @@ const { puha, sunta, s2l2meKsir2 } = kf2Zegeni({
 const { ca3aq, tsekeSahax, tsekePuha } = kf2Hap2d2({
   p2t6zo, x2paKfe,
   caqaxemaIix: mobCaqaxemaZono, caqaxemaKozunu: mobCaqaxemaKozunu, caqaxemaKfe: mobCaqaxemaKfe,
-  butKama: mobButKama, butPuha: mobButPuha,
+  vet6limaKama: mobVet6limaKama, vet6limaPuha: mobVet6limaPuha,
   masax2z: {
     supknu: () => masax2z.supknu,
     fsata: () => masax2z.fsata,
@@ -266,20 +266,20 @@ const bal2 = kf2Bal2({
 });
 
 enkonduko.vaxafa();
-
-await bal2.sax0ba();
 enkonduko.tlakak();
 
 qun2Vop2();
 tlak2Qox2n2k();
 
+void bal2.sax0ba();
+
 const { tahalaqaz } = kf2Tahalaqaz({
   p2t6zo, b6tem2Kfe, x2paKfe,
-  k2fcakuk, catahaq, qena, hakama, p6zukPlosteq: maksimumaRatio,
+  k2fcakuk, catahaq, qena, hakama, p6zukPlosteq: plosteqKanaqanidoma,
   masax2z, ca3aq, tsekeSahax, tsekePuha,
   s2qena, bal2, caxlefkakai, vop2kekai,
   nala: kaxte,
-  tlak2Q21o, tlak2Hunanu, bal2Qoxa, bal2Pal6,
+  tlak2Q21o, tlak2Hunanu, k2reiK2fcakuk, bal2Qoxa, bal2Pal6,
   hapat6, kanuanto,
   vefalSoqte: () => soqte.vefal(),
   catsaraX2pa,

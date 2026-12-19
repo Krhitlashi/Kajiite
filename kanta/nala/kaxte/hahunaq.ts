@@ -15,7 +15,7 @@ import type { Krasesxagxo } from "../../../skek2/hapaq/krasesxagxa-kosmosxipo.js
 
 export interface NebulaKanta {
   n2k: THREE.Points;
-  uTime: { value: number };
+  ce3eVop2: { value: number };
 }
 
 export interface UrbaKanta {
@@ -26,13 +26,13 @@ export interface UrbaKanta {
   vepaqHahate: THREE.Group[];
   kas2kantaHapx01o: THREE.Vector3[];
   haqotawaHamaxema: [ number, number ][];
-  riverData: Vop21asa | null;
+  k6siVop2: Vop21asa | null;
   k6siNordOrienta: Vop21asa | null;
   s2xuru: Vop21asa | null;
   knat6keqanuTsasa: Vop21asa | null;
   hapaga: PagaKanta;
   hatemek: TemekKanta;
-  lampKanta: HxeuxfaKanta;
+  tsijeKanta: HxeuxfaKanta;
   nebulKanta: NebulaKanta;
   hat6keqSak: S2tani[];
   tlexlefp2saiBero: M7xEro[];

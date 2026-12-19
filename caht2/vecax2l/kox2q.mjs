@@ -12762,7 +12762,7 @@ const SKULPTABESTOJ = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 function xaha(t) {
 	return t * t * (3 - 2 * t);
 }
-function glataTona(lo, hi, v) {
+function baz2Tona(lo, hi, v) {
 	return xaha(Math.max(0, Math.min(1, (v - lo) / (hi - lo))));
 }
 // skek2/p6kpu/mapqoxa.ts
@@ -14950,7 +14950,7 @@ function vepaqNalaKozu(tk2ni, n, vepat6ni, tsiq, vem2, enQoxa) {
 		const hakhacaht2 = multoblaFamaf(x / HAKILASKALO, z / HAKILASKALO, 3, sHakhacaht2) - 1 / 2;
 		const ondetoj = multoblaFamaf(x / ONDETASKALO, z / ONDETASKALO, 4, sOndetoj) - 1 / 2;
 		const kozuni = (tutul - mediano) * KONTINENTAFORTO + KONTINENTAL6DA;
-		const jaqoMasko = glataTona(plosteq - MONTARASOJLLO, plosteq + MONTARASOJLHI, tutul);
+		const jaqoMasko = baz2Tona(plosteq - MONTARASOJLLO, plosteq + MONTARASOJLHI, tutul);
 		return kozuni + jaqo * jaqo * JAQOFORTO * jaqoMasko * montoVap6zukani + hakhacaht2 * HAKILAFORTO + ondetoj * ONDETAFORTO;
 	}
 	function l6da(x, z) {
@@ -15739,13 +15739,13 @@ function vepaqKekk612sai(tk2ni, mut6q, hasukf2qani) {
 			jufu: QAKAJ2PROFUNDO,
 			s2sabo
 		});
-		const landaX = hak2pa.x + Math.sin(s2sabo) * (QAKAJ2PROFUNDO / 2);
-		const landaZ = hak2pa.z + Math.cos(s2sabo) * (QAKAJ2PROFUNDO / 2);
+		const qakaj2Sefini = hak2pa.x + Math.sin(s2sabo) * (QAKAJ2PROFUNDO / 2);
+		const qakaj2L6da = hak2pa.z + Math.cos(s2sabo) * (QAKAJ2PROFUNDO / 2);
 		const tsasaX = hak2pa.x - Math.sin(s2sabo) * KANUOTADISTANCO;
 		const tsasaZ = hak2pa.z - Math.cos(s2sabo) * KANUOTADISTANCO;
 		const saxeni = saxeaTafkaq(hatafkaq, {
-			x: landaX,
-			z: landaZ
+			x: qakaj2Sefini,
+			z: qakaj2L6da
 		}, uzitajHatafkaq) ?? {
 			x: sost2.ofsX,
 			z: sost2.ofsZ
@@ -15756,9 +15756,9 @@ function vepaqKekk612sai(tk2ni, mut6q, hasukf2qani) {
 			sefini: 224 / 64,
 			n2k: [
 				[saxeni.x, saxeni.z],
-				[saxeni.x + (landaX - saxeni.x) * 1 / 4, saxeni.z + (landaZ - saxeni.z) * 1 / 4],
-				[saxeni.x + (landaX - saxeni.x) * 3 / 4, saxeni.z + (landaZ - saxeni.z) * 3 / 4],
-				[landaX, landaZ]
+				[saxeni.x + (qakaj2Sefini - saxeni.x) * 1 / 4, saxeni.z + (qakaj2L6da - saxeni.z) * 1 / 4],
+				[saxeni.x + (qakaj2Sefini - saxeni.x) * 3 / 4, saxeni.z + (qakaj2L6da - saxeni.z) * 3 / 4],
+				[qakaj2Sefini, qakaj2L6da]
 			]
 		});
 		if (mut6q.l6da(tsasaX, tsasaZ) < hasukf2qani.vem2) hazace.push({

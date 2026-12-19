@@ -10,7 +10,7 @@ import { surGrid, K6H6ABORDASEFINI, K6H6ADIORITAP2SOMANI, K6H6AEKSTERAP2SOMANI,
 
 const DUOBLAPI = Math.PI * 0o2;
 
-const ANGULATONA = 0o1 / 0o40;
+const ANGULATONA = 0o1 / 0o10;
 const ANGULATOLERO = 0o1 / 0o1000;
 
 export interface Knece {
@@ -26,13 +26,13 @@ export interface Knece {
 }
 
 function normAng(tafkaq: number): number {
-  const r = tafkaq % DUOBLAPI;
-  return r < 0o0 ? r + DUOBLAPI : r;
+  const tafkaqKek = tafkaq % DUOBLAPI;
+  return tafkaqKek < 0o0 ? tafkaqKek + DUOBLAPI : tafkaqKek;
 }
 
-function samaAng(a: number, b: number): boolean {
-  const d = Math.abs(normAng(a) - normAng(b));
-  return Math.min(d, DUOBLAPI - d) < ANGULATOLERO;
+function samaAng(tafkaqSaxe: number, tafkaqTlakak: number): boolean {
+  const tafkaqH6kuni = Math.abs(normAng(tafkaqSaxe) - normAng(tafkaqTlakak));
+  return Math.min(tafkaqH6kuni, DUOBLAPI - tafkaqH6kuni) < ANGULATOLERO;
 }
 
 function hakneceElHac2w2q(hac2w2q: readonly [ number, number ][], p2somani: number): Knece[] {
@@ -43,10 +43,10 @@ function hakneceElHac2w2q(hac2w2q: readonly [ number, number ][], p2somani: numb
     if ( sahakani < ANGULATOLERO ) continue;
     const ux = dx / sahakani, uz = dz / sahakani;
     const ang = normAng(Math.atan2(uz, ux));
-    if ( rez.some(b => samaAng(b.ang, ang)) ) continue;
+    if ( rez.some(kneceKek => samaAng(kneceKek.ang, ang)) ) continue;
     rez.push({ ang, ux, uz, nx: -uz, nz: ux, p2somani, p6sca });
   }
-  rez.sort(( a, b ) => a.ang - b.ang);
+  rez.sort(( angSaxe, angTlakak ) => angSaxe.ang - angTlakak.ang);
   return rez;
 }
 
@@ -74,17 +74,17 @@ function siitsiiKa5ik(knece: Knece, p2somani: number, tafkaq: number): number {
 interface Fileto {
   cx: number;
   cz: number;
-  rTop: number;
-  rOut: number;
+  ka5ikSost2: number;
+  ka5ikPukaz: number;
   phi0: number;
   delta: number;
 }
 
-function angulaDiferenco(a: number, b: number): number {
-  let d = ( a - b ) % DUOBLAPI;
-  if ( d > Math.PI ) d -= DUOBLAPI;
-  if ( d <= -Math.PI ) d += DUOBLAPI;
-  return d;
+function angulaDiferenco(tafkaqSaxe: number, tafkaqTlakak: number): number {
+  let tafkaqH6kuni = ( tafkaqSaxe - tafkaqTlakak ) % DUOBLAPI;
+  if ( tafkaqH6kuni > Math.PI ) tafkaqH6kuni -= DUOBLAPI;
+  if ( tafkaqH6kuni <= -Math.PI ) tafkaqH6kuni += DUOBLAPI;
+  return tafkaqH6kuni;
 }
 
 function filetoPor(xaqadi: Knece, p2sadi: Knece, delta: number): Fileto | null {
@@ -94,25 +94,25 @@ function filetoPor(xaqadi: Knece, p2sadi: Knece, delta: number): Fileto | null {
   const cx = ( K6H6ATRUAP2SOMANI * p2sadi.uz - xaqadi.uz * K6H6ATRUAP2SOMANI ) / det;
   const cz = ( xaqadi.ux * K6H6ATRUAP2SOMANI - K6H6ATRUAP2SOMANI * p2sadi.ux ) / det;
 
-  const t = ( cx - xaqadi.ux * K6H6ATRUAP2SOMANI ) * xaqadi.nx
+  const h6kuniKek = ( cx - xaqadi.ux * K6H6ATRUAP2SOMANI ) * xaqadi.nx
     + ( cz - xaqadi.uz * K6H6ATRUAP2SOMANI ) * xaqadi.nz;
-  if ( t <= xaqadi.p6sca + ANGULATOLERO ) return null;
-  const rTop = t - xaqadi.p2somani;
-  const rOut = t - xaqadi.p6sca;
-  if ( rTop <= ANGULATOLERO || rOut <= ANGULATOLERO ) return null;
+  if ( h6kuniKek <= xaqadi.p6sca + ANGULATOLERO ) return null;
+  const ka5ikSost2 = h6kuniKek - xaqadi.p2somani;
+  const ka5ikPukaz = h6kuniKek - xaqadi.p6sca;
+  if ( ka5ikSost2 <= ANGULATOLERO || ka5ikPukaz <= ANGULATOLERO ) return null;
   const p0x = xaqadi.ux * K6H6ATRUAP2SOMANI + xaqadi.nx * xaqadi.p2somani;
   const p0z = xaqadi.uz * K6H6ATRUAP2SOMANI + xaqadi.nz * xaqadi.p2somani;
   const p1x = p2sadi.ux * K6H6ATRUAP2SOMANI - p2sadi.nx * p2sadi.p2somani;
   const p1z = p2sadi.uz * K6H6ATRUAP2SOMANI - p2sadi.nz * p2sadi.p2somani;
   const phi0 = Math.atan2(p0z - cz, p0x - cx);
   const phi1 = Math.atan2(p1z - cz, p1x - cx);
-  return { cx, cz, rTop, rOut, phi0, delta: angulaDiferenco(phi1, phi0) };
+  return { cx, cz, ka5ikSost2, ka5ikPukaz, phi0, delta: angulaDiferenco(phi1, phi0) };
 }
 
-function filetaKa5ik(k2w2kSiraq: Fileto, r: number, tafkaq: number): number {
+function filetaKa5ik(k2w2kSiraq: Fileto, ka5ik: number, tafkaq: number): number {
   const kos = Math.cos(tafkaq), sin = Math.sin(tafkaq);
   const phaka = k2w2kSiraq.cx * kos + k2w2kSiraq.cz * sin;
-  const ken2qk2h2 = k2w2kSiraq.cx * k2w2kSiraq.cx + k2w2kSiraq.cz * k2w2kSiraq.cz - r * r;
+  const ken2qk2h2 = k2w2kSiraq.cx * k2w2kSiraq.cx + k2w2kSiraq.cz * k2w2kSiraq.cz - ka5ik * ka5ik;
   const diskriminanto = phaka * phaka - ken2qk2h2;
   if ( diskriminanto < 0o0 ) return 0o0;
   const zace = Math.sqrt(diskriminanto);
@@ -146,41 +146,41 @@ function kapoKa5ik(haknece: readonly Knece[], tafkaq: number): number {
 }
 
 function teruKa5ik(haknece: readonly Knece[], k2w2kSiraq: Fileto | null, tafkaq: number): number {
-  let r = K6H6ADIORITAP2SOMANI;
+  let ka5ikPlosteq = K6H6ADIORITAP2SOMANI;
   for ( const knece of haknece ) {
-    r = Math.max(r, knece.p2somani);
-    r = Math.max(r, siitsiiKa5ik(knece, knece.p2somani, tafkaq));
+    ka5ikPlosteq = Math.max(ka5ikPlosteq, knece.p2somani);
+    ka5ikPlosteq = Math.max(ka5ikPlosteq, siitsiiKa5ik(knece, knece.p2somani, tafkaq));
   }
-  if ( k2w2kSiraq ) r = Math.max(r, filetaKa5ik(k2w2kSiraq, k2w2kSiraq.rTop, tafkaq));
-  return r;
+  if ( k2w2kSiraq ) ka5ikPlosteq = Math.max(ka5ikPlosteq, filetaKa5ik(k2w2kSiraq, k2w2kSiraq.ka5ikSost2, tafkaq));
+  return ka5ikPlosteq;
 }
 
 function eksteraKa5ik(haknece: readonly Knece[], k2w2kSiraq: Fileto | null, tafkaq: number): number {
-  let r = K6H6AEKSTERAP2SOMANI;
+  let ka5ikPukaz = K6H6AEKSTERAP2SOMANI;
   for ( const knece of haknece ) {
-    r = Math.max(r, knece.p6sca);
-    r = Math.max(r, siitsiiKa5ik(knece, knece.p6sca, tafkaq));
+    ka5ikPukaz = Math.max(ka5ikPukaz, knece.p6sca);
+    ka5ikPukaz = Math.max(ka5ikPukaz, siitsiiKa5ik(knece, knece.p6sca, tafkaq));
   }
-  if ( k2w2kSiraq ) r = Math.max(r, filetaKa5ik(k2w2kSiraq, k2w2kSiraq.rOut, tafkaq));
-  return r;
+  if ( k2w2kSiraq ) ka5ikPukaz = Math.max(ka5ikPukaz, filetaKa5ik(k2w2kSiraq, k2w2kSiraq.ka5ikPukaz, tafkaq));
+  return ka5ikPukaz;
 }
 
-function hatafkaqGap(a0: number, a1: number, hapu3ohk2: readonly number[]): number[] {
-  const tafkaqK2pa: number[] = [ a0, a1 ];
-  for ( const r of hapu3ohk2 ) {
-    for ( const b of [ r - DUOBLAPI, r, r + DUOBLAPI ] ) {
-      if ( b > a0 + ANGULATOLERO && b < a1 - ANGULATOLERO ) tafkaqK2pa.push(b);
+function hatafkaqGap(tafkaqSaxe: number, tafkaqTlakak: number, hapu3ohk2: readonly number[]): number[] {
+  const tafkaqK2pa: number[] = [ tafkaqSaxe, tafkaqTlakak ];
+  for ( const hapu3ohk2Kek of hapu3ohk2 ) {
+    for ( const hapu3ohk2Tlakak of [ hapu3ohk2Kek - DUOBLAPI, hapu3ohk2Kek, hapu3ohk2Kek + DUOBLAPI ] ) {
+      if ( hapu3ohk2Tlakak > tafkaqSaxe + ANGULATOLERO && hapu3ohk2Tlakak < tafkaqTlakak - ANGULATOLERO ) tafkaqK2pa.push(hapu3ohk2Tlakak);
     }
   }
   tafkaqK2pa.sort(( a, b ) => a - b);
   const rez: number[] = [ tafkaqK2pa[0o0] ];
-  for ( let i = 0o1; i < tafkaqK2pa.length; i++ ) {
-    const p0 = tafkaqK2pa[i - 0o1], p1 = tafkaqK2pa[i];
-    if ( p1 - p0 < ANGULATOLERO ) continue;
-    const n = Math.max(0o1, Math.ceil(( p1 - p0 ) / ANGULATONA));
-    for ( let k = 0o1; k <= n; k++ ) rez.push(p0 + ( p1 - p0 ) * k / n);
+  for ( let tafkaqK2paKek = 0o1; tafkaqK2paKek < tafkaqK2pa.length; tafkaqK2paKek++ ) {
+    const gapSaxe = tafkaqK2pa[tafkaqK2paKek - 0o1], gapTlakak = tafkaqK2pa[tafkaqK2paKek];
+    if ( gapTlakak - gapSaxe < ANGULATOLERO ) continue;
+    const tafkaqK2paK2fe = Math.max(0o1, Math.ceil(( gapTlakak - gapSaxe ) / ANGULATONA));
+    for ( let k2feKek = 0o1; k2feKek <= tafkaqK2paK2fe; k2feKek++ ) rez.push(gapSaxe + ( gapTlakak - gapSaxe ) * k2feKek / tafkaqK2paK2fe);
   }
-  if ( rez.length < 0o3 ) rez.push(( a0 + a1 ) / 0o2);
+  if ( rez.length < 0o3 ) rez.push(( tafkaqSaxe + tafkaqTlakak ) / 0o2);
   return rez;
 }
 
@@ -211,18 +211,18 @@ export function kf2Tap2Qoxa(haknece: readonly Knece[]): Tap2Qoxa {
       hapu3ohk2.push(normAng(knece.ang + ofseto), normAng(knece.ang - ofseto));
     }
   }
-  const n = haknece.length;
+  const hakneceK2fe = haknece.length;
   const hateru: [ number, number ][] = [];
   const havem2: [ number, number ][][] = [];
   const hatafkaq: number[] = [];
   const rsCatsara: number[] = [];
   const reCatsara: number[] = [];
-  for ( let i = 0o0; i < n; i++ ) {
-    const a0 = haknece[i].ang;
-    const a1 = i + 0o1 < n ? haknece[i + 0o1].ang : haknece[0o0].ang + DUOBLAPI;
-    const delta = a1 - a0;
-    const k2w2kSiraq = filetoPor(haknece[i], haknece[( i + 0o1 ) % n], delta);
-    const hatafkaqGapCatsara = hatafkaqGap(a0, a1, hapu3ohk2);
+  for ( let hakneceKek = 0o0; hakneceKek < hakneceK2fe; hakneceKek++ ) {
+    const tafkaqSaxe = haknece[hakneceKek].ang;
+    const tafkaqTlakak = hakneceKek + 0o1 < hakneceK2fe ? haknece[hakneceKek + 0o1].ang : haknece[0o0].ang + DUOBLAPI;
+    const delta = tafkaqTlakak - tafkaqSaxe;
+    const k2w2kSiraq = filetoPor(haknece[hakneceKek], haknece[( hakneceKek + 0o1 ) % hakneceK2fe], delta);
+    const hatafkaqGapCatsara = hatafkaqGap(tafkaqSaxe, tafkaqTlakak, hapu3ohk2);
     const teruGap: [ number, number ][] = [];
     const siitsiiQaqun2: { rs: number; re: number; kos: number; sin: number; tafkaq: number }[] = [];
     for ( const tafkaq of hatafkaqGapCatsara ) {
@@ -235,31 +235,31 @@ export function kf2Tap2Qoxa(haknece: readonly Knece[]): Tap2Qoxa {
       teruGap.push([ kos * rs, sin * rs ]);
       siitsiiQaqun2.push({ rs, re, kos, sin, tafkaq });
     }
-    for ( let j = 0o0; j < teruGap.length; j++ ) {
-      if ( i > 0o0 && j === 0o0 ) continue;
-      if ( i + 0o1 === n && j === teruGap.length - 0o1 ) continue;
-      hateru.push(teruGap[j]);
-      hatafkaq.push(siitsiiQaqun2[j].tafkaq);
-      rsCatsara.push(siitsiiQaqun2[j].rs);
-      reCatsara.push(siitsiiQaqun2[j].re);
+    for ( let teruGapKek = 0o0; teruGapKek < teruGap.length; teruGapKek++ ) {
+      if ( hakneceKek > 0o0 && teruGapKek === 0o0 ) continue;
+      if ( hakneceKek + 0o1 === hakneceK2fe && teruGapKek === teruGap.length - 0o1 ) continue;
+      hateru.push(teruGap[teruGapKek]);
+      hatafkaq.push(siitsiiQaqun2[teruGapKek].tafkaq);
+      rsCatsara.push(siitsiiQaqun2[teruGapKek].rs);
+      reCatsara.push(siitsiiQaqun2[teruGapKek].re);
     }
 
-    const sefini = siitsiiQaqun2.map(b => b.re - b.rs > ANGULATOLERO);
-    let j = 0o0;
-    while ( j < siitsiiQaqun2.length ) {
-      if ( !sefini[j] ) { j++; continue; }
-      let tlakakani = j;
+    const sefini = siitsiiQaqun2.map(siitsiiQaqun2Kek => siitsiiQaqun2Kek.re - siitsiiQaqun2Kek.rs > ANGULATOLERO);
+    let siitsiiQaqun2Kek = 0o0;
+    while ( siitsiiQaqun2Kek < siitsiiQaqun2.length ) {
+      if ( !sefini[siitsiiQaqun2Kek] ) { siitsiiQaqun2Kek++; continue; }
+      let tlakakani = siitsiiQaqun2Kek;
       while ( tlakakani + 0o1 < siitsiiQaqun2.length && sefini[tlakakani + 0o1] ) tlakakani++;
-      const xaqadi = Math.max(0o0, j - 0o1);
+      const xaqadi = Math.max(0o0, siitsiiQaqun2Kek - 0o1);
       const z2hak = Math.min(siitsiiQaqun2.length - 0o1, tlakakani + 0o1);
-      j = tlakakani + 0o1;
+      siitsiiQaqun2Kek = tlakakani + 0o1;
       if ( z2hak - xaqadi < 0o2 ) continue;
       const hap6sca: [ number, number ][] = [];
       const hac2h2: [ number, number ][] = [];
-      for ( let k = xaqadi; k <= z2hak; k++ ) {
-        const b = siitsiiQaqun2[k];
-        hap6sca.push([ b.kos * b.re, b.sin * b.re ]);
-        hac2h2.push([ b.kos * b.rs, b.sin * b.rs ]);
+      for ( let hap6scaKek = xaqadi; hap6scaKek <= z2hak; hap6scaKek++ ) {
+        const siitsiiKek = siitsiiQaqun2[hap6scaKek];
+        hap6sca.push([ siitsiiKek.kos * siitsiiKek.re, siitsiiKek.sin * siitsiiKek.re ]);
+        hac2h2.push([ siitsiiKek.kos * siitsiiKek.rs, siitsiiKek.sin * siitsiiKek.rs ]);
       }
       havem2.push([ ...hap6sca, ...hac2h2.slice(0o1, -0o1).reverse() ]);
     }
@@ -267,103 +267,103 @@ export function kf2Tap2Qoxa(haknece: readonly Knece[]): Tap2Qoxa {
   return { hateru, havem2, hatafkaq, rs: rsCatsara, re: reCatsara };
 }
 
-export function tamc2kTap2L6da(x: number, z: number, knece: readonly Knece[],
-  l6daSukf2q: ( x: number, z: number ) => number): number {
-  const hac2w2q = knece.map(b => [ b.ux, b.uz ] as [ number, number ]);
+export function tamc2kTap2L6da(pukazSefini: number, pukazL6da: number, knece: readonly Knece[],
+  l6daSukf2q: ( pukazSefini: number, pukazL6da: number ) => number): number {
+  const hac2w2q = knece.map(kneceKek => [ kneceKek.ux, kneceKek.uz ] as [ number, number ]);
 
-  const hapukaz = tamc2kBrakHal6da(x, z, hac2w2q, knece.map(b => b.p2somani), l6daSukf2q)
+  const hapukaz = tamc2kBrakHal6da(pukazSefini, pukazL6da, hac2w2q, knece.map(kneceKek => kneceKek.p2somani), l6daSukf2q)
     .filter(Number.isFinite);
   const pukazTeru = hapukaz.length ? Math.max(...hapukaz) : -Infinity;
   return Math.max(
-    surGrid(k6h6TeruDeVeb6kek(x, z, hac2w2q, K6H6AEKSTERAP2SOMANI, l6daSukf2q).hateru
+    surGrid(k6h6TeruDeVeb6kek(pukazSefini, pukazL6da, hac2w2q, K6H6AEKSTERAP2SOMANI, l6daSukf2q).hateru
       - K6H6AKMARL6DA),
     pukazTeru );
 }
 
-export function tamc2kTap2Vem2(x: number, z: number, knece: readonly Knece[],
-  l6daSukf2q: ( x: number, z: number ) => number): Tap2Vem2 {
-  const hac2w2q = knece.map(b => [ b.ux, b.uz ] as [ number, number ]);
-  const hap2somani = knece.map(b => b.p2somani);
-  const hal6da = tamc2kBrakHal6da(x, z, hac2w2q, hap2somani, l6daSukf2q)
+export function tamc2kTap2Vem2(pukazSefini: number, pukazL6da: number, knece: readonly Knece[],
+  l6daSukf2q: ( pukazSefini: number, pukazL6da: number ) => number): Tap2Vem2 {
+  const hac2w2q = knece.map(kneceKek => [ kneceKek.ux, kneceKek.uz ] as [ number, number ]);
+  const hap2somani = knece.map(kneceKek => kneceKek.p2somani);
+  const hal6da = tamc2kBrakHal6da(pukazSefini, pukazL6da, hac2w2q, hap2somani, l6daSukf2q)
     .map(l6da => Number.isFinite(l6da) ? l6da : NaN);
-  const fallback = tamc2kTap2L6da(x, z, knece, l6daSukf2q);
+  const fallback = tamc2kTap2L6da(pukazSefini, pukazL6da, knece, l6daSukf2q);
   return kf2Tap2Vem2(hac2w2q, hap2somani, hal6da, fallback);
 }
 
 export function vepaqIntersekcajHapa12(qena: THREE.Scene,
   n2k: [ number, number ][],
-  l6daSukf2q: ( x: number, z: number ) => number,
+  l6daSukf2q: ( pukazSefini: number, pukazL6da: number ) => number,
   dioritaPukek: THREE.MeshStandardMaterial,
   andezitaPukek: THREE.MeshStandardMaterial,
   hapukxe: Map<string, [ number, number ]> = new Map(),
   s2sabo: Map<string, number> = new Map(),
   hac2w2q: Map<string, [ number, number ][]> = new Map(),
-  mut6qSukf2q: ( x: number, z: number ) => number = l6daSukf2q,
+  mut6qSukf2q: ( pukazSefini: number, pukazL6da: number ) => number = l6daSukf2q,
   hap2somani: Map<string, number> = new Map()
 ): void {
   if ( n2k.length === 0o0 ) return;
 
-  const { teruPukek, bordaPukek } = kf2K6h6Hapukek(dioritaPukek, andezitaPukek, -0o3, -0o2, -0o1, -0o3);
+  const { teruPukek, bordaPukek } = kf2K6h6Hapukek(dioritaPukek, andezitaPukek, -0o4, -0o4, -0o3, -0o3);
   const habakaweKatoma = kf2QoxaK6h6();
-  for ( const [ x, z ] of n2k ) {
-    const ca3aq = x + "," + z;
+  for ( const [ pukazSefini, pukazL6da ] of n2k ) {
+    const ca3aq = pukazSefini + "," + pukazL6da;
     const knece = kf2Haknece(hac2w2q.get(ca3aq) ?? [], hapukxe.get(ca3aq),
       s2sabo.get(ca3aq) ?? 0o0, hap2somani.get(ca3aq) ?? K6H6ADIORITAP2SOMANI);
 
     const reg = tamc2kHavem2.get(ca3aq);
     const tap2L6da = reg ? reg.l6da
-      : surGrid(tamc2kTap2Vem2(x, z, knece, l6daSukf2q).l6da);
+      : surGrid(tamc2kTap2Vem2(pukazSefini, pukazL6da, knece, l6daSukf2q).l6da);
     const hapoligono = kf2Tap2Qoxa(knece);
     const vem2 = hapoligono.hateru.length;
     if ( vem2 < 0o3 ) continue;
     const eksterajHaxekuxa: [ number, number ][] = hapoligono.hatafkaq.map((tafkaq, k) =>
       [ Math.cos(tafkaq) * hapoligono.re[k], Math.sin(tafkaq) * hapoligono.re[k] ]);
 
-    const maltik = eksterajHaxekuxa.map(p =>
-      Math.min(tap2L6da, mut6qSukf2q(x + p[0o0], z + p[0o1])) - ANGULATSALETSALIRO);
+    const maltik = eksterajHaxekuxa.map(haxekuxaKek =>
+      Math.min(tap2L6da, mut6qSukf2q(pukazSefini + haxekuxaKek[0o0], pukazL6da + haxekuxaKek[0o1])) - ANGULATSALETSALIRO);
     const sost2Maltik = Math.min(tap2L6da - ANGULATSALETSALIRO, ...maltik);
 
     const hakekaf2: number[] = [ 0o0 ];
-    for ( let k = 0o1; k < vem2; k++ )
-      hakekaf2.push(hakekaf2[k - 0o1] + Math.max(0o0,
-        hapoligono.hatafkaq[k] - hapoligono.hatafkaq[k - 0o1]) * hapoligono.re[k]);
+    for ( let vem2Kek = 0o1; vem2Kek < vem2; vem2Kek++ )
+      hakekaf2.push(hakekaf2[vem2Kek - 0o1] + Math.max(0o0,
+        hapoligono.hatafkaq[vem2Kek] - hapoligono.hatafkaq[vem2Kek - 0o1]) * hapoligono.re[vem2Kek]);
     const tutaArko = hakekaf2[vem2 - 0o1] + Math.max(0o0,
       hapoligono.hatafkaq[0o0] + DUOBLAPI - hapoligono.hatafkaq[vem2 - 0o1]) * hapoligono.re[0o0];
 
-    type P3 = [ number, number, number ];
+    type TriN2k = [ number, number, number ];
     type UV = [ number, number ];
     const teruHaxekuxa: number[] = [], teruUV: number[] = [];
     const bordajHaxekuxa: number[] = [], bordajUV: number[] = [];
-    const tri = ( haxekuxa: number[], uv: number[], a: P3, b: P3, c: P3,
+    const tri = ( haxekuxa: number[], uv: number[], p3Saxe: TriN2k, p3Sost2: TriN2k, p3Tlakak: TriN2k,
       ua: UV, ub: UV, uc: UV ): void => {
-      haxekuxa.push(a[0o0], a[0o1], a[0o2], b[0o0], b[0o1], b[0o2], c[0o0], c[0o1], c[0o2]);
+      haxekuxa.push(p3Saxe[0o0], p3Saxe[0o1], p3Saxe[0o2], p3Sost2[0o0], p3Sost2[0o1], p3Sost2[0o2], p3Tlakak[0o0], p3Tlakak[0o1], p3Tlakak[0o2]);
       uv.push(ua[0o0], ua[0o1], ub[0o0], ub[0o1], uc[0o0], uc[0o1]);
     };
-    const b6vakanta = ( p: P3 ): UV => [ p[0o0], p[0o2] ];
-    const flanka = ( p: P3, kekaf2: number ): UV => [ kekaf2, p[0o1] ];
-    const n2k = ( k: number, r: number, y: number ): P3 =>
-      [ x + Math.cos(hapoligono.hatafkaq[k]) * r, y, z + Math.sin(hapoligono.hatafkaq[k]) * r ];
-    const sost2TeruP: P3 = [ x, tap2L6da, z ];
-    const sost2Kozunu: P3 = [ x, sost2Maltik, z ];
-    for ( let k = 0o0; k < vem2; k++ ) {
-      const k2 = ( k + 0o1 ) % vem2;
-      const arko2 = k2 === 0o0 ? tutaArko : hakekaf2[k2];
-      const ena = n2k(k, hapoligono.rs[k], tap2L6da);
-      const ena2 = n2k(k2, hapoligono.rs[k2], tap2L6da);
-      const p6sca = n2k(k, hapoligono.re[k], tap2L6da);
-      const ekstera2 = n2k(k2, hapoligono.re[k2], tap2L6da);
-      const uEna = b6vakanta(ena), uEna2 = b6vakanta(ena2),
-        uEkstera = b6vakanta(p6sca), uEkstera2 = b6vakanta(ekstera2);
+    const b6vakanta = ( triN2kVop2: TriN2k ): UV => [ triN2kVop2[0o0], triN2kVop2[0o2] ];
+    const flanka = ( triN2kVop2: TriN2k, kekaf2: number ): UV => [ kekaf2, triN2kVop2[0o1] ];
+    const n2k = ( hatafkaqKek: number, ka5ik: number, hal6da: number ): TriN2k =>
+      [ pukazSefini + Math.cos(hapoligono.hatafkaq[hatafkaqKek]) * ka5ik, hal6da, pukazL6da + Math.sin(hapoligono.hatafkaq[hatafkaqKek]) * ka5ik ];
+    const sost2Teru: TriN2k = [ pukazSefini, tap2L6da, pukazL6da ];
+    const sost2Kozunu: TriN2k = [ pukazSefini, sost2Maltik, pukazL6da ];
+    for ( let vem2Kek = 0o0; vem2Kek < vem2; vem2Kek++ ) {
+      const vem2Tlakak = ( vem2Kek + 0o1 ) % vem2;
+      const arko2 = vem2Tlakak === 0o0 ? tutaArko : hakekaf2[vem2Tlakak];
+      const ena = n2k(vem2Kek, hapoligono.rs[vem2Kek], tap2L6da);
+      const ena2 = n2k(vem2Tlakak, hapoligono.rs[vem2Tlakak], tap2L6da);
+      const p6sca = n2k(vem2Kek, hapoligono.re[vem2Kek], tap2L6da);
+      const ekstera2 = n2k(vem2Tlakak, hapoligono.re[vem2Tlakak], tap2L6da);
+      const enaUv = b6vakanta(ena), ena2Uv = b6vakanta(ena2),
+        eksteraUv = b6vakanta(p6sca), ekstera2Uv = b6vakanta(ekstera2);
 
-      tri(teruHaxekuxa, teruUV, sost2TeruP, ena2, ena,
-        b6vakanta(sost2TeruP), uEna2, uEna);
+      tri(teruHaxekuxa, teruUV, sost2Teru, ena2, ena,
+        b6vakanta(sost2Teru), ena2Uv, enaUv);
 
-      tri(bordajHaxekuxa, bordajUV, ena, ena2, ekstera2, uEna, uEna2, uEkstera2);
-      tri(bordajHaxekuxa, bordajUV, ena, ekstera2, p6sca, uEna, uEkstera2, uEkstera);
+      tri(bordajHaxekuxa, bordajUV, ena, ena2, ekstera2, enaUv, ena2Uv, ekstera2Uv);
+      tri(bordajHaxekuxa, bordajUV, ena, ekstera2, p6sca, enaUv, ekstera2Uv, eksteraUv);
 
-      const kozuni = n2k(k, hapoligono.re[k], maltik[k]);
-      const kozunu2 = n2k(k2, hapoligono.re[k2], maltik[k2]);
-      const ua = flanka(kozuni, hakekaf2[k]), ue = flanka(p6sca, hakekaf2[k]),
+      const kozuni = n2k(vem2Kek, hapoligono.re[vem2Kek], maltik[vem2Kek]);
+      const kozunu2 = n2k(vem2Tlakak, hapoligono.re[vem2Tlakak], maltik[vem2Tlakak]);
+      const ua = flanka(kozuni, hakekaf2[vem2Kek]), ue = flanka(p6sca, hakekaf2[vem2Kek]),
         ue2 = flanka(ekstera2, arko2), ub2 = flanka(kozunu2, arko2);
       tri(bordajHaxekuxa, bordajUV, kozuni, p6sca, ekstera2, ua, ue, ue2);
       tri(bordajHaxekuxa, bordajUV, kozuni, ekstera2, kozunu2, ua, ue2, ub2);

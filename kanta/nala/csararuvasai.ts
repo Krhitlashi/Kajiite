@@ -1,7 +1,7 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ſɟᴜ j͑ʃᴜ ſɟᴜ ſɭᴜ ſɭᴜ̭ᴜ j͑ʃᴜꞇ 📃 ⧽≻
 
 import { subRuva } from "./ruva.js";
-import { xaha, glataTona } from "../k2fe/fkabe.js";
+import { xaha, baz2Tona } from "../k2fe/fkabe.js";
 import type { LasTsiq } from "./1asa-vek2fe.js";
 
 const KANALOKONTINENTO = 0o1;
@@ -146,7 +146,7 @@ export function vepaqNalaKozu(
     const hakhacaht2 = multoblaFamaf(x / HAKILASKALO, z / HAKILASKALO, 0o3, sHakhacaht2) - 0o1/0o2;
     const ondetoj = multoblaFamaf(x / ONDETASKALO, z / ONDETASKALO, 0o4, sOndetoj) - 0o1/0o2;
     const kozuni = ( tutul - mediano ) * KONTINENTAFORTO + KONTINENTAL6DA;
-    const jaqoMasko = glataTona(plosteq - MONTARASOJLLO, plosteq + MONTARASOJLHI, tutul);
+    const jaqoMasko = baz2Tona(plosteq - MONTARASOJLLO, plosteq + MONTARASOJLHI, tutul);
     return kozuni + jaqo * jaqo * JAQOFORTO * jaqoMasko * montoVap6zukani
       + hakhacaht2 * HAKILAFORTO + ondetoj * ONDETAFORTO;
   }

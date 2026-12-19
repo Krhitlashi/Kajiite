@@ -43,8 +43,8 @@ for ( let s2cax2l = 0o0; s2cax2l < HAQAKAJ2.length; s2cax2l++ ) {
   console.log(`  ｡ ſןᴜ ſᶘɹ ʌ ſᶘɹ ſɭɔ ${c2naH6kuni.toFixed(0o2)} @${c2naKsaka} ｡ ɭl̀ᴜ ʌ ſɭᴜc̗ ɭʃɜ ${c2naZ.toFixed(0o2)}` +
     ` ｡ ſןw ſɭᴜƴ ʌ j͑ʃп́ꞇ ${qa3akakP2somani.toFixed(0o2)} ｡ ſןᴜ ſᶘɹ ʌ ɽ͑ʃ'ᴜ ſ͕ɭᴜ ${vek2fe}` +
     ( vek2fe ? "  ſ̀ȷᴜ̩ ſɭɹ }ʃꞇ" : "" ) );
-  console.log(`  ｡ ɽ͑ʃ'ᴜ ſ͕ɭᴜ ${cakamaha.landejaY.toFixed(0o2)} ｡ ſןᴜ ſᶘɹ ${b6qaiQafej2.toFixed(0o2)}` +
-    ` ｡ j͐ʃᴜɔ˞ ${( b6qaiQafej2 - cakamaha.landejaY ).toFixed(0o2)}` +
+  console.log(`  ｡ ɽ͑ʃ'ᴜ ſ͕ɭᴜ ${cakamaha.qakaj2Hal6da.toFixed(0o2)} ｡ ſןᴜ ſᶘɹ ${b6qaiQafej2.toFixed(0o2)}` +
+    ` ｡ j͐ʃᴜɔ˞ ${( b6qaiQafej2 - cakamaha.qakaj2Hal6da ).toFixed(0o2)}` +
     ` ｡ ſɟᴜ ſןᴜ ɭʃэ ${cakamaha.qakaj2Ca1at6N2k.length} ｡ }ʃɹƽ` +
     ` ｡ ſɭɜc̗ ɭʃɜ ʌ j͑ʃɔ ſȷꞇ }ʃꞇ ʌ ſןᴜ ſᶘɹ ${K6H6AEKSTERAP2SOMANI.toFixed(0o2)} / ɽ͑ʃ'ᴜ ſ͕ɭᴜ ${p2somani.toFixed(0o2)}` +
     ` ｡ ſןᴜ ſᶘɹ ɭl̀w ſȷw ${K6H6ATRUAP2SOMANI.toFixed(0o2)}` );

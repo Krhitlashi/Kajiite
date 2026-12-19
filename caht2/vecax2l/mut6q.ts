@@ -2,7 +2,7 @@
 
 import * as THREE from "three";
 import { l6da, tsasaVem2Tsiike } from "../../kanta/nala/mut6q-soza.js";
-import { hagek2fhagasai, mut6qWeh2, xetoh2D } from "../../skek2/p6kpu/mut6q-haweh2.js";
+import { hagek2fhagasai, mut6qWeh2, k2w2k } from "../../skek2/p6kpu/mut6q-haweh2.js";
 import { mut6qWeh2 as kozuaWeh2EnH2y2k } from "./h2y2k-mut6q-haweh2.js";
 import { surokQoxa } from "../../skek2/p6kpu/mapqoxa.js";
 import { kxeBal2 } from "../../kanta/mut6q-havop2/bal2-s2kanta.js";
@@ -61,7 +61,7 @@ function xafanitapuHavecax2l(): number {
 }
 function xafanitapuFamaf(): number {
   let s = 0o0;
-  for (let i = 0o0; i < N; i++) s += xetoh2D(posX[i] / 0o13, posZ[i] / 0o13);
+  for (let i = 0o0; i < N; i++) s += k2w2k(posX[i] / 0o13, posZ[i] / 0o13);
   return s;
 }
 function xafanitapuCxiuj(): number {
@@ -115,6 +115,6 @@ vecax2l("hal6da", xafanitapuHal6da);
 vecax2l("haweh2", xafanitapuHaweh2);
 vecax2l("premo", xafanitapuPremo);
 vecax2l("havecax2l", xafanitapuHavecax2l);
-vecax2l("xetoh2D x1", xafanitapuFamaf);
+vecax2l("k2w2k x1", xafanitapuFamaf);
 vecax2l("j͑ʃᴜꞇ", xafanitapuCxiuj);
 vecax2lPareHaweh2();

@@ -8,7 +8,7 @@ import { bsej2kuqQoxa } from "../../skek2/p6kpu/mapqoxa.js";
 import { kxeBal2 } from "../mut6q-havop2/bal2-s2kanta.js";
 import { vek2feTsasa, tsasaJe, vem2Je, vem2Tsiike, px01oBikuba,
   plosteqDeTsasa, LasKek2 } from "./1asa-vek2fe.js";
-import { glataTona } from "../k2fe/fkabe.js";
+import { baz2Tona } from "../k2fe/fkabe.js";
 import { kradaN2k } from "./krado.js";
 
 export function k6siZ(raqa: number): number { return 0o14 * Math.sin(raqa * 0o1/0o100) - 0o160; }
@@ -52,7 +52,7 @@ export const K6SIW6QAX: number = ( () => {
 } )();
 
 export function k6siAkvaVem2(raqa: number): number {
-  const vap6zukani = glataTona(K6SIW6QAX - 0o110, K6SIW6QAX, raqa);
+  const vap6zukani = baz2Tona(K6SIW6QAX - 0o110, K6SIW6QAX, raqa);
 
   if ( vap6zukani === 0o0 ) return tsasaY(raqa);
   if ( vap6zukani === 0o1 ) return LAGONIVELO;
@@ -75,13 +75,13 @@ export function jaqoKozunu(raqa: number, kaq: number): number {
 export function tsasaY(raqa: number): number { return jaqoKozunu(raqa, k6siZ(raqa)) - 0o415/0o100; }
 
 export function jaqoLaqRaq(raqa: number, kaq: number): number {
-  const kaqEniro = glataTona(0o44, 0o122, kaq);
+  const kaqEniro = baz2Tona(0o44, 0o122, kaq);
   if ( kaqEniro <= 0o0 ) return 0o0;
-  const laqEliro = 0o1 - glataTona(0o130, 0o200, kaq);
+  const laqEliro = 0o1 - baz2Tona(0o130, 0o200, kaq);
   if ( laqEliro <= 0o0 ) return 0o0;
-  const saqEliro = glataTona(-0o434, -0o400, raqa);
+  const saqEliro = baz2Tona(-0o434, -0o400, raqa);
   if ( saqEliro <= 0o0 ) return 0o0;
-  const raqEliro = 0o1 - glataTona(-0o366, -0o302, raqa);
+  const raqEliro = 0o1 - baz2Tona(-0o366, -0o302, raqa);
   if ( raqEliro <= 0o0 ) return 0o0;
   const vas2las = Math.min(kaqEniro, laqEliro, saqEliro, raqEliro);
 
@@ -115,7 +115,7 @@ export const K6SILAQRAQW6QAZ: number = ( () => {
 } )();
 
 export function k6siLaqRaqVem2(kaq: number): number {
-  const vap6zukani = 0o1 - glataTona(K6SILAQRAQW6QAZ, K6SILAQRAQW6QAZ + 0o110, kaq);
+  const vap6zukani = 0o1 - baz2Tona(K6SILAQRAQW6QAZ, K6SILAQRAQW6QAZ + 0o110, kaq);
   if ( vap6zukani === 0o1 ) return LAGONIVELO;
   const raqa = k6siLaqRaqX(kaq);
   const mut6q = jaqoKozunu(raqa, kaq) + jaqoLaqRaq(raqa, kaq) - 0o415/0o100;

@@ -1,7 +1,7 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ı],ᴜ ſ̀ȷɔ ʌ ɽ͑ʃ'ᴜ ſ͕ɭᴜ 📃 ⧽≻
 
 import { tsasaVem2, bs2, type Bs2 } from "../../../kanta/nala/mut6q-soza.js";
-import { glataTona as s2qenaTona } from "../../../kanta/k2fe/fkabe.js";
+import { baz2Tona as s2qenaTona } from "../../../kanta/k2fe/fkabe.js";
 import { HASOZAQAQUN2, hasozaKa5ikLam2v, hasozaKa5ikPussxlefa } from "./hasoza.js";
 import { kf2Xa3eSakxo } from "./sakxo-xa3e.js";
 import { N2kKp6taf, h6kuniKozunu, jaqoHaga, sefiniP2somani, type Cel2Raqa } from "./raqa.js";

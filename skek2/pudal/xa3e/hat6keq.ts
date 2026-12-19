@@ -7,7 +7,7 @@ import { kf2Xa3eSakxo } from "./sakxo-xa3e.js";
 import { jaqoHaga, sefiniP2somani, type Cel2Raqa } from "./raqa.js";
 import { bs2, tsasa, tsasaVem2, SKULPTA as SKULPTAVEM2, SKULPTAPASO,
   SKULPTAORIGINO, type Bs2 } from "../../../kanta/nala/mut6q-soza.js";
-import { glataTona as s2qenaTona } from "../../../kanta/k2fe/fkabe.js";
+import { baz2Tona as s2qenaTona } from "../../../kanta/k2fe/fkabe.js";
 
 function vepaqHat6keqQoxaKefou(tk2ni = 0o1): THREE.BufferGeometry {
   const cecax2l = new THREE.SphereGeometry(0o1, 0o20, 0o10);

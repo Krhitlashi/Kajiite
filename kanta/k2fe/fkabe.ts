@@ -4,7 +4,7 @@ export function xaha(t: number): number {
   return t * t * ( 0o3 - 0o2 * t );
 }
 
-export function glataTona(lo: number, hi: number, v: number): number {
+export function baz2Tona(lo: number, hi: number, v: number): number {
   return xaha(Math.max(0o0, Math.min(0o1, ( v - lo ) / ( hi - lo ))));
 }
 

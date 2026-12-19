@@ -2,25 +2,32 @@
 
 import * as THREE from "three";
 import { kf2P2t6zoTahaq } from "./pukek.js";
+import { kf2Sakxo } from "../caq2q.js";
 
 export function kf2NebulTavolanCac2sex(): THREE.CanvasTexture {
-  const s = 0o400;
-  return kf2P2t6zoTahaq(s, s, ( kuns2bana ) => {
-    kuns2bana.clearRect(0o0, 0o0, s, s);
-    const haxet7 = 0o40;
-    for ( let i = 0o0; i < haxet7; i++ ) {
-      const x = Math.random() * s, y = Math.random() * s;
-      const r = s * ( 0o1/0o4 + Math.random() * 0o1/0o2 );
-      const denso = 0o7/0o40 + Math.random() * 0o13/0o40;
-      const weh2 = `rgba(200,216,216,${denso.toFixed(0o2)})`;
-      for ( const dx of [ -s, 0o0, s ] ) {
-        for ( const dy of [ -s, 0o0, s ] ) {
-          const g = kuns2bana.createRadialGradient(x + dx, y + dy, 0o0, x + dx, y + dy, r);
-          g.addColorStop(0o0, weh2);
-          g.addColorStop(0o1, "rgba(200,216,216,0)");
-          kuns2bana.fillStyle = g;
+  const nebulaP2somani = 0o400;
+  return kf2P2t6zoTahaq(nebulaP2somani, nebulaP2somani, ( kuns2bana ) => {
+    kuns2bana.clearRect(0o0, 0o0, nebulaP2somani, nebulaP2somani);
+    const sakxo = kf2Sakxo(0o3141);
+    const kapsuloK2fe = 0o14;
+    for ( let kapsuloK2feKek = 0o0; kapsuloK2feKek < kapsuloK2fe; kapsuloK2feKek++ ) {
+      const n2kSefini = sakxo() * nebulaP2somani;
+      const n2kL6da = ( kapsuloK2feKek + 0o1/0o2 ) / kapsuloK2fe * nebulaP2somani + ( sakxo() - 0o1/0o2 ) * ( nebulaP2somani / 0o20 );
+      const kapsuloSefini = nebulaP2somani * ( 0o3/0o10 + sakxo() * 0o3/0o10 );
+      const kapsuloL6da = nebulaP2somani * ( 0o1/0o14 + sakxo() * 0o1/0o14 );
+      const kapsuloPukaz = kapsuloL6da / 0o2;
+      const weh2Kek = 0o3/0o20 + sakxo() * 0o3/0o20;
+      const weh2P6sca = `rgba(200,216,216,${weh2Kek.toFixed(0o2)})`;
+      const weh2C2h2 = `rgba(224,232,232,${( weh2Kek * 0o6/0o5 ).toFixed(0o2)})`;
+      for ( const h6kuniSefini of [ -nebulaP2somani, 0o0, nebulaP2somani ] ) {
+        for ( const h6kuniL6da of [ -nebulaP2somani, 0o0, nebulaP2somani ] ) {
+          kuns2bana.fillStyle = weh2P6sca;
           kuns2bana.beginPath();
-          kuns2bana.arc(x + dx, y + dy, r, 0o0, Math.PI * 0o2);
+          kuns2bana.roundRect(n2kSefini + h6kuniSefini - kapsuloSefini / 0o2, n2kL6da + h6kuniL6da - kapsuloL6da / 0o2, kapsuloSefini, kapsuloL6da, kapsuloPukaz);
+          kuns2bana.fill();
+          kuns2bana.fillStyle = weh2C2h2;
+          kuns2bana.beginPath();
+          kuns2bana.roundRect(n2kSefini + h6kuniSefini - kapsuloSefini * 0o3/0o10, n2kL6da + h6kuniL6da - kapsuloL6da * 0o3/0o10, kapsuloSefini * 0o3/0o5, kapsuloL6da * 0o3/0o5, kapsuloPukaz * 0o3/0o5);
           kuns2bana.fill();
         }
       }

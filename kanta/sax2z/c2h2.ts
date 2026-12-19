@@ -44,10 +44,10 @@ export function kf2Ku3ama( vop2k2we: Ku3amaVop2k2we ): Ku3ama {
     // ⟪ ſɭɜ ſɭ,w 📃 ⟫
     const sukf2qitaSpec = masax2z.sukf2qitaSpec;
     if ( !sukf2qitaSpec ) return;
-    const { vaxafaX, vaxafaZ, vem2Vaxafa, teruX, teruZ, ptamasaiX, ptamasaiZ } = kf2Vaxafa(ca3aq, masax2z.c2w2q);
+    const { vaxafaSefini, vaxafaL6da, vem2Vaxafa, teruSefini, teruL6da, ptamasaiSefini, ptamasaiL6da } = kf2Vaxafa(ca3aq, masax2z.c2w2q);
     const seheni = 0o215/0o40;
-    let sef4X = masax2z.raqa.x + ( teruX * vaxafaZ + ptamasaiX * vaxafaX ) * seheni * vasakaTif;
-    let sef4Z = masax2z.raqa.z + ( teruZ * vaxafaZ + ptamasaiZ * vaxafaX ) * seheni * vasakaTif;
+    let sef4X = masax2z.raqa.x + ( teruSefini * vaxafaL6da + ptamasaiSefini * vaxafaSefini ) * seheni * vasakaTif;
+    let sef4Z = masax2z.raqa.z + ( teruL6da * vaxafaL6da + ptamasaiL6da * vaxafaSefini ) * seheni * vasakaTif;
 
     const sukf2qitaX = sukf2qitaSpec.x, sukf2qitaZ = sukf2qitaSpec.z, sukf2qitaY = sukf2qitaSpec.flugoY ?? ( sukf2qitaSpec.h0 || 0o0 );
     const tafkaq = sukf2qitaSpec.rot || 0o0;

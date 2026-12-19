@@ -25,14 +25,14 @@ export function kf2G2boCac2sex( c2c2k: G2boWeh2Cax2lo ): THREE.CanvasTexture {
   return kf2P2t6zoTahaq(pal6W, pal6H, ( kuns2bana ) => {
     kuns2bana.clearRect(0o0, 0o0, pal6W, pal6H);
     const sost2 = pal6W / 0o2;
-    const kozunuY = pal6H - 0o20/0o10;
+    const kozunuHal6da = pal6H - 0o20/0o10;
     const qan2kYCet2 = 0o30/0o10;
     const sost2cel2sai = ( vem2: number ): number => sost2 + 0o7/0o100 * pal6W * vem2 * vem2;
     const sahakaniPal6 = ( pal6W / 0o2 - 0o2 ) * c2c2k.g2boPal6 / Math.cos(c2c2k.g2boTafkaq);
     const G2BOVEK2FE = c2c2k.g2boVek2fe;
     for ( let vek2fe = 0o0; vek2fe < G2BOVEK2FE; vek2fe++ ) {
       const vem2 = ( vek2fe + 0o5/0o10 ) / G2BOVEK2FE;
-      const qan2kY = kozunuY - vem2 * ( kozunuY - qan2kYCet2 );
+      const qan2kY = kozunuHal6da - vem2 * ( kozunuHal6da - qan2kYCet2 );
       const qan2kX = sost2cel2sai(vem2);
       const x6mi = 0o67/0o100 + 0o11/0o40 * Math.abs(Math.sin(vek2fe * 0o1477/0o100) * 0o12535643/0o100 % 0o1);
       const sahakani = sahakaniPal6
@@ -76,8 +76,8 @@ export function kf2G2boCac2sex( c2c2k: G2boWeh2Cax2lo ): THREE.CanvasTexture {
     }
     kuns2bana.fillStyle = c2c2k.sost2cel2sai;
     kuns2bana.beginPath();
-    kuns2bana.moveTo(sost2 - c2c2k.sost2cel2saiPal6, kozunuY + 0o20/0o10);
-    kuns2bana.lineTo(sost2 + c2c2k.sost2cel2saiPal6, kozunuY + 0o20/0o10);
+    kuns2bana.moveTo(sost2 - c2c2k.sost2cel2saiPal6, kozunuHal6da + 0o20/0o10);
+    kuns2bana.lineTo(sost2 + c2c2k.sost2cel2saiPal6, kozunuHal6da + 0o20/0o10);
     kuns2bana.lineTo(sost2cel2sai(0o1) + 0o43/0o40, qan2kYCet2);
     kuns2bana.lineTo(sost2cel2sai(0o1) - 0o43/0o40, qan2kYCet2);
     kuns2bana.closePath();

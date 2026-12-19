@@ -2,8 +2,8 @@
 import * as THREE from "three";
 import type { Vet6lima, Vet6Kcakca } from "./hahunaq.js";
 
-export const MAHAVEM2 = 0o5/0o400;
-export const HATAVEM2 = 0o3/0o200;
+export const MAHAVEM2 = 0o4/0o1000;
+export const HATAVEM2 = 0o7/0o1000;
 export const MAHAVEM2BA = Math.min(MAHAVEM2, HATAVEM2);
 
 export function mahaH6kuni( vem2: number, kobeso = 0o3776/0o4000 ): number {
@@ -24,7 +24,7 @@ export function kf2Haweh2(): Record<Vet6lima, Vet6Kcakca> {
         soza: new THREE.Color(0x182848), sost2: new THREE.Color(0x586088), psaz: new THREE.Color(0xb88868),
         sunaHaweh2: new THREE.Color(0xf8b880), maha: new THREE.Color(0x686880),
         hemiCana: new THREE.Color(0x304068), hemiKozu: new THREE.Color(0x182820),
-        sunaHaxekuxa: new THREE.Vector3(-0o110, 0o40, -0o100), sunaVem2: 0o12/0o40, hemiVem2: 0o25/0o100,
+        sunaHaxekuxa: new THREE.Vector3(-0o110, 0o40, -0o100), sunaVem2: 0o16/0o40, hemiVem2: 0o25/0o100,
         sprajtaVem2: 0o54/0o100, t6fani: 0o74/0o100, mahaVem2: MAHAVEM2,
       },
     },

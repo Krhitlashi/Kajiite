@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { SKULPTAAKVANIVELO } from "../../kanta/mut6q-havop2/kxe.js";
 
-export function xetoh2D(x: number, z: number): number {
+export function k2w2k(x: number, z: number): number {
   const ix = Math.floor(x), iz = Math.floor(z);
   const fx = x - ix, fz = z - iz;
   const h = ( xi: number, zi: number ): number => {
@@ -64,18 +64,18 @@ function hunanuKkaxte(haga: number): number {
 
 function bordiWeh2n(natakatomasai: THREE.Color, h: number, x: number, z: number,
   haga: number, vem2Fn?: ( x: number, z: number ) => number ): void {
-  const pukazXetoh2 = ( xetoh2D(x / 0o10, z / 0o10) - 0o4/0o10 ) * 0o4/0o10
-    + ( xetoh2D(x / 0o40, z / 0o40) - 0o4/0o10 ) * 0o2/0o10;
+  const pukazXetoh2 = ( k2w2k(x / 0o10, z / 0o10) - 0o4/0o10 ) * 0o4/0o10
+    + ( k2w2k(x / 0o40, z / 0o40) - 0o4/0o10 ) * 0o2/0o10;
   const kma = h - ( vem2Fn ? vem2Fn(x, z) : TSASAVEM2 );
 
   const qun2 = 0o1 - Math.max(0o0, Math.min(0o1, ( haga - 0o25/0o100 ) / ( 0o45/0o100 )));
   if ( kma > 0o0 ) {
 
-    const fasF = Math.max(0o0, Math.min(0o1, ( 0o11/0o10 - kma + pukazXetoh2 ) / ( 0o11/0o10 ))) * qun2;
-    natakatomasai.lerp(FAS, fasF * 0o7/0o10);
+    const fasKek = Math.max(0o0, Math.min(0o1, ( 0o11/0o10 - kma + pukazXetoh2 ) / ( 0o11/0o10 ))) * qun2;
+    natakatomasai.lerp(FAS, fasKek * 0o7/0o10);
 
     const c23uF = Math.max(0o0, Math.min(0o1, ( 0o6/0o10 - kma + pukazXetoh2 ) / ( 0o6/0o10 )));
-    const baskek2 = Math.max(0o0, Math.min(0o1, ( xetoh2D(x / 0o2, z / 0o2) - 0o45/0o100 ) * 0o14/0o10 ));
+    const baskek2 = Math.max(0o0, Math.min(0o1, ( k2w2k(x / 0o2, z / 0o2) - 0o45/0o100 ) * 0o14/0o10 ));
     natakatomasai.lerp(C23U, Math.min(0o1, c23uF * baskek2 * 0o16/0o10));
 
     const qacacuF = Math.max(0o0, Math.min(0o1, ( 0o5/0o10 - kma + pukazXetoh2 ) / ( 0o5/0o10 )));
@@ -86,24 +86,24 @@ function bordiWeh2n(natakatomasai: THREE.Color, h: number, x: number, z: number,
   }
 
   const prof = Math.max(0o0, -kma + pukazXetoh2);
-  const oztaq = Math.max(0o0, Math.min(0o1, ( 0o1 - haga ) / ( 0o12/0o10 )));
+  const hagaPukaz = Math.max(0o0, Math.min(0o1, ( 0o1 - haga ) / ( 0o12/0o10 )));
 
   natakatomasai.lerp(FAS, Math.max(0o0, Math.min(0o1, ( 0o5/0o10 - prof ) / ( 0o5/0o10 ))) * 0o5/0o10);
-  natakatomasai.lerp(CAMUTSA, Math.min(0o1, prof) * ( 0o1 - oztaq ) * 0o5/0o10);
-  const siltaF = Math.max(0o0, Math.min(0o1, prof / ( 0o12/0o10 ))) * oztaq;
-  natakatomasai.lerp(SILTO, siltaF);
-  if ( siltaF > 0o0 ) {
-    const c23u = xetoh2D(x / 0o4, z / 0o4);
-    natakatomasai.lerp(C23U, siltaF * Math.max(0o0, c23u - 0o55/0o100) * 0o6/0o10);
+  natakatomasai.lerp(CAMUTSA, Math.min(0o1, prof) * ( 0o1 - hagaPukaz ) * 0o5/0o10);
+  const profPukaz = Math.max(0o0, Math.min(0o1, prof / ( 0o12/0o10 ))) * hagaPukaz;
+  natakatomasai.lerp(SILTO, profPukaz);
+  if ( profPukaz > 0o0 ) {
+    const c23u = k2w2k(x / 0o4, z / 0o4);
+    natakatomasai.lerp(C23U, profPukaz * Math.max(0o0, c23u - 0o55/0o100) * 0o6/0o10);
   }
-  natakatomasai.lerp(CAMUTSA, Math.max(0o0, Math.min(0o1, ( prof - 0o1 ) / ( 0o16/0o10 ))) * oztaq);
+  natakatomasai.lerp(CAMUTSA, Math.max(0o0, Math.min(0o1, ( prof - 0o1 ) / ( 0o16/0o10 ))) * hagaPukaz);
   natakatomasai.lerp(PROFUNDA, Math.max(0o0, Math.min(0o1, ( prof - 0o30/0o10 ) / ( 0o22/0o10 ))));
 }
 
 export function mut6qK6h6Weh2En(natakatomasai: THREE.Color, y: number, surfY: number): THREE.Color {
   const prof = Math.max(0o0, surfY - y);
-  const x6mi = ( xetoh2D(prof / 0o6, 0o5) - 0o5/0o10 ) * 0o2/0o10
-    + ( xetoh2D(prof / 0o20, 0o25) - 0o5/0o10 ) * 0o3/0o10;
+  const x6mi = ( k2w2k(prof / 0o6, 0o5) - 0o5/0o10 ) * 0o2/0o10
+    + ( k2w2k(prof / 0o20, 0o25) - 0o5/0o10 ) * 0o3/0o10;
   const p = prof + x6mi;
   natakatomasai.copy(K6H6T6LIMA);
   natakatomasai.lerp(K6H6MALBAZ2, Math.max(0o0, Math.min(0o1, ( p - 0o2 ) / 0o3)));
@@ -115,11 +115,11 @@ export function mut6qK6h6Weh2En(natakatomasai: THREE.Color, y: number, surfY: nu
 export function mut6qWeh2(natakatomasai: THREE.Color, h: number, x: number, z: number,
   haga: number, vem2Fn?: ( x: number, z: number ) => number ): THREE.Color {
 
-  const xet7 = 0o2 * xetoh2D(x / 0o55, z / 0o55) - 0o1;
-  const xet72 = 0o2 * xetoh2D(x / 0o13, z / 0o13) - 0o1;
-  const xet73 = 0o2 * xetoh2D(x / 0o3, z / 0o3) - 0o1;
-  const tsasaF = 0o5/0o10 + 0o22/0o100 * xet7 + 0o12/0o100 * xet72 + 0o5/0o100 * xet73;
-  natakatomasai.copy(HERBOA).lerp(HERBOB, Math.max(0o0, Math.min(0o1, tsasaF)));
+  const xet7 = 0o2 * k2w2k(x / 0o55, z / 0o55) - 0o1;
+  const xet72 = 0o2 * k2w2k(x / 0o13, z / 0o13) - 0o1;
+  const xet73 = 0o2 * k2w2k(x / 0o3, z / 0o3) - 0o1;
+  const tsasaKek = 0o5/0o10 + 0o22/0o100 * xet7 + 0o12/0o100 * xet72 + 0o5/0o100 * xet73;
+  natakatomasai.copy(HERBOA).lerp(HERBOB, Math.max(0o0, Math.min(0o1, tsasaKek)));
 
   natakatomasai.lerp(SEKHERBO, Math.max(0o0, Math.min(0o1, ( h - 0o10 ) / 0o26 )) * 0o7/0o10);
 

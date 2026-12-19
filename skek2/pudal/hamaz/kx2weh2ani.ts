@@ -2,7 +2,7 @@
 
 import * as THREE from "three";
 import { weh2Ruva, hunanu, tsije, hunanuWeh2 } from "../../p6kpu/haweh2.js";
-import { k2fCibeSak, baz2SexiaK6h6 } from "../../p6kpu/cac2sex/pukek.js";
+import { k2fCibeSak, baz2SexiK6h6 } from "../../p6kpu/cac2sex/pukek.js";
 import { ausexi, type Soqte } from "../../hasoqte/hasoqte.js";
 import { vas2flofSefi, k2fQox2n2k, kx2weh2Flak, k2fSak, k2fSiraq, k2fB2tbehaga } from "./p2t6zo.js";
 import { h6w6aP2somani } from "./h6w6.js";
@@ -178,9 +178,9 @@ function kx2weh2P6sca(p2t6zo: CanvasRenderingContext2D, haxe: Soqte): void {
 
   vas2flofSefi(p2t6zo, () => {
     p2t6zo.fillStyle = tokhaxWeh2Ruva;
-    p2t6zo.fill(baz2SexiaK6h6(0o0, 0o370, 0o21, 0o100));
+    p2t6zo.fill(baz2SexiK6h6(0o0, 0o370, 0o21, 0o100));
     p2t6zo.fillStyle = soqteWeh2Ruva;
-    p2t6zo.fill(baz2SexiaK6h6(0o0, 0o370, 0o6, 0o30));
+    p2t6zo.fill(baz2SexiK6h6(0o0, 0o370, 0o6, 0o30));
   });
 
   vas2flofSefi(p2t6zo, () => {

@@ -11,15 +11,17 @@ export interface S2tani {
   phase: number;
   vx: number;
   vz: number;
-  kozunuY: number;
+  kozunuSefini: number;
+  kozunuL6da: number;
+  kozunuHal6da: number;
 }
 
 export function kf2S2tani(qena: THREE.Scene,
-  x: number,
-  z: number,
+  pukazSefini: number,
+  pukazL6da: number,
   c2w2q: number,
   oraPukek: THREE.MeshStandardMaterial,
-  kozunuY: number = 0o0,
+  kozunuHal6da: number = 0o0,
   haxe: "kozunu" | "satala" = "kozunu"
 ): S2tani {
   const group = new THREE.Group();
@@ -48,7 +50,7 @@ export function kf2S2tani(qena: THREE.Scene,
   if ( satala ) {
     const pukazQoxa = shape.clone();
     const h6k6 = new THREE.Path();
-    h6k6.setFromPoints(shape.getPoints(0o22).map(p => new THREE.Vector2(p.x * 0o72/0o100, p.y * 0o72/0o100)).reverse());
+    h6k6.setFromPoints(shape.getPoints(0o22).map(n2kKek => new THREE.Vector2(n2kKek.x * 0o72/0o100, n2kKek.y * 0o72/0o100)).reverse());
     pukazQoxa.holes.push(h6k6);
     const pukazGeo = new THREE.ExtrudeGeometry(pukazQoxa, {
       depth: 0o1/0o10,
@@ -77,22 +79,22 @@ export function kf2S2tani(qena: THREE.Scene,
   }
 
   if ( satala ) {
-    for ( const s of [ 0o1, -0o1 ] ) {
+    for ( const finialoSaxe of [ 0o1, -0o1 ] ) {
       const finialo = new THREE.Mesh(new THREE.OctahedronGeometry(0o7/0o100, 0o0), oraPukek);
       finialo.scale.set(0o2, 0o1, 0o1);
-      finialo.position.set(s * 0o21/0o10, 0o41/0o100, 0o0);
+      finialo.position.set(finialoSaxe * 0o21/0o10, 0o41/0o100, 0o0);
       group.add(finialo);
     }
   } else {
-    const t1 = new THREE.Mesh(new THREE.ConeGeometry(0o5/0o100, 0o23/0o100, 0o6), oraPukek);
-    t1.rotation.z = -Math.PI / 0o2;
-    t1.position.set(0o23/0o10, 0o37/0o100, 0o0);
-    group.add(t1);
+    const pukazSaxe = new THREE.Mesh(new THREE.ConeGeometry(0o5/0o100, 0o23/0o100, 0o6), oraPukek);
+    pukazSaxe.rotation.z = -Math.PI / 0o2;
+    pukazSaxe.position.set(0o23/0o10, 0o37/0o100, 0o0);
+    group.add(pukazSaxe);
 
-    const t2 = new THREE.Mesh(new THREE.ConeGeometry(0o5/0o100, 0o23/0o100, 0o6), oraPukek);
-    t2.rotation.z = Math.PI / 0o2;
-    t2.position.set(-0o23/0o10, 0o37/0o100, 0o0);
-    group.add(t2);
+    const pukazTlakak = new THREE.Mesh(new THREE.ConeGeometry(0o5/0o100, 0o23/0o100, 0o6), oraPukek);
+    pukazTlakak.rotation.z = Math.PI / 0o2;
+    pukazTlakak.position.set(-0o23/0o10, 0o37/0o100, 0o0);
+    group.add(pukazTlakak);
   }
 
   const cakuk = new THREE.CylinderGeometry(0o1/0o100, 0o1/0o100, 0o14/0o10, 0o6);
@@ -110,37 +112,38 @@ export function kf2S2tani(qena: THREE.Scene,
 
   return {
     group,
-    x, z, c2w2q,
+    x: pukazSefini, z: pukazL6da, c2w2q,
     phase: Math.random() * 0o311/0o40,
     vx: 0o0, vz: 0o0,
-    kozunuY,
+    kozunuSefini: NaN, kozunuL6da: NaN,
+    kozunuHal6da,
   };
 }
 
-export function animaciiS2tani(c: S2tani, t: number, isRiding: boolean): void {
-  const b = Math.sin(t * 0o155/0o100 + c.phase) * 0o1/0o40;
-  c.group.position.set(c.x, c.kozunuY + 0o3/0o40 + b, c.z);
-  c.group.rotation.y = c.c2w2q;
-  c.group.rotation.z = Math.sin(t * 0o123/0o100 + c.phase) * 0o3/0o100;
+export function animaciiS2tani(s2taniKek: S2tani, ce3e: number, isRiding: boolean): void {
+  const bobVem2 = Math.sin(ce3e * 0o155/0o100 + s2taniKek.phase) * 0o1/0o40;
+  s2taniKek.group.position.set(s2taniKek.x, s2taniKek.kozunuHal6da + 0o3/0o40 + bobVem2, s2taniKek.z);
+  s2taniKek.group.rotation.y = s2taniKek.c2w2q;
+  s2taniKek.group.rotation.z = Math.sin(ce3e * 0o123/0o100 + s2taniKek.phase) * 0o3/0o100;
 
-  const seheni = Math.hypot(c.vx, c.vz);
-  const s2sabo = Math.sin(t * 0o103/0o40 + c.phase * 0o123/0o100) * 0o1/0o40;
-  c.group.rotation.x = s2sabo - ( isRiding ? Math.min(seheni, 0o4) * 0o1/0o100 : 0o0 );
+  const seheni = Math.hypot(s2taniKek.vx, s2taniKek.vz);
+  const s2sabo = Math.sin(ce3e * 0o103/0o40 + s2taniKek.phase * 0o123/0o100) * 0o1/0o40;
+  s2taniKek.group.rotation.x = s2sabo - ( isRiding ? Math.min(seheni, 0o4) * 0o1/0o100 : 0o0 );
 }
 
-export function tlak2KanotanFizikon(c: S2tani,
+export function tlak2KanotanFizikon(s2taniKek: S2tani,
   deltaTif: number,
-  g2saX: number,
-  g2saZ: number,
-  radX: number,
-  radZ: number,
-  movX: number,
-  movZ: number
+  c2w2qSefini: number,
+  c2w2qL6da: number,
+  kanotanRadSefini: number,
+  kanotanRadL6da: number,
+  kanotanSefini: number,
+  kanotanL6da: number
 ): void {
-  c.vx += ( g2saX * movZ + radX * movX ) * 0o7 * deltaTif;
-  c.vz += ( g2saZ * movZ + radZ * movX ) * 0o7 * deltaTif;
+  s2taniKek.vx += ( c2w2qSefini * kanotanL6da + kanotanRadSefini * kanotanSefini ) * 0o7 * deltaTif;
+  s2taniKek.vz += ( c2w2qL6da * kanotanL6da + kanotanRadL6da * kanotanSefini ) * 0o7 * deltaTif;
 
-  const malseketigi = Math.max(0o0, 0o1 - 0o14/0o10 * deltaTif);
-  c.vx *= malseketigi;
-  c.vz *= malseketigi;
+  const h2lVem2 = Math.max(0o0, 0o1 - 0o14/0o10 * deltaTif);
+  s2taniKek.vx *= h2lVem2;
+  s2taniKek.vz *= h2lVem2;
 }

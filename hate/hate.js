@@ -5,8 +5,8 @@ import { join, extname, normalize } from "path";
 import { fileURLToPath } from "url";
 import { c2kCaxlefkakai } from "./caxlefkakai-hate.js";
 
-const C2KVAHAKANI = 0o5660;
-const C2KVAHAKANI2 = 0o5671;
+const c2kVahakaniSaxe = 0o5660;
+const c2kVahakaniTlakak = 0o5671;
 const HAZACE = fileURLToPath(new URL("..", import.meta.url));
 
 const MIMEP2SA = {
@@ -22,7 +22,7 @@ const MIMEP2SA = {
 
 // ⟪ ſɭэ ɭʃᴜ , ſɭэ ɭʃᴜ , ⟅ ſɭᴜ ſןᴜ , ſɭэ ɭʃᴜ , 📃 ⟫
 const SEMAHazace = new Set([
-  "index.html", "haxek2p2.css", "panoramo.png",
+  "index.html", "haxek2p2.css", "tahaq.png", "tahaq.webp",
   "kanta", "skek2", "caht2", "dist",
 ]);
 
@@ -60,12 +60,12 @@ function ce3eC2k(vahakani) {
     console.log("<( ֭ſɭᴜ ɭʃɔ )> http://localhost:" + vahakani + "/index.html");
   });
   hate.on("error", ( ha3ohk2nik2p2 ) => {
-    if ( ha3ohk2nik2p2.code === "EADDRINUSE" && vahakani === C2KVAHAKANI ) {
-      console.log("<( ſɭᴜ ı],ƨɔ ı],ᴜͷ̗ ꞁȷ̀ᴜꞇ )> " + vahakani + " ʌ j͑ʃw ſןͷ̗ɔͷ̗ ꞁȷ̀ᴜꞇ ｡ j͑ʃ'ᴜ ı],ᴜ ſȷᴜ " + C2KVAHAKANI2);
-      ce3eC2k(C2KVAHAKANI2);
+    if ( ha3ohk2nik2p2.code === "EADDRINUSE" && vahakani === c2kVahakaniSaxe ) {
+      console.log("<( ſɭᴜ ı],ƨɔ ı],ᴜͷ̗ ꞁȷ̀ᴜꞇ )> " + vahakani + " ʌ j͑ʃw ſןͷ̗ɔͷ̗ ꞁȷ̀ᴜꞇ ｡ j͑ʃ'ᴜ ı],ᴜ ſȷᴜ " + c2kVahakaniTlakak);
+      ce3eC2k(c2kVahakaniTlakak);
     } else {
       console.error("( ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ) ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ʌ ֭ſɭᴜ ɭʃɔ ｡ " + ha3ohk2nik2p2.message);
     }
   });
 }
-ce3eC2k(C2KVAHAKANI);
+ce3eC2k(c2kVahakaniSaxe);

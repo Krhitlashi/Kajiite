@@ -5,18 +5,30 @@ import { kf2S2k61o } from "../s2cel2f/vula.js";
 import type { S2k61o } from "../s2cel2f/vula.js";
 import { TIPARO } from "../../skek2/hapaq/satalaj/hahunaq.js";
 import { AIH } from "./baskakefani/aih.js";
-import { EO } from "./baskakefani/eo.js";
-import { EN } from "./baskakefani/en.js";
-import { JA } from "./baskakefani/ja.js";
-import { KM } from "./baskakefani/km.js";
 
 const skakefani: Record<string, Record<string, string>> = {
   aih: AIH,
-  eo: EO,
-  en: EN,
-  ja: JA,
-  km: KM,
 };
+
+const GAWEP2SA: Record<string, () => Promise<Record<string, string>>> = {
+  eo: () => import("./baskakefani/eo.js").then(gaweKek => gaweKek.EO),
+  en: () => import("./baskakefani/en.js").then(gaweKek => gaweKek.EN),
+  ja: () => import("./baskakefani/ja.js").then(gaweKek => gaweKek.JA),
+  km: () => import("./baskakefani/km.js").then(gaweKek => gaweKek.KM),
+};
+const sukf2qiS2kanta: Record<string, Promise<void>> = {};
+
+function vefalGaweK2fe( gawe: string ): Promise<void> {
+  if ( skakefani[gawe] ) return Promise.resolve();
+  const k2fe = GAWEP2SA[gawe];
+  if ( !k2fe ) return Promise.resolve();
+  if ( !sukf2qiS2kanta[gawe] ) {
+    sukf2qiS2kanta[gawe] = k2fe()
+      .then(cax2l => { skakefani[gawe] = cax2l; })
+      .catch(() => { delete sukf2qiS2kanta[gawe]; });
+  }
+  return sukf2qiS2kanta[gawe];
+}
 
 const Hagawe = [ "aih", "eo", "en", "ja", "km", ];
 let tikGawe = "aih";
@@ -27,22 +39,22 @@ export function ksakaAih(ca3aq: string, hunaq = ca3aq): string {
   return skakefani.aih[TIPARO[hunaq]?.labelKey ?? ""] ?? ca3aq;
 }
 
-const G6ZXA3EKSKAOJ = new Set([
+const pudalKsakaCsara = new Set([
   "pudalBetulo", "pudalLariko", "pudalTlexlefhxakai", "pudalTlexlefp2sai", "pudalXabe", "pudalAsfaXabe",
   "pudalF2ma", "pudalFe1af", "pudalC6x", "pudalCetkuo", "pudalCakeo",
 ]);
-const VEPAQKSKAOJ = new Set([
+const vepaqHunaqKsakaCsara = new Set([
   "vepaqHunaqKap2", "vepaqHunaqGeqqa", "vepaqHunaqKasafeo", "vepaqHunaqStacioxipo", "vepaqHunaqTuro", "vepaqHunaqSanktejo",
 ]);
 
 function ksan2Ksaka(ca3aq: string): string | null {
   if ( tikGawe === "aih" ) return null;
-  if ( !/^(vepaqKsaka|swikez|m7xFok|m7xTla|m7xPuss)\d+$/.test(ca3aq) && !G6ZXA3EKSKAOJ.has(ca3aq) && !VEPAQKSKAOJ.has(ca3aq) ) return null;
+  if ( !/^(vepaqKsaka|swikez|m7xFok|m7xTla|m7xPuss)\d+$/.test(ca3aq) && !pudalKsakaCsara.has(ca3aq) && !vepaqHunaqKsakaCsara.has(ca3aq) ) return null;
   const aihQoxa = skakefani.aih[ca3aq];
   if ( !aihQoxa ) return null;
   const ksaka = aihQoxa
     .split("•")
-    .map(p => ipaAlGawe(gkAlIpa(p.trim()), tikGawe))
+    .map(ksakaKek => ipaAlGawe(gkAlIpa(ksakaKek.trim()), tikGawe))
     .join(" • ");
   if ( !ksaka ) return null;
   const wopoKsaka = ksaka.charAt(0o0).toUpperCase() + ksaka.slice(0o1);
@@ -50,7 +62,7 @@ function ksan2Ksaka(ca3aq: string): string | null {
 }
 
 export function skakef(ca3aq: string): string {
-  const falkefai = skakefani[tikGawe] || skakefani.eo;
+  const falkefai = skakefani[tikGawe] || skakefani.aih;
   const xaqadiS2bana = falkefai[ca3aq];
   if ( xaqadiS2bana !== undefined && xaqadiS2bana !== "" ) return xaqadiS2bana;
   const tboKsaka = ksan2Ksaka(ca3aq);
@@ -72,7 +84,7 @@ export function tsekeAih(): boolean {
   return tikGawe === "aih";
 }
 
-function k2reiGawe(gawe: string): void {
+function k2reiGaweSe(gawe: string): void {
   tikGawe = gawe;
   document.documentElement.lang = gawe;
 
@@ -123,6 +135,14 @@ function k2reiGawe(gawe: string): void {
   window.dispatchEvent(new CustomEvent("gaweVasaka"));
 }
 
+function k2reiGawe(gawe: string): Promise<void> {
+  if ( skakefani[gawe] ) {
+    k2reiGaweSe(gawe);
+    return Promise.resolve();
+  }
+  return vefalGaweK2fe(gawe).then(() => { k2reiGaweSe(gawe); });
+}
+
 function k2reiVacepuSe(): void {
   if ( tikGawe !== "aih" || typeof vacepu !== "function" ) return;
   try { vacepu("aih"); } catch {  }
@@ -132,9 +152,9 @@ export function cutluGawe(): string {
   return tikGawe;
 }
 
-export function catsaraGawe( gawe: string ): void {
+export async function catsaraGawe( gawe: string ): Promise<void> {
   if ( !Hagawe.includes(gawe) ) return;
-  k2reiGawe(gawe);
+  await k2reiGawe(gawe);
 }
 
 let gaweVula: S2k61o | null = null;
@@ -157,9 +177,9 @@ function k2reiGaweCatsara( kuba: HTMLElement ): void {
   }
 }
 
-function sukf2qiGawe( gawe: string, cal: () => void ): void {
+async function sukf2qiGawe( gawe: string, cal: () => void ): Promise<void> {
   const kant2 = gawe === tikGawe;
-  catsaraGawe(gawe);
+  await catsaraGawe(gawe);
   s2tasCe3eGawe();
   k2reiVacepuSe();
   if ( !kant2 ) cal();
@@ -177,7 +197,7 @@ function sax0baGaweN2tanuon(): void {
       const catsiina = ( cal.target as HTMLElement ).closest("button[data-gawe]") as HTMLElement | null;
       if ( !catsiina ) return;
       const gawe = catsiina.dataset.gawe || "";
-      sukf2qiGawe(gawe, () => {
+      void sukf2qiGawe(gawe, () => {
         if ( kuba === n2tanuKuba ) gaweN2tanu?.kobe(); else gaweVula?.kobe();
       });
     });
@@ -196,20 +216,20 @@ function b6keweGawe(): string {
   return "aih";
 }
 
-function saxeGawe(): void {
-  k2reiGawe(b6keweGawe());
+async function saxeGawe(): Promise<void> {
+  await k2reiGawe(b6keweGawe());
   sax0baGaweN2tanuon();
   document.getElementById("butGawe")?.addEventListener("click", () => gaweN2tanu?.h6w6i());
   document.getElementById("butAgordGawe")?.addEventListener("click", () => gaweVula?.h6w6i());
   s2tasCe3eGawe();
-  window.addEventListener("popstate", () => k2reiGawe(b6keweGawe()));
+  window.addEventListener("popstate", () => { void k2reiGawe(b6keweGawe()); });
   window.addEventListener("gaweVasaka", s2tasCe3eGawe);
 }
 
 if ( typeof document !== "undefined" ) {
   if ( document.readyState === "loading" ) {
-    document.addEventListener("DOMContentLoaded", saxeGawe);
+    document.addEventListener("DOMContentLoaded", () => { void saxeGawe(); });
   } else {
-    saxeGawe();
+    void saxeGawe();
   }
 }

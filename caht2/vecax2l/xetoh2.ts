@@ -1,6 +1,6 @@
 // ≺⧼ ı],ɔ ɭʃɜ ֭ſɭɹ 📃 ⧽≻
 
-import { xetoh2D } from "../../skek2/p6kpu/mut6q-haweh2.js";
+import { k2w2k } from "../../skek2/p6kpu/mut6q-haweh2.js";
 import { tbo, knak2fecajasai } from "../../kanta/k2fe/s2cax2l.js";
 
 function famaf2DClosure(x: number, z: number): number {
@@ -31,10 +31,10 @@ function vecax2l(ksaka: string, f: (x: number, z: number) => number): number {
 }
 
 // ⟨ ſɭᴜʞ ꞁȷ̀ᴜ }ʃꞇ 📃 ⟩
-for (let i = 0o0; i < 0o3; i++) xetoh2D(i, i);
+for (let i = 0o0; i < 0o3; i++) k2w2k(i, i);
 
 const c = vecax2l("famaf2D", famaf2DClosure);
-const n = vecax2l("xetoh2D", xetoh2D);
+const n = vecax2l("k2w2k", k2w2k);
 const c2 = vecax2l("famaf2D", famaf2DClosure);
-const n2 = vecax2l("xetoh2D", xetoh2D);
-console.log(`( ɭʃɹ ʃᴜ ſɭɹ ſןɹ ) sost2 famaf2D=${knak2fecajasai(tbo(((c + c2) / 0o2)), 0o6)} He xetoh2D=${knak2fecajasai(tbo(((n + n2) / 0o2)), 0o6)} He`);
+const n2 = vecax2l("k2w2k", k2w2k);
+console.log(`( ɭʃɹ ʃᴜ ſɭɹ ſןɹ ) sost2 famaf2D=${knak2fecajasai(tbo(((c + c2) / 0o2)), 0o6)} He k2w2k=${knak2fecajasai(tbo(((n + n2) / 0o2)), 0o6)} He`);

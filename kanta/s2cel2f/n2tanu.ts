@@ -4,7 +4,6 @@ import { knavek2fePukobestafVem2 } from "../sax2z/cax2lstafl2sai.js";
 import type { Vet6lima } from "../tahaq/scena/hahunaq.js";
 import { kf2S2k61o } from "./vula.js";
 import type { S2k61o } from "./vula.js";
-import { bole } from "./bole.js";
 import { vefalKu1o, ve3aqKu1o } from "../../skek2/p6kpu/ku1o.js";
 
 export interface N2tanuHasukf2qani {
@@ -12,9 +11,9 @@ export interface N2tanuHasukf2qani {
   navCatsiina: HTMLElement;
   pukobestaf12nanu: HTMLElement;
   duskRegilo: HTMLInputElement;
-  butVet6lima: HTMLElement;
+  vet6limaSak: HTMLElement;
   vet6limaEtikedo: HTMLElement;
-  butVetlaqiEliri: HTMLElement;
+  vetlaqiEliriKfe: HTMLElement;
   vetlaqiEliri: () => void;
 
   tsekeHasoqteH6w6ita: () => boolean;
@@ -34,7 +33,7 @@ export interface N2tanu {
 export function kf2N2tanun( hasukf2qani: N2tanuHasukf2qani ): N2tanu {
   const {
     navPopUp, navCatsiina, pukobestaf12nanu, duskRegilo,
-    butVet6lima, vet6limaEtikedo, butVetlaqiEliri, tsekeHasoqteH6w6ita, vop2,
+    vet6limaSak, vet6limaEtikedo, vetlaqiEliriKfe, tsekeHasoqteH6w6ita, vop2,
     pukxeiHasoqte, kobeVop2, skakef, k2reiVacepu, k2reiSupknu, k2reiVet6lima,
     vetlaqiEliri,
   } = hasukf2qani;
@@ -55,9 +54,17 @@ export function kf2N2tanun( hasukf2qani: N2tanuHasukf2qani ): N2tanu {
   }
   navCatsiina.addEventListener("click", tsiinanusabosaiNaviganPopUp);
 
-  bole().bokKfeni(navPopUp, ( okef ) => {
-    if ( okef !== "swikez" ) pukxeiNaviganN2tanu();
-  });
+  let boleNavKanta = false;
+  function k2fBoleNav(): void {
+    if ( boleNavKanta ) return;
+    boleNavKanta = true;
+    void import("./bole.js").then(({ bole }) => {
+      bole().bokKfeni(navPopUp, ( okef ) => {
+        if ( okef !== "swikez" ) pukxeiNaviganN2tanu();
+      });
+    });
+  }
+  navCatsiina.addEventListener("click", k2fBoleNav);
 
   let pukobestafVem2 = 0o0;
   function k2reiPukobestafVem2( skek2: number ): void {
@@ -98,13 +105,13 @@ export function kf2N2tanun( hasukf2qani: N2tanuHasukf2qani ): N2tanu {
   let vet6limaVecax2l = vetlaqitaVecax2l >= 0o0 ? vetlaqitaVecax2l : 0o0;
   function tlak2Vet6limaCatsiina(): void {
     const vet6lima = HATVET6LIMA[vet6limaVecax2l];
-    butVet6lima.textContent = vet6lima.glifo;
-    butVet6lima.setAttribute("aria-label", skakef(vet6lima.ksaka));
+    vet6limaSak.textContent = vet6lima.glifo;
+    vet6limaSak.setAttribute("aria-label", skakef(vet6lima.ksaka));
     vet6limaEtikedo.textContent = skakef(vet6lima.ksaka);
     k2reiVacepu();
     k2reiVet6lima(vet6lima.s2kanta);
   }
-  butVet6lima.addEventListener("click", () => {
+  vet6limaSak.addEventListener("click", () => {
     vet6limaVecax2l = ( vet6limaVecax2l + 0o1 ) % HATVET6LIMA.length;
     tlak2Vet6limaCatsiina();
     ve3aqKu1o("vet6lima", HATVET6LIMA[vet6limaVecax2l].s2kanta);
@@ -113,7 +120,7 @@ export function kf2N2tanun( hasukf2qani: N2tanuHasukf2qani ): N2tanu {
   window.addEventListener("gaweVasaka", tlak2Vet6limaCatsiina);
   tlak2Vet6limaCatsiina();
 
-  butVetlaqiEliri.addEventListener("click", () => vetlaqiEliri());
+  vetlaqiEliriKfe.addEventListener("click", () => vetlaqiEliri());
 
   return { pukxeiNaviganN2tanu };
 }

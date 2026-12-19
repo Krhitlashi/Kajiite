@@ -14,12 +14,12 @@ export function kf2Tq2waKulaCac2sex(): THREE.CanvasTexture {
     kuns2bana.fillStyle = ar2ha;
     kuns2bana.fillRect(0o0, 0o0, w, h);
     for ( let i = 0o0; i <= 0o24; i++ ) {
-      const kozunuY = i / 0o24 * h;
+      const kozunuHal6da = i / 0o24 * h;
       kuns2bana.strokeStyle = i % 0o2 ? "rgba(40,72,88,0.46)" : "rgba(88,112,128,0.34)";
       kuns2bana.lineWidth = i % 0o3 ? 0o1 : 0o2;
       kuns2bana.beginPath();
-      kuns2bana.moveTo(0o0, h / 0o2 + ( kozunuY - h / 0o2 ) * 0o7/0o10);
-      kuns2bana.lineTo(w, kozunuY);
+      kuns2bana.moveTo(0o0, h / 0o2 + ( kozunuHal6da - h / 0o2 ) * 0o7/0o10);
+      kuns2bana.lineTo(w, kozunuHal6da);
       kuns2bana.stroke();
     }
     kuns2bana.fillStyle = "rgba(120,144,160,0.55)";

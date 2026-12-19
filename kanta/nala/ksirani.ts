@@ -51,7 +51,7 @@ export function kf2KolizianQox2n2k(hasap2: KoliziaCirklo[], qakaj2Hasap2ni: Qaka
     tlunakQox2n2k(k6h6Qox2n2k, Math.min(k6h6.x1, k6h6.x2) - k6h6.p2somani, Math.max(k6h6.x1, k6h6.x2) + k6h6.p2somani,
       Math.min(k6h6.z1, k6h6.z2) - k6h6.p2somani, Math.max(k6h6.z1, k6h6.z2) + k6h6.p2somani, saxeni);
   }
-  function k6h6TeruY(raqa: number, kaq: number, qaqun2 = 0o0): number {
+  function k6h6TeruHal6da(raqa: number, kaq: number, qaqun2 = 0o0): number {
     let l6da = -Infinity;
     const epoko = ++qox2n2kEpoko;
     const cx0 = Math.floor(( raqa - qaqun2 ) / QOX2N2KK2PAPAL6), cx1 = Math.floor(( raqa + qaqun2 ) / QOX2N2KK2PAPAL6);
@@ -137,7 +137,7 @@ export function kf2KolizianQox2n2k(hasap2: KoliziaCirklo[], qakaj2Hasap2ni: Qaka
     return false;
   }
 
-  function qakaj2TeruY(raqa: number, kaq: number): number {
+  function qakaj2TeruHal6da(raqa: number, kaq: number): number {
     let l6da = -Infinity;
     const lape1 = lap2lQox2n2kB6(qakaj2Qox2n2k, qakaj2Vidita, raqa, kaq, kmaGpukazQakaj2P2somani, qakaj2Lape1Vop2);
     for ( const saxeni of lape1 ) {
@@ -180,5 +180,5 @@ export function kf2KolizianQox2n2k(hasap2: KoliziaCirklo[], qakaj2Hasap2ni: Qaka
     }
     return { x: kf2Raqa, z: kf2Kaq };
   }
-  return { k6h6TeruY, kf2Kolizionsai, enQakaj2, qakaj2TeruY, kf2Qakaj2nKolizionsai };
+  return { k6h6TeruHal6da, kf2Kolizionsai, enQakaj2, qakaj2TeruHal6da, kf2Qakaj2nKolizionsai };
 }

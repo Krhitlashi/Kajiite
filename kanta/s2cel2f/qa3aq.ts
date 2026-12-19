@@ -2,10 +2,8 @@
 
 import { HASOQTE, HATSAQHAXE, TSAQWEH2J,
   vefalSoqte, vefalTsaqHaxe, vefalTsaqWeh2 } from "../../skek2/hasoqte/hasoqte.js";
-import { kf2SoqteKix2 } from "../../skek2/hasoqte/soqte-kix2.js";
-import { kf2TsaqKix2 } from "../../skek2/hasoqte/tsaq-kix2.js";
 import type { Soqte, TsaqHaxe } from "../../skek2/hasoqte/hasoqte.js";
-import { weh2Ruva } from "../../skek2/p6kpu/haweh2.js";
+import { weh2Ruva } from "../../skek2/p6kpu/weh2ruva.js";
 import type { S2qena } from "../../skek2/pudal/hamaz.js";
 import { skakef } from "../gawe/baskakefani.js";
 import { k2reiVacepu } from "./nesakf6ni.js";
@@ -40,17 +38,17 @@ export interface SoqteHakama {
   tsekeH6w6ita(): boolean;
 }
 
-export interface SoqteMasukf2q { v: number; h: number; c: number; }
+export interface SoqteMasukf2q { soqteK2fe: number; hatsaqK2fe: number; tsaqWeh2K2fe: number; }
 export const HASOQTESXCA3AQ = "aranis-hasoqte";
 
 export function vefalVetlaqitanHasoqte(): SoqteMasukf2q | null {
   try {
     const caqavop2 = localStorage.getItem(HASOQTESXCA3AQ);
     if ( caqavop2 === null ) return null;
-    const { v, h, c } = JSON.parse(caqavop2) as { v?: unknown; h?: unknown; c?: unknown };
-    if ( typeof v !== "number" || typeof h !== "number" || typeof c !== "number" ) return null;
-    if ( v < 0o0 || h < 0o0 || c < 0o0 || v >= HASOQTE.length || h >= HATSAQHAXE.length || c >= TSAQWEH2J.length ) return null;
-    return { v: Math.floor(v), h: Math.floor(h), c: Math.floor(c) };
+    const { v: soqteK2fe, h: hatsaqK2fe, c: tsaqWeh2K2fe } = JSON.parse(caqavop2) as { v?: unknown; h?: unknown; c?: unknown };
+    if ( typeof soqteK2fe !== "number" || typeof hatsaqK2fe !== "number" || typeof tsaqWeh2K2fe !== "number" ) return null;
+    if ( soqteK2fe < 0o0 || hatsaqK2fe < 0o0 || tsaqWeh2K2fe < 0o0 || soqteK2fe >= HASOQTE.length || hatsaqK2fe >= HATSAQHAXE.length || tsaqWeh2K2fe >= TSAQWEH2J.length ) return null;
+    return { soqteK2fe: Math.floor(soqteK2fe), hatsaqK2fe: Math.floor(hatsaqK2fe), tsaqWeh2K2fe: Math.floor(tsaqWeh2K2fe) };
   } catch { return null; }
 }
 
@@ -99,13 +97,16 @@ function vepaqSoqteKfon(): SoqteKfe {
   return { kfe, hacax2l, soqteCatsara, haxeCatsara };
 }
 
-function vetem2iSoqteCa1arojn( kfeSoqte: SoqteKfe, sukf2qani: SoqteMasukf2q ): void {
+type Kixilo = ( soqte: Soqte ) => HTMLCanvasElement;
+type TsaqKixilo = ( haxe: TsaqHaxe, weh2?: number ) => HTMLCanvasElement;
+
+function vetem2iSoqteCa1arojn( kfeSoqte: SoqteKfe, sukf2qani: SoqteMasukf2q, kf2SoqteKix2: Kixilo, kf2TsaqKix2: TsaqKixilo ): void {
   kfeSoqte.soqteCatsara.innerHTML = "";
-  HASOQTE.forEach(( o, soqteIdx ) => {
+  HASOQTE.forEach(( soqte, soqteIdx ) => {
     kfeSoqte.soqteCatsara.appendChild(kf2PanelThala([
-      kf2SoqteKix2(o),
-      kf2KsakaSak(skakef(o.ksaka)),
-    ], () => sukf2qi("soqte", soqteIdx), soqteIdx === sukf2qani.v));
+      kf2SoqteKix2(soqte),
+      kf2KsakaSak(skakef(soqte.ksaka)),
+    ], () => sukf2qi("soqte", soqteIdx), soqteIdx === sukf2qani.soqteK2fe));
   });
 
   kfeSoqte.haxeCatsara.innerHTML = "";
@@ -114,9 +115,9 @@ function vetem2iSoqteCa1arojn( kfeSoqte: SoqteKfe, sukf2qani: SoqteMasukf2q ): v
   haxeKartaro.className = "vestaVico";
   HATSAQHAXE.forEach(( haxe, harIdx ) => {
     haxeKartaro.appendChild(kf2PanelThala([
-      kf2TsaqKix2(haxe, vefalTsaqWeh2(sukf2qani.c).weh2),
+      kf2TsaqKix2(haxe, vefalTsaqWeh2(sukf2qani.tsaqWeh2K2fe).weh2),
       kf2KsakaSak(skakef(haxe.ksaka)),
-    ], () => sukf2qi("tsaq", harIdx), harIdx === sukf2qani.h));
+    ], () => sukf2qi("tsaq", harIdx), harIdx === sukf2qani.hatsaqK2fe));
   });
   kfeSoqte.haxeCatsara.appendChild(haxeKartaro);
 
@@ -130,7 +131,7 @@ function vetem2iSoqteCa1arojn( kfeSoqte: SoqteKfe, sukf2qani: SoqteMasukf2q ): v
     weh2Kartaro.appendChild(kf2PanelThala([
       weh2Kfe,
       kf2KsakaSak(skakef(harWeh2.ksaka)),
-    ], () => sukf2qi("weh2", weh2Idx), weh2Idx === sukf2qani.c));
+    ], () => sukf2qi("weh2", weh2Idx), weh2Idx === sukf2qani.tsaqWeh2K2fe));
   });
   kfeSoqte.haxeCatsara.appendChild(weh2Kartaro);
 }
@@ -150,9 +151,9 @@ let tikSoqteIdx = 0o0, tikHarHaxeIdx = 0o0, tikHarWeh2Idx = 0o0;
 function b6tem2Vetlaqitan(): void {
   const vetlaqita = vefalVetlaqitanHasoqte();
   if ( vetlaqita === null ) return;
-  tikSoqteIdx = vetlaqita.v;
-  tikHarHaxeIdx = vetlaqita.h;
-  tikHarWeh2Idx = vetlaqita.c;
+  tikSoqteIdx = vetlaqita.soqteK2fe;
+  tikHarHaxeIdx = vetlaqita.hatsaqK2fe;
+  tikHarWeh2Idx = vetlaqita.tsaqWeh2K2fe;
   tikSoqte = vefalSoqte(tikSoqteIdx);
   tikHarHaxe = vefalTsaqHaxe(tikHarHaxeIdx);
   tikHarWeh2 = vefalTsaqWeh2(tikHarWeh2Idx).weh2;
@@ -166,7 +167,7 @@ function k2reiSoqte(): void {
 }
 
 function vetlaqiCu3un(): void {
-  vetlaqiHasoqte({ v: tikSoqteIdx, h: tikHarHaxeIdx, c: tikHarWeh2Idx });
+  vetlaqiHasoqte({ soqteK2fe: tikSoqteIdx, hatsaqK2fe: tikHarHaxeIdx, tsaqWeh2K2fe: tikHarWeh2Idx });
 }
 
 type Sukf2qaHunaq = "soqte" | "tsaq" | "weh2";
@@ -204,10 +205,19 @@ function tlak2Havula(): void {
   catsaraCax2l(kfeSoqte.kfe, c2w2k?.dataset.cax2l || Hacax2l[0o0][0o0]);
 }
 
-function vetem2iHasoqte(): void {
+let kix2P2sa: Promise<typeof import("../../skek2/hasoqte/soqte-kix2.js")> | null = null;
+let tsaqKix2P2sa: Promise<typeof import("../../skek2/hasoqte/tsaq-kix2.js")> | null = null;
+
+async function vetem2iHasoqte(): Promise<void> {
   if ( !kfeSoqte ) return;
   tlak2Havula();
-  vetem2iSoqteCa1arojn(kfeSoqte, { v: tikSoqteIdx, h: tikHarHaxeIdx, c: tikHarWeh2Idx });
+  const kfe = kfeSoqte;
+  const [ soqteKix2, tsaqKix2 ] = await Promise.all([
+    kix2P2sa ??= import("../../skek2/hasoqte/soqte-kix2.js"),
+    tsaqKix2P2sa ??= import("../../skek2/hasoqte/tsaq-kix2.js"),
+  ]);
+  if ( kfe !== kfeSoqte ) return;
+  vetem2iSoqteCa1arojn(kfe, { soqteK2fe: tikSoqteIdx, hatsaqK2fe: tikHarHaxeIdx, tsaqWeh2K2fe: tikHarWeh2Idx }, soqteKix2.kf2SoqteKix2, tsaqKix2.kf2TsaqKix2);
   k2reiVacepu();
 }
 

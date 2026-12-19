@@ -23,8 +23,8 @@ export interface P2d2Hasukf2qani {
   caqaxemaIix: HTMLElement;
   caqaxemaKozunu: HTMLElement;
   caqaxemaKfe: HTMLElement;
-  butKama: HTMLElement;
-  butPuha: HTMLElement;
+  vet6limaKama: HTMLElement;
+  vet6limaPuha: HTMLElement;
   masax2z: P2d2Kanta;
   hazegeni: P2d2Zegeni;
 }
@@ -36,7 +36,7 @@ export interface Hap2d2 {
 }
 
 export function kf2Hap2d2( hasukf2qani: P2d2Hasukf2qani ): Hap2d2 {
-  const { p2t6zo, x2paKfe, caqaxemaIix, caqaxemaKozunu, caqaxemaKfe, butKama, butPuha, masax2z, hazegeni } = hasukf2qani;
+  const { p2t6zo, x2paKfe, caqaxemaIix, caqaxemaKozunu, caqaxemaKfe, vet6limaKama, vet6limaPuha, masax2z, hazegeni } = hasukf2qani;
 
   const ca3aq: Record<string, boolean> = {};
 
@@ -162,24 +162,24 @@ export function kf2Hap2d2( hasukf2qani: P2d2Hasukf2qani ): Hap2d2 {
   });
 
   const laqaziKamaCa12na = () => {
-    butKama.classList.toggle("laqazi", x2paKfe.classList.contains("laqazi"));
+    vet6limaKama.classList.toggle("laqazi", x2paKfe.classList.contains("laqazi"));
   };
   new MutationObserver(laqaziKamaCa12na).observe(x2paKfe, { attributes: true, attributeFilter: [ "class" ] });
   laqaziKamaCa12na();
-  butKama.addEventListener("touchstart", ( e ) => {
+  vet6limaKama.addEventListener("touchstart", ( e ) => {
     e.preventDefault();
     hazegeni.kama();
   });
-  butPuha.addEventListener("touchstart", ( e ) => {
+  vet6limaPuha.addEventListener("touchstart", ( e ) => {
     e.preventDefault();
-    butPuha.setAttribute("aria-pressed", "true");
+    vet6limaPuha.setAttribute("aria-pressed", "true");
     if ( masax2z.supknu() === "kata" && !masax2z.surS2tani() ) {
       mobPuhaS2hac2 = true;
       hazegeni.puha();
     }
   });
-  butPuha.addEventListener("touchend", () => { butPuha.setAttribute("aria-pressed", "false"); mobPuhaS2hac2 = false; });
-  butPuha.addEventListener("touchcancel", () => { butPuha.setAttribute("aria-pressed", "false"); mobPuhaS2hac2 = false; });
+  vet6limaPuha.addEventListener("touchend", () => { vet6limaPuha.setAttribute("aria-pressed", "false"); mobPuhaS2hac2 = false; });
+  vet6limaPuha.addEventListener("touchcancel", () => { vet6limaPuha.setAttribute("aria-pressed", "false"); mobPuhaS2hac2 = false; });
 
   p2t6zo.addEventListener("click", () => {
     if ( masax2z.supknu() === "kata" || masax2z.supknu() === "c2h2" ) p2t6zo.requestPointerLock();

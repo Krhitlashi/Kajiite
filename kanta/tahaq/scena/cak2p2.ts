@@ -12,10 +12,8 @@ export const cak2p2CatamaSak: boolean = ( () => {
 export const woreXaxa = typeof navigator !== "undefined" && /Edg\//.test(navigator.userAgent);
 const malh6poXaxa = typeof location !== "undefined" && location.search.includes("malh6po");
 
-export const KMAKANAQANIDOMAC2TA = woreXaxa || malh6poXaxa || cak2p2CatamaSak ? 0o1 : 0o16/0o10;
-export const HUNANUBAL2 = woreXaxa || malh6poXaxa || cak2p2CatamaSak ? 0o400 : 0o2000;
-export const KAK2PIKSLA = !woreXaxa && !malh6poXaxa
-  && !( cak2p2CatamaSak && ( typeof devicePixelRatio !== "undefined" ? devicePixelRatio : 0o1 ) >= 0o14/0o10 );
+export const KMAKANAQANIDOMAC2TA = cak2p2CatamaSak ? 0o6/0o10 : 0o1;
+export const KAK2PIKSLA = false;
 
 interface Cak2p2Vop2 extends Navigator {
   deviceMemory?: number;
@@ -30,4 +28,5 @@ const qun2Xaxa = typeof matchMedia === "function"
 export const CAK2P2KUFU3OHENI = cak2p2CatamaSak || woreXaxa || malh6poXaxa
   || cak2p2Hax2ni <= 0o4 || cak2p2Lowak <= 0o4 || ve3aqVop2 || qun2Xaxa;
 
+export const HUNANUBAL2 = CAK2P2KUFU3OHENI ? 0o400 : 0o1000;
 export const HUNANUKAK2 = !CAK2P2KUFU3OHENI;

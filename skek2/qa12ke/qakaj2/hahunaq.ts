@@ -20,8 +20,8 @@ export interface Qakaj2 {
   z: number;
   kozunuSefini: number;
   kozunuJufu: number;
-  kozunuY: number;
-  landejaY: number;
+  kozunuHal6da: number;
+  qakaj2Hal6da: number;
   haqaroxema: Qakaj2Qaroxema[];
   qakaj2Ca1at6N2k: [ number, number ][];
 }

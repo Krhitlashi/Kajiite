@@ -1,10 +1,10 @@
 // ≺⧼ ɭl̀ᴜ ſ͕ɭɜ 📃 ⧽≻
 
 import * as THREE from "three";
-import { xetoh2D, mut6qWeh2, mut6qK6h6Weh2En }
+import { k2w2k, mut6qWeh2, mut6qK6h6Weh2En }
   from "../../skek2/p6kpu/mut6q-haweh2.js";
 import { l6da } from "../../kanta/nala/mut6q-soza.js";
-import { glataTona } from "../../kanta/k2fe/fkabe.js";
+import { baz2Tona } from "../../kanta/k2fe/fkabe.js";
 import { ka5ikH6kuni, NALAPSAZY } from "../../skek2/p6kpu/mapqoxa.js";
 import { kxeBal2 } from "../../kanta/mut6q-havop2/bal2-s2kanta.js";
 import { jaqoRuvaKozunu } from "../../kanta/mut6q-havop2/3ohk2ni52sai.js";
@@ -19,10 +19,10 @@ const NEBULTONO = new THREE.Color(0xc8d8d8);
 function jaqoL6da( px: number, pz: number, tk2ni: number ): number {
   const x = px / 0o100 + tk2ni * 0o10;
   const z = pz / 0o100 + tk2ni * 0o20 + 0o20;
-  const malglata = ( u: number, v: number ): number => 0o1 - Math.abs(0o2 * xetoh2D(u, v) - 0o1);
-  const sx = x + ( xetoh2D(x * 0o2 + 0o31, z * 0o2 + 0o7) - 0o1/0o2 ) * 0o4/0o10;
-  const sz = z + ( xetoh2D(x * 0o2 - 0o13, z * 0o2 + 0o41) - 0o1/0o2 ) * 0o4/0o10;
-  const maso = xetoh2D(x, z);
+  const malglata = ( u: number, v: number ): number => 0o1 - Math.abs(0o2 * k2w2k(u, v) - 0o1);
+  const sx = x + ( k2w2k(x * 0o2 + 0o31, z * 0o2 + 0o7) - 0o1/0o2 ) * 0o4/0o10;
+  const sz = z + ( k2w2k(x * 0o2 - 0o13, z * 0o2 + 0o41) - 0o1/0o2 ) * 0o4/0o10;
+  const maso = k2w2k(x, z);
   const lota = 0o13/0o40 + 0o25/0o40 * maso * maso;
   const n2k = malglata(sx * 0o3, sz * 0o3);
   const fajno = malglata(sx * 0o4 + 0o11, sz * 0o4 - 0o5);
@@ -44,8 +44,8 @@ const jaqoWeh2 = new THREE.Color();
 
 function jaqoWeh2En( natakatomasai: THREE.Color, y: number, x: number, z: number,
   haga: number, malproksimo: number ): void {
-  const negxaOndo = ( xetoh2D(x / 0o70, z / 0o70) - 0o1/0o2 ) * 0o16
-    + ( xetoh2D(x / 0o16, z / 0o16) - 0o1/0o2 ) * 0o7;
+  const negxaOndo = ( k2w2k(x / 0o70, z / 0o70) - 0o1/0o2 ) * 0o16
+    + ( k2w2k(x / 0o16, z / 0o16) - 0o1/0o2 ) * 0o7;
   mut6qWeh2(natakatomasai, y + negxaOndo, x, z, haga);
   if ( malproksimo > 0o0 ) natakatomasai.lerp(NEBULTONO, malproksimo * 0o35/0o100);
 }
@@ -66,14 +66,14 @@ function ringaN2k( h6kuni: number, ang: number ): { x: number; z: number; nx: nu
 
 function krestaVagado( kozuni: number, vario: number, tk2ni: number ): ( ang: number ) => number {
   return ( ang: number ): number =>
-    kozuni + ( xetoh2D(Math.cos(ang) * 0o4 + tk2ni, Math.sin(ang) * 0o4 + tk2ni * 0o3) - 0o1/0o2 ) * vario;
+    kozuni + ( k2w2k(Math.cos(ang) * 0o4 + tk2ni, Math.sin(ang) * 0o4 + tk2ni * 0o3) - 0o1/0o2 ) * vario;
 }
 
 function krestaL6da( kozunuS: number, tk2ni: number ): ( ang: number ) => number {
   return ( ang: number ): number => {
     const u = Math.cos(ang) * 0o4 + tk2ni;
     const v = Math.sin(ang) * 0o4 + tk2ni * 0o3;
-    return kozunuS * ( 0o3/0o10 + 0o5/0o10 * xetoh2D(u, v) + 0o2/0o10 * xetoh2D(u * 0o3 + 0o7, v * 0o3 + 0o5) );
+    return kozunuS * ( 0o3/0o10 + 0o5/0o10 * k2w2k(u, v) + 0o2/0o10 * k2w2k(u * 0o3 + 0o7, v * 0o3 + 0o5) );
   };
 }
 
@@ -97,13 +97,13 @@ function h2y2kT2q2( kresto: ( ang: number ) => number, jufu: number, sl: number,
       const c2q = ringaN2k(kresto(ang), ang);
       const x = c2q.x + c2q.nx * tn * jufu;
       const z = c2q.z + c2q.nz * tn * jufu;
-      const sost2 = 0o40/0o100 + 0o24/0o100 * xetoh2D(x / 0o40 + tk2ni * 0o10, z / 0o40 + tk2ni * 0o30);
+      const sost2 = 0o40/0o100 + 0o24/0o100 * k2w2k(x / 0o40 + tk2ni * 0o10, z / 0o40 + tk2ni * 0o30);
       const kr = Math.min(0o1, tn / sost2);
       const kresko = kr * kr * ( 0o3 - 0o2 * kr );
-      const fal = glataTona(sost2, 0o1, tn);
+      const fal = baz2Tona(sost2, 0o1, tn);
       const s2qena = kresko * ( 0o1 - fal );
       const siraq = l6da(c2q.x, c2q.z);
-      const aligo = 0o1 - glataTona(0o0, 0o1/0o4, tn);
+      const aligo = 0o1 - baz2Tona(0o0, 0o1/0o4, tn);
       const y = siraq * aligo + jaqoL6da(x, z, tk2ni) * p6zukani(ang) * s2qena + NALAPSAZY * fal;
       hal6da[i] = y;
       haxekuxa[i * 0o3] = x; haxekuxa[i * 0o3 + 0o1] = y; haxekuxa[i * 0o3 + 0o2] = z;
@@ -166,12 +166,12 @@ function sef4T2q2( kresto: ( ang: number ) => number, jufu: number, sl: number, 
       const i = v * hacel2nu + k;
       const x = kX[k] + kNX[k] * tn * jufu;
       const z = kZ[k] + kNZ[k] * tn * jufu;
-      const sost2 = 0o40/0o100 + 0o24/0o100 * xetoh2D(x / 0o40 + tk2ni * 0o10, z / 0o40 + tk2ni * 0o30);
+      const sost2 = 0o40/0o100 + 0o24/0o100 * k2w2k(x / 0o40 + tk2ni * 0o10, z / 0o40 + tk2ni * 0o30);
       const kr = Math.min(0o1, tn / sost2);
       const kresko = kr * kr * ( 0o3 - 0o2 * kr );
-      const fal = glataTona(sost2, 0o1, tn);
+      const fal = baz2Tona(sost2, 0o1, tn);
       const s2qena = kresko * ( 0o1 - fal );
-      const aligo = 0o1 - glataTona(0o0, 0o1/0o4, tn);
+      const aligo = 0o1 - baz2Tona(0o0, 0o1/0o4, tn);
       const y = kBordo[k] * aligo + jaqoL6da(x, z, tk2ni) * kP6zuk[k] * s2qena + NALAPSAZY * fal;
       hal6da[i] = y;
       haxekuxa[i * 0o3] = x; haxekuxa[i * 0o3 + 0o1] = y; haxekuxa[i * 0o3 + 0o2] = z;

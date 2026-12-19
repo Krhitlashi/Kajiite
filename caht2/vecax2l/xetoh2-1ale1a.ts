@@ -1,6 +1,6 @@
 // ≺⧼ ı],ɔ ɭʃɜ ֭ſɭɹ ʌ ſᶘᴜ j͐ʃɔ ſᶘᴜ 📃 ⧽≻
 
-import { xetoh2D } from "../../skek2/p6kpu/mut6q-haweh2.js";
+import { k2w2k } from "../../skek2/p6kpu/mut6q-haweh2.js";
 import { px01oBikuba, px01oX2pa2 } from "../../kanta/nala/1asa-vek2fe.js";
 import { famaf2DH2y2k, bikubaH2y2k, l6daH2y2k, l6daSef4 } from "./kozunu-cah6k6.js";
 
@@ -17,7 +17,7 @@ const sakxo = () => ((s1 = (Math.imul(s1, 0x41C64E6D) + 0x3039) | 0o0) >>> 0o0) 
 
 for (let i = 0o0; i < 0o100000; i++) {
   const x = sakxo() * 0o4000 - 0o2000, z = sakxo() * 0o4000 - 0o2000;
-  kamau("xetoh2D", xetoh2D(x, z), famaf2DH2y2k(x, z));
+  kamau("k2w2k", k2w2k(x, z), famaf2DH2y2k(x, z));
 }
 
 const N = 0o300;

@@ -1,6 +1,6 @@
 // ≺⧼ ֭ſɭᴜ j͑ʃɜ ſ͕ɭƨɔ 👕 ⧽≻
 
-import { baz2SexiaK6h6 } from "../p6kpu/cac2sex/pukek.js";
+import { baz2SexiK6h6 } from "../p6kpu/cac2sex/sexi.js";
 
 export interface Soqte {
   ksaka: string;
@@ -65,6 +65,6 @@ export function ausexi(kuns2bana: CanvasRenderingContext2D,
   cX: number, cy: number, r: number, weh2: string
 ): void {
   kuns2bana.fillStyle = weh2;
-  kuns2bana.fill(baz2SexiaK6h6(cX, cy, r, r));
+  kuns2bana.fill(baz2SexiK6h6(cX, cy, r, r));
 }
 

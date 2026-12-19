@@ -11,7 +11,7 @@ import { kf2AsfanTrunkanCac2sex } from "../../p6kpu/cac2sex/asfa-sost2cel2sai.js
 import { kf2AsfanTrunkanBumpanCac2sex } from "../../p6kpu/cac2sex/asfa-sost2cel2sai-tok.js";
 import { qumuAsfaSost2cel2saiCac2sex } from "../../p6kpu/cac2sex/asfa-sost2cel2sai-xabe.js";
 import { bs2, type Bs2 } from "../../../kanta/nala/mut6q-soza.js";
-import { glataTona as s2qenaTona } from "../../../kanta/k2fe/fkabe.js";
+import { baz2Tona as s2qenaTona } from "../../../kanta/k2fe/fkabe.js";
 import { PSAZSOST2CEL2SAIKA5IK, HASOZAQAQUN2, hasozaKa5ikLam2v } from "./hasoza.js";
 import { kf2Xa3eSakxo } from "./sakxo-xa3e.js";
 import { N2kKp6taf, n2kKfekoc2kai, jaqoHaga, sefiniP2somani, type Cel2Raqa } from "./raqa.js";

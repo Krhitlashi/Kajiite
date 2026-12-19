@@ -1,7 +1,8 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ֭ſɭᴜ ᶅſɔ ֭ſɭɹ 📃 ⧽≻
 import * as THREE from "three";
 
-export const weh2Ruva = ( weh2: number ): string => "#" + weh2.toString(0o20).padStart(0o6, "0");
+import { weh2Ruva } from "./weh2ruva.js";
+export { weh2Ruva };
 
 export function veb6qaiWeh2(weh2: number): number {
   if ( weh2 === 0xffffff || weh2 === 0x000000 ) return weh2;
@@ -101,8 +102,8 @@ export function veb6qaiSef4Qena(qena: THREE.Scene): void {
   if ( qena.fog ) veb6qaiWeh2Skek(qena.fog.color);
   if ( kol2saiVeb6qai.length === 0o0 ) return;
   const hazace = kol2saiVeb6qai.splice(0o0, kol2saiVeb6qai.length);
-  for ( let i = 0o0; i < hazace.length; i++ ) {
-    const zace = hazace[i];
+  for ( let hazaceKek = 0o0; hazaceKek < hazace.length; hazaceKek++ ) {
+    const zace = hazace[hazaceKek];
 
     if ( akezaiVeb6qaiZace.has(zace) ) continue;
     akezaiVeb6qaiZace.add(zace);
@@ -126,26 +127,26 @@ export function veb6qaiCss(css: string): string {
   const kpapa = /^rgba?\(([^)]+)\)$/i.exec(s2banani);
   if ( kpapa ) {
     const hakek = kpapa[0o1].split(",").map(kek => kek.trim());
-    const r = veb6qaiWeh2Kek(Math.max(0o0, Math.min(0xff, Math.round(Number(hakek[0o0])))));
-    const g = veb6qaiWeh2Kek(Math.max(0o0, Math.min(0xff, Math.round(Number(hakek[0o1])))));
-    const b = veb6qaiWeh2Kek(Math.max(0o0, Math.min(0xff, Math.round(Number(hakek[0o2])))));
+    const weh2Xaqadi = veb6qaiWeh2Kek(Math.max(0o0, Math.min(0xff, Math.round(Number(hakek[0o0])))));
+    const weh2Sost2 = veb6qaiWeh2Kek(Math.max(0o0, Math.min(0xff, Math.round(Number(hakek[0o1])))));
+    const weh2Tlakak = veb6qaiWeh2Kek(Math.max(0o0, Math.min(0xff, Math.round(Number(hakek[0o2])))));
     const cento = hakek[0o3] === undefined ? 0o1 : veb6qaiW2d2(Number(hakek[0o3]));
-    return `rgba(${r},${g},${b},${cento})`;
+    return `rgba(${weh2Xaqadi},${weh2Sost2},${weh2Tlakak},${cento})`;
   }
-  const h6 = /^#([0-9a-f]{6})$/i.exec(s2banani);
-  if ( h6 ) return veb6qaiWeh2Ruva(parseInt(h6[0o1], 0o20));
-  const h8 = /^#([0-9a-f]{6})([0-9a-f]{2})$/i.exec(s2banani);
-  if ( h8 ) {
-    const weh2 = veb6qaiWeh2(parseInt(h8[0o1], 0o20));
-    const cento = veb6qaiW2d2(parseInt(h8[0o2], 0o20) / 0xff);
+  const kpapa6 = /^#([0-9a-f]{6})$/i.exec(s2banani);
+  if ( kpapa6 ) return veb6qaiWeh2Ruva(parseInt(kpapa6[0o1], 0o20));
+  const kpapa8 = /^#([0-9a-f]{6})([0-9a-f]{2})$/i.exec(s2banani);
+  if ( kpapa8 ) {
+    const weh2 = veb6qaiWeh2(parseInt(kpapa8[0o1], 0o20));
+    const cento = veb6qaiW2d2(parseInt(kpapa8[0o2], 0o20) / 0xff);
     return `rgba(${( weh2 >> 0o20 ) & 0xff},${( weh2 >> 0o10 ) & 0xff},${weh2 & 0xff},${cento})`;
   }
-  const h3 = /^#([0-9a-f])([0-9a-f])([0-9a-f])$/i.exec(s2banani);
-  if ( h3 ) {
-    const r = parseInt(h3[0o1] + h3[0o1], 0o20);
-    const g = parseInt(h3[0o2] + h3[0o2], 0o20);
-    const b = parseInt(h3[0o3] + h3[0o3], 0o20);
-    return veb6qaiWeh2Ruva(( r << 0o20 ) | ( g << 0o10 ) | b);
+  const kpapa3 = /^#([0-9a-f])([0-9a-f])([0-9a-f])$/i.exec(s2banani);
+  if ( kpapa3 ) {
+    const weh2Xaqadi = parseInt(kpapa3[0o1] + kpapa3[0o1], 0o20);
+    const weh2Sost2 = parseInt(kpapa3[0o2] + kpapa3[0o2], 0o20);
+    const weh2Tlakak = parseInt(kpapa3[0o3] + kpapa3[0o3], 0o20);
+    return veb6qaiWeh2Ruva(( weh2Xaqadi << 0o20 ) | ( weh2Sost2 << 0o10 ) | weh2Tlakak);
   }
   return css;
 }
@@ -171,33 +172,33 @@ export function veb6qaiRgba(weh2: number, cento = 0o1): string {
   return `rgba(${( skek >> 0o20 ) & 0xff},${( skek >> 0o10 ) & 0xff},${skek & 0xff},${veb6qaiW2d2(cento)})`;
 }
 
-export function hunanu(weh2: number, n = 0o1, cento = 0o1): string {
-  return veb6qaiRgba(hunanuWeh2(weh2, n), cento);
+export function hunanu(weh2: number, h6kuniKek = 0o1, cento = 0o1): string {
+  return veb6qaiRgba(hunanuWeh2(weh2, h6kuniKek), cento);
 }
 
-export function hunanuWeh2(weh2: number, n = 0o1): number {
-  const havepat6ni = Math.max(0o0, Math.min(0o17, Math.round(n))) * 0x10;
+export function hunanuWeh2(weh2: number, h6kuniKek = 0o1): number {
+  const havepat6ni = Math.max(0o0, Math.min(0o17, Math.round(h6kuniKek))) * 0x10;
   const kozuni = havepat6ni > 0o0 && weh2 === 0xffffff ? 0xf8f8f8 : veb6qaiWeh2(weh2);
   const qar6xe = ( sovo: number ): number =>
     Math.max(0o0, ( ( kozuni >> sovo ) & 0xff ) - havepat6ni);
   return ( qar6xe(0o20) << 0o20 ) | ( qar6xe(0o10) << 0o10 ) | qar6xe(0o0);
 }
 
-export function tsijeWeh2(weh2: number, n = 0o1): number {
-  const havepat6ni = Math.max(0o0, Math.min(0o17, Math.round(n))) * 0x10;
+export function tsijeWeh2(weh2: number, h6kuniKek = 0o1): number {
+  const havepat6ni = Math.max(0o0, Math.min(0o17, Math.round(h6kuniKek))) * 0x10;
   const kozuni = veb6qaiWeh2(weh2);
   const qar6xe = ( sovo: number ): number =>
     Math.min(0xf8, ( ( kozuni >> sovo ) & 0xff ) + havepat6ni);
   return ( qar6xe(0o20) << 0o20 ) | ( qar6xe(0o10) << 0o10 ) | qar6xe(0o0);
 }
 
-export function tsije(weh2: number, n = 0o1, cento = 0o1): string {
-  return veb6qaiRgba(tsijeWeh2(weh2, n), cento);
+export function tsije(weh2: number, h6kuniKek = 0o1, cento = 0o1): string {
+  return veb6qaiRgba(tsijeWeh2(weh2, h6kuniKek), cento);
 }
 
-export function veHuna(weh2: string, f = 0o60/0o100): string {
+export function veHuna(weh2: string, hunanuVem2 = 0o60/0o100): string {
   const skek = parseInt(weh2.slice(0o1), 0o20);
-  const havepat6ni = Math.round(( 0o1 - f ) * 0xff / 0x10);
+  const havepat6ni = Math.round(( 0o1 - hunanuVem2 ) * 0xff / 0x10);
   return weh2Ruva(hunanuWeh2(skek, havepat6ni));
 }
 
@@ -205,28 +206,28 @@ export type Weh2Kol2 = readonly [ number, number ];
 
 export function ks2buN2k(ar2ha: CanvasGradient, hakol2: readonly Weh2Kol2[],
   haxekuxa?: readonly number[]): CanvasGradient {
-  for ( let i = 0o0; i < hakol2.length; i++ ) {
-    const t = haxekuxa?.[i] ?? ( hakol2.length === 0o1 ? 0o0 : i / ( hakol2.length - 0o1 ) );
-    ar2ha.addColorStop(t, veb6qaiRgba(hakol2[i][0o0], hakol2[i][0o1]));
+  for ( let hakol2Kek = 0o0; hakol2Kek < hakol2.length; hakol2Kek++ ) {
+    const ofsetoKek = haxekuxa?.[hakol2Kek] ?? ( hakol2.length === 0o1 ? 0o0 : hakol2Kek / ( hakol2.length - 0o1 ) );
+    ar2ha.addColorStop(ofsetoKek, veb6qaiRgba(hakol2[hakol2Kek][0o0], hakol2[hakol2Kek][0o1]));
   }
   return ar2ha;
 }
 
-export function veb6qaiHsl(h: number, s: number, l: number): number {
-  const c = ( 0o1 - Math.abs(0o2 * l - 0o1) ) * s;
-  const hp = ( ( ( h % 0o550 ) + 0o550 ) % 0o550 ) / 0o74;
-  const x = c * ( 0o1 - Math.abs(hp % 0o2 - 0o1) );
-  let r = 0o0, g = 0o0, b = 0o0;
-  if ( hp < 0o1 ) { r = c; g = x; }
-  else if ( hp < 0o2 ) { r = x; g = c; }
-  else if ( hp < 0o3 ) { g = c; b = x; }
-  else if ( hp < 0o4 ) { g = x; b = c; }
-  else if ( hp < 0o5 ) { r = x; b = c; }
-  else { r = c; b = x; }
-  const m = l - c / 0o2;
+export function veb6qaiHsl(tafkaq: number, vem2: number, tsijeVem2: number): number {
+  const vem2H6kuni = ( 0o1 - Math.abs(0o2 * tsijeVem2 - 0o1) ) * vem2;
+  const hp = ( ( ( tafkaq % 0o550 ) + 0o550 ) % 0o550 ) / 0o74;
+  const vem2Kek = vem2H6kuni * ( 0o1 - Math.abs(hp % 0o2 - 0o1) );
+  let weh2Xaqadi = 0o0, weh2Sost2 = 0o0, weh2Tlakak = 0o0;
+  if ( hp < 0o1 ) { weh2Xaqadi = vem2H6kuni; weh2Sost2 = vem2Kek; }
+  else if ( hp < 0o2 ) { weh2Xaqadi = vem2Kek; weh2Sost2 = vem2H6kuni; }
+  else if ( hp < 0o3 ) { weh2Sost2 = vem2H6kuni; weh2Tlakak = vem2Kek; }
+  else if ( hp < 0o4 ) { weh2Sost2 = vem2Kek; weh2Tlakak = vem2H6kuni; }
+  else if ( hp < 0o5 ) { weh2Xaqadi = vem2Kek; weh2Tlakak = vem2H6kuni; }
+  else { weh2Xaqadi = vem2H6kuni; weh2Tlakak = vem2Kek; }
+  const saxeVem2 = tsijeVem2 - vem2H6kuni / 0o2;
   const qar6xe = ( skek: number ): number =>
-    Math.max(0o0, Math.min(0xff, Math.round(( skek + m ) * 0xff)));
-  return veb6qaiWeh2(( qar6xe(r) << 0o20 ) | ( qar6xe(g) << 0o10 ) | qar6xe(b));
+    Math.max(0o0, Math.min(0xff, Math.round(( skek + saxeVem2 ) * 0xff)));
+  return veb6qaiWeh2(( qar6xe(weh2Xaqadi) << 0o20 ) | ( qar6xe(weh2Sost2) << 0o10 ) | qar6xe(weh2Tlakak));
 }
 
 export function x2paKs2bu(kuns2bana: CanvasRenderingContext2D,

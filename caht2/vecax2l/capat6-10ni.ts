@@ -28,13 +28,13 @@ for ( const qakaj2 of HAQAKAJ2 ) {
   const qa3akakZ = qakaj2.z + s2saboCos * ( qakaj2.jufu / 0o2 );
   console.log("\n<( ɭʃэ ſɭɔ ſ͕ɭᴜ }ʃw " + qakaj2.x.toFixed(0o2) + ", " + qakaj2.z.toFixed(0o2) + " )>", {
     n2k: cakamaha.qakaj2Ca1at6N2k.length,
-    kozunuY: +cakamaha.kozunuY.toFixed(0o4),
-    landejaY: +cakamaha.landejaY.toFixed(0o4),
+    kozunuHal6da: +cakamaha.kozunuHal6da.toFixed(0o4),
+    qakaj2Hal6da: +cakamaha.qakaj2Hal6da.toFixed(0o4),
     tsasa: +tsasaVem2(qakaj2.x, qakaj2.z).toFixed(0o4),
   });
   if ( cakamaha.qakaj2Ca1at6N2k.length < 0o2 ) continue;
   const saxeni = surGrid(pontaFinL6da(qa3akakX, qa3akakZ, cakamaha.kozunuSefini, haveb6kek));
-  const nenllani = saxeni - cakamaha.landejaY;
+  const nenllani = saxeni - cakamaha.qakaj2Hal6da;
   const k2fe = vek2feCa1at6(nenllani);
   const n2k = kf2Ca1at6Sakp6scasai(cakamaha.qakaj2Ca1at6N2k[0o0], cakamaha.qakaj2Ca1at6N2k[0o1], k2fe);
   const h6kuni = Math.hypot(n2k[0o0][0o0] - n2k[k2fe][0o0], n2k[0o0][0o1] - n2k[k2fe][0o1]);
@@ -43,19 +43,19 @@ for ( const qakaj2 of HAQAKAJ2 ) {
     " ｡ vepat6ni " + ( h6kuni / k2fe ).toFixed(0o5) );
   kas2kantaHasoza.length = 0o0;
   vepaqHak6h6(qena, [ { pts: n2k, w: cakamaha.kozunuSefini, capat6: true,
-    l6daSukf2q: kf2StuparanL6da(n2k, saxeni - K6H6AKMARL6DA, cakamaha.landejaY) } ],
+    l6daSukf2q: kf2StuparanL6da(n2k, saxeni - K6H6AKMARL6DA, cakamaha.qakaj2Hal6da) } ],
     l6da, t6g6, t6hna, []);
   const hal6da = kas2kantaHasoza.map(ksaka => ksaka.y0);
   const nenllaniCa1ara: number[] = [];
   for ( let s2cax2l = 0o1; s2cax2l < hal6da.length; s2cax2l++ ) nenllaniCa1ara.push(hal6da[s2cax2l] - hal6da[s2cax2l - 0o1]);
   console.log("  ｡ ɭʃɜ }ʃᴜ " + hal6da.length + " ｡ ɭl̀ᴜ ſןͷ̗ɜ j͑ʃƨɔȝ " + hal6da[0o0].toFixed(0o4) +
     " ｡ ɭl̀ᴜȝ ſןᴜ ɭʃɔ " + hal6da[hal6da.length - 0o1].toFixed(0o4) +
-    " ｡ ſ͕ɭᴜ ſ͕ɭw }ʃɹ ʌ ſ͕ɭᴜ ſɭᴜ ɭl̀ɹ " + ( hal6da[hal6da.length - 0o1] - cakamaha.landejaY ).toFixed(0o4));
+    " ｡ ſ͕ɭᴜ ſ͕ɭw }ʃɹ ʌ ſ͕ɭᴜ ſɭᴜ ɭl̀ɹ " + ( hal6da[hal6da.length - 0o1] - cakamaha.qakaj2Hal6da ).toFixed(0o4));
   console.log("  ｡ j͐ʃэ ɭ(ᴜ ɭl̀ᴜ " + [ ...new Set(nenllaniCa1ara.map(j6fini => j6fini.toFixed(0o5))) ].join(" ｡ ") );
 
   kas2kantaHasoza.length = 0o0;
   vepaqHak6h6(qena, [ { pts: n2k, w: cakamaha.kozunuSefini, capat6: true,
-    l6daSukf2q: kf2StuparanL6da(n2k, saxeni - K6H6AKMARL6DA, cakamaha.landejaY) } ],
+    l6daSukf2q: kf2StuparanL6da(n2k, saxeni - K6H6AKMARL6DA, cakamaha.qakaj2Hal6da) } ],
     l6da, t6g6, t6hna, haveb6kek.map(veb6kek => [ veb6kek.x, veb6kek.z ] as [ number, number ]));
   const kozunuL6da = kas2kantaHasoza.map(ksaka => ksaka.y0);
   console.log("  ｡ j͑ʃɜ ſɭ,ᴜ ʌ ſ͕ɭᴜ ſ͕ɭw }ʃɹ " + kozunuL6da.length + " ｡ ɭl̀ᴜ ſןͷ̗ɜ j͑ʃƨɔȝ " +

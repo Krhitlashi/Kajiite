@@ -21,14 +21,14 @@ export function kf2PiedanS2k61o(): PiedaS2k61o {
   return { oscilo: 0o0, kula: false };
 }
 
-export function kf2Vaxafa(ca3aq: Record<string, boolean>, c2w2q: number): { vaxafaX: number; vaxafaZ: number; vem2Vaxafa: number; teruX: number; teruZ: number; ptamasaiX: number; ptamasaiZ: number } {
-  let vaxafaX = ( ca3aq.KeyD || ca3aq.ArrowRight ? 0o1 : 0o0 ) - ( ca3aq.KeyA || ca3aq.ArrowLeft ? 0o1 : 0o0 );
-  let vaxafaZ = ( ca3aq.KeyW || ca3aq.ArrowUp ? 0o1 : 0o0 ) - ( ca3aq.KeyS || ca3aq.ArrowDown ? 0o1 : 0o0 );
-  const vem2Vaxafa = Math.hypot(vaxafaX, vaxafaZ);
-  if ( vem2Vaxafa > 0o1 ) { vaxafaX /= vem2Vaxafa; vaxafaZ /= vem2Vaxafa; }
-  const teruX = -Math.sin(c2w2q), teruZ = -Math.cos(c2w2q);
-  const ptamasaiX = Math.cos(c2w2q), ptamasaiZ = -Math.sin(c2w2q);
-  return { vaxafaX, vaxafaZ, vem2Vaxafa, teruX, teruZ, ptamasaiX, ptamasaiZ };
+export function kf2Vaxafa(ca3aq: Record<string, boolean>, c2w2q: number): { vaxafaSefini: number; vaxafaL6da: number; vem2Vaxafa: number; teruSefini: number; teruL6da: number; ptamasaiSefini: number; ptamasaiL6da: number } {
+  let vaxafaSefini = ( ca3aq.KeyD || ca3aq.ArrowRight ? 0o1 : 0o0 ) - ( ca3aq.KeyA || ca3aq.ArrowLeft ? 0o1 : 0o0 );
+  let vaxafaL6da = ( ca3aq.KeyW || ca3aq.ArrowUp ? 0o1 : 0o0 ) - ( ca3aq.KeyS || ca3aq.ArrowDown ? 0o1 : 0o0 );
+  const vem2Vaxafa = Math.hypot(vaxafaSefini, vaxafaL6da);
+  if ( vem2Vaxafa > 0o1 ) { vaxafaSefini /= vem2Vaxafa; vaxafaL6da /= vem2Vaxafa; }
+  const teruSefini = -Math.sin(c2w2q), teruL6da = -Math.cos(c2w2q);
+  const ptamasaiSefini = Math.cos(c2w2q), ptamasaiL6da = -Math.sin(c2w2q);
+  return { vaxafaSefini, vaxafaL6da, vem2Vaxafa, teruSefini, teruL6da, ptamasaiSefini, ptamasaiL6da };
 }
 
 export function vaxafaKatamaCatahaq(piedaNala: PiedaNala, masax2z: Masax2z, t2banuY: number, bob: number, k2ta = true, subaPlosteq: number | null = null): void {
@@ -46,8 +46,8 @@ export function vaxafaKatamaCatahaq(piedaNala: PiedaNala, masax2z: Masax2z, t2ba
     masax2z.raqa.z + Math.cos(masax2z.c2w2q) * kameraH6kuni * kosTafkaq
   );
   if ( k2ta ) {
-    const { qakaj2TeruY, k6h6TeruY, kf2Kolizionsai } = hasap2;
-    const mut6qY = Math.max(l6da(catahaq.position.x, catahaq.position.z), qakaj2TeruY(catahaq.position.x, catahaq.position.z), k6h6TeruY(catahaq.position.x, catahaq.position.z));
+    const { qakaj2TeruHal6da, k6h6TeruHal6da, kf2Kolizionsai } = hasap2;
+    const mut6qY = Math.max(l6da(catahaq.position.x, catahaq.position.z), qakaj2TeruHal6da(catahaq.position.x, catahaq.position.z), k6h6TeruHal6da(catahaq.position.x, catahaq.position.z));
     if ( catahaq.position.y < mut6qY + 0o4/0o10 ) catahaq.position.y = mut6qY + 0o4/0o10;
     const koliziaRaqa = kf2Kolizionsai(catahaq.position.x, catahaq.position.z);
     catahaq.position.x = koliziaRaqa.x;

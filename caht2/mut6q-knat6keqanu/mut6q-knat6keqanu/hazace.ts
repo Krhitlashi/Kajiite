@@ -8,7 +8,7 @@ import { mut6qL6da, tsasaVem2De, tsekeTsasaSoza } from "./1asa.js";
 import { triaDimensia, mut6qMesh, ca1araGrupo3D, YTROIGO,
   tlak23DCakamahaCsaRa, tlak23DnIloCsaRa } from "./p6kpu.js";
 import { vepaqPaq } from "../../../skek2/hapaq/satalaj-hapaq.js";
-import { TIPAJNIVELOJ } from "../../../skek2/hapaq/satalaj/hahunaq.js";
+import { HAVEM2K2FE } from "../../../skek2/hapaq/satalaj/hahunaq.js";
 import { vepaqHxeuxfoHatoxemani } from "../../../skek2/hapaq/hx0xfa/hahufwuk2.js";
 import { vepaqKekufxeso } from "../../../skek2/w2ta/kubes.js";
 import { vepaqKrasesxagxon } from "../../../skek2/hapaq/krasesxagxa-kosmosxipo.js";
@@ -339,7 +339,7 @@ function vepaqCa1ara(hate2: THREE.Object3D, Ca1ara: Neq2qObjekto, hasukf2qani: V
     vepaqKrasesxagxon(temp, Ca1ara.x, vaknesmiL6da, Ca1ara.z, ORAPUKEK, ENIRAPUKEK);
   } else if ( Ca1araKonstruCsaRa[Ca1ara.pudal] ) {
     const hunaq = Ca1ara.pudal === "ka5asexaz" ? "ka5asexazxipo" : Ca1ara.pudal;
-    const havem2 = hunaq === "ka5asexazxipo" ? TIPAJNIVELOJ.ka5asexazxipo : hunaq === "qaman2" ? 0o7 : hunaq === "kawuk2" ? 0o10 : 0o4;
+    const havem2 = hunaq === "ka5asexazxipo" ? HAVEM2K2FE.ka5asexazxipo : hunaq === "qaman2" ? 0o7 : hunaq === "kawuk2" ? 0o10 : 0o4;
     const Hunaq = {
       x: Ca1ara.x, z: Ca1ara.z, type: hunaq, name: "zace",
       havem2, w: 0o10 * KuMuS2k61o, d: 0o10 * KuMuS2k61o,

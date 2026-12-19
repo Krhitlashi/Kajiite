@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { vakox2qNalaKox2qCakamaha } from "../../../skek2/p6kpu/hakox2q.js";
 import { vepaqPaq } from "../../../skek2/hapaq/satalaj-hapaq.js";
-import { TIPAJNIVELOJ } from "../../../skek2/hapaq/satalaj/hahunaq.js";
+import { HAVEM2K2FE } from "../../../skek2/hapaq/satalaj/hahunaq.js";
 import { PagaKanta, TemekKanta,
   vepaqNeq2qnPaga, vepaqNeq2qnTemek } from "../../../skek2/pudal/hapaga.js";
 import { vepaqNeq2qHat6keq } from "../../../skek2/pudal/xa3e/hat6keq.js";
@@ -76,7 +76,7 @@ export function vepaqNeq2qnHatoxemani(
     } else if ( zace.pudal === "qaman2" || zace.pudal === "kawuk2" || zace.pudal === "kap2"
         || zace.pudal === "geqqa" || zace.pudal === "kasafeo" || zace.pudal === "ka5asexaz" ) {
       const hunaq = zace.pudal === "ka5asexaz" ? "ka5asexazxipo" : zace.pudal;
-      const havem2 = hunaq === "ka5asexazxipo" ? TIPAJNIVELOJ.ka5asexazxipo : hunaq === "qaman2" ? 0o7 : hunaq === "kawuk2" ? 0o10 : 0o4;
+      const havem2 = hunaq === "ka5asexazxipo" ? HAVEM2K2FE.ka5asexazxipo : hunaq === "qaman2" ? 0o7 : hunaq === "kawuk2" ? 0o10 : 0o4;
       const kakHaxekuxa = 0o10 * ( zace.p6zukani ?? 0o1 ), kakP2somani = kakHaxekuxa;
       vepaqPaq({
         x: zace.x, z: zace.z, type: hunaq, name: "zace",

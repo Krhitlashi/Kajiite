@@ -2,7 +2,7 @@
 
 import * as THREE from "three";
 import { vepaqPaq } from "../../../skek2/hapaq/satalaj-hapaq.js";
-import { TIPAJNIVELOJ } from "../../../skek2/hapaq/satalaj/hahunaq.js";
+import { HAVEM2K2FE } from "../../../skek2/hapaq/satalaj/hahunaq.js";
 import { vepaqHxeuxfoHatoxemani } from "../../../skek2/hapaq/hx0xfa/hahufwuk2.js";
 import { vepaqKekufxeso } from "../../../skek2/w2ta/kubes.js";
 import { kf2T6g6Pukek, kf2T6hnaPukek } from "../../../skek2/p6kpu/pukek.js";
@@ -216,12 +216,12 @@ export function vepaqTom6K6h6CsaRa3D(): void {
       harmoniigita, tsasaVem23D, SkeK2D.jufu, mut6qL6da);
     if ( qakaj2.qakaj2Ca1at6N2k.length < 0o2 ) continue;
     const siCsaRa = Math.sin(s2sabo), KosoKso = Math.cos(s2sabo);
-    const landaX = SkeK2D.x + siCsaRa * ( SkeK2D.jufu / 0o2 ), landaZ = SkeK2D.z + KosoKso * ( SkeK2D.jufu / 0o2 );
+    const qakaj2Sefini = SkeK2D.x + siCsaRa * ( SkeK2D.jufu / 0o2 ), qakaj2L6da = SkeK2D.z + KosoKso * ( SkeK2D.jufu / 0o2 );
 // ≺⧼ ſןɔ˞ᴜƴ 📃 ⧽≻
-    const saxeni = Math.max(surGrid(k6h6Teru(landaX, landaZ, qakaj2.kozunuSefini)),
-      qakaj2.kozunuY);
+    const saxeni = Math.max(surGrid(k6h6Teru(qakaj2Sefini, qakaj2L6da, qakaj2.kozunuSefini)),
+      qakaj2.kozunuHal6da);
     const capat6 = kf2Qakaj2Ca1at6(qakaj2.qakaj2Ca1at6N2k[0o0], qakaj2.qakaj2Ca1at6N2k[0o1],
-      saxeni, qakaj2.landejaY);
+      saxeni, qakaj2.qakaj2Hal6da);
     if ( !capat6 ) continue;
     VoP2CsaRa.push({ pts: capat6.n2k, w: qakaj2.kozunuSefini, capat6: true, hateruni: false,
       l6daSukf2q: capat6.l6da, mut6qSukf2q: mut6qL6da });
@@ -247,7 +247,7 @@ export function vepaqTom6K6h6CsaRa3D(): void {
 
 function qox2n2kPudal(hunaq: string, sx: number, sz: number, rot: number, ksaka: string) {
   const estasKa5asexaz = hunaq === "ka5asexazxipo";
-  const havem2 = estasKa5asexaz ? TIPAJNIVELOJ.ka5asexazxipo
+  const havem2 = estasKa5asexaz ? HAVEM2K2FE.ka5asexazxipo
     : hunaq === "qaman2" ? 0o7 : hunaq === "kawuk2" ? 0o10 : 0o4;
   const b6k61oL6da = estasKa5asexaz ? 0o155/0o40
     : hunaq === "qaman2" ? 0o30/0o10

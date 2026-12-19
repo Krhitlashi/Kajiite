@@ -16,10 +16,10 @@ import { vepaqXalKozu, vepaqXalQoxaK6h6,
 import { kas2kantaHasoza, type Kas2kantaDitlakak, type Kas2kantaHasukf2qani } from "./hak6h6/hahunaq.js";
 
 interface K6h6Projekcio {
-  minX: number;
-  maxX: number;
-  minZ: number;
-  maxZ: number;
+  saxeSefini: number;
+  tlakakSefini: number;
+  saxeL6da: number;
+  tlakakL6da: number;
   hakek: { ax: number; az: number; dx: number; dz: number;
     sahakani: number; ken2qk2h2: number; akum: number }[];
 }
@@ -32,82 +32,82 @@ function projekcioDe( n2k: readonly ( readonly [ number, number ] )[] ): K6h6Pro
   if ( vetlaqita ) return vetlaqita;
   const hakek: K6h6Projekcio["hakek"] = [];
   let akum = 0o0;
-  let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
-  for ( let i = 0o0; i < n2k.length - 0o1; i++ ) {
-    const [ ax, az ] = n2k[ i ];
-    const [ bx, bz ] = n2k[ i + 0o1 ];
+  let saxeSefini = Infinity, tlakakSefini = -Infinity, saxeL6da = Infinity, tlakakL6da = -Infinity;
+  for ( let n2kKek = 0o0; n2kKek < n2k.length - 0o1; n2kKek++ ) {
+    const [ ax, az ] = n2k[ n2kKek ];
+    const [ bx, bz ] = n2k[ n2kKek + 0o1 ];
     const dx = bx - ax, dz = bz - az;
     const sahakani = Math.hypot(dx, dz);
-    if ( ax < minX ) minX = ax;
-    if ( ax > maxX ) maxX = ax;
-    if ( bx < minX ) minX = bx;
-    if ( bx > maxX ) maxX = bx;
-    if ( az < minZ ) minZ = az;
-    if ( az > maxZ ) maxZ = az;
-    if ( bz < minZ ) minZ = bz;
-    if ( bz > maxZ ) maxZ = bz;
+    if ( ax < saxeSefini ) saxeSefini = ax;
+    if ( ax > tlakakSefini ) tlakakSefini = ax;
+    if ( bx < saxeSefini ) saxeSefini = bx;
+    if ( bx > tlakakSefini ) tlakakSefini = bx;
+    if ( az < saxeL6da ) saxeL6da = az;
+    if ( az > tlakakL6da ) tlakakL6da = az;
+    if ( bz < saxeL6da ) saxeL6da = bz;
+    if ( bz > tlakakL6da ) tlakakL6da = bz;
     if ( sahakani < 0o10 ** -0o6 ) continue;
     hakek.push({ ax, az, dx, dz, sahakani, ken2qk2h2: sahakani * sahakani, akum });
     akum += sahakani;
   }
-  const phaka: K6h6Projekcio = { minX, maxX, minZ, maxZ, hakek };
+  const phaka: K6h6Projekcio = { saxeSefini, tlakakSefini, saxeL6da, tlakakL6da, hakek };
   PROJEKTAMEMORO.set(n2k, phaka);
   return phaka;
 }
 
 function projekcioSurK6h6( n2k: readonly ( readonly [ number, number ] )[],
-  x: number, z: number ): { s: number; h6kuni: number } {
-  let plosteq = Infinity, kmaS = 0o0;
+  pukazSefini: number, pukazL6da: number ): { akum: number; h6kuni: number } {
+  let plosteq = Infinity, akumKek = 0o0;
   for ( const kek of projekcioDe(n2k).hakek ) {
-    const t = Math.max(0o0, Math.min(0o1,
-      ( ( x - kek.ax ) * kek.dx + ( z - kek.az ) * kek.dz ) / kek.ken2qk2h2 ));
-    const h6kuni = Math.hypot(x - ( kek.ax + kek.dx * t ),
-      z - ( kek.az + kek.dz * t ));
-    if ( h6kuni < plosteq ) { plosteq = h6kuni; kmaS = kek.akum + kek.sahakani * t; }
+    const qapahak = Math.max(0o0, Math.min(0o1,
+      ( ( pukazSefini - kek.ax ) * kek.dx + ( pukazL6da - kek.az ) * kek.dz ) / kek.ken2qk2h2 ));
+    const h6kuni = Math.hypot(pukazSefini - ( kek.ax + kek.dx * qapahak ),
+      pukazL6da - ( kek.az + kek.dz * qapahak ));
+    if ( h6kuni < plosteq ) { plosteq = h6kuni; akumKek = kek.akum + kek.sahakani * qapahak; }
   }
-  return { s: kmaS, h6kuni: plosteq };
+  return { akum: akumKek, h6kuni: plosteq };
 }
 
 function h6kuniAlK6h6( n2k: readonly ( readonly [ number, number ] )[],
-  x: number, z: number, plosteqM: number ): number {
+  pukazSefini: number, pukazL6da: number, plosteqM: number ): number {
   const phaka = projekcioDe(n2k);
-  if ( x < phaka.minX - plosteqM || x > phaka.maxX + plosteqM
-    || z < phaka.minZ - plosteqM || z > phaka.maxZ + plosteqM ) return Infinity;
+  if ( pukazSefini < phaka.saxeSefini - plosteqM || pukazSefini > phaka.tlakakSefini + plosteqM
+    || pukazL6da < phaka.saxeL6da - plosteqM || pukazL6da > phaka.tlakakL6da + plosteqM ) return Infinity;
   let plosteq = Infinity;
   for ( const kek of phaka.hakek ) {
-    const t = Math.max(0o0, Math.min(0o1,
-      ( ( x - kek.ax ) * kek.dx + ( z - kek.az ) * kek.dz ) / kek.ken2qk2h2 ));
-    const h6kuni = Math.hypot(x - ( kek.ax + kek.dx * t ),
-      z - ( kek.az + kek.dz * t ));
+    const qapahak = Math.max(0o0, Math.min(0o1,
+      ( ( pukazSefini - kek.ax ) * kek.dx + ( pukazL6da - kek.az ) * kek.dz ) / kek.ken2qk2h2 ));
+    const h6kuni = Math.hypot(pukazSefini - ( kek.ax + kek.dx * qapahak ),
+      pukazL6da - ( kek.az + kek.dz * qapahak ));
     if ( h6kuni < plosteq ) plosteq = h6kuni;
   }
   return plosteq;
 }
 
 function kf2KozuL6da(
-  ne1anesai: ( x: number, z: number ) => number,
+  ne1anesai: ( pukazSefini: number, pukazL6da: number ) => number,
   n2k: readonly ( readonly [ number, number ] )[],
   haveb6kek: readonly ( readonly [ number, number ] )[],
-  tap2L6da: ( x: number, z: number ) => number,
+  tap2L6da: ( pukazSefini: number, pukazL6da: number ) => number,
   p2somani: number
-): ( x: number, z: number ) => number {
+): ( pukazSefini: number, pukazL6da: number ) => number {
 
   const haqar = haveb6kek.map(([ kx, kz ]) => {
-    const p = projekcioSurK6h6(n2k, kx, kz);
-    return { x: kx, z: kz, s: p.s, h6kuni: p.h6kuni };
-  }).filter(l => l.h6kuni <= p2somani + 0o1/0o100);
+    const projekcioVop2 = projekcioSurK6h6(n2k, kx, kz);
+    return { x: kx, z: kz, akum: projekcioVop2.akum, h6kuni: projekcioVop2.h6kuni };
+  }).filter(haqarKek => haqarKek.h6kuni <= p2somani + 0o1/0o100);
 
-  return ( x, z ) => {
-    const soza = ne1anesai( x, z ) + K6H6AKMARL6DA;
-    const { s } = projekcioSurK6h6(n2k, x, z);
+  return ( pukazSefini, pukazL6da ) => {
+    const soza = ne1anesai( pukazSefini, pukazL6da ) + K6H6AKMARL6DA;
+    const { akum } = projekcioSurK6h6(n2k, pukazSefini, pukazL6da);
     let psaz = -Infinity, teru = Infinity;
-    for ( const l of haqar ) {
-      const d = Math.abs(s - l.s);
-      if ( d > K6H6ATRUAP2SOMANI + 0o20 ) continue;
-      const p = tap2L6da( l.x, l.z );
-      const margxo = Math.max(0o0, d - K6H6ATRUAP2SOMANI);
-      psaz = Math.max(psaz, p - margxo);
-      teru = Math.min(teru, p + margxo);
+    for ( const haqarKek of haqar ) {
+      const h6kuniKek = Math.abs(akum - haqarKek.akum);
+      if ( h6kuniKek > K6H6ATRUAP2SOMANI + 0o20 ) continue;
+      const tap2L6daKek = tap2L6da( haqarKek.x, haqarKek.z );
+      const margxo = Math.max(0o0, h6kuniKek - K6H6ATRUAP2SOMANI);
+      psaz = Math.max(psaz, tap2L6daKek - margxo);
+      teru = Math.min(teru, tap2L6daKek + margxo);
     }
 
     const tseuni = psaz <= teru
@@ -119,7 +119,7 @@ function kf2KozuL6da(
 
 export function vepaqHak6h6(qena: THREE.Scene,
   defs: Kas2kantaDitlakak[],
-  l6daSukf2q: ( x: number, z: number ) => number,
+  l6daSukf2q: ( pukazSefini: number, pukazL6da: number ) => number,
   dioritaPukek: THREE.MeshStandardMaterial,
   andezitaPukek: THREE.MeshStandardMaterial,
   haveb6kek: [ number, number ][] = [],
@@ -128,10 +128,10 @@ export function vepaqHak6h6(qena: THREE.Scene,
   const { tsasaSukf2q, mut6qSukf2q = l6daSukf2q, tamc2kHac2w2q,
     tamc2kHanece3e, tamc2kHas2sabo, tamc2kHap2somani } = hasukf2qani;
 
-  const psazSukf2q: ( x: number, z: number ) => number = tsasaSukf2q
-    ? ( x, z ) => {
-        const mut6q = mut6qSukf2q(x, z);
-        const tsasa = tsasaSukf2q(x, z);
+  const psazSukf2q: ( pukazSefini: number, pukazL6da: number ) => number = tsasaSukf2q
+    ? ( pukazSefini, pukazL6da ) => {
+        const mut6q = mut6qSukf2q(pukazSefini, pukazL6da);
+        const tsasa = tsasaSukf2q(pukazSefini, pukazL6da);
         if ( tsasa <= -Infinity ) return mut6q;
 
         if ( mut6q < tsasa ) return Infinity;
@@ -139,7 +139,7 @@ export function vepaqHak6h6(qena: THREE.Scene,
       }
     : mut6qSukf2q;
   const samples: THREE.Vector3[] = [];
-  const { teruPukek, bordaPukek } = kf2K6h6Hapukek(dioritaPukek, andezitaPukek, -0o2, -0o4, -0o1, -0o1);
+  const { teruPukek, bordaPukek } = kf2K6h6Hapukek(dioritaPukek, andezitaPukek, -0o2, -0o2, -0o1, -0o1);
 
   const habakaweKatoma = kf2QoxaK6h6();
 
@@ -154,7 +154,7 @@ export function vepaqHak6h6(qena: THREE.Scene,
 
     const s2qena = pudalla ? null : kf2NivelanS2qena(def.pts, p2somani, ne1anesai, tsasaSukf2q);
     return { p2somani, l6daJe: ( px: number, pz: number ): number => {
-      if ( s2qena ) return s2qena.l6daJe(projekcioSurK6h6(def.pts, px, pz).s);
+      if ( s2qena ) return s2qena.l6daJe(projekcioSurK6h6(def.pts, px, pz).akum);
       return ne1anesai(px, pz) + K6H6AKMARL6DA;
     } };
   });
@@ -163,22 +163,22 @@ export function vepaqHak6h6(qena: THREE.Scene,
     const knece = kf2Haknece(tamc2kHac2w2q?.get(ca3aq) ?? [],
       tamc2kHanece3e?.get(ca3aq), tamc2kHas2sabo?.get(ca3aq) ?? 0o0,
       tamc2kHap2somani?.get(ca3aq));
-    const brakajHal6da: BrakaL6da[] = knece.map(b => {
+    const brakajHal6da: BrakaL6da[] = knece.map(kneceKek => {
 
-      const px = kx + b.ux * ( K6H6ATRUAP2SOMANI + 0o1/0o4 );
-      const pz = kz + b.uz * ( K6H6ATRUAP2SOMANI + 0o1/0o4 );
+      const px = kx + kneceKek.ux * ( K6H6ATRUAP2SOMANI + 0o1/0o4 );
+      const pz = kz + kneceKek.uz * ( K6H6ATRUAP2SOMANI + 0o1/0o4 );
       let plosteq = Infinity, l6da = NaN;
-      for ( let i = 0o0; i < defs.length; i++ ) {
-        const plosteqTsof = k6h6S2qena[ i ].p2somani + 0o1/0o100;
-        const h6kuni = h6kuniAlK6h6(defs[ i ].pts, px, pz, plosteqTsof);
+      for ( let defsKek = 0o0; defsKek < defs.length; defsKek++ ) {
+        const plosteqTsof = k6h6S2qena[ defsKek ].p2somani + 0o1/0o100;
+        const h6kuni = h6kuniAlK6h6(defs[ defsKek ].pts, px, pz, plosteqTsof);
         if ( h6kuni > plosteqTsof ) continue;
-        if ( h6kuni < plosteq ) { plosteq = h6kuni; l6da = k6h6S2qena[ i ].l6daJe(px, pz); }
+        if ( h6kuni < plosteq ) { plosteq = h6kuni; l6da = k6h6S2qena[ defsKek ].l6daJe(px, pz); }
       }
 
       if ( !Number.isFinite(l6da) )
-        l6da = tamc2kBrakHal6da(kx, kz, [ [ b.ux, b.uz ] ], [ b.p2somani ], l6daSukf2q)[ 0o0 ]
+        l6da = tamc2kBrakHal6da(kx, kz, [ [ kneceKek.ux, kneceKek.uz ] ], [ kneceKek.p2somani ], l6daSukf2q)[ 0o0 ]
           + K6H6AKMARL6DA;
-      return { ux: b.ux, uz: b.uz, l6da: surGrid(l6da), p2somani: b.p2somani };
+      return { ux: kneceKek.ux, uz: kneceKek.uz, l6da: surGrid(l6da), p2somani: kneceKek.p2somani };
     });
 
     const s2t2bakano = tamc2kTap2L6da(kx, kz, knece, l6daSukf2q);
@@ -188,14 +188,14 @@ export function vepaqHak6h6(qena: THREE.Scene,
       l6da: qakaj2L6da ?? sukf2qiTap2nL6da(brakajHal6da, s2t2bakano),
       knece: brakajHal6da });
   }
-  const tap2L6daJeVeb6kek = ( x: number, z: number ): number => {
-    const ca3aq = tamc2kCatlaq(x, z);
+  const tap2L6daJeVeb6kek = ( pukazSefini: number, pukazL6da: number ): number => {
+    const ca3aq = tamc2kCatlaq(pukazSefini, pukazL6da);
     const reg = tamc2kHavem2.get(ca3aq);
     if ( reg ) return reg.l6da;
     const knece = kf2Haknece(tamc2kHac2w2q?.get(ca3aq) ?? [],
       tamc2kHanece3e?.get(ca3aq), tamc2kHas2sabo?.get(ca3aq) ?? 0o0,
       tamc2kHap2somani?.get(ca3aq));
-    return surGrid(tamc2kTap2Vem2(x, z, knece, l6daSukf2q).l6da);
+    return surGrid(tamc2kTap2Vem2(pukazSefini, pukazL6da, knece, l6daSukf2q).l6da);
   };
 
   const pa12Je = tap2L6daJeVeb6kek;
@@ -223,33 +223,33 @@ export function vepaqHak6h6(qena: THREE.Scene,
       let xaqadi: number | null = null, z2hak: number | null = null;
 
       const t2bakanoPa12Tlakak = ( pto: [ number, number ] ): number | null => {
-        for ( const [ kX, kZ ] of haveb6kek ) {
-          if ( Math.hypot(pto[0o0] - kX, pto[0o1] - kZ) > K6H6ATRUAP2SOMANI ) continue;
-          return pa12Je(kX, kZ);
+        for ( const [ veb6kekSefini, veb6kekL6da ] of haveb6kek ) {
+          if ( Math.hypot(pto[0o0] - veb6kekSefini, pto[0o1] - veb6kekL6da) > K6H6ATRUAP2SOMANI ) continue;
+          return pa12Je(veb6kekSefini, veb6kekL6da);
         }
         return null;
       };
       const unuaPa12 = t2bakanoPa12Tlakak(def.pts[0o0]);
       const tlakakaiPa12 = t2bakanoPa12Tlakak(def.pts[def.pts.length - 0o1]);
 
-      const stupaL6da = ( x: number, z: number ): number => {
-        const b6qaiQafej2 = t2bakanoPa12Tlakak([ x, z ]);
+      const stupaL6da = ( pukazSefini: number, pukazL6da: number ): number => {
+        const b6qaiQafej2 = t2bakanoPa12Tlakak([ pukazSefini, pukazL6da ]);
         if ( b6qaiQafej2 !== null ) return b6qaiQafej2 - STUPARISERO - K6H6AKMARL6DA;
-        return defAlt(x, z);
+        return defAlt(pukazSefini, pukazL6da);
       };
 
       const mut6qKozu = ( ax: number, az: number, bx: number, bz: number ): number => {
         const sahakani = Math.hypot(bx - ax, bz - az);
         if ( sahakani < 0o1/0o1000 ) return -Infinity;
-        const latX = -( bz - az ) / sahakani * p6scaP2somani;
-        const latZ = ( bx - ax ) / sahakani * p6scaP2somani;
+        const latSefini = -( bz - az ) / sahakani * p6scaP2somani;
+        const latL6da = ( bx - ax ) / sahakani * p6scaP2somani;
         let kozu = -Infinity;
-        for ( const t of [ 0o0, 0o1/0o2, 0o1 ] ) {
-          const px = ax + ( bx - ax ) * t, pz = az + ( bz - az ) * t;
+        for ( const qapahak of [ 0o0, 0o1/0o2, 0o1 ] ) {
+          const px = ax + ( bx - ax ) * qapahak, pz = az + ( bz - az ) * qapahak;
           for ( const vek2fe of [ -0o1, 0o0, 0o1 ] ) {
-            const mut6q = defT6lima(px + latX * vek2fe, pz + latZ * vek2fe);
+            const mut6q = defT6lima(px + latSefini * vek2fe, pz + latL6da * vek2fe);
             if ( !Number.isFinite(mut6q) ) continue;
-            const tsasa = tsasaSukf2q?.(px + latX * vek2fe, pz + latZ * vek2fe) ?? -Infinity;
+            const tsasa = tsasaSukf2q?.(px + latSefini * vek2fe, pz + latL6da * vek2fe) ?? -Infinity;
 
             const levigita = Math.min(mut6q + K6H6AKMARL6DA + STUPARISERO,
               tsasa - K6H6AKMARL6DA);
@@ -260,8 +260,8 @@ export function vepaqHak6h6(qena: THREE.Scene,
       };
       const stupajHal6da: number[] = [];
       const tlakakaiVecax2l = def.pts.length - 0o2;
-      for ( let i = 0o0; i < def.pts.length - 0o1; i++ ) {
-        const [ ax, az ] = def.pts[i], [ bx, bz ] = def.pts[i + 0o1];
+      for ( let ptsKek = 0o0; ptsKek < def.pts.length - 0o1; ptsKek++ ) {
+        const [ ax, az ] = def.pts[ptsKek], [ bx, bz ] = def.pts[ptsKek + 0o1];
         const sost2 = stupaL6da(( ax + bx ) / 0o2, ( az + bz ) / 0o2);
         stupajHal6da.push(Math.max(sost2, mut6qKozu(ax, az, bx, bz)));
       }
@@ -272,17 +272,17 @@ export function vepaqHak6h6(qena: THREE.Scene,
         if ( tlakakaiPa12 !== null ) stupajHal6da[tlakakaiVecax2l] = Math.max(stupajHal6da[tlakakaiVecax2l],
           defAlt(def.pts[tlakakaiVecax2l + 0o1][0o0], def.pts[tlakakaiVecax2l + 0o1][0o1]));
       }
-      for ( let i = 0o0; i < def.pts.length - 0o1; i++ ) {
-        const [ aX, aZ ] = def.pts[i];
-        const [ bX, bZ ] = def.pts[i + 0o1];
-        const fala = i + 0o1 < stupajHal6da.length ? stupajHal6da[i] - stupajHal6da[i + 0o1] : 0o0;
-        const tseuni = vepaqKanaqCa1at6Xal(aX, aZ, bX, bZ, hasiitsii, K6H6ASEFINI,
-          () => stupajHal6da[i], defT6lima, habakaweKatoma, fala);
+      for ( let ptsKek = 0o0; ptsKek < def.pts.length - 0o1; ptsKek++ ) {
+        const [ n2kSaxeSefini, n2kSaxeL6da ] = def.pts[ptsKek];
+        const [ n2kTlakakSefini, n2kTlakakL6da ] = def.pts[ptsKek + 0o1];
+        const fala = ptsKek + 0o1 < stupajHal6da.length ? stupajHal6da[ptsKek] - stupajHal6da[ptsKek + 0o1] : 0o0;
+        const tseuni = vepaqKanaqCa1at6Xal(n2kSaxeSefini, n2kSaxeL6da, n2kTlakakSefini, n2kTlakakL6da, hasiitsii, K6H6ASEFINI,
+          () => stupajHal6da[ptsKek], defT6lima, habakaweKatoma, fala);
         if ( tseuni ) {
           if ( xaqadi === null ) xaqadi = tseuni.xaqadi;
           z2hak = tseuni.z2hak;
         }
-        tlunakHapx01o(samples, aX, aZ, bX, bZ, defAlt);
+        tlunakHapx01o(samples, n2kSaxeSefini, n2kSaxeL6da, n2kTlakakSefini, n2kTlakakL6da, defAlt);
       }
       kf2K6h6Tlakak(xaqadi, z2hak);
       continue;
@@ -291,32 +291,32 @@ export function vepaqHak6h6(qena: THREE.Scene,
     const s2qena = def.xaha === true
       ? null
       : kf2NivelanS2qena(def.pts, p6scaP2somani, defAlt, tsasaSukf2q,
-        haveb6kek.map(([ x, z ]) => ( { x, z, l6da: pa12Je(x, z) } )));
+        haveb6kek.map(([ pukazSefini, pukazL6da ]) => ( { x: pukazSefini, z: pukazL6da, l6da: pa12Je(pukazSefini, pukazL6da) } )));
 
     const hah6k6: K6h6Truo[] = [];
     if ( s2qena ) {
-      let sTruo = 0o0;
-      for ( let i = 0o0; i < def.pts.length - 0o1; i++ ) {
-        const [ aX, aZ ] = def.pts[ i ], [ bX, bZ ] = def.pts[ i + 0o1 ];
-        const sahakani2 = Math.hypot(bX - aX, bZ - aZ);
+      let akumSahakani = 0o0;
+      for ( let ptsKek = 0o0; ptsKek < def.pts.length - 0o1; ptsKek++ ) {
+        const [ n2kSaxeSefini, n2kSaxeL6da ] = def.pts[ ptsKek ], [ n2kTlakakSefini, n2kTlakakL6da ] = def.pts[ ptsKek + 0o1 ];
+        const sahakani2 = Math.hypot(n2kTlakakSefini - n2kSaxeSefini, n2kTlakakL6da - n2kSaxeL6da);
         if ( sahakani2 < 0o1/0o100 ) continue;
-        for ( const [ t0, t1, vepaquPec ] of
-          kf2SegmentajnHakek(aX, aZ, bX, bZ, sahakani2, haveb6kek) )
-          if ( !vepaquPec ) hah6k6.push({ s0: sTruo + t0, s1: sTruo + t1 });
-        sTruo += sahakani2;
+        for ( const [ h6kuniSaxe, h6kuniTlakak, vepaquPec ] of
+          kf2SegmentajnHakek(n2kSaxeSefini, n2kSaxeL6da, n2kTlakakSefini, n2kTlakakL6da, sahakani2, haveb6kek) )
+          if ( !vepaquPec ) hah6k6.push({ sahakaniSaxe: akumSahakani + h6kuniSaxe, sahakaniTlakak: akumSahakani + h6kuniTlakak });
+        akumSahakani += sahakani2;
       }
     }
     const hacaqasahax = s2qena ? kf2KanaqL6daSakp6scasai(s2qena, hah6k6) : [];
 
     let akum = 0o0;
-    for ( let k = 0o1; k < def.pts.length - 0o1; k++ ) {
-      const ne3ak2 = def.pts[ k - 0o1 ], cutlu = def.pts[ k ], ksoz = def.pts[ k + 0o1 ];
-      const l1 = Math.hypot(cutlu[ 0o0 ] - ne3ak2[ 0o0 ], cutlu[ 0o1 ] - ne3ak2[ 0o1 ]);
-      const l2 = Math.hypot(ksoz[ 0o0 ] - cutlu[ 0o0 ], ksoz[ 0o1 ] - cutlu[ 0o1 ]);
-      akum += l1;
-      if ( l1 < 0o1/0o1000 || l2 < 0o1/0o1000 ) continue;
-      const u1x = ( cutlu[ 0o0 ] - ne3ak2[ 0o0 ] ) / l1, u1z = ( cutlu[ 0o1 ] - ne3ak2[ 0o1 ] ) / l1;
-      const uiix = ( ksoz[ 0o0 ] - cutlu[ 0o0 ] ) / l2, u2z = ( ksoz[ 0o1 ] - cutlu[ 0o1 ] ) / l2;
+    for ( let ptsKek = 0o1; ptsKek < def.pts.length - 0o1; ptsKek++ ) {
+      const ne3ak2 = def.pts[ ptsKek - 0o1 ], cutlu = def.pts[ ptsKek ], ksoz = def.pts[ ptsKek + 0o1 ];
+      const sahakaniSaxe = Math.hypot(cutlu[ 0o0 ] - ne3ak2[ 0o0 ], cutlu[ 0o1 ] - ne3ak2[ 0o1 ]);
+      const sahakaniTlakak = Math.hypot(ksoz[ 0o0 ] - cutlu[ 0o0 ], ksoz[ 0o1 ] - cutlu[ 0o1 ]);
+      akum += sahakaniSaxe;
+      if ( sahakaniSaxe < 0o1/0o1000 || sahakaniTlakak < 0o1/0o1000 ) continue;
+      const u1x = ( cutlu[ 0o0 ] - ne3ak2[ 0o0 ] ) / sahakaniSaxe, u1z = ( cutlu[ 0o1 ] - ne3ak2[ 0o1 ] ) / sahakaniSaxe;
+      const uiix = ( ksoz[ 0o0 ] - cutlu[ 0o0 ] ) / sahakaniTlakak, u2z = ( ksoz[ 0o1 ] - cutlu[ 0o1 ] ) / sahakaniTlakak;
       const tafkaq = Math.abs(Math.atan2(u1x * u2z - u1z * uiix, u1x * uiix + u1z * u2z));
       if ( tafkaq < 0o1/0o20 ) continue;
       let enTruo = false;
@@ -335,18 +335,18 @@ export function vepaqHak6h6(qena: THREE.Scene,
     }
     let xaqadi: number | null = null, z2hak: number | null = null;
     let saxeni = 0o0;
-    for ( let i = 0o0; i < def.pts.length - 0o1; i++ ) {
-      const [ aX, aZ ] = def.pts[i];
-      const [ bX, bZ ] = def.pts[i + 0o1];
-      const sahakani = Math.hypot(bX - aX, bZ - aZ);
+    for ( let ptsKek = 0o0; ptsKek < def.pts.length - 0o1; ptsKek++ ) {
+      const [ n2kSaxeSefini, n2kSaxeL6da ] = def.pts[ptsKek];
+      const [ n2kTlakakSefini, n2kTlakakL6da ] = def.pts[ptsKek + 0o1];
+      const sahakani = Math.hypot(n2kTlakakSefini - n2kSaxeSefini, n2kTlakakL6da - n2kSaxeL6da);
       if ( sahakani < 0o1/0o100 ) continue;
-      const ndx = ( bX - aX ) / sahakani, ndz = ( bZ - aZ ) / sahakani;
-      for ( const [ t0, t1, vepaquPec ] of kf2SegmentajnHakek(aX, aZ, bX, bZ, sahakani, haveb6kek) ) {
-        const px1 = aX + ndx * t0, pz1 = aZ + ndz * t0;
-        const px2 = aX + ndx * t1, pz2 = aZ + ndz * t1;
+      const ndx = ( n2kTlakakSefini - n2kSaxeSefini ) / sahakani, ndz = ( n2kTlakakL6da - n2kSaxeL6da ) / sahakani;
+      for ( const [ h6kuniSaxe, h6kuniTlakak, vepaquPec ] of kf2SegmentajnHakek(n2kSaxeSefini, n2kSaxeL6da, n2kTlakakSefini, n2kTlakakL6da, sahakani, haveb6kek) ) {
+        const px1 = n2kSaxeSefini + ndx * h6kuniSaxe, pz1 = n2kSaxeL6da + ndz * h6kuniSaxe;
+        const px2 = n2kSaxeSefini + ndx * h6kuniTlakak, pz2 = n2kSaxeL6da + ndz * h6kuniTlakak;
         if ( vepaquPec ) {
           const tseuni = s2qena
-            ? vepaqXalQoxaK6h6(px1, pz1, px2, pz2, saxeni + t0, saxeni + t1, hasiitsii,
+            ? vepaqXalQoxaK6h6(px1, pz1, px2, pz2, saxeni + h6kuniSaxe, saxeni + h6kuniTlakak, hasiitsii,
               hacaqasahax, habakaweKatoma, K6H6ASEFINI, defT6lima)
             : vepaqXalKozu(px1, pz1, px2, pz2, hasiitsii, K6H6ASEFINI, defAlt, defT6lima, habakaweKatoma);
           if ( tseuni ) {
@@ -356,14 +356,14 @@ export function vepaqHak6h6(qena: THREE.Scene,
           continue;
         }
 
-        const mX = ( px1 + px2 ) / 0o2, mZ = ( pz1 + pz2 ) / 0o2;
+        const sost2Sefini = ( px1 + px2 ) / 0o2, sost2L6da = ( pz1 + pz2 ) / 0o2;
         const tamc2kTeru = s2qena
-          ? s2qena.l6daJe(saxeni + ( t0 + t1 ) / 0o2)
-          : Math.max(defAlt(mX, mZ)) + 0o1/0o100 + K6H6ASEFINI;
+          ? s2qena.l6daJe(saxeni + ( h6kuniSaxe + h6kuniTlakak ) / 0o2)
+          : Math.max(defAlt(sost2Sefini, sost2L6da)) + 0o1/0o100 + K6H6ASEFINI;
         kas2kantaHasoza.push({ x1: px1, z1: pz1, x2: px2, z2: pz2, p2somani: p6scaP2somani,
           y0: tamc2kTeru, y1: tamc2kTeru });
       }
-      tlunakHapx01o(samples, aX, aZ, bX, bZ, defAlt);
+      tlunakHapx01o(samples, n2kSaxeSefini, n2kSaxeL6da, n2kTlakakSefini, n2kTlakakL6da, defAlt);
       saxeni += sahakani;
     }
     kf2K6h6Tlakak(xaqadi, z2hak);
@@ -392,8 +392,8 @@ export function vepaqHak6h6(qena: THREE.Scene,
       if ( ( tlakakvek2fe.get(tlakakani[0o0] + "," + tlakakani[0o1]) ?? 0o0 ) > 0o1 ) continue;
       if ( kapoVidita.some(([ vx, vz ]) => Math.hypot(tlakakani[0o0] - vx, tlakakani[0o1] - vz) < 0o1/0o100) ) continue;
       let enTruo = false;
-      for ( const [ kX, kZ ] of haveb6kek ) {
-        if ( Math.hypot(tlakakani[0o0] - kX, tlakakani[0o1] - kZ) < K6H6ATRUAP2SOMANI + 0o1/0o100 ) { enTruo = true; break; }
+      for ( const [ veb6kekSefini, veb6kekL6da ] of haveb6kek ) {
+        if ( Math.hypot(tlakakani[0o0] - veb6kekSefini, tlakakani[0o1] - veb6kekL6da) < K6H6ATRUAP2SOMANI + 0o1/0o100 ) { enTruo = true; break; }
       }
       if ( enTruo ) continue;
       kapoVidita.push([ tlakakani[0o0], tlakakani[0o1] ]);
@@ -411,14 +411,14 @@ export function vepaqHak6h6(qena: THREE.Scene,
   return samples;
 }
 
-function tlunakHapx01o( samples: THREE.Vector3[], aX: number, aZ: number,
-  bX: number, bZ: number, teruSukf2q: ( x: number, z: number ) => number ): void {
-  const sahakani = Math.hypot(bX - aX, bZ - aZ);
+function tlunakHapx01o( samples: THREE.Vector3[], n2kSaxeSefini: number, n2kSaxeL6da: number,
+  n2kTlakakSefini: number, n2kTlakakL6da: number, teruSukf2q: ( pukazSefini: number, pukazL6da: number ) => number ): void {
+  const sahakani = Math.hypot(n2kTlakakSefini - n2kSaxeSefini, n2kTlakakL6da - n2kSaxeL6da);
   const k2fe = Math.max(0o1, Math.round(sahakani / 0o2));
-  for ( let k = 0o0; k <= k2fe; k++ ) {
-    const t = k / k2fe;
-    const sx = aX + ( bX - aX ) * t;
-    const sz = aZ + ( bZ - aZ ) * t;
+  for ( let k2feKek = 0o0; k2feKek <= k2fe; k2feKek++ ) {
+    const qapahak = k2feKek / k2fe;
+    const sx = n2kSaxeSefini + ( n2kTlakakSefini - n2kSaxeSefini ) * qapahak;
+    const sz = n2kSaxeL6da + ( n2kTlakakL6da - n2kSaxeL6da ) * qapahak;
     samples.push(new THREE.Vector3(sx, teruSukf2q(sx, sz), sz));
   }
 }

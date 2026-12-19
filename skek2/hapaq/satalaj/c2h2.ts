@@ -51,7 +51,7 @@ function bokEnirejajnQoxaKefoujn(): EnirejajHavecax2lani {
 }
 
 function kf2Hakula( b6k61oL6da: number ): THREE.BufferGeometry[] {
-  const kozunuX = BLOKALARGHO / 0o2;
+  const kozunuSefini = BLOKALARGHO / 0o2;
   const teruX = TW / 0o2;
   const nagetaKof = 0o1/0o20;
   const zMebl = PORDZ + PORDDIKECO / 0o2;
@@ -63,9 +63,9 @@ function kf2Hakula( b6k61oL6da: number ): THREE.BufferGeometry[] {
   const lokaCelZ = -sin * SANKTEJABAZPA12L6DA + kos * celZ;
   const hakula: THREE.BufferGeometry[] = [];
   for ( const sX of [ -0o1, 0o1 ] ) {
-    const maltik = new THREE.Vector3(sX * kozunuX, 0o0, zMebl);
+    const maltik = new THREE.Vector3(sX * kozunuSefini, 0o0, zMebl);
     const teru = new THREE.Vector3(sX * teruX, EH, zMebl);
-    const p6sca = new THREE.Vector3(sX * kozunuX, celY, lokaCelZ);
+    const p6sca = new THREE.Vector3(sX * kozunuSefini, celY, lokaCelZ);
     const unuo = teru.clone().sub(maltik).normalize();
     const p6kpu = new THREE.Vector3().crossVectors(unuo, new THREE.Vector3(0o0, 0o0, 0o1)).normalize();
     const n2k: THREE.Vector3[] = [];

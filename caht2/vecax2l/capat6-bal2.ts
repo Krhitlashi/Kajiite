@@ -28,16 +28,16 @@ for ( let i = 0o0; i < HAQAKAJ2.length; i++ ) {
   const D = HAQAKAJ2[ i ], dok = dokHatoxemani[ i ];
   if ( dok.qakaj2Ca1at6N2k.length < 0o2 ) continue;
   const r = D.s2sabo ?? 0o0;
-  const landaX = D.x + Math.sin(r) * ( D.jufu / 0o2 );
-  const landaZ = D.z + Math.cos(r) * ( D.jufu / 0o2 );
-  const starto = qakaj2L6daJe(landaX, landaZ) ?? nala.pa12Je(landaX, landaZ);
+  const qakaj2Sefini = D.x + Math.sin(r) * ( D.jufu / 0o2 );
+  const qakaj2L6da = D.z + Math.cos(r) * ( D.jufu / 0o2 );
+  const pontaSaxe = qakaj2L6daJe(qakaj2Sefini, qakaj2L6da) ?? nala.pa12Je(qakaj2Sefini, qakaj2L6da);
   const tlakakani = dok.qakaj2Ca1at6N2k[ 0o1 ];
-  const dx = tlakakani[ 0o0 ] - landaX, dz = tlakakani[ 0o1 ] - landaZ;
+  const dx = tlakakani[ 0o0 ] - qakaj2Sefini, dz = tlakakani[ 0o1 ] - qakaj2L6da;
   const sahakani = Math.hypot(dx, dz);
   const saxeni: [ number, number ] = sahakani > K6H6ATRUAP2SOMANI
-    ? [ landaX + dx * K6H6ATRUAP2SOMANI / sahakani, landaZ + dz * K6H6ATRUAP2SOMANI / sahakani ]
+    ? [ qakaj2Sefini + dx * K6H6ATRUAP2SOMANI / sahakani, qakaj2L6da + dz * K6H6ATRUAP2SOMANI / sahakani ]
     : dok.qakaj2Ca1at6N2k[ 0o0 ];
-  const capat6 = kf2Qakaj2Ca1at6(saxeni, tlakakani, starto, dok.landejaY);
+  const capat6 = kf2Qakaj2Ca1at6(saxeni, tlakakani, pontaSaxe, dok.qakaj2Hal6da);
   if ( !capat6 ) continue;
   defs.push({ pts: capat6.n2k, w: dok.kozunuSefini, capat6: true,
     l6daSukf2q: capat6.l6da, mut6qSukf2q: l6da });
@@ -76,9 +76,9 @@ for ( let i = 0o0; i < HAQAKAJ2.length; i++ ) {
     if ( d < dist ) { dist = d; plosteq = { k, n }; }
   }
   console.log(`\n｡ ſ͕ɭᴜ ſɭᴜ ɭl̀ɹ ${i} @(${D.x.toFixed(0o1)},${D.z.toFixed(0o1)}) ɽ͑ʃ'ᴜ ſ͕ɭᴜ=(${landX.toFixed(0o2)},${landZ.toFixed(0o2)})`);
-  console.log(`  kozunuY=${dok.kozunuY.toFixed(0o3)} landejaY=${dok.landejaY.toFixed(0o3)}` +
+  console.log(`  kozunuHal6da=${dok.kozunuHal6da.toFixed(0o3)} qakaj2Hal6da=${dok.qakaj2Hal6da.toFixed(0o3)}` +
     ` j͐ʃэ ɭ(ᴜ = ${plosteq.n?.l6da.toFixed(0o3) ?? "?"} @${plosteq.k} ֭ſɭэ ſɭw }ʃꞇ = ${dist.toFixed(0o2)}` +
-    ` ſ͕ɭᴜ ſ͕ɭw }ʃɹ = ${( dok.kozunuY - ( plosteq.n?.l6da ?? NaN ) ).toFixed(0o3)} ֭ſɭэ ſɭэ = ${K6H6ATRUAP2SOMANI.toFixed(0o2)}`);
+    ` ſ͕ɭᴜ ſ͕ɭw }ʃɹ = ${( dok.kozunuHal6da - ( plosteq.n?.l6da ?? NaN ) ).toFixed(0o3)} ֭ſɭэ ſɭэ = ${K6H6ATRUAP2SOMANI.toFixed(0o2)}`);
   const x2pa: string[] = [];
   let maks = 0o0, raqa = 0o0, ne3ak2 = NaN;
   for ( let lz = D.jufu / 0o2 + 0o3; lz >= -D.jufu / 0o2 - 0o1; lz -= (0o1/0o4) ) {

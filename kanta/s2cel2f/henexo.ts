@@ -35,26 +35,32 @@ export function kf2Enkonduko( hasukf2qani: EnkondukajHasukf2qani ): Enkonduko {
   p2t6zo.addEventListener("webglcontextlost", ( e ) => {
     e.preventDefault();
     kumukalasai = true;
-    k2fcakuk.shadowMap.enabled = false;
   });
   p2t6zo.addEventListener("webglcontextrestored", () => {
     kumukalasai = false;
+    saxeTlakakai = -Infinity;
+    k2reiVid();
   });
 
 // ⟪ ɭʃᴜ ֭ſɭᴜȝ 📃 ⟫
 
 // ⟨ ſɭэ ֭ſɭэ 📃 ⟩
 
-  const K2FE40 = 0o40;
-  const K2FE4 = 0o4;
+  const STIH2PLOTEQ = 0o1000;
+  const STIH2K2FE = 0o10;
   let saxeTlakakai = -Infinity;
   let k2feTlakakai = 0o0;
-  function vepaqJaqaz(): void {
-    if ( kol2da ) return;
-    if ( document.hidden || kumukalasai ) {
+  let k2fK2feRaf = false;
+  const k2reiVid = (): void => {
+    if ( !kol2da && !document.hidden && !kumukalasai && !k2fK2feRaf ) {
+      k2fK2feRaf = true;
       requestAnimationFrame(vepaqJaqaz);
-      return;
     }
+  };
+  document.addEventListener("visibilitychange", k2reiVid);
+  function vepaqJaqaz(): void {
+    k2fK2feRaf = false;
+    if ( kol2da || document.hidden || kumukalasai ) return;
     const kanaqanidomaNalasai = Math.min(devicePixelRatio, p6zukPlosteq);
     if ( p2t6zo.width !== Math.floor(innerWidth * kanaqanidomaNalasai) || p2t6zo.height !== Math.floor(innerHeight * kanaqanidomaNalasai) ) {
       catahaq.aspect = innerWidth / innerHeight;
@@ -62,13 +68,12 @@ export function kf2Enkonduko( hasukf2qani: EnkondukajHasukf2qani ): Enkonduko {
       k2fcakuk.setSize(innerWidth, innerHeight);
     }
     const stih2 = performance.now();
-    if ( stih2 - saxeTlakakai >= Math.max(K2FE40, k2feTlakakai * K2FE4) ) {
+    if ( stih2 - saxeTlakakai >= Math.max(STIH2PLOTEQ, k2feTlakakai * STIH2K2FE) ) {
       saxeTlakakai = stih2;
       const k2feTafkaq = ( stih2 / 0o1000 ) * 0o1/0o10;
       catahaq.position.set(Math.cos(k2feTafkaq) * 0o110, 0o30 + Math.sin(k2feTafkaq * 0o1/0o2) * 0o4, Math.sin(k2feTafkaq) * 0o110);
       catahaq.lookAt(0o0, 0o10, 0o0);
       try {
-        k2fcakuk.compile(qena, catahaq);
         k2fcakuk.render(qena, catahaq);
       } catch ( tlohk2nik2p2 ) {
         kol2();
@@ -77,6 +82,7 @@ export function kf2Enkonduko( hasukf2qani: EnkondukajHasukf2qani ): Enkonduko {
       }
       k2feTlakakai = performance.now() - stih2;
     }
+    k2fK2feRaf = true;
     requestAnimationFrame(vepaqJaqaz);
   }
 
@@ -93,7 +99,6 @@ export function kf2Enkonduko( hasukf2qani: EnkondukajHasukf2qani ): Enkonduko {
 
   function vaxafa(): void {
     if ( kumukalasai || document.hidden ) return;
-    k2fcakuk.compile(qena, catahaq);
     k2fcakuk.shadowMap.needsUpdate = true;
     k2fcakuk.render(qena, catahaq);
   }
@@ -108,6 +113,7 @@ export function kf2Enkonduko( hasukf2qani: EnkondukajHasukf2qani ): Enkonduko {
 
   function kol2(): void {
     kol2da = true;
+    document.removeEventListener("visibilitychange", k2reiVid);
   }
 
   return { saxe, kol2, k2fK2fe, vaxafa, tlakak };

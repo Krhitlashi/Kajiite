@@ -1,13 +1,13 @@
-/* ≺⧼ ֭ſɭᴜ ı],ɔ ſɭɹ ſןɹ 📃 ⧽≻ */
+/* ≺⧼ ɭʃɹ ʃᴜ ʌ ֭ſɭᴜ ı],ɔ ⟅ 📃 ⧽≻ */
 
-/* ⟪ ſɭɹʞ ᶅſɔ 📃 ⟫ */
+/* ⟪ ſɭɹʞ ʌ ᶅſɔ ⟅ 📃 ⟫ */
 body { display: block; overscroll-behavior: none; user-select: none; }
 body > canvas, kubapuc2qx2t2 > canvas { touch-action: none; cursor: grab; }
 body > canvas:active, kubapuc2qx2t2 > canvas:active { cursor: grabbing; }
 body > canvas { display: block; border-radius: 0; border: none; position: fixed; inset: 0; }
 kubapuc2qx2t2 > canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
 
-/* ⟪ ſɟᴜ ſȷᴜɔ˞ ｡ j͑ʃᴜ ꞁȷ̀ɹ 📃 ⟫ */
+/* ⟪ ɭʃɹ ʃᴜ ʌ j͑ʃɜ ſɭ,ᴜ ⟅ 📃 ⟫ */
 vinjeto, svingo, fxkafs2, fxmenta, balailo, mobhakama, b6tem2 { position: fixed; inset: 0; }
 vinjeto, svingo, fxkafs2, fxmenta, balailo { pointer-events: none; }
 vinjeto { z-index: 2; box-shadow: inset 0 0 256px var(--តានេកនេ១); transition: opacity calc(var(--ព្សេត្សិព៏) * 2); }
@@ -20,11 +20,11 @@ fxmenta { background: radial-gradient(88% 68% at 50% 37.5%, var(--តានេ�
 .fxPulso { animation: fxp calc(var(--ព្សេត្សិព៏) * 2) ease forwards; }
 @keyframes fxp { 0% { opacity: 0; } 32% { opacity: 1; } 100% { opacity: 0; } }
 
-/* ⟪ n2tase ｡ ſɭɜ ｡ backdrop-filter ｡ blur ｡ 📃 ⟫ */
+/* ⟪ ɭʃɹ ʃᴜ ʌ ŋᷠᴜ ֭ſɭᴜ ⟅ 📃 ⟫ */
 balailo.n2tase { z-index: 8; opacity: 0; transition: opacity var(--ព្សេត្សិព៏); backdrop-filter: none; }
 balailo.n2tase.laqazi { backdrop-filter: var(--ច្ហិនី); opacity: 1; }
 
-/* ⟪ }ʃꞇ ｡ 🎯 ⟫ */
+/* ⟪ j͑ʃɜ j͑ʃƨɹ ⟅ 🎯 ⟫ */
 body > thala:first-of-type, retikulo { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); }
 retikulo { z-index: 3; opacity: 0; pointer-events: none; transition: opacity var(--ព្សេត្សិព៏); writing-mode: horizontal-tb; }
 retikulo.laqazi { opacity: .4375; }
@@ -32,14 +32,14 @@ retikulo::before, retikulo::after { content: ""; position: absolute; background:
 retikulo::before { inline-size: 7px; block-size: 2px; inset-block-start: -1px; inset-inline-start: -9.5px; box-shadow: 12px 0 0 var(--ក្ព៏); }
 retikulo::after { inline-size: 2px; block-size: 7px; inset-block-start: -9.5px; inset-inline-start: -1px; box-shadow: 0 12px 0 var(--ក្ព៏); }
 
-/* ⟪ ʃɜ j͐ʃɔ ｡ j͑ʃᴜ 📃 ⟫ */
+/* ⟪ ɭʃɹ ʃᴜ ʌ ſɭᴜc̗ ɭʃɜ ⟅ 📃 ⟫ */
 body > thala:first-of-type { z-index: 5; transition: opacity var(--ព្សេត្សិព៏), transform var(--ព្សេត្សិព៏); flex-direction: row; flex-wrap: wrap; max-inline-size: 25%; white-space: nowrap; opacity: 0; pointer-events: none; }
 body > thala:first-of-type.laqazi { opacity: 1; }
 x2pa { white-space: nowrap; opacity: 0; pointer-events: none; position: fixed; z-index: 3; left: 50%; bottom: calc(88px + var(--ព្សារ)); transform: translateX(-50%) translateY(var(--អារេង)); padding: var(--អារេង) var(--អារេងព៏); transition: opacity var(--ព្សេត្សិព៏), transform var(--ព្សេត្សិព៏); cursor: pointer; border-radius: var(--អិត្ភេចិ); }
 x2pa.laqazi { transform: translateX(-50%); opacity: 1; pointer-events: auto; }
 #x2pa { background-color: var(--តានេកខេលេ); border: var(--សាកព៏); }
 
-/* ⟪ j͑ʃᴜ ｡ ( ſɟᴜᴜ̩ ɭʃɹ ｡ ʃᴜ j͐ʃɹ ) 📃 ⟫ */
+/* ⟪ ɭʃɹ ʃᴜ ʌ ɽ͑ʃ'ᴜ ſ͕ɭᴜ ⟅ 📃 ⟫ */
 kubapuc2qx2t2 { position: fixed; inset: 0; z-index: 6; display: grid; place-items: center; }
 .sozanu.laqazi { scale: 1; opacity: 1; pointer-events: auto; }
 kubapuc2qx2t2.bal2 { z-index: 7; place-items: stretch; background: none; }
@@ -52,25 +52,25 @@ kubapuc2qx2t2 > sabosuc2w2q { position: absolute; z-index: 1; top: calc(var(--�
 kubapuc2qx2t2.bal2 > sabosuc2w2q { display: flex; }
 kubapuc2qx2t2 > sabosuc2w2q > button { inline-size: 52px; block-size: 52px; }
 
-/* ⟪ j͑ʃᴜ j͐ʃᴜ ｡ ʃᴜ j͐ʃɹ 📃 ⟫ */
+/* ⟪ ɭʃɹ ʃᴜ ʌ ɭʃɔƴ ⟅ 📃 ⟫ */
 cac2w2q { position: fixed; z-index: 3; top: calc(var(--អារេងព៏) + var(--សុហ្រា)); right: calc(var(--អារេងព៏) + var(--ព្តាមា)); inline-size: 56px; block-size: 56px; display: grid; place-items: center; overflow: hidden; border-radius: var(--អិត្ភេ); border: var(--សាកព៏); cursor: pointer; touch-action: manipulation; }
 cac2w2q > div { position: absolute; inset: 0; will-change: transform; }
 cac2w2q span { position: absolute; top: 0; left: 50%; transform: translateX(-50%); color: #fff; -webkit-text-stroke: 2px #000; paint-order: stroke fill; text-shadow: 0 0 2px #000; }
 cac2w2q > div::before { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); inline-size: var(--sagoGpukaz, 0px); block-size: var(--sagoGpukaz, 0px); background-image: var(--sago, none); background-repeat: no-repeat; background-position: center; background-size: contain; }
 cac2w2q > canvas { inline-size: 100%; block-size: 100%; }
 
-/* ⟪ ſɭᴜ ſןɹ ｡ j͑ʃᴜ 📃 ⟫ */
+/* ⟪ ɭʃɹ ʃᴜ ʌ ſɭᴜ ſןɹ ⟅ 📃 ⟫ */
 body > thala:nth-of-type(2) { position: fixed; z-index: 3; left: calc(var(--អារេងព៏) + var(--ច្តាមា)); bottom: calc(var(--អារេងព៏) + var(--ព្សារ)); inline-size: min(304px, calc(100% - 92px)); max-block-size: 44%; overflow-y: auto; padding: var(--អារេងព៏); transform: translateY(24px); opacity: 0; pointer-events: none; transition: transform var(--ព្សេត្សិព៏) cubic-bezier(.1875, .875, .25, 1), opacity var(--ព្សេត្សិព៏); }
 body > thala:nth-of-type(2).laqazi { opacity: 1; pointer-events: auto; transform: none; }
 body > thala:nth-of-type(2) > span { display: inline-block; padding: var(--អារេង); border-radius: var(--អិត្ភេចិ); }
 
-/* ⟪ ſɟᴜ ſᶘɹ }ʃᴜ ｡ j͑ʃᴜ 📃 ⟫ */
+/* ⟪ ɭʃɹ ʃᴜ ʌ ſᶘꞇ ɭl̀ɔ ⟅ 📃 ⟫ */
 body > button, mobhakama button, kubapuc2qx2t2 > button { inline-size: 52px; block-size: 52px; }
 body > button { position: fixed; z-index: 5; }
 body > button:first-of-type { inset-inline-end: calc(var(--អារេងព៏) + var(--ព្តាមា)); inset-block-end: calc(var(--អារេងព៏) + var(--ព្សារ)); }
 body > button:nth-of-type(2) { inset-inline-start: calc(var(--អារេងព៏) + var(--ច្តាមា)); inset-block-start: calc(var(--អារេងព៏) + var(--សុហ្រា)); }
 
-/* ⟪ j͑ʃᴜ ｡ 4 ｡ ſɭɹ ſȷɔ ｡ 📃 ⟫ */
+/* ⟪ ꞙɭц j͑ʃᴜꞇ ʌ ſɭᴜ ſןɹ ⟅ 📃 ⟫ */
 :is(html[lang="aih"], html[lang="ja"]) thala.sozanu { max-block-size: calc(100% - 32px); max-inline-size: calc(100% - 88px); }
 :is(html[lang="eo"], html[lang="en"], html[lang="km"]) thala.sozanu { max-inline-size: calc(100% - 32px); max-block-size: calc(100% - 88px); }
 :is(div.sozanu, thala.sozanu):not(:nth-of-type(5)) { right: calc(var(--អារេងព៏) + var(--ព្តាមា)); bottom: calc(72px + var(--ព្សារ)); }
@@ -94,21 +94,21 @@ thala > div:first-of-type > ciihii { flex-direction: row; align-items: center; }
 thala > div:first-of-type > ciihii input[type="range"] { flex: 1; min-inline-size: 0; }
 thala > div:nth-of-type(2) > ciihii { flex-direction: row; align-items: center; justify-content: center; text-align: center; }
 
-/* ⟪ j͑ʃᴜ ｡ 📃 ⟫ */
+/* ⟪ ɭʃɹ ʃᴜ ʌ ſɭᴜc̗ ɭʃɜ ⟅ 📃 ⟫ */
 [data-hasoqteUjo], .vestaraKorpo { display: contents; }
 
-/* ⟪ j͑ʃᴜ ｡ ( <cab6tem2> ) 📃 ⟫ */
+/* ⟪ ɭʃɹ ʃᴜ ʌ ſɭэ ֭ſɭэ ⟅ 📃 ⟫ */
 b6tem2 { z-index: 9; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: var(--អារេងព៏); transition: opacity calc(var(--ព្សេត្សិព៏) * 2); }
 b6tem2.finita { opacity: 0; pointer-events: none; backdrop-filter: none; }
 b6tem2 cab6tem2 { inline-size: min(224px, 48vh); transform: rotate(-90deg); margin-inline: calc((24px - min(224px, 48vh)) / 2); align-self: center; flex: none; }
 
-/* ⟪ j͑ʃɹ ʃᴜ }ʃᴜ ｡ 📃 ⟫ */
+/* ⟪ ɭʃɹ ʃᴜ ʌ ſ͔ɭᴜ ᶅſɔ ⟅ 📃 ⟫ */
 html[lang="ja"] :is(div.sozanu, thala.sozanu, body > section, body > thala:first-of-type, body > thala:nth-of-type(2), x2pa, kubapuc2qx2t2 > thala, .vestaKardo) { writing-mode: vertical-rl; }
 :is(html[lang="eo"], html[lang="en"], html[lang="km"]) :is(.aih, body > section:nth-of-type(3)) { writing-mode: horizontal-tb; }
 :is(html[lang="aih"], html[lang="ja"]) x2pa { left: auto; right: calc(var(--អារេងព៏) + var(--ព្តាមា)); top: 50%; bottom: auto; transform: translateY(-50%) translateX(var(--អារេង)); white-space: normal; max-inline-size: 75%; overflow: hidden; }
 :is(html[lang="aih"], html[lang="ja"]) x2pa.laqazi { transform: translateY(-50%); }
 
-/* ⟪ ſɟᴜ ſᶘɹ }ʃᴜ ｡ 📃 ⟫ */
+/* ⟪ ɭʃɹ ʃᴜ ʌ ſɭэ ֭ſɭэ ⟅ 📃 ⟫ */
 mobhakama { display: none; pointer-events: none; }
 body.ts2na mobhakama { display: block; }
 mobhakama > div:first-of-type { position: absolute; left: 0; bottom: 0; display: grid; place-items: end center; padding-bottom: var(--អារេងព៏); padding-left: var(--អារេងព៏); pointer-events: auto; touch-action: none; }
@@ -121,8 +121,8 @@ mobhakama button:first-of-type { opacity: 0; pointer-events: none; transition: o
 mobhakama button:first-of-type.laqazi { opacity: 1; pointer-events: auto; }
 mobhakama button { pointer-events: auto; }
 
-/* ⟪ j͑ʃᴜ ｡ .cepufal ｡ 📃 ⟫ */
-saxeofono { position: fixed; z-index: 10; inset: 0; background-image: url("./panoramo.png"); background-size: cover; background-position: center; pointer-events: none; display: block; }
+/* ⟪ ɭʃɹ ʃᴜ ʌ ɭʜᴜ ֭ſɭᴜȝ ⟅ 📃 ⟫ */
+saxeofono { position: fixed; z-index: 10; inset: 0; background-image: url("./tahaq.webp"); background-size: cover; background-position: center; pointer-events: none; display: block; }
 body > section:first-of-type.finita ~ saxeofono { visibility: hidden; }
 body > section { position: fixed; inset: 0; height: 100vh; box-sizing: border-box; display: flex; flex-flow: column; align-items: stretch; align-self: stretch; justify-content: safe center; padding: var(--អារេងព៏); overflow: auto; }
 body > section > maxema { block-size: max-content; background-color: var(--តានេកខេលេ); border: var(--សាកព៏); border-radius: var(--អិត្ភេពឺ); padding: var(--អារេងចិ); }
