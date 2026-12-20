@@ -361,15 +361,15 @@ export function vepaqIntersekcajHapa12(qena: THREE.Scene,
       tri(bordajHaxekuxa, bordajUV, ena, ena2, ekstera2, enaUv, ena2Uv, ekstera2Uv);
       tri(bordajHaxekuxa, bordajUV, ena, ekstera2, p6sca, enaUv, ekstera2Uv, eksteraUv);
 
-      const kozuni = n2k(vem2Kek, hapoligono.re[vem2Kek], maltik[vem2Kek]);
+      const kozui = n2k(vem2Kek, hapoligono.re[vem2Kek], maltik[vem2Kek]);
       const kozunu2 = n2k(vem2Tlakak, hapoligono.re[vem2Tlakak], maltik[vem2Tlakak]);
-      const ua = flanka(kozuni, hakekaf2[vem2Kek]), ue = flanka(p6sca, hakekaf2[vem2Kek]),
+      const ua = flanka(kozui, hakekaf2[vem2Kek]), ue = flanka(p6sca, hakekaf2[vem2Kek]),
         ue2 = flanka(ekstera2, arko2), ub2 = flanka(kozunu2, arko2);
-      tri(bordajHaxekuxa, bordajUV, kozuni, p6sca, ekstera2, ua, ue, ue2);
-      tri(bordajHaxekuxa, bordajUV, kozuni, ekstera2, kozunu2, ua, ue2, ub2);
+      tri(bordajHaxekuxa, bordajUV, kozui, p6sca, ekstera2, ua, ue, ue2);
+      tri(bordajHaxekuxa, bordajUV, kozui, ekstera2, kozunu2, ua, ue2, ub2);
 
-      tri(teruHaxekuxa, teruUV, sost2Kozunu, kozuni, kozunu2,
-        b6vakanta(sost2Kozunu), b6vakanta(kozuni), b6vakanta(kozunu2));
+      tri(teruHaxekuxa, teruUV, sost2Kozunu, kozui, kozunu2,
+        b6vakanta(sost2Kozunu), b6vakanta(kozui), b6vakanta(kozunu2));
     }
 
     const alglui = ( haxekuxa: number[], uv: number[],

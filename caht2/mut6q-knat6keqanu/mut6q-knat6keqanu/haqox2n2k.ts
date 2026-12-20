@@ -279,10 +279,10 @@ function tlak2KradajnVoP2kekai() {
   if ( !el || !qox2n2kPlanoCache ) return;
   const b6vakanta = qox2n2kPlanoCache;
   const hajeqani = validiQox2n2k(b6vakanta).filter(SkeK2P => !SkeK2P.s2kanta.startsWith("simetrio-"));
-  const kozuni = `${b6vakanta.haKekkozusai.length} ſɭɹ ſןᴜ · ${b6vakanta.paq.length} ſɭᴜ ſןɹ · ${b6vakanta.hak6h6.length} ſɭэ ֭ſɭэ · ${b6vakanta.hatohtanu.length} hatohtanu`;
+  const kozui = `${b6vakanta.haKekkozusai.length} ſɭɹ ſןᴜ · ${b6vakanta.paq.length} ſɭᴜ ſןɹ · ${b6vakanta.hak6h6.length} ſɭэ ֭ſɭэ · ${b6vakanta.hatohtanu.length} hatohtanu`;
   el.textContent = hajeqani.length
-    ? kozuni + ` , ✗ ${hajeqani.length} ſɭᴜ ſɭ,w , ${hajeqani.slice(0o0, 0o3).map(SkeK2P => SkeK2P.s2kanta).join(", ")}`
-    : kozuni + " , ✓ ſɭᴜ ſןɜ ｡";
+    ? kozui + ` , ✗ ${hajeqani.length} ſɭᴜ ſɭ,w , ${hajeqani.slice(0o0, 0o3).map(SkeK2P => SkeK2P.s2kanta).join(", ")}`
+    : kozui + " , ✓ ſɭᴜ ſןɜ ｡";
 }
 
 export function tlak2KaxteMasukf2q() {

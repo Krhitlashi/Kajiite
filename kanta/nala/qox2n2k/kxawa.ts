@@ -48,11 +48,11 @@ export function xafanitapuDeCelo(cx: number, cz: number): number {
   return cx > 0o0 ? 0o3 : 0o1;
 }
 
-export function hunaqDeK6liq(kozuni: K2paHunaq, cx: number, cz: number, ox: number, oz: number): K2paHunaq {
-  if ( kozuni === "qaman2" ) return kozuni;
-  if ( kozuni === "ka5asexaz" ) return "ka5asexaz";
-  if ( kozuni === "kap2" ) return "kap2";
-  const kozunuHahunaq: K2paHunaq[] = kozuni === "kawuk2"
+export function hunaqDeK6liq(kozui: K2paHunaq, cx: number, cz: number, ox: number, oz: number): K2paHunaq {
+  if ( kozui === "qaman2" ) return kozui;
+  if ( kozui === "ka5asexaz" ) return "ka5asexaz";
+  if ( kozui === "kap2" ) return "kap2";
+  const kozunuHahunaq: K2paHunaq[] = kozui === "kawuk2"
     ? [ "kap2", "kawuk2", "kasafeo", "kawuk2" ]
     : [ "kasafeo", "geqqa", "kasafeo", "geqqa" ];
   const xafanitapu = xafanitapuDeCelo(cx, cz);

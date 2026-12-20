@@ -145,9 +145,9 @@ export function vepaqNalaKozu(
     const jaqo = kresto(x / JAQOSAHAKANI, z / JAQOSAHAKANI, 0o5, sJaqo);
     const hakhacaht2 = multoblaFamaf(x / HAKILASKALO, z / HAKILASKALO, 0o3, sHakhacaht2) - 0o1/0o2;
     const ondetoj = multoblaFamaf(x / ONDETASKALO, z / ONDETASKALO, 0o4, sOndetoj) - 0o1/0o2;
-    const kozuni = ( tutul - mediano ) * KONTINENTAFORTO + KONTINENTAL6DA;
+    const kozui = ( tutul - mediano ) * KONTINENTAFORTO + KONTINENTAL6DA;
     const jaqoMasko = baz2Tona(plosteq - MONTARASOJLLO, plosteq + MONTARASOJLHI, tutul);
-    return kozuni + jaqo * jaqo * JAQOFORTO * jaqoMasko * montoVap6zukani
+    return kozui + jaqo * jaqo * JAQOFORTO * jaqoMasko * montoVap6zukani
       + hakhacaht2 * HAKILAFORTO + ondetoj * ONDETAFORTO;
   }
 

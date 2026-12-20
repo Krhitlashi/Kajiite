@@ -245,10 +245,10 @@ export function kx2weh2(N2kX0: number, N2kY0: number, N2kX1: number, N2kY1: numb
       const N2kX = JeP2s - ( CalN2kX + 0o1/0o2 ) * JeL6 / CalK2;
       const BaHaSkeK2 = CalN2kY * CalK2 + CalN2kX;
       const kx = kradaN2kX(N2kX), kz = kradaN2kZ(N2kZ);
-      const kozuni = hakozonu[BaHaSkeK2];
+      const kozui = hakozonu[BaHaSkeK2];
       const delta = l6daInterp(kx, kz);
 
-      const L6DaH = kozuni + delta - tsasaKavoInterp(kx, kz);
+      const L6DaH = kozui + delta - tsasaKavoInterp(kx, kz);
       const Ca1ara = BaHaSkeK2 * 0o4;
       const hunanu = haga[BaHaSkeK2] || 0o1;
 

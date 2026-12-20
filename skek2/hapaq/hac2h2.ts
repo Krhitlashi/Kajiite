@@ -13,7 +13,7 @@ import { kf2Cageq } from "../w2ta/m7x/raqa.js";
 import { tlunakF6f2 } from "../w2ta/m7x/1asa-g2b2.js";
 import { tlunakKofaMangx, KEHUWEH2 } from "../w2ta/kofa.js";
 import { k2fKekkozusai } from "../p6kpu/cac2sex/kozu.js";
-import { kf2RinganKozun, kf2H6w6Kev, GOLD, GOLDSOFT, GOLDWARM } from "./hac2h2/haqoxa.js";
+import { kf2RinganKozu, kf2H6w6Kev, GOLD, GOLDSOFT, GOLDWARM } from "./hac2h2/haqoxa.js";
 import { tlunakGekCeh2, tlunakCavet2fe } from "./hac2h2/w2ta.js";
 import { tlunakSahakananCah6k6 } from "./hac2h2/hatu5ekani1el2sai.js";
 import { kobesaiCu3un, restarigiC2h2 } from "./hac2h2/kanta.js";
@@ -106,7 +106,7 @@ export function eniriC2h2(
 
     const kozu = new THREE.Mesh(
       boho && ( et !== 0o0 || psaz > 0o0 )
-        ? kf2RinganKozun(hw, hd, sxaktaR, -Math.PI / 0o2)
+        ? kf2RinganKozu(hw, hd, sxaktaR, -Math.PI / 0o2)
         : new THREE.PlaneGeometry(hw * 0o2, hd * 0o2).rotateX(-Math.PI / 0o2),
       kozuPukek
 );
@@ -124,7 +124,7 @@ export function eniriC2h2(
     if ( et < havem2 - 0o1 ) {
       const plafono = new THREE.Mesh(
         boho
-          ? kf2RinganKozun(hw, hd, sxaktaR, Math.PI / 0o2)
+          ? kf2RinganKozu(hw, hd, sxaktaR, Math.PI / 0o2)
           : new THREE.PlaneGeometry(hw * 0o2, hd * 0o2).rotateX(Math.PI / 0o2),
         plafonaPukek
 );
@@ -201,12 +201,12 @@ export function eniriC2h2(
       flara.position.set(sX * ( hw - ( kolKof * 0o15/0o10 ) / 0o2 ), y + kolL6da - kolL6da * 0o1/0o40, sZ * ( hd - ( kolKof * 0o15/0o10 ) / 0o2 ));
       group.add(flara);
 
-      const kozuni = new THREE.Mesh(
+      const kozui = new THREE.Mesh(
         new RoundedBoxGeometry(kolKof * 0o5/0o4, kolL6da * 0o1/0o40, kolKof * 0o5/0o4, 0o3, 0o3/0o200),
         new THREE.MeshStandardMaterial({ color: GOLDSOFT, metalness: 0o5/0o10, roughness: 0o13/0o40 })
 );
-      kozuni.position.set(sX * ( hw - ( kolKof * 0o5/0o4 ) / 0o2 ), y + kolL6da * 0o1/0o100, sZ * ( hd - ( kolKof * 0o5/0o4 ) / 0o2 ));
-      group.add(kozuni);
+      kozui.position.set(sX * ( hw - ( kolKof * 0o5/0o4 ) / 0o2 ), y + kolL6da * 0o1/0o100, sZ * ( hd - ( kolKof * 0o5/0o4 ) / 0o2 ));
+      group.add(kozui);
     }
 
     const lampNombro = Math.max(0o1, Math.floor(hw) - 0o1);

@@ -12,7 +12,7 @@ export function mahaH6kuni( vem2: number, kobeso = 0o3776/0o4000 ): number {
 
 export function kf2Haweh2(): Record<Vet6lima, Vet6Kcakca> {
   return {
-    nebula: {
+    f2m2: {
       h2hafaf2: {
         soza: new THREE.Color(0x78a8c0), sost2: new THREE.Color(0xb8d0d8), psaz: new THREE.Color(0xe0e8e8),
         sunaHaweh2: new THREE.Color(0xf8f0d8), maha: new THREE.Color(0xc8d8d8),
@@ -28,7 +28,7 @@ export function kf2Haweh2(): Record<Vet6lima, Vet6Kcakca> {
         sprajtaVem2: 0o54/0o100, t6fani: 0o74/0o100, mahaVem2: MAHAVEM2,
       },
     },
-    pluva: {
+    hata: {
       h2hafaf2: {
         soza: new THREE.Color(0x688090), sost2: new THREE.Color(0x8898a0), psaz: new THREE.Color(0xb0b8b8),
         sunaHaweh2: new THREE.Color(0xd8e0e0), maha: new THREE.Color(0x98a0a0),
@@ -44,7 +44,7 @@ export function kf2Haweh2(): Record<Vet6lima, Vet6Kcakca> {
         sprajtaVem2: 0o3/0o100, t6fani: 0o62/0o100, mahaVem2: HATAVEM2,
       },
     },
-    hajla: {
+    katak: {
       h2hafaf2: {
         soza: new THREE.Color(0x485868), sost2: new THREE.Color(0x788088), psaz: new THREE.Color(0xa0a8a8),
         sunaHaweh2: new THREE.Color(0xd8e0e8), maha: new THREE.Color(0x889090),
@@ -60,7 +60,7 @@ export function kf2Haweh2(): Record<Vet6lima, Vet6Kcakca> {
         sprajtaVem2: 0o3/0o100, t6fani: 0o56/0o100, mahaVem2: HATAVEM2,
       },
     },
-    nega: {
+    "1afa": {
       h2hafaf2: {
         soza: new THREE.Color(0xa0b0c0), sost2: new THREE.Color(0xc8d8e0), psaz: new THREE.Color(0xe8f0e8),
         sunaHaweh2: new THREE.Color(0xf0f8f8), maha: new THREE.Color(0xc8d0d8),

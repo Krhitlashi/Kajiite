@@ -230,7 +230,7 @@ export function kf2F2kQan2k(qoxa: THREE.BufferGeometry,
   }
   uv.needsUpdate = true;
   psazQan2k.needsUpdate = true;
-  g.setAttribute("aKonturaEkstra", new THREE.BufferAttribute(tlunak, 0o4));
-  g.setAttribute("aKonturaK6liq", new THREE.BufferAttribute(k6liq, 0o1));
+  g.setAttribute("aPukazPuf2", new THREE.BufferAttribute(tlunak, 0o4));
+  g.setAttribute("aPukazK6liq", new THREE.BufferAttribute(k6liq, 0o1));
   return g;
 }

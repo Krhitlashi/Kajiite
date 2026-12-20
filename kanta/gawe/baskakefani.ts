@@ -49,7 +49,7 @@ const vepaqHunaqKsakaCsara = new Set([
 
 function ksan2Ksaka(ca3aq: string): string | null {
   if ( tikGawe === "aih" ) return null;
-  if ( !/^(vepaqKsaka|swikez|m7xFok|m7xTla|m7xPuss)\d+$/.test(ca3aq) && !pudalKsakaCsara.has(ca3aq) && !vepaqHunaqKsakaCsara.has(ca3aq) ) return null;
+  if ( !/^(vepaqKsaka|swikez|m7xFok|m7xTla|m7xPik)\d+$/.test(ca3aq) && !pudalKsakaCsara.has(ca3aq) && !vepaqHunaqKsakaCsara.has(ca3aq) ) return null;
   const aihQoxa = skakefani.aih[ca3aq];
   if ( !aihQoxa ) return null;
   const ksaka = aihQoxa
@@ -187,11 +187,11 @@ async function sukf2qiGawe( gawe: string, cal: () => void ): Promise<void> {
 
 function sax0baGaweN2tanuon(): void {
   const vulaKuba = document.getElementById("gaweVulaCsaRa");
-  const n2tanuKuba = document.getElementById("lingvPopUpVico");
+  const n2tanuKuba = document.getElementById("lingvH6w6iVico");
   if ( vulaKuba ) k2reiGaweCatsara(vulaKuba);
   if ( n2tanuKuba ) k2reiGaweCatsara(n2tanuKuba);
   gaweVula = document.getElementById("gaweVula") ? kf2S2k61o("gaweVula", s2tasCe3eGawe) : null;
-  gaweN2tanu = document.getElementById("lingvPopUp") ? kf2S2k61o("lingvPopUp", s2tasCe3eGawe) : null;
+  gaweN2tanu = document.getElementById("lingvH6w6i") ? kf2S2k61o("lingvH6w6i", s2tasCe3eGawe) : null;
   for ( const kuba of [ vulaKuba, n2tanuKuba ] ) {
     kuba?.addEventListener("click", ( cal ) => {
       const catsiina = ( cal.target as HTMLElement ).closest("button[data-gawe]") as HTMLElement | null;
@@ -220,7 +220,7 @@ async function saxeGawe(): Promise<void> {
   await k2reiGawe(b6keweGawe());
   sax0baGaweN2tanuon();
   document.getElementById("butGawe")?.addEventListener("click", () => gaweN2tanu?.h6w6i());
-  document.getElementById("butAgordGawe")?.addEventListener("click", () => gaweVula?.h6w6i());
+  document.getElementById("butKu1oGawe")?.addEventListener("click", () => gaweVula?.h6w6i());
   s2tasCe3eGawe();
   window.addEventListener("popstate", () => { void k2reiGawe(b6keweGawe()); });
   window.addEventListener("gaweVasaka", s2tasCe3eGawe);

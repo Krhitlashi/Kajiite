@@ -92,7 +92,7 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
   } = hasukf2qani;
   const {
     k6siVop2, k6siNordOrienta, s2xuru, knat6keqanuTsasa, hapaga, hatemek,
-    tsijeKanta, nebulKanta, hanpco, c2h2Kanta, xipo,
+    tsijeKanta, f2m2Kanta, hanpco, c2h2Kanta, xipo,
   } = nala;
 
 // ⟪ ſɭᴜ ſןᴜ 📃 ⟫
@@ -138,9 +138,9 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
   };
   window.addEventListener("resize", tlak2Cafas);
 
-  let b6tem2L2ha = b6tem2Kfe.classList.contains("finita");
+  let b6tem2L2ha = b6tem2Kfe.classList.contains("l2ha");
   new MutationObserver(() => {
-    b6tem2L2ha = b6tem2Kfe.classList.contains("finita");
+    b6tem2L2ha = b6tem2Kfe.classList.contains("l2ha");
   }).observe(b6tem2Kfe, { attributes: true, attributeFilter: [ "class" ] });
 
 // ⟪ ſɭᴜ ſןᴜ 📃 ⟫
@@ -161,9 +161,9 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
       surKanuo: s2tani !== null,
       c2h2: masax2z.supknu === "c2h2" && masax2z.sukf2qitaSpec ? `${Math.round(masax2z.sukf2qitaSpec.x)}|${Math.round(masax2z.sukf2qitaSpec.z)}` : "",
       kmaknu: masax2z.supknu,
-      soqte: soqte.soqteIdx,
-      tsaq: soqte.tsaqHaxeIdx,
-      harWeh2: soqte.harWeh2Idx,
+      soqte: soqte.soqteK2fe,
+      tsaq: soqte.tsaqHaxeK2fe,
+      harWeh2: soqte.harWeh2K2fe,
     };
   }
 
@@ -314,7 +314,7 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
     }
     if ( masax2z.supknu === "c2h2" ) tlak2C2h2(c2h2Kanta, stih2);
 
-    nebulKanta.ce3eVop2.value = stih2;
+    f2m2Kanta.ce3eVop2.value = stih2;
 
     const bal2C2w2qSefini = masax2z.supknu === "kata" ? -Math.sin(masax2z.c2w2q) : hakama.target.x - catahaq.position.x;
     const bal2C2w2qL6da = masax2z.supknu === "kata" ? -Math.cos(masax2z.c2w2q) : hakama.target.z - catahaq.position.z;

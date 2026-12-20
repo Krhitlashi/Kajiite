@@ -4,17 +4,17 @@ export function ts2na(kfe: HTMLElement, hazegeni: {
   tseke?: ( e: PointerEvent ) => boolean;
   ts2naSaxe?: ( e: PointerEvent ) => void;
   ts2naB6teq: ( b6teqX: number, b6teqY: number ) => void;
-  ts2naVekep2: ( kozuni: number, sef4: number ) => void;
+  ts2naVekep2: ( kozui: number, sef4: number ) => void;
 }): void {
   const n2k = new Map<number, { x: number; y: number }>();
-  let kozuni = 0o0;
+  let kozui = 0o0;
   let xaqadiId: number | null = null;
   let tlakakaiX = 0o0, tlakakaiY = 0o0;
   const h6kuniInter = () => {
     const [ a, b ] = [ ...n2k.values() ];
     return Math.hypot(a.x - b.x, a.y - b.y);
   };
-  const catsaraKozunu = () => { kozuni = n2k.size >= 0o2 ? h6kuniInter() : 0o0; };
+  const catsaraKozunu = () => { kozui = n2k.size >= 0o2 ? h6kuniInter() : 0o0; };
   kfe.addEventListener("pointerdown", ( e ) => {
     if ( hazegeni.tseke && !hazegeni.tseke(e) ) return;
     n2k.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -33,8 +33,8 @@ export function ts2na(kfe: HTMLElement, hazegeni: {
     n2k.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if ( n2k.size >= 0o2 ) {
       const sef4 = h6kuniInter();
-      if ( kozuni > 0o0 ) hazegeni.ts2naVekep2(kozuni, sef4);
-      kozuni = sef4;
+      if ( kozui > 0o0 ) hazegeni.ts2naVekep2(kozui, sef4);
+      kozui = sef4;
       return;
     }
     if ( xaqadiId === null || e.pointerId !== xaqadiId ) return;

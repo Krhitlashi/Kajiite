@@ -40,9 +40,9 @@ function vepaqLarikaSlafQoxa(tohtaTanekVem2 = 0o3, pabokVem2 = 0o10, kekPoPabok 
       qan2k.push(l6daP6zukani, 0o0, l6daP6zukani, 0o1/0o2, l6daP6zukani, 0o1);
       if ( tom6K2fe === has2nasce ) continue;
       for ( let tom6K2feP2sadi = 0o0; tom6K2feP2sadi < 0o2; tom6K2feP2sadi++ ) {
-        const kozuni = tom6K2fe * 0o3 + tom6K2feP2sadi;
-        havecax2lani.push(kozuni, kozuni + 0o3, kozuni + 0o1,
-          kozuni + 0o1, kozuni + 0o3, kozuni + 0o4);
+        const kozui = tom6K2fe * 0o3 + tom6K2feP2sadi;
+        havecax2lani.push(kozui, kozui + 0o3, kozui + 0o1,
+          kozui + 0o1, kozui + 0o3, kozui + 0o4);
       }
     }
     const cecax2l = new THREE.BufferGeometry();
@@ -194,8 +194,8 @@ export function vepaqLarika(qena: THREE.Scene,
 
     const sost2cel2saiSefini = 0o23/0o100 + l6da * 0o5/0o100;
     const tafkaqS2sabo = kf2S2sabo(sakxoCasacakai, 0o3/0o20, sakxoCasacakai() * Math.PI * 0o2);
-    const kozuni = new THREE.Vector3(cel2.raq, cel2.l6da, cel2.kaq);
-    const hafeRaqa = kf2HafeRaqa(kozuni, tafkaqS2sabo);
+    const kozui = new THREE.Vector3(cel2.raq, cel2.l6da, cel2.kaq);
+    const hafeRaqa = kf2HafeRaqa(kozui, tafkaqS2sabo);
     const sukf2qaniraqasai = sukf2qaniraqasaiRaqa(cel2.raq, cel2.kaq);
 
     raqaQoxa.compose(hafeRaqa(new THREE.Vector3(0o0, l6da / 0o2, 0o0)), tafkaqS2sabo,

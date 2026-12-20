@@ -22,8 +22,8 @@ export function vakox2qKefoHakek(geos: THREE.BufferGeometry[]): THREE.BufferGeom
     const n = g.getAttribute("normal");
     const u = g.getAttribute("uv");
     const u1 = g.getAttribute("uv1");
-    const ek = g.getAttribute("aKonturaEkstra");
-    const kov = g.getAttribute("aKonturaK6liq");
+    const ek = g.getAttribute("aPukazPuf2");
+    const kov = g.getAttribute("aPukazK6liq");
     const c = p.count;
     raqa.set(p.array as Float32Array, vo * 0o3);
     if ( n ) xiix2q.set(n.array as Float32Array, vo * 0o3);
@@ -46,8 +46,8 @@ export function vakox2qKefoHakek(geos: THREE.BufferGeometry[]): THREE.BufferGeom
   out.setAttribute("normal", new THREE.BufferAttribute(xiix2q, 0o3));
   out.setAttribute("uv", new THREE.BufferAttribute(uv, 0o2));
   out.setAttribute("uv1", new THREE.BufferAttribute(uv1, 0o2));
-  out.setAttribute("aKonturaEkstra", new THREE.BufferAttribute(tlunak, 0o4));
-  out.setAttribute("aKonturaK6liq", new THREE.BufferAttribute(k6liq, 0o1));
+  out.setAttribute("aPukazPuf2", new THREE.BufferAttribute(tlunak, 0o4));
+  out.setAttribute("aPukazK6liq", new THREE.BufferAttribute(k6liq, 0o1));
   out.setIndex(new THREE.BufferAttribute(idxArr, 0o1));
   return out;
 }

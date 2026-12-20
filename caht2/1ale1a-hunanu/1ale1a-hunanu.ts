@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { so3akakSrgbJS, SO3AKAKTAJ2, HUFWUK2TSIJE, ku1oPufosakanSotlakak,
-  kf2SotlakakUnihaqoxan, c2kSotlakakUnihaqoxan, catsaraTonan, catsaraQatsiiken,
+  kf2SotlakakUnihaqoxan, c2kSotlakakUnihaqoxan, kf2K2fcakukC2c2k, kf2QatsiikeCana,
   type SotlakakKu1o } from "../../skek2/p6kpu/1ije.js";
 import { kf2K6xafQoxaKefoun } from "../../skek2/hapaq/hx0xfa/cat6h6kk6xafai.js";
 import { veb6qaiWeh2, veb6qaiW2d2, hunanuWeh2, weh2Ruva }
@@ -17,14 +17,14 @@ const unuhaqoxa = kf2SotlakakUnihaqoxan();
 const p2t6zo = kfe<HTMLCanvasElement>( "hunanuVop2" );
 const k2fcakuk = new THREE.WebGLRenderer({ canvas: p2t6zo, antialias: true,
   preserveDrawingBuffer: true, powerPreference: "high-performance" });
-catsaraTonan( k2fcakuk, { hahunanu: true, ombraHunaq: THREE.PCFShadowMap,
-  pikslaRacio: Math.min( devicePixelRatio, 0o2 ) } );
+kf2K2fcakukC2c2k( k2fcakuk, { hahunanu: true, hunanuHunaq: THREE.PCFShadowMap,
+  pikslaVem2: Math.min( devicePixelRatio, 0o2 ) } );
 
 const qena = new THREE.Scene();
 qena.background = new THREE.Color( 0x181828 );
 qena.fog = new THREE.FogExp2( 0x181828, 0o1/0o1000 );
 
-const qatsiike = catsaraQatsiiken( qena, k2fcakuk, { vem2: 0o1/0o40 } );
+const qatsiike = kf2QatsiikeCana( qena, k2fcakuk, { vem2: 0o1/0o40 } );
 
 const catahaq = new THREE.PerspectiveCamera( 0o62, 0o1, 0o1/0o10, 0o1000 );
 catahaq.position.set( 0o20, 0o12, 0o22 );
@@ -98,16 +98,16 @@ const dciPukek = new THREE.ShaderMaterial({
   uniforms: {
     stih2: { value: 0o0 }, k6liq: { value: veb6qaiW2d2( 0o15/0o40 ) },
     weh2: { value: new THREE.Color( veb6qaiWeh2( 0xf8b058 ) ) },
-    pikslaRacio: { value: k2fcakuk.getPixelRatio() },
+    pikslaVem2: { value: k2fcakuk.getPixelRatio() },
   },
   vertexShader: `
     attribute float ruva; attribute float pal6;
-    uniform float stih2, pikslaRacio;
+    uniform float stih2, pikslaVem2;
     varying float vPulsi;
     void main() {
       vPulsi = 0.75 + 0.25 * sin( stih2 * 9.0 + ruva * 7.0 );
       vec4 vop2Raqa = modelViewMatrix * vec4( position, 1.0 );
-      gl_PointSize = pal6 * pikslaRacio * ( 160.0 / -vop2Raqa.z );
+      gl_PointSize = pal6 * pikslaVem2 * ( 160.0 / -vop2Raqa.z );
       gl_Position = projectionMatrix * vop2Raqa;
     }
   `,
@@ -181,12 +181,12 @@ function k2reiQa12te(): void {
 function k2fQox2n2k(): void {
   const qox2n2kP2t6zo = kfe<HTMLCanvasElement>( "hunanuQox2n2k" );
   const qox2n2kK2fe = kuns2bana2d( qox2n2kP2t6zo );
-  const pikslaRacio = Math.min( devicePixelRatio, 0o2 );
+  const pikslaVem2 = Math.min( devicePixelRatio, 0o2 );
   const k2feVahakani = qox2n2kP2t6zo.clientWidth || 0o1200;
   const k2feL6da = Math.round( k2feVahakani * 0o11/0o20 );
-  qox2n2kP2t6zo.width = Math.round( k2feVahakani * pikslaRacio );
-  qox2n2kP2t6zo.height = Math.round( k2feL6da * pikslaRacio );
-  qox2n2kK2fe.setTransform( pikslaRacio, 0o0, 0o0, pikslaRacio, 0o0, 0o0 );
+  qox2n2kP2t6zo.width = Math.round( k2feVahakani * pikslaVem2 );
+  qox2n2kP2t6zo.height = Math.round( k2feL6da * pikslaVem2 );
+  qox2n2kK2fe.setTransform( pikslaVem2, 0o0, 0o0, pikslaVem2, 0o0, 0o0 );
   qox2n2kK2fe.fillStyle = "#101010";
   qox2n2kK2fe.fillRect( 0o0, 0o0, k2feVahakani, k2feL6da );
 

@@ -87,8 +87,8 @@ function kf2Hakula( b6k61oL6da: number ): THREE.BufferGeometry[] {
       }
       ek[i * 0o4 + kmaTsiike] = 0o1;
     }
-    zace.setAttribute("aKonturaEkstra", new THREE.BufferAttribute(ek, 0o4));
-    zace.setAttribute("aKonturaK6liq", new THREE.BufferAttribute(k6liq, 0o1));
+    zace.setAttribute("aPukazPuf2", new THREE.BufferAttribute(ek, 0o4));
+    zace.setAttribute("aPukazK6liq", new THREE.BufferAttribute(k6liq, 0o1));
     hakula.push(sax0baPukazQan2k(zace));
   }
   return hakula;

@@ -15,8 +15,8 @@ export interface ZegeniHasukf2qani {
   vop2: HTMLElement;
 
   tsekeHasoqteH6w6ita: () => boolean;
-  fxKafs2: HTMLElement;
-  fxMenta: HTMLElement;
+  psazDci: HTMLElement;
+  teruKo12x: HTMLElement;
   laqaziK61e: ( vop2lna: string ) => void;
   kobeVop2: () => void;
   pukxeiHasoqte: () => void;
@@ -35,7 +35,7 @@ export interface Zegeni {
 export function kf2Zegeni( hasukf2qani: ZegeniHasukf2qani ): Zegeni {
   const {
     masax2z, hat6keqSak,
-    x2paKfe, vop2, tsekeHasoqteH6w6ita, fxKafs2, fxMenta,
+    x2paKfe, vop2, tsekeHasoqteH6w6ita, psazDci, teruKo12x,
     laqaziK61e, kobeVop2, pukxeiHasoqte, eliriS2tani, pukxeuBal2,
     ku3aPaq, eliriC2h2,
   } = hasukf2qani;
@@ -66,7 +66,7 @@ export function kf2Zegeni( hasukf2qani: ZegeniHasukf2qani ): Zegeni {
       masax2z.raqa.set(exit.x, 0o155/0o100, exit.z);
       masax2z.surS2tani = null;
       x2paKfe.classList.remove("laqazi");
-      laqaziK61e(skakef("kamaEliri"));
+      laqaziK61e(skakef("kamaSunta"));
       return;
     }
     if ( masax2z.kmaTsiikeKev && masax2z.supknu === "kata" ) {
@@ -83,7 +83,7 @@ export function kf2Zegeni( hasukf2qani: ZegeniHasukf2qani ): Zegeni {
       masax2z.surS2tani = kmaTsiike;
       kmaTsiike.vx = kmaTsiike.vz = 0o0;
       x2paKfe.classList.remove("laqazi");
-      laqaziK61e(kunCatlaq("kamaKanuo", "catlaqPromeno"));
+      laqaziK61e(kunCatlaq("kamaKaj2", "catlaqHata"));
       if ( tsekeLaqazbolesai() ) sfx.splash();
     }
     if ( masax2z.kmaTsiikeBero && !masax2z.kmaTsiikeBero.kob6cam2 && masax2z.supknu === "kata" ) {
@@ -141,12 +141,12 @@ export function kf2Zegeni( hasukf2qani: ZegeniHasukf2qani ): Zegeni {
     } )();
     if ( isFok ) sfx.crunch(); else sfx.sip();
     const m7xCa3aq = m7xCatlaq(f.key);
-    const lac2 = skakef(m7xCa3aq + "Gusto");
-    laqaziK61e("<i>" + skakef(m7xCa3aq) + "</i><br>" + ( lac2 === m7xCa3aq + "Gusto" ? "" : lac2 ));
-    const fx = isFok ? fxKafs2 : fxMenta;
-    fx.classList.remove("fxPulso");
-    void fx.offsetWidth;
-    fx.classList.add("fxPulso");
+    const lac2 = skakef(m7xCa3aq + "Lac2");
+    laqaziK61e("<i>" + skakef(m7xCa3aq) + "</i><br>" + ( lac2 === m7xCa3aq + "Lac2" ? "" : lac2 ));
+    const dciSak = isFok ? psazDci : teruKo12x;
+    dciSak.classList.remove("dciCab6ka");
+    void dciSak.offsetWidth;
+    dciSak.classList.add("dciCab6ka");
   }
 
   return { puha, sunta, s2l2meKsir2 };

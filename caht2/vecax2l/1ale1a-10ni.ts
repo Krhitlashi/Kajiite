@@ -3,12 +3,12 @@
 import { gkAlIpa, ipaAlGawe } from "../../kanta/gawe/bole-s2kanta.js";
 
 const HAK6H6: [ string, string ][] = [
-  [ "vepaqNomo0", "ꞁȷ̀ᴜƣ̋ ꞁȷ̀ꞇ ŋᷠᴜ }ʃɹ" ],
-  [ "vepaqNomo1", "ſɭᴜ ſןɹ" ],
-  [ "vepaqNomo15", "j͐ʃᴜ ŋᷠɹⰱ" ],
-  [ "vepaqNomo22", "ſɟᴜ ſᶘɔ ɭl̀ɹȝ" ],
+  [ "vepaqKsaka0", "ꞁȷ̀ᴜƣ̋ ꞁȷ̀ꞇ ŋᷠᴜ }ʃɹ" ],
+  [ "vepaqKsaka1", "ſɭᴜ ſןɹ" ],
+  [ "vepaqKsaka15", "j͐ʃᴜ ŋᷠɹⰱ" ],
+  [ "vepaqKsaka22", "ſɟᴜ ſᶘɔ ɭl̀ɹȝ" ],
   [ "vepaqHunaqTuro", "ſןᴜȝ ᶅſw ſɭɹ" ],
-  [ "vepaqNomo33", "ſɭᴜ ſɭˬᴜ j͑ʃɔ ı],ᴜƴ" ],
+  [ "vepaqKsaka33", "ſɭᴜ ſɭˬᴜ j͑ʃɔ ı],ᴜƴ" ],
 ];
 
 for ( const [ ksaka, gawekiif ] of HAK6H6 ) {

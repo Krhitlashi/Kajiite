@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import type { CanaUnihaqoxa } from "../../../skek2/p6kpu/1ije.js";
 
-export type Vet6lima = "nebula" | "pluva" | "hajla" | "nega";
+export type Vet6lima = "f2m2" | "hata" | "katak" | "1afa";
 
 export interface Vet6Haweh2Cax2lo {
   soza: THREE.Color; sost2: THREE.Color; psaz: THREE.Color;
@@ -30,6 +30,7 @@ export interface ScenaKanta {
   sunaSprajto: THREE.Sprite;
   k2reiSupknu: ( t: number ) => void;
   k2reiVet6lima: ( v: Vet6lima ) => void;
+  k2reiG2z: ( laqazi: boolean ) => void;
   tlak2Q21o: ( t: number ) => void;
   tlak2Hunanu: ( x: number, z: number ) => boolean;
   k2reiK2fcakuk: () => void;

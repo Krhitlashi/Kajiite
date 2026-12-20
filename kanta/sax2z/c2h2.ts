@@ -36,7 +36,7 @@ export function kf2Ku3ama( vop2k2we: Ku3amaVop2k2we ): Ku3ama {
       masax2z.kameraH6kuni = 0o0;
       hapat6.catahaq.position.set(masax2z.raqa.x, masax2z.raqa.y + 0o1/0o10, masax2z.raqa.z);
       hapat6.catahaq.rotation.set(masax2z.s2sabo, masax2z.c2w2q, 0o0);
-      k2fAcik2(`<span class="catlaq">E</span> ` + skakef("agoLevi"));
+      k2fAcik2(`<span class="catlaq">E</span> ` + skakef("zeSabok"));
       acik2Kfe.classList.add("laqazi");
       return;
     }
@@ -166,14 +166,14 @@ export function kf2Ku3ama( vop2k2we: Ku3amaVop2k2we ): Ku3ama {
     }
     masax2z.kmaTsiikeM7x = tsiikeM7x;
     if ( tsiikeCamutsa ) {
-      k2fAcik2(`<span class="catlaq">E</span> ` + skakef("agoKuxi"));
+      k2fAcik2(`<span class="catlaq">E</span> ` + skakef("zeFsata"));
       acik2Kfe.classList.add("laqazi");
     } else if ( tsiikeM7x ) {
-      const kefc2kai = skakef("agoGusti");
+      const kefc2kai = skakef("zeGeq");
       k2fAcik2(`<span class="catlaq">E</span> ${kefc2kai} ${skakef(m7xCatlaq(tsiikeM7x.vop2.key))}`);
       acik2Kfe.classList.add("laqazi");
     } else {
-      k2fAcik2(`<span class="catlaq">E</span> ` + skakef("kamaEliri"));
+      k2fAcik2(`<span class="catlaq">E</span> ` + skakef("kamaSunta"));
       acik2Kfe.classList.add("laqazi");
     }
   }

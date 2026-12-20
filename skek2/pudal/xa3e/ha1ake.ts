@@ -66,7 +66,7 @@ function vepaqS2cel2QoxaKefou(tanekVem2Puf2: number, hatTok2q: boolean, hatKanto
           const xaqadi = sahakani * 0o43/0o100, p2sadi = sahakani * 0o43/0o100;
           const hatTafkaq = [ kakoH6kuni, kakoH6kuni + 0o43/0o100 ];
           const hatSahakani = [ xaqadi, p2sadi ];
-          let kozuni = new THREE.Vector3(Math.sin(tafkaq) * ka5ikXaqadi, l6daXaqadi, Math.cos(tafkaq) * ka5ikXaqadi);
+          let kozui = new THREE.Vector3(Math.sin(tafkaq) * ka5ikXaqadi, l6daXaqadi, Math.cos(tafkaq) * ka5ikXaqadi);
           for ( let tanekK2fe = 0o0; tanekK2fe < 0o2; tanekK2fe++ ) {
             const pabokTafkaq = hatTafkaq[tanekK2fe], sahakani = hatSahakani[tanekK2fe];
             const kek = new THREE.ConeGeometry(
@@ -74,18 +74,18 @@ function vepaqS2cel2QoxaKefou(tanekVem2Puf2: number, hatTok2q: boolean, hatKanto
             const tok2qRaqaQoxa = new THREE.Matrix4().makeRotationY(tafkaq);
             tok2qRaqaQoxa.multiply(new THREE.Matrix4().makeRotationX(Math.PI / 0o2 - pabokTafkaq));
             kek.applyMatrix4(tok2qRaqaQoxa);
-            kek.translate(kozuni.x, kozuni.y, kozuni.z);
+            kek.translate(kozui.x, kozui.y, kozui.z);
             hakek.push(kek);
             const c2w2q = new THREE.Vector3(
               Math.sin(tafkaq) * Math.cos(pabokTafkaq), Math.sin(pabokTafkaq), Math.cos(tafkaq) * Math.cos(pabokTafkaq));
-            kozuni = kozuni.clone().add(c2w2q.multiplyScalar(sahakani));
+            kozui = kozui.clone().add(c2w2q.multiplyScalar(sahakani));
             if ( tanekK2fe === 0o0 ) {
               const skeq = new THREE.CylinderGeometry(ka5ikXaqadi * 0o23/0o100, ka5ikXaqadi * 0o23/0o100,
                 ka5ikXaqadi * 0o1/0o2, 0o4).translate(0o0, ka5ikXaqadi * 0o1/0o4, 0o0);
               const tok2qKekRaqaQoxa = new THREE.Matrix4().makeRotationY(tafkaq);
               tok2qKekRaqaQoxa.multiply(new THREE.Matrix4().makeRotationX(Math.PI / 0o2 - pabokTafkaq));
               skeq.applyMatrix4(tok2qKekRaqaQoxa);
-              skeq.translate(kozuni.x, kozuni.y, kozuni.z);
+              skeq.translate(kozui.x, kozui.y, kozui.z);
               hakek.push(skeq);
             }
           }

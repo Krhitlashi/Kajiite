@@ -139,13 +139,13 @@ const JAKETUX2PA: Record<string, [ string, string ]> = {
 };
 
 function katakanaX2pa(roll: [ string, string ]): Record<string, string> {
-  const [ pudal, kozuni ] = roll;
+  const [ pudal, kozui ] = roll;
   let x2pa: Record<string, string>;
-  if ( pudal === "gojūon" ) x2pa = { ...JAGOJŪON[kozuni] };
-  else if ( pudal === "yōon" ) x2pa = { a: kozuni + "ャ", i: kozuni, ɛ: kozuni + "ェ", ɤ: kozuni + "ョ" };
-  else if ( pudal === "foreign" ) x2pa = { a: kozuni + "ァ", i: kozuni + "ィ", ɛ: kozuni + "ェ", ɤ: kozuni + "ォ" };
-  else if ( pudal === "kʂ" ) x2pa = { a: kozuni + "シャ", i: kozuni + "シ", ɛ: kozuni + "シェ", ɤ: kozuni + "ショ" };
-  else if ( pudal === "tɬ" ) x2pa = { a: kozuni + "ラ", i: kozuni + "リ", ɛ: kozuni + "レ", ɤ: kozuni + "ロ" };
+  if ( pudal === "gojūon" ) x2pa = { ...JAGOJŪON[kozui] };
+  else if ( pudal === "yōon" ) x2pa = { a: kozui + "ャ", i: kozui, ɛ: kozui + "ェ", ɤ: kozui + "ョ" };
+  else if ( pudal === "foreign" ) x2pa = { a: kozui + "ァ", i: kozui + "ィ", ɛ: kozui + "ェ", ɤ: kozui + "ォ" };
+  else if ( pudal === "kʂ" ) x2pa = { a: kozui + "シャ", i: kozui + "シ", ɛ: kozui + "シェ", ɤ: kozui + "ショ" };
+  else if ( pudal === "tɬ" ) x2pa = { a: kozui + "ラ", i: kozui + "リ", ɛ: kozui + "レ", ɤ: kozui + "ロ" };
   else x2pa = {};
   x2pa["ɑ"] = x2pa["a"] + "ー";
   return x2pa;

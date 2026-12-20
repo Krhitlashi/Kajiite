@@ -184,9 +184,9 @@ export function konektiQakaj2AlK6h6(
   const phaka = kmaProximaK6h6( qakaj2.x, qakaj2.z, hak6h6 );
   const pukaz = qakaj2.jufu / 0o2 + ALGLUARANDO;
   if ( !phaka || phaka.d > pukaz ) return false;
-  const kozuni = Math.atan2( -phaka.dz, phaka.dx );
+  const kozui = Math.atan2( -phaka.dz, phaka.dx );
   const p2somaniZ = qakaj2.jufu / 0o2;
-  const hakandidato = [ kozuni, kozuni + Math.PI ].map( s2sabo => {
+  const hakandidato = [ kozui, kozui + Math.PI ].map( s2sabo => {
 const landoX = phaka.x + Math.sin( s2sabo ) * p2somaniZ;
 const landoZ = phaka.z + Math.cos( s2sabo ) * p2somaniZ;
     const tsasaN2kX = phaka.x - Math.sin( s2sabo ) * qakaj2.jufu;

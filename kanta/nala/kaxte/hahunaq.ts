@@ -13,7 +13,7 @@ import type { S2qena, Soqte } from "../../../skek2/pudal/hamaz.js";
 import type { C2h2Kanta } from "../../../skek2/hapaq/hac2h2/hahunaq.js";
 import type { Krasesxagxo } from "../../../skek2/hapaq/krasesxagxa-kosmosxipo.js";
 
-export interface NebulaKanta {
+export interface F2m2Kanta {
   n2k: THREE.Points;
   ce3eVop2: { value: number };
 }
@@ -33,7 +33,7 @@ export interface UrbaKanta {
   hapaga: PagaKanta;
   hatemek: TemekKanta;
   tsijeKanta: HxeuxfaKanta;
-  nebulKanta: NebulaKanta;
+  f2m2Kanta: F2m2Kanta;
   hat6keqSak: S2tani[];
   tlexlefp2saiBero: M7xEro[];
   hanpco: S2qena[];
@@ -41,8 +41,8 @@ export interface UrbaKanta {
   xipo: Krasesxagxo | null;
   kas2kantaHavop2ni: Kas2kantaDitlakak[];
   kas2kantaP2somaniSefini: ( g: number ) => number;
-  NPCLOKOJ: [ number, number ][];
-  VESTALISTO: Soqte[];
+  MAH2KSABARAKAQA: [ number, number ][];
+  SOQTEHAT: Soqte[];
 }
 
 export interface Knat6keqanuKuba {

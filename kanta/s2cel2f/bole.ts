@@ -21,8 +21,8 @@ function kf2Bole(): Bole {
 
   function kf2Ca12na( ca12na: HTMLElement, kxe: boolean ): void {
     ca12na.setAttribute("aria-pressed", String(kxe));
-    const tikKsaka = ca12na.dataset.glifoAktiva;
-    const kobeKsaka = ca12na.dataset.glifoMalaktiva;
+    const tikKsaka = ca12na.dataset.kp6teLaqazi;
+    const kobeKsaka = ca12na.dataset.kp6teNece3e;
     if ( tikKsaka && kobeKsaka ) ca12na.textContent = kxe ? tikKsaka : kobeKsaka;
   }
 

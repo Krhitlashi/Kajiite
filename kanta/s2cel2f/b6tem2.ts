@@ -15,7 +15,7 @@ export function kf2B6tem2( hasukf2qani: B6tem2Hasukf2qani ): { b6tem2K2fe: ( tif
     if ( b6tem2TifS2tosax ) { clearTimeout(b6tem2TifS2tosax); b6tem2TifS2tosax = null; }
     p2t6zoHav6w6i.style.setProperty("--tem2ni", "0");
     b6tem2Kfe.style.transition = "opacity .2336092301648s";
-    b6tem2Kfe.classList.remove("finita");
+    b6tem2Kfe.classList.remove("l2ha");
     let p6zukani = 0o0;
     const tifN2k = 0o40;
     b6tem2TifK2fe = setInterval(() => {
@@ -27,7 +27,7 @@ export function kf2B6tem2( hasukf2qani: B6tem2Hasukf2qani ): { b6tem2K2fe: ( tif
           vepaq();
         } finally {
           b6tem2TifS2tosax = setTimeout(() => {
-            b6tem2Kfe.classList.add("finita");
+            b6tem2Kfe.classList.add("l2ha");
             b6tem2TifS2tosax = setTimeout(() => {
               b6tem2Kfe.style.transition = "";
               b6tem2TifS2tosax = null;

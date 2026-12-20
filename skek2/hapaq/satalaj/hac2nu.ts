@@ -58,7 +58,7 @@ export function kf2TanekanPukazanQoxaKefoun(hw: number, hd: number, y: number,
     if ( siraqFaco ) { nek2resai[i * 0o4] = fx; nek2resai[i * 0o4 + 0o2] = fz; nek2resai[i * 0o4 + 0o3] = 0o1; }
   }
   uv.needsUpdate = true;
-  geo.setAttribute("aKonturaEkstra", new THREE.BufferAttribute(nek2resai, 0o4));
+  geo.setAttribute("aPukazPuf2", new THREE.BufferAttribute(nek2resai, 0o4));
   geo.translate(0o0, y, 0o0);
   return geo;
 }

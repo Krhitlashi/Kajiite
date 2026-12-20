@@ -22,7 +22,7 @@ function laqaziKuba( b6tem2El: HTMLElement, gekare: string[] ): void {
   ca12na.addEventListener("click", () => location.reload());
   kuba.appendChild(ca12na);
   document.body.appendChild(kuba);
-  b6tem2El.classList.add("finita");
+  b6tem2El.classList.add("l2ha");
 }
 
 export function laqaziTlohk2nik2p2( b6tem2El: HTMLElement ): void {

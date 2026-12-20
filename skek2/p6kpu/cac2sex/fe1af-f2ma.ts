@@ -5,14 +5,14 @@ import { hunanu } from "../haweh2.js";
 import { kf2Sakxo } from "../caq2q.js";
 import { k2fSiraq, kf2P2t6zoTahaq, ve3aqTahaq } from "./pukek.js";
 
-function trunketaK6h6(x: number, kozuni: number, l6da: number, kkaxte: number, kof: number): Path2D {
+function trunketaK6h6(x: number, kozui: number, l6da: number, kkaxte: number, kof: number): Path2D {
   const k6h6 = new Path2D();
-  const cet2X = x + kkaxte, cet2Y = kozuni - l6da;
+  const cet2X = x + kkaxte, cet2Y = kozui - l6da;
   const cet2R = kof * 0o3/0o10;
-  k6h6.moveTo(x - kof / 0o2, kozuni);
-  k6h6.quadraticCurveTo(cet2X - cet2R, kozuni - l6da * 0o5/0o10, cet2X - cet2R, cet2Y);
+  k6h6.moveTo(x - kof / 0o2, kozui);
+  k6h6.quadraticCurveTo(cet2X - cet2R, kozui - l6da * 0o5/0o10, cet2X - cet2R, cet2Y);
   k6h6.arc(cet2X, cet2Y, cet2R, Math.PI, Math.PI * 0o2);
-  k6h6.quadraticCurveTo(cet2X + cet2R, kozuni - l6da * 0o5/0o10, x + kof / 0o2, kozuni);
+  k6h6.quadraticCurveTo(cet2X + cet2R, kozui - l6da * 0o5/0o10, x + kof / 0o2, kozui);
   k6h6.closePath();
   return k6h6;
 }
@@ -28,10 +28,10 @@ export const kf2TokF2maCac2sex = ve3aqTahaq((): THREE.CanvasTexture => {
   return kf2P2t6zoTahaq(s, s, ( kuns2bana ) => {
     kuns2bana.clearRect(0o0, 0o0, s, s);
     const sakxo = kf2Sakxo(0o5234);
-    const kozuni = s * 0o17/0o20;
+    const kozui = s * 0o17/0o20;
     const hakozonu = [ 0xb0c0a0, 0xc8d0b8, 0xa8b898, 0xc0c8a8 ];
     const kuseno = new Path2D();
-    kuseno.ellipse(s / 0o2, kozuni, s * 0o2/0o10, s * 0o4/0o100, 0o0, 0o0, Math.PI * 0o2);
+    kuseno.ellipse(s / 0o2, kozui, s * 0o2/0o10, s * 0o4/0o100, 0o0, 0o0, Math.PI * 0o2);
     k2fSiraq(kuns2bana, kuseno, 0x889878, s * 0o1/0o60, s * 0o1/0o140);
     const k2fXet7 = ( tx: number, ty: number, rad: number ): void => {
       k2fSiraq(kuns2bana, tasoK6h6(tx, ty, rad), 0xb8a080, s * 0o1/0o140, s * 0o1/0o400);
@@ -46,12 +46,12 @@ export const kf2TokF2maCac2sex = ve3aqTahaq((): THREE.CanvasTexture => {
       const l6da = s * ( 0o3/0o10 + sakxo() * 0o2/0o10 );
       const kkaxte = ( sakxo() - 0o5/0o10 ) * s * 0o1/0o10;
       const kof = s * ( 0o2/0o100 + sakxo() * 0o1/0o100 );
-      k2fSiraq(kuns2bana, trunketaK6h6(x, kozuni, l6da, kkaxte, kof),
+      k2fSiraq(kuns2bana, trunketaK6h6(x, kozui, l6da, kkaxte, kof),
         hakozonu[i % hakozonu.length], s * 0o1/0o140, s * 0o1/0o400);
       const tok = 0o1 + ( ( sakxo() * 0o2 ) | 0o0 );
       for ( let b = 0o0; b < tok; b++ ) {
         const t = 0o3/0o10 + b * 0o2/0o10 + sakxo() * 0o1/0o10;
-        const bx = x + kkaxte * t, by = kozuni - l6da * t;
+        const bx = x + kkaxte * t, by = kozui - l6da * t;
         const bl6da = l6da * ( 0o2/0o10 + sakxo() * 0o2/0o10 );
         const bk = ( b % 0o2 ? 0o1 : -0o1 ) * s * ( 0o3/0o100 + sakxo() * 0o3/0o100 );
         const bd = kof * 0o6/0o10;
@@ -59,7 +59,7 @@ export const kf2TokF2maCac2sex = ve3aqTahaq((): THREE.CanvasTexture => {
           hakozonu[( i + 0o1 ) % hakozonu.length], s * 0o1/0o200, s * 0o1/0o400);
         k2fXet7(bx + bk, by - bl6da, bd * ( 0o1 + sakxo() * 0o4/0o10 ));
       }
-      k2fXet7(x + kkaxte, kozuni - l6da, kof * ( 0o1 + sakxo() * 0o4/0o10 ));
+      k2fXet7(x + kkaxte, kozui - l6da, kof * ( 0o1 + sakxo() * 0o4/0o10 ));
     }
   }, [ 0o1, 0o1 ], { vas2flof: THREE.ClampToEdgeWrapping });
 });

@@ -37,16 +37,16 @@ kamai("t6keqHunanu ｡ ſןɔ ʌ j͑ʃᴜ ı],ɔ ʌ ʃэ ſɭᴜ",
   T6LIMAHAWEH2.t6keqHunanu.getHex() === hunanuWeh2(T6LIMAHAWEH2.t6keq.getHex(), 0o3));
 
 const Hakozunu = [ 0x686860, 0x486838, 0xffffff, 0x000000, 0xa8c0a8, 0x507040 ];
-for ( const kozuni of Hakozunu ) {
-  const veb6qai = veb6qaiWeh2(kozuni);
+for ( const kozui of Hakozunu ) {
+  const veb6qai = veb6qaiWeh2(kozui);
   for ( let n = 0o0; n <= 0o17; n++ ) {
-    const tseuni = hunanuWeh2(kozuni, n);
-    kamai(`֭ſɭw }ʃᴜ }ʃw ｡ ſןɔ ʌ KNAKEHE ${weh2Ruva(kozuni)} n=${n}`, estasVeb6qai(tseuni));
-    const efektiva = n > 0o0 && kozuni === 0xffffff ? 0xf8f8f8 : veb6qai;
+    const tseuni = hunanuWeh2(kozui, n);
+    kamai(`֭ſɭw }ʃᴜ }ʃw ｡ ſןɔ ʌ KNAKEHE ${weh2Ruva(kozui)} n=${n}`, estasVeb6qai(tseuni));
+    const efektiva = n > 0o0 && kozui === 0xffffff ? 0xf8f8f8 : veb6qai;
     for ( const sovo of [ 0o20, 0o10, 0o0 ] ) {
       const atendita = Math.max(0o0, ( ( efektiva >> sovo ) & 0xff ) - n * 0x10);
       const akirita = ( tseuni >> sovo ) & 0xff;
-      kamai(`֭ſɭw }ʃᴜ }ʃw ｡ ſ̀ȷɜᴜ̩ ſɭɹ j͑ʃᴜꞇ ${weh2Ruva(kozuni)} n=${n}`, atendita === akirita);
+      kamai(`֭ſɭw }ʃᴜ }ʃw ｡ ſ̀ȷɜᴜ̩ ſɭɹ j͑ʃᴜꞇ ${weh2Ruva(kozui)} n=${n}`, atendita === akirita);
     }
   }
 }
@@ -82,10 +82,10 @@ const kanalaVeb6qai = ( c: number ): boolean => ( c & 0xf ) === 0o0 || ( c & 0xf
 kamai("veb6qaiRgba ｡ ſ͕ɭᴜƣ̋ ʌ ſ̀ȷɜᴜ̩ ſɭɹ j͑ʃᴜꞇ",
   k2fe.length === 0o3 && k2fe.every(kanalaVeb6qai));
 
-for ( const kozuni of Hakozunu ) {
+for ( const kozui of Hakozunu ) {
   for ( const havepat6ni of [ -0o1, 0o0, 0o1, 0o3/0o2, 0o17, 0o20 ] ) {
     for ( const cento of [ 0o0, 0o3/0o10, 0o1 ] ) {
-      kamai("hunanu / hunanuWeh2", hunanu(kozuni, havepat6ni, cento) === veb6qaiRgba(hunanuWeh2(kozuni, havepat6ni), cento));
+      kamai("hunanu / hunanuWeh2", hunanu(kozui, havepat6ni, cento) === veb6qaiRgba(hunanuWeh2(kozui, havepat6ni), cento));
     }
   }
 }

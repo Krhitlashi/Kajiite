@@ -36,7 +36,7 @@ function kf2Kaca(): THREE.ExtrudeGeometry {
 export function vepaqCaceme(cac2sex: THREE.CanvasTexture): PudalCaceme {
   const hate2 = new THREE.Group();
   const lalscace = kf2LalscaceCac2sex({
-    kozuni: "rgb(224,240,240)", qar6xe: "rgb(160,192,208)",
+    kozui: "rgb(224,240,240)", qar6xe: "rgb(160,192,208)",
     poluso: "rgb(192,224,232)", polusaG2sa: 0o45/0o100, hacehe: 0o460,
   });
   const soq = kf2Soqe(lalscace, cac2sex, S2qena, 0xd8e8f0, 0x285878);

@@ -11,10 +11,10 @@ export function k2reiVacepu(): void {
 export interface Vop2KantaHasukf2qani {
   k61e: HTMLElement;
   x2paKfe: HTMLElement;
-  balailo: HTMLElement;
+  k6liq: HTMLElement;
   kagani: HTMLElement;
-  fxKafs2: HTMLElement;
-  fxMenta: HTMLElement;
+  psazDci: HTMLElement;
+  teruKo12x: HTMLElement;
 }
 
 export interface Vop2Kanta {
@@ -25,7 +25,7 @@ export interface Vop2Kanta {
 }
 
 export function kf2Vop2Kanta( hasukf2qani: Vop2KantaHasukf2qani ): Vop2Kanta {
-  const { k61e, x2paKfe, balailo, kagani, fxKafs2, fxMenta } = hasukf2qani;
+  const { k61e, x2paKfe, k6liq, kagani, psazDci, teruKo12x } = hasukf2qani;
   let k61eTifS2tosax: ReturnType<typeof setTimeout> | null = null;
   let tlakakaiCa3aq = "";
 
@@ -45,24 +45,24 @@ export function kf2Vop2Kanta( hasukf2qani: Vop2KantaHasukf2qani ): Vop2Kanta {
   }
 
   function kf2Kufu(vepaq: () => void, tif = 0o1120) {
-    balailo.classList.add("laqazi");
+    k6liq.classList.add("laqazi");
     setTimeout(() => {
       vepaq();
-      setTimeout(() => { balailo.classList.remove("laqazi"); }, 0o300);
+      setTimeout(() => { k6liq.classList.remove("laqazi"); }, 0o300);
     }, tif / 0o2);
   }
 
   function pulsiCafas() {
-    kagani.classList.remove("iru");
+    kagani.classList.remove("saxe");
     void kagani.offsetWidth;
-    kagani.classList.add("iru");
-    fxKafs2.classList.remove("fxPulso");
-    void fxKafs2.offsetWidth;
-    fxKafs2.classList.add("fxPulso");
+    kagani.classList.add("saxe");
+    psazDci.classList.remove("dciCab6ka");
+    void psazDci.offsetWidth;
+    psazDci.classList.add("dciCab6ka");
     setTimeout(() => {
-      fxMenta.classList.remove("fxPulso");
-      void fxMenta.offsetWidth;
-      fxMenta.classList.add("fxPulso");
+      teruKo12x.classList.remove("dciCab6ka");
+      void teruKo12x.offsetWidth;
+      teruKo12x.classList.add("dciCab6ka");
     }, 0o300);
   }
 

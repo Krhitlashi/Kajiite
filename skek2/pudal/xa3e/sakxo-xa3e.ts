@@ -13,8 +13,8 @@ export function kf2S2sabo(sakxoCasacakai: () => number, fkabeTafkaq: number, taf
   return s2sabo.multiply(xaqadiS2sabo);
 }
 
-export function kf2HafeRaqa(kozuni: THREE.Vector3, tafkaqS2sabo: THREE.Quaternion): ( hafe: THREE.Vector3 ) => THREE.Vector3 {
-  return ( hafe ) => kozuni.clone().add(hafe.clone().applyQuaternion(tafkaqS2sabo));
+export function kf2HafeRaqa(kozui: THREE.Vector3, tafkaqS2sabo: THREE.Quaternion): ( hafe: THREE.Vector3 ) => THREE.Vector3 {
+  return ( hafe ) => kozui.clone().add(hafe.clone().applyQuaternion(tafkaqS2sabo));
 }
 
 export function kf2SakxoWeh2(sakxoCasacakai: () => number, weh2: THREE.Color, weh2Cax2lo: number[]): THREE.Color {

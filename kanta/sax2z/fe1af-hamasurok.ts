@@ -19,7 +19,7 @@ export interface HatsiicaHamasurok {
 export function kf2HerbaHamasurok( hasukf2qani: HatsiicaPusaHasukf2qani ): HatsiicaHamasurok {
   const { hat6keqSak, hapaga, masax2z, tsekeVaxafaKata } = hasukf2qani;
   const tsiicaPusa: TsiicaHamasurok[] = [
-    { x: 0o0, z: 0o0 }, { x: 0o0, z: 0o0 }, { x: 0o0, z: 0o0 }, { x: 0o0, z: 0o0 },
+    { raq: 0o0, kaq: 0o0 }, { raq: 0o0, kaq: 0o0 }, { raq: 0o0, kaq: 0o0 }, { raq: 0o0, kaq: 0o0 },
   ];
   const hatsiicaHamasurok: TsiicaHamasurok[] = [];
   const PUSAVIDO = 0o30;
@@ -54,8 +54,8 @@ export function kf2HerbaHamasurok( hasukf2qani: HatsiicaPusaHasukf2qani ): Hatsi
     if ( surKata ) {
       const herba = tsiicaPusa[0o0];
       const raqa = masax2z();
-      herba.x = raqa.x;
-      herba.z = raqa.z;
+      herba.raq = raqa.x;
+      herba.kaq = raqa.z;
       hatsiicaHamasurok.push(herba);
     }
     herbaN2k = 0o0;
@@ -73,8 +73,8 @@ export function kf2HerbaHamasurok( hasukf2qani: HatsiicaPusaHasukf2qani ): Hatsi
     const haf = Math.min(herbaN2k, XA3EHAMASUROKVEM2 - hatsiicaHamasurok.length);
     for ( let kek = 0o0; kek < haf; kek++ ) {
       const herba = tsiicaPusa[hatsiicaHamasurok.length];
-      herba.x = herbaHaqarSefini[kek];
-      herba.z = herbaHaqarL6da[kek];
+      herba.raq = herbaHaqarSefini[kek];
+      herba.kaq = herbaHaqarL6da[kek];
       hatsiicaHamasurok.push(herba);
     }
     return hatsiicaHamasurok;

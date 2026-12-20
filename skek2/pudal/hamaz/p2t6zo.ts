@@ -12,26 +12,26 @@ export function vas2flofSefi(p2t6zo: CanvasRenderingContext2D, k2f: () => void):
   }
 }
 
-export function k2fQox2n2k(p2t6zo: CanvasRenderingContext2D, kozuni: number): void {
+export function k2fQox2n2k(p2t6zo: CanvasRenderingContext2D, kozui: number): void {
   const p2t6zoSefi = p2t6zo.canvas.width, p2t6zoL6da = p2t6zo.canvas.height;
 
   const vepat6H6tuni = 0o10, s2ks7 = 0o2;
   p2t6zo.globalAlpha = veb6qaiW2d2(0o1/0o20);
   for ( let bahaskek2 = 0o0; bahaskek2 < p2t6zoSefi; bahaskek2 += vepat6H6tuni ) {
-    p2t6zo.fillStyle = ( bahaskek2 / vepat6H6tuni ) % 0o2 ? tsije(kozuni, 0o1) : hunanu(kozuni, 0o1);
+    p2t6zo.fillStyle = ( bahaskek2 / vepat6H6tuni ) % 0o2 ? tsije(kozui, 0o1) : hunanu(kozui, 0o1);
     p2t6zo.fillRect(bahaskek2, 0o0, s2ks7, p2t6zoL6da);
   }
   p2t6zo.globalAlpha = veb6qaiW2d2(0o1/0o10);
   for ( let bahaskek2 = 0o0; bahaskek2 < p2t6zoL6da; bahaskek2 += vepat6H6tuni ) {
-    p2t6zo.fillStyle = ( bahaskek2 / vepat6H6tuni ) % 0o2 ? hunanu(kozuni, 0o1) : tsije(kozuni, 0o1);
+    p2t6zo.fillStyle = ( bahaskek2 / vepat6H6tuni ) % 0o2 ? hunanu(kozui, 0o1) : tsije(kozui, 0o1);
     p2t6zo.fillRect(0o0, bahaskek2, p2t6zoSefi, s2ks7);
   }
   p2t6zo.globalAlpha = 0o1;
   for ( let bahaskek2 = 0o0; bahaskek2 < 0o30; bahaskek2++ ) {
     const katˬik = p2t6zoL6da * ( 0o10/0o100 + Math.random() * 0o30/0o100 );
     const sefi = Math.random() * p2t6zoSefi, l6da = Math.random() * p2t6zoL6da;
-    const tsijeWeh2 = bahaskek2 % 0o3 ? hunanu(kozuni, 0o1, 0o5/0o100) : tsije(kozuni, 0o1, 0o5/0o100);
-    const w2d2Weh2 = bahaskek2 % 0o3 ? hunanu(kozuni, 0o1, 0o0) : tsije(kozuni, 0o1, 0o0);
+    const tsijeWeh2 = bahaskek2 % 0o3 ? hunanu(kozui, 0o1, 0o5/0o100) : tsije(kozui, 0o1, 0o5/0o100);
+    const w2d2Weh2 = bahaskek2 % 0o3 ? hunanu(kozui, 0o1, 0o0) : tsije(kozui, 0o1, 0o0);
     vas2flofSefi(p2t6zo, () => {
       const ks2bu = p2t6zo.createRadialGradient(sefi, l6da, 0o0, sefi, l6da, katˬik);
       ks2bu.addColorStop(0o0, tsijeWeh2);
@@ -42,9 +42,9 @@ export function k2fQox2n2k(p2t6zo: CanvasRenderingContext2D, kozuni: number): vo
   }
 }
 
-export function kx2weh2Flak(p2t6zo: CanvasRenderingContext2D, sefi: number, sefini: number, kozuni: number,
+export function kx2weh2Flak(p2t6zo: CanvasRenderingContext2D, sefi: number, sefini: number, kozui: number,
   vem2: number, w2d2: number): void {
-  const tsijeWeh2 = hunanu(kozuni, vem2, w2d2), w2d2Weh2 = hunanu(kozuni, vem2, 0o0);
+  const tsijeWeh2 = hunanu(kozui, vem2, w2d2), w2d2Weh2 = hunanu(kozui, vem2, 0o0);
   vas2flofSefi(p2t6zo, () => {
     const ks2bu = p2t6zo.createLinearGradient(sefi - sefini, 0o0, sefi + sefini, 0o0);
     ks2bu.addColorStop(0o0, w2d2Weh2);

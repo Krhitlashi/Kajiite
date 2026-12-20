@@ -47,8 +47,8 @@ export function vepaqTlexlefP2sa(qena: THREE.Scene,
     const l6da = ( 0o5/0o10 + xa3e.p6zukani * 0o3/0o10 ) * ( 0o6/0o10 + sakxoCasacakai() * 0o3/0o10 );
     xa3e.xa3eL6da = l6da;
     const sost2cel2saiTafkaqS2sabo = kf2S2sabo(sakxoCasacakai, 0o1/0o10, sakxoCasacakai() * Math.PI * 0o2);
-    const kozuni = new THREE.Vector3(xa3e.raq, xa3e.l6da, xa3e.kaq);
-    const hafeRaqa = kf2HafeRaqa(kozuni, sost2cel2saiTafkaqS2sabo);
+    const kozui = new THREE.Vector3(xa3e.raq, xa3e.l6da, xa3e.kaq);
+    const hafeRaqa = kf2HafeRaqa(kozui, sost2cel2saiTafkaqS2sabo);
 
     raqaQoxa.compose(hafeRaqa(new THREE.Vector3(0o0, l6da / 0o2, 0o0)), sost2cel2saiTafkaqS2sabo,
       new THREE.Vector3(0o1, l6da, 0o1));

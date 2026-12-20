@@ -22,11 +22,11 @@ function vefalBole(): Promise<Bole> {
 const vulaSaxe = document.getElementById("saxe")!;
 const ca12naAranis = document.getElementById("butAranis")!;
 const ca12naNala = document.getElementById("butNala")!;
-const ksakaEnigo = document.getElementById("sxonoEnigo") as HTMLInputElement;
+const ksakaEnigo = document.getElementById("cafasEnigo") as HTMLInputElement;
 const ca12naKf2Nala = document.getElementById("butKf2Nala")!;
 const mondCa1ara = document.getElementById("mondCatsara")!;
 const ca12naHaku1o = document.getElementById("butHaku1o")!;
-const ca12naGawe = document.getElementById("butAgordGawe");
+const ca12naGawe = document.getElementById("butKu1oGawe");
 
 // ⟪ ſɟᴜ ſᶘɹ }ʃᴜ 📃 ⟫
 let k2feKanta = false;
@@ -59,7 +59,7 @@ function k2fCa1ara(): void {
   if ( ca1araHanala.length === 0o0 ) {
     const jaqazQun2 = document.createElement("p");
     jaqazQun2.className = "ksakatiixa";
-    jaqazQun2.textContent = skakef("mondQun2");
+    jaqazQun2.textContent = skakef("nalaQun2");
     mondCa1ara.appendChild(jaqazQun2);
     return;
   }
@@ -70,7 +70,7 @@ function bokNala( nala: Nala ): void {
   if ( k2feKanta ) return;
   k2feKanta = true;
   catsaraAktivanNala(nala.id);
-  vulaSaxe.classList.add("finita");
+  vulaSaxe.classList.add("l2ha");
   pukxeiCa1araVula();
   import("../sax2z/kewe.js").catch(( tlohk2nik2p2: unknown ) => {
     laqaziSargxaTlohk2nik2p2(document.getElementById("b6tem2")!, tlohk2nik2p2);
@@ -118,7 +118,7 @@ mondCa1ara.addEventListener("click", ( e ) => {
 // ⟪ ſ͔ɭᴜ ᶅſɔ 📃 ⟫
 window.addEventListener("gaweVasaka", k2fCa1ara);
 
-const agordVula = kf2S2k61o("ku1oVula", () => {
+const ku1oVulaKanta = kf2S2k61o("ku1oVula", () => {
   ( ca12naGawe as HTMLButtonElement | null )?.focus();
   void vefalBole().then(bole => {
     bole.bokKfeni(document.getElementById("ku1oVula")!);
@@ -126,4 +126,4 @@ const agordVula = kf2S2k61o("ku1oVula", () => {
   });
 });
 
-ca12naHaku1o.addEventListener("click", () => agordVula.h6w6i());
+ca12naHaku1o.addEventListener("click", () => ku1oVulaKanta.h6w6i());

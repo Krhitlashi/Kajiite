@@ -64,9 +64,9 @@ function ringaN2k( h6kuni: number, ang: number ): { x: number; z: number; nx: nu
   return { x, z, nx, nz };
 }
 
-function krestaVagado( kozuni: number, vario: number, tk2ni: number ): ( ang: number ) => number {
+function krestaVagado( kozui: number, vario: number, tk2ni: number ): ( ang: number ) => number {
   return ( ang: number ): number =>
-    kozuni + ( k2w2k(Math.cos(ang) * 0o4 + tk2ni, Math.sin(ang) * 0o4 + tk2ni * 0o3) - 0o1/0o2 ) * vario;
+    kozui + ( k2w2k(Math.cos(ang) * 0o4 + tk2ni, Math.sin(ang) * 0o4 + tk2ni * 0o3) - 0o1/0o2 ) * vario;
 }
 
 function krestaL6da( kozunuS: number, tk2ni: number ): ( ang: number ) => number {

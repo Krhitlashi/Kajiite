@@ -7,12 +7,13 @@ import type { S2k61o } from "./vula.js";
 import { vefalKu1o, ve3aqKu1o } from "../../skek2/p6kpu/ku1o.js";
 
 export interface N2tanuHasukf2qani {
-  navPopUp: HTMLElement;
+  navH6w6i: HTMLElement;
   navCatsiina: HTMLElement;
   pukobestaf12nanu: HTMLElement;
-  duskRegilo: HTMLInputElement;
+  pukobestafKu1o: HTMLInputElement;
   vet6limaSak: HTMLElement;
   vet6limaEtikedo: HTMLElement;
+  g2zSak: HTMLElement;
   vetlaqiEliriKfe: HTMLElement;
   vetlaqiEliri: () => void;
 
@@ -24,6 +25,7 @@ export interface N2tanuHasukf2qani {
   k2reiVacepu: () => void;
   k2reiSupknu: ( skek2: number ) => void;
   k2reiVet6lima: ( vet6lima: Vet6lima ) => void;
+  k2reiG2z: ( laqazi: boolean ) => void;
 }
 
 export interface N2tanu {
@@ -32,10 +34,10 @@ export interface N2tanu {
 
 export function kf2N2tanun( hasukf2qani: N2tanuHasukf2qani ): N2tanu {
   const {
-    navPopUp, navCatsiina, pukobestaf12nanu, duskRegilo,
+    navH6w6i, navCatsiina, pukobestaf12nanu, pukobestafKu1o,
     vet6limaSak, vet6limaEtikedo, vetlaqiEliriKfe, tsekeHasoqteH6w6ita, vop2,
     pukxeiHasoqte, kobeVop2, skakef, k2reiVacepu, k2reiSupknu, k2reiVet6lima,
-    vetlaqiEliri,
+    g2zSak, k2reiG2z, vetlaqiEliri,
   } = hasukf2qani;
 
   function tlak2NavCatsiina() {
@@ -43,7 +45,7 @@ export function kf2N2tanun( hasukf2qani: N2tanuHasukf2qani ): N2tanu {
     navCatsiina.textContent = h6w6ita ? "川" : "二";
     navCatsiina.setAttribute("aria-pressed", String(h6w6ita));
   }
-  const navS2k61o: S2k61o = kf2S2k61o("navPopUp", undefined, tlak2NavCatsiina);
+  const navS2k61o: S2k61o = kf2S2k61o("navH6w6i", undefined, tlak2NavCatsiina);
   function tsiinanusabosaiNaviganPopUp() {
     if ( tsekeHasoqteH6w6ita() ) { pukxeiHasoqte(); return; }
     if ( vop2.classList.contains("laqazi") ) { kobeVop2(); return; }
@@ -54,25 +56,25 @@ export function kf2N2tanun( hasukf2qani: N2tanuHasukf2qani ): N2tanu {
   }
   navCatsiina.addEventListener("click", tsiinanusabosaiNaviganPopUp);
 
-  let boleNavKanta = false;
-  function k2fBoleNav(): void {
-    if ( boleNavKanta ) return;
-    boleNavKanta = true;
+  let boleN2tanuVecax2l = false;
+  function k2fBoleN2tanu(): void {
+    if ( boleN2tanuVecax2l ) return;
+    boleN2tanuVecax2l = true;
     void import("./bole.js").then(({ bole }) => {
-      bole().bokKfeni(navPopUp, ( okef ) => {
+      bole().bokKfeni(navH6w6i, ( okef ) => {
         if ( okef !== "swikez" ) pukxeiNaviganN2tanu();
       });
     });
   }
-  navCatsiina.addEventListener("click", k2fBoleNav);
+  navCatsiina.addEventListener("click", k2fBoleN2tanu);
 
   let pukobestafVem2 = 0o0;
   function k2reiPukobestafVem2( skek2: number ): void {
     pukobestafVem2 = skek2;
-    duskRegilo.value = String(skek2);
-    const nokte = skek2 > 0o4/0o10;
-    pukobestaf12nanu.textContent = nokte ? "☽" : "☀";
-    pukobestaf12nanu.setAttribute("aria-pressed", String(nokte));
+    pukobestafKu1o.value = String(skek2);
+    const hunastafLaqazi = skek2 > 0o4/0o10;
+    pukobestaf12nanu.textContent = hunastafLaqazi ? "☽" : "☀";
+    pukobestaf12nanu.setAttribute("aria-pressed", String(hunastafLaqazi));
     k2reiSupknu(skek2);
   }
   pukobestaf12nanu.addEventListener("click", () => {
@@ -80,8 +82,8 @@ export function kf2N2tanun( hasukf2qani: N2tanuHasukf2qani ): N2tanu {
     ve3aqKu1o("pukobestaf", pukobestafVem2);
     pukxeiNaviganN2tanu();
   });
-  duskRegilo.addEventListener("input", () => {
-    k2reiPukobestafVem2(parseFloat(duskRegilo.value) || 0o0);
+  pukobestafKu1o.addEventListener("input", () => {
+    k2reiPukobestafVem2(parseFloat(pukobestafKu1o.value) || 0o0);
     ve3aqKu1o("pukobestaf", pukobestafVem2);
   });
   const vetlaqitaPukobestaf = vefalKu1o("pukobestaf", -0o1);
@@ -93,11 +95,11 @@ export function kf2N2tanun( hasukf2qani: N2tanuHasukf2qani ): N2tanu {
 
 // ⟪ ſ͕ɭɹ ſᶘɜ 📃 ⟫
 
-  const HATVET6LIMA: { s2kanta: Vet6lima; glifo: string; ksaka: string }[] = [
-    { s2kanta: "nebula", glifo: "☁", ksaka: "vet6limaNebula" },
-    { s2kanta: "pluva", glifo: "☂", ksaka: "vet6limaPluva" },
-    { s2kanta: "hajla", glifo: "⛈", ksaka: "vet6limaHajla" },
-    { s2kanta: "nega", glifo: "❄", ksaka: "vet6limaNega" },
+  const HATVET6LIMA: { s2kanta: Vet6lima; kp6te: string; ksaka: string }[] = [
+    { s2kanta: "f2m2", kp6te: "☁", ksaka: "vet6limaMaha" },
+    { s2kanta: "hata", kp6te: "☂", ksaka: "vet6limaHata" },
+    { s2kanta: "katak", kp6te: "⛈", ksaka: "vet6limaKatak" },
+    { s2kanta: "1afa", kp6te: "❄", ksaka: "vet6lima1afa" },
   ];
 
   const vetlaqitaVet6lima = vefalKu1o<string>("vet6lima", "");
@@ -105,7 +107,7 @@ export function kf2N2tanun( hasukf2qani: N2tanuHasukf2qani ): N2tanu {
   let vet6limaVecax2l = vetlaqitaVecax2l >= 0o0 ? vetlaqitaVecax2l : 0o0;
   function tlak2Vet6limaCatsiina(): void {
     const vet6lima = HATVET6LIMA[vet6limaVecax2l];
-    vet6limaSak.textContent = vet6lima.glifo;
+    vet6limaSak.textContent = vet6lima.kp6te;
     vet6limaSak.setAttribute("aria-label", skakef(vet6lima.ksaka));
     vet6limaEtikedo.textContent = skakef(vet6lima.ksaka);
     k2reiVacepu();
@@ -119,6 +121,24 @@ export function kf2N2tanun( hasukf2qani: N2tanuHasukf2qani ): N2tanu {
   });
   window.addEventListener("gaweVasaka", tlak2Vet6limaCatsiina);
   tlak2Vet6limaCatsiina();
+
+  // ⟪ ſ͔ɭɹƴ 📃 ⟫
+
+  let g2zLaqazi = vefalKu1o<boolean>("g2z", true);
+  function tlak2G2zCatsiina(): void {
+    g2zSak.textContent = g2zLaqazi ? "✦" : "✧";
+    g2zSak.setAttribute("aria-pressed", String(g2zLaqazi));
+    g2zSak.setAttribute("aria-label", skakef("g2zKsaka"));
+    k2reiG2z(g2zLaqazi);
+  }
+  g2zSak.addEventListener("click", () => {
+    g2zLaqazi = !g2zLaqazi;
+    ve3aqKu1o("g2z", g2zLaqazi);
+    tlak2G2zCatsiina();
+    pukxeiNaviganN2tanu();
+  });
+  window.addEventListener("gaweVasaka", tlak2G2zCatsiina);
+  tlak2G2zCatsiina();
 
   vetlaqiEliriKfe.addEventListener("click", () => vetlaqiEliri());
 

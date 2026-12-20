@@ -10,22 +10,22 @@ export { ku1oSotlakak, ku1oPufosakanSotlakak, qumuSotlakakC2c2k,
 export type { Hufwuk2Tsije, SotlakakKu1o, SotlakakEsxaq, SotlakakC2c2k, SotlakakUnihaqoxa }
   from "./so3akak.js";
 
-export const KONTURAGLSL = `
-const float KONTURATONA = ${0o20 / 0o377};
-const float KONTURAQOX2N2K = ${0o377 / 0o10};
-vec3 konturaSrgb( vec3 weh2Kox2q ) {
+export const PUKAZGLSL = `
+const float PUKAZTONA = ${0o20 / 0o377};
+const float PUKAZQOX2N2K = ${0o377 / 0o10};
+vec3 pukazSrgb( vec3 weh2Kox2q ) {
   return mix( weh2Kox2q * ${0o147 / 0o10},
     ${0o104 / 0o100} * pow( weh2Kox2q, vec3( ${0o5 / 0o14} ) ) - ${0o7 / 0o200},
     step( vec3( ${0o1 / 0o400} ), weh2Kox2q ) );
 }
-vec3 konturaQox2n2k( vec3 weh2 ) {
-  return floor( weh2 * KONTURAQOX2N2K + ${0o1 / 0o2} ) / KONTURAQOX2N2K;
+vec3 pukazQox2n2k( vec3 weh2 ) {
+  return floor( weh2 * PUKAZQOX2N2K + ${0o1 / 0o2} ) / PUKAZQOX2N2K;
 }
-vec3 konturaKozunu( vec3 weh2Kox2q ) { return konturaQox2n2k( konturaSrgb( weh2Kox2q ) ); }
-float konturaLumo( vec3 weh2 ) {
+vec3 pukazKozunu( vec3 weh2Kox2q ) { return pukazQox2n2k( pukazSrgb( weh2Kox2q ) ); }
+float pukaz1ije( vec3 weh2 ) {
   return dot( weh2, vec3( ${0o155 / 0o1000}, ${0o556 / 0o1000}, ${0o45 / 0o1000} ) );
 }
-float konturaBando( float vem2 ) {
+float pukazS212( float vem2 ) {
   #if __VERSION__ >= 300
     float tasa = max( fwidth( vem2 ), ${0o1 / 0o20000} );
   #else
@@ -34,15 +34,15 @@ float konturaBando( float vem2 ) {
   return floor( vem2 ) + smoothstep(
     ${0o1 / 0o2} - tasa, ${0o1 / 0o2} + tasa, fract( vem2 ) );
 }
-float konturaVem2DeLumo( vec3 kozunu, vec3 lumita ) {
-  return clamp( ( konturaLumo( konturaQox2n2k( kozunu ) ) - konturaLumo( lumita ) )
-    / KONTURATONA, ${0o0}.0, ${0o4}.0 );
+float pukazVem21ije( vec3 kozunu, vec3 weh21ije ) {
+  return clamp( ( pukaz1ije( pukazQox2n2k( kozunu ) ) - pukaz1ije( weh21ije ) )
+    / PUKAZTONA, ${0o0}.0, ${0o4}.0 );
 }
-float konturaSmin( float vem20, float vem21, float sahakani ) {
+float pukazM2m2( float vem20, float vem21, float sahakani ) {
   float tasa = clamp( ${0o1 / 0o2} + ${0o1 / 0o2} * ( vem21 - vem20 ) / sahakani, ${0o0}.0, ${0o1}.0 );
   return mix( vem21, vem20, tasa ) - sahakani * tasa * ( ${0o1}.0 - tasa );
 }
-float konturaTransiro( float vem2, float plosteq ) {
+float pukazHaga( float vem2, float plosteq ) {
   #if __VERSION__ >= 300
     float tasa = max( fwidth( vem2 ), ${0o1 / 0o20000} );
   #else
@@ -50,7 +50,7 @@ float konturaTransiro( float vem2, float plosteq ) {
   #endif
   return smoothstep( plosteq - tasa, plosteq + tasa, vem2 );
 }
-float konturaRondo( vec2 p, float cabole ) {
+float pukazKuba( vec2 p, float cabole ) {
   // ɭʃɹ ʃᴜ ʌ ſȷƽᴜ ʃɔ ʌ ſןw ſɭᴜƴ ⟅
   // ɭʃɹ ʃᴜ ʌ ſןw ſɭᴜƴ ⟅
   vec2 n = abs( p ) * ${0o2}.0;
@@ -67,16 +67,16 @@ float konturaRondo( vec2 p, float cabole ) {
   }
   return clamp( ${0o1}.0 - s, ${0o0}.0, ${0o1}.0 );
 }
-float konturaBaryEho( vec3 b, float cabole ) {
+float pukazSost2H6kuni( vec3 b, float cabole ) {
   vec3 bs = clamp( b * ${0o3}.0, vec3( ${0o0}.0 ), vec3( ${0o1}.0 ) );
-  return clamp( konturaSmin( konturaSmin( bs.x, bs.y, cabole ), bs.z, cabole ),
+  return clamp( pukazM2m2( pukazM2m2( bs.x, bs.y, cabole ), bs.z, cabole ),
     ${0o0}.0, ${0o1}.0 );
 }
-float konturaKabo( float s ) {
+float pukazFkabe( float s ) {
   float x = clamp( s, ${0o0}.0, ${0o1}.0 );
   return mix( ${0o3 / 0o20}, ${0o3 / 0o10}, x * x );
 }
-vec2 konturaUvoC2w2q( vec3 c2w2qCakamaha, vec3 p6kpu, vec3 vek2feU, vec3 vek2feV ) {
+vec2 pukazC2w2qKox2q( vec3 c2w2qCakamaha, vec3 p6kpu, vec3 vek2feU, vec3 vek2feV ) {
   vec3 phaka = c2w2qCakamaha - p6kpu * dot( c2w2qCakamaha, p6kpu );
   float sahakaniU = dot( vek2feU, vek2feU );
   float kox2qVakox2q = dot( vek2feU, vek2feV );
@@ -90,315 +90,704 @@ vec2 konturaUvoC2w2q( vec3 c2w2qCakamaha, vec3 p6kpu, vec3 vek2feU, vec3 vek2feV
   if ( kox2qSahakani <= ${0o1 / 0o10000} ) return vec2( ${0o0}.0 );
   return kox2qCakamaha / kox2qSahakani * length( phaka );
 }
-float konturaKampo( vec3 p6kpu, vec2 uv, vec3 raqa, vec3 supo, vec3 tsije,
+float pukazWere( vec3 p6kpu, vec2 uv, vec3 raqa, vec3 teruC2w2q, vec3 tsije,
   vec3 bary, vec3 vek2fe ) {
   vec3 p6kpuN = normalize( p6kpu );
   vec3 tsijeN = normalize( tsije );
-  vec3 supoN = normalize( supo );
-  vec3 kameraC2w2q = normalize( -raqa );
+  vec3 teruKox2q = normalize( teruC2w2q );
+  vec3 catahaqC2w2q = normalize( -raqa );
 
   // ɭʃɹ ʃᴜ ʌ ꞁȷ̀ɜ ı],ɔ ŋᷠᴜ }ʃꞇ ⟅
-  float sotsii = clamp( ${0o1 / 0o2} - dot( p6kpuN, tsijeN ) * ${0o1 / 0o2},
+  float suna = clamp( ${0o1 / 0o2} - dot( p6kpuN, tsijeN ) * ${0o1 / 0o2},
     ${0o0}.0, ${0o1}.0 );
-  float supoKlin = clamp( ${0o1 / 0o2} - dot( p6kpuN, supoN ) * ${0o1 / 0o2},
+  float teruHaga = clamp( ${0o1 / 0o2} - dot( p6kpuN, teruKox2q ) * ${0o1 / 0o2},
     ${0o0}.0, ${0o1}.0 );
-  float rimIn = clamp( dot( p6kpuN, kameraC2w2q ), ${0o0}.0, ${0o1}.0 );
-  float solaManko = ${0o1}.0 - rimIn;
-  float siluetoStako = solaManko * solaManko * ${0o5 / 0o2}
-    + sotsii * ${0o5 / 0o10}
-    + supoKlin * ${0o1 / 0o4};
+  float pukazVem2 = clamp( dot( p6kpuN, catahaqC2w2q ), ${0o0}.0, ${0o1}.0 );
+  float pukazP6scaVem2 = ${0o1}.0 - pukazVem2;
+  float hunanuteruTanek = pukazP6scaVem2 * pukazP6scaVem2 * ${0o5 / 0o2}
+    + suna * ${0o5 / 0o10}
+    + teruHaga * ${0o1 / 0o4};
 
   float uvT6f = step( ${0o1 / 0o20000}, length( uv ) );
-  if ( uvT6f < ${0o1 / 0o2} ) return siluetoStako;
+  if ( uvT6f < ${0o1 / 0o2} ) return hunanuteruTanek;
 
   float h6kuni = length( raqa );
-  vec2 kUv = clamp( uv, vec2( ${0o0}.0 ), vec2( ${0o1}.0 ) );
-  vec3 hunaqC2w2q = abs( dot( p6kpuN, supoN ) ) < ${0o7 / 0o10}
-    ? supoN : vec3( ${0o1}.0, ${0o0}.0, ${0o0}.0 );
-  vec3 tanU = normalize( cross( hunaqC2w2q, p6kpuN ) );
-  vec3 tanV = cross( p6kpuN, tanU );
-  vec2 lumT = vec2( dot( tsijeN, tanU ), dot( tsijeN, tanV ) );
-  vec2 kameraKox2q = vec2( dot( kameraC2w2q, tanU ), dot( kameraC2w2q, tanV ) );
-  vec2 supoT = vec2( dot( supoN, tanU ), dot( supoN, tanV ) );
+  vec2 uvKox2q = clamp( uv, vec2( ${0o0}.0 ), vec2( ${0o1}.0 ) );
+  vec3 hunaqC2w2q = abs( dot( p6kpuN, teruKox2q ) ) < ${0o7 / 0o10}
+    ? teruKox2q : vec3( ${0o1}.0, ${0o0}.0, ${0o0}.0 );
+  vec3 sef1eluXaqadi = normalize( cross( hunaqC2w2q, p6kpuN ) );
+  vec3 sef1eluK2fe = cross( p6kpuN, sef1eluXaqadi );
+  vec2 tsije1ijeT = vec2( dot( tsijeN, sef1eluXaqadi ), dot( tsijeN, sef1eluK2fe ) );
+  vec2 catahaqKox2q = vec2( dot( catahaqC2w2q, sef1eluXaqadi ), dot( catahaqC2w2q, sef1eluK2fe ) );
+  vec2 teruT = vec2( dot( teruKox2q, sef1eluXaqadi ), dot( teruKox2q, sef1eluK2fe ) );
   vec3 sost2Xekuxa = raqa;
   #if __VERSION__ >= 300
     if ( h6kuni < ${CAK2P2KUFU3OHENI ? 0o100 : 0o200}.0 ) {
-      vec2 uvoX = dFdx( uv );
-      vec2 uvoY = dFdy( uv );
-      vec3 xekuxaX = dFdx( raqa );
-      vec3 xekuxaY = dFdy( raqa );
-      float kox2qK2fe = uvoX.x * uvoY.y - uvoY.x * uvoX.y;
+      vec2 uvXekuxaSaxe = dFdx( uv );
+      vec2 uvXekuxaK2fe = dFdy( uv );
+      vec3 raqaXekuxaSaxe = dFdx( raqa );
+      vec3 raqaXekuxaK2fe = dFdy( raqa );
+      float kox2qK2fe = uvXekuxaSaxe.x * uvXekuxaK2fe.y - uvXekuxaK2fe.x * uvXekuxaSaxe.y;
       if ( abs( kox2qK2fe ) > ${0o1 / 0o10000} ) {
-        vec3 vek2feU = ( xekuxaX * uvoY.y - xekuxaY * uvoX.y ) / kox2qK2fe;
-        vec3 vek2feV = ( xekuxaY * uvoX.x - xekuxaX * uvoY.x ) / kox2qK2fe;
+        vec3 vek2feU = ( raqaXekuxaSaxe * uvXekuxaK2fe.y - raqaXekuxaK2fe * uvXekuxaSaxe.y ) / kox2qK2fe;
+        vec3 vek2feV = ( raqaXekuxaK2fe * uvXekuxaSaxe.x - raqaXekuxaSaxe * uvXekuxaK2fe.x ) / kox2qK2fe;
         sost2Xekuxa = raqa + vek2feU * ( ${0o1 / 0o2} - uv.x )
           + vek2feV * ( ${0o1 / 0o2} - uv.y );
-        vec3 sost2Kam = normalize( -sost2Xekuxa );
+        vec3 sost2Catahaq = normalize( -sost2Xekuxa );
         h6kuni = length( sost2Xekuxa );
-        lumT = konturaUvoC2w2q( tsijeN, p6kpuN, vek2feU, vek2feV );
-        kameraKox2q = konturaUvoC2w2q( sost2Kam, p6kpuN, vek2feU, vek2feV );
-        supoT = konturaUvoC2w2q( supoN, p6kpuN, vek2feU, vek2feV );
+        tsije1ijeT = pukazC2w2qKox2q( tsijeN, p6kpuN, vek2feU, vek2feV );
+        catahaqKox2q = pukazC2w2qKox2q( sost2Catahaq, p6kpuN, vek2feU, vek2feV );
+        teruT = pukazC2w2qKox2q( teruKox2q, p6kpuN, vek2feU, vek2feV );
       }
     }
   #endif
-  float distT = clamp( ( h6kuni - ${0o5}.0 ) / ${0o44}.0, ${0o0}.0, ${0o1}.0 );
-  vec2 tugC2w2q = kameraKox2q * ${0o4}.0 + lumT * ${0o5 / 0o10} + supoT * ${0o1 / 0o10};
-  float tugH6kuni = length( tugC2w2q );
-  vec2 tugNorm = tugC2w2q / max( tugH6kuni, ${0o1 / 0o10000} );
-  float mov = min( tugH6kuni * ${0o1 / 0o4}, ${0o5 / 0o20} );
+  float h6kuniVem2 = clamp( ( h6kuni - ${0o5}.0 ) / ${0o44}.0, ${0o0}.0, ${0o1}.0 );
+  vec2 saxeC2w2q = catahaqKox2q * ${0o4}.0 + tsije1ijeT * ${0o5 / 0o10} + teruT * ${0o1 / 0o10};
+  float saxeH6kuni = length( saxeC2w2q );
+  vec2 saxeKox2q = saxeC2w2q / max( saxeH6kuni, ${0o1 / 0o10000} );
+  float xaxaVem2 = min( saxeH6kuni * ${0o1 / 0o4}, ${0o5 / 0o20} );
 
-  float dEho;
-  float kMovGain = ${0o1 / 0o2};
-  float kMovBazo = ${0o3 / 0o10};
-  float kPadLim = ${0o1 / 0o4};
+  float wohaVem2;
+  float xaxaPuf2Vem2 = ${0o1 / 0o2};
+  float xaxaKozunuVem2 = ${0o3 / 0o10};
+  float cef2Vem2Plosteq = ${0o1 / 0o4};
   if ( length( bary ) > ${0o1 / 0o20000} ) {
-    vec3 dB = vec3( tugNorm.x, tugNorm.y, -tugNorm.x - tugNorm.y );
-    float dMaxComp = max( max( abs( dB.x ), abs( dB.y ) ), abs( dB.z ) );
-    float limB = kPadLim / ( ${0o3}.0 * max( dMaxComp, ${0o1 / 0o100} ) );
+    vec3 cef2C2w2q = vec3( saxeKox2q.x, saxeKox2q.y, -saxeKox2q.x - saxeKox2q.y );
+    float cef2H6kuniMaha = max( max( abs( cef2C2w2q.x ), abs( cef2C2w2q.y ) ), abs( cef2C2w2q.z ) );
+    float cef2Pukaz = cef2Vem2Plosteq / ( ${0o3}.0 * max( cef2H6kuniMaha, ${0o1 / 0o100} ) );
     // ɭʃɹ ʃᴜ ʌ ɭʜᴜʞ ſɭᴜȝ ⟅
     // ſɟɹƽ ʌ ſᶘꞇȝ ⟅
     // ɭʃɹ ʃᴜ ʌ ſןw ſɭᴜƴ ⟅
-    float loB = ${0o0}.0;
-    float hiB = ${0o1}.0;
-    float gLoB = konturaBaryEho( bary, konturaKabo( ${0o0}.0 ) );
-    float gHiB = konturaBaryEho( bary - dB * min( mov * ( kMovBazo + kMovGain ), limB ),
-      konturaKabo( ${0o1}.0 ) ) - ${0o1}.0;
-    for ( int i = 0; i < 8; i++ ) {
-      float mid = ${0o1 / 0o2} * ( loB + hiB );
-      float LB = min( mov * mid * ( kMovBazo + kMovGain * mid ), limB * mid );
-      float g = konturaBaryEho( bary - dB * LB, konturaKabo( mid ) ) - mid;
-      if ( g > ${0o0}.0 ) { loB = mid; gLoB = g; } else { hiB = mid; gHiB = g; }
+    float cef2SaxeVem2 = ${0o0}.0;
+    float cef2L2haVem2 = ${0o1}.0;
+    float cef2SaxeXekuxa = pukazSost2H6kuni( bary, pukazFkabe( ${0o0}.0 ) );
+    float cef2L2haXekuxa = pukazSost2H6kuni( bary - cef2C2w2q * min( xaxaVem2 * ( xaxaKozunuVem2 + xaxaPuf2Vem2 ), cef2Pukaz ),
+      pukazFkabe( ${0o1}.0 ) ) - ${0o1}.0;
+    for ( int cef2Kek = 0; cef2Kek < 8; cef2Kek++ ) {
+      float sost2Vem2 = ${0o1 / 0o2} * ( cef2SaxeVem2 + cef2L2haVem2 );
+      float cef2H6kuni = min( xaxaVem2 * sost2Vem2 * ( xaxaKozunuVem2 + xaxaPuf2Vem2 * sost2Vem2 ), cef2Pukaz * sost2Vem2 );
+      float cef2Xekuxa = pukazSost2H6kuni( bary - cef2C2w2q * cef2H6kuni, pukazFkabe( sost2Vem2 ) ) - sost2Vem2;
+      if ( cef2Xekuxa > ${0o0}.0 ) { cef2SaxeVem2 = sost2Vem2; cef2SaxeXekuxa = cef2Xekuxa; } else { cef2L2haVem2 = sost2Vem2; cef2L2haXekuxa = cef2Xekuxa; }
     }
-    dEho = loB + ( hiB - loB ) * gLoB / max( gLoB - gHiB, ${0o1 / 0o20000} );
+    wohaVem2 = cef2SaxeVem2 + ( cef2L2haVem2 - cef2SaxeVem2 ) * cef2SaxeXekuxa / max( cef2SaxeXekuxa - cef2L2haXekuxa, ${0o1 / 0o20000} );
   } else {
-    vec2 pUv = kUv - vec2( ${0o1 / 0o2} );
-    float limU = kPadLim / max( max( abs( tugNorm.x ), abs( tugNorm.y ) ), ${0o1 / 0o100} );
-    float loU = ${0o0}.0;
-    float hiU = ${0o1}.0;
-    float gLoU = konturaRondo( pUv, konturaKabo( ${0o0}.0 ) );
-    float gHiU = konturaRondo( pUv - tugNorm * min( mov * ( kMovBazo + kMovGain ), limU ),
-      konturaKabo( ${0o1}.0 ) ) - ${0o1}.0;
-    for ( int i = 0; i < 8; i++ ) {
-      float mid = ${0o1 / 0o2} * ( loU + hiU );
-      float LU = min( mov * mid * ( kMovBazo + kMovGain * mid ), limU * mid );
-      float g = konturaRondo( pUv - tugNorm * LU, konturaKabo( mid ) ) - mid;
-      if ( g > ${0o0}.0 ) { loU = mid; gLoU = g; } else { hiU = mid; gHiU = g; }
+    vec2 uvSost2 = uvKox2q - vec2( ${0o1 / 0o2} );
+    float uvCef2Pukaz = cef2Vem2Plosteq / max( max( abs( saxeKox2q.x ), abs( saxeKox2q.y ) ), ${0o1 / 0o100} );
+    float uvSaxeVem2 = ${0o0}.0;
+    float uvL2haVem2 = ${0o1}.0;
+    float uvSaxeXekuxa = pukazKuba( uvSost2, pukazFkabe( ${0o0}.0 ) );
+    float uvL2haXekuxa = pukazKuba( uvSost2 - saxeKox2q * min( xaxaVem2 * ( xaxaKozunuVem2 + xaxaPuf2Vem2 ), uvCef2Pukaz ),
+      pukazFkabe( ${0o1}.0 ) ) - ${0o1}.0;
+    for ( int uvKek = 0; uvKek < 8; uvKek++ ) {
+      float sost2Vem2 = ${0o1 / 0o2} * ( uvSaxeVem2 + uvL2haVem2 );
+      float uvCef2H6kuni = min( xaxaVem2 * sost2Vem2 * ( xaxaKozunuVem2 + xaxaPuf2Vem2 * sost2Vem2 ), uvCef2Pukaz * sost2Vem2 );
+      float cef2Xekuxa = pukazKuba( uvSost2 - saxeKox2q * uvCef2H6kuni, pukazFkabe( sost2Vem2 ) ) - sost2Vem2;
+      if ( cef2Xekuxa > ${0o0}.0 ) { uvSaxeVem2 = sost2Vem2; uvSaxeXekuxa = cef2Xekuxa; } else { uvL2haVem2 = sost2Vem2; uvL2haXekuxa = cef2Xekuxa; }
     }
-    dEho = loU + ( hiU - loU ) * gLoU / max( gLoU - gHiU, ${0o1 / 0o20000} );
+    wohaVem2 = uvSaxeVem2 + ( uvL2haVem2 - uvSaxeVem2 ) * uvSaxeXekuxa / max( uvSaxeXekuxa - uvL2haXekuxa, ${0o1 / 0o20000} );
   }
-  dEho = clamp( dEho, ${0o0}.0, ${0o1}.0 );
+  wohaVem2 = clamp( wohaVem2, ${0o0}.0, ${0o1}.0 );
   // ſɟᴜ ɭʃw ſɭˬɔƽ ʌ ſɭᴜc̗ ɭʃɜ ⟅
-  dEho = smoothstep( ${0o1 / 0o40}, ${0o1}.0, dEho );
+  wohaVem2 = smoothstep( ${0o1 / 0o40}, ${0o1}.0, wohaVem2 );
 
-  float ehoH6kuni = ${0o1}.0 - dEho;
-  float ehoSpaco = pow( ehoH6kuni, mix( ${0o3}.0, ${0o2}.0, distT ) );
-  float stakoSpan = mix( ${0o3}.0, ${0o7 / 0o2}, distT );
-  float stakoVem2 = ehoSpaco * stakoSpan
-    + sotsii * ${0o1 / 0o4}
-    + supoKlin * ${0o1 / 0o10}
-    + ( ${0o1}.0 - rimIn ) * ${0o1 / 0o10};
+  float wohaNeVem2 = ${0o1}.0 - wohaVem2;
+  float wohaPuf2Vem2 = pow( wohaNeVem2, mix( ${0o3}.0, ${0o2}.0, h6kuniVem2 ) );
+  float tanekP2somani = mix( ${0o3}.0, ${0o7 / 0o2}, h6kuniVem2 );
+  float tanekVem2 = wohaPuf2Vem2 * tanekP2somani
+    + suna * ${0o1 / 0o4}
+    + teruHaga * ${0o1 / 0o10}
+    + ( ${0o1}.0 - pukazVem2 ) * ${0o1 / 0o10};
 
   if ( length( vek2fe ) > ${0o1 / 0o20000} ) {
-    stakoVem2 = mix( stakoVem2, max( stakoVem2, siluetoStako * ${0o3 / 0o4} ), ${0o1 / 0o4} );
+    tanekVem2 = mix( tanekVem2, max( tanekVem2, hunanuteruTanek * ${0o3 / 0o4} ), ${0o1 / 0o4} );
   } else {
-    float kurbo = clamp( ( ${0o1}.0 - rimIn ) * ${0o3 / 0o4}, ${0o0}.0, ${0o1}.0 );
-    stakoVem2 = mix( stakoVem2, max( stakoVem2, siluetoStako * ${0o3 / 0o4} ), kurbo * ${0o1 / 0o4} );
+    float fkabe = clamp( ( ${0o1}.0 - pukazVem2 ) * ${0o3 / 0o4}, ${0o0}.0, ${0o1}.0 );
+    tanekVem2 = mix( tanekVem2, max( tanekVem2, hunanuteruTanek * ${0o3 / 0o4} ), fkabe * ${0o1 / 0o4} );
   }
-  return mix( siluetoStako, stakoVem2, uvT6f );
+  return mix( hunanuteruTanek, tanekVem2, uvT6f );
 }
-float konturaMut6q( vec3 p6kpu, vec3 supo, vec3 tsije, vec3 raqa, vec3 mut6q, float mut6qOmbro,
-  vec3 sotsiiWeh2, vec3 canaWeh2, vec3 kozuWeh2, float hunastaf, float kampoVem2 ) {
+float pukazMut6q( vec3 p6kpu, vec3 teruC2w2q, vec3 tsije, vec3 raqa, vec3 mut6q, float mut6qHunanu,
+  vec3 sunaWeh2, vec3 canaWeh2, vec3 kozuWeh2, float hunastaf, float wereVem2 ) {
   vec3 p6kpuN = normalize( p6kpu );
   vec3 tsijeN = normalize( tsije );
   vec3 raqaN = normalize( raqa );
-  vec3 supoN = normalize( supo );
-  float normaSupo = clamp( dot( p6kpuN, supoN ), ${0o0}.0, ${0o1}.0 );
-  float hagaMut6q = ${0o1}.0 - normaSupo;
+  vec3 teruKox2q = normalize( teruC2w2q );
+  float normaTeru = clamp( dot( p6kpuN, teruKox2q ), ${0o0}.0, ${0o1}.0 );
+  float hagaMut6q = ${0o1}.0 - normaTeru;
   float mut6qL6da = clamp( ( mut6q.y + ${0o44 / 0o100} ) / ${0o60}.0, ${0o0}.0, ${0o1}.0 );
-  float ombro = clamp( mut6qOmbro, ${0o0}.0, ${0o1}.0 );
-  float sotsiiT6f = max( dot( p6kpuN, tsijeN ), ${0o0}.0 );
+  float hunanu = clamp( mut6qHunanu, ${0o0}.0, ${0o1}.0 );
+  float sunaT6f = max( dot( p6kpuN, tsijeN ), ${0o0}.0 );
   float raqaT6f = max( dot( p6kpuN, raqaN ), ${0o0}.0 );
-  float sotsiiLumo = max( konturaLumo( sotsiiWeh2 ), ${0o1 / 0o10000} );
-  float canaLumo = max( konturaLumo( canaWeh2 ), ${0o1 / 0o10000} );
-  float kozuLumo = max( konturaLumo( kozuWeh2 ), ${0o1 / 0o10000} );
-  float canaKozuLumo = mix( kozuLumo, canaLumo, ${0o1 / 0o2} + ${0o1 / 0o2} * normaSupo );
-  float sotsiiKef = clamp( ( dot( p6kpuN, tsijeN ) + ${0o1 / 0o4} ) / ${0o5 / 0o4}, ${0o0}.0, ${0o1}.0 );
-  float lumoVem2 = clamp( ( sotsiiLumo * ( sotsiiKef * ${0o3 / 0o4} + sotsiiT6f * ${0o1 / 0o4} )
-    + canaKozuLumo * ( ${0o5 / 0o10} + ${0o3 / 0o10} * normaSupo ) )
-    / ( sotsiiLumo + max( canaLumo, kozuLumo ) ), ${0o0}.0, ${0o1}.0 );
-  float lumoTero = konturaBando( clamp( lumoVem2 + raqaT6f * ${0o1 / 0o20}, ${0o0}.0, ${0o1}.0 ) * ${0o6}.0 ) / ${0o6}.0;
-  return max( kampoVem2 * ${0o3 / 0o10}
-    + ( ${0o1}.0 - lumoTero ) * ${0o5 / 0o2}
+  float suna1ije = max( pukaz1ije( sunaWeh2 ), ${0o1 / 0o10000} );
+  float cana1ije = max( pukaz1ije( canaWeh2 ), ${0o1 / 0o10000} );
+  float kozu1ije = max( pukaz1ije( kozuWeh2 ), ${0o1 / 0o10000} );
+  float canaKozu1ije = mix( kozu1ije, cana1ije, ${0o1 / 0o2} + ${0o1 / 0o2} * normaTeru );
+  float sunaKef = clamp( ( dot( p6kpuN, tsijeN ) + ${0o1 / 0o4} ) / ${0o5 / 0o4}, ${0o0}.0, ${0o1}.0 );
+  float vem21ije = clamp( ( suna1ije * ( sunaKef * ${0o3 / 0o4} + sunaT6f * ${0o1 / 0o4} )
+    + canaKozu1ije * ( ${0o5 / 0o10} + ${0o3 / 0o10} * normaTeru ) )
+    / ( suna1ije + max( cana1ije, kozu1ije ) ), ${0o0}.0, ${0o1}.0 );
+  float vem2Mut6q = pukazS212( clamp( vem21ije + raqaT6f * ${0o1 / 0o20}, ${0o0}.0, ${0o1}.0 ) * ${0o6}.0 ) / ${0o6}.0;
+  return max( wereVem2 * ${0o3 / 0o10}
+    + ( ${0o1}.0 - vem2Mut6q ) * ${0o5 / 0o2}
     + hagaMut6q * ${0o3 / 0o10}
-    + ombro * ${0o3 / 0o2}
+    + hunanu * ${0o3 / 0o2}
     - mut6qL6da * ${0o3 / 0o10}
     + hunastaf * ${0o3 / 0o4}, ${0o0}.0 );
 }
-vec3 konturaTsije( vec3 kozunuLin, vec3 p6kpu, vec3 supo, vec3 raqaC2w2q, vec3 tsijeC2w2q,
-  vec3 sotsiiWeh2, vec3 canaWeh2, vec3 kozuWeh2, float hunanuVem2, float spekVem2,
-  float kampoVem2, float ekstraHunanu, vec3 n2kTsijeWeh2, vec3 cah6k6Weh2 ) {
+vec3 pukazTsije( vec3 kozunuLin, vec3 p6kpu, vec3 teruC2w2q, vec3 raqaC2w2q, vec3 tsijeC2w2q,
+  vec3 sunaWeh2, vec3 canaWeh2, vec3 kozuWeh2, float hunanuVem2, float dciVem2,
+  float wereVem2, float ekstraHunanu, vec3 n2kTsijeWeh2, vec3 cah6k6Weh2 ) {
   vec3 p6kpuN = normalize( p6kpu );
   vec3 tsijeN = normalize( tsijeC2w2q );
   vec3 raqaN = normalize( raqaC2w2q );
-  vec3 supoN = normalize( supo );
+  vec3 teruKox2q = normalize( teruC2w2q );
   float tsijeT6f = dot( p6kpuN, tsijeN );
-  float sotsiiHalf = clamp( tsijeT6f * ${0o1 / 0o2} + ${0o1 / 0o2}, ${0o0}.0, ${0o1}.0 );
-  float sotsiiBend = pow( sotsiiHalf, ${0o13 / 0o10} );
-  float sotsiiCore = pow( max( tsijeT6f, ${0o0}.0 ), ${0o11 / 0o10} );
-  float sotsiiDif = ( sotsiiBend * ${0o3 / 0o4} + sotsiiCore * ${0o1 / 0o4} ) * hunanuVem2;
-  float sotsiiKurb = pow( ${0o1}.0 - abs( tsijeT6f ), ${0o2}.0 )
+  float sunaP2somani = clamp( tsijeT6f * ${0o1 / 0o2} + ${0o1 / 0o2}, ${0o0}.0, ${0o1}.0 );
+  float sunaFkabe = pow( sunaP2somani, ${0o13 / 0o10} );
+  float sunaLowak = pow( max( tsijeT6f, ${0o0}.0 ), ${0o11 / 0o10} );
+  float sunaVem21ije = ( sunaFkabe * ${0o3 / 0o4} + sunaLowak * ${0o1 / 0o4} ) * hunanuVem2;
+  float sunaFkabeVem2 = pow( ${0o1}.0 - abs( tsijeT6f ), ${0o2}.0 )
     * smoothstep( ${-0o1 / 0o2}, ${0o1 / 0o2}, tsijeT6f )
     * ( ${0o1 / 0o4} + ${0o3 / 0o4} * hunanuVem2 );
-  float supoVem2 = clamp( dot( p6kpuN, supoN ) * ${0o1 / 0o2} + ${0o1 / 0o2}, ${0o0}.0, ${0o1}.0 );
-  vec3 canaKozuWeh2 = mix( kozuWeh2, canaWeh2, supoVem2 );
+  float teruVem2 = clamp( dot( p6kpuN, teruKox2q ) * ${0o1 / 0o2} + ${0o1 / 0o2}, ${0o0}.0, ${0o1}.0 );
+  vec3 canaKozuWeh2 = mix( kozuWeh2, canaWeh2, teruVem2 );
   vec3 sost2Sum = tsijeN + raqaN;
-  vec3 sost2C2w2q = length( sost2Sum ) > ${0o1 / 0o1000} ? normalize( sost2Sum ) : supoN;
-  float spekT6f = smoothstep( ${0o13 / 0o20} + ( ${0o1}.0 - spekVem2 ) * ${0o3 / 0o20},
-    ${0o7 / 0o10}, dot( p6kpuN, sost2C2w2q ) ) * spekVem2 * ( ${0o1 / 0o4} + ${0o3 / 0o4} * hunanuVem2 );
-  vec3 tsijeWeh2 = sotsiiWeh2 * ( sotsiiDif + sotsiiKurb * ${0o1 / 0o4} )
+  vec3 sost2C2w2q = length( sost2Sum ) > ${0o1 / 0o1000} ? normalize( sost2Sum ) : teruKox2q;
+  float dciT6f = smoothstep( ${0o13 / 0o20} + ( ${0o1}.0 - dciVem2 ) * ${0o3 / 0o20},
+    ${0o7 / 0o10}, dot( p6kpuN, sost2C2w2q ) ) * dciVem2 * ( ${0o1 / 0o4} + ${0o3 / 0o4} * hunanuVem2 );
+  vec3 tsijeWeh2 = sunaWeh2 * ( sunaVem21ije + sunaFkabeVem2 * ${0o1 / 0o4} )
     + canaKozuWeh2 * ${0o3 / 0o4}
     + n2kTsijeWeh2;
-  float tsijeLumo = max( konturaLumo( tsijeWeh2 ), ${0o1 / 0o10000} );
-  vec3 tsijeKroma = clamp( tsijeWeh2 / tsijeLumo, vec3( ${0o3 / 0o4} ), vec3( ${0o5 / 0o4} ) );
-  vec3 kozunuSrgb = konturaKozunu( kozunuLin );
-  vec3 tintita = mix( kozunuSrgb, kozunuSrgb * tsijeKroma, ${0o7 / 0o60} );
-  float lumoVem2 = clamp( konturaSrgb( vec3( tsijeLumo / ( tsijeLumo + ${0o1 / 0o2} ) * ${0o3 / 0o2} ) ).r,
+  float tsije1ije = max( pukaz1ije( tsijeWeh2 ), ${0o1 / 0o10000} );
+  vec3 tsijeWeh2Vem2 = clamp( tsijeWeh2 / tsije1ije, vec3( ${0o3 / 0o4} ), vec3( ${0o5 / 0o4} ) );
+  vec3 kozunuSrgb = pukazKozunu( kozunuLin );
+  vec3 kozunuWeh2 = mix( kozunuSrgb, kozunuSrgb * tsijeWeh2Vem2, ${0o7 / 0o60} );
+  float vem21ije = clamp( pukazSrgb( vec3( tsije1ije / ( tsije1ije + ${0o1 / 0o2} ) * ${0o3 / 0o2} ) ).r,
     ${0o0}.0, ${0o1}.0 );
-  float tsijeHunanu = ( ${0o1}.0 - lumoVem2 ) * ${0o5}.0;
-  float hunanuSumo = clamp( tsijeHunanu + kampoVem2 * ${0o3 / 0o4} + ekstraHunanu - spekT6f * ${0o3 / 0o2},
+  float tsijeHunanu = ( ${0o1}.0 - vem21ije ) * ${0o5}.0;
+  float hunanuHatVem2 = clamp( tsijeHunanu + wereVem2 * ${0o3 / 0o4} + ekstraHunanu - dciT6f * ${0o3 / 0o2},
     ${-0o1}.0, ${0o7}.0 );
-  vec3 weh2 = clamp( konturaQox2n2k( tintita ) - vec3( konturaBando( hunanuSumo ) * KONTURATONA ),
+  vec3 weh2 = clamp( pukazQox2n2k( kozunuWeh2 ) - vec3( pukazS212( hunanuHatVem2 ) * PUKAZTONA ),
     vec3( ${0o0}.0 ), vec3( ${0o1}.0 ) );
-  weh2 = clamp( weh2 + konturaKozunu( cah6k6Weh2 ), vec3( ${0o0}.0 ), vec3( ${0o1}.0 ) );
-  return konturaQox2n2k( weh2 );
+  weh2 = clamp( weh2 + pukazKozunu( cah6k6Weh2 ), vec3( ${0o0}.0 ), vec3( ${0o1}.0 ) );
+  return pukazQox2n2k( weh2 );
 }
-vec3 konturaWeh2( vec3 kozunuLin, float vem2 ) {
+vec3 pukazWeh2( vec3 kozunuLin, float vem2 ) {
   return max( vec3( ${0o0}.0 ),
-    konturaKozunu( kozunuLin ) - vec3( konturaBando( vem2 ) * KONTURATONA ) );
+    pukazKozunu( kozunuLin ) - vec3( pukazS212( vem2 ) * PUKAZTONA ) );
 }
-vec3 konturaWeh2Mut6q( vec3 kozunuLin, float vem2 ) {
-  return clamp( konturaKozunu( kozunuLin )
-    - vec3( konturaBando( vem2 ) * KONTURATONA ),
+vec3 pukazWeh2Mut6q( vec3 kozunuLin, float vem2 ) {
+  return clamp( pukazKozunu( kozunuLin )
+    - vec3( pukazS212( vem2 ) * PUKAZTONA ),
     vec3( ${0o0}.0 ), vec3( ${0o1}.0 ) );
 }
 `;
 
 export type CanaUnihaqoxa = {
-  uTop: THREE.IUniform< THREE.Color >;
-  uMid: THREE.IUniform< THREE.Color >;
-  uBot: THREE.IUniform< THREE.Color >;
-  uSunCol: THREE.IUniform< THREE.Color >;
-  uSunDir: THREE.IUniform< THREE.Vector3 >;
+  uTeru: THREE.IUniform< THREE.Color >;
+  uSost2: THREE.IUniform< THREE.Color >;
+  uPsaz: THREE.IUniform< THREE.Color >;
+  uSunaWeh2: THREE.IUniform< THREE.Color >;
+  uSunaC2w2q: THREE.IUniform< THREE.Vector3 >;
   uHunastaf: THREE.IUniform< number >;
+  uStih2: THREE.IUniform< number >;
+  uG2z: THREE.IUniform< number >;
 };
 
-export const CANAVERTEKS0 = `precision highp float;
+export const CANAXAQADI0 = `precision highp float;
 uniform mat4 projectionMatrix;
 uniform mat4 modelViewMatrix;
 attribute vec3 position;
 varying vec3 vDir;
 void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
 
-export const CANAFRAGMENTO = `precision highp float;
-${KONTURAGLSL}
+export const CANAKEK0 = `precision highp float;
+${PUKAZGLSL}
 varying vec3 vDir;
-uniform vec3 uTop,uMid,uBot,uSunCol,uSunDir;
+uniform vec3 uTeru,uSost2,uPsaz,uSunaWeh2,uSunaC2w2q;
 uniform float uHunastaf;
-float sexiaSakxo( vec2 p ) {
-  vec3 haz = fract( vec3( p.xyx ) * ${0o63 / 0o1000} );
-  haz += dot( haz, haz.yzx + ${0o40 + 0o1 / 0o3} );
-  return fract( ( haz.x + haz.y ) * haz.z );
+uniform float uStih2,uG2z;
+float sexiSakxo( vec2 p ) {
+  vec3 sakxoVem2 = fract( vec3( p.xyx ) * ${0o63 / 0o1000} );
+  sakxoVem2 += dot( haz, sakxoVem2.yzx + ${0o40 + 0o1 / 0o3} );
+  return fract( ( sakxoVem2.x + sakxoVem2.y ) * sakxoVem2.z );
 }
-float sexiaQoxa( vec2 p ) {
+float sexiQoxa( vec2 p ) {
   float ka5ik = length( p );
   float tafkaq = atan( p.y, p.x );
   float tafkaqKozunu = abs( mod( tafkaq + ${Math.PI / 0o4}, ${Math.PI / 0o2} ) - ${Math.PI / 0o4} );
   float ka5ikR = pow( pow( cos( tafkaqKozunu ), ${0o3 / 0o5} ) + pow( sin( tafkaqKozunu ), ${0o3 / 0o5} ), ${-0o5 / 0o3} );
   return ${0o1}.0 - smoothstep( max( ${0o0}.0, ka5ikR - ${0o1 / 0o10} ), ka5ikR, ka5ik );
 }
-float canaKapsulo( vec2 p, float duonLongo, float r ) {
-  vec2 q = vec2( max( abs( p.x ) - duonLongo, ${0o0}.0 ), p.y );
-  return length( q ) - r;
+float canaKuba( vec2 qan, float p2somani, float ka5ik ) {
+  vec2 qanKozunu = vec2( max( abs( qan.x ) - p2somani, ${0o0}.0 ), qan.y );
+  return length( qanKozunu ) - ka5ik;
 }
-float canaMeniskoNebula( vec2 uv ) {
-  vec2 p = vec2( uv.x * ${0o3 / 0o10}, uv.y * ${0o7 / 0o10} );
-  float vico = floor( p.y );
-  float stag = mod( vico, ${0o2}.0 ) * ${0o1 / 0o2};
-  vec2 loka = vec2( fract( p.x + stag ) - ${0o1 / 0o2}, fract( p.y ) - ${0o1 / 0o2} );
-  float rubando = canaKapsulo( loka, ${0o11 / 0o40}, ${0o3 / 0o20} );
-  vec2 pontoUv = vec2( fract( p.x + ${0o1 / 0o4} ) - ${0o1 / 0o2}, fract( p.y + ${0o1 / 0o2} ) - ${0o1 / 0o2} );
-  float ponto = canaKapsulo( pontoUv.yx, ${0o1 / 0o4}, ${0o3 / 0o40} );
-  return konturaSmin( rubando, ponto, ${0o7 / 0o40} );
+float canaF2m2( vec2 uv ) {
+  vec2 qanRaqa = vec2( uv.x * ${0o3 / 0o10}, uv.y * ${0o7 / 0o10} );
+  float sak = floor( qanRaqa.y );
+  float p2somaniVem2 = mod( sak, ${0o2}.0 ) * ${0o1 / 0o2};
+  vec2 raqa = vec2( fract( qanRaqa.x + p2somaniVem2 ) - ${0o1 / 0o2}, fract( qanRaqa.y ) - ${0o1 / 0o2} );
+  float s212 = canaKuba( raqa, ${0o11 / 0o40}, ${0o3 / 0o20} );
+  vec2 n2kUv = vec2( fract( qanRaqa.x + ${0o1 / 0o4} ) - ${0o1 / 0o2}, fract( qanRaqa.y + ${0o1 / 0o2} ) - ${0o1 / 0o2} );
+  float n2k = canaKuba( n2kUv.yx, ${0o1 / 0o4}, ${0o3 / 0o40} );
+  return pukazM2m2( s212, n2k, ${0o7 / 0o40} );
+}
+float canaG2zPukaz( float h6kuni ) {
+  #if __VERSION__ >= 300
+    float tasa = max( fwidth( h6kuni ), ${0o1 / 0o20000} );
+  #else
+    float tasa = ${0o1 / 0o1000};
+  #endif
+  return smoothstep( -tasa, tasa, h6kuni );
+}
+float canaG2zW2d2( float vem2 ) {
+  return floor( clamp( vem2, ${0o0}.0, ${0o1}.0 ) * ${0o40}.0 + ${0o1 / 0o2} ) / ${0o40}.0;
+}
+float canaG2zN2k( vec2 qan ) {
+  float sak = floor( qan.y );
+  vec2 raqa = vec2( fract( qan.x + mod( sak, ${0o2}.0 ) * ${0o1 / 0o2} ) - ${0o1 / 0o2},
+    fract( qan.y ) - ${0o1 / 0o2} );
+  return canaG2zPukaz( ${0o1 / 0o4} - length( raqa ) );
+}
+float canaG2zS212( float kek, float plosteq, float n2k ) {
+  return max( canaG2zPukaz( kek - plosteq ),
+    n2k * canaG2zPukaz( ${0o3 / 0o40} - abs( kek - plosteq ) ) );
 }
 void main() {
   vec3 d = normalize( vDir );
   float qan2kY = clamp( d.y, ${-0o15 / 0o100}, ${0o1}.0 );
 // ⟨ ꞙɭц j͑ʃᴜꞇ ʌ ſᶘɹ ſɭᴜ ⟅ 📃 ⟩
-  vec3 kozunu = mix( uBot, uMid, smoothstep( ${-0o1 / 0o100}, ${0o17 / 0o100}, qan2kY ) );
-  kozunu = mix( kozunu, uTop, smoothstep( ${0o3 / 0o20}, ${0o27 / 0o40}, qan2kY ) );
+  vec3 kozunu = mix( uPsaz, uSost2, smoothstep( ${-0o1 / 0o100}, ${0o17 / 0o100}, qan2kY ) );
+  kozunu = mix( kozunu, uTeru, smoothstep( ${0o3 / 0o20}, ${0o27 / 0o40}, qan2kY ) );
 // ⟨ ꞙɭэ j͑ʃᴜꞇ ʌ ſᶘɹ ſɭᴜ ⟅ 📃 ⟩
-  vec3 sotsiiC2w2q = normalize( uSunDir );
-  float sotsiiAntau = dot( d, sotsiiC2w2q );
-  float horizontoGloo = pow( max( sotsiiAntau, ${0o0}.0 ), ${0o4}.0 )
+  vec3 sunaC2w2q = normalize( uSunaC2w2q );
+  float suna52 = dot( d, sunaC2w2q );
+  float teruDci = pow( max( suna52, ${0o0}.0 ), ${0o4}.0 )
     * ( ${0o1}.0 - smoothstep( ${0o0}.0, ${0o3 / 0o5}, max( d.y, ${0o0}.0 ) ) );
-  kozunu = mix( kozunu, mix( uBot, uSunCol, ${0o3 / 0o5} ), horizontoGloo * ${0o3 / 0o10} );
-  vec3 sotsiiHelpo = abs( sotsiiC2w2q.y ) < ${0o7 / 0o10}
+  kozunu = mix( kozunu, mix( uPsaz, uSunaWeh2, ${0o3 / 0o5} ), teruDci * ${0o3 / 0o10} );
+  vec3 sunaTeruC2w2q = abs( sunaC2w2q.y ) < ${0o7 / 0o10}
     ? vec3( ${0o0}.0, ${0o1}.0, ${0o0}.0 ) : vec3( ${0o1}.0, ${0o0}.0, ${0o0}.0 );
-  vec3 sotsiiX = normalize( cross( sotsiiHelpo, sotsiiC2w2q ) );
-  vec3 sotsiiY = cross( sotsiiC2w2q, sotsiiX );
-  vec2 sotsiiP = abs( vec2( dot( d, sotsiiX ), dot( d, sotsiiY ) )
-    / max( sotsiiAntau, ${0o1 / 0o400} ) );
-  float sotsiiStelo1 = sexiaQoxa( sotsiiP / ${0o1 / 0o12} ) * ${0o3 / 0o4};
-  float sotsiiStelo2 = sexiaQoxa( sotsiiP / ${0o1 / 0o24} );
-  float sotsiiHalo = sexiaQoxa( sotsiiP / ${0o1 / 0o4} ) * ${0o1 / 0o3};
-  float sotsiiKampo = max( max( sotsiiHalo, sotsiiStelo1 ), sotsiiStelo2 ) * step( ${0o0}.0, sotsiiAntau );
-  kozunu += uSunCol * sotsiiKampo * ${0o3 / 0o5};
+  vec3 sunaSef1elu = normalize( cross( sunaTeruC2w2q, sunaC2w2q ) );
+  vec3 sunaSef1eluK2fe = cross( sunaC2w2q, sunaSef1elu );
+  vec2 sunaRaqa = abs( vec2( dot( d, sunaSef1elu ), dot( d, sunaSef1eluK2fe ) )
+    / max( suna52, ${0o1 / 0o400} ) );
+  float sunaSexi1 = sexiQoxa( sunaRaqa / ${0o1 / 0o12} ) * ${0o3 / 0o4};
+  float sunaSexi2 = sexiQoxa( sunaRaqa / ${0o1 / 0o24} );
+  float sunaDci = sexiQoxa( sunaRaqa / ${0o1 / 0o4} ) * ${0o1 / 0o3};
+  float sunaWere = max( max( sunaDci, sunaSexi1 ), sunaSexi2 ) * step( ${0o0}.0, suna52 );
+  kozunu += uSunaWeh2 * sunaWere * ${0o3 / 0o5};
 // ⟨ ꞙɭɩ j͑ʃᴜꞇ ʌ ſᶘɹ ſɭᴜ ⟅ 📃 ⟩
-  vec3 weh2 = konturaSrgb( max( vec3( ${0o0}.0 ), kozunu ) );
+  vec3 weh2 = pukazSrgb( max( vec3( ${0o0}.0 ), kozunu ) );
+  vec3 g2zCanaWeh2 = weh2;
 // ⟨ ꞙɭꞟ j͑ʃᴜꞇ ʌ ſᶘɹ ſɭᴜ ⟅ 📃 ⟩
-  float sexiaNokto = smoothstep( ${0o3 / 0o10}, ${0o7 / 0o10}, uHunastaf );
-  if ( sexiaNokto > ${0o0}.0 ) {
-    vec3 sexiaAbs = abs( d );
-    vec2 sexiaUv;
-    float sexiaCeq;
-    if ( sexiaAbs.y >= sexiaAbs.x && sexiaAbs.y >= sexiaAbs.z ) {
-      sexiaUv = d.xz / sexiaAbs.y;
-      sexiaCeq = d.y > ${0o0}.0 ? ${0o0}.0 : ${0o1}.0;
-    } else if ( sexiaAbs.x >= sexiaAbs.z ) {
-      sexiaUv = d.yz / sexiaAbs.x;
-      sexiaCeq = d.x > ${0o0}.0 ? ${0o2}.0 : ${0o3}.0;
+  float sexiHunastaf = smoothstep( ${0o3 / 0o10}, ${0o7 / 0o10}, uHunastaf );
+  if ( sexiHunastaf > ${0o0}.0 ) {
+    vec3 sexiAbs = abs( d );
+    vec2 sexiUv;
+    float sexiCel2nu;
+    if ( sexiAbs.y >= sexiAbs.x && sexiAbs.y >= sexiAbs.z ) {
+      sexiUv = d.xz / sexiAbs.y;
+      sexiCel2nu = d.y > ${0o0}.0 ? ${0o0}.0 : ${0o1}.0;
+    } else if ( sexiAbs.x >= sexiAbs.z ) {
+      sexiUv = d.yz / sexiAbs.x;
+      sexiCel2nu = d.x > ${0o0}.0 ? ${0o2}.0 : ${0o3}.0;
     } else {
-      sexiaUv = d.xy / sexiaAbs.z;
-      sexiaCeq = d.z > ${0o0}.0 ? ${0o4}.0 : ${0o5}.0;
+      sexiUv = d.xy / sexiAbs.z;
+      sexiCel2nu = d.z > ${0o0}.0 ? ${0o4}.0 : ${0o5}.0;
     }
-    vec2 sexiaQox2n2k = sexiaUv * ${0o20}.0;
-    vec2 sexiaId = floor( sexiaQox2n2k ) + vec2( sexiaCeq * ${0o21}.0, sexiaCeq * ${0o37}.0 );
-    vec2 sexiaLoka = fract( sexiaQox2n2k ) - ${0o1 / 0o2};
-    vec2 sexiaOfseto = ( vec2( sexiaSakxo( sexiaId + ${0o21}.0 ),
-      sexiaSakxo( sexiaId + ${0o43}.0 ) ) - ${0o1 / 0o2} ) * ${0o1 / 0o2};
-    float sexiaGpukaz = ${0o1 / 0o20} + sexiaSakxo( sexiaId + ${0o65}.0 ) * ${0o1 / 0o20};
-    float sexiaSukf2qo = step( ${0o17 / 0o20}, sexiaSakxo( sexiaId ) );
-    float sexiaMasko = sexiaQoxa( ( sexiaLoka - sexiaOfseto ) / sexiaGpukaz ) * sexiaSukf2qo;
-    float sexiaHorizonto = smoothstep( ${-0o1 / 0o40}, ${0o3 / 0o40}, d.y );
-    float sexiaAlfo = sexiaMasko * sexiaNokto * sexiaHorizonto;
-    vec3 sexiaKozunu = vec3( ${0o50 / 0o100}, ${0o60 / 0o100}, ${0o1}.0 );
-    float sexiaHunanu = floor( sexiaSakxo( sexiaId + ${0o107}.0 ) * ${0o3}.0 );
-    vec3 sexiaWeh2 = konturaWeh2( sexiaKozunu, sexiaHunanu );
-    weh2 = mix( weh2, sexiaWeh2, sexiaAlfo );
+    vec2 sexiQox2n2k = sexiUv * ${0o20}.0;
+    vec2 sexiK2fe = floor( sexiQox2n2k ) + vec2( sexiCel2nu * ${0o21}.0, sexiCel2nu * ${0o37}.0 );
+    vec2 sexiRaqa = fract( sexiQox2n2k ) - ${0o1 / 0o2};
+    vec2 sexiKozunu = ( vec2( sexiSakxo( sexiK2fe + ${0o21}.0 ),
+      sexiSakxo( sexiK2fe + ${0o43}.0 ) ) - ${0o1 / 0o2} ) * ${0o1 / 0o2};
+    float sexiKa5ik = ${0o1 / 0o20} + sexiSakxo( sexiK2fe + ${0o65}.0 ) * ${0o1 / 0o20};
+    float sexiLaqazi = step( ${0o17 / 0o20}, sexiSakxo( sexiK2fe ) );
+    float sexiW2d2 = sexiQoxa( ( sexiRaqa - sexiKozunu ) / sexiKa5ik ) * sexiLaqazi;
+    float sexiTeru = smoothstep( ${-0o1 / 0o40}, ${0o3 / 0o40}, d.y );
+    float sexiL2haVem2 = sexiW2d2 * sexiHunastaf * sexiTeru;
+    vec3 sexiKozunu = vec3( ${0o50 / 0o100}, ${0o60 / 0o100}, ${0o1}.0 );
+    float sexiHunanu = floor( sexiSakxo( sexiK2fe + ${0o107}.0 ) * ${0o3}.0 );
+    vec3 sexiWeh2 = pukazWeh2( sexiKozunu, sexiHunanu );
+    weh2 = mix( weh2, sexiWeh2, sexiL2haVem2 );
   }
 // ⟨ ſᶘɹ ſɭᴜ j͑ʃᴜꞇ ʌ ŋᷠᴜ ֭ſɭᴜ ⟅ 📃 ⟩
   if ( d.y > ${0o3 / 0o40} ) {
-    vec2 nebUv = d.xz / ( d.y + ${0o7 / 0o20} ) * ${0o3 / 0o2};
-    float nebDist = canaMeniskoNebula( nebUv );
-    float nebHoriz = smoothstep( ${0o3 / 0o40}, ${0o3 / 0o10}, d.y )
+    vec2 f2m2Uv = d.xz / ( d.y + ${0o7 / 0o20} ) * ${0o3 / 0o2};
+    float f2m2H6kuni = canaF2m2( f2m2Uv );
+    float f2m2TeruVem2 = smoothstep( ${0o3 / 0o40}, ${0o3 / 0o10}, d.y )
       * ( ${0o1}.0 - smoothstep( ${0o7 / 0o10}, ${0o1}.0, d.y ) * ${0o1 / 0o2} );
-    float nebEkst = ( ${0o1}.0 - smoothstep( ${-0o1 / 0o40}, ${0o1 / 0o40}, nebDist ) ) * nebHoriz;
-    float nebInt = ( ${0o1}.0 - smoothstep( ${-0o1 / 0o10}, ${-0o1 / 0o20}, nebDist ) ) * nebHoriz;
-    float nebOp = ${0o1 / 0o2} - uHunastaf * ${0o3 / 0o10};
-    vec3 nebWeh2Ekst = konturaSrgb( mix( uMid, uBot, ${0o3 / 0o5} ) );
-    vec3 nebWeh2Int = konturaSrgb( mix( uBot, uSunCol, ${0o1 / 0o4} ) );
-    weh2 = mix( weh2, nebWeh2Ekst, nebEkst * nebOp );
-    weh2 = mix( weh2, nebWeh2Int, nebInt * nebOp );
+    float f2m2P6sca = ( ${0o1}.0 - smoothstep( ${-0o1 / 0o40}, ${0o1 / 0o40}, f2m2H6kuni ) ) * f2m2TeruVem2;
+    float f2m2C2h2 = ( ${0o1}.0 - smoothstep( ${-0o1 / 0o10}, ${-0o1 / 0o20}, f2m2H6kuni ) ) * f2m2TeruVem2;
+    float f2m2W2d2 = ${0o1 / 0o2} - uHunastaf * ${0o3 / 0o10};
+    vec3 f2m2Weh2P6sca = pukazSrgb( mix( uSost2, uPsaz, ${0o3 / 0o5} ) );
+    vec3 f2m2Weh2C2h2 = pukazSrgb( mix( uPsaz, uSunaWeh2, ${0o1 / 0o4} ) );
+    weh2 = mix( weh2, f2m2Weh2P6sca, f2m2P6sca * f2m2W2d2 );
+    weh2 = mix( weh2, f2m2Weh2C2h2, f2m2C2h2 * f2m2W2d2 );
+  }
+// ⟨ ſ͔ɭɹƴ 📃 ⟩
+  float g2zHunastaf = smoothstep( ${0o22 / 0o100}, ${0o56 / 0o100}, uHunastaf ) * uG2z;
+  if ( g2zHunastaf > ${0o1 / 0o1000} ) {
+    float g2zStih2 = uStih2 * ${0o3 / 0o100};
+    vec3 g2zKanto = normalize( vec3( ${0o3 / 0o10}, ${0o6 / 0o10}, ${0o1 / 0o4} ) );
+    vec3 g2zSef1elu = normalize( cross( g2zKanto, vec3( ${0o0}.0, ${0o0}.0, ${0o1}.0 ) ) );
+    vec3 g2zSef1eluRaqa = cross( g2zKanto, g2zSef1elu );
+    float g2zRaqa = atan( dot( d, g2zSef1eluRaqa ), dot( d, g2zSef1elu ) );
+    float g2zL6da = dot( d, g2zKanto );
+    float g2zWere = smoothstep( ${0o1 / 0o100}, ${0o10 / 0o100}, d.y )
+      * ( ${0o1}.0 - smoothstep( ${0o54 / 0o100}, ${0o1}.0, d.y ) ) * g2zHunastaf
+      * ( ${0o1}.0 - smoothstep( ${0o52 / 0o20}, ${0o70 / 0o20}, abs( g2zRaqa ) ) );
+
+    float g2zTeruHaga = g2zRaqa
+      + ${0o1 / 0o10} * sin( g2zL6da * ${0o4}.0 + g2zStih2 * ${0o7 / 0o10} + ${0o3 / 0o10} )
+      + ${0o1 / 0o20} * sin( g2zL6da * ${0o7}.0 - g2zStih2 * ${0o6 / 0o10} + ${0o13 / 0o10} );
+    float g2zTeruPsaz = ${-0o30 / 0o100}
+      + ${0o3 / 0o100} * cos( g2zRaqa * ${0o17 / 0o10} + g2zStih2 * ${0o1 / 0o2} + ${0o3 / 0o10} )
+      + ${0o2 / 0o100} * cos( g2zRaqa * ${0o43 / 0o10} - g2zStih2 * ${0o6 / 0o10} + ${0o11 / 0o10} )
+      + ${0o1 / 0o100} * cos( g2zRaqa * ${0o77 / 0o10} + g2zStih2 * ${0o7 / 0o10} );
+    float g2zTeruL6da = max( ${0o3 / 0o100},
+      ${0o10 / 0o100}
+      + ${0o4 / 0o100} * cos( g2zRaqa * ${0o13 / 0o10} - g2zStih2 * ${0o1 / 0o4} + ${0o5 / 0o10} )
+      + ${0o2 / 0o100} * cos( g2zRaqa * ${0o31 / 0o10} + g2zStih2 * ${0o6 / 0o10} ) );
+    float g2zTeruXaqVem2 = clamp( ${0o1 / 0o2} + ${0o1 / 0o2} * (
+      ${0o5 / 0o10} * cos( g2zTeruHaga * ${0o15}.0 + g2zStih2 * ${0o1 / 0o4} + ${0o3 / 0o10} )
+      + ${0o3 / 0o10} * cos( g2zTeruHaga * ${0o31}.0 - g2zStih2 * ${0o7 / 0o10} + ${0o13 / 0o10} )
+      + ${0o1 / 0o5} * cos( g2zTeruHaga * ${0o53}.0 + g2zStih2 * ${0o13 / 0o20} + ${0o27 / 0o20} ) ),
+      ${0o0}.0, ${0o1}.0 );
+    g2zTeruXaqVem2 = pow( g2zTeruXaqVem2, ${0o4}.0 );
+    float g2zTeruTeru = g2zTeruL6da
+      * ( ${0o5 / 0o10} + ${0o3 / 0o10} * cos( g2zRaqa * ${0o23 / 0o10} + g2zStih2 * ${0o3 / 0o10} )
+        + ${0o1 / 0o10} * cos( g2zRaqa * ${0o57 / 0o10} - g2zStih2 * ${0o5 / 0o10} ) )
+      + g2zTeruL6da * ${0o7 / 0o10} * g2zTeruXaqVem2;
+    float g2zTeruCepu = g2zL6da - g2zTeruPsaz;
+    float g2zTeruKek = clamp( g2zTeruCepu / max( g2zTeruTeru, ${0o1 / 0o1000} ),
+      ${0o0}.0, ${0o1}.0 );
+    vec3 g2zTeruWeh2 = vec3( ${0o16 / 0o100}, ${0o30 / 0o100}, ${0o54 / 0o100} );
+    g2zTeruWeh2 = mix( g2zTeruWeh2,
+      vec3( ${0o22 / 0o100}, ${0o34 / 0o100}, ${0o60 / 0o100} ),
+      canaG2zPukaz( g2zTeruKek - ${0o10 / 0o100} ) );
+    g2zTeruWeh2 = mix( g2zTeruWeh2,
+      vec3( ${0o26 / 0o100}, ${0o40 / 0o100}, ${0o64 / 0o100} ),
+      canaG2zPukaz( g2zTeruKek - ${0o30 / 0o100} ) );
+    g2zTeruWeh2 = mix( g2zTeruWeh2,
+      vec3( ${0o34 / 0o100}, ${0o42 / 0o100}, ${0o56 / 0o100} ),
+      canaG2zPukaz( g2zTeruKek - ${0o50 / 0o100} ) );
+    g2zTeruWeh2 = mix( g2zTeruWeh2,
+      vec3( ${0o40 / 0o100}, ${0o46 / 0o100}, ${0o62 / 0o100} ),
+      canaG2zPukaz( g2zTeruKek - ${0o70 / 0o100} ) );
+    vec3 g2zTeruPukaz = vec3( ${0o22 / 0o100}, ${0o36 / 0o100}, ${0o60 / 0o100} );
+    float g2zTeruDci = g2zTeruL6da * ${0o1 / 0o10};
+    weh2 = mix( weh2, pukazWeh2( g2zTeruPukaz, ${0o0}.0 ),
+      canaG2zPukaz( min( g2zTeruCepu + g2zTeruDci, g2zTeruTeru - g2zTeruCepu + g2zTeruDci ) )
+      * canaG2zW2d2( ${0o1 / 0o40} ) * g2zWere );
+    g2zTeruDci = g2zTeruL6da * ${0o1 / 0o20};
+    weh2 = mix( weh2, pukazWeh2( g2zTeruPukaz, ${0o0}.0 ),
+      canaG2zPukaz( min( g2zTeruCepu + g2zTeruDci, g2zTeruTeru - g2zTeruCepu + g2zTeruDci ) )
+      * canaG2zW2d2( ${0o2 / 0o40} ) * g2zWere );
+    weh2 = mix( weh2, pukazWeh2( g2zTeruWeh2, ${0o0}.0 ),
+      canaG2zPukaz( min( g2zTeruCepu, g2zTeruTeru - g2zTeruCepu ) )
+      * canaG2zW2d2( ${0o10 / 0o40} ) * g2zWere );
+
+    float g2zSost2Haga = g2zRaqa
+      + ${0o1 / 0o10} * sin( g2zL6da * ${0o3}.0 - g2zStih2 * ${0o6 / 0o10} + ${0o7 / 0o10} )
+      + ${0o1 / 0o20} * sin( g2zL6da * ${0o6}.0 + g2zStih2 * ${0o11 / 0o20} + ${0o15 / 0o10} );
+    float g2zSost2Psaz = ${0o42 / 0o100}
+      + ${0o3 / 0o100} * cos( g2zRaqa * ${0o13 / 0o10} + g2zStih2 * ${0o6 / 0o10} + ${0o6 / 0o10} )
+      + ${0o2 / 0o100} * cos( g2zRaqa * ${0o33 / 0o10} - g2zStih2 * ${0o11 / 0o10} + ${0o13 / 0o10} )
+      + ${0o1 / 0o100} * cos( g2zRaqa * ${0o67 / 0o10} + g2zStih2 * ${0o7 / 0o10} );
+    float g2zSost2L6da = max( ${0o2 / 0o100},
+      ${0o7 / 0o100}
+      + ${0o2 / 0o100} * cos( g2zRaqa * ${0o23 / 0o10} - g2zStih2 * ${0o1 / 0o2} + ${0o3 / 0o10} )
+      + ${0o1 / 0o100} * cos( g2zRaqa * ${0o51 / 0o10} + g2zStih2 * ${0o7 / 0o10} ) );
+    float g2zSost2XaqVem2 = clamp( ${0o1 / 0o2} + ${0o1 / 0o2} * (
+      ${0o5 / 0o10} * cos( g2zSost2Haga * ${0o17}.0 + g2zStih2 * ${0o5 / 0o10} + ${0o15 / 0o10} )
+      + ${0o3 / 0o10} * cos( g2zSost2Haga * ${0o35}.0 - g2zStih2 * ${0o1 / 0o2} + ${0o3 / 0o10} )
+      + ${0o1 / 0o5} * cos( g2zSost2Haga * ${0o57}.0 + g2zStih2 * ${0o7 / 0o10} + ${0o23 / 0o10} ) ),
+      ${0o0}.0, ${0o1}.0 );
+    g2zSost2XaqVem2 = pow( g2zSost2XaqVem2, ${0o5}.0 );
+    float g2zSost2Teru = g2zSost2L6da
+      * ( ${0o5 / 0o10} + ${0o3 / 0o10} * cos( g2zRaqa * ${0o27 / 0o10} - g2zStih2 * ${0o5 / 0o10} + ${0o5 / 0o10} )
+        + ${0o1 / 0o10} * cos( g2zRaqa * ${0o63 / 0o10} + g2zStih2 * ${0o6 / 0o10} ) )
+      + g2zSost2L6da * ${0o1}.0 * g2zSost2XaqVem2;
+    float g2zSost2Cepu = g2zL6da - g2zSost2Psaz;
+    float g2zSost2Kek = clamp( g2zSost2Cepu / max( g2zSost2Teru, ${0o1 / 0o1000} ),
+      ${0o0}.0, ${0o1}.0 );
+    float g2zSost2N2k = canaG2zN2k( vec2( g2zSost2Haga * ${0o20}.0,
+      g2zSost2Kek * ${0o20}.0 ) );
+    vec3 g2zSost2Weh2 = vec3( ${0o22 / 0o100}, ${0o56 / 0o100}, ${0o46 / 0o100} );
+    g2zSost2Weh2 = mix( g2zSost2Weh2,
+      vec3( ${0o16 / 0o100}, ${0o52 / 0o100}, ${0o42 / 0o100} ),
+      canaG2zS212( g2zSost2Kek, ${0o10 / 0o100}, g2zSost2N2k ) );
+    g2zSost2Weh2 = mix( g2zSost2Weh2,
+      vec3( ${0o24 / 0o100}, ${0o46 / 0o100}, ${0o56 / 0o100} ),
+      canaG2zS212( g2zSost2Kek, ${0o20 / 0o100}, g2zSost2N2k ) );
+    g2zSost2Weh2 = mix( g2zSost2Weh2,
+      vec3( ${0o24 / 0o100}, ${0o46 / 0o100}, ${0o64 / 0o100} ),
+      canaG2zS212( g2zSost2Kek, ${0o30 / 0o100}, g2zSost2N2k ) );
+    g2zSost2Weh2 = mix( g2zSost2Weh2,
+      vec3( ${0o16 / 0o100}, ${0o30 / 0o100}, ${0o54 / 0o100} ),
+      canaG2zS212( g2zSost2Kek, ${0o40 / 0o100}, g2zSost2N2k ) );
+    g2zSost2Weh2 = mix( g2zSost2Weh2,
+      vec3( ${0o32 / 0o100}, ${0o26 / 0o100}, ${0o52 / 0o100} ),
+      canaG2zS212( g2zSost2Kek, ${0o50 / 0o100}, g2zSost2N2k ) );
+    g2zSost2Weh2 = mix( g2zSost2Weh2,
+      vec3( ${0o32 / 0o100}, ${0o12 / 0o100}, ${0o26 / 0o100} ),
+      canaG2zS212( g2zSost2Kek, ${0o60 / 0o100}, g2zSost2N2k ) );
+    g2zSost2Weh2 = mix( g2zSost2Weh2,
+      vec3( ${0o42 / 0o100}, ${0o12 / 0o100}, ${0o16 / 0o100} ),
+      canaG2zS212( g2zSost2Kek, ${0o70 / 0o100}, g2zSost2N2k ) );
+    g2zSost2Weh2 = mix( g2zSost2Weh2,
+      vec3( ${0o36 / 0o100}, ${0o6 / 0o100}, ${0o12 / 0o100} ),
+      canaG2zS212( g2zSost2Kek, ${0o76 / 0o100}, g2zSost2N2k ) );
+    vec3 g2zSost2Pukaz = vec3( ${0o36 / 0o100}, ${0o26 / 0o100}, ${0o52 / 0o100} );
+    float g2zSost2Dci = g2zSost2L6da * ${0o1 / 0o10};
+    weh2 = mix( weh2, pukazWeh2( g2zSost2Pukaz, ${0o0}.0 ),
+      canaG2zPukaz( min( g2zSost2Cepu + g2zSost2Dci,
+        g2zSost2Teru - g2zSost2Cepu + g2zSost2Dci ) )
+      * canaG2zW2d2( ${0o1 / 0o40} ) * g2zWere );
+    g2zSost2Dci = g2zSost2L6da * ${0o1 / 0o20};
+    weh2 = mix( weh2, pukazWeh2( g2zSost2Pukaz, ${0o0}.0 ),
+      canaG2zPukaz( min( g2zSost2Cepu + g2zSost2Dci,
+        g2zSost2Teru - g2zSost2Cepu + g2zSost2Dci ) )
+      * canaG2zW2d2( ${0o2 / 0o40} ) * g2zWere );
+    weh2 = mix( weh2, pukazWeh2( g2zSost2Weh2, ${0o0}.0 ),
+      canaG2zPukaz( min( g2zSost2Cepu, g2zSost2Teru - g2zSost2Cepu ) )
+      * canaG2zW2d2( ${0o20 / 0o40} ) * g2zWere );
+    float g2zSost2Xaq = clamp( ${0o1 / 0o2} + ${0o1 / 0o2} * (
+      ${0o5 / 0o10} * cos( g2zSost2Haga * ${0o33}.0 + g2zStih2 * ${0o3 / 0o10} + ${0o7 / 0o10} )
+      + ${0o3 / 0o10} * cos( g2zSost2Haga * ${0o55}.0 - g2zStih2 * ${0o7 / 0o10} + ${0o13 / 0o10} )
+      + ${0o1 / 0o5} * cos( g2zSost2Haga * ${0o103}.0 + g2zStih2 * ${0o1 / 0o2} + ${0o25 / 0o10} ) ),
+      ${0o0}.0, ${0o1}.0 );
+    g2zSost2Xaq = pow( g2zSost2Xaq, ${0o2}.0 );
+    float g2zSost2TeruXaq = min( g2zSost2Teru - g2zSost2L6da * ${0o1 / 0o20},
+      g2zSost2L6da * ( ${0o1 / 0o20} + ${0o1}.0 * g2zSost2Xaq ) );
+    vec3 g2zSost2XaqWeh2 = vec3( ${0o46 / 0o100}, ${0o62 / 0o100}, ${0o70 / 0o100} );
+    weh2 = mix( weh2, pukazWeh2( g2zSost2XaqWeh2, ${0o0}.0 ),
+      canaG2zPukaz( min( g2zSost2Cepu, g2zSost2TeruXaq - g2zSost2Cepu ) )
+      * canaG2zW2d2( ${0o7 / 0o40} ) * g2zWere );
+
+    float g2zT2xadiHaga = g2zRaqa
+      + ${0o1 / 0o10} * sin( g2zL6da * ${0o5}.0 + g2zStih2 * ${0o6 / 0o10} + ${0o15 / 0o10} )
+      + ${0o1 / 0o40} * sin( g2zL6da * ${0o11}.0 - g2zStih2 * ${0o7 / 0o10} );
+    float g2zT2xadiPsaz = ${0o24 / 0o100}
+      + ${0o4 / 0o100} * cos( g2zRaqa * ${0o15 / 0o10} - g2zStih2 * ${0o1 / 0o2} + ${0o13 / 0o10} )
+      + ${0o2 / 0o100} * cos( g2zRaqa * ${0o37 / 0o10} + g2zStih2 * ${0o7 / 0o10} + ${0o5 / 0o10} )
+      + ${0o1 / 0o100} * cos( g2zRaqa * ${0o71 / 0o10} - g2zStih2 * ${0o5 / 0o10} );
+    float g2zT2xadiL6da = max( ${0o3 / 0o100},
+      ${0o13 / 0o100}
+      + ${0o4 / 0o100} * cos( g2zRaqa * ${0o21 / 0o10} + g2zStih2 * ${0o3 / 0o10} + ${0o5 / 0o10} )
+      + ${0o2 / 0o100} * cos( g2zRaqa * ${0o45 / 0o10} - g2zStih2 * ${0o6 / 0o10} ) );
+    float g2zT2xadiXaqVem2 = clamp( ${0o1 / 0o2} + ${0o1 / 0o2} * (
+      ${0o5 / 0o10} * cos( g2zT2xadiHaga * ${0o21}.0 - g2zStih2 * ${0o6 / 0o10} + ${0o11 / 0o10} )
+      + ${0o3 / 0o10} * cos( g2zT2xadiHaga * ${0o37}.0 + g2zStih2 * ${0o13 / 0o20} + ${0o5 / 0o10} )
+      + ${0o1 / 0o5} * cos( g2zT2xadiHaga * ${0o61}.0 - g2zStih2 * ${0o1 / 0o2} + ${0o31 / 0o20} ) ),
+      ${0o0}.0, ${0o1}.0 );
+    g2zT2xadiXaqVem2 = pow( g2zT2xadiXaqVem2, ${0o6}.0 );
+    float g2zT2xadiTeru = g2zT2xadiL6da
+      * ( ${0o5 / 0o10} + ${0o3 / 0o10} * cos( g2zRaqa * ${0o25 / 0o10} + g2zStih2 * ${0o1 / 0o2} + ${0o11 / 0o10} )
+        + ${0o1 / 0o10} * cos( g2zRaqa * ${0o55 / 0o10} - g2zStih2 * ${0o5 / 0o10} ) )
+      + g2zT2xadiL6da * ${0o1}.0 * g2zT2xadiXaqVem2;
+    float g2zT2xadiCepu = g2zL6da - g2zT2xadiPsaz;
+    float g2zT2xadiKek = clamp( g2zT2xadiCepu / max( g2zT2xadiTeru, ${0o1 / 0o1000} ),
+      ${0o0}.0, ${0o1}.0 );
+    vec3 g2zT2xadiWeh2 = vec3( ${0o24 / 0o100}, ${0o46 / 0o100}, ${0o56 / 0o100} );
+    g2zT2xadiWeh2 = mix( g2zT2xadiWeh2,
+      vec3( ${0o24 / 0o100}, ${0o46 / 0o100}, ${0o64 / 0o100} ),
+      canaG2zPukaz( g2zT2xadiKek - ${0o10 / 0o100} ) );
+    g2zT2xadiWeh2 = mix( g2zT2xadiWeh2,
+      vec3( ${0o16 / 0o100}, ${0o30 / 0o100}, ${0o54 / 0o100} ),
+      canaG2zPukaz( g2zT2xadiKek - ${0o30 / 0o100} ) );
+    g2zT2xadiWeh2 = mix( g2zT2xadiWeh2,
+      vec3( ${0o32 / 0o100}, ${0o26 / 0o100}, ${0o52 / 0o100} ),
+      canaG2zPukaz( g2zT2xadiKek - ${0o50 / 0o100} ) );
+    g2zT2xadiWeh2 = mix( g2zT2xadiWeh2,
+      vec3( ${0o36 / 0o100}, ${0o6 / 0o100}, ${0o12 / 0o100} ),
+      canaG2zPukaz( g2zT2xadiKek - ${0o70 / 0o100} ) );
+    vec3 g2zT2xadiPukaz = vec3( ${0o34 / 0o100}, ${0o26 / 0o100}, ${0o56 / 0o100} );
+    float g2zT2xadiDci = g2zT2xadiL6da * ${0o1 / 0o10};
+    weh2 = mix( weh2, pukazWeh2( g2zT2xadiPukaz, ${0o0}.0 ),
+      canaG2zPukaz( min( g2zT2xadiCepu + g2zT2xadiDci, g2zT2xadiTeru - g2zT2xadiCepu + g2zT2xadiDci ) )
+      * canaG2zW2d2( ${0o1 / 0o40} ) * g2zWere );
+    g2zT2xadiDci = g2zT2xadiL6da * ${0o1 / 0o20};
+    weh2 = mix( weh2, pukazWeh2( g2zT2xadiPukaz, ${0o0}.0 ),
+      canaG2zPukaz( min( g2zT2xadiCepu + g2zT2xadiDci, g2zT2xadiTeru - g2zT2xadiCepu + g2zT2xadiDci ) )
+      * canaG2zW2d2( ${0o2 / 0o40} ) * g2zWere );
+    weh2 = mix( weh2, pukazWeh2( g2zT2xadiWeh2, ${0o0}.0 ),
+      canaG2zPukaz( min( g2zT2xadiCepu, g2zT2xadiTeru - g2zT2xadiCepu ) )
+      * canaG2zW2d2( ${0o10 / 0o40} ) * g2zWere );
+    float g2zT2xadiXaq = clamp( ${0o1 / 0o2} + ${0o1 / 0o2} * (
+      ${0o5 / 0o10} * cos( g2zT2xadiHaga * ${0o31}.0 - g2zStih2 * ${0o3 / 0o10} + ${0o13 / 0o10} )
+      + ${0o3 / 0o10} * cos( g2zT2xadiHaga * ${0o53}.0 + g2zStih2 * ${0o1 / 0o2} + ${0o3 / 0o10} )
+      + ${0o1 / 0o5} * cos( g2zT2xadiHaga * ${0o101}.0 - g2zStih2 * ${0o7 / 0o10} + ${0o21 / 0o10} ) ),
+      ${0o0}.0, ${0o1}.0 );
+    g2zT2xadiXaq = pow( g2zT2xadiXaq, ${0o2}.0 );
+    float g2zT2xadiTeruXaq = min( g2zT2xadiTeru - g2zT2xadiL6da * ${0o1 / 0o20},
+      g2zT2xadiL6da * ( ${0o1 / 0o20} + ${0o12 / 0o10} * g2zT2xadiXaq ) );
+    vec3 g2zT2xadiXaqWeh2 = vec3( ${0o34 / 0o100}, ${0o44 / 0o100}, ${0o64 / 0o100} );
+    weh2 = mix( weh2, pukazWeh2( g2zT2xadiXaqWeh2, ${0o0}.0 ),
+      canaG2zPukaz( min( g2zT2xadiCepu, g2zT2xadiTeruXaq - g2zT2xadiCepu ) )
+      * canaG2zW2d2( ${0o7 / 0o40} ) * g2zWere );
+
+    float g2zSaxeHaga = g2zRaqa
+      + ${0o22 / 0o100} * sin( g2zL6da * ${0o3}.0 - g2zStih2 * ${0o1 / 0o2} + ${0o5 / 0o10} )
+      + ${0o1 / 0o10} * sin( g2zL6da * ${0o7}.0 + g2zStih2 * ${0o11 / 0o20} + ${0o17 / 0o10} )
+      + ${0o1 / 0o40} * sin( g2zL6da * ${0o13}.0 - g2zStih2 * ${0o7 / 0o10} )
+      + ${0o1 / 0o20} * sin( g2zRaqa * ${0o21 / 0o10} + g2zL6da * ${0o5}.0 - g2zStih2 * ${0o1 / 0o2} );
+    float g2zSaxePsaz = ${0o3 / 0o100}
+      + ${0o6 / 0o100} * cos( g2zRaqa * ${0o17 / 0o10} - g2zStih2 * ${0o1 / 0o2} + ${0o3 / 0o10} )
+      + ${0o3 / 0o100} * cos( g2zRaqa * ${0o41 / 0o10} + g2zStih2 * ${0o6 / 0o10} + ${0o7 / 0o10} )
+      + ${0o1 / 0o100} * cos( g2zRaqa * ${0o73 / 0o10} - g2zStih2 * ${0o7 / 0o10} );
+    float g2zSaxeL6da = max( ${0o4 / 0o100},
+      ${0o16 / 0o100}
+      + ${0o5 / 0o100} * cos( g2zRaqa * ${0o15 / 0o10} + g2zStih2 * ${0o3 / 0o10} + ${0o13 / 0o10} )
+      + ${0o3 / 0o100} * cos( g2zRaqa * ${0o35 / 0o10} - g2zStih2 * ${0o5 / 0o10} + ${0o5 / 0o10} )
+      + ${0o1 / 0o100} * cos( g2zRaqa * ${0o71 / 0o10} + g2zStih2 * ${0o7 / 0o10} ) );
+    float g2zSaxeXaqVem2 = clamp( ${0o1 / 0o2} + ${0o1 / 0o2} * (
+      ${0o5 / 0o10} * cos( g2zSaxeHaga * ${0o17}.0 + g2zStih2 * ${0o5 / 0o10} + ${0o1 / 0o2} )
+      + ${0o3 / 0o10} * cos( g2zSaxeHaga * ${0o33}.0 - g2zStih2 * ${0o13 / 0o20} + ${0o13 / 0o10} )
+      + ${0o1 / 0o5} * cos( g2zSaxeHaga * ${0o57}.0 + g2zStih2 * ${0o3 / 0o10} + ${0o27 / 0o20} ) ),
+      ${0o0}.0, ${0o1}.0 );
+    g2zSaxeXaqVem2 = pow( g2zSaxeXaqVem2, ${0o4}.0 );
+    float g2zSaxeHate = ${0o3 / 0o10} + ${0o7 / 0o10} * ( ${0o1 / 0o2}
+      + ${0o1 / 0o2} * cos( g2zRaqa * ${0o13 / 0o10} + g2zStih2 * ${0o3 / 0o10} + ${0o5 / 0o10} ) );
+    float g2zSaxeTohtanu = clamp( ${0o1 / 0o2} + ${0o1 / 0o2} * (
+      ${0o5 / 0o10} * cos( g2zSaxeHaga * ${0o41}.0 - g2zStih2 * ${0o3 / 0o10} + ${0o11 / 0o10} )
+      + ${0o3 / 0o10} * cos( g2zSaxeHaga * ${0o73}.0 + g2zStih2 * ${0o7 / 0o10} + ${0o5 / 0o20} )
+      + ${0o1 / 0o5} * cos( g2zSaxeHaga * ${0o131}.0 - g2zStih2 * ${0o1 / 0o2} + ${0o17 / 0o10} ) ),
+      ${0o0}.0, ${0o1}.0 );
+    g2zSaxeTohtanu = pow( g2zSaxeTohtanu, ${0o10}.0 );
+    float g2zSaxeTeru = g2zSaxeL6da
+      * ( ${0o5 / 0o10} + ${0o3 / 0o10} * cos( g2zRaqa * ${0o23 / 0o10} - g2zStih2 * ${0o5 / 0o10} + ${0o3 / 0o10} )
+        + ${0o1 / 0o10} * cos( g2zRaqa * ${0o57 / 0o10} + g2zStih2 * ${0o6 / 0o10} + ${0o5 / 0o10} ) )
+      + g2zSaxeL6da * ( ${0o2 / 0o10} + ${0o6 / 0o10} * g2zSaxeHate ) * g2zSaxeXaqVem2
+      + g2zSaxeL6da * ${0o5 / 0o10} * g2zSaxeHate * g2zSaxeTohtanu;
+    float g2zSaxeCepu = g2zL6da - g2zSaxePsaz;
+    float g2zSaxeKek = clamp( g2zSaxeCepu / max( g2zSaxeTeru, ${0o1 / 0o1000} ),
+      ${0o0}.0, ${0o1}.0 );
+    float g2zSaxeN2k = canaG2zN2k( vec2( g2zSaxeHaga * ${0o20}.0,
+      g2zSaxeKek * ${0o20}.0 ) );
+    vec3 g2zSaxeWeh2P6sca = vec3( ${0o22 / 0o100}, ${0o56 / 0o100}, ${0o46 / 0o100} );
+    g2zSaxeWeh2P6sca = mix( g2zSaxeWeh2P6sca,
+      vec3( ${0o16 / 0o100}, ${0o52 / 0o100}, ${0o42 / 0o100} ),
+      canaG2zS212( g2zSaxeKek, ${0o10 / 0o100}, g2zSaxeN2k ) );
+    g2zSaxeWeh2P6sca = mix( g2zSaxeWeh2P6sca,
+      vec3( ${0o24 / 0o100}, ${0o46 / 0o100}, ${0o56 / 0o100} ),
+      canaG2zS212( g2zSaxeKek, ${0o24 / 0o100}, g2zSaxeN2k ) );
+    g2zSaxeWeh2P6sca = mix( g2zSaxeWeh2P6sca,
+      vec3( ${0o24 / 0o100}, ${0o46 / 0o100}, ${0o64 / 0o100} ),
+      canaG2zS212( g2zSaxeKek, ${0o40 / 0o100}, g2zSaxeN2k ) );
+    g2zSaxeWeh2P6sca = mix( g2zSaxeWeh2P6sca,
+      vec3( ${0o16 / 0o100}, ${0o30 / 0o100}, ${0o54 / 0o100} ),
+      canaG2zS212( g2zSaxeKek, ${0o52 / 0o100}, g2zSaxeN2k ) );
+    g2zSaxeWeh2P6sca = mix( g2zSaxeWeh2P6sca,
+      vec3( ${0o32 / 0o100}, ${0o26 / 0o100}, ${0o52 / 0o100} ),
+      canaG2zS212( g2zSaxeKek, ${0o64 / 0o100}, g2zSaxeN2k ) );
+    g2zSaxeWeh2P6sca = mix( g2zSaxeWeh2P6sca,
+      vec3( ${0o32 / 0o100}, ${0o12 / 0o100}, ${0o26 / 0o100} ),
+      canaG2zS212( g2zSaxeKek, ${0o70 / 0o100}, g2zSaxeN2k ) );
+    g2zSaxeWeh2P6sca = mix( g2zSaxeWeh2P6sca,
+      vec3( ${0o42 / 0o100}, ${0o12 / 0o100}, ${0o16 / 0o100} ),
+      canaG2zS212( g2zSaxeKek, ${0o74 / 0o100}, g2zSaxeN2k ) );
+    g2zSaxeWeh2P6sca = mix( g2zSaxeWeh2P6sca,
+      vec3( ${0o36 / 0o100}, ${0o6 / 0o100}, ${0o12 / 0o100} ),
+      canaG2zS212( g2zSaxeKek, ${0o76 / 0o100}, g2zSaxeN2k ) );
+    float g2zSaxeKozunu = g2zSaxeCepu / g2zSaxeL6da;
+    g2zSaxeWeh2P6sca = mix( g2zSaxeWeh2P6sca,
+      vec3( ${0o26 / 0o100}, ${0o62 / 0o100}, ${0o52 / 0o100} ),
+      canaG2zPukaz( ${0o3 / 0o20} - g2zSaxeKozunu ) );
+    g2zSaxeWeh2P6sca = mix( g2zSaxeWeh2P6sca,
+      vec3( ${0o30 / 0o100}, ${0o66 / 0o100}, ${0o56 / 0o100} ),
+      canaG2zPukaz( ${0o1 / 0o10} - g2zSaxeKozunu ) );
+    vec3 g2zSaxePukaz = vec3( ${0o16 / 0o100}, ${0o52 / 0o100}, ${0o42 / 0o100} );
+    float g2zSaxeDci = g2zSaxeL6da * ${0o1 / 0o10};
+    weh2 = mix( weh2, pukazWeh2( g2zSaxePukaz, ${0o0}.0 ),
+      canaG2zPukaz( min( g2zSaxeCepu + g2zSaxeDci, g2zSaxeTeru - g2zSaxeCepu + g2zSaxeDci ) )
+      * canaG2zW2d2( ${0o1 / 0o40} ) * g2zWere );
+    g2zSaxeDci = g2zSaxeL6da * ${0o1 / 0o20};
+    weh2 = mix( weh2, pukazWeh2( g2zSaxePukaz, ${0o0}.0 ),
+      canaG2zPukaz( min( g2zSaxeCepu + g2zSaxeDci, g2zSaxeTeru - g2zSaxeCepu + g2zSaxeDci ) )
+      * canaG2zW2d2( ${0o2 / 0o40} ) * g2zWere );
+    g2zSaxeDci = g2zSaxeL6da * ${0o1 / 0o40};
+    weh2 = mix( weh2, pukazWeh2( g2zSaxePukaz, ${0o0}.0 ),
+      canaG2zPukaz( min( g2zSaxeCepu + g2zSaxeDci, g2zSaxeTeru - g2zSaxeCepu + g2zSaxeDci ) )
+      * canaG2zW2d2( ${0o4 / 0o40} ) * g2zWere );
+    weh2 = mix( weh2, pukazWeh2( g2zSaxeWeh2P6sca, ${0o0}.0 ),
+      canaG2zPukaz( min( g2zSaxeCepu, g2zSaxeTeru - g2zSaxeCepu ) )
+      * canaG2zW2d2( ${0o22 / 0o40} ) * g2zWere );
+
+    float g2zSaxeS2ks7 = clamp( ${0o1 / 0o2} + ${0o1 / 0o2} * (
+      ${0o5 / 0o10} * cos( g2zSaxeHaga * ${0o45}.0 - g2zStih2 * ${0o7 / 0o10} + ${0o13 / 0o20} )
+      + ${0o3 / 0o10} * cos( g2zSaxeHaga * ${0o75}.0 + g2zStih2 * ${0o1 / 0o2} + ${0o25 / 0o10} )
+      + ${0o1 / 0o5} * cos( g2zSaxeHaga * ${0o137}.0 - g2zStih2 * ${0o13 / 0o20} + ${0o7 / 0o10} ) ),
+      ${0o0}.0, ${0o1}.0 );
+    float g2zSaxeXaqQoxa = pow( g2zSaxeS2ks7, ${0o3}.0 );
+    float g2zSaxeLowakQoxa = pow( g2zSaxeS2ks7, ${0o10}.0 );
+    float g2zSaxeS212 = ${0o5 / 0o10} + ${0o5 / 0o10} * ( ${0o1 / 0o2}
+      + ${0o1 / 0o2} * cos( g2zRaqa * ${0o15 / 0o10} + g2zStih2 * ${0o3 / 0o10} + ${0o3 / 0o20} ) );
+    float g2zSaxeKozunuC2h2 = g2zSaxeL6da * ( ${0o1 / 0o40}
+      + ${0o1 / 0o10} * ${0o1 / 0o2} * ( ${0o1}.0 - g2zSaxeS212 ) );
+    float g2zSaxeTeruC2h2 = min( g2zSaxeTeru - g2zSaxeL6da * ${0o1 / 0o40},
+      g2zSaxeL6da * ( ${0o1 / 0o10}
+        + ${0o13 / 0o10} * g2zSaxeXaqQoxa * g2zSaxeS212 ) );
+    float g2zSaxeCepuC2h2 = g2zSaxeCepu - g2zSaxeKozunuC2h2;
+    float g2zSaxeKekC2h2 = clamp( g2zSaxeCepuC2h2
+      / max( g2zSaxeTeruC2h2 - g2zSaxeKozunuC2h2, ${0o1 / 0o1000} ), ${0o0}.0, ${0o1}.0 );
+    float g2zSaxeN2kC2h2 = canaG2zN2k( vec2( g2zSaxeHaga * ${0o24}.0,
+      g2zSaxeKekC2h2 * ${0o24}.0 ) );
+    vec3 g2zSaxeWeh2C2h2 = vec3( ${0o44 / 0o100}, ${0o70 / 0o100}, ${0o60 / 0o100} );
+    g2zSaxeWeh2C2h2 = mix( g2zSaxeWeh2C2h2,
+      vec3( ${0o34 / 0o100}, ${0o66 / 0o100}, ${0o54 / 0o100} ),
+      canaG2zS212( g2zSaxeKekC2h2, ${0o10 / 0o100}, g2zSaxeN2kC2h2 ) );
+    g2zSaxeWeh2C2h2 = mix( g2zSaxeWeh2C2h2,
+      vec3( ${0o26 / 0o100}, ${0o62 / 0o100}, ${0o52 / 0o100} ),
+      canaG2zS212( g2zSaxeKekC2h2, ${0o20 / 0o100}, g2zSaxeN2kC2h2 ) );
+    g2zSaxeWeh2C2h2 = mix( g2zSaxeWeh2C2h2,
+      vec3( ${0o22 / 0o100}, ${0o56 / 0o100}, ${0o46 / 0o100} ),
+      canaG2zS212( g2zSaxeKekC2h2, ${0o30 / 0o100}, g2zSaxeN2kC2h2 ) );
+    g2zSaxeWeh2C2h2 = mix( g2zSaxeWeh2C2h2,
+      vec3( ${0o24 / 0o100}, ${0o46 / 0o100}, ${0o56 / 0o100} ),
+      canaG2zS212( g2zSaxeKekC2h2, ${0o40 / 0o100}, g2zSaxeN2kC2h2 ) );
+    g2zSaxeWeh2C2h2 = mix( g2zSaxeWeh2C2h2,
+      vec3( ${0o24 / 0o100}, ${0o46 / 0o100}, ${0o64 / 0o100} ),
+      canaG2zS212( g2zSaxeKekC2h2, ${0o50 / 0o100}, g2zSaxeN2kC2h2 ) );
+    g2zSaxeWeh2C2h2 = mix( g2zSaxeWeh2C2h2,
+      vec3( ${0o24 / 0o100}, ${0o50 / 0o100}, ${0o64 / 0o100} ),
+      canaG2zS212( g2zSaxeKekC2h2, ${0o54 / 0o100}, g2zSaxeN2kC2h2 ) );
+    g2zSaxeWeh2C2h2 = mix( g2zSaxeWeh2C2h2,
+      vec3( ${0o16 / 0o100}, ${0o30 / 0o100}, ${0o54 / 0o100} ),
+      canaG2zS212( g2zSaxeKekC2h2, ${0o60 / 0o100}, g2zSaxeN2kC2h2 ) );
+    g2zSaxeWeh2C2h2 = mix( g2zSaxeWeh2C2h2,
+      vec3( ${0o32 / 0o100}, ${0o26 / 0o100}, ${0o52 / 0o100} ),
+      canaG2zS212( g2zSaxeKekC2h2, ${0o70 / 0o100}, g2zSaxeN2kC2h2 ) );
+    g2zSaxeWeh2C2h2 = mix( g2zSaxeWeh2C2h2,
+      vec3( ${0o26 / 0o100}, ${0o62 / 0o100}, ${0o52 / 0o100} ),
+      canaG2zPukaz( g2zSaxeL6da * ${0o1 / 0o10} - g2zSaxeCepuC2h2 ) );
+    g2zSaxeWeh2C2h2 = mix( g2zSaxeWeh2C2h2,
+      vec3( ${0o30 / 0o100}, ${0o66 / 0o100}, ${0o56 / 0o100} ),
+      canaG2zPukaz( g2zSaxeL6da * ${0o1 / 0o20} - g2zSaxeCepuC2h2 ) );
+    float g2zSaxeDciC2h2 = g2zSaxeL6da * ${0o1 / 0o20};
+    weh2 = mix( weh2, pukazWeh2( g2zSaxePukaz, ${0o0}.0 ),
+      canaG2zPukaz( min( g2zSaxeCepuC2h2 + g2zSaxeDciC2h2,
+        g2zSaxeTeruC2h2 - g2zSaxeCepuC2h2 + g2zSaxeDciC2h2 ) )
+      * canaG2zW2d2( ${0o1 / 0o40} ) * g2zWere );
+    g2zSaxeDciC2h2 = g2zSaxeL6da * ${0o1 / 0o40};
+    weh2 = mix( weh2, pukazWeh2( g2zSaxePukaz, ${0o0}.0 ),
+      canaG2zPukaz( min( g2zSaxeCepuC2h2 + g2zSaxeDciC2h2,
+        g2zSaxeTeruC2h2 - g2zSaxeCepuC2h2 + g2zSaxeDciC2h2 ) )
+      * canaG2zW2d2( ${0o2 / 0o40} ) * g2zWere );
+    weh2 = mix( weh2, pukazWeh2( g2zSaxeWeh2C2h2, ${0o0}.0 ),
+      canaG2zPukaz( min( g2zSaxeCepuC2h2, g2zSaxeTeruC2h2 - g2zSaxeCepuC2h2 ) )
+      * canaG2zW2d2( ${0o34 / 0o40} ) * g2zWere );
+    float g2zSaxeTeruLowak = min( g2zSaxeTeruC2h2 - g2zSaxeL6da * ${0o1 / 0o40},
+      g2zSaxeL6da * ( ${0o1 / 0o10} + ${0o12 / 0o10} * g2zSaxeLowakQoxa ) );
+    vec3 g2zSaxeLowakWeh2 = vec3( ${0o50 / 0o100}, ${0o70 / 0o100}, ${0o62 / 0o100} );
+    weh2 = mix( weh2, pukazWeh2( g2zSaxeLowakWeh2, ${0o0}.0 ),
+      canaG2zPukaz( min( g2zSaxeCepuC2h2, g2zSaxeTeruLowak - g2zSaxeCepuC2h2 ) )
+      * canaG2zW2d2( ${0o24 / 0o40} ) * g2zWere );
+    float g2zS2m2 = smoothstep( ${0o3 / 0o40}, ${0o7 / 0o10}, d.y );
+    g2zS2m2 = floor( ( ${0o1}.0 - g2zS2m2 ) * ${0o6}.0 + ${0o1 / 0o2} ) / ${0o6}.0;
+    weh2 = mix( weh2, g2zCanaWeh2, canaG2zW2d2( ${0o1 / 0o40}
+      + g2zS2m2 * ${0o10 / 0o40} ) * g2zHunastaf );
   }
   gl_FragColor = vec4( clamp( weh2, vec3( ${0o0}.0 ), vec3( ${0o1}.0 ) ), ${0o1}.0 );
 }`;
@@ -406,7 +795,7 @@ void main() {
 export function kf2CanaPukek(
   unihaqoxa: CanaUnihaqoxa ): THREE.RawShaderMaterial {
   return new THREE.RawShaderMaterial({ side: THREE.BackSide, depthTest: false, depthWrite: false, fog: false,
-    uniforms: unihaqoxa, vertexShader: CANAVERTEKS0, fragmentShader: CANAFRAGMENTO });
+    uniforms: unihaqoxa, vertexShader: CANAXAQADI0, fragmentShader: CANAKEK0 });
 }
 
 export const QATSIIKEVEM2 = 0o1;
@@ -417,8 +806,8 @@ export interface QatsiikeKu1o {
   teru: THREE.ColorRepresentation;
   sost2: THREE.ColorRepresentation;
   psaz: THREE.ColorRepresentation;
-  sotsiiWeh2: THREE.ColorRepresentation;
-  sotsiiC2w2q: THREE.Vector3;
+  sunaWeh2: THREE.ColorRepresentation;
+  sunaC2w2q: THREE.Vector3;
   hunastaf: number;
   vem2: number;
 }
@@ -432,8 +821,8 @@ export interface Qatsiike {
 
 const TAJ2QATSIIKE: QatsiikeKu1o = {
   teru: 0x78a8c0, sost2: 0xb8d0d8, psaz: 0xe0e8e8,
-  sotsiiWeh2: 0xf8f0d8,
-  sotsiiC2w2q: new THREE.Vector3( 0o4/0o10, 0o63/0o100, 0o23/0o100 ),
+  sunaWeh2: 0xf8f0d8,
+  sunaC2w2q: new THREE.Vector3( 0o4/0o10, 0o63/0o100, 0o23/0o100 ),
   hunastaf: 0o0,
   vem2: QATSIIKEVEM2,
 };
@@ -455,56 +844,56 @@ export function kf2QatsiikeCana( _qena: THREE.Scene, _k2fcakuk: THREE.WebGLRende
 }
 
 export interface K2fcakukC2c2k {
-  antialias?: boolean;
+  pukazPiksla?: boolean;
   hahunanu?: boolean;
-  ombraHunaq?: THREE.ShadowMapType;
-  eksxekuxa?: number;
-  pikslaRacio?: number;
+  hunanuHunaq?: THREE.ShadowMapType;
+  sunaPuf2Vem2?: number;
+  pikslaVem2?: number;
 }
 
 export function kf2K2fcakukC2c2k( k2fcakuk: THREE.WebGLRenderer, ku1o: K2fcakukC2c2k = {} ): void {
 
   ku1oSotlakak();
-  if ( !THREE.ShaderChunk.uv_pars_vertex.includes( "vKonturaUv" ) ) {
+  if ( !THREE.ShaderChunk.uv_pars_vertex.includes( "vPukazUv" ) ) {
 
     THREE.ShaderChunk.uv_pars_vertex += `
-      varying vec2 vKonturaUv;
-      varying vec3 vKonturaPoz;
+      varying vec2 vPukazUv;
+      varying vec3 vPukazPoz;
       #ifndef USE_UV1
         attribute vec2 uv1;
       #endif
-      attribute float aKonturaK6liq;
-      attribute vec4 aKonturaEkstra;
-      varying vec3 vKonturaBary;
-      varying vec3 vKonturaFlanko;
+      attribute float aPukazK6liq;
+      attribute vec4 aPukazPuf2;
+      varying vec3 vPukazBary;
+      varying vec3 vPukazFlanko;
     `;
     THREE.ShaderChunk.uv_vertex += `
-      vKonturaUv = uv;
+      vPukazUv = uv;
 // ⟨ ꞙɭэ j͑ʃᴜꞇ ʌ ſɭɹ ſןᴜ ⟅ 📃 ⟩
-      if ( aKonturaK6liq < -0.5 ) {
-        vKonturaUv = uv1;
-      } else if ( aKonturaK6liq > 0.0 ) {
-        vKonturaUv.y = ( uv.y - aKonturaK6liq ) / max( 1.0 - aKonturaK6liq, 0.000030517578125 );
+      if ( aPukazK6liq < -0.5 ) {
+        vPukazUv = uv1;
+      } else if ( aPukazK6liq > 0.0 ) {
+        vPukazUv.y = ( uv.y - aPukazK6liq ) / max( 1.0 - aPukazK6liq, 0.000030517578125 );
       }
       #ifdef USE_INSTANCING
-        vKonturaPoz = ( modelViewMatrix * instanceMatrix * vec4( position, 1.0 ) ).xyz;
+        vPukazPoz = ( modelViewMatrix * instanceMatrix * vec4( position, 1.0 ) ).xyz;
       #else
-        vKonturaPoz = ( modelViewMatrix * vec4( position, 1.0 ) ).xyz;
+        vPukazPoz = ( modelViewMatrix * vec4( position, 1.0 ) ).xyz;
       #endif
-      vKonturaBary = aKonturaEkstra.w > 0.5 ? vec3( 0.0 ) : aKonturaEkstra.xyz;
+      vPukazBary = aPukazPuf2.w > 0.5 ? vec3( 0.0 ) : aPukazPuf2.xyz;
       #ifdef USE_INSTANCING
-        vKonturaFlanko = aKonturaEkstra.w > 0.5 ? normalize( mat3( modelViewMatrix ) * mat3( instanceMatrix ) * aKonturaEkstra.xyz ) : vec3( 0.0 );
+        vPukazFlanko = aPukazPuf2.w > 0.5 ? normalize( mat3( modelViewMatrix ) * mat3( instanceMatrix ) * aPukazPuf2.xyz ) : vec3( 0.0 );
       #else
-        vKonturaFlanko = aKonturaEkstra.w > 0.5 ? normalize( mat3( modelViewMatrix ) * aKonturaEkstra.xyz ) : vec3( 0.0 );
+        vPukazFlanko = aPukazPuf2.w > 0.5 ? normalize( mat3( modelViewMatrix ) * aPukazPuf2.xyz ) : vec3( 0.0 );
       #endif
     `;
-    THREE.ShaderChunk.uv_pars_fragment += "\nvarying vec2 vKonturaUv;\nvarying vec3 vKonturaPoz;\nvarying vec3 vKonturaBary;\nvarying vec3 vKonturaFlanko;\n";
+    THREE.ShaderChunk.uv_pars_fragment += "\nvarying vec2 vPukazUv;\nvarying vec3 vPukazPoz;\nvarying vec3 vPukazBary;\nvarying vec3 vPukazFlanko;\n";
   }
-  if ( !THREE.ShaderChunk.color_pars_fragment.includes( "konturaKampo" ) ) {
+  if ( !THREE.ShaderChunk.color_pars_fragment.includes( "pukazWere" ) ) {
 
-    THREE.ShaderChunk.color_pars_fragment = KONTURAGLSL + THREE.ShaderChunk.color_pars_fragment;
+    THREE.ShaderChunk.color_pars_fragment = PUKAZGLSL + THREE.ShaderChunk.color_pars_fragment;
   }
-  if ( !THREE.ShaderChunk.colorspace_fragment.includes( "konturaKampo" ) ) {
+  if ( !THREE.ShaderChunk.colorspace_fragment.includes( "pukazWere" ) ) {
     const pukazPukekKobe = "!( ( defined( STANDARD ) || defined( PHONG ) || defined( LAMBERT ) || defined( TOON ) || defined( BASIC ) || defined( MATCAP ) ) && !defined( USE_SHEEN ) && !defined( USE_CLEARCOAT ) && !defined( USE_TRANSMISSION ) )";
     for ( const ksaka of [
       "lights_physical_fragment", "lights_phong_fragment",
@@ -518,30 +907,30 @@ export function kf2K2fcakukC2c2k( k2fcakuk: THREE.WebGLRenderer, ku1o: K2fcakukC
 
     THREE.ShaderChunk.colorspace_fragment += `
       #if ( defined( STANDARD ) || defined( PHONG ) || defined( LAMBERT ) || defined( TOON ) || defined( BASIC ) || defined( MATCAP ) ) && !defined( USE_SHEEN ) && !defined( USE_CLEARCOAT ) && !defined( USE_TRANSMISSION )
-        vec3 konturaSupo = normalize( viewMatrix[ 1 ].xyz );
+        vec3 pukazTeruKox2q = normalize( viewMatrix[ 1 ].xyz );
         #if defined( BASIC ) || defined( MATCAP )
-          vec3 konturaNormalo = normalize( cross( dFdx( vKonturaPoz ), dFdy( vKonturaPoz ) ) )
+          vec3 pukazC2w2q = normalize( cross( dFdx( vPukazPoz ), dFdy( vPukazPoz ) ) )
             * ( float( gl_FrontFacing ) * ${0o2}.0 - ${0o1}.0 );
-          vec3 konturaLumo = normalize( vec3( ${0o1 / 0o2}, ${0o3 / 0o4}, ${0o1 / 0o4} ) );
-          gl_FragColor.rgb = konturaWeh2( diffuseColor.rgb,
-            konturaKampo( konturaNormalo, vKonturaUv, vKonturaPoz, konturaSupo,
-              konturaLumo, vKonturaBary, vKonturaFlanko ) );
+          vec3 pukaz1ijeC2w2q = normalize( vec3( ${0o1 / 0o2}, ${0o3 / 0o4}, ${0o1 / 0o4} ) );
+          gl_FragColor.rgb = pukazWeh2( diffuseColor.rgb,
+            pukazWere( pukazC2w2q, vPukazUv, vPukazPoz, pukazTeruKox2q,
+              pukaz1ijeC2w2q, vPukazBary, vPukazFlanko ) );
         #else
           #ifdef FLAT_SHADED
-            vec3 konturaNormalo = normal;
+            vec3 pukazC2w2q = normal;
           #else
-            vec3 konturaNormalo = normalize( vNormal )
+            vec3 pukazC2w2q = normalize( vNormal )
               * ( float( gl_FrontFacing ) * ${0o2}.0 - ${0o1}.0 );
           #endif
-          vec3 konturaRaqa = normalize( -vKonturaPoz );
+          vec3 pukazCatahaqKox2q = normalize( -vPukazPoz );
           vec3 kSotsiiWeh2 = vec3( ${0o3 / 0o4} );
           vec3 kCanaWeh2 = vec3( ${0o1 / 0o2} );
           vec3 kKozuWeh2 = vec3( ${0o1 / 0o4} );
           #if NUM_DIR_LIGHTS > 0
-            vec3 konturaLumo = directionalLights[ 0 ].direction;
+            vec3 pukaz1ijeC2w2q = directionalLights[ 0 ].direction;
             kSotsiiWeh2 = directionalLights[ 0 ].color;
           #else
-            vec3 konturaLumo = normalize( vec3( ${0o1 / 0o2}, ${0o3 / 0o4}, ${0o1 / 0o4} ) );
+            vec3 pukaz1ijeC2w2q = normalize( vec3( ${0o1 / 0o2}, ${0o3 / 0o4}, ${0o1 / 0o4} ) );
           #endif
           #if NUM_HEMI_LIGHTS > 0
             kCanaWeh2 = hemisphereLights[ 0 ].skyColor;
@@ -551,69 +940,69 @@ export function kf2K2fcakukC2c2k( k2fcakuk: THREE.WebGLRenderer, ku1o: K2fcakukC
           kKozuWeh2 += ambientLightColor;
           float kHunanuVem2 = ${0o1}.0;
           #if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0
-            DirectionalLightShadow kDirShadow = directionalLightShadows[ 0 ];
-            vec3 kShCoord = vDirectionalShadowCoord[ 0 ].xyz / max( vDirectionalShadowCoord[ 0 ].w, ${0o1 / 0o10000} );
-            vec2 kShEdge = smoothstep( vec2( ${0o0}.0 ), vec2( ${0o1 / 0o5} ), kShCoord.xy )
-              * smoothstep( vec2( ${0o0}.0 ), vec2( ${0o1 / 0o5} ), vec2( ${0o1}.0 ) - kShCoord.xy );
-            float kShFade = kShEdge.x * kShEdge.y * step( ${0o0}.0, kShCoord.z ) * step( kShCoord.z, ${0o1}.0 );
-            float kShRaw = receiveShadow ? getShadow(
-              directionalShadowMap[ 0 ], kDirShadow.shadowMapSize,
-              kDirShadow.shadowIntensity, kDirShadow.shadowBias,
-              kDirShadow.shadowRadius, vDirectionalShadowCoord[ 0 ]
+            DirectionalLightShadow kHunanu1asa = directionalLightShadows[ 0 ];
+            vec3 kHunanuC2w2q = vDirectionalShadowCoord[ 0 ].xyz / max( vDirectionalShadowCoord[ 0 ].w, ${0o1 / 0o10000} );
+            vec2 kHunanuPukaz = smoothstep( vec2( ${0o0}.0 ), vec2( ${0o1 / 0o5} ), kHunanuC2w2q.xy )
+              * smoothstep( vec2( ${0o0}.0 ), vec2( ${0o1 / 0o5} ), vec2( ${0o1}.0 ) - kHunanuC2w2q.xy );
+            float kHunanuW2d2 = kHunanuPukaz.x * kHunanuPukaz.y * step( ${0o0}.0, kHunanuC2w2q.z ) * step( kHunanuC2w2q.z, ${0o1}.0 );
+            float kHunanuSaxeVem2 = receiveShadow ? getShadow(
+              directionalShadowMap[ 0 ], kHunanu1asa.shadowMapSize,
+              kHunanu1asa.shadowIntensity, kHunanu1asa.shadowVem2,
+              kHunanu1asa.shadowRadius, vDirectionalShadowCoord[ 0 ]
             ) : ${0o1}.0;
-            float kShSoft = mix( ${0o11 / 0o20}, ${0o1}.0, kShRaw );
-            kHunanuVem2 = mix( ${0o1}.0, kShSoft, kShFade );
+            float kHunanuSost2Vem2 = mix( ${0o11 / 0o20}, ${0o1}.0, kHunanuSaxeVem2 );
+            kHunanuVem2 = mix( ${0o1}.0, kHunanuSost2Vem2, kHunanuW2d2 );
           #endif
           vec3 kN2kTsije = vec3( ${0o0}.0 );
           #if NUM_POINT_LIGHTS > 0
-            vec3 kPVec;
-            float kPDist;
-            float kPAtten;
-            float kPDot;
+            vec3 kN2kC2w2q;
+            float kN2kH6kuni;
+            float kN2kW2d2;
+            float kN2kT6f;
             #pragma unroll_loop_start
             for ( int i = 0; i < NUM_POINT_LIGHTS; i ++ ) {
-              kPVec = pointLights[ i ].position - vKonturaPoz;
-              kPDist = length( kPVec );
-              kPAtten = getDistanceAttenuation( kPDist, pointLights[ i ].distance, pointLights[ i ].decay );
-              kPDot = pow( clamp( dot( konturaNormalo, normalize( kPVec ) ) * ${0o1 / 0o2} + ${0o1 / 0o2}, ${0o0}.0, ${0o1}.0 ), ${0o5 / 0o4} );
-              kN2kTsije += pointLights[ i ].color * kPAtten * kPDot;
+              kN2kC2w2q = pointLights[ i ].position - vPukazPoz;
+              kN2kH6kuni = length( kN2kC2w2q );
+              kN2kW2d2 = getDistanceAttenuation( kN2kH6kuni, pointLights[ i ].distance, pointLights[ i ].decay );
+              kN2kT6f = pow( clamp( dot( pukazC2w2q, normalize( kN2kC2w2q ) ) * ${0o1 / 0o2} + ${0o1 / 0o2}, ${0o0}.0, ${0o1}.0 ), ${0o5 / 0o4} );
+              kN2kTsije += pointLights[ i ].color * kN2kW2d2 * kN2kT6f;
             }
             #pragma unroll_loop_end
           #endif
-          float kKampoVem2 = konturaKampo( konturaNormalo, vKonturaUv, vKonturaPoz,
-            konturaSupo, konturaLumo, vKonturaBary, vKonturaFlanko );
-          #ifdef KONTURAMUT6Q
-            float kNormaSupo = clamp( dot( konturaNormalo, konturaSupo ), ${0o0}.0, ${0o1}.0 );
-            float kHagaMut6q = ${0o1}.0 - kNormaSupo;
-            float kSub1asa = clamp( -vKozunPoz.y / ${0o6}.0, ${0o0}.0, ${0o1}.0 );
-            float kMut6qL6da = clamp( vKozunPoz.y / ${0o44}.0, ${0o0}.0, ${0o1}.0 );
-            float kVidoJufu = clamp( length( vKonturaPoz ) / ${0o600}.0, ${0o0}.0, ${0o1}.0 );
-            float kEkstraHunanu = kHagaMut6q * ${0o1 / 0o4}
-              + clamp( vKozunOmbro, ${0o0}.0, ${0o1}.0 ) * ${0o3 / 0o2}
-              + kSub1asa * ${0o3 / 0o2}
+          float kWereVem2 = pukazWere( pukazC2w2q, vPukazUv, vPukazPoz,
+            pukazTeruKox2q, pukaz1ijeC2w2q, vPukazBary, vPukazFlanko );
+          #ifdef PUKAZMUT6Q
+            float kTeruVem2 = clamp( dot( pukazC2w2q, pukazTeruKox2q ), ${0o0}.0, ${0o1}.0 );
+            float kHagaMut6q = ${0o1}.0 - kTeruVem2;
+            float kPsaz1asa = clamp( -vKozuRaqa.y / ${0o6}.0, ${0o0}.0, ${0o1}.0 );
+            float kMut6qL6da = clamp( vKozuRaqa.y / ${0o44}.0, ${0o0}.0, ${0o1}.0 );
+            float kCatahaqH6kuni = clamp( length( vPukazPoz ) / ${0o600}.0, ${0o0}.0, ${0o1}.0 );
+            float kPuf2Hunanu = kHagaMut6q * ${0o1 / 0o4}
+              + clamp( vKozuHunanu, ${0o0}.0, ${0o1}.0 ) * ${0o3 / 0o2}
+              + kPsaz1asa * ${0o3 / 0o2}
               - kMut6qL6da * ${0o1 / 0o2}
-              - kVidoJufu * ${0o1 / 0o4}
-              + kKozunBando
-              + uKozunHunastaf * ${0o1 / 0o2};
-            gl_FragColor.rgb = konturaTsije( diffuseColor.rgb, konturaNormalo, konturaSupo,
-              konturaRaqa, konturaLumo, kSotsiiWeh2, kCanaWeh2, kKozuWeh2,
-              kHunanuVem2, ${0o1 / 0o10}, kKampoVem2 * ${0o1 / 0o10}, kEkstraHunanu,
+              - kCatahaqH6kuni * ${0o1 / 0o4}
+              + kKozuS212
+              + uKozuHunastaf * ${0o1 / 0o2};
+            gl_FragColor.rgb = pukazTsije( diffuseColor.rgb, pukazC2w2q, pukazTeruKox2q,
+              pukazCatahaqKox2q, pukaz1ijeC2w2q, kSotsiiWeh2, kCanaWeh2, kKozuWeh2,
+              kHunanuVem2, ${0o1 / 0o10}, kWereVem2 * ${0o1 / 0o10}, kPuf2Hunanu,
               kN2kTsije, totalEmissiveRadiance );
           #else
-            float kSunDot = clamp( dot( konturaNormalo, konturaLumo ) * ${0o1 / 0o2} + ${0o1 / 0o2}, ${0o0}.0, ${0o1}.0 );
-            float kSkyDot = clamp( dot( konturaNormalo, konturaSupo ) * ${0o1 / 0o2} + ${0o1 / 0o2}, ${0o0}.0, ${0o1}.0 );
-            float kPovDot = clamp( dot( konturaNormalo, konturaRaqa ), ${0o0}.0, ${0o1}.0 );
-            vec3 kSkyWeh2 = mix( kKozuWeh2, kCanaWeh2, kSkyDot );
-            float kTsijeLumo = max( dot(
-              kSotsiiWeh2 * ( ${0o1 / 0o4} + ${0o3 / 0o4} * kSunDot * kHunanuVem2 )
-              + kSkyWeh2 * ${0o7 / 0o10}
+            float kSunaT6f = clamp( dot( pukazC2w2q, pukaz1ijeC2w2q ) * ${0o1 / 0o2} + ${0o1 / 0o2}, ${0o0}.0, ${0o1}.0 );
+            float kCanaT6f = clamp( dot( pukazC2w2q, pukazTeruKox2q ) * ${0o1 / 0o2} + ${0o1 / 0o2}, ${0o0}.0, ${0o1}.0 );
+            float kCatahaqT6f = clamp( dot( pukazC2w2q, pukazCatahaqKox2q ), ${0o0}.0, ${0o1}.0 );
+            vec3 kCanaKozuWeh2 = mix( kKozuWeh2, kCanaWeh2, kCanaT6f );
+            float kTsije1ije = max( dot(
+              kSotsiiWeh2 * ( ${0o1 / 0o4} + ${0o3 / 0o4} * kSunaT6f * kHunanuVem2 )
+              + kCanaKozuWeh2 * ${0o7 / 0o10}
               + kN2kTsije,
               vec3( ${0o155 / 0o1000}, ${0o556 / 0o1000}, ${0o45 / 0o1000} ) ), ${0o1 / 0o10000} );
-            float kNoktoBias = ( ${0o1}.0 - clamp( kTsijeLumo * ${0o2}.0, ${0o0}.0, ${0o1}.0 ) ) * ${0o3 / 0o2};
-            float kSkyPovBias = ( ${0o1}.0 - kSkyDot ) * ${0o1 / 0o10} - kPovDot * ${0o3 / 0o10};
-            float kOmbroBias = ( ${0o1}.0 - kHunanuVem2 ) * ${0o1 / 0o2};
-            vec3 kBazoWeh2 = konturaWeh2( diffuseColor.rgb, max( ${0o0}.0, kKampoVem2 + kNoktoBias + kSkyPovBias + kOmbroBias ) );
-            gl_FragColor.rgb = konturaQox2n2k( clamp( kBazoWeh2 + konturaKozunu( totalEmissiveRadiance ), vec3( ${0o0}.0 ), vec3( ${0o1}.0 ) ) );
+            float kHunastafVem2 = ( ${0o1}.0 - clamp( kTsije1ije * ${0o2}.0, ${0o0}.0, ${0o1}.0 ) ) * ${0o3 / 0o2};
+            float kCanaCatahaqVem2 = ( ${0o1}.0 - kCanaT6f ) * ${0o1 / 0o10} - kCatahaqT6f * ${0o3 / 0o10};
+            float kHunanuNeVem2 = ( ${0o1}.0 - kHunanuVem2 ) * ${0o1 / 0o2};
+            vec3 kKozunuWeh2 = pukazWeh2( diffuseColor.rgb, max( ${0o0}.0, kWereVem2 + kHunastafVem2 + kCanaCatahaqVem2 + kHunanuNeVem2 ) );
+            gl_FragColor.rgb = pukazQox2n2k( clamp( kKozunuWeh2 + pukazKozunu( totalEmissiveRadiance ), vec3( ${0o0}.0 ), vec3( ${0o1}.0 ) ) );
           #endif
         #endif
       #endif
@@ -621,35 +1010,35 @@ export function kf2K2fcakukC2c2k( k2fcakuk: THREE.WebGLRenderer, ku1o: K2fcakukC
   }
   k2fcakuk.outputColorSpace = THREE.SRGBColorSpace;
   k2fcakuk.toneMapping = THREE.ACESFilmicToneMapping;
-  k2fcakuk.toneMappingExposure = ku1o.eksxekuxa ?? 0o1;
+  k2fcakuk.toneMappingExposure = ku1o.sunaPuf2Vem2 ?? 0o1;
   if ( ku1o.hahunanu ) {
     k2fcakuk.shadowMap.enabled = true;
-    k2fcakuk.shadowMap.type = ku1o.ombraHunaq ?? THREE.PCFShadowMap;
+    k2fcakuk.shadowMap.type = ku1o.hunanuHunaq ?? THREE.PCFShadowMap;
   }
-  if ( ku1o.pikslaRacio !== undefined ) k2fcakuk.setPixelRatio( ku1o.pikslaRacio );
+  if ( ku1o.pikslaVem2 !== undefined ) k2fcakuk.setPixelRatio( ku1o.pikslaVem2 );
 }
 
 export interface GelesTsijeKu1o {
   canaWeh2?: THREE.ColorRepresentation;
   kozuWeh2?: THREE.ColorRepresentation;
   canaVem2?: number;
-  sotsiiWeh2?: THREE.ColorRepresentation;
-  sotsiiVem2?: number;
-  sotsiiHaxekuxa?: [ number, number, number ];
+  sunaWeh2?: THREE.ColorRepresentation;
+  sunaVem2?: number;
+  sunaHaxekuxa?: [ number, number, number ];
   hahunanu?: boolean;
-  ombraBal2?: number;
-  ombraP2somani?: number;
-  ombraTsiike?: number;
-  ombraMaltsiike?: number;
-  ombraBiaso?: number;
-  ombraNormalBiaso?: number;
+  hunanuBal2?: number;
+  hunanuP2somani?: number;
+  hunanuTsiike?: number;
+  hunanuMaltsiike?: number;
+  hunanuVem2?: number;
+  hunanuKox2qVem2?: number;
   vetem2Weh2?: THREE.ColorRepresentation;
   vetem2Vem2?: number;
 }
 
 export interface GelesTsijeCakamaha {
   hemiTsije: THREE.HemisphereLight;
-  sotsiiWeh2Cakamaha: THREE.DirectionalLight;
+  sunaWeh2Cakamaha: THREE.DirectionalLight;
   vetem2Tsije: THREE.AmbientLight | null;
 }
 
@@ -657,9 +1046,9 @@ const TAJ2GELETSIJE = {
   canaWeh2: 0xc8e0e8,
   kozuWeh2: 0x485848,
   canaVem2: 0o63 / 0o100,
-  sotsiiWeh2: 0xf8f0d8,
-  sotsiiVem2: 0o45 / 0o40,
-  sotsiiHaxekuxa: [ 0o110, 0o160, 0o40 ] as [ number, number, number ],
+  sunaWeh2: 0xf8f0d8,
+  sunaVem2: 0o45 / 0o40,
+  sunaHaxekuxa: [ 0o110, 0o160, 0o40 ] as [ number, number, number ],
 };
 
 export function kf2GelesᶅijeCakamaha( qena: THREE.Scene,
@@ -671,29 +1060,29 @@ export function kf2GelesᶅijeCakamaha( qena: THREE.Scene,
   );
   qena.add( hemiTsije );
 
-  const sotsiiWeh2Cakamaha = new THREE.DirectionalLight(
-    ku1o.sotsiiWeh2 ?? TAJ2GELETSIJE.sotsiiWeh2,
-    ku1o.sotsiiVem2 ?? TAJ2GELETSIJE.sotsiiVem2
+  const sunaWeh2Cakamaha = new THREE.DirectionalLight(
+    ku1o.sunaWeh2 ?? TAJ2GELETSIJE.sunaWeh2,
+    ku1o.sunaVem2 ?? TAJ2GELETSIJE.sunaVem2
   );
-  const raqa = ku1o.sotsiiHaxekuxa ?? TAJ2GELETSIJE.sotsiiHaxekuxa;
-  sotsiiWeh2Cakamaha.position.set( raqa[ 0o0 ], raqa[ 0o1 ], raqa[ 0o2 ] );
+  const raqa = ku1o.sunaHaxekuxa ?? TAJ2GELETSIJE.sunaHaxekuxa;
+  sunaWeh2Cakamaha.position.set( raqa[ 0o0 ], raqa[ 0o1 ], raqa[ 0o2 ] );
   if ( ku1o.hahunanu ) {
-    const bal2 = ku1o.ombraBal2 ?? 0o2000;
-    const p2somani = ku1o.ombraP2somani ?? 0o100;
-    sotsiiWeh2Cakamaha.castShadow = true;
-    sotsiiWeh2Cakamaha.shadow.mapSize.set( bal2, bal2 );
-    sotsiiWeh2Cakamaha.shadow.camera.left = -p2somani;
-    sotsiiWeh2Cakamaha.shadow.camera.right = p2somani;
-    sotsiiWeh2Cakamaha.shadow.camera.top = p2somani;
-    sotsiiWeh2Cakamaha.shadow.camera.bottom = -p2somani;
-    sotsiiWeh2Cakamaha.shadow.camera.near = ku1o.ombraTsiike ?? 0o20;
-    sotsiiWeh2Cakamaha.shadow.camera.far = ku1o.ombraMaltsiike ?? 0o520;
-    sotsiiWeh2Cakamaha.shadow.bias = ku1o.ombraBiaso ?? -0o1 / ( 0o2 * bal2 );
-    sotsiiWeh2Cakamaha.shadow.normalBias = ku1o.ombraNormalBiaso
+    const bal2 = ku1o.hunanuBal2 ?? 0o2000;
+    const p2somani = ku1o.hunanuP2somani ?? 0o100;
+    sunaWeh2Cakamaha.castShadow = true;
+    sunaWeh2Cakamaha.shadow.mapSize.set( bal2, bal2 );
+    sunaWeh2Cakamaha.shadow.camera.left = -p2somani;
+    sunaWeh2Cakamaha.shadow.camera.right = p2somani;
+    sunaWeh2Cakamaha.shadow.camera.top = p2somani;
+    sunaWeh2Cakamaha.shadow.camera.bottom = -p2somani;
+    sunaWeh2Cakamaha.shadow.camera.near = ku1o.hunanuTsiike ?? 0o20;
+    sunaWeh2Cakamaha.shadow.camera.far = ku1o.hunanuMaltsiike ?? 0o520;
+    sunaWeh2Cakamaha.shadow.bias = ku1o.hunanuVem2 ?? -0o1 / ( 0o2 * bal2 );
+    sunaWeh2Cakamaha.shadow.normalBias = ku1o.hunanuKox2qVem2
       ?? Math.max( 0o4 / 0o10, ( 0o200 / bal2 ) * 0o22 / 0o10 );
-    sotsiiWeh2Cakamaha.shadow.camera.updateProjectionMatrix();
+    sunaWeh2Cakamaha.shadow.camera.updateProjectionMatrix();
   }
-  qena.add( sotsiiWeh2Cakamaha, sotsiiWeh2Cakamaha.target );
+  qena.add( sunaWeh2Cakamaha, sunaWeh2Cakamaha.target );
 
   let vetem2Tsije: THREE.AmbientLight | null = null;
   if ( ku1o.vetem2Vem2 !== undefined ) {
@@ -701,8 +1090,5 @@ export function kf2GelesᶅijeCakamaha( qena: THREE.Scene,
       ku1o.vetem2Vem2 );
     qena.add( vetem2Tsije );
   }
-  return { hemiTsije, sotsiiWeh2Cakamaha, vetem2Tsije };
+  return { hemiTsije, sunaWeh2Cakamaha, vetem2Tsije };
 }
-
-export { kf2CanaPukek as "kf2CananPukekn", kf2QatsiikeCana as "catsaraQatsiiken",
-  kf2K2fcakukC2c2k as "catsaraTonan", kf2GelesᶅijeCakamaha as "kf2GelesTsijen" };

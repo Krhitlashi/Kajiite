@@ -1,7 +1,7 @@
 // ≺⧼ ſᶘᴜ j͑ʃᴜ ʌ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ 🌊 ⧽≻
 
 import * as THREE from "three";
-import { KONTURAGLSL } from "../p6kpu/1ije.js";
+import { PUKAZGLSL } from "../p6kpu/1ije.js";
 import type { CanaUnihaqoxa } from "../p6kpu/1ije.js";
 import { baz2Tona } from "../../kanta/k2fe/fkabe.js";
 import { kf2Bufehazace } from "../p6kpu/hakox2q.js";
@@ -238,13 +238,13 @@ function kf2Pukek1asa(qena: THREE.Scene, k6liqita = false): THREE.ShaderMaterial
         uWeh2Soza: { value: new THREE.Color(veb6qaiWeh2(0x389898)) },
         uWeh2Boponi: { value: new THREE.Color(veb6qaiWeh2(0x58c0b8)) },
 
-        uTop: cana?.uTop ?? { value: new THREE.Color(veb6qaiWeh2(0x78a8c0)) },
-        uMid: cana?.uMid ?? { value: new THREE.Color(veb6qaiWeh2(0xb8d0d8)) },
-        uBot: cana?.uBot ?? { value: new THREE.Color(veb6qaiWeh2(0xe0e8e8)) },
-        uSunCol: cana?.uSunCol ?? { value: new THREE.Color(veb6qaiWeh2(0xf8f0d8)) },
+        uTeru: cana?.uTeru ?? { value: new THREE.Color(veb6qaiWeh2(0x78a8c0)) },
+        uSost2: cana?.uSost2 ?? { value: new THREE.Color(veb6qaiWeh2(0xb8d0d8)) },
+        uPsaz: cana?.uPsaz ?? { value: new THREE.Color(veb6qaiWeh2(0xe0e8e8)) },
+        uSunaWeh2: cana?.uSunaWeh2 ?? { value: new THREE.Color(veb6qaiWeh2(0xf8f0d8)) },
         uWeh2Dci: { value: new THREE.Color(veb6qaiWeh2(0x88d0c8)) },
         uWeh2Bex: { value: new THREE.Color(veb6qaiWeh2(0x78c8c0)) },
-        uSunDir: cana?.uSunDir ?? { value: new THREE.Vector3(0o4/0o10, 0o63/0o100, 0o23/0o100).normalize() },
+        uSunaC2w2q: cana?.uSunaC2w2q ?? { value: new THREE.Vector3(0o4/0o10, 0o63/0o100, 0o23/0o100).normalize() },
       },
     ]),
     vertexShader: `${k6liqHaxekuxa}
@@ -273,18 +273,18 @@ function kf2Pukek1asa(qena: THREE.Scene, k6liqita = false): THREE.ShaderMaterial
         #include <fog_vertex>
       }
     `,
-    fragmentShader: `${KONTURAGLSL}${k6liqFragmento}
+    fragmentShader: `${PUKAZGLSL}${k6liqFragmento}
       #include <fog_pars_fragment>
       uniform vec3 uWeh2Vk2f;
       uniform vec3 uWeh2Soza;
       uniform vec3 uWeh2Boponi;
-      uniform vec3 uTop;
-      uniform vec3 uMid;
-      uniform vec3 uBot;
-      uniform vec3 uSunCol;
+      uniform vec3 uTeru;
+      uniform vec3 uSost2;
+      uniform vec3 uPsaz;
+      uniform vec3 uSunaWeh2;
       uniform vec3 uWeh2Dci;
       uniform vec3 uWeh2Bex;
-      uniform vec3 uSunDir;
+      uniform vec3 uSunaC2w2q;
       uniform float uStih2;
       varying vec2 vQan2k;
       varying vec3 vSozaHaxekuxa;
@@ -330,7 +330,7 @@ function kf2Pukek1asa(qena: THREE.Scene, k6liqita = false): THREE.ShaderMaterial
         ) );
         float fresnelBase = 1.0 - max( dot( vidoC2w2q, n1asa ), 0.0 );
         float fresnel = 0.04 + 0.88 * fresnelBase * fresnelBase * fresnelBase * fresnelBase;
-        vec3 duonVek = normalize( normalize( uSunDir ) + vidoC2w2q );
+        vec3 duonVek = normalize( normalize( uSunaC2w2q ) + vidoC2w2q );
         float sunGlint = smoothstep( 0.875, 0.96875, max( dot( n1asa, duonVek ), 0.0 ) );
         float bordaMenisko = 1.0 - smoothstep( 0.03125, 0.4375, dEho );
 
@@ -343,11 +343,11 @@ function kf2Pukek1asa(qena: THREE.Scene, k6liqita = false): THREE.ShaderMaterial
           - bordaMenisko * 0.9375
           - fresnel * 1.125
           - sunGlint * 1.5;
-        vec3 canaRef = mix( uBot, uMid, clamp( vidoC2w2q.y * 1.5, 0.0, 1.0 ) );
+        vec3 canaRef = mix( uPsaz, uSost2, clamp( vidoC2w2q.y * 1.5, 0.0, 1.0 ) );
         vec3 baza1asa = mix( uWeh2Boponi, uWeh2Soza, smoothstep( 0.3125, 0.875, profondo ) * 0.5625 );
         baza1asa = mix( baza1asa, canaRef, fresnel * 0.4375 );
-        baza1asa = mix( baza1asa, uSunCol, sunGlint * 0.375 );
-        vec3 havem210niWeh2 = konturaWeh2( baza1asa, max( 0.0, vem2 ) );
+        baza1asa = mix( baza1asa, uSunaWeh2, sunGlint * 0.375 );
+        vec3 havem210niWeh2 = pukazWeh2( baza1asa, max( 0.0, vem2 ) );
 
         float absorb = 1.0 - exp( -jufu * 0.21875 );
         float w2d2Kof = 0.15625 + 0.5625 * absorb;
@@ -362,8 +362,8 @@ function kf2Pukek1asa(qena: THREE.Scene, k6liqita = false): THREE.ShaderMaterial
   });
 
   if ( cana ) Object.assign(pukek.uniforms, {
-    uTop: cana.uTop, uMid: cana.uMid, uBot: cana.uBot,
-    uSunCol: cana.uSunCol, uSunDir: cana.uSunDir,
+    uTeru: cana.uTeru, uSost2: cana.uSost2, uPsaz: cana.uPsaz,
+    uSunaWeh2: cana.uSunaWeh2, uSunaC2w2q: cana.uSunaC2w2q,
   });
   return pukek;
 }

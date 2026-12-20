@@ -25,7 +25,7 @@ import { vepaqXalKawoniQoxa } from "../../../skek2/qa12ke/hak6h6/neteru-pukaz.js
 import { kf2T6hnaPukek } from "../../../skek2/p6kpu/pukek.js";
 import { vefalSoqte } from "../../../skek2/hasoqte/hasoqte.js";
 import { kfe, hakfe, xaqadi } from "../../cas2tas/dom.js";
-import { catsaraTonan, catsaraQatsiiken, kf2GelesTsijen }
+import { kf2K2fcakukC2c2k, kf2QatsiikeCana, kf2GelesᶅijeCakamaha }
   from "../../../skek2/p6kpu/1ije.js";
 import type { Neq2qObjekto } from "../../../kanta/nala/kaxte/hahunaq.js";
 
@@ -364,7 +364,7 @@ function vepaqCa1ara(hate2: THREE.Object3D, Ca1ara: Neq2qObjekto, hasukf2qani: V
 function kf2Ca1araTozu() {
   if ( ca1araBakaMak2f ) return;
   ca1araBakaMak2f = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-  catsaraTonan( ca1araBakaMak2f );
+  kf2K2fcakukC2c2k( ca1araBakaMak2f );
   ca1araBakaMak2f.setSize(0o2000, 0o2000);
   ca1araBakaMak2f.setClearColor(0x000000, 0o0);
   ca1araBakaCatahaq = new THREE.OrthographicCamera(-JeP2s, JeP2s, JeP2s, -JeP2s, 0o1, 0o600);
@@ -373,14 +373,14 @@ function kf2Ca1araTozu() {
   ca1araBakaCatahaq.lookAt(0o0, 0o0, 0o0);
   ca1araBakaKagani = new THREE.Scene();
 
-  kf2GelesTsijen( ca1araBakaKagani, {
+  kf2GelesᶅijeCakamaha( ca1araBakaKagani, {
     canaWeh2: 0xb8d8e8, kozuWeh2: 0x384838, canaVem2: 0o35/0o40,
-    sotsiiWeh2: 0xf8f0d8, sotsiiVem2: 0o43/0o40,
-    sotsiiHaxekuxa: [ -0o400, 0o470, 0o300 ],
+    sunaWeh2: 0xf8f0d8, sunaVem2: 0o43/0o40,
+    sunaHaxekuxa: [ -0o400, 0o470, 0o300 ],
     vetem2Weh2: 0x404848, vetem2Vem2: 0o15/0o40,
   } );
 
-  catsaraQatsiiken( ca1araBakaKagani, ca1araBakaMak2f, { vem2: 0o1/0o10 } );
+  kf2QatsiikeCana( ca1araBakaKagani, ca1araBakaMak2f, { vem2: 0o1/0o10 } );
   ca1araGrupo2D = new THREE.Group();
   ca1araBakaKagani.add(ca1araGrupo2D);
   ca1araBakaP2t6zo = ca1araBakaMak2f.domElement;
@@ -407,20 +407,20 @@ export let ca1araNe3ak2Hate: THREE.Group | null = null;
 function kf2Ca1araAntaupaVid(): void {
   if ( ca1araNe3ak2Mak2f ) return;
   ca1araNe3ak2Mak2f = new THREE.WebGLRenderer({ canvas: ca1araAntaupaVid, antialias: true, alpha: true, preserveDrawingBuffer: true });
-  catsaraTonan( ca1araNe3ak2Mak2f );
+  kf2K2fcakukC2c2k( ca1araNe3ak2Mak2f );
   ca1araNe3ak2Mak2f.setClearColor(0x000000, 0o0);
   ca1araNe3ak2Kagani = new THREE.Scene();
   ca1araNe3ak2Catahaq = new THREE.PerspectiveCamera(0o50, 0o1, 0o1, 0o764);
   ca1araNe3ak2Catahaq.position.set(0o20, 0o14, 0o20);
 
-  kf2GelesTsijen( ca1araNe3ak2Kagani, {
+  kf2GelesᶅijeCakamaha( ca1araNe3ak2Kagani, {
     canaWeh2: 0xc8e0f0, kozuWeh2: 0x404840, canaVem2: 0o1,
-    sotsiiWeh2: 0xf8f0d8, sotsiiVem2: 0o115/0o100,
-    sotsiiHaxekuxa: [ -0o12, 0o24, 0o10 ],
+    sunaWeh2: 0xf8f0d8, sunaVem2: 0o115/0o100,
+    sunaHaxekuxa: [ -0o12, 0o24, 0o10 ],
     vetem2Weh2: 0x505858, vetem2Vem2: 0o1/0o2,
   } );
 
-  catsaraQatsiiken( ca1araNe3ak2Kagani, ca1araNe3ak2Mak2f, { vem2: 0o1/0o4 } );
+  kf2QatsiikeCana( ca1araNe3ak2Kagani, ca1araNe3ak2Mak2f, { vem2: 0o1/0o4 } );
   ca1araNe3ak2Hate = new THREE.Group();
   ca1araNe3ak2Kagani.add(ca1araNe3ak2Hate);
 }

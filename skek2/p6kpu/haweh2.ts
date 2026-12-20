@@ -178,17 +178,17 @@ export function hunanu(weh2: number, h6kuniKek = 0o1, cento = 0o1): string {
 
 export function hunanuWeh2(weh2: number, h6kuniKek = 0o1): number {
   const havepat6ni = Math.max(0o0, Math.min(0o17, Math.round(h6kuniKek))) * 0x10;
-  const kozuni = havepat6ni > 0o0 && weh2 === 0xffffff ? 0xf8f8f8 : veb6qaiWeh2(weh2);
+  const kozui = havepat6ni > 0o0 && weh2 === 0xffffff ? 0xf8f8f8 : veb6qaiWeh2(weh2);
   const qar6xe = ( sovo: number ): number =>
-    Math.max(0o0, ( ( kozuni >> sovo ) & 0xff ) - havepat6ni);
+    Math.max(0o0, ( ( kozui >> sovo ) & 0xff ) - havepat6ni);
   return ( qar6xe(0o20) << 0o20 ) | ( qar6xe(0o10) << 0o10 ) | qar6xe(0o0);
 }
 
 export function tsijeWeh2(weh2: number, h6kuniKek = 0o1): number {
   const havepat6ni = Math.max(0o0, Math.min(0o17, Math.round(h6kuniKek))) * 0x10;
-  const kozuni = veb6qaiWeh2(weh2);
+  const kozui = veb6qaiWeh2(weh2);
   const qar6xe = ( sovo: number ): number =>
-    Math.min(0xf8, ( ( kozuni >> sovo ) & 0xff ) + havepat6ni);
+    Math.min(0xf8, ( ( kozui >> sovo ) & 0xff ) + havepat6ni);
   return ( qar6xe(0o20) << 0o20 ) | ( qar6xe(0o10) << 0o10 ) | qar6xe(0o0);
 }
 

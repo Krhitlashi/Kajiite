@@ -2,14 +2,14 @@
 
 import type * as THREE from "three";
 
-export interface VepaqHunaq { labelKey: string; wall: number; catu5ek: number; chip: string; flavorKey: string; }
+export interface VepaqHunaq { labelKey: string; wall: number; catu5ek: number; chip: string; lac2Key: string; }
 export const TIPARO: Record<string, VepaqHunaq> = {
-  kap2:   { labelKey: "vepaqHunaqKap2",      wall: 0x184838, catu5ek: 0xd8b068, chip: "#78a88880", flavorKey: "vepaqPriskriboKap2" },
-  geqqa:  { labelKey: "vepaqHunaqGeqqa",  wall: 0x584028, catu5ek: 0xd8c898, chip: "#c8a86880", flavorKey: "vepaqPriskriboGeqqa" },
-  kasafeo: { labelKey: "vepaqHunaqKasafeo",    wall: 0xd8c898, catu5ek: 0xd8b068, chip: "#e0d0a880", flavorKey: "vepaqPriskriboKasafeo" },
-  ka5asexazxipo: { labelKey: "vepaqHunaqStacioxipo", wall: 0xc8c8c8, catu5ek: 0xd8b068, chip: "#c8c8c880", flavorKey: "vepaqPriskriboStacioxipo" },
-  kawuk2:   { labelKey: "vepaqHunaqTuro",        wall: 0x205040, catu5ek: 0xd8b068, chip: "#88b8a080", flavorKey: "vepaqPriskriboTuro" },
-  qaman2: { labelKey: "vepaqHunaqSanktejo",  wall: 0x184038, catu5ek: 0xe0c078, chip: "#e0c07880", flavorKey: "vepaqPriskriboSanktejo" },
+  kap2:   { labelKey: "vepaqHunaqKap2",      wall: 0x184838, catu5ek: 0xd8b068, chip: "#78a88880", lac2Key: "vepaqS2kantaKap2" },
+  geqqa:  { labelKey: "vepaqHunaqGeqqa",  wall: 0x584028, catu5ek: 0xd8c898, chip: "#c8a86880", lac2Key: "vepaqS2kantaGeqqa" },
+  kasafeo: { labelKey: "vepaqHunaqKasafeo",    wall: 0xd8c898, catu5ek: 0xd8b068, chip: "#e0d0a880", lac2Key: "vepaqS2kantaKasafeo" },
+  ka5asexazxipo: { labelKey: "vepaqHunaqStacioxipo", wall: 0xc8c8c8, catu5ek: 0xd8b068, chip: "#c8c8c880", lac2Key: "vepaqS2kantaStacioxipo" },
+  kawuk2:   { labelKey: "vepaqHunaqTuro",        wall: 0x205040, catu5ek: 0xd8b068, chip: "#88b8a080", lac2Key: "vepaqS2kantaTuro" },
+  qaman2: { labelKey: "vepaqHunaqSanktejo",  wall: 0x184038, catu5ek: 0xe0c078, chip: "#e0c07880", lac2Key: "vepaqS2kantaSanktejo" },
 };
 
 export const HAVEM2K2FE: Record<string, number> = {

@@ -46,22 +46,22 @@ export function tahalaqazHxeuxfa(kanta: HxeuxfaKanta, stih2: number): void {
 
     for ( let slalKek = 0o0; slalKek < slalK2fe; slalKek++ ) {
       const hakozunuKek = kek * slalK2fe + slalKek;
-      const kozuni = kanta.slalHakozunu[hakozunuKek];
+      const kozui = kanta.slalHakozunu[hakozunuKek];
       const slalXafanitapu = kanta.slalXafanitapu[hakozunuKek];
       const slalVem2 = 0o1/0o2 + 0o1/0o2 * Math.sin(stih2 * ( 0o33/0o40 + 0o23/0o100 * slalKek ) + slalXafanitapu + xafanitapu);
-      const p6zukSefini = kozuni.z * ( 0o13/0o40 + 0o3/0o4 * slalVem2 );
+      const p6zukSefini = kozui.z * ( 0o13/0o40 + 0o3/0o4 * slalVem2 );
       const slalP6zukHal6da = 0o23/0o100 + 0o123/0o100 * slalVem2;
       const s2sabo = 0o1/0o10 + 0o5/0o20 * slalVem2;
-      const kozuniSahakani = Math.max(0o10 ** -0o7, Math.hypot(kozuni.x, kozuni.y));
-      const kozuniSefini = kozuni.x / kozuniSahakani;
-      const kozuniL6da = kozuni.y / kozuniSahakani;
-      FLAMAE2.set(s2sabo * kozuniL6da, 0o0, -s2sabo * kozuniSefini);
+      const kozuiSahakani = Math.max(0o10 ** -0o7, Math.hypot(kozui.x, kozui.y));
+      const kozuiSefini = kozui.x / kozuiSahakani;
+      const kozuiL6da = kozui.y / kozuiSahakani;
+      FLAMAE2.set(s2sabo * kozuiL6da, 0o0, -s2sabo * kozuiSefini);
       FLAMAQ2.setFromEuler(FLAMAE2);
       FLAMAQ2.premultiply(FLAMAQ);
       FLAMAS.set(p6zukSefini, slalP6zukHal6da, p6zukSefini);
-      FLAMAM.compose(FLAMATMP.set(raqa.x + kozuni.x * ( 0o23/0o40 + 0o15/0o40 * slalVem2 ),
+      FLAMAM.compose(FLAMATMP.set(raqa.x + kozui.x * ( 0o23/0o40 + 0o15/0o40 * slalVem2 ),
         raqa.y + ( slalP6zukHal6da - 0o1 ) * SLALL6DA / 0o2 * 0o7/0o10,
-        raqa.z + kozuni.y * ( 0o23/0o40 + 0o15/0o40 * slalVem2 )), FLAMAQ2, FLAMAS);
+        raqa.z + kozui.y * ( 0o23/0o40 + 0o15/0o40 * slalVem2 )), FLAMAQ2, FLAMAS);
       kanta.k6xafSlal.setMatrixAt(hakozunuKek, FLAMAM);
     }
   }

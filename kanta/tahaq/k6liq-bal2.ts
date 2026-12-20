@@ -18,7 +18,7 @@ export interface BAL2HASUKF2QANI {
   cac2w2q: HTMLElement;
   can2k: HTMLElement;
   kubapuc2qx2t2: HTMLElement;
-  kubapuc2qx2t2Enhavo: HTMLElement;
+  kubapuc2qx2t2HatC2h2: HTMLElement;
   bal2Pal6: number;
   bal2Qoxa: Bal2Qoxa;
   sakOxemani: {
@@ -44,7 +44,7 @@ export interface Bal2 {
 }
 
 export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
-  const { qena, k2fcakuk, miniBal2, cac2w2q, can2k, kubapuc2qx2t2, kubapuc2qx2t2Enhavo,
+  const { qena, k2fcakuk, miniBal2, cac2w2q, can2k, kubapuc2qx2t2, kubapuc2qx2t2HatC2h2,
     bal2Pal6, bal2Qoxa, skakef, k2reiVacepu } = hasukf2qani;
   const { hanpco, hat6keqSak, hapaga, hatemek } = hasukf2qani.sakOxemani;
 
@@ -103,7 +103,7 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
 
       const nebula = qena.fog;
       let tlak2Nebula = (): void => {};
-      let kozunPukekSaxe = (): void => {};
+      let kozuPukekSaxe = (): void => {};
       const haxekuxaPukaz = new THREE.Color();
       const alfoPukaz = k2fcakuk.getClearAlpha();
       k2fcakuk.getClearColor(haxekuxaPukaz);
@@ -130,7 +130,7 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
         k2fcakuk.setClearColor(0x3a5c68, 0o1);
         for ( const oxemaniKek of qena.children ) {
           const cakamahaKek = oxemaniKek as THREE.Mesh;
-          if ( cakamahaKek.isMesh && cakamahaKek.geometry?.getAttribute("aKonturaEkstra") && cakamahaKek.geometry?.getAttribute("aKonturaK6liq") ) {
+          if ( cakamahaKek.isMesh && cakamahaKek.geometry?.getAttribute("aPukazPuf2") && cakamahaKek.geometry?.getAttribute("aPukazK6liq") ) {
             const kubGeometry = cakamahaKek.geometry;
             if ( !kubGeometry.boundingBox ) kubGeometry.computeBoundingBox();
             const kubBoksa = kubGeometry.boundingBox!;
@@ -139,37 +139,37 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
           if ( oxemaniKek.name !== XA3ETANEKSAK && oxemaniKek.name !== KOZUNUQOXA ) continue;
           kobe(oxemaniKek);
         }
-        let kozunCakamaha: THREE.Mesh | null = null;
+        let kozuCakamaha: THREE.Mesh | null = null;
         for ( const oxemaniKek of qena.children ) {
           const cakamahaKek = oxemaniKek as THREE.Mesh;
-          if ( cakamahaKek.isMesh && cakamahaKek.geometry?.type === "PlaneGeometry" && ( cakamahaKek.geometry as THREE.PlaneGeometry ).parameters.width === 0o1400 ) { kozunCakamaha = cakamahaKek; break; }
+          if ( cakamahaKek.isMesh && cakamahaKek.geometry?.type === "PlaneGeometry" && ( cakamahaKek.geometry as THREE.PlaneGeometry ).parameters.width === 0o1400 ) { kozuCakamaha = cakamahaKek; break; }
         }
-        if ( kozunCakamaha ) {
-          const kozunGeometry = kozunCakamaha.geometry;
-          const kozunWeh2 = kozunGeometry.getAttribute("color");
-          const kozunHaxekuxa = kozunGeometry.getAttribute("position");
-          if ( kozunWeh2 && kozunHaxekuxa ) {
-            const kozunWeh2Sak = new Float32Array(kozunWeh2.array as Float32Array);
-            const kozunPukekSak = kozunCakamaha.material;
-            const kozunPukekKek = new THREE.MeshBasicMaterial({ vertexColors: true, color: new THREE.Color(0o1, 0o1, 0o1) });
-            kozunPukekSaxe = (): void => {
-              ( kozunWeh2.array as Float32Array ).set(kozunWeh2Sak);
-              kozunWeh2.needsUpdate = true;
-              kozunCakamaha!.material = kozunPukekSak;
-              kozunPukekKek.dispose();
+        if ( kozuCakamaha ) {
+          const kozuGeometry = kozuCakamaha.geometry;
+          const kozuWeh2 = kozuGeometry.getAttribute("color");
+          const kozuHaxekuxa = kozuGeometry.getAttribute("position");
+          if ( kozuWeh2 && kozuHaxekuxa ) {
+            const kozuWeh2Sak = new Float32Array(kozuWeh2.array as Float32Array);
+            const kozuPukekSak = kozuCakamaha.material;
+            const kozuPukekKek = new THREE.MeshBasicMaterial({ vertexColors: true, color: new THREE.Color(0o1, 0o1, 0o1) });
+            kozuPukekSaxe = (): void => {
+              ( kozuWeh2.array as Float32Array ).set(kozuWeh2Sak);
+              kozuWeh2.needsUpdate = true;
+              kozuCakamaha!.material = kozuPukekSak;
+              kozuPukekKek.dispose();
             };
-            kozunCakamaha.material = kozunPukekKek;
-            const kozunParams = ( kozunGeometry as THREE.PlaneGeometry ).parameters;
-            const kozunVepat6ni = kozunParams.width / kozunParams.widthSegments;
-            const kozunWeh2Kek = new THREE.Color();
-            for ( let kekPal6 = 0o0; kekPal6 < kozunHaxekuxa.count; kekPal6++ ) {
-              const pukazSefini = kozunHaxekuxa.getX(kekPal6);
-              const pukazL6da = kozunHaxekuxa.getZ(kekPal6);
+            kozuCakamaha.material = kozuPukekKek;
+            const kozuParams = ( kozuGeometry as THREE.PlaneGeometry ).parameters;
+            const kozuVepat6ni = kozuParams.width / kozuParams.widthSegments;
+            const kozuWeh2Kek = new THREE.Color();
+            for ( let kekPal6 = 0o0; kekPal6 < kozuHaxekuxa.count; kekPal6++ ) {
+              const pukazSefini = kozuHaxekuxa.getX(kekPal6);
+              const pukazL6da = kozuHaxekuxa.getZ(kekPal6);
               const l6daKek = kozonuL6da(pukazSefini, pukazL6da);
-              const dx = ( kozonuL6da(pukazSefini + kozunVepat6ni, pukazL6da) - kozonuL6da(pukazSefini - kozunVepat6ni, pukazL6da) ) / ( 0o2 * kozunVepat6ni );
-              const dz = ( kozonuL6da(pukazSefini, pukazL6da + kozunVepat6ni) - kozonuL6da(pukazSefini, pukazL6da - kozunVepat6ni) ) / ( 0o2 * kozunVepat6ni );
+              const dx = ( kozonuL6da(pukazSefini + kozuVepat6ni, pukazL6da) - kozonuL6da(pukazSefini - kozuVepat6ni, pukazL6da) ) / ( 0o2 * kozuVepat6ni );
+              const dz = ( kozonuL6da(pukazSefini, pukazL6da + kozuVepat6ni) - kozonuL6da(pukazSefini, pukazL6da - kozuVepat6ni) ) / ( 0o2 * kozuVepat6ni );
               const hagaKek = Math.hypot(dx, dz);
-              mut6qWeh2(kozunWeh2Kek, l6daKek, pukazSefini, pukazL6da, hagaKek);
+              mut6qWeh2(kozuWeh2Kek, l6daKek, pukazSefini, pukazL6da, hagaKek);
               // ֭ſɭw }ʃᴜ }ʃw ʌ ſɭƨw ֭ſɭᴜ ʌ j͑ʃᴜƽ ⟅
               const h6kuniKek = 0o1 / Math.hypot(dx, 0o1, dz);
               const ktuhaKek = ( -dx * 0o5/0o10 + 0o7/0o10 - dz * 0o5/0o10 ) * h6kuniKek;
@@ -184,14 +184,14 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
                 // ɭʃɹ ʃᴜ ʌ ı],ᴜͷ̗ ⟅
                 hunanuKek *= 0o13/0o20;
               }
-              kozunWeh2.setXYZ(
+              kozuWeh2.setXYZ(
                 kekPal6,
-                Math.min(0o1, kozunWeh2Kek.r * hunanuKek),
-                Math.min(0o1, kozunWeh2Kek.g * hunanuKek),
-                Math.min(0o1, kozunWeh2Kek.b * hunanuKek)
+                Math.min(0o1, kozuWeh2Kek.r * hunanuKek),
+                Math.min(0o1, kozuWeh2Kek.g * hunanuKek),
+                Math.min(0o1, kozuWeh2Kek.b * hunanuKek)
               );
             }
-            kozunWeh2.needsUpdate = true;
+            kozuWeh2.needsUpdate = true;
           }
         }
         let ks2buCakamaha: THREE.Mesh | null = null;
@@ -207,8 +207,8 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
         if ( ks2buCakamaha ) {
           const ks2buPukekSak = ks2buCakamaha.material;
           const ks2buPukekKek = new THREE.MeshBasicMaterial({ vertexColors: true, color: new THREE.Color(0o1, 0o1, 0o1) });
-          const saxePrev = kozunPukekSaxe;
-          kozunPukekSaxe = (): void => {
+          const saxePrev = kozuPukekSaxe;
+          kozuPukekSaxe = (): void => {
             saxePrev();
             ks2buCakamaha!.material = ks2buPukekSak;
             ks2buPukekKek.dispose();
@@ -225,7 +225,7 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
       } finally {
 
         tlak2Nebula();
-        kozunPukekSaxe();
+        kozuPukekSaxe();
         k2fcakuk.setClearColor(haxekuxaPukaz, alfoPukaz);
         k2fcakuk.setRenderTarget(null);
         for ( const kek of kobeOxemani ) kek.oxemani.visible = kek.ot2basai;
@@ -514,7 +514,7 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
     s2kantaPuf2Bal2();
     document.getElementById("kubapuc2qx2t2Ksaka")!.textContent = skakef("hate2Bal2");
     document.getElementById("kubapuc2qx2t2Teru")!.textContent = "";
-    kubapuc2qx2t2Enhavo.innerHTML = "";
+    kubapuc2qx2t2HatC2h2.innerHTML = "";
     kubapuc2qx2t2.appendChild(puf2Bal2P2t6zo);
     kubapuc2qx2t2.classList.add("bal2");
     bal2Ce3e = true;

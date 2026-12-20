@@ -29,15 +29,15 @@ function rgba(weh2: number, cento = 0o1): string {
 
 function hunanu(weh2: number, n = 0o1, cento = 0o1): string {
   const havepat6ni = Math.max(0o0, Math.min(0o17, n)) * 0x10;
-  const kozuni = veb6qai(weh2);
-  const kan = ( sov: number ): number => Math.max(0o0, ( ( kozuni >> sov ) & 0xff ) - havepat6ni);
+  const kozui = veb6qai(weh2);
+  const kan = ( sov: number ): number => Math.max(0o0, ( ( kozui >> sov ) & 0xff ) - havepat6ni);
   return "rgba(" + kan(0o20) + "," + kan(0o10) + "," + kan(0o0) + "," + veb6qaiW2d2(cento) + ")";
 }
 
 function tsijeWeh2(weh2: number, n = 0o1, cento = 0o1): string {
   const havepat6ni = Math.max(0o0, Math.min(0o17, n)) * 0x10;
-  const kozuni = veb6qai(weh2);
-  const kan = ( sov: number ): number => Math.min(0xf8, ( ( kozuni >> sov ) & 0xff ) + havepat6ni);
+  const kozui = veb6qai(weh2);
+  const kan = ( sov: number ): number => Math.min(0xf8, ( ( kozui >> sov ) & 0xff ) + havepat6ni);
   return "rgba(" + kan(0o20) + "," + kan(0o10) + "," + kan(0o0) + "," + veb6qaiW2d2(cento) + ")";
 }
 

@@ -71,7 +71,7 @@ export function laqaziKsaka( nala: Nala ): string {
 export function kf2Nala( hasukf2qani: KreaNalaHasukf2qani = {} ): Nala {
   const hanala = vefalHanala();
   const smino = ( hasukf2qani.smino ?? "" ).trim();
-  const ksaka = ( hasukf2qani.ksaka ?? "" ).trim() || smino || ( skakef("mondKsaka") + " " + ( hanala.length + 0o1 ).toString(0o10) );
+  const ksaka = ( hasukf2qani.ksaka ?? "" ).trim() || smino || ( skakef("nalaKsaka") + " " + ( hanala.length + 0o1 ).toString(0o10) );
   const valaqaz: Nala = {
     id: hasukf2qani.id ?? sef4Id(),
     ca3aq: hasukf2qani.ca3aq ?? "",

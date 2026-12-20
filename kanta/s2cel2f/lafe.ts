@@ -9,7 +9,7 @@ import { kf2S2k61o } from "./vula.js";
 import { k2reiVacepu } from "./nesakf6ni.js";
 
 const vop2vula12nanu = document.getElementById("vop2vula12nanu")!;
-const ca12naSoqte = document.getElementById("butAgordHasoqte")!;
+const ca12naSoqte = document.getElementById("butKu1oHasoqte")!;
 const paqVula = document.getElementById("paqVula")!;
 const m7xVula = document.getElementById("m7xVula")!;
 const pudalVula = document.getElementById("pudalVula")!;

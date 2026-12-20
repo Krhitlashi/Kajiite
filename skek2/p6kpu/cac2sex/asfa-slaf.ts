@@ -46,15 +46,15 @@ function k2fKsik(kuns2bana: CanvasRenderingContext2D, weh2: number): void {
 }
 
 export const kf2AsfanSlafCac2sex = ve3aqTahaq((): THREE.CanvasTexture => {
-  const kozuni = 0xb868d0;
+  const kozui = 0xb868d0;
   const sefini = 0o1000, l6da = 0o2000;
   return kf2P2t6zoTahaq(sefini, l6da, ( kuns2bana ) => {
     kuns2bana.clearRect(0o0, 0o0, sefini, l6da);
     const kxa = kf2Kxa();
-    k2fSiraq(kuns2bana, kxa, kozuni, 0o30, 0o4);
+    k2fSiraq(kuns2bana, kxa, kozui, 0o30, 0o4);
     kuns2bana.save();
     kuns2bana.clip(kxa);
-    k2fKsik(kuns2bana, kozuni);
+    k2fKsik(kuns2bana, kozui);
     kuns2bana.restore();
   }, [ 0o1, 0o1 ], { vas2flof: THREE.ClampToEdgeWrapping });
 });

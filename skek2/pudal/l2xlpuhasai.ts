@@ -29,7 +29,7 @@ const LAPEQSAHAKANI = 0o130/0o100;
 export function vepaqCaceme(cac2sex: THREE.CanvasTexture): PudalCaceme {
   const hate2 = new THREE.Group();
   const lalscace = kf2LalscaceCac2sex({
-    kozuni: "rgb(224,240,232)", qar6xe: "rgb(152,200,184)",
+    kozui: "rgb(224,240,232)", qar6xe: "rgb(152,200,184)",
     poluso: "rgb(192,232,208)", polusaG2sa: 0o45/0o100, hacehe: 0o470,
   });
   const soq = kf2Soqe(lalscace, cac2sex, S2qena, 0xd8f0e8, 0x286858);

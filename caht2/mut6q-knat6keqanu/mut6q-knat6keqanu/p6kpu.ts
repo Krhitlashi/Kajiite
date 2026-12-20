@@ -2,7 +2,7 @@
 
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { catsaraTonan, catsaraQatsiiken, kf2GelesTsijen }
+import { kf2K2fcakukC2c2k, kf2QatsiikeCana, kf2GelesᶅijeCakamaha }
   from "../../../skek2/p6kpu/1ije.js";
 import { kozonuL6da } from "../../../kanta/nala/mut6q-soza.js";
 import { hagek2fhagasai, mut6qK6h6Weh2En } from "../../../skek2/p6kpu/mut6q-haweh2.js";
@@ -297,15 +297,15 @@ async function eniri3D(): Promise<void> {
     catahaq3d = new THREE.PerspectiveCamera(0o62, 0o1, 0o1, 0o4770);
     catahaq3d.position.set(0o400, 0o300, 0o400);
     tona3d = new THREE.WebGLRenderer({ canvas: bal23d, antialias: true });
-    catsaraTonan( tona3d );
+    kf2K2fcakukC2c2k( tona3d );
 
-    kf2GelesTsijen( kagani3d, {
+    kf2GelesᶅijeCakamaha( kagani3d, {
       canaWeh2: 0xb8d8e8, kozuWeh2: 0x384838, canaVem2: 0o35/0o40,
-      sotsiiWeh2: 0xf8f0d8, sotsiiVem2: 0o43/0o40,
-      sotsiiHaxekuxa: [ -0o400, 0o470, 0o300 ],
+      sunaWeh2: 0xf8f0d8, sunaVem2: 0o43/0o40,
+      sunaHaxekuxa: [ -0o400, 0o470, 0o300 ],
       vetem2Weh2: 0x404848, vetem2Vem2: 0o15/0o40,
     } );
-    catsaraQatsiiken( kagani3d, tona3d );
+    kf2QatsiikeCana( kagani3d, tona3d );
 
     hakama3d = new OrbitControls(catahaq3d, tona3d.domElement);
     hakama3d.target.set(0o0, 0o0, 0o0);

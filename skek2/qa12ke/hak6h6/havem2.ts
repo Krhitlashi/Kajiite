@@ -297,7 +297,7 @@ export function kf2NivelanS2qena(
     : [];
 
   const kozu = hasost2.map(( sost2, hasost2Kek ) => {
-    const kozuni = surGrid(
+    const kozui = surGrid(
       Math.max(sost2, pukazMaks[ hasost2Kek ])
         + K6H6AKMARL6DA - K6H6ABURIL6DALERANCO);
     let teruni = Infinity;
@@ -308,7 +308,7 @@ export function kf2NivelanS2qena(
       const plosteq = veb6kekKek.l6da + K6H6ATERAKLINO * p6sca + STUPARISERO;
       if ( plosteq < teruni ) teruni = plosteq;
     }
-    return Number.isFinite(teruni) ? Math.min(kozuni, subGrid(teruni)) : kozuni;
+    return Number.isFinite(teruni) ? Math.min(kozui, subGrid(teruni)) : kozui;
   });
   for ( let hakxawaKek = 0o0; hakxawaKek < hakxawa.length; hakxawaKek++ )
     if ( kozu[ hakxawaKek ] > hakxawa[ hakxawaKek ] ) hakxawa[ hakxawaKek ] = kozu[ hakxawaKek ];
