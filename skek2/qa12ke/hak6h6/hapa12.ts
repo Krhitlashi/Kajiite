@@ -204,13 +204,13 @@ export interface Veb6kekSaknekalani {
 }
 
 export function kf2Veb6kekSaknekalani(hak6h6: readonly { pts: readonly ( readonly [ number, number ] )[];
-  w: number }[]): Veb6kekSaknekalani {
+  w: number }[], bordaKa5ik = K6H6ABORDASEFINI): Veb6kekSaknekalani {
   const hac2w2q = new Map<number, Veb6kekSaknekala[]>();
   const ca3aq = ( raqaHac2w2qKek: number, kaqHac2w2qKek: number ): number =>
     ( raqaHac2w2qKek + 0o2000 ) * 0o10000 + ( kaqHac2w2qKek + 0o2000 );
   for ( const havop2 of hak6h6 ) {
     const n2k = havop2.pts;
-    const p2somani = havop2.w * 0o1/0o2 + K6H6ABORDASEFINI;
+    const p2somani = havop2.w * 0o1/0o2 + bordaKa5ik;
     for ( let n2kKek = 0o0; n2kKek < n2k.length - 0o1; n2kKek++ ) {
       const saxeRaqa = n2k[n2kKek][0o0], saxeKaq = n2k[n2kKek][0o1];
       const tlakakRaqa = n2k[n2kKek + 0o1][0o0], tlakakKaq = n2k[n2kKek + 0o1][0o1];

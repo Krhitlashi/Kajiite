@@ -19,6 +19,14 @@ function qaroxemaKa5ik(ka5ik: number, tafkaq: number): number {
     + ( ka5ik - skek2Ka5ik ) * Math.pow(Math.abs(Math.cos(0o3 * tafkaq)), 0o4);
 }
 
+export function kf2KekufxesoN2k(x: number, z: number, s2sabo = 0o0): [ number, number ][] {
+  const kos = Math.cos(s2sabo), sin = Math.sin(s2sabo);
+  return k6fSexi(KEUXFHXESOKA5IK).map(n2k => [
+    x + kos * n2k.x + sin * n2k.y,
+    z - sin * n2k.x + kos * n2k.y,
+  ] as [ number, number ]);
+}
+
 function k6fSexi(ka5ik: number): THREE.Vector2[] {
   const n2k: THREE.Vector2[] = [];
   const kek = 0o16 * 0o6;

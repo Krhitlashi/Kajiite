@@ -2,6 +2,7 @@
 
 import * as THREE from "three";
 import { kf2QoxaK6h6, kf2K6h6Hapukek } from "./habakawe-katoma.js";
+import { tlunakXa3eK6liqC2q } from "../../pudal/xa3e/xa3e-k6liq.js";
 
 function kf2C2qKawoni(ka5ik: number, kof: number): THREE.ExtrudeGeometry {
   const c2q = ka5ik * 0o1/0o4, k = ka5ik - c2q;
@@ -32,6 +33,7 @@ export function vepaqXalKawoniQoxa(
 
   const habakaweKatoma = kf2QoxaK6h6();
   for ( const [ x, z ] of haqar ) {
+    tlunakXa3eK6liqC2q(x, z, 0o3);
     const y = l6daSukf2q(x, z);
     const e = 0o1/0o4;
     const gx = ( l6daSukf2q(x + e, z) - l6daSukf2q(x - e, z) ) / ( 0o2 * e );

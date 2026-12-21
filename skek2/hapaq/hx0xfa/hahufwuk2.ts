@@ -9,6 +9,7 @@ import { kf2Falekon } from "./faleko.js";
 import { veb6qaiWeh2, veb6qaiW2d2 } from "../../p6kpu/haweh2.js";
 import { HUFWUK2TSIJE } from "../../p6kpu/so3akak.js";
 import type { HxeuxfaRaqa, HxeuxfaKanta } from "./hahunaq.js";
+import { tlunakXa3eK6liqC2q } from "../../pudal/xa3e/xa3e-k6liq.js";
 export function vepaqHxeuxfoHatoxemani(qena: THREE.Scene,
   hxeuxfaRaqa: HxeuxfaRaqa[],
   t6g6Pukek: THREE.MeshStandardMaterial,
@@ -32,6 +33,7 @@ export function vepaqHxeuxfoHatoxemani(qena: THREE.Scene,
   }
 
   for ( const raqa of hxeuxfaRaqa ) {
+    tlunakXa3eK6liqC2q(raqa.x, raqa.z, 0o5/0o10);
     const s2sabo = raqa.s2sabo ?? Math.PI / 0o4;
     const cel2nu = new THREE.CylinderGeometry(0o5/0o40, 0o13/0o40, 0o155/0o40, 0o4, 0o1);
     cel2nu.rotateY(s2sabo);

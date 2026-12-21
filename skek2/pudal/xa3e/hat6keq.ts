@@ -8,6 +8,7 @@ import { jaqoHaga, sefiniP2somani, type Cel2Raqa } from "./raqa.js";
 import { bs2, tsasa, tsasaVem2, SKULPTA as SKULPTAVEM2, SKULPTAPASO,
   SKULPTAORIGINO, type Bs2 } from "../../../kanta/nala/mut6q-soza.js";
 import { baz2Tona as s2qenaTona } from "../../../kanta/k2fe/fkabe.js";
+import { tlunakXa3eK6liqC2q } from "./xa3e-k6liq.js";
 
 function vepaqHat6keqQoxaKefou(tk2ni = 0o1): THREE.BufferGeometry {
   const cecax2l = new THREE.SphereGeometry(0o1, 0o20, 0o10);
@@ -107,6 +108,7 @@ export function vepaqJaqoHat6keq(qena: THREE.Scene,
       weh2.setHex(weh2Cax2lo[( sakxoCasacakai() * weh2Cax2lo.length ) | 0o0]));
     hatHat6keqVem2[qoxaK2fe]++;
     neq2qHat6keq.push({ raq, kaq, l6da: l6da, p6zukani: p6zukL6da });
+    tlunakXa3eK6liqC2q(raq, kaq, Math.min(0o1, p6zukL6da * 0o11/0o10));
     hat6keqK2fe++;
   }
 
@@ -192,6 +194,7 @@ export function vepaqSoqHat6keq(qena: THREE.Scene,
     hat6keq.setMatrixAt(tom6K2fe, raqaQoxa);
     hat6keq.setColorAt(tom6K2fe, weh2.setHex(weh2Cax2lo[( sakxoCasacakai() * weh2Cax2lo.length ) | 0o0]));
     neq2qHat6keq.push({ raq, kaq, l6da: l6da, p6zukani: p6zukL6da });
+    tlunakXa3eK6liqC2q(raq, kaq, Math.min(0o1, p6zukL6da * 0o11/0o10));
   }
 
   hat6keq.instanceMatrix.needsUpdate = true;
@@ -253,6 +256,7 @@ export function vepaqTu5ekaniHat6keq(qena: THREE.Scene,
       hatCakamaha[qoxaK2fe].setColorAt(hat6keqVem2[qoxaK2fe], weh2.setHex(weh2Cax2lo[( sakxoCasacakai() * weh2Cax2lo.length ) | 0o0]));
       hat6keqVem2[qoxaK2fe]++;
       neq2qHat6keq.push({ raq: raqHat6keq, kaq: kaqHat6keq, l6da: l6da, p6zukani: p6zukL6da });
+      tlunakXa3eK6liqC2q(raqHat6keq, kaqHat6keq, Math.min(0o1, p6zukL6da * 0o11/0o10));
     }
   }
 

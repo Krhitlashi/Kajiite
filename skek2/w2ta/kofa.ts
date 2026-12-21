@@ -9,6 +9,17 @@ export const KOFATERU = 0o7/0o20;
 
 const kuhalKofaPukaz = new THREE.MeshStandardMaterial({ color: 0xd8b068, metalness: 0o3/0o4, roughness: 0o3/0o10 });
 
+function tlunakXa3eK6liq(
+  hate2: THREE.Group,
+  kanto: number, ksoko: number, l6da: number,
+  sefini: number, jufu: number
+): void {
+  const k6liq = new THREE.Object3D();
+  k6liq.position.set(kanto, l6da, ksoko);
+  k6liq.userData.xa3eK6liq = Math.hypot(sefini / 0o2, jufu / 0o2);
+  hate2.add(k6liq);
+}
+
 export function tlunakKofa(
   hate2: THREE.Group,
   kanto: number, ksoko: number, l6da: number,
@@ -24,6 +35,7 @@ export function tlunakKofa(
   pukaz.position.set(kanto, l6da + 0o2/0o10 + 0o3/0o20 - 0o1/0o40 - 0o1/0o100, ksoko);
   pukaz.castShadow = true;
   hate2.add(pukaz);
+  tlunakXa3eK6liq(hate2, kanto, ksoko, l6da, sefini, jufu);
 }
 
 export function tlunakKofaCacap2baz2(
@@ -43,6 +55,7 @@ export function tlunakKofaCacap2baz2(
   pukaz.rotation.y = tafkaq;
   pukaz.castShadow = true;
   hate2.add(pukaz);
+  tlunakXa3eK6liq(hate2, kanto, ksoko, l6da, 0o12/0o10, 0o4/0o10);
 }
 
 export function tlunakKofaMangx(

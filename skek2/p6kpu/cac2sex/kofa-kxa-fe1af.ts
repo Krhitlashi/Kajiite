@@ -10,10 +10,10 @@ export const kf2HerbanTavolanKlinganCac2sex = ve3aqTahaq((): THREE.CanvasTexture
 
     // ⟨ ſ͔ɭɹ ɭl̀э ʌ ᶅſɔ ֭ſɭɹ ⟅ 📃 ⟩
     const ks2bu = x2paKs2bu(kuns2bana, 0o0, l6da, 0o0, 0o0, [
-      [ 0x507868, 0o1 ],
-      [ 0x70a088, 0o1 ],
-      [ 0x98c098, 0o1 ],
-      [ 0xe8e8c0, 0o1 ],
+      [ 0xd0dcd0, 0o1 ],
+      [ 0xe0ecd8, 0o1 ],
+      [ 0xecf4e0, 0o1 ],
+      [ 0xf8f8f0, 0o1 ],
     ], [ 0o0, 0o15/0o100, 0o45/0o100, 0o1 ]);
     kuns2bana.fillStyle = ks2bu;
     kuns2bana.fillRect(0o0, 0o0, sefini, l6da);

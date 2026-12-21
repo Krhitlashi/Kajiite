@@ -40,12 +40,13 @@ import { vepaqSo3akakSost2cel2sai } from "../../skek2/pudal/xa3e/so3akak-hasost2
 import { vepaqCetku, vepaqCake } from "../../skek2/pudal/xa3e/ha1ake.js";
 import { vepaqFe1af,
   vepaqFe1afS2xuru } from "../../skek2/pudal/xa3e/fe1af/fe1af-kek.js";
-import { vepaqXa3eTanek, XA3EKAKOVEM2 } from "../../skek2/pudal/xa3e/fe1af/fe1af.js";
+import { vepaqXa3eTanek, vepaqK6h6Xa3e, XA3EKAKOVEM2 } from "../../skek2/pudal/xa3e/fe1af/fe1af.js";
 import { k6h6Teru, k6h6TeruDeVeb6kek } from "../../skek2/qa12ke/hak6h6/haqoxa.js";
 import { KEUXFHXESOKA5IK } from "../../skek2/w2ta/kubes.js";
+import { SANKTEJABAZPA12KROMO } from "../../skek2/hapaq/satalaj/haqoxa.js";
 import {
-  K6H6AAKVAKLARANCO, K6H6ADIORITAP2SOMANI, K6H6AEKSTERAP2SOMANI, K6H6ATRUAP2SOMANI,
-  K6H6AKMARL6DA, surGrid } from "../../skek2/qa12ke/hak6h6/havecax2l.js";
+  K6H6AAKVAKLARANCO, K6H6ABORDASEFINI, K6H6ADIORITAP2SOMANI, K6H6AEKSTERAP2SOMANI,
+  K6H6ATRUAP2SOMANI, K6H6AKMARL6DA, surGrid } from "../../skek2/qa12ke/hak6h6/havecax2l.js";
 import { vepaqXalKawoniQoxa } from "../../skek2/qa12ke/hak6h6/neteru-pukaz.js";
 import { vepaqQakaj2 } from "../../skek2/qa12ke/qakaj2.js";
 import { C2KANUFINAL6DA, C2KANUAKVAKLARANCO, vepaqC2kanu } from "../../skek2/qa12ke/qakaj2/c2kanu.js";
@@ -72,6 +73,8 @@ import { vepaqJaqoHat6keq } from "../../skek2/pudal/xa3e/hat6keq.js";
 import { kf2C2xBaskek2Pik } from "../../skek2/w2ta/m7x/pik.js";
 import { kf2InternanKanta } from "../../skek2/hapaq/hac2h2/kanta.js";
 import { kradaPunkto } from "./krado.js";
+import { tlunakXa3eK6liqC2q, kf2Xa3eK6liqC2qHat,
+  vakox2qXa3eK6liqC2q } from "../../skek2/pudal/xa3e/xa3e-k6liq.js";
 
 export async function vepaqNalaKanta(
   qena: THREE.Scene,
@@ -112,6 +115,25 @@ export async function vepaqNalaKanta(
   const vepaqHahate = hakaxte.flatMap(hakaxteKek => hakaxteKek.vepaqHahate);
   const haqotawaHamaxema = hakaxte.flatMap(hakaxteKek => hakaxteKek.haqotawaHamaxema);
   const kekufxesoHaqar = hakaxte.flatMap(hakaxteKek => hakaxteKek.kekufxesoHaqar);
+
+  // ⟨ ſɭэ ֭ſɭэ ʌ ſɭɹ ſןᴜ ⟅ 📃 ⟩
+  vakox2qXa3eK6liqC2q();
+  const xa3ePozicio = new THREE.Vector3();
+  for ( const hate2 of vepaqHahate ) {
+    hate2.updateWorldMatrix(true, true);
+    hate2.traverse(obj => {
+      const k6liqKa5ik = obj.userData.xa3eK6liq;
+      if ( typeof k6liqKa5ik !== "number" ) return;
+      obj.getWorldPosition(xa3ePozicio);
+      tlunakXa3eK6liqC2q(xa3ePozicio.x, xa3ePozicio.z, k6liqKa5ik);
+    });
+  }
+  const paqBordo = vepaqPudal.map(kak => ({
+    x: kak.x, z: kak.z, w: kak.w, d: kak.d, rot: kak.rot,
+    krom: kak.type === "ka5asexazxipo" ? 0o2 + 0o1/0o20
+      : kak.type === "qaman2" && ( kak.psaz ?? 0o0 ) > 0o0
+        ? SANKTEJABAZPA12KROMO / 0o2 + 0o1/0o20 : 0o0,
+  }));
 
   const qox2n2kHavop2ni: Kas2kantaDitlakak[] = hakaxte.flatMap(hakaxteKek => hakaxteKek.kas2kantaHavop2ni);
   const qox2n2kHaveb6kek: [ number, number ][] = hakaxte.flatMap(hakaxteKek => hakaxteKek.tamc2kHan2k);
@@ -455,7 +477,7 @@ export async function vepaqNalaKanta(
     kekkozusai.push(raqa);
   }
   const hxeuxfoPa12Haqar = HatoxemaniK2pa.filter(zace => zace.pudal === "hxeuxfoPa12");
-  const k6h6Tsiike = ( raqa: number, kaq: number, surok: number ) => {
+  const k6h6Xa3eTsiike = ( raqa: number, kaq: number, surok: number ) => {
     const qox2n2kQakaj2 = Math.ceil(surok / kozuP2somani) + 0o1;
     const qox2n2kRaqa = Math.floor(raqa / kozuP2somani), qox2n2kKaq = Math.floor(kaq / kozuP2somani);
     const surok2 = surok * surok;
@@ -469,6 +491,10 @@ export async function vepaqNalaKanta(
         }
       }
     }
+    return false;
+  };
+  const k6h6Tsiike = ( raqa: number, kaq: number, surok: number ) => {
+    if ( k6h6Xa3eTsiike(raqa, kaq, surok) ) return true;
     const pa12Plosteq2 = ( surok + 0o3 ) * ( surok + 0o3 );
     for ( let saxeni = 0o0; saxeni < hxeuxfoPa12Haqar.length; saxeni++ ) {
       const raqaH6kuni = raqa - hxeuxfoPa12Haqar[saxeni].x, kaqH6kuni = kaq - hxeuxfoPa12Haqar[saxeni].z;
@@ -514,31 +540,64 @@ export async function vepaqNalaKanta(
   };
 
   // ⟨ ſɭэ ʌ ſɭw ʌ ſɟɔ ſןᴜȝ ｡ }ʃɹƽ ｡ ſɭᴜ ʌ ſןɹ ｡ }ʃɹƽ ｡ ſɭᴜ ʌ ſɟᴜ ʌ ɭʃw ɭʃᴜ ʌ ſɭˬɔƽ ʌ ſɭᴜ ʌ ſɔ ｡ ſɭᴜc̗ ɭʃɹ ʌ ſɭɔ }ʃɹȝ ｡ ſɭᴜ ʌ ſɭˬꞇƽ ⟅ 📃 ⟩
-  const paqKp6taf = new N2kKp6taf<{ x: number; z: number; ka5ik: number }>(0o20);
+  const paqBordoHat = paqBordo.map(paq => {
+    const kos = Math.cos(paq.rot), sin = Math.sin(paq.rot);
+    return { x: paq.x, z: paq.z, kos, sin,
+      hw: paq.w / 0o2 + paq.krom, hd: paq.d / 0o2 + paq.krom };
+  });
+  const paqKp6taf = new N2kKp6taf<typeof paqBordoHat[ number ]>(0o20);
   let plosteqKa5ik = 0o0;
-  for ( const vepaqVop2 of vepaqPudal ) {
-    const ka5ik = vepaqVop2.w * 0o23/0o40;
+  for ( const paq of paqBordoHat ) {
+    const ka5ik = Math.hypot(paq.hw, paq.hd);
     if ( ka5ik > plosteqKa5ik ) plosteqKa5ik = ka5ik;
-    paqKp6taf.neq2q(vepaqVop2.x, vepaqVop2.z, { x: vepaqVop2.x, z: vepaqVop2.z, ka5ik });
+    paqKp6taf.neq2q(paq.x, paq.z, paq);
   }
-  const paqTsiike = ( raqa: number, kaq: number, surok: number ) => {
-    const hatsiike = paqKp6taf.hatsiike(raqa, kaq, surok + plosteqKa5ik);
-    for ( const vepaqH6k6 of hatsiike ) {
-      const raqaH6kuni = raqa - vepaqH6k6.x, kaqH6kuni = kaq - vepaqH6k6.z;
-      const plosteq = vepaqH6k6.ka5ik + surok;
-      if ( raqaH6kuni * raqaH6kuni + kaqH6kuni * kaqH6kuni < plosteq * plosteq ) return true;
+  let xa3eK6liqKp6taf = new N2kKp6taf<{ raq: number; kaq: number; ka5ik: number }>(0o10);
+  let xa3eK6liqPlosteq = 0o0;
+  const kf2Xa3eK6liqKp6taf = (): void => {
+    xa3eK6liqKp6taf = new N2kKp6taf(0o10);
+    xa3eK6liqPlosteq = 0o0;
+    for ( const k6liq of kf2Xa3eK6liqC2qHat() ) {
+      if ( k6liq.ka5ik > xa3eK6liqPlosteq ) xa3eK6liqPlosteq = k6liq.ka5ik;
+      xa3eK6liqKp6taf.neq2q(k6liq.raq, k6liq.kaq, k6liq);
     }
-    return false;
   };
-  const paqW2d2 = ( raqa: number, kaq: number, maks: number ): number => {
+  kf2Xa3eK6liqKp6taf();
+  const paqBordoW2d2 = ( raqa: number, kaq: number, maks: number ): number => {
     const hatsiike = paqKp6taf.hatsiike(raqa, kaq, maks + plosteqKa5ik);
     let kmaHafe = Infinity;
-    for ( const vepaqH6k6 of hatsiike ) {
-      const h6kuni = Math.hypot(raqa - vepaqH6k6.x, kaq - vepaqH6k6.z) - vepaqH6k6.ka5ik;
+    for ( const paq of hatsiike ) {
+      const raqaH6kuni = raqa - paq.x, kaqH6kuni = kaq - paq.z;
+      const lx = paq.kos * raqaH6kuni - paq.sin * kaqH6kuni;
+      const lz = paq.sin * raqaH6kuni + paq.kos * kaqH6kuni;
+      const hw = Math.abs(lx) - paq.hw, hd = Math.abs(lz) - paq.hd;
+      const h6kuni = Math.hypot(Math.max(hw, 0o0), Math.max(hd, 0o0)) + Math.min(Math.max(hw, hd), 0o0);
       if ( h6kuni < kmaHafe ) kmaHafe = h6kuni;
     }
     return kmaHafe;
   };
+  const xa3eK6liqW2d2 = ( raqa: number, kaq: number, maks: number ): number => {
+    const hatsiike = xa3eK6liqKp6taf.hatsiike(raqa, kaq, maks + xa3eK6liqPlosteq);
+    let kmaHafe = Infinity;
+    for ( const k6liq of hatsiike ) {
+      const h6kuni = Math.hypot(raqa - k6liq.raq, kaq - k6liq.kaq) - k6liq.ka5ik;
+      if ( h6kuni < kmaHafe ) kmaHafe = h6kuni;
+    }
+    return kmaHafe;
+  };
+  const xa3eK6liqTsiike = ( raqa: number, kaq: number, surok: number ): boolean => {
+    const hatsiike = xa3eK6liqKp6taf.hatsiike(raqa, kaq, surok + xa3eK6liqPlosteq);
+    for ( const k6liq of hatsiike ) {
+      const raqaH6kuni = raqa - k6liq.raq, kaqH6kuni = kaq - k6liq.kaq;
+      const plosteq = k6liq.ka5ik + surok;
+      if ( raqaH6kuni * raqaH6kuni + kaqH6kuni * kaqH6kuni < plosteq * plosteq ) return true;
+    }
+    return false;
+  };
+  const paqTsiike = ( raqa: number, kaq: number, surok: number ): boolean =>
+    paqBordoW2d2(raqa, kaq, surok) < surok || xa3eK6liqTsiike(raqa, kaq, surok);
+  const paqW2d2 = ( raqa: number, kaq: number, maks: number ): number =>
+    Math.min(paqBordoW2d2(raqa, kaq, maks), xa3eK6liqW2d2(raqa, kaq, maks));
   const cel2 = neq2qHacel2(l6da, 0o1400, 0o600, tsasaS2tona, k6h6Tsiike, paqTsiike,
     0o53104, [], 0o10, undefined, LOTABS2);
   const lam2vHasost2cel2sai = vepaqQacel2(qena, cel2);
@@ -585,10 +644,18 @@ export async function vepaqNalaKanta(
     pts: [ [ ponta.ax, ponta.az ], [ ponta.bx, ponta.bz ] ], w: ponta.w * 0o1/0o2 } ) );
   const veb6kekSaknekalani = kf2Veb6kekSaknekalani([ ...k21eHavop2ni, ...pontaHavop2ni ]);
 
-  await vepaqXa3eTanek(qena, jesi, l6da, tsasaS2tona, k6h6Tsiike,
+  kf2Xa3eK6liqKp6taf();
+  await vepaqXa3eTanek(qena, jesi, l6da, tsasaS2tona, k6h6Xa3eTsiike,
     paqTsiike, undefined,
     XA3EKAKOVEM2, k6h6W2d2, kekufxesoW2d2,
     ( raqa, kaq ) => veb6kekSaknekalani.veb6kek(raqa, kaq), paqW2d2);
+
+  const k6h6BordaVeb6kek = kf2Veb6kekSaknekalani([ ...k21eHavop2ni, ...pontaHavop2ni ],
+    K6H6ABORDASEFINI + 0o1/0o4);
+  await vepaqK6h6Xa3e(qena, jesi, l6da, tsasaS2tona, paqTsiike,
+    [ ...k21eHavop2ni, ...pontaHavop2ni ],
+    ( raqa, kaq ) => k6h6BordaVeb6kek.veb6kek(raqa, kaq),
+    undefined, paqBordo, kekufxesoHaqar, kf2Xa3eK6liqC2qHat(), paqW2d2);
 
   // ⟪ ᶅſɔ ɽ͑ʃ'ɔ 📃 ⟩
   await jesi();

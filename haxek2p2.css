@@ -77,7 +77,10 @@ body > button:nth-of-type(2) { inset-inline-start: calc(var(--អារេងព
 :is(div.sozanu, thala.sozanu):not(:nth-of-type(5)) { right: calc(var(--អារេងព៏) + var(--ព្តាមា)); bottom: calc(72px + var(--ព្សារ)); }
 thala.sozanu:has(> sabosuc2w2q) { left: calc(var(--អារេងព៏) + var(--ច្តាមា)); top: calc(72px + var(--សុហ្រា)); }
 #vop2, #hasoqte { inset: calc(72px + var(--សុហ្រា)) calc(var(--អារេងព៏) + var(--ព្តាមា)) calc(72px + var(--ព្សារ)) calc(var(--អារេងព៏) + var(--ច្តាមា)); max-inline-size: none; max-block-size: none; align-self: auto; }
-div.sozanu { max-block-size: calc(100% - 160px); }
+div.sozanu { max-block-size: calc(100% - 160px); max-inline-size: calc(100% - 32px); }
+html[lang="ja"] div.sozanu { max-block-size: calc(100% - 32px); max-inline-size: calc(100% - 160px); }
+div.sozanu > thala { box-sizing: border-box; max-inline-size: 100%; max-block-size: 100%; overflow: auto; overscroll-behavior: contain; }
+div.sozanu > thala > * { flex: 0 0 auto; }
 thala.sozanu:has(> div) { overflow: hidden; }
 thala.sozanu:has(> div) > div:first-of-type { flex: 0 0 auto; }
 thala.sozanu:has(> div) [data-qaroxema] { flex: 1 1 auto; min-block-size: 0; overflow: auto; overscroll-behavior: contain; }
