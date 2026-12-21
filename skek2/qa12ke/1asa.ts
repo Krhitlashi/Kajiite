@@ -234,16 +234,16 @@ function kf2Pukek1asa(qena: THREE.Scene, k6liqita = false): THREE.ShaderMaterial
       THREE.UniformsLib.fog,
       {
         uStih2: { value: 0o0 },
-        uWeh2Vk2f: { value: new THREE.Color(veb6qaiWeh2(0x285888)) },
-        uWeh2Soza: { value: new THREE.Color(veb6qaiWeh2(0x389898)) },
-        uWeh2Boponi: { value: new THREE.Color(veb6qaiWeh2(0x58c0b8)) },
+        uWeh2Vk2f: { value: new THREE.Color(veb6qaiWeh2(0x283850)) },
+        uWeh2Soza: { value: new THREE.Color(veb6qaiWeh2(0x3860b0)) },
+        uWeh2Boponi: { value: new THREE.Color(veb6qaiWeh2(0x4898d0)) },
 
         uTeru: cana?.uTeru ?? { value: new THREE.Color(veb6qaiWeh2(0x78a8c0)) },
         uSost2: cana?.uSost2 ?? { value: new THREE.Color(veb6qaiWeh2(0xb8d0d8)) },
         uPsaz: cana?.uPsaz ?? { value: new THREE.Color(veb6qaiWeh2(0xe0e8e8)) },
         uSunaWeh2: cana?.uSunaWeh2 ?? { value: new THREE.Color(veb6qaiWeh2(0xf8f0d8)) },
-        uWeh2Dci: { value: new THREE.Color(veb6qaiWeh2(0x88d0c8)) },
-        uWeh2Bex: { value: new THREE.Color(veb6qaiWeh2(0x78c8c0)) },
+        uWeh2Dci: { value: new THREE.Color(veb6qaiWeh2(0xf0f878)) },
+        uWeh2Bex: { value: new THREE.Color(veb6qaiWeh2(0xffffff)) },
         uSunaC2w2q: cana?.uSunaC2w2q ?? { value: new THREE.Vector3(0o4/0o10, 0o63/0o100, 0o23/0o100).normalize() },
       },
     ]),
@@ -313,10 +313,7 @@ function kf2Pukek1asa(qena: THREE.Scene, k6liqita = false): THREE.ShaderMaterial
         float ehoRubando = smoothstep( 0.5625, 0.875, ehoOnd ) * ehoDamp;
         float ehoKerno = smoothstep( 0.8125, 0.96875, ehoOnd ) * ehoDamp;
 
-        // Flowing KNAKEHE water surface texture: organic current ribbons + soft shallow caustic rings
         float fluaRubando = smoothstep( 0.25, 0.75, 0.5 + 0.5 * kurbD ) * smoothstep( 0.25, 0.75, 0.5 + 0.5 * kurbE );
-        float kaustiko = smoothstep( 0.5625, 0.875, 0.5 + 0.5 * sin( xz.x * 0.28125 + kurbB * 1.5 + uStih2 * 0.375 )
-          * cos( xz.y * 0.25 + kurbA * 1.5 - uStih2 * 0.28125 ) ) * ( 1.0 - profondo * 0.75 );
         float profundaSvel = smoothstep( 0.25, 0.75, 0.5 + 0.5 * kurbC ) * ( 1.0 - ehoDamp * 0.5 );
         vec3 vidoC2w2q = normalize(cameraPosition - vSozaHaxekuxa);
         vec3 n1asa = normalize( vec3(
@@ -338,21 +335,36 @@ function kf2Pukek1asa(qena: THREE.Scene, k6liqita = false): THREE.ShaderMaterial
           - ehoRubando * 0.875
           - ehoKerno * 0.625
           - fluaRubando * 0.75
-          - kaustiko * 0.6875
           - profundaSvel * 0.5625
           - bordaMenisko * 0.9375
           - fresnel * 1.125
           - sunGlint * 1.5;
-        vec3 canaRef = mix( uPsaz, uSost2, clamp( vidoC2w2q.y * 1.5, 0.0, 1.0 ) );
-        vec3 baza1asa = mix( uWeh2Boponi, uWeh2Soza, smoothstep( 0.3125, 0.875, profondo ) * 0.5625 );
-        baza1asa = mix( baza1asa, canaRef, fresnel * 0.4375 );
-        baza1asa = mix( baza1asa, uSunaWeh2, sunGlint * 0.375 );
-        vec3 havem210niWeh2 = pukazWeh2( baza1asa, max( 0.0, vem2 ) );
+        vec3 canaRef = mix( uTeru, uSost2, clamp( vidoC2w2q.y * 1.5, 0.0, 1.0 ) );
+        vec3 baza1asa = mix( uWeh2Boponi, uWeh2Soza, smoothstep( 0.3125, 0.875, profondo ) * 0.75 );
+        baza1asa = mix( baza1asa, canaRef, fresnel * 0.09375 );
+        baza1asa = mix( baza1asa, uSunaWeh2, sunGlint * 0.125 );
+        baza1asa = mix( baza1asa, vec3( 0.347, 0.347, 0.686 ),
+          step( 0.03125, dEho ) * ( 1.0 - step( 0.25, dEho ) ) * 0.75 );
+        float dciSiraq = ( 1.0 - smoothstep( 0.03125, 0.1875, dEho ) )
+          * smoothstep( 0.5, 0.9375, 0.5 + 0.5 * kurbE );
+        float dciKerno = smoothstep( 0.8125, 0.96875, ehoOnd ) * ehoDamp;
+        dciKerno = floor( dciKerno * 8.0 + 0.5 ) / 8.0;
+        float dci1ije = max( dciSiraq, dciKerno );
+        baza1asa = mix( baza1asa, uWeh2Dci,
+          step( 0.125, dci1ije ) * mix( 1.0, 0.625, smoothstep( 0.5, 2.5, dEho ) ) );
+        baza1asa = mix( baza1asa, uWeh2Bex,
+          step( 0.875, sunGlint ) * step( 0.75, dci1ije ) * 0.4375 );
+        vec3 havem210niWeh2 = pukazWeh2( baza1asa,
+          max( 0.0, vem2 ) * ( 1.0 - dci1ije * 0.9375 ) );
 
         float absorb = 1.0 - exp( -jufu * 0.21875 );
-        float w2d2Kof = 0.15625 + 0.5625 * absorb;
-        w2d2Kof = mix( w2d2Kof, 0.84375, fresnel * 0.5625 );
-        w2d2Kof = clamp( w2d2Kof + bordaMenisko * 0.21875 + sunGlint * 0.25, 0.0, 0.9375 );
+        float w2d2Kof = 0.09375 + 0.5 * absorb;
+        w2d2Kof = mix( w2d2Kof, 0.71875, fresnel * 0.125 );
+        w2d2Kof = clamp( w2d2Kof + bordaMenisko * 0.125 + sunGlint * 0.125
+          + dciSiraq * 0.375
+          + pow( floor( smoothstep( 0.625, 0.96875, ehoOnd ) * ehoDamp * 16.0 + 0.5 ) / 16.0, 2.0 ) * 0.5,
+          0.0, 0.875 );
+        w2d2Kof = floor( w2d2Kof * 16.0 + 0.5 ) / 16.0;
         ${m2m2JufuS2kanta}
 
         gl_FragColor = vec4( havem210niWeh2, w2d2Kof );
