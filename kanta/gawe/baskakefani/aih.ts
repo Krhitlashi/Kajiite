@@ -19,7 +19,7 @@ export const AIH: Record<string, string> = {
   // ⟪ }ʃᴜ j͐ʃᴜ 📃 ⟫
   "hate2Sxargxo": "}ʃᴜ j͐ʃᴜ",
   "b6tem2Subskribo": "ſɭᶗ‹ɔ ʌ j͑ʃ'ɔ ſןᴜȝ ⟅",
-  "b6tem2Satalo": "j͑ʃ'ɔ ſןᴜȝ ʌ ꞁȷ̀ɔ j͑ʃᴜ ɭʃᴜͷ̗ ſɭᴜͷ̗ ⟅",
+  "b6tem2Satalo": "j͑ʃ'ɔ ſןᴜȝ ʌ j͑ʃᴜ ɭʃᴜͷ̗ ⟅",
   "b6tem2Maha": "j͐ʃᴜɔ˞ ʌ j͐ʃɜ ɭʃᴜ ʌ ⺓ ʌ ŋᷠᴜ ֭ſɭᴜ ⟅",
 
   // ⟪ ſɟᴜ ſɭᴜ ŋᷠᴜ 📃 ⟫
@@ -30,7 +30,7 @@ export const AIH: Record<string, string> = {
   "catlaqHata": "WASD",
   "kamaSahax": "j͑ʃᴜ ֭ſɭᴜᶗ‹",
   "catlaqSahax": "Shift",
-  "kamaPu": "ſןw",
+  "kamaPu": "ſןw ֭ſɭᴜ",
   "catlaqKp6Qun2sai": "ſɭɘэ v ſ͕ɭw }ʃɹ j͑ʃᴜꞇ",
   "kamaKu3a": "ſɭw ſ̀ȷᴜ ʌ ſןᴜȝ",
   "catlaqKu3a": "E",
@@ -53,11 +53,11 @@ export const AIH: Record<string, string> = {
 
   // ⟪ j͑ʃ'ɜ ſןɹ j͐ʃc̗ᴜ 📃 ⟫
   "hate2Hak6h6": "ſɭэ ֭ſɭэ",
-  "ksakat2xaHelpo": "j͑ʃп́ɔ ſɭᴜ ı],ƨɔ ʌ ſᶘᴜ j͐ʃɹ",
+  "ksakat2xaHelpo": "j͑ʃп́ɔ ſɭᴜ ı],ƨɔ ʌ ſᶘᴜ j͐ʃɹ",
 
   // ⟪ ſɭэ ſᶘɔ 📃 ⟫
-  "caxlefkakaiP2d2": "ſɭw ſ̀ȷᴜ ʌ ⺓ ʌ ŋᷠᴜ ɽ͑ʃ'ɔ ɽ͑ʃ'ɹ j͑ʃᴜꞇ ⟅",
-  "caxlefkakaiSunta": "j͑ʃwc̗ ɭʃᴜ ʌ ⺓ ʌ ŋᷠᴜ ɽ͑ʃ'ɔ ɽ͑ʃ'ɹ j͑ʃᴜꞇ ⟅",
+  "caxlefkakaiP2d2": "ſɭw ſ̀ȷᴜ ʌ ⺓ ʌ ŋᷠᴜ ɽ͑ʃ'ɔ ɽ͑ʃ'ɹ ⟅",
+  "caxlefkakaiSunta": "j͑ʃwc̗ ɭʃᴜ ʌ ⺓ ʌ ŋᷠᴜ ɽ͑ʃ'ɔ ɽ͑ʃ'ɹ ⟅",
 
   // ⟪ ŋᷠɜⅎᶗ‹ 📃 ⟫
   "m7xFok0": "ſȷɜƽ ꞁȷ̀ɹ ŋᷠᴜ j͑ʃᴜꞇ • ı],ꞇƽ",
@@ -145,34 +145,34 @@ export const AIH: Record<string, string> = {
   // ⟪ ſןᴜ ſ͔ɭᴜ 📃 ⟫
   "hatePaga": "ſןᴜ ſ͔ɭᴜ",
   "pudalLiixkupukai": "j͐ʃɹᶗ‹ ſɭw ſןwƽ ꞁȷ̀ᴜꞇ",
-  "pudalS2kantaLiixkupukai": "j͐ʃᴜ ֭ſɭᴜƽ ʌ j͐ʃɹᶗ‹",
+  "pudalS2kantaLiixkupukai": "j͑ʃᴜ ֭ſɭᴜƽ ʌ j͐ʃɹᶗ‹",
   "pudalLiixcaxlefai": "j͐ʃɹᶗ‹ ſɟᴜ ı],ͷ̗ɔʞ ꞁȷ̀ᴜꞇ",
   "pudalS2kantaLiixcaxlefai": "ı],ɔ ſɭw ı],ᴜ ʌ j͐ʃɹᶗ‹",
   "pudalPleŭrobrakia": "j͐ʃɹᶗ‹ j͐ʃᴜ ſןw ֭ſɭᴜ j͑ʃᴜꞇ",
   "pudalS2kantaPleŭrobrakia": "j͑ʃɹ j͐ʃɹᶗ‹",
   "pudalTq2wa": "ſ͕ɭᴜ ɭʃɹ ᶅſᴜ",
-  "pudalS2kantaTq2wa": "ᶅſɹ ʌ ſɭᴜ",
+  "pudalS2kantaTq2wa": "ᶅſɹ ɭ(ɹ ʌ ſɭᴜ ſɭ,ɔ ʌ ֭ſɭɹ ſȷɔ ɭl̀ɹ ⟅",
   "pudalTolxu": "ɭʃɜͷ̗ ı],w",
   "pudalS2kantaTolxu": "j͑ʃɹ ɭʃɜͷ̗ ı],w",
   "pudalNeĝotemek": "ɭʃɔ ŋᷠɔƽ",
-  "pudalS2kantaNeĝotemek": "}ʃɹ ɭʃᴜ j͑ʃɔ ʌ ſɭэ j͑ʃꞇ j͐ʃ ʌ ı],ᴜ }ʃᴜ j͑ʃᴜꞇ ʌ j͑ʃп́ɔ ᶅſɔ ֭ſɭɹ ʌ ſɭэ ſɭɔ ⟅",
+  "pudalS2kantaNeĝotemek": "}ʃɹ ɭʃᴜ j͑ʃɔ ʌ ſɭэ j͑ʃꞇ j͐ʃ ʌ ı],ᴜ }ʃᴜ j͑ʃᴜꞇ ʌ j͑ʃп́ɔ ᶅſɔ ֭ſɭɹ ʌ ſɭэ ſɭɔ ⟅",
 
   // ⟪ ı],ᴜ ſ̀ȷɔ 📃 ⟫
   "hateXa3e": "ı],ᴜ ſ̀ȷɔ",
   "pudalBetulo": "j͐ʃᴜ ŋᷠɹⰱ",
-  "pudalS2kantaBetulo": "j͑ʃ'ɔ ſ͔ɭэ ʌ ſɭɔ ֭ſɭw ʌ ſɟɔ ⟅",
+  "pudalS2kantaBetulo": "j͑ʃ'ɔ ſ͔ɭɹ ɭl̀э ʌ ſɭɔ ֭ſɭw ʌ ſɟɔ ⟅",
   "pudalLariko": "ɭʃᴜ ſɭɔ˞ᴜͷ̗",
-  "pudalS2kantaLariko": "j͑ʃ'ɔ ſɟꞇ ʌ j͑ʃͷ̗ᴜʞ ʌ ſɟɔ ⟅",
+  "pudalS2kantaLariko": "j͑ʃ'ɔ ſɟɔ ɭl̀ɔ ʌ j͑ʃͷ̗ᴜʞ ʌ ſɟɔ ⟅",
   "pudalTlexlefhxakai": "ſ̀ȷɔ ı],ͷ̗ɔʞ v ֭ſɭᶗ‹ᴜƽ ꞁȷ̀ᴜꞇ",
   "pudalS2kantaTlexlefhxakai": "֭ſɭᶗ‹ᴜƽ ꞁȷ̀ᴜꞇ ʌ ſ̀ȷɔ ı],ͷ̗ɔʞ ⟅ ꞁȷ̀ɜ j͑ʃ'ᴜ ſᶘᴜ ֭ſɭᴜͷ̗ ⟅",
   "pudalTlexlefp2sai": "ſ̀ȷɔ ı],ͷ̗ɔʞ v ſןɹɔ˞ ꞁȷ̀ᴜꞇ",
-  "pudalS2kantaTlexlefp2sai": "ŋᷠɜ ı],ᴜ ſ̀ȷɔ j͑ʃᴜꞇ j͑ʃ ʌ ı],ɔ ſɭᴜȝ ʌ ı],ᴜ ʃɔ ʌ j͑ʃп́ɔ ſןᴜ j͐ʃэ ʌ ſ̀ȷɔ ı],ͷ̗ɔʞ ʌ ꞁȷ̀ɹ ſןꞇƽ ⟅",
+  "pudalS2kantaTlexlefp2sai": "ŋᷠɜ ı],ᴜ ſ̀ȷɔ j͑ʃᴜꞇ j͑ʃ ʌ ı],ɔ ſɭᴜȝ ʌ ı],ᴜ ʃɔ ʌ j͑ʃп́ɔ ſןᴜ j͐ʃэ ʌ ſ̀ȷɔ ı],ͷ̗ɔʞ ʌ ꞁȷ̀ɹ ſןꞇƽ ⟅",
   "pudalXabe": "ı],ᴜ ʃɔ",
   "pudalS2kantaXabe": "j͐ʃᴜ̩ᴜ ʌ ı],ᴜ ſ̀ȷɔ ʌ ɭl̀э ſɭɜ ſɭ,w ⟅",
   "pudalAsfaXabe": "ſ̀ȷɔ ı],ͷ̗ɔʞ v ı],ᴜ ʃɔ j͑ʃᴜꞇ",
   "pudalS2kantaAsfaXabe": "ı],ɔ ſɭᴜȝ ʌ ı],ᴜ ʃɔ j͐ʃ ʌ ꞁȷ̀ɜ ʃэ ᶅſw ſɭɹ ʌ ſ̀ȷɔ ı],ͷ̗ɔʞ ⟅",
-  "pudalF2ma": "ꞁȷ̀ɹ ŋᷠᴜ",
-  "pudalS2kantaF2ma": "ſᶘᴜ ſ̀ȷɔ ｡ ꞁȷ̀э ſᶘw ⟅ ꞁȷ̀ɹ ŋᷠᴜ j͑ʃɔ ⟅",
+  "pudalF2ma": "ſȷɹ ŋᷠᴜ",
+  "pudalS2kantaF2ma": "ſᶘᴜ ſ̀ȷɔ ｡ ſןэ ſᶘw ⟅ ꞁȷ̀ɹ ŋᷠᴜ j͑ʃɔ ⟅",
   "pudalFe1af": "ſȷɔ ſᶘᴜʞ",
   "pudalS2kantaFe1af": "ı],ɔ ſɭᴜȝ ʌ ſȷɔ ſᶘᴜʞ ʌ ֭ſɭɜ ŋᷠᴜ ʌ ı],ᴜ ſ̀ȷɔ ⟅",
   "pudalC6x": "ſɟэᶗ‹",
@@ -186,42 +186,42 @@ export const AIH: Record<string, string> = {
   "cax2lHasoqte": "j͑ʃɜȝ ɭʃɔ",
   "soqteWeh2Lhant": "j͐ʃᴜ̩ᴜ",
   "soqteWeh2Hearth": "ſ̀ȷwɔ˞",
-  "soqteWeh2Mist": "ſ͔ɭэ",
+  "soqteWeh2Mist": "ſ͔ɭɹ ɭl̀э",
   "soqteWeh2Ember": "ᶅſɔ j͐ʃᴜ",
   "soqteWeh2Azure": "ſɟɹ j͑ʃɹƽ",
   "soqteWeh2Violet": "ſᶘꞇ }ʃɔ",
-  "soqteWeh2Gilt": "ſɟꞇ",
-  "soqteWeh2Rose": "ᶅſɔ j͐ʃᴜ ſ͔ɭэ",
+  "soqteWeh2Gilt": "ſɟɔ ɭl̀ɔ",
+  "soqteWeh2Rose": "ɭʃɔ ſ͔ɭɹɔ˞",
   "soqteWeh2Obsidian": "֭ſɭw }ʃᴜ",
   "soqteWeh2Cyan": "ꞁȷ̀ꞇ j͑ʃɔⅎᶗ‹",
 
   // ⟪ ſᶘᴜȝ 📃 ⟫
   "cax2lHararo": "ſᶘᴜȝ",
-  "tsaqQaroxema": "ſᶘᴜȝ ʌ j͑ʃп́ɔ ֭ſɭᴜ ı],ɔ",
+  "tsaqQaroxema": "ſᶘᴜȝ ʌ j͑ʃп́ɔ ֭ſɭᴜ ı],ɔ",
   "c2na1aq": "ſɟɹ }ʃᴜ ſᶘᴜȝ",
   "saf": "j͑ʃᴜʞ",
-  "harWeh2Qaroxema": "ſᶘᴜȝ ʌ j͑ʃп́ɔ ᶅſɔ ֭ſɭɹ",
+  "harWeh2Qaroxema": "ſᶘᴜȝ ʌ j͑ʃп́ɔ ᶅſɔ ֭ſɭɹ",
   "harWeh2Bruna": "ſ̀ȷwɔ˞",
   "harWeh2Hunasai": "֭ſɭw }ʃᴜ j͑ʃᴜꞇ",
-  "harWeh2Ruĝm2m2T2": "ᶅſɔ j͐ʃᴜ ſ̀ȷwɔ˞",
+  "harWeh2Ruĝm2m2T2": "ᶅſɔ j͐ʃᴜ ʌ ſ̀ȷwɔ˞",
   "harWeh2Kaŝtana": "ſɭɜᴜ̩ ſɭэ",
-  "harWeh2Blonda": "ſɟꞇ",
+  "harWeh2Blonda": "ſɟɔ ɭl̀ɔ",
   "harWeh2Griza": "֭ſɭwƽ",
 
-  // ⟪ j͑ʃп́ꞇ ſɭɔƴ 📃 ⟫
-  "swikez": "j͑ʃп́ꞇ ſɭɔƴ",
+  // ⟪ j͑ʃп́ꞇ ſɭɔƴ 📃 ⟫
+  "swikez": "j͑ʃп́ꞇ ſɭɔƴ",
   "muzikSwikez0": "ſןw ſןᴜɔ˞ ɭʃꞇʞ ʌ ᶅſɔ ɽ͑ʃ'ɔ",
   "muzikSwikez1": "ſןᴜ ʃɜƽ ʌ ſ͔ɭɹ ʃɹ",
   "muzikSwikez2": "ſɭэ j͐ʃᴜ j͑ʃƨꞇʞ",
   "muzikSwikez3": "j͐ʃɜ ɭʃᴜ ʌ ſɭᴜͷ̗ ʌ ɭʃɜ ı],ɔƽ",
-  "muzikSwikez4": "ɭl̀э ſɭᴜ ı],ƨɔ ʌ j͑ʃп́ɔ j͑ʃɹ ɭl̀ᴜ",
-  "muzikSwikez5": "ɭl̀э ſɭэ ſᶘɹ ʌ j͑ʃп́ɔ j͑ʃɹ ɭl̀ᴜ",
+  "muzikSwikez4": "ɭl̀э ſɭᴜ ı],ƨɔ ʌ j͑ʃп́ɔ j͑ʃɹ ɭl̀ᴜ",
+  "muzikSwikez5": "ɭl̀э ſɭэ ſᶘɹ ʌ j͑ʃп́ɔ j͑ʃɹ ɭl̀ᴜ",
   "muzikSwikez6": "j͑ʃɜ j͑ʃƨɹ ʌ ſɭᴜ ɭl̀ɹ ɭʃɔ",
   "muzikSwikez7": "ſɭɘᴜ ֭ſɭᴜ",
 
   // ⟪ ſ͕ɭɹ ſᶘɜ 📃 ⟫
   "ariaPukobestafCatsiina": "ſןw ſɭɜ ʃɔ j͑ʃƨꞇʞ",
-  "ariaPukobestafKama": "ſןw ſɭɜ ʃɔ j͑ʃƨꞇʞ ʌ j͑ʃп́ɔ j͑ʃ'ɔ ŋᷠɹ",
+  "ariaPukobestafKama": "ſןw ſɭɜ ʃɔ j͑ʃƨꞇʞ ʌ j͑ʃп́ɔ j͑ʃ'ɔ ŋᷠɹ",
   "ariaVet6limaCatsiina": "ſ͕ɭɹ ſᶘɜ",
   "vet6limaMaha": "ŋᷠᴜ ֭ſɭᴜ",
   "vet6limaHata": "֭ſɭᴜ ɭʃᴜ",
@@ -236,7 +236,7 @@ export const AIH: Record<string, string> = {
   "webglReprovi": "ɭʃɜ ŋᷠэ",
 
   // ⟪ }ʃᴜ j͐ʃᴜ 📃 ⟫
-  "ariaEniriNala": "ſɭw ſ̀ȷᴜ ʌ ſ͕ɭᴜ ſᶘɔ j͐ʃɹ ⟅",
+  "ariaEniriNala": "ſɭw ſ̀ȷᴜ j͐ʃ ʌ ſ͔ɭɔ j͐ʃɔɔ˞ ʌ }ʃᴜ j͐ʃᴜ ⟅",
   "saxeiNala": "ſᶘɔ ſɭɔ ʌ ſɭʞɹ ʌ ſɭᴜͷ̗ ʌ ſ͕ɭɹȝ ʌ }ʃᴜ j͐ʃᴜ",
   "nalaKsaka": "}ʃᴜ j͐ʃᴜ",
   "nalaCafas": "ɽ͑ʃ'w j͑ʃ'ᴜ",
@@ -250,8 +250,8 @@ export const AIH: Record<string, string> = {
 
   // ⟪ ſ͔ɭᴜ ᶅſɔ 📃 ⟫
   "hate2Haku1o": "ſɭw ſᶘɜ",
-  "ksakat2xaHaku1o": "ſ͔ɭᴜ ᶅſɔ ｡ ʃɔ ｡ j͑ʃп́ꞇ ſɭɔƴ ｡ ſ͕ɭᴜ j͑ʃɜȝ ɭʃɔ ⟅",
-  "catsiinaSono": "ʃɔ",
+  "ksakat2xaHaku1o": "ſ͔ɭᴜ ᶅſɔ ｡ ʃɔ ｡ j͑ʃп́ꞇ ſɭɔƴ ｡ ſ͕ɭᴜ j͑ʃɜȝ ɭʃɔ ⟅",
+  "catsiinaSono": "ʃɜ j͐ʃɔ",
   "catsiinaFamaf": "ſȷᴜ ŋᷠᴜʞ",
   "ariaGaweCatsiina": "ſ͔ɭᴜ ᶅſɔ",
   "hate2Gawe": "ſ͔ɭᴜ ᶅſɔ",

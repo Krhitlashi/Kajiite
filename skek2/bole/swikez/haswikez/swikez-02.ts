@@ -1,4 +1,4 @@
-// ≺⧼ j͑ʃп́ꞇ ſɭɔƴ ʌ j͑ʃп́ꞇ ſɭɔƴ ʌ ꞁȷ̀ɔⅎ ꞁȷ̀ɹ 🎵 ⧽≻
+// ≺⧼ j͑ʃп́ꞇ ſɭɔƴ ʌ j͑ʃп́ꞇ ſɭɔƴ ʌ ꞁȷ̀ɔⅎ ꞁȷ̀ɹ 🎵 ⧽≻
 
 import type { BoleEg2b2, Qaroxema, SpuroDateno } from "../habal/hahunaq.js";
 import { F, NYAM } from "../habal/p6zuk.js";
@@ -67,7 +67,7 @@ export function kf2Swikez2(): SpuroDateno {
     if ( b % 0o2 === 0o1 ) ev.push({ t: t0 + 0o11 * e8, i: "kar7z", f: f0 * 0o201/0o100, d: e8 * 0o5/0o2, v: 0o35/0o40, toot: true });
   }
 
-  secs.push({ n: "ſɭᴜ ſןᴜ , j͑ʃп́ꞇ ſɭɔƴ , j͑ʃɜ j͐ʃɹ", a: 0o33 * bar, b: 0o520 * HE });
+  secs.push({ n: "ſɭᴜ ſןᴜ , j͑ʃп́ꞇ ſɭɔƴ , j͑ʃɜ j͐ʃɹ", a: 0o33 * bar, b: 0o520 * HE });
   const t0 = 0o33 * bar;
   ev.push({ t: t0, i: "kar7z", f: f0, d: 0o14 * e8, v: 0o35/0o40 });
   ev.push({ t: t0, i: "mbira", f: F(N[0o0]), d: e8 * 0o4, v: 0o33/0o40 });

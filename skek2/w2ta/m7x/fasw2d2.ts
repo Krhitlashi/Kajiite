@@ -1,4 +1,4 @@
-// ≺⧼ ſȷᴜɔ˞ ᶅſɹ ɭ(ɹ ʌ ſȷᴜ j͑ʃп́ɹ ɭ(ɹ 🥛 ⧽≻
+// ≺⧼ ſȷᴜɔ˞ ᶅſɹ ɭ(ɹ ʌ ſȷᴜ j͑ʃп́ɹ ɭ(ɹ 🥛 ⧽≻
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { kf2SakxoKlasika } from "../../p6kpu/caq2q.js";

@@ -65,7 +65,7 @@ const hate = createServer(async (vetace, vem2) => {
   }
   if ( vetace.method === "GET" ) {
     vem2.writeHead(0o310, { ...CORS, "Content-Type": "text/plain; charset=utf-8" });
-    vem2.end("<( j͑ʃ'ɔ ſ̀ȷᴜȝ )> j͑ʃ'ɜ ſןɹ ʌ JSON ʌ j͑ʃ'ᴜ ı],ᴜ ſȷᴜ ʌ j͑ʃᴜ ı],ᴜ ſ͕ɭᴜ ʌ j͑ʃᴜꞇ ( ʃɔ˞ɹ ｡ j͑ʃп́ꞇ ſɭɔƴ )");
+    vem2.end("<( j͑ʃ'ɔ ſ̀ȷᴜȝ )> j͑ʃ'ɜ ſןɹ ʌ JSON ʌ j͑ʃ'ᴜ ı],ᴜ ſȷᴜ ʌ j͑ʃᴜ ı],ᴜ ſ͕ɭᴜ ʌ j͑ʃᴜꞇ ( ʃɔ˞ɹ ｡ j͑ʃп́ꞇ ſɭɔƴ )");
     return;
   }
   if ( vetace.method !== "POST" ) {
@@ -126,5 +126,5 @@ function knak2fecajasai( kekN2k ) {
 const HACAQAVOP2VEK2FE = knak2fecajasai(Object.keys(hacaqavop2).length);
 
 hate.listen(C2KVAHAKANI, "127.0.0.1", () => {
-  console.log("<( j͑ʃ'ɔ ſ̀ȷᴜȝ )> http://127.0.0.1:" + C2KVAHAKANI + " → kanta/mut6q-havop2/<mapo>/ ( ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ " + HACAQAVOP2VEK2FE + " ｡ ʃᴜ j͐ʃɹ ʌ ſɟᴜ ſᶘᴜ ɽ͑ʃ'ᴜ ) ｡ swikez/ → skek2/bole/swikez/ ( j͑ʃп́ꞇ ſᶘᴜ ɽ͑ʃ'ᴜ )");
+  console.log("<( j͑ʃ'ɔ ſ̀ȷᴜȝ )> http://127.0.0.1:" + C2KVAHAKANI + " → kanta/mut6q-havop2/<mapo>/ ( ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ " + HACAQAVOP2VEK2FE + " ｡ ʃᴜ j͐ʃɹ ʌ ſɟᴜ ſᶘᴜ ɽ͑ʃ'ᴜ ) ｡ swikez/ → skek2/bole/swikez/ ( j͑ʃп́ꞇ ſᶘᴜ ɽ͑ʃ'ᴜ )");
 });

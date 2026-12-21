@@ -1,14 +1,11 @@
 // ≺⧼ ſȷɔ ſᶘᴜʞ 🌿 ⧽≻
 import * as THREE from "three";
 import { kf2HerbanTavolanKlinganCac2sex } from "../../../p6kpu/cac2sex/kofa-kxa-fe1af.js";
-import { fe1afKekWeh2, nex2caFe1afKekWeh2, mut6qWeh2 } from "../../../p6kpu/mut6q-haweh2.js";
-import { veb6qaiWeh2Skek } from "../../../p6kpu/haweh2.js";
+import { mut6qWeh2 } from "../../../p6kpu/mut6q-haweh2.js";
 import { vakox2qB6Vecax2l } from "../../../p6kpu/hakox2q.js";
 import { kf2Xa3eSakxo } from "../sakxo-xa3e.js";
-import { K6H6AEKSTERAP2SOMANI } from "../../../qa12ke/hak6h6/havecax2l.js";
 import { bs2, tsasaVem2, tsasaVem2Tsiike, SKULPTA as SKULPTAVEM2, SKULPTAPASO, SKULPTAORIGINO,
   type Bs2 } from "../../../../kanta/nala/mut6q-soza.js";
-import { kf2Xa3eKxa } from "./hakxa.js";
 import { kf2Xa3ePukek, hatTsiicaTanek, kf23ak2Xa3e } from "./g2b2.js";
 import { CAK2P2KUFU3OHENI } from "../../../../kanta/tahaq/scena/cak2p2.js";
 
@@ -28,12 +25,11 @@ export const XA3EPAL6 = 0o2;
 export const XA3ETANEKSAK = "tsiicaTanek";
 const XA3ECECAX2L = 0o40;
 
-const XA3EPLOSTEQ = CAK2P2KUFU3OHENI ? 0o26 : 0o100;
+const XA3EPLOSTEQ = CAK2P2KUFU3OHENI ? 0o40 : 0o100;
 
-export const XA3EKXASAHAKANI = 0o26/0o10;
-const XA3EPAL6XAFANITAPU = 0o1/0o4;
+export const XA3EKXASAHAKANI = 0o30/0o10;
 
-export const XA3EKAKOVEM2 = 0o13;
+export const XA3EKAKOVEM2 = CAK2P2KUFU3OHENI ? 0o16 : 0o26;
 // ⟨ ſȷƽᴜ ʃɔ 📃 ⟩
 const XA3ETANEKVEM2 = 0o2;
 export const XA3EWEH2VEM2 = 0o3;
@@ -44,15 +40,19 @@ const XA3ECECAX2LKOL2 = 0o4;
 
 const XA3EMALTSIIKEH6KUNI = CAK2P2KUFU3OHENI ? 0o4 : 0o12;
 const XA3EMALTSIIKETANEKVEM2 = 0o1;
-const XA3EMALTSIIKEQOXAP2SAVEM2 = 0o3;
+
+// ⟨ ſȷɔ ſᶘᴜʞ ⟅ 📃 ⟩
+const XA3EWUK2VEK2FE = CAK2P2KUFU3OHENI ? 0o16 : 0o24;
+const XA3EWUK2TANEKVEM2 = 0o1;
 
 const XA3EKXAL6DA = 0o44/0o100;
 const XA3EHAGAPLOSTEQ = 0o7/0o10;
 const XA3ESLAFCAX2LPLOSTEQ = 0o13/0o20;
 const XA3EL6DAH6KUNI = 0o1/0o100;
 
-const XA3EKA5IK = XA3EKXASAHAKANI * 0o1/0o2 + ( 0o14/0o100 + 0o2/0o10 )
-  * ( 0o5/0o100 + 0o15/0o100 ) * ( 0o5/0o10 + 0o5/0o10 );
+const XA3EKA5IK = XA3EKXASAHAKANI * 0o1/0o2;
+const XA3EK6H6K6LIQ = 0o14/0o100;
+const XA3EM2M2PLOSTEQ = 0o75/0o100;
 
 export const XA3EBS2WEH2:
   Partial<Record<Bs2, readonly [ number, number, number ]>> = {
@@ -92,6 +92,9 @@ export interface TsiicaXa3eHasukf2qani {
   hatBs2?: readonly Bs2[];
   k6h6Qaqun2?: ( raq: number, kaq: number, puf2: number ) => number;
   k6siQaqun2?: ( raq: number, kaq: number, puf2: number ) => number;
+  paqQaqun2?: ( raq: number, kaq: number, puf2: number ) => number;
+  // ⟨ ſȷɔ ſᶘᴜʞ ⟅ 📃 ⟩
+  veb6kekSaknekala?: ( raq: number, kaq: number ) => boolean;
 
   bs2Raqa?: ( raq: number, kaq: number ) => Bs2;
   tsasaVem2?: ( raq: number, kaq: number ) => number;
@@ -103,13 +106,14 @@ const XA3ETAFKAQS2SABO = new THREE.Quaternion();
 export function kf2Xa3eRaqa(raqK2fe: number, kaqK2fe: number,
   hasukf2qani: TsiicaXa3eHasukf2qani): TsiicaXa3e | null {
   const l6daRaqa = hasukf2qani.l6daRaqa;
-  const raq = ( raqK2fe + 0o1/0o2 + ( tsiicaKp6taf(raqK2fe, kaqK2fe) - 0o1/0o2 ) * XA3EPAL6XAFANITAPU ) * XA3EPAL6;
-  const kaq = ( kaqK2fe + 0o1/0o2 + ( tsiicaKp6taf(raqK2fe + 0o27, kaqK2fe + 0o11) - 0o1/0o2 ) * XA3EPAL6XAFANITAPU )
-    * XA3EPAL6;
+  // ⟨ j͑ʃɜ j͑ʃƨɹ ⟅ 📃 ⟩
+  const raq = ( raqK2fe + 0o1/0o2 ) * XA3EPAL6;
+  const kaq = ( kaqK2fe + 0o1/0o2 ) * XA3EPAL6;
   const bs2Vem2 = ( hasukf2qani.bs2Raqa ?? bs2 )(raq, kaq);
   if ( hasukf2qani.hatBs2 && !hasukf2qani.hatBs2.includes(bs2Vem2) ) return null;
   if ( hasukf2qani.s2tonaK6si(raq, kaq) ) return null;
-  if ( hasukf2qani.s2tonaPaq(raq, kaq, 0o2) ) return null;
+  if ( hasukf2qani.s2tonaPaq(raq, kaq, 0o1/0o40) ) return null;
+  if ( hasukf2qani.s2tonaK6h6(raq, kaq, XA3EK6H6K6LIQ) ) return null;
   const l6da = l6daRaqa(raq, kaq);
   if ( l6da < ( hasukf2qani.tsasaVem2 ?? tsasaVem2 )(raq, kaq) + 0o1/0o10 ) return null;
 
@@ -121,24 +125,34 @@ export function kf2Xa3eRaqa(raqK2fe: number, kaqK2fe: number,
   const hagaPlosteq = haga > XA3ESLAFCAX2LPLOSTEQ ? XA3ESLAFCAX2LPLOSTEQ / haga : 0o1;
   const hagaRaqKozu = hagaRaq * hagaPlosteq, hagaKaqKozu = hagaKaq * hagaPlosteq;
 
-  const p6zukani = 0o1 - 0o1/0o20 + tsiicaKp6taf(raqK2fe + 0o21, kaqK2fe + 0o17) * 0o2/0o10;
+  const p6zukani = 0o1 + tsiicaKp6taf(raqK2fe + 0o21, kaqK2fe + 0o17) * 0o1/0o10;
   let p6zukRaq = p6zukani * ( 0o1 - 0o1/0o40 + tsiicaKp6taf(raqK2fe + 0o3, kaqK2fe + 0o32) * 0o1/0o20 );
   let p6zukKaq = p6zukani * ( 0o1 - 0o1/0o40 + tsiicaKp6taf(raqK2fe + 0o35, kaqK2fe + 0o5) * 0o1/0o20 );
   const p6zukL6da = p6zukani * ( 0o1 - 0o1/0o10 + tsiicaKp6taf(raqK2fe + 0o13, kaqK2fe + 0o7) * 0o2/0o10 );
 
   const puf2Sefini = Math.max( p6zukRaq, p6zukKaq );
-  if ( hasukf2qani.s2tonaK6h6(raq, kaq, K6H6AEKSTERAP2SOMANI + XA3EKA5IK * puf2Sefini) ) return null;
+  const haxekuxaKa5ik = XA3EKA5IK * puf2Sefini;
+  const qaqun2M2m2 = haxekuxaKa5ik * XA3EM2M2PLOSTEQ;
+  // ⟨ ſȷɔ ſᶘᴜʞ ⟅ 📃 ⟩
   let plosteq = 0o1;
-  for ( const qaqun2Ka5ik of [ hasukf2qani.k6h6Qaqun2, hasukf2qani.k6siQaqun2 ] ) {
+  if ( hasukf2qani.k6h6Qaqun2 ) {
+    const qaqun2 = hasukf2qani.k6h6Qaqun2( raq, kaq, haxekuxaKa5ik + XA3EK6H6K6LIQ );
+    if ( qaqun2 <= XA3EK6H6K6LIQ + qaqun2M2m2 ) return null;
+    plosteq = Math.min( plosteq, ( qaqun2 - XA3EK6H6K6LIQ ) / haxekuxaKa5ik );
+  }
+  for ( const qaqun2Ka5ik of [ hasukf2qani.k6siQaqun2, hasukf2qani.paqQaqun2 ] ) {
     if ( !qaqun2Ka5ik ) continue;
-    const qaqun2 = qaqun2Ka5ik( raq, kaq, XA3EKA5IK );
-    if ( qaqun2 <= 0o0 ) return null;
-    plosteq = Math.min( plosteq, qaqun2 / ( XA3EKA5IK * puf2Sefini ) );
+    const qaqun2 = qaqun2Ka5ik( raq, kaq, haxekuxaKa5ik );
+    if ( qaqun2 <= qaqun2M2m2 ) return null;
+    plosteq = Math.min( plosteq, qaqun2 / haxekuxaKa5ik );
   }
   if ( plosteq < 0o1 ) {
     p6zukRaq *= plosteq;
     p6zukKaq *= plosteq;
   }
+  // ⟨ ſȷɔ ſᶘᴜʞ ⟅ 📃 ⟩
+  if ( hasukf2qani.veb6kekSaknekala && hasukf2qani.veb6kekSaknekala(raq, kaq) ) return null;
+  // ⟨ ſɟɹ ᶅſɹȝ ⟅ 📃 ⟩
   const tafkaq = tsiicaKp6taf(raqK2fe + 0o15, kaqK2fe + 0o23) * Math.PI * 0o2;
   const vap6zukani = p6zukRaq / p6zukL6da;
   const hagaRaqKxa = ( Math.cos(tafkaq) * hagaRaqKozu - Math.sin(tafkaq) * hagaKaqKozu ) * vap6zukani;
@@ -169,7 +183,8 @@ export function tsiicaXa3eWeh2(weh2Kek: THREE.Color, mut6qQa3akak: THREE.Color,
   mut6qWeh2(mut6qQa3akak, xa3e.l6da, xa3e.raq, xa3e.kaq,
     xa3e.haga, vem2Raqa ?? tsasaVem2Tsiike);
   weh2Kek.copy(mut6qQa3akak);
-  return veb6qaiWeh2Skek(weh2Kek);
+  // ⟨ ſȷɔ ſᶘᴜʞ ⟅ 📃 ⟩
+  return weh2Kek;
 }
 
 export function kf2Xa3eTanekPukek(plosteq = XA3EPLOSTEQ): THREE.MeshStandardMaterial {
@@ -189,7 +204,9 @@ export async function vepaqXa3eTanek(
   hatBs2?: readonly Bs2[],
   vek2fe = XA3EKAKOVEM2,
   k6h6Qaqun2?: ( raq: number, kaq: number, puf2: number ) => number,
-  k6siQaqun2?: ( raq: number, kaq: number, puf2: number ) => number
+  k6siQaqun2?: ( raq: number, kaq: number, puf2: number ) => number,
+  veb6kekSaknekala?: ( raq: number, kaq: number ) => boolean,
+  paqQaqun2?: ( raq: number, kaq: number, puf2: number ) => number
 ): Promise<void> {
   const pukek = kf2Xa3eTanekPukek();
   const hunaqQoxa: THREE.BufferGeometry[] = [];
@@ -198,11 +215,17 @@ export async function vepaqXa3eTanek(
       XA3ECUK + hunaqK2fe * XA3ECUKH6KUNI));
   }
 
+  // ⟨ ſȷɔ ſᶘᴜʞ ⟅ 📃 ⟩
+  const wuk2Qoxa: THREE.BufferGeometry[] = [];
+  for ( let hunaqK2fe = 0o0; hunaqK2fe < XA3EWEH2VEM2; hunaqK2fe++ ) {
+    wuk2Qoxa.push(vepaqXa3eQoxaKefou(XA3EKXASAHAKANI, XA3EWUK2VEK2FE,
+      XA3ECUK + hunaqK2fe * XA3ECUKH6KUNI, XA3EWUK2TANEKVEM2, true));
+  }
+
   const maltsiikeQoxa: THREE.BufferGeometry[] = [];
   for ( let hunaqK2fe = 0o0; hunaqK2fe < XA3EWEH2VEM2; hunaqK2fe++ ) {
     maltsiikeQoxa.push(vepaqXa3eQoxaKefou(XA3EKXASAHAKANI, vek2fe,
-      XA3ECUK + hunaqK2fe * XA3ECUKH6KUNI, XA3EMALTSIIKETANEKVEM2, undefined,
-      XA3EMALTSIIKEQOXAP2SAVEM2));
+      XA3ECUK + hunaqK2fe * XA3ECUKH6KUNI, XA3EMALTSIIKETANEKVEM2));
   }
   const tanekSefini = SKULPTAVEM2 * SKULPTAPASO;
   const k2fePoCecax2l = Math.round(XA3ECECAX2L / XA3EPAL6);
@@ -219,7 +242,7 @@ export async function vepaqXa3eTanek(
   const bs2Weh2 = kf2Bs2Weh2();
   const xa3eHasukf2qani: TsiicaXa3eHasukf2qani = {
     l6daRaqa, s2tonaK6si, s2tonaK6h6, s2tonaPaq,
-    hatBs2, k6h6Qaqun2, k6siQaqun2,
+    hatBs2, k6h6Qaqun2, k6siQaqun2, veb6kekSaknekala, paqQaqun2,
   };
 
   let neq2qVem2 = 0o0;
@@ -257,8 +280,23 @@ export async function vepaqXa3eTanek(
 
         cakamaha.computeBoundingSphere();
         qena.add(cakamaha);
+
+        // ⟨ ſȷɔ ſᶘᴜʞ ⟅ 📃 ⟩
+        const wuk2Cecax2l = kf2Xa3eTanekPucuta(wuk2Qoxa[hunaqK2fe], hatXa3e.length, slafCax2l);
+        const wuk2Cakamaha = new THREE.InstancedMesh(wuk2Cecax2l, pukek, hatXa3e.length);
+        wuk2Cakamaha.instanceMatrix.copy(cakamaha.instanceMatrix);
+        wuk2Cakamaha.instanceMatrix.needsUpdate = true;
+        if ( cakamaha.instanceColor ) {
+          wuk2Cakamaha.instanceColor = cakamaha.instanceColor;
+          wuk2Cakamaha.instanceColor.needsUpdate = true;
+        }
+        wuk2Cakamaha.name = XA3ETANEKSAK;
+        wuk2Cakamaha.matrixWorldAutoUpdate = false;
+        wuk2Cakamaha.computeBoundingSphere();
+        qena.add(wuk2Cakamaha);
         hatTsiicaTanek.push({
           cakamaha,
+          wuk2Cakamaha,
           raqKozunu: ( xaqadiRaq + k2fePoCecax2l * 0o1/0o2 ) * XA3EPAL6,
           kaqKxa: ( xaqadiKaq + k2fePoCecax2l * 0o1/0o2 ) * XA3EPAL6,
           plosteq: XA3EPLOSTEQ + XA3ECECAX2L * 0o7/0o10,
@@ -278,10 +316,10 @@ export async function vepaqXa3eTanek(
 }
 
 // ⟨ j͑ʃͷ̗ᴜʞ 📃 ⟩
-const FE1AFQOXAP2SAVEM2 = 0o2;
+const FE1AFKXAP2SAVEM2 = 0o5;
 
 function kf2Fe1afKxa(sahakani: number, sefini: number, s2sabo: number, kaqS2sabo: number,
-  pabokTafkaq: number, _weh2: THREE.Color, has2nasce = XA3ETANEKVEM2): THREE.BufferGeometry {
+  pabokTafkaq: number, has2nasce = XA3ETANEKVEM2): THREE.BufferGeometry {
   const tanekVem2 = Math.max(0o1, has2nasce);
   const haxekuxa: number[] = [];
   const qan2k: number[] = [];
@@ -294,30 +332,24 @@ function kf2Fe1afKxa(sahakani: number, sefini: number, s2sabo: number, kaqS2sabo
     const kaqKxa = kaqS2sabo * tanekP6zukani * tanekP6zukani;
 
     // ⟨ ʃᴜ ſɭ,ɹ ʌ j͑ʃͷ̗ᴜʞ ⟅ 📃 ⟩
-    const s2qena = Math.sin(Math.PI * Math.min(0o1, 0o6/0o100 + tanekP6zukani * 0o116/0o100))
-      * Math.pow(0o1 - tanekP6zukani, 0o45/0o100 );
+    const s2qena = Math.pow(0o1 - tanekP6zukani, 0o64/0o100)
+      * ( 0o1 - 0o13/0o100 * ( 0o1 - tanekP6zukani ) );
     const sefiniP2somani = sefini * 0o1/0o2 * s2qena;
     const tafkaq = pabokTafkaq * tanekP6zukani;
-    // ⟨ ſ͔ɭɹ ɭl̀э ʌ ᶅſɔ ֭ſɭɹ ⟅ 📃 ⟩
-    const weh2Vem2 = 0o1;
-    const weh2Raqa = weh2Vem2, weh2Sost2 = weh2Vem2, weh2Tlakak = weh2Vem2;
-    for ( let qoxaP2saK2fe = 0o0; qoxaP2saK2fe < FE1AFQOXAP2SAVEM2; qoxaP2saK2fe++ ) {
-      // ⟨ ʃᴜ ſɭ,ɹ 📃 ⟩
+    for ( let qoxaP2saK2fe = 0o0; qoxaP2saK2fe < 0o2; qoxaP2saK2fe++ ) {
       const qoxaH6kuni = qoxaP2saK2fe * 0o2 - 0o1;
       const raqH6kuni = qoxaH6kuni * sefiniP2somani;
-      const kaqH6kuni = ( 0o1 - Math.abs(qoxaH6kuni) ) * sefiniP2somani * 0o35/0o100;
-      haxekuxa.push(raqKozunu + raqH6kuni * Math.cos(tafkaq) - kaqH6kuni * Math.sin(tafkaq),
+      haxekuxa.push(raqKozunu + raqH6kuni * Math.cos(tafkaq),
         sahakani * tanekP6zukani,
-        kaqKxa + raqH6kuni * Math.sin(tafkaq) + kaqH6kuni * Math.cos(tafkaq));
+        kaqKxa + raqH6kuni * Math.sin(tafkaq));
       qan2k.push(qoxaP2saK2fe, tanekP6zukani);
-      haweh2.push(weh2Raqa, weh2Sost2, weh2Tlakak);
+      haweh2.push(0o1, 0o1, 0o1);
     }
   }
   for ( let tom6K2fe = 0o0; tom6K2fe < tanekVem2; tom6K2fe++ ) {
-    const haxekuxaK2fe = tom6K2fe * FE1AFQOXAP2SAVEM2;
-    const haxekuxaK2feSoza = haxekuxaK2fe + FE1AFQOXAP2SAVEM2;
-    havecax2lani.push(haxekuxaK2fe, haxekuxaK2feSoza, haxekuxaK2fe + 0o1,
-      haxekuxaK2fe + 0o1, haxekuxaK2feSoza, haxekuxaK2feSoza + 0o1);
+    const haxekuxaK2fe = tom6K2fe * 0o2;
+    havecax2lani.push(haxekuxaK2fe, haxekuxaK2fe + 0o2, haxekuxaK2fe + 0o1,
+      haxekuxaK2fe + 0o1, haxekuxaK2fe + 0o2, haxekuxaK2fe + 0o3);
   }
   const cecax2l = new THREE.BufferGeometry();
   cecax2l.setAttribute("position", new THREE.Float32BufferAttribute(haxekuxa, 0o3));
@@ -331,41 +363,45 @@ function kf2Fe1afKxa(sahakani: number, sefini: number, s2sabo: number, kaqS2sabo
 }
 
 export function vepaqXa3eQoxaKefou(sefini = XA3EKXASAHAKANI, vek2fe = XA3EKAKOVEM2,
-  tk2ni = XA3ECUK, has2nasce = XA3ETANEKVEM2,
-  weh2K2rei?: ( weh2Kek: THREE.Color, nex2ca: boolean, sakxo: () => number ) => void,
-  qoxaP2saVem2 = 0o5
+  tk2ni = XA3ECUK, has2nasce = XA3ETANEKVEM2, wuk2 = false
 ): THREE.BufferGeometry {
   const sakxo = kf2Xa3eSakxo(tk2ni);
   const hakxa: THREE.BufferGeometry[] = [];
-  const xaqadiWeh2 = new THREE.Color();
-  const nex2ca = new THREE.Color();
   const p2somani = sefini * 0o1/0o2;
   const vepat6ni = sefini / vek2fe;
   for ( let kaqK2fe = 0o0; kaqK2fe < vek2fe; kaqK2fe++ ) {
     for ( let raqK2fe = 0o0; raqK2fe < vek2fe; raqK2fe++ ) {
-      const raqKxa = -p2somani + ( raqK2fe + sakxo() ) * vepat6ni;
-      const kaqKxa = -p2somani + ( kaqK2fe + sakxo() ) * vepat6ni;
-      const h6kuni = Math.min(0o1, Math.hypot(raqKxa, kaqKxa) / p2somani);
+      const raqKxa = -p2somani + ( raqK2fe + 0o1/0o2 ) * vepat6ni;
+      const kaqKxa = -p2somani + ( kaqK2fe + 0o1/0o2 ) * vepat6ni;
       const tafkaq = Math.atan2(kaqKxa, raqKxa);
 
       // ⟨ ſȷɔ ſᶘᴜʞ 📃 ⟩
-      const sahakani = ( 0o17/0o100 + sakxo() * 0o20/0o100 ) * ( 0o7/0o10 + h6kuni * 0o6/0o10 );
-      const kxaSefini = 0o2/0o100 + sakxo() * 0o7/0o100;
-      const fkabeSahakani = sahakani * ( 0o12/0o100 + sakxo() * 0o16/0o100 );
-      const s2sabo = Math.cos(tafkaq) * fkabeSahakani
-        + ( sakxo() - 0o1/0o2 ) * 0o6/0o100 * sahakani;
-      const kaqS2sabo = Math.sin(tafkaq) * fkabeSahakani
-        + ( sakxo() - 0o1/0o2 ) * 0o6/0o100 * sahakani;
-      const pabokTafkaq = ( sakxo() - 0o1/0o2 ) * 0o16/0o10;
-      const nex2caKxa = sakxo() < 0o1/0o10;
+      const sahakaniKozunu = wuk2 ? 0o26/0o100 + sakxo() * 0o20/0o100
+        : 0o36/0o100 + sakxo() * 0o24/0o100;
+      const kxaSefiniKozunu = wuk2 ? 0o7/0o100 + sakxo() * 0o11/0o100
+        : 0o10/0o100 + sakxo() * 0o14/0o100;
 
-      if ( weh2K2rei ) weh2K2rei(nex2caKxa ? nex2ca : xaqadiWeh2, nex2caKxa, sakxo);
-      else if ( nex2caKxa ) nex2caFe1afKekWeh2(nex2ca, sakxo);
-      else fe1afKekWeh2(xaqadiWeh2, sakxo);
-      const kxa = kf2Fe1afKxa(sahakani, kxaSefini, s2sabo, kaqS2sabo, pabokTafkaq,
-        nex2caKxa ? nex2ca : xaqadiWeh2, has2nasce);
-      kxa.translate(raqKxa, 0o0, kaqKxa);
-      hakxa.push(kxa);
+      for ( let kxaK2fe = 0o0; kxaK2fe < FE1AFKXAP2SAVEM2; kxaK2fe++ ) {
+        const kxaP6zukani = kxaK2fe === 0o0 ? 0o1 : 0o62/0o100 + sakxo() * 0o44/0o100;
+        const sahakani = sahakaniKozunu * kxaP6zukani;
+        const kxaSefini = kxaSefiniKozunu
+          * ( kxaK2fe === 0o0 ? 0o1 : 0o7/0o10 + sakxo() * 0o4/0o10 );
+        const kxaTafkaq = wuk2 ? tafkaq + ( sakxo() - 0o1/0o2 ) * 0o12/0o10
+          : sakxo() * Math.PI * 0o2;
+        const fkabeSahakani = sahakani * ( wuk2 ? 0o12/0o100 + sakxo() * 0o24/0o100
+          : sakxo() * 0o36/0o100 );
+        const s2sabo = Math.cos(kxaTafkaq) * fkabeSahakani
+          + ( sakxo() - 0o1/0o2 ) * 0o4/0o100 * sahakani;
+        const kaqS2sabo = Math.sin(kxaTafkaq) * fkabeSahakani
+          + ( sakxo() - 0o1/0o2 ) * 0o4/0o100 * sahakani;
+        const pabokTafkaq = ( sakxo() - 0o1/0o2 ) * 0o16/0o10;
+        const kxa = kf2Fe1afKxa(sahakani, kxaSefini, s2sabo, kaqS2sabo, pabokTafkaq, has2nasce);
+        const kxaP2saTafkaq = kxaK2fe / FE1AFKXAP2SAVEM2 * Math.PI * 0o2;
+        const kxaP2saH6kuni = vepat6ni * 0o1/0o2;
+        kxa.translate(raqKxa + Math.cos(kxaP2saTafkaq) * kxaP2saH6kuni,
+          0o0, kaqKxa + Math.sin(kxaP2saTafkaq) * kxaP2saH6kuni);
+        hakxa.push(kxa);
+      }
     }
   }
   return vakox2qB6Vecax2l(hakxa);

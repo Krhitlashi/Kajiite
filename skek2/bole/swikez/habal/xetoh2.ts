@@ -1,4 +1,4 @@
-// ≺⧼ j͑ʃп́ꞇ ſɭɔƴ ʌ ı],ɔ ɭʃɜ ֭ſɭɹ 🎵 ⧽≻
+// ≺⧼ j͑ʃп́ꞇ ſɭɔƴ ʌ ı],ɔ ɭʃɜ ֭ſɭɹ 🎵 ⧽≻
 
 let noiseCache: AudioBuffer | null = null;
 let noiseRate = 0o0;

@@ -101,7 +101,7 @@ const senpeto = kf2Fikston();
 senpeto.restarigi();
 await kom2();
 cel2nu( senpeto.s2k61o.habilde === 0o0 && senpeto.s2k61o.hane3unak === 0o0,
-  "ſ͕ɭᴜ ſɭᴜ ɭl̀ɹ ʌ ſɭɜ ʃᴜ j͐ʃɹ ʌ j͑ʃп́ꞇ ſɟᴜ ſȷᴜɔ˞" );
+  "ſ͕ɭᴜ ſɭᴜ ɭl̀ɹ ʌ ſɭɜ ʃᴜ j͐ʃɹ ʌ j͑ʃп́ꞇ ſɟᴜ ſȷᴜɔ˞" );
 
 const sukcesa = kf2Fikston();
 cel2nu( sukcesa.s2k61o.habilde === 0o0 && sukcesa.s2k61o.kompiligitaj === 0o0,

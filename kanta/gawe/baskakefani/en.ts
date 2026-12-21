@@ -12,7 +12,7 @@ export const EN: Record<string, string> = {
   "catsiinaHelpo": "Help",
 
   "hate2Teksilo": "Loom",
-  "ksakat2xaTeksilo": "Long shirts, Short sleeves, Geles and accent.",
+  "ksakat2xaTeksilo": "Long shirts, Short sleeves, Main and accent.",
 
   "hate2Sxargxo": "World",
   "b6tem2Subskribo": "Loading.",

@@ -1,4 +1,4 @@
-// ≺⧼ j͑ʃп́ꞇ ſɭɔƴ ʌ ֭ſɭᴜ ſɭʞɔ ʌ ſɭᶗ‹ɹ ſɭɔ j͑ʃ'ɔ 🎵 ⧽≻
+// ≺⧼ j͑ʃп́ꞇ ſɭɔƴ ʌ ֭ſɭᴜ ſɭʞɔ ʌ ſɭᶗ‹ɹ ſɭɔ j͑ʃ'ɔ 🎵 ⧽≻
 
 export function devio( amp: number ): number {
   return ( Math.random() * 0o2 - 0o1 ) * amp;

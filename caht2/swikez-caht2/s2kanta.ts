@@ -1,4 +1,4 @@
-// ≺⧼ j͑ʃп́ꞇ ſɭɔƴ ʌ j͑ʃɹ ſɭᴜ }ʃƨᴜ 🎵 ⧽≻
+// ≺⧼ j͑ʃп́ꞇ ſɭɔƴ ʌ j͑ʃɹ ſɭᴜ }ʃƨᴜ 🎵 ⧽≻
 
 import type { Qaroxema } from "../../skek2/bole/swikez/habal/hahunaq.js";
 import { caxomani } from "../../skek2/bole/swikez/habal/tif.js";
@@ -69,8 +69,8 @@ export function generiSwikez(d: SwikezVop2): string {
   const hasakQaroxema = [ ...d.secs ].sort(( a, b ) => a.a - b.a).map(s =>
     "    { n: " + JSON.stringify(s.n) + ", a: " + knak2fe(s.a, 0o10000) + ", b: " + knak2fe(s.b, 0o10000) + " },");
   return [
-    "// ≺⧼ j͑ʃп́ꞇ ſɭɔƴ ʌ j͑ʃп́ꞇ ſɭɔƴ ʌ " + d.no + " · " + d.hate2 + " 🎵 ⧽≻",
-    "// j͑ʃп́ꞇ ſɭɔƴ ｡ j͑ʃ'ɜ ſןɹ ſɭɹ ſᶘɔ ｡ ( caht2/swikez-caht2/swikez-caht2.html ) ｡",
+    "// ≺⧼ j͑ʃп́ꞇ ſɭɔƴ ʌ j͑ʃп́ꞇ ſɭɔƴ ʌ " + d.no + " · " + d.hate2 + " 🎵 ⧽≻",
+    "// j͑ʃп́ꞇ ſɭɔƴ ｡ j͑ʃ'ɜ ſןɹ ſɭɹ ſᶘɔ ｡ ( caht2/swikez-caht2/swikez-caht2.html ) ｡",
     "// ( ʃэ ɭʃɔ }ʃᴜ }ʃꞇ ) ｡ ſɭɜ ｡ j͑ʃ'ɔ ſ̀ȷᴜȝ ｡ ſȷɔ ſɭ,ꞇ ｡",
     "// ı],ɔ ſɭw ｡ ꞙɭ" + d.bpq.toString(0o10) + " ı],ɔ ſɭw ｡ ſɭᴜ ſɭᴜ ꞙɭ" + d.ppb.toString(0o10) + " ｡",
     "",
@@ -93,10 +93,10 @@ export function kf2Swikez(havalaqaz: Registro[]): string {
   const hahaxe = [ ...havalaqaz ].sort(( a, b ) => parseInt(a.no, 0o12) - parseInt(b.no, 0o12));
   const uzasAiH = hahaxe.some(r => r.titolCatlaq);
   const hax2pa = [
-    "// ≺⧼ j͑ʃп́ꞇ ſɭɔƴ 🎵 ⧽≻",
-    "// j͑ʃп́ꞇ ſɭɔƴ ｡ ſɭᴜ ｡ kanta/ ｡",
-    "// ſɟᴜ ſᶘᴜ ɽ͑ʃ'ᴜ ｡ j͑ʃп́ꞇ ſɭɔƴ ｡",
-    "// j͑ʃп́ꞇ ſɭɔƴ ｡ j͑ʃ'ɜ ſןɹ ſɭɹ ſᶘɔ ｡ ( caht2/swikez-caht2/swikez-caht2.html ) ｡",
+    "// ≺⧼ j͑ʃп́ꞇ ſɭɔƴ 🎵 ⧽≻",
+    "// j͑ʃп́ꞇ ſɭɔƴ ｡ ſɭᴜ ｡ kanta/ ｡",
+    "// ſɟᴜ ſᶘᴜ ɽ͑ʃ'ᴜ ｡ j͑ʃп́ꞇ ſɭɔƴ ｡",
+    "// j͑ʃп́ꞇ ſɭɔƴ ｡ j͑ʃ'ɜ ſןɹ ſɭɹ ſᶘɔ ｡ ( caht2/swikez-caht2/swikez-caht2.html ) ｡",
     "",
     "import type { SpuroDateno } from \"./habal/hahunaq.js\";",
   ];
@@ -290,7 +290,7 @@ export function parziSwikez(s2banani: string): SwikezVop2 | null {
       if ( typeof s.n !== "string" || typeof s.a !== "number" || typeof s.b !== "number" ) return null;
     const haqal6kx2 = Math.max(0o1, Math.round(dur / ( caxomani(bpq) * ppb )));
     const instrs = [ ...new Set(hatsal2.map(n => n.i)) ];
-    return { no, hate2: tit ? tit[0o1] : "j͑ʃп́ꞇ ſɭɔƴ " + no, titolCatlaq: null, bpq, ppb, haqal6kx2, hatsal2, secs, instrs };
+    return { no, hate2: tit ? tit[0o1] : "j͑ʃп́ꞇ ſɭɔƴ " + no, titolCatlaq: null, bpq, ppb, haqal6kx2, hatsal2, secs, instrs };
   } catch { return null; }
 }
 

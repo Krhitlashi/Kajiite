@@ -24,7 +24,7 @@ import { vepaqS2qena } from "../../skek2/pudal/hamaz.js";
 import { HASOQTE } from "../../skek2/hasoqte/hasoqte.js";
 import { vepaqHak6h6 } from "../../skek2/qa12ke/hak6h6.js";
 import { ANGULATSALETSALIRO } from "../../skek2/qa12ke/hak6h6/habakawe-katoma.js";
-import { vepaqIntersekcajHapa12 } from "../../skek2/qa12ke/hak6h6/hapa12.js";
+import { vepaqIntersekcajHapa12, kf2Veb6kekSaknekalani } from "../../skek2/qa12ke/hak6h6/hapa12.js";
 import { kf2NebulanCac2sex } from "../../skek2/p6kpu/cac2sex/maha.js";
 import { hasozaKa5ikLarika,
   hasozaKa5ikHxsxaksxlefa } from "../../skek2/pudal/xa3e/hasoza.js";
@@ -40,7 +40,7 @@ import { vepaqSo3akakSost2cel2sai } from "../../skek2/pudal/xa3e/so3akak-hasost2
 import { vepaqCetku, vepaqCake } from "../../skek2/pudal/xa3e/ha1ake.js";
 import { vepaqFe1af,
   vepaqFe1afS2xuru } from "../../skek2/pudal/xa3e/fe1af/fe1af-kek.js";
-import { vepaqXa3eTanek } from "../../skek2/pudal/xa3e/fe1af/fe1af.js";
+import { vepaqXa3eTanek, XA3EKAKOVEM2 } from "../../skek2/pudal/xa3e/fe1af/fe1af.js";
 import { k6h6Teru, k6h6TeruDeVeb6kek } from "../../skek2/qa12ke/hak6h6/haqoxa.js";
 import { KEUXFHXESOKA5IK } from "../../skek2/w2ta/kubes.js";
 import {
@@ -530,6 +530,15 @@ export async function vepaqNalaKanta(
     }
     return false;
   };
+  const paqW2d2 = ( raqa: number, kaq: number, maks: number ): number => {
+    const hatsiike = paqKp6taf.hatsiike(raqa, kaq, maks + plosteqKa5ik);
+    let kmaHafe = Infinity;
+    for ( const vepaqH6k6 of hatsiike ) {
+      const h6kuni = Math.hypot(raqa - vepaqH6k6.x, kaq - vepaqH6k6.z) - vepaqH6k6.ka5ik;
+      if ( h6kuni < kmaHafe ) kmaHafe = h6kuni;
+    }
+    return kmaHafe;
+  };
   const cel2 = neq2qHacel2(l6da, 0o1400, 0o600, tsasaS2tona, k6h6Tsiike, paqTsiike,
     0o53104, [], 0o10, undefined, LOTABS2);
   const lam2vHasost2cel2sai = vepaqQacel2(qena, cel2);
@@ -572,10 +581,14 @@ export async function vepaqNalaKanta(
   await jesi();
 
   // ⟪ ſȷɔ ſᶘᴜʞ ʌ ſȷɔ ſᶘᴜʞ 📃 ⟫
+  const pontaHavop2ni: Kas2kantaDitlakak[] = pontaHak6h6.map( ponta => ( {
+    pts: [ [ ponta.ax, ponta.az ], [ ponta.bx, ponta.bz ] ], w: ponta.w * 0o1/0o2 } ) );
+  const veb6kekSaknekalani = kf2Veb6kekSaknekalani([ ...k21eHavop2ni, ...pontaHavop2ni ]);
 
   await vepaqXa3eTanek(qena, jesi, l6da, tsasaS2tona, k6h6Tsiike,
-    paqTsiike, [ ...LOTABS2, ...QUN2NUBS2 ],
-    CAK2P2KUFU3OHENI ? 0o21 : 0o27, k6h6W2d2, kekufxesoW2d2);
+    paqTsiike, undefined,
+    XA3EKAKOVEM2, k6h6W2d2, kekufxesoW2d2,
+    ( raqa, kaq ) => veb6kekSaknekalani.veb6kek(raqa, kaq), paqW2d2);
 
   // ⟪ ᶅſɔ ɽ͑ʃ'ɔ 📃 ⟩
   await jesi();

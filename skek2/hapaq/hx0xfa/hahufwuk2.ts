@@ -1,4 +1,4 @@
-// ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ֭ſɭᴜ ֭ſɭw ſȷп́w ſɭɹ 📃 ⧽≻
+// ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ֭ſɭᴜ ֭ſɭw ſȷп́w ſɭɹ 📃 ⧽≻
 
 import * as THREE from "three";
 import { kf2T6g6Cac2sex } from "../../p6kpu/cac2sex/t6g6.js";

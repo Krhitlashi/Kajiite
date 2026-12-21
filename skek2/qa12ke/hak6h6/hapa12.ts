@@ -193,6 +193,63 @@ export function kf2Haknece(hac2w2q: readonly [ number, number ][],
   return hakneceElHanece3e(pukxea ?? [ 0o0, 0o0 ], s2sabo, p2somani);
 }
 
+// ⟨ ſɭэ ֭ſɭэ ⟅ 📃 ⟩
+const HAVOP2HAC2W2Q = 0o10;
+
+interface Veb6kekSaknekala { saxeRaqa: number; saxeKaq: number; h6kuniRaqa: number; h6kuniKaq: number;
+  h6kuniK2fe: number; p2somani: number; }
+
+export interface Veb6kekSaknekalani {
+  veb6kek: ( raqa: number, kaq: number ) => boolean;
+}
+
+export function kf2Veb6kekSaknekalani(hak6h6: readonly { pts: readonly ( readonly [ number, number ] )[];
+  w: number }[]): Veb6kekSaknekalani {
+  const hac2w2q = new Map<number, Veb6kekSaknekala[]>();
+  const ca3aq = ( raqaHac2w2qKek: number, kaqHac2w2qKek: number ): number =>
+    ( raqaHac2w2qKek + 0o2000 ) * 0o10000 + ( kaqHac2w2qKek + 0o2000 );
+  for ( const havop2 of hak6h6 ) {
+    const n2k = havop2.pts;
+    const p2somani = havop2.w * 0o1/0o2 + K6H6ABORDASEFINI;
+    for ( let n2kKek = 0o0; n2kKek < n2k.length - 0o1; n2kKek++ ) {
+      const saxeRaqa = n2k[n2kKek][0o0], saxeKaq = n2k[n2kKek][0o1];
+      const tlakakRaqa = n2k[n2kKek + 0o1][0o0], tlakakKaq = n2k[n2kKek + 0o1][0o1];
+      const h6kuniRaqa = tlakakRaqa - saxeRaqa, h6kuniKaq = tlakakKaq - saxeKaq;
+      const h6kuniK2fe = h6kuniRaqa * h6kuniRaqa + h6kuniKaq * h6kuniKaq;
+      if ( h6kuniK2fe < 0o1/0o1000000 ) continue;
+      const veb6kekSaknekala: Veb6kekSaknekala = { saxeRaqa, saxeKaq, h6kuniRaqa, h6kuniKaq, h6kuniK2fe, p2somani };
+      const raqaSaxe = Math.floor(( Math.min(saxeRaqa, tlakakRaqa) - p2somani ) / HAVOP2HAC2W2Q);
+      const raqaTlakak = Math.floor(( Math.max(saxeRaqa, tlakakRaqa) + p2somani ) / HAVOP2HAC2W2Q);
+      const kaqSaxe = Math.floor(( Math.min(saxeKaq, tlakakKaq) - p2somani ) / HAVOP2HAC2W2Q);
+      const kaqTlakak = Math.floor(( Math.max(saxeKaq, tlakakKaq) + p2somani ) / HAVOP2HAC2W2Q);
+      for ( let raqaKek = raqaSaxe; raqaKek <= raqaTlakak; raqaKek++ ) {
+        for ( let kaqKek = kaqSaxe; kaqKek <= kaqTlakak; kaqKek++ ) {
+          const hac2w2qCa3aq = ca3aq(raqaKek, kaqKek);
+          const n2kHal6da = hac2w2q.get(hac2w2qCa3aq);
+          if ( n2kHal6da ) n2kHal6da.push(veb6kekSaknekala);
+          else hac2w2q.set(hac2w2qCa3aq, [ veb6kekSaknekala ]);
+        }
+      }
+    }
+  }
+  return {
+    veb6kek: ( raqa: number, kaq: number ): boolean => {
+      const n2kHal6da = hac2w2q.get(ca3aq( Math.floor(raqa / HAVOP2HAC2W2Q),
+        Math.floor(kaq / HAVOP2HAC2W2Q) ));
+      if ( !n2kHal6da ) return false;
+      for ( const veb6kekSaknekala of n2kHal6da ) {
+        const qapahak = Math.max(0o0, Math.min(0o1,
+          ( ( raqa - veb6kekSaknekala.saxeRaqa ) * veb6kekSaknekala.h6kuniRaqa
+            + ( kaq - veb6kekSaknekala.saxeKaq ) * veb6kekSaknekala.h6kuniKaq ) / veb6kekSaknekala.h6kuniK2fe));
+        const n2kRaqa = veb6kekSaknekala.saxeRaqa + veb6kekSaknekala.h6kuniRaqa * qapahak;
+        const n2kKaq = veb6kekSaknekala.saxeKaq + veb6kekSaknekala.h6kuniKaq * qapahak;
+        if ( Math.hypot(raqa - n2kRaqa, kaq - n2kKaq) <= veb6kekSaknekala.p2somani ) return true;
+      }
+      return false;
+    },
+  };
+}
+
 export interface Tap2Qoxa {
   hateru: [ number, number ][];
   havem2: [ number, number ][][];

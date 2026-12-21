@@ -1,4 +1,4 @@
-// ≺⧼ j͑ʃп́ꞇ ſɭɔƴ ʌ ſɟᴜ ſ͔ɭᴜ ſ͕ɭꞇ 🎵 ⧽≻
+// ≺⧼ j͑ʃп́ꞇ ſɭɔƴ ʌ ſɟᴜ ſ͔ɭᴜ ſ͕ɭꞇ 🎵 ⧽≻
 
 import { HASWIKEZ } from "./s2kanta.js";
 import { caswikezKanta } from "./habal/caswikez.js";

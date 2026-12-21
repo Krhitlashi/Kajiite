@@ -1,4 +1,4 @@
-// ≺⧼ j͑ʃп́ꞇ ſɭɔƴ ʌ j͑ʃꞇ ſɭw 🎵 ⧽≻
+// ≺⧼ j͑ʃп́ꞇ ſɭɔƴ ʌ j͑ʃꞇ ſɭw 🎵 ⧽≻
 
 import { noiseSrc, startNoise, jetTurbulence } from "./xetoh2.js";
 import { devio, vap6zukani } from "./hakfe-kx2keve.js";

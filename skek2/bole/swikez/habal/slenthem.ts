@@ -1,4 +1,4 @@
-// ≺⧼ j͑ʃп́ꞇ ſɭɔƴ ʌ j͑ʃͷ̗ɔ }ʃƨᴜ̩ɔc̭ 🎵 ⧽≻
+// ≺⧼ j͑ʃп́ꞇ ſɭɔƴ ʌ j͑ʃͷ̗ɔ }ʃƨᴜ̩ɔc̭ 🎵 ⧽≻
 
 import { noiseSrc } from "./xetoh2.js";
 import { vap6zukani } from "./hakfe-kx2keve.js";

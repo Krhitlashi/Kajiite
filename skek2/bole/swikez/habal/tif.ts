@@ -1,4 +1,4 @@
-// ≺⧼ j͑ʃп́ꞇ ſɭɔƴ ʌ ɭʃꞇʞ 🎵 ⧽≻
+// ≺⧼ j͑ʃп́ꞇ ſɭɔƴ ʌ ɭʃꞇʞ 🎵 ⧽≻
 
 import { HEKE1ELU, QUHE1ELU } from "../../../../kanta/k2fe/s2cax2l.js";
 

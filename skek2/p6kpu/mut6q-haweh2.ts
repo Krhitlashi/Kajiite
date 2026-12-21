@@ -64,6 +64,7 @@ export interface T6limaHaweh2 {
 }
 
 export const T6LIMAHAWEH2: T6limaHaweh2 = {
+  // ⟨ ſȷɔ ſᶘᴜʞ ⟅ 📃 ⟩
   fe1afSaxe: new THREE.Color(0x487868),
   fe1afTlakak: new THREE.Color(0x588878),
   nex2caFe1af: new THREE.Color(0x588878),
@@ -96,15 +97,18 @@ function qacepu01(vem2Kek: number): number {
 }
 
 export const FE1AFKEKHAWEH2: readonly THREE.Color[] = [
-  new THREE.Color(0xa8c0a8),
-  new THREE.Color(0xb0b8a8),
-  new THREE.Color(0x486050),
-  new THREE.Color(0xc0c8b8),
-  new THREE.Color(0x789080),
-  new THREE.Color(0x98a898),
+  new THREE.Color(0x487868),
+  new THREE.Color(0x588878),
+  new THREE.Color(0x689888),
+  new THREE.Color(0x78a888),
+  new THREE.Color(0x88b090),
+  new THREE.Color(0x98b888),
+  new THREE.Color(0xa8c088),
+  new THREE.Color(0xb8c080),
+  new THREE.Color(0xc8c878),
 ];
 
-export const NEX2CAFE1AFKEK = new THREE.Color().setRGB(0o44/0o100, 0o50/0o100, 0o46/0o100);
+export const NEX2CAFE1AFKEK = new THREE.Color(0xd8c870);
 
 function fe1afKekVecax2l(sakxo: () => number): number {
   return Math.min(FE1AFKEKHAWEH2.length - 0o1,
@@ -122,10 +126,7 @@ export function fe1afKekWeh2(natakatomasai: THREE.Color, sakxo: () => number): T
 }
 
 export function nex2caFe1afKekWeh2(natakatomasai: THREE.Color, sakxo: () => number): THREE.Color {
-  const sakxoVem2 = sakxo();
-  natakatomasai.setRGB(NEX2CAFE1AFKEK.r + sakxoVem2 * 0o15/0o100,
-    NEX2CAFE1AFKEK.g + sakxoVem2 * 0o12/0o100,
-    NEX2CAFE1AFKEK.b + sakxoVem2 * 0o12/0o100);
+  natakatomasai.copy(NEX2CAFE1AFKEK);
   natakatomasai.multiplyScalar(0o1 - 0o1/0o20 + sakxo() * 0o3/0o20);
   return veb6qaiWeh2Skek(natakatomasai);
 }

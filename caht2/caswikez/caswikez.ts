@@ -1,4 +1,4 @@
-// ≺⧼ j͑ʃп́ꞇ ſɭɔƴ ʌ ſɟᴜ j͑ʃп́ꞇ ſɭɔƴ 🎵 ⧽≻
+// ≺⧼ j͑ʃп́ꞇ ſɭɔƴ ʌ ſɟᴜ j͑ʃп́ꞇ ſɭɔƴ 🎵 ⧽≻
 
 import { HASWIKEZ } from "../../skek2/bole/swikez/s2kanta.js";
 import { iniciati, veqapahakani, nekawe, b6tem2Swikez, cutluSwikez, tsekeVeqapahakani, vekumu, puha, k6reK6h6, hatVesax2z } from "../../skek2/bole/swikez/cagaqi.js";
@@ -62,7 +62,7 @@ HASWIKEZ.forEach(( k, i ) => {
   hate2.textContent = ksakaDeSwikez(i);
   const meta = document.createElement("span");
   meta.className = "swikezMeta";
-  meta.textContent = `${knak2fecajasai(k.instrs.length, 0o0)} j͑ʃᴜꞇ ʌ ſɟᴜ j͑ʃп́ꞇ ſɭɔƴ · ${knak2fecajasai(k.data.dur / HE, 0o0)} ɭʃꞇʞ}`;
+  meta.textContent = `${knak2fecajasai(k.instrs.length, 0o0)} j͑ʃᴜꞇ ʌ ſɟᴜ j͑ʃп́ꞇ ſɭɔƴ · ${knak2fecajasai(k.data.dur / HE, 0o0)} ɭʃꞇʞ}`;
   b.append(no, hate2, meta);
   b.addEventListener("click", () => {
     ensureAudio();

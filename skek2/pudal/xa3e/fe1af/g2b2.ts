@@ -23,6 +23,7 @@ export interface TsiicaHamasurok {
 
 export interface TsiicaTanek {
   cakamaha: THREE.InstancedMesh;
+  wuk2Cakamaha: THREE.InstancedMesh;
   raqKozunu: number;
   kaqKxa: number;
   plosteq: number;
@@ -209,6 +210,7 @@ export function tlak2Fe1af(stih2: number, raq: number, kaq: number,
     const h6kuniKcakca = raqH6kuni * raqH6kuni + kaqH6kuni * kaqH6kuni;
     const plosteq = tanek.plosteq;
     tanek.cakamaha.visible = h6kuniKcakca <= plosteq * plosteq;
+    tanek.wuk2Cakamaha.visible = tanek.cakamaha.visible;
     if ( !tanek.cakamaha.visible ) continue;
 
     const maltsiikeH6kuni = tanek.maltsiikeH6kuni + tanek.ka5ik

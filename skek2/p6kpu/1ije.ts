@@ -309,7 +309,7 @@ uniform float uHunastaf;
 uniform float uStih2,uG2z;
 float sexiSakxo( vec2 p ) {
   vec3 sakxoVem2 = fract( vec3( p.xyx ) * ${0o63 / 0o1000} );
-  sakxoVem2 += dot( haz, sakxoVem2.yzx + ${0o40 + 0o1 / 0o3} );
+  sakxoVem2 += dot( sakxoVem2, sakxoVem2.yzx + ${0o40 + 0o1 / 0o3} );
   return fract( ( sakxoVem2.x + sakxoVem2.y ) * sakxoVem2.z );
 }
 float sexiQoxa( vec2 p ) {
@@ -406,9 +406,8 @@ void main() {
     float sexiW2d2 = sexiQoxa( ( sexiRaqa - sexiKozunu ) / sexiKa5ik ) * sexiLaqazi;
     float sexiTeru = smoothstep( ${-0o1 / 0o40}, ${0o3 / 0o40}, d.y );
     float sexiL2haVem2 = sexiW2d2 * sexiHunastaf * sexiTeru;
-    vec3 sexiKozunu = vec3( ${0o50 / 0o100}, ${0o60 / 0o100}, ${0o1}.0 );
     float sexiHunanu = floor( sexiSakxo( sexiK2fe + ${0o107}.0 ) * ${0o3}.0 );
-    vec3 sexiWeh2 = pukazWeh2( sexiKozunu, sexiHunanu );
+    vec3 sexiWeh2 = pukazWeh2( vec3( ${0o50 / 0o100}, ${0o60 / 0o100}, ${0o1}.0 ), sexiHunanu );
     weh2 = mix( weh2, sexiWeh2, sexiL2haVem2 );
   }
 // ⟨ ſᶘɹ ſɭᴜ j͑ʃᴜꞇ ʌ ŋᷠᴜ ֭ſɭᴜ ⟅ 📃 ⟩
@@ -947,7 +946,7 @@ export function kf2K2fcakukC2c2k( k2fcakuk: THREE.WebGLRenderer, ku1o: K2fcakukC
             float kHunanuW2d2 = kHunanuPukaz.x * kHunanuPukaz.y * step( ${0o0}.0, kHunanuC2w2q.z ) * step( kHunanuC2w2q.z, ${0o1}.0 );
             float kHunanuSaxeVem2 = receiveShadow ? getShadow(
               directionalShadowMap[ 0 ], kHunanu1asa.shadowMapSize,
-              kHunanu1asa.shadowIntensity, kHunanu1asa.shadowVem2,
+              kHunanu1asa.shadowIntensity, kHunanu1asa.shadowBias,
               kHunanu1asa.shadowRadius, vDirectionalShadowCoord[ 0 ]
             ) : ${0o1}.0;
             float kHunanuSost2Vem2 = mix( ${0o11 / 0o20}, ${0o1}.0, kHunanuSaxeVem2 );

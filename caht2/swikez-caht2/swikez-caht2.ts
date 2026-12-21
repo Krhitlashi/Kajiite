@@ -1,4 +1,4 @@
-// ≺⧼ j͑ʃп́ꞇ ſɭɔƴ ʌ j͑ʃп́ꞇ ſɭɔƴ ʌ ſɟᴜ ֭ſɭƨɹ 🎵 ⧽≻
+// ≺⧼ j͑ʃп́ꞇ ſɭɔƴ ʌ j͑ʃп́ꞇ ſɭɔƴ ʌ ſɟᴜ ֭ſɭƨɹ 🎵 ⧽≻
 
 import { HASWIKEZ } from "../../skek2/bole/swikez/s2kanta.js";
 import { caswikezKanta } from "../../skek2/bole/swikez/habal/caswikez.js";
@@ -1228,7 +1228,7 @@ function tlak2Raqa(el: number): void {
 
 function tlak2Havop2kekai(): void {
   havop2kekaiEl.textContent = knak2fecajasai(swikez.hatsal2.length, 0o0) + " ſᶘᴜ j͐ʃɹ · " + knak2fecajasai(swikez.instrs.length, 0o0) +
-    " ſɟᴜ j͑ʃп́ꞇ ſɭɔƴ · " + knak2fecajasai(swikez.haqal6kx2, 0o0) + " ſ͕ɭᴜ j͐ʃэ ſɭᶗ‹ɹ · " + knak2fecajasai(dur() / HE, 0o0) + " j͑ʃƨꞇʞ";
+    " ſɟᴜ j͑ʃп́ꞇ ſɭɔƴ · " + knak2fecajasai(swikez.haqal6kx2, 0o0) + " ſ͕ɭᴜ j͐ʃэ ſɭᶗ‹ɹ · " + knak2fecajasai(dur() / HE, 0o0) + " j͑ʃƨꞇʞ";
 }
 
 function tlak2SwikezMasukf2q(): void {

@@ -183,7 +183,7 @@ const GAWEKIIFBAL2 = [
 ];
 const C2H2BAL2 = [
 	[
-		"п́",
+		"п́",
 		"w",
 		"ⱱ̥"
 	],
