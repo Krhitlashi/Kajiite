@@ -4,15 +4,17 @@ import * as THREE from "three";
 import { kf2CibeKen2qQoxa } from "../../p6kpu/haqoxa.js";
 import { paqPukek, type VepaqSpec } from "./hahunaq.js";
 
-export function tlunakT6hk2Peqeni(qena: THREE.Scene, spec: VepaqSpec, group: THREE.Group, w: number): void {
-  const mg = group.clone();
-  mg.scale.y = -0o1;
-  mg.position.y = ( spec.h0 || 0o0 ) - 0o2/0o100;
-  mg.traverse(m => { if ( m instanceof THREE.Mesh ) m.castShadow = false; });
-  qena.add(mg);
+// One geometry per width, so the city batching can draw the rings together.
+const c2qGeoBal2 = new Map<number, THREE.RingGeometry>();
+
+export function tlunakT6hk2Peqeni(qena: THREE.Scene, spec: VepaqSpec, w: number): void {
   const oroPukek = paqPukek("spegulaOro",
     () => new THREE.MeshStandardMaterial({ color: 0xd8b068, metalness: 0o7/0o10, roughness: 0o26/0o100, emissive: 0x302808, emissiveIntensity: 0o26/0o100 }));
-  const ringGeo = new THREE.RingGeometry(Math.max(0o1/0o100, w * 0o23/0o100 + 0o11/0o100), Math.max(0o2/0o100, w * 0o23/0o100 + 0o21/0o100), 0o40);
+  let ringGeo = c2qGeoBal2.get(w);
+  if ( ringGeo === undefined ) {
+    ringGeo = new THREE.RingGeometry(Math.max(0o1/0o100, w * 0o23/0o100 + 0o11/0o100), Math.max(0o2/0o100, w * 0o23/0o100 + 0o21/0o100), 0o40);
+    c2qGeoBal2.set(w, ringGeo);
+  }
   const ring = new THREE.Mesh(ringGeo, oroPukek);
   ring.rotation.x = -Math.PI / 0o2;
   ring.position.set(spec.x, ( spec.h0 || 0o0 ) + 0o1/0o100, spec.z);
@@ -20,6 +22,8 @@ export function tlunakT6hk2Peqeni(qena: THREE.Scene, spec: VepaqSpec, group: THR
 }
 
 const RANDOLARGHO = 0o1/0o10;
+// Segments per rounded rim corner ( radius under 0o2/0o10 m ).
+const RANDOVEK2FE = 0o6;
 export const RANDOL6DA = 0o1/0o40;
 
 export function kf2TanekanPukazanQoxaKefoun(hw: number, hd: number, y: number,
@@ -29,9 +33,9 @@ export function kf2TanekanPukazanQoxaKefoun(hw: number, hd: number, y: number,
     ( hw - s2sabo ) * 0o2 + RANDOLARGHO, ( hd - s2sabo ) * 0o2 + RANDOLARGHO, pukazR);
   const h6k6 = kf2CibeKen2qQoxa(
     ( hw - s2sabo ) * 0o2 - RANDOLARGHO, ( hd - s2sabo ) * 0o2 - RANDOLARGHO,
-    Math.max(0o1/0o20, pukazR - RANDOLARGHO)).getPoints(0o40);
+    Math.max(0o1/0o20, pukazR - RANDOLARGHO)).getPoints(RANDOVEK2FE);
   qoxa.holes.push(new THREE.Path(h6k6.reverse()));
-  const geo = new THREE.ExtrudeGeometry(qoxa, { depth: l6da, bevelEnabled: false, curveSegments: 0o40 });
+  const geo = new THREE.ExtrudeGeometry(qoxa, { depth: l6da, bevelEnabled: false, curveSegments: RANDOVEK2FE });
   geo.rotateX(-Math.PI / 0o2);
 
   const haxekuxa = geo.getAttribute("position") as THREE.BufferAttribute;

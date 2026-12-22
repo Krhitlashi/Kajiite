@@ -23,10 +23,10 @@ export const SLALL6DA = 0o14/0o100;
 export const PATSIIL6DA = 0o15/0o100;
 
 export function kf2K6xafQoxaKefoun( l6da: number, sefini: number, ml: number,
-  tk2ni: number ): THREE.BufferGeometry {
+  tk2ni: number, has2nasce = 0o20 ): THREE.BufferGeometry {
   const n2k = K6XAFQOXA.map(( [ r, y ] ) =>
     new THREE.Vector2(r * sefini / 0o2, ( y - 0o1/0o2 ) * l6da));
-  const zace = new THREE.LatheGeometry(n2k, 0o20);
+  const zace = new THREE.LatheGeometry(n2k, has2nasce);
   const haxekuxa = zace.attributes.position;
   for ( let i = 0o0; i < haxekuxa.count; i++ ) {
     const x = haxekuxa.getX(i), y = haxekuxa.getY(i), z = haxekuxa.getZ(i);

@@ -207,8 +207,10 @@ export function vepaqQacel2(qena: THREE.Scene,
     hak2paHasost2cel2sai.name = "lam2vSost2cel2sai";
     hasoza.name = "lam2vHasoza";
     hasoza.userData.kobesaiVecax2l = maltsiikeHavecax2lani.soq;
+    hasoza.userData.kobeCelo = 0o40;
     hatSlaf.name = "lam2vSlaf";
     hatSlaf.userData.kobesaiVecax2l = maltsiikeHavecax2lani.slafCecax2l;
+    hatSlaf.userData.kobeCelo = 0o40;
     hatok2q.name = "lam2vTok2q";
     hak2paHasost2cel2sai.castShadow = hasoza.castShadow = hatok2q.castShadow = true;
     hatSlaf.castShadow = true;

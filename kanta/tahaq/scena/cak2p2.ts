@@ -2,6 +2,12 @@
 
 // ⟪ ſɟᴜ ſɭɹ ſןɹ ʌ ſɟᴜᴜ̩ ɭʃɹ 📃 ⟫
 
+import { vefalKu1o } from "../../../skek2/p6kpu/ku1o.js";
+
+// Graphics level from the settings screen: "auto", "low", "medium" or "high".
+const GRAFIKA = vefalKu1o<string>("grafika", "auto");
+export const SOST2PAL6 = GRAFIKA === "medium";
+
 export const cak2p2CatamaSak: boolean = ( () => {
   if ( typeof location !== "undefined" && location.search.includes("telefono") ) return true;
   const puf2Can2k = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;
@@ -12,7 +18,7 @@ export const cak2p2CatamaSak: boolean = ( () => {
 export const woreXaxa = typeof navigator !== "undefined" && /Edg\//.test(navigator.userAgent);
 const malh6poXaxa = typeof location !== "undefined" && location.search.includes("malh6po");
 
-export const KMAKANAQANIDOMAC2TA = cak2p2CatamaSak ? 0o6/0o10 : 0o1;
+export const KMAKANAQANIDOMAC2TA = cak2p2CatamaSak || SOST2PAL6 ? 0o6/0o10 : 0o1;
 export const KAK2PIKSLA = false;
 
 interface Cak2p2Vop2 extends Navigator {
@@ -25,8 +31,15 @@ const cak2p2Lowak = cak2p2Vop2.hardwareConcurrency || Infinity;
 const ve3aqVop2 = cak2p2Vop2.connection?.saveData === true;
 const qun2Xaxa = typeof matchMedia === "function"
   && matchMedia("(prefers-reduced-motion: reduce)").matches;
-export const CAK2P2KUFU3OHENI = cak2p2CatamaSak || woreXaxa || malh6poXaxa
+const autoKufu3oheni = cak2p2CatamaSak || woreXaxa
   || cak2p2Hax2ni <= 0o4 || cak2p2Lowak <= 0o4 || ve3aqVop2 || qun2Xaxa;
+export const CAK2P2KUFU3OHENI = malh6poXaxa || GRAFIKA === "low"
+  || ( autoKufu3oheni && !SOST2PAL6 && GRAFIKA !== "high" );
+// Frame rate from the settings screen: "30", "60" or "auto". Auto halves the rate only when the
+// graphics level was also chosen automatically.
+const SAPSE1I = vefalKu1o<string>("sapse1i", "auto");
+export const SAPSE1IKUFU = SAPSE1I === "30"
+  || ( SAPSE1I !== "60" && ( malh6poXaxa || ( CAK2P2KUFU3OHENI && GRAFIKA !== "low" ) ) );
 
-export const HUNANUBAL2 = CAK2P2KUFU3OHENI ? 0o400 : 0o1000;
+export const HUNANUBAL2 = CAK2P2KUFU3OHENI || SOST2PAL6 ? 0o400 : 0o1000;
 export const HUNANUKAK2 = !CAK2P2KUFU3OHENI;

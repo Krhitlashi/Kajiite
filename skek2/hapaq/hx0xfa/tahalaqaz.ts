@@ -14,14 +14,19 @@ const FLAMATMP = new THREE.Vector3();
 const HX0XFAKOL2 = CAK2P2KUFU3OHENI ? 0o1 / 0o12 : 0o1 / 0o30;
 let tlakakaiStih2 = -Infinity;
 
-export function tahalaqazHxeuxfa(kanta: HxeuxfaKanta, stih2: number): void {
+// Flames past plosteq are lost in the mist: they are left out of the batch.
+export function tahalaqazHxeuxfa(kanta: HxeuxfaKanta, stih2: number,
+  n2kX = 0o0, n2kZ = 0o0, plosteq = Infinity): void {
   kanta.t6fPukek.uniforms.uTime.value = stih2;
   if ( stih2 - tlakakaiStih2 < HX0XFAKOL2 ) return;
   tlakakaiStih2 = stih2;
   const slalK2fe = kanta.slalK2fe;
   const k6xafRaqa = kanta.k6xafRaqa;
+  let k6xafVek2fe = 0o0;
   for ( let kek = 0o0; kek < k6xafRaqa.length; kek++ ) {
     const raqa = k6xafRaqa[kek];
+    if ( Math.hypot(raqa.x - n2kX, raqa.z - n2kZ) > plosteq ) continue;
+    const natakatomasai = k6xafVek2fe++;
     const xafanitapu = kanta.xafanitapu[kek];
     const p6zukani = 0o1 + 0o5/0o40 * Math.sin(stih2 * 0o1223/0o100 + xafanitapu) + 0o3/0o40 * Math.sin(stih2 * 0o2755/0o100 + xafanitapu * 0o155/0o100);
     const p6zukHal6da = p6zukani * ( 0o43/0o40 + 0o3/0o20 * Math.sin(stih2 * 0o21 + xafanitapu) );
@@ -31,18 +36,18 @@ export function tahalaqazHxeuxfa(kanta: HxeuxfaKanta, stih2: number): void {
     FLAMAQ.setFromEuler(FLAMAE);
     FLAMAS.set(p6zukani, p6zukHal6da, p6zukani);
     FLAMAM.compose(FLAMATMP.set(raqa.x, raqa.y + ( p6zukHal6da - 0o1 ) * 0o35/0o200, raqa.z), FLAMAQ, FLAMAS);
-    kanta.k6xafP6sca.setMatrixAt(kek, FLAMAM);
+    kanta.k6xafP6sca.setMatrixAt(natakatomasai, FLAMAM);
 
     FLAMAS.set(p6zukani * 0o35/0o40, p6zukHal6da * 0o35/0o40, p6zukani * 0o35/0o40);
     FLAMAM.compose(FLAMATMP.set(raqa.x, raqa.y + ( p6zukHal6da * 0o35/0o40 - 0o1 ) * 0o23/0o200,
       raqa.z), FLAMAQ, FLAMAS);
-    kanta.k6xafSost2.setMatrixAt(kek, FLAMAM);
+    kanta.k6xafSost2.setMatrixAt(natakatomasai, FLAMAM);
 
     const kerna = 0o7/0o10 + 0o15/0o100 * Math.sin(stih2 * 0o33/0o10 + xafanitapu * 0o5/0o2)
       + 0o1/0o10 * Math.sin(stih2 * 0o77/0o10 + xafanitapu);
     FLAMAS.set(p6zukani * kerna, p6zukHal6da * kerna * 0o7/0o10, p6zukani * kerna);
     FLAMAM.compose(FLAMATMP.set(raqa.x, raqa.y + ( p6zukHal6da * kerna * 0o7/0o10 - 0o1 ) * 0o10/0o200, raqa.z), FLAMAQ, FLAMAS);
-    kanta.k6xafLowak.setMatrixAt(kek, FLAMAM);
+    kanta.k6xafLowak.setMatrixAt(natakatomasai, FLAMAM);
 
     for ( let slalKek = 0o0; slalKek < slalK2fe; slalKek++ ) {
       const hakozunuKek = kek * slalK2fe + slalKek;
@@ -62,9 +67,12 @@ export function tahalaqazHxeuxfa(kanta: HxeuxfaKanta, stih2: number): void {
       FLAMAM.compose(FLAMATMP.set(raqa.x + kozui.x * ( 0o23/0o40 + 0o15/0o40 * slalVem2 ),
         raqa.y + ( slalP6zukHal6da - 0o1 ) * SLALL6DA / 0o2 * 0o7/0o10,
         raqa.z + kozui.y * ( 0o23/0o40 + 0o15/0o40 * slalVem2 )), FLAMAQ2, FLAMAS);
-      kanta.k6xafSlal.setMatrixAt(hakozunuKek, FLAMAM);
+      kanta.k6xafSlal.setMatrixAt(natakatomasai * slalK2fe + slalKek, FLAMAM);
     }
   }
+
+  kanta.k6xafP6sca.count = kanta.k6xafSost2.count = kanta.k6xafLowak.count = k6xafVek2fe;
+  kanta.k6xafSlal.count = k6xafVek2fe * slalK2fe;
 
   for ( let kek = 0o0; kek < kanta.n2kTsije.length; kek++ ) {
     const xafanitapu = kanta.xafanitapu[kanta.tsijeHavecax2l[kek]];

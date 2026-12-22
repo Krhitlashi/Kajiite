@@ -11,7 +11,7 @@ const KALTOKVEM2 = 0o3/0o2;
 
 const PLOSTEQVEM2 = CAK2P2KUFU3OHENI ? 0o34 : 0o100;
 const PLOSTEQSAXE = CAK2P2KUFU3OHENI ? 0o44 : 0o100;
-const PLOSTEQ3AKAK = CAK2P2KUFU3OHENI
+export const PLOSTEQ3AKAK = CAK2P2KUFU3OHENI
   ? Math.min(Math.round(mahaH6kuni(MAHAVEM2BA)), 0o220)
   : Math.round(mahaH6kuni(MAHAVEM2BA));
 
@@ -51,7 +51,6 @@ interface KekKobe {
   qam2Qapahak: number;
   xaqadiKek: boolean;
   xaqadiQox2n2k: THREE.Matrix4 | null;
-  xaqadiWerek2p2: Float32Array | null;
   sohokPukekCsara: SohokPukek[] | null;
   xaqadiP6zukSefini: number;
   xaqadiP6zukHal6da: number;
@@ -112,15 +111,11 @@ function k2reiKobeKek(oxemani: THREE.Object3D, plosteq: number, ka5ik: number,
   c2taSefini: number, c2taHal6da: number, c2taL6da: number, haxekuxaSak: boolean, hapKobeCatsara: HapKobe[] = []): void {
   // ⟨ ſןᴜȝ ſɭꞇ 📃 ⟩
   let xaqadiQox2n2k: THREE.Matrix4 | null = null;
-  let xaqadiWerek2p2: Float32Array | null = null;
   if (!haxekuxaSak) {
     oxemani.updateWorldMatrix(true, false);
     xaqadiQox2n2k = oxemani.matrixWorld.clone();
-    const oxemaniKek = oxemani as THREE.InstancedMesh;
-    if (oxemaniKek.isInstancedMesh && oxemaniKek.instanceMatrix) {
-      xaqadiWerek2p2 = new Float32Array(oxemaniKek.instanceMatrix.array as Float32Array);
-    }
     oxemani.matrixWorldAutoUpdate = false;
+    oxemani.matrixAutoUpdate = false;
     tlak2Kant2 = true;
   }
   const puf2Vecax2l = ( oxemani as THREE.Mesh ).geometry ?? null;
@@ -130,7 +125,7 @@ function k2reiKobeKek(oxemani: THREE.Object3D, plosteq: number, ka5ik: number,
   const plosteqP2saKa5ik = plosteq * PLOSTEQP2SA + ka5ik;
   const kozuH6kuni = ( CAK2P2KUFU3OHENI
     ? Math.max(0o24, plosteq * 0o1 / 0o6)
-    : Math.max(0o40, plosteq * 0o1 / 0o4) ) + ka5ik;
+    : Math.max(0o24, plosteq * 0o1 / 0o6) ) + ka5ik;
   const kobesaiH6kuni = kozuH6kuni + KOBEP2SA;
   const puf2H6kuni = Math.max(0o0, kozuH6kuni - KOBEP2SA);
   for ( let kek = 0o0; kek < hapKobeCatsara.length; kek++ ) {
@@ -143,7 +138,7 @@ function k2reiKobeKek(oxemani: THREE.Object3D, plosteq: number, ka5ik: number,
     ka5ik, c2taSefini, c2taHal6da, c2taL6da, haxekuxaSak, hapKobeCatsara,
     puf2Vecax2l, kobesaiVecax2l, kobesai: false,
     qapahak: oxemani.visible ? 0o1 : 0o0, qam2Qapahak: oxemani.visible ? 0o1 : 0o0, xaqadiKek: true,
-    xaqadiQox2n2k, xaqadiWerek2p2, sohokPukekCsara: null,
+    xaqadiQox2n2k, sohokPukekCsara: null,
     xaqadiP6zukSefini: oxemani.scale.x, xaqadiP6zukHal6da: oxemani.scale.y, xaqadiP6zukL6da: oxemani.scale.z });
 }
 
@@ -241,6 +236,28 @@ function tlak2KobeVecax2l( kekKobe: KekKobe, h6kuni2: number ): void {
   ( kekKobe.oxemani as THREE.Mesh ).geometry = kobesai ? kekKobe.kobesaiVecax2l : kekKobe.puf2Vecax2l;
 }
 
+// Faded copies are kept and reused: a fresh clone per fade made the driver rebuild its shader,
+// and clone() leaves out onBeforeCompile, so plants lost their own shader while fading.
+const cutaPukekBal2 = new Map<THREE.Material, THREE.Material[]>();
+function lap2lCutaPukek(xaqadi: THREE.Material): THREE.Material {
+  let cutaPukek = cutaPukekBal2.get(xaqadi)?.pop();
+  // copy() picks up changes made since the last fade, such as dusk lighting.
+  if (cutaPukek !== undefined) cutaPukek.copy(xaqadi);
+  else cutaPukek = xaqadi.clone();
+  cutaPukek.defines = xaqadi.defines;
+  if (xaqadi instanceof THREE.ShaderMaterial) ( cutaPukek as THREE.ShaderMaterial ).uniforms = xaqadi.uniforms;
+  cutaPukek.onBeforeCompile = xaqadi.onBeforeCompile;
+  cutaPukek.customProgramCacheKey = xaqadi.customProgramCacheKey;
+  cutaPukek.transparent = true;
+  cutaPukek.depthWrite = false;
+  return cutaPukek;
+}
+function puf2CutaPukek(xaqadi: THREE.Material, cutaPukek: THREE.Material): void {
+  const kawake = cutaPukekBal2.get(xaqadi);
+  if (kawake === undefined) cutaPukekBal2.set(xaqadi, [ cutaPukek ]);
+  else kawake.push(cutaPukek);
+}
+
 function k2reiSohokPukekCsara(kekKobe: KekKobe): void {
   if (kekKobe.sohokPukekCsara !== null) return;
   const sohokCsara: SohokPukek[] = [];
@@ -249,18 +266,11 @@ function k2reiSohokPukekCsara(kekKobe: KekKobe): void {
     if (cakamaha.isMesh !== true || !cakamaha.material) return;
     const xaqadi = cakamaha.material;
     if (Array.isArray(xaqadi)) {
-      const cutaCsara = xaqadi.map(pukekKek => {
-        const cutaPukek = pukekKek.clone();
-        cutaPukek.transparent = true;
-        cutaPukek.depthWrite = false;
-        return cutaPukek;
-      });
+      const cutaCsara = xaqadi.map(lap2lCutaPukek);
       cakamaha.material = cutaCsara;
       sohokCsara.push({ cakamaha, xaqadi, cutaCsara });
     } else {
-      const cutaPukek = xaqadi.clone();
-      cutaPukek.transparent = true;
-      cutaPukek.depthWrite = false;
+      const cutaPukek = lap2lCutaPukek(xaqadi);
       cakamaha.material = cutaPukek;
       sohokCsara.push({ cakamaha, xaqadi, cutaCsara: [ cutaPukek ] });
     }
@@ -272,7 +282,8 @@ function h2lSohokPukekCsara(kekKobe: KekKobe): void {
   if (kekKobe.sohokPukekCsara === null) return;
   for (const sohokKek of kekKobe.sohokPukekCsara) {
     sohokKek.cakamaha.material = sohokKek.xaqadi;
-    for (const cutaPukek of sohokKek.cutaCsara) cutaPukek.dispose();
+    const xaqadiCsara = Array.isArray(sohokKek.xaqadi) ? sohokKek.xaqadi : [ sohokKek.xaqadi ];
+    for (let kek = 0o0; kek < xaqadiCsara.length; kek++) puf2CutaPukek(xaqadiCsara[kek], sohokKek.cutaCsara[kek]);
   }
   kekKobe.sohokPukekCsara = null;
 }
@@ -284,10 +295,6 @@ function k2reiS2saboKobe(kekKobe: KekKobe): void {
     h2lSohokPukekCsara(kekKobe);
     if (kekKobe.haxekuxaSak) {
       oxemani.scale.set(kekKobe.xaqadiP6zukSefini, kekKobe.xaqadiP6zukHal6da, kekKobe.xaqadiP6zukL6da);
-    } else if (kekKobe.xaqadiWerek2p2 !== null) {
-      const oxemaniKek = oxemani as THREE.InstancedMesh;
-      (oxemaniKek.instanceMatrix.array as Float32Array).set(kekKobe.xaqadiWerek2p2);
-      oxemaniKek.instanceMatrix.needsUpdate = true;
     } else if (kekKobe.xaqadiQox2n2k !== null) {
       oxemani.matrixWorld.copy(kekKobe.xaqadiQox2n2k);
     }
@@ -313,33 +320,8 @@ function k2reiS2saboKobe(kekKobe: KekKobe): void {
       kekKobe.xaqadiP6zukHal6da * p6zukKek,
       kekKobe.xaqadiP6zukL6da * p6zukKek
     );
-  } else if (kekKobe.xaqadiWerek2p2 !== null) {
-    // ſןэ ſɭ,wƽ ʌ ꞁȷ̀ɜ ı],ɔ ŋᷠᴜ }ʃꞇ ʌ ɽ͑ʃ'ᴜ ſ͕ɭᴜ ⟅
-    const oxemaniKek = oxemani as THREE.InstancedMesh;
-    const qam2Werek2p2 = oxemaniKek.instanceMatrix.array as Float32Array;
-    const tsiqWerek2p2 = kekKobe.xaqadiWerek2p2;
-    const k2fe = oxemaniKek.count;
-    for (let k2feKek = 0o0; k2feKek < k2fe; k2feKek++) {
-      const qox2n2kKek = k2feKek * 0o20;
-      qam2Werek2p2[qox2n2kKek] = tsiqWerek2p2[qox2n2kKek] * p6zukKek;
-      qam2Werek2p2[qox2n2kKek + 0o1] = tsiqWerek2p2[qox2n2kKek + 0o1] * p6zukKek;
-      qam2Werek2p2[qox2n2kKek + 0o2] = tsiqWerek2p2[qox2n2kKek + 0o2] * p6zukKek;
-      qam2Werek2p2[qox2n2kKek + 0o3] = tsiqWerek2p2[qox2n2kKek + 0o3];
-      qam2Werek2p2[qox2n2kKek + 0o4] = tsiqWerek2p2[qox2n2kKek + 0o4] * p6zukKek;
-      qam2Werek2p2[qox2n2kKek + 0o5] = tsiqWerek2p2[qox2n2kKek + 0o5] * p6zukKek;
-      qam2Werek2p2[qox2n2kKek + 0o6] = tsiqWerek2p2[qox2n2kKek + 0o6] * p6zukKek;
-      qam2Werek2p2[qox2n2kKek + 0o7] = tsiqWerek2p2[qox2n2kKek + 0o7];
-      qam2Werek2p2[qox2n2kKek + 0o10] = tsiqWerek2p2[qox2n2kKek + 0o10] * p6zukKek;
-      qam2Werek2p2[qox2n2kKek + 0o11] = tsiqWerek2p2[qox2n2kKek + 0o11] * p6zukKek;
-      qam2Werek2p2[qox2n2kKek + 0o12] = tsiqWerek2p2[qox2n2kKek + 0o12] * p6zukKek;
-      qam2Werek2p2[qox2n2kKek + 0o13] = tsiqWerek2p2[qox2n2kKek + 0o13];
-      qam2Werek2p2[qox2n2kKek + 0o14] = tsiqWerek2p2[qox2n2kKek + 0o14];
-      qam2Werek2p2[qox2n2kKek + 0o15] = tsiqWerek2p2[qox2n2kKek + 0o15];
-      qam2Werek2p2[qox2n2kKek + 0o16] = tsiqWerek2p2[qox2n2kKek + 0o16];
-      qam2Werek2p2[qox2n2kKek + 0o17] = tsiqWerek2p2[qox2n2kKek + 0o17];
-    }
-    oxemaniKek.instanceMatrix.needsUpdate = true;
-  } else if (kekKobe.xaqadiQox2n2k !== null) {
+  // Batches only change opacity: shrinking one meant sending every plant to the GPU each frame.
+  } else if (kekKobe.xaqadiQox2n2k !== null && ( oxemani as THREE.InstancedMesh ).isInstancedMesh !== true) {
     kobeKant2Qox2n2k.makeTranslation(-kekKobe.c2taSefini, -kekKobe.c2taHal6da, -kekKobe.c2taL6da);
     kobeN2k.set(kekKobe.c2taSefini, kekKobe.c2taHal6da, kekKobe.c2taL6da);
     kobeP6zuk.set(p6zukKek, p6zukKek, p6zukKek);

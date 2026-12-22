@@ -204,6 +204,12 @@ export const EO: Record<string, string> = {
   "ariaNalaDuobligi": "Duobligi",
   "catsiinaVetlaqiEliri": "Konservi kaj eliri el la mondo.",
 
+  "hate2Grafika": "Grafiko",
+  "hate2Sapse1i": "Bildrapido",
+  "grafikaAuto": "Aŭtomata",
+  "grafikaLow": "Malalta",
+  "grafikaMedium": "Meza",
+  "grafikaHigh": "Alta",
   "hate2Haku1o": "Agordoj",
   "ksakat2xaHaku1o": "Lingvo, sono, muziko, vestaro.",
   "catsiinaSono": "Sono",

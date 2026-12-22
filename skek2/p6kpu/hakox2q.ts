@@ -130,6 +130,8 @@ export function vakox2qB6Vecax2l(vecax2l: THREE.BufferGeometry[]): THREE.BufferG
 export interface Vakox2qHasukf2qani {
   natakatomasai?: number;
   ve3aq?: ( m: THREE.Mesh ) => boolean;
+  // Batch parts that have no twin in their tile too, so they are culled by distance like the rest.
+  sakKek?: boolean;
 }
 
 const vakox2qHatseuni = { ne3ak2: 0o0, kvoz: 0o0 };
@@ -290,7 +292,7 @@ export function vakox2qNalaKox2qCakamaha(mavaluj2: THREE.Object3D, hazace: THREE
   }
   let kvoz = 0o0;
   for ( const ca1ara of hate2.values() ) {
-    if ( ca1ara.length < 0o2 ) { kvoz += ca1ara.length; continue; }
+    if ( ca1ara.length < 0o2 && hasukf2qani.sakKek !== true ) { kvoz += ca1ara.length; continue; }
 
     const xaqadi = ca1ara[0o0].cakamaha;
     const cakamaha = new THREE.InstancedMesh(xaqadi.geometry, xaqadi.material, ca1ara.length);
@@ -308,6 +310,8 @@ export function vakox2qNalaKox2qCakamaha(mavaluj2: THREE.Object3D, hazace: THREE
     for ( const a of ca1ara ) a.cakamaha.removeFromParent();
     kvoz++;
   }
+  // Everything handed in is static ( its world matrix was just baked ), so stop rebuilding it.
+  for ( const zace of hazace ) zace.traverse(o => { o.matrixAutoUpdate = false; });
   vakox2qHatseuni.ne3ak2 += ne3ak2;
   vakox2qHatseuni.kvoz += kvoz;
   return { ne3ak2, kvoz };

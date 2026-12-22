@@ -23,24 +23,26 @@ export interface TsiicaHamasurok {
 
 export interface TsiicaTanek {
   cakamaha: THREE.InstancedMesh;
-  wuk2Cakamaha: THREE.InstancedMesh;
+  hate: THREE.Object3D;
   raqKozunu: number;
   kaqKxa: number;
   plosteq: number;
-
-  gekare: THREE.BufferGeometry;
-  malhatsiike: THREE.BufferGeometry;
-
-  maltsiikeH6kuni: number;
   ka5ik: number;
-  maltsiike: boolean;
+
+  // Detail levels, nearest first; hatanekH6kuni[ n ] is where level n + 1 starts.
+  hatanek: readonly THREE.BufferGeometry[];
+  hatanekH6kuni: readonly number[];
+  tanekKxe: number;
 }
 export const hatTsiicaTanek: TsiicaTanek[] = [];
 
-const XA3EMALTSIIKEH6KUNI = 0o6;
+const XA3ETANEKP2SA = 0o3;
+// Chunks are sorted again once the camera has moved this far.
+const XA3ETANEKVEPAT6 = 0o1;
 
 let tlakakaiTsiicaRaq = Infinity, tlakakaiTsiicaKaq = Infinity;
 let tsiicaG2sai = true;
+const hatKobe = new Set<THREE.Object3D>();
 
 export function kf23ak2Xa3e(): void {
   tsiicaG2sai = true;
@@ -201,24 +203,38 @@ export function tlak2Fe1af(stih2: number, raq: number, kaq: number,
     }
   }
 
-  if ( !tsiicaG2sai && raq === tlakakaiTsiicaRaq && kaq === tlakakaiTsiicaKaq ) return;
+  if ( !tsiicaG2sai && Math.abs(raq - tlakakaiTsiicaRaq) < XA3ETANEKVEPAT6
+    && Math.abs(kaq - tlakakaiTsiicaKaq) < XA3ETANEKVEPAT6 ) return;
   tsiicaG2sai = false;
   tlakakaiTsiicaRaq = raq; tlakakaiTsiicaKaq = kaq;
+  hatKobe.clear();
   for ( let tom6K2fe = 0o0; tom6K2fe < hatTsiicaTanek.length; tom6K2fe++ ) {
     const tanek = hatTsiicaTanek[tom6K2fe];
     const raqH6kuni = tanek.raqKozunu - raq, kaqH6kuni = tanek.kaqKxa - kaq;
     const h6kuniKcakca = raqH6kuni * raqH6kuni + kaqH6kuni * kaqH6kuni;
-    const plosteq = tanek.plosteq;
-    tanek.cakamaha.visible = h6kuniKcakca <= plosteq * plosteq;
-    tanek.wuk2Cakamaha.visible = tanek.cakamaha.visible;
-    if ( !tanek.cakamaha.visible ) continue;
+    // The shader shrinks grass to nothing at plosteq, so a chunk wholly past it draws nothing.
+    const plosteq = tanek.plosteq + tanek.ka5ik + 0o2 * XA3ETANEKVEPAT6;
+    if ( h6kuniKcakca > plosteq * plosteq ) {
+      if ( tanek.cakamaha.parent !== null ) hatKobe.add(tanek.cakamaha);
+      continue;
+    }
+    if ( tanek.cakamaha.parent === null ) tanek.hate.add(tanek.cakamaha);
 
-    const maltsiikeH6kuni = tanek.maltsiikeH6kuni + tanek.ka5ik
-      + ( tanek.maltsiike ? -XA3EMALTSIIKEH6KUNI : XA3EMALTSIIKEH6KUNI );
-    const maltsiike = h6kuniKcakca > maltsiikeH6kuni * maltsiikeH6kuni;
-    if ( maltsiike !== tanek.maltsiike ) {
-      tanek.maltsiike = maltsiike;
-      tanek.cakamaha.geometry = maltsiike ? tanek.malhatsiike : tanek.gekare;
+    let tanekKxe = 0o0;
+    for ( let kek = 0o0; kek < tanek.hatanekH6kuni.length; kek++ ) {
+      const h6kuni = tanek.hatanekH6kuni[kek] + tanek.ka5ik
+        + ( tanek.tanekKxe > kek ? -XA3ETANEKP2SA : XA3ETANEKP2SA );
+      if ( h6kuniKcakca > h6kuni * h6kuni ) tanekKxe = kek + 0o1;
+    }
+    if ( tanekKxe !== tanek.tanekKxe ) {
+      tanek.tanekKxe = tanekKxe;
+      tanek.cakamaha.geometry = tanek.hatanek[tanekKxe];
     }
   }
+  // Detached in one pass: Object3D.remove() searches the child list on every call.
+  if ( hatKobe.size === 0o0 ) return;
+  for ( const hate of new Set(hatTsiicaTanek.map(tanek => tanek.hate)) ) {
+    hate.children = hate.children.filter(kek => !hatKobe.has(kek));
+  }
+  for ( const kek of hatKobe ) kek.parent = null;
 }

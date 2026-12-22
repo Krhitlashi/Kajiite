@@ -21,6 +21,7 @@ import { vepaqTlexlefP2sa } from "../../skek2/pudal/xa3e/3exlefp2sai.js";
 import { vepaqQacel2 } from "../../skek2/pudal/xa3e/halam2v/qacel2.js";
 import { vepaqLarika } from "../../skek2/pudal/xa3e/hataksal.js";
 import { vepaqS2qena } from "../../skek2/pudal/hamaz.js";
+import { vakox2qS2qena } from "../../skek2/pudal/hamaz/kox2q.js";
 import { HASOQTE } from "../../skek2/hasoqte/hasoqte.js";
 import { vepaqHak6h6 } from "../../skek2/qa12ke/hak6h6.js";
 import { ANGULATSALETSALIRO } from "../../skek2/qa12ke/hak6h6/habakawe-katoma.js";
@@ -59,7 +60,7 @@ import { vepaqPontanS2qena, s2l2me1asaSakp6scasai, kf2C2kanu1asaS2l2me,
   type C2kanuT2bakobesai } from "../../skek2/qa12ke/hak6h6/c2kanu-s2qena.js";
 import { kf2Haknece, tamc2kTap2L6da } from "../../skek2/qa12ke/hak6h6/hapa12.js";
 import { qakaj2L6daJe } from "../../skek2/qa12ke/hak6h6/veb6kek-havem2.js";
-import { CAK2P2KUFU3OHENI } from "../tahaq/scena/cak2p2.js";
+import { CAK2P2KUFU3OHENI, SOST2PAL6 } from "../tahaq/scena/cak2p2.js";
 import { knat6keqanuPaga, tikHakaxte, tikHak6h6, tikHaqakaj2,
   tikHatoxemani, s2l2meKekk612sai, nalaK2ma } from "../mut6q-havop2/3ohk2ni52sai.js";
 import { vepaqHxeuxfoHatoxemani } from "../../skek2/hapaq/hx0xfa/hahufwuk2.js";
@@ -864,7 +865,7 @@ export async function vepaqNalaKanta(
 
   const HATOXEMANIRAQA: [ number, number ][] = [];
   const hanpco: S2qena[] = [];
-  const hanpcoPlosteq = CAK2P2KUFU3OHENI ? 0o60 : 0o230;
+  const hanpcoPlosteq = CAK2P2KUFU3OHENI ? 0o60 : SOST2PAL6 ? 0o100 : 0o230;
   let tsaletsa = 0o0;
   while ( hanpco.length < hanpcoPlosteq && tsaletsa < 0o2000 && mah2ksabaHaiix.length > 0o0 ) {
     tsaletsa++;
@@ -888,6 +889,7 @@ export async function vepaqNalaKanta(
   const xipo = vepaqNeq2qnHatoxemani(qena, HatoxemaniK2pa,
     l6da, tsasa, tsasaVem2, hapaga, hatemek, hanpco, hat6keqSak, oraPukek, eniraPukek,
     knasukf2qdalai);
+  for ( const s2qena of hanpco ) vakox2qS2qena(s2qena);
   const ka5asexazVaknesmi = cefa.vepaqPudal.find(vepaqPudalKek => vepaqPudalKek.type === "ka5asexazxipo");
   if ( ka5asexazVaknesmi && xipo ) ka5asexazVaknesmi.flugoY = xipo.group.position.y;
   await s2pebe();

@@ -293,6 +293,7 @@ export function vepaqLarika(qena: THREE.Scene,
     hak2paHasost2cel2sai.name = "larikaSost2cel2sai";
     hasoza.name = "larikaHasoza";
     hasoza.userData.kobesaiVecax2l = maltsiikeHasozaCecax2l;
+    hasoza.userData.kobeCelo = 0o40;
     slafTok2q.name = "larikaSlafTok2q";
     slafTok2q.instanceMatrix.needsUpdate = true;
     slafTok2q.castShadow = true;

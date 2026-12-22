@@ -204,6 +204,12 @@ export const EN: Record<string, string> = {
   "ariaNalaDuobligi": "Duplicate",
   "catsiinaVetlaqiEliri": "Save and exit world.",
 
+  "hate2Grafika": "Graphics",
+  "hate2Sapse1i": "Frame rate",
+  "grafikaAuto": "Auto",
+  "grafikaLow": "Low",
+  "grafikaMedium": "Medium",
+  "grafikaHigh": "High",
   "hate2Haku1o": "Settings",
   "ksakat2xaHaku1o": "Language, sound, music, wardrobe.",
   "catsiinaSono": "Sound",

@@ -210,6 +210,12 @@ export const JA: Record<string, string> = {
   "ariaNalaDuobligi": "複製",
   "catsiinaVetlaqiEliri": "保存してワールドから出る。",
 
+  "hate2Grafika": "グラフィック",
+  "hate2Sapse1i": "フレームレート",
+  "grafikaAuto": "自動",
+  "grafikaLow": "低",
+  "grafikaMedium": "中",
+  "grafikaHigh": "高",
   "hate2Haku1o": "設定",
   "ksakat2xaHaku1o": "言語、音、音楽、ワードローブ。",
   "catsiinaSono": "音",

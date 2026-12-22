@@ -210,6 +210,12 @@ export const KM: Record<string, string> = {
   "ariaNalaDuobligi": "ចម្លង",
   "catsiinaVetlaqiEliri": "រក្ទក់ និង ចេញពីពិភពលោក។",
 
+  "hate2Grafika": "ក្រាហ្វិក",
+  "hate2Sapse1i": "អត្រាស៊ុម",
+  "grafikaAuto": "ស្វ័យប្រវត្តិ",
+  "grafikaLow": "ទាប",
+  "grafikaMedium": "មធ្យម",
+  "grafikaHigh": "ខ្ពស់",
   "hate2Haku1o": "ការកំណត់",
   "ksakat2xaHaku1o": "ភាសា, សំឡេង, តន្ត្រី, សម្លៀកបំពាក់។",
   "catsiinaSono": "សំឡេង",

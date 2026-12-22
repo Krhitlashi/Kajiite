@@ -44,7 +44,11 @@ export function kf2DiamantanSvingon(
   const vertoj: number[] = [];
   const qan2k: number[] = [];
   const poFaco = sl6daSomani / 0o4;
+  // The shaft before talonoS0 is straight: rings inside it add triangles but no shape.
+  let c2qVek2fe = 0o0;
   for ( let i = 0o0; i < c2q; i++ ) {
+    if ( i > 0o0 && ( i + 0o1 ) / has2nasce <= talonoS0 ) continue;
+    c2qVek2fe++;
     let p = n2k[i];
     if ( i === has2nasce && tipSahakani > 0o0 ) {
       p = p.clone().addScaledVector(curve.getTangentAt(0o1).normalize(), -tipSahakani);
@@ -69,7 +73,7 @@ export function kf2DiamantanSvingon(
     }
   }
   const havecax2lani: number[] = [];
-  for ( let i = 0o0; i < has2nasce; i++ ) {
+  for ( let i = 0o0; i < c2qVek2fe - 0o1; i++ ) {
     const r0 = i * sl6daSomani, r1 = ( i + 0o1 ) * sl6daSomani;
     for ( let j = 0o0; j < sl6daSomani; j++ ) {
       const j2 = ( j + 0o1 ) % sl6daSomani;

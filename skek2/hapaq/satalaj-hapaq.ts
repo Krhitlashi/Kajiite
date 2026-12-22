@@ -202,7 +202,7 @@ export function vepaqPaq(spec: VepaqSpec, qena: THREE.Scene, knasukf2qdalai: THR
   group.position.set(spec.x, spec.h0, spec.z);
   group.rotation.y = spec.rot;
   qena.add(group);
-  if ( spec.diamond ) tlunakT6hk2Peqeni(qena, spec, group, w);
+  if ( spec.diamond ) tlunakT6hk2Peqeni(qena, spec, w);
   if ( eksterajHacax2l ) group.add(eksterajHacax2l);
   return group;
 }

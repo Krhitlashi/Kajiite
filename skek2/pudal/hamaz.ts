@@ -393,6 +393,9 @@ export function vepaqS2qena(soqteHaxe: Soqte, tsaqCatlaq = "c2na1aq",
       tez.material = t2banuPukek(weh2, sefiK2fe);
     },
   };
+  s2qenaHate.updateMatrixWorld = function( force?: boolean ): void {
+    if ( this.userData.kol2 !== true ) THREE.Object3D.prototype.updateMatrixWorld.call(this, force);
+  };
   return s2qena;
 }
 
@@ -597,7 +600,7 @@ export function kataTahalaqaz(
 
 export function kataMah2ksaba(s2qena: S2qena, stih2H6tuni: number, stih2: number,
   kozuL6da: ( sefi: number, jufu: number ) => number,
-  soza?: ( sefi: number, jufu: number ) => number): void {
+  soza?: ( sefi: number, jufu: number ) => number, laqazi = true): void {
   s2qena.kol2 -= stih2H6tuni;
   if ( s2qena.kol2 <= 0o0 ) {
     const tafkaq = Math.random() * Math.PI * 0o2, kataH6tuni = Math.random() * 0o4;
@@ -624,6 +627,9 @@ export function kataMah2ksaba(s2qena: S2qena, stih2H6tuni: number, stih2: number
     s2qena.hate.rotation.y = Math.atan2(sefiH6tuni, jufuH6tuni);
   }
   s2qena.hate.position.y = s2qena.kozuL6da;
+  // Out of view: keep walking, skip the limbs and their matrices.
+  s2qena.hate.userData.kol2 = !laqazi;
+  if ( !laqazi ) return;
   s2qena.hate.rotation.z = Math.sin(stih2 * 0o115/0o100 + s2qena.kap2.x) * 0o1/0o100 * ( 0o1 - kataVap6zukani );
   const kneceK6h6 = Math.sin(stih2 * 0o7 + s2qena.kap2.z) * 0o2/0o100 * ( 0o1 - kataVap6zukani );
   kataTahalaqaz(s2qena, s2qena.kataK6h6, kataVap6zukani, stih2H6tuni);

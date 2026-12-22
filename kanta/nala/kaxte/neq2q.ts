@@ -99,6 +99,7 @@ export function vepaqNeq2qnHatoxemani(
   vakox2qNalaKox2qCakamaha(qena,
     qena.children.filter(zace => !ne3ak2Gefhacaht2.has(zace) && !hamov.has(zace)), {
       natakatomasai: 0o100,
+      sakKek: true,
       ve3aq: ( mesh ) => vetlaqotaj.has(mesh),
     });
   return hatsaaf6k6k.length ? hatsaaf6k6k[0o0] : null;

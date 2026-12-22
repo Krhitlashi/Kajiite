@@ -156,6 +156,7 @@ export function vepaqQox2n2kNalaKanta(
   const vetlaqotaj = new Set<THREE.Object3D>(knasukf2qdalai);
   vakox2qNalaKox2qCakamaha(qena, qena.children.filter(zace => !ne3ak2Gefhacaht2.has(zace)), {
     natakatomasai: 0o100,
+    sakKek: true,
     ve3aq: ( mesh ) => vetlaqotaj.has(mesh),
   });
 

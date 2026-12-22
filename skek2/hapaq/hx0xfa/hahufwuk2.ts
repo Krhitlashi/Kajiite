@@ -92,13 +92,13 @@ export function vepaqHxeuxfoHatoxemani(qena: THREE.Scene,
     color: veb6qaiWeh2(weh2), toneMapped: false, transparent: true, opacity: veb6qaiW2d2(w2d2),
     blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
   const k6xafP6sca = new THREE.InstancedMesh(
-    kf2K6xafQoxaKefoun(0o35/0o100, 0o21/0o100, 0o1, 0o55/0o100),
+    kf2K6xafQoxaKefoun(0o35/0o100, 0o21/0o100, 0o1, 0o55/0o100, 0o14),
     k6xafPukek(0xf86818, 0o14/0o40), k6xafK2fe);
   const k6xafSost2 = new THREE.InstancedMesh(
-    kf2K6xafQoxaKefoun(0o23/0o100, 0o14/0o100, 0o3/0o4, 0o223/0o100),
+    kf2K6xafQoxaKefoun(0o23/0o100, 0o14/0o100, 0o3/0o4, 0o223/0o100, 0o14),
     k6xafPukek(0xf8b040, 0o12/0o40), k6xafK2fe);
   const k6xafLowak = new THREE.InstancedMesh(
-    kf2K6xafQoxaKefoun(0o10/0o100, 0o4/0o100, 0o1/0o2, 0o243/0o40),
+    kf2K6xafQoxaKefoun(0o10/0o100, 0o4/0o100, 0o1/0o2, 0o243/0o40, 0o12),
     k6xafPukek(0xf8f0d0, 0o2/0o10), k6xafK2fe);
   k6xafP6sca.frustumCulled = false;
   k6xafSost2.frustumCulled = false;
@@ -107,7 +107,7 @@ export function vepaqHxeuxfoHatoxemani(qena: THREE.Scene,
 
   const slalK2fe = 0o3;
   const k6xafSlal = new THREE.InstancedMesh(
-    kf2K6xafQoxaKefoun(SLALL6DA, 0o11/0o100, 0o6/0o10, 0o355/0o100),
+    kf2K6xafQoxaKefoun(SLALL6DA, 0o11/0o100, 0o6/0o10, 0o355/0o100, 0o12),
     k6xafPukek(0xf88828, 0o7/0o40), k6xafK2fe * slalK2fe);
   k6xafSlal.frustumCulled = false;
 

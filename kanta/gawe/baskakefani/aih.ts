@@ -280,6 +280,12 @@ export const AIH: Record<string, string> = {
   "catsiinaVetlaqiEliri": "j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ſɭᴜ j͑ʃᴜ ʌ j͑ʃwc̗ ɭʃᴜ ʌ }ʃᴜ j͐ʃᴜ ⟅",
 
   // ⟪ ſ͔ɭᴜ ᶅſɔ 📃 ⟫
+  "hate2Grafika": "Graphics",
+  "hate2Sapse1i": "Frame rate",
+  "grafikaAuto": "Auto",
+  "grafikaLow": "Low",
+  "grafikaMedium": "Medium",
+  "grafikaHigh": "High",
   "hate2Haku1o": "ſɭw ſᶘɜ",
   "ksakat2xaHaku1o": "ſ͔ɭᴜ ᶅſɔ ｡ ʃɔ ｡ j͑ʃп́ꞇ ſɭɔƴ ｡ ſ͕ɭᴜ j͑ʃɜȝ ɭʃɔ ⟅",
   "catsiinaSono": "ʃɜ j͐ʃɔ",
