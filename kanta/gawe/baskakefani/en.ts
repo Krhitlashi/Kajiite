@@ -32,6 +32,7 @@ export const EN: Record<string, string> = {
   "catlaqKu3a": "E",
   "kamaBal2": "Map",
   "catlaqBal2": "M",
+  "kamaEliri": "Back",
   "kamaSunta": "Exit",
   "catlaqSunta": "Esc",
   "kamaQaqun2": "Read notes",
