@@ -9,6 +9,10 @@ export interface Soqte {
   c2h2: number;
   nascete: number;
   pat6te: number;
+  nasceteTokhax?: number;
+  pat6Tokhax?: number;
+  sozaHunaq?: number;
+  pat6Hunaq?: number;
 }
 
 export const HASOQTE: Soqte[] = [
@@ -49,8 +53,52 @@ export const TSAQWEH2J: TsaqWeh2[] = [
   { ksaka: "harWeh2Griza",   weh2: 0x889098 },
 ];
 
+export interface SoqteHunaq {
+  ksaka: string;
+}
+
+export const SOZAHUNAQJ: SoqteHunaq[] = [
+  { ksaka: "sozaHunaqKp6te" },
+  { ksaka: "sozaHunaqTaj2" },
+];
+
+export const PAT6HUNAQJ: SoqteHunaq[] = [
+  { ksaka: "pat6HunaqTaj2" },
+  { ksaka: "pat6HunaqKuhalai" },
+];
+
+export const NASCETEUJOJ: SoqteHunaq[] = [
+  { ksaka: "nasceteUjoTaj2" },
+];
+
+export interface NasceteWeh2 {
+  ksaka: string;
+  weh2Cax2lo: [ number, number ];
+}
+
+export const NASCETEWEH2J: NasceteWeh2[] = [
+  { ksaka: "soqteWeh2Lhant", weh2Cax2lo: [ 0x285880, 0xd8b068 ] },
+  { ksaka: "soqteWeh2Hearth", weh2Cax2lo: [ 0x3878a0, 0xd8c8a0 ] },
+  { ksaka: "soqteWeh2Mist", weh2Cax2lo: [ 0x5898b8, 0x889898 ] },
+  { ksaka: "soqteWeh2Ember", weh2Cax2lo: [ 0x2858a0, 0xe0a858 ] },
+  { ksaka: "soqteWeh2Azure", weh2Cax2lo: [ 0x184878, 0xe0b060 ] },
+  { ksaka: "soqteWeh2Violet", weh2Cax2lo: [ 0x384880, 0xe0b8d8 ] },
+  { ksaka: "soqteWeh2Gilt", weh2Cax2lo: [ 0x285880, 0xf0e8c0 ] },
+  { ksaka: "soqteWeh2Rose", weh2Cax2lo: [ 0x2858a0, 0xf0d0d8 ] },
+  { ksaka: "soqteWeh2Obsidian", weh2Cax2lo: [ 0x182838, 0xd8d8d8 ] },
+  { ksaka: "soqteWeh2Cyan", weh2Cax2lo: [ 0x2858a0, 0xc8f0f0 ] },
+];
+
 export function vefalSoqte( idx: number ): Soqte {
   return HASOQTE[idx % HASOQTE.length] || HASOQTE[0o0];
+}
+
+export function vefalSozaHunaq( idx: number ): SoqteHunaq {
+  return SOZAHUNAQJ[idx % SOZAHUNAQJ.length] || SOZAHUNAQJ[0o0];
+}
+
+export function vefalPat6Hunaq( idx: number ): SoqteHunaq {
+  return PAT6HUNAQJ[idx % PAT6HUNAQJ.length] || PAT6HUNAQJ[0o0];
 }
 
 export function vefalTsaqHaxe( idx: number ): TsaqHaxe {
@@ -59,6 +107,15 @@ export function vefalTsaqHaxe( idx: number ): TsaqHaxe {
 
 export function vefalTsaqWeh2( idx: number ): TsaqWeh2 {
   return TSAQWEH2J[idx] || TSAQWEH2J[0o0];
+}
+
+export function vefalNasceteWeh2( idx: number ): NasceteWeh2 {
+  const kol2nu = NASCETEWEH2J.length;
+  return NASCETEWEH2J[( ( idx % kol2nu ) + kol2nu ) % kol2nu] || NASCETEWEH2J[0o0];
+}
+
+export function vefalNasceteUjo( idx: number ): SoqteHunaq {
+  return NASCETEUJOJ[idx] || NASCETEUJOJ[0o0];
 }
 
 export function ausexi(kuns2bana: CanvasRenderingContext2D,

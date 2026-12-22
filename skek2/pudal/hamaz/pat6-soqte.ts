@@ -79,8 +79,8 @@ export function kf2Pat6Hakek(): { pat6: THREE.BufferGeometry; tokhaxHakek: THREE
     p6scaPat6Qaroxema.map(( qaroxema, bahaskek2 ) => [ bahaskek2 === 0o0 ? qaroxema[0o0] - h6tuni
       : bahaskek2 === p6scaPat6Qaroxema.length - 0o1 ? qaroxema[0o0] + h6tuni : qaroxema[0o0],
       qaroxema[0o1] + sefi, qaroxema[0o2] ] as [ number, number, number ] );
-  const pat6P6scaQaroxema = qaroxemaP6scaSak(0o1/0o100, 0o3/0o400);
-  const pat6C2h2Qaroxema = qaroxemaP6scaSak(0o3/0o400, 0o1/0o200);
+  const pat6P6scaQaroxema = qaroxemaP6scaSak(0o1/0o400, 0o1/0o400);
+  const pat6C2h2Qaroxema = qaroxemaP6scaSak(0o1/0o400, 0o0);
   const pat6L6daP2somani = PAT6L6DA / 0o2;
   const pat6L6daSost2 = ( PAT6KOF + PAT6L6DAKOZONU ) / 0o2;
   const pat6P6sca = kf2FkabeCeq([
@@ -96,7 +96,7 @@ export function kf2Pat6Hakek(): { pat6: THREE.BufferGeometry; tokhaxHakek: THREE
     sost2(PAT6KOF, pat6C2h2Qaroxema[0o0][0o0]),
     ...pat6C2h2Qaroxema.map(([ jufu, katˬikSefi ]) => Array.from({ length: fkabeHax2pa }, ( s2tona, bahaskek2Koto ) => {
 
-      const [ sefi, l6da ] = n2kFkabe(fkabeTafkaq(bahaskek2Koto), katˬikSefi + 0o1/0o200, 0o1/0o200, 0o4);
+      const [ sefi, l6da ] = n2kFkabe(fkabeTafkaq(bahaskek2Koto), katˬikSefi + 0o1/0o1000, 0o1/0o200, 0o4);
       return [ sefi, PAT6KOF + l6da, jufu ] as [ number, number, number ];
     })),
     sost2(PAT6KOF, pat6C2h2Qaroxema[pat6C2h2Qaroxema.length - 0o1][0o0]),
@@ -123,15 +123,15 @@ export function kf2Pat6Hakek(): { pat6: THREE.BufferGeometry; tokhaxHakek: THREE
         .normalize() ];
   };
 
-  const N2K12TANISEFI = 0o13/0o400;
-  const N2K12TANIJUFU = 0o37/0o400;
-  const N2K12TANISOST2 = 0o16/0o400;
+  const N2K12TANISEFI = 0o20/0o400;
+  const N2K12TANIJUFU = 0o11/0o400;
+  const N2K12TANISOST2 = 0o42/0o400;
   const N2K12TANIKOF = 0o3/0o400;
 
   const N2K12TANIL6DA = 0o1/0o200;
   const N2K12TANIVEK2FE = 0o40;
   const n2k12tani = ( tafkaq: number ): [ THREE.Vector3, THREE.Vector3 ] => {
-    const [ sefi, jufu ] = n2kFkabe(tafkaq, N2K12TANISEFI, N2K12TANIJUFU, 0o4);
+    const [ sefi, jufu ] = n2kFkabe(tafkaq, N2K12TANISEFI, N2K12TANIJUFU, 0o3);
     return p6scaN2k(sefi, N2K12TANISOST2 + jufu);
   };
   const n2k12taniHac2qCa1ara: [ number, number, number ][][] = [];
@@ -155,18 +155,15 @@ export function kf2Pat6Hakek(): { pat6: THREE.BufferGeometry; tokhaxHakek: THREE
   }
   const pat612tani = kf2FkabeCeq(n2k12taniHac2qCa1ara);
 
-  const PAT6KOZONU = N2K12TANIL6DA - 0o1/0o50;
-  const PAT6KOTO = N2K12TANIL6DA + 0o3/0o200;
-  const PAT6PUF212TANIKOF = 0o3/0o400;
-  const pat6Puf212tani = kf2FkabeCeq([
-    fkabeHac2q(PAT6KOZONU, N2K12TANISEFI - 0o1/0o50, N2K12TANIJUFU - 0o1/0o50, 0o1, false),
-    fkabeHac2q(PAT6KOZONU, N2K12TANISEFI + PAT6PUF212TANIKOF, N2K12TANIJUFU + PAT6PUF212TANIKOF, 0o1, false),
-    fkabeHac2q(PAT6KOTO, N2K12TANISEFI + PAT6PUF212TANIKOF, N2K12TANIJUFU + PAT6PUF212TANIKOF, 0o1, false),
-    fkabeHac2q(N2K12TANIL6DA - 0o1/0o200, N2K12TANISEFI - 0o1/0o100, N2K12TANIJUFU - 0o1/0o100, 0o1, false),
-    sost2(N2K12TANIL6DA - 0o1/0o200, 0o0),
+  const pat6Kof12tani = kf2FkabeCeq([
+    fkabeHac2q(PAT6HAC2QL6DA, PAT6HAC2QSEFI + 0o1/0o200, PAT6HAC2QJUFU + 0o1/0o200, 0o1),
+    fkabeHac2q(PAT6HAC2QL6DA - 0o3/0o200, 0o27/0o400 + 0o1/0o200, 0o31/0o400 + 0o1/0o200, 0o2/0o3),
+    fkabeHac2q(PAT6HAC2QL6DA - 0o3/0o200, 0o27/0o400 - 0o1/0o400, 0o31/0o400 - 0o1/0o400, 0o2/0o3),
+    fkabeHac2q(PAT6HAC2QL6DA, PAT6HAC2QSEFI - 0o1/0o400, PAT6HAC2QJUFU - 0o1/0o400, 0o1),
+    fkabeHac2q(PAT6HAC2QL6DA, PAT6HAC2QSEFI + 0o1/0o200, PAT6HAC2QJUFU + 0o1/0o200, 0o1),
   ]);
 
-  const tokhaxHakek = vakox2qKefoHakek([ pat6P6sca, pat6P6sca12tani, pat612tani, pat6Puf212tani ]);
+  const tokhaxHakek = vakox2qKefoHakek([ pat6P6sca, pat6P6sca12tani, pat612tani, pat6Kof12tani ]);
   p6zukaSkatolaCeqQan2k(tokhaxHakek, 0o2);
 
   for ( const hazace of [ pat6C2h2, pat6 ] ) p6zukaSkatolaCeqQan2k(hazace, 0o2);

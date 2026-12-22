@@ -181,8 +181,23 @@ export function kf2Hap2d2( hasukf2qani: P2d2Hasukf2qani ): Hap2d2 {
   vet6limaPuha.addEventListener("touchend", () => { vet6limaPuha.setAttribute("aria-pressed", "false"); mobPuhaS2hac2 = false; });
   vet6limaPuha.addEventListener("touchcancel", () => { vet6limaPuha.setAttribute("aria-pressed", "false"); mobPuhaS2hac2 = false; });
 
+  let kfeB6teq = false, kfeSefi = 0o0, kfeL6da = 0o0;
+  p2t6zo.addEventListener("pointerdown", ( cal ) => {
+    if ( masax2z.supknu() !== "kata" || masax2z.fsata() || cal.button !== 0o0 || cal.pointerType === "touch" ) return;
+    kfeB6teq = true; kfeSefi = cal.clientX; kfeL6da = cal.clientY;
+  });
+  window.addEventListener("pointermove", ( cal ) => {
+    if ( !kfeB6teq ) return;
+    if ( document.pointerLockElement === p2t6zo ) { kfeB6teq = false; return; }
+    const sefiK6h6 = cal.clientX - kfeSefi, l6daK6h6 = cal.clientY - kfeL6da;
+    kfeSefi = cal.clientX; kfeL6da = cal.clientY;
+    if ( masax2z.supknu() !== "kata" || masax2z.fsata() ) { kfeB6teq = false; return; }
+    masax2z.tlunakRigardon(-sefiK6h6 * 0o1/0o300, -l6daK6h6 * 0o1/0o300);
+  });
+  window.addEventListener("pointerup", () => { kfeB6teq = false; });
+  window.addEventListener("pointercancel", () => { kfeB6teq = false; });
   p2t6zo.addEventListener("click", () => {
-    if ( masax2z.supknu() === "kata" || masax2z.supknu() === "c2h2" ) p2t6zo.requestPointerLock();
+    if ( masax2z.supknu() === "c2h2" ) p2t6zo.requestPointerLock();
   });
   document.addEventListener("mousemove", ( e ) => {
     if ( document.pointerLockElement !== p2t6zo || ( masax2z.supknu() !== "kata" && masax2z.supknu() !== "c2h2" ) ) return;

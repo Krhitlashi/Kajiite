@@ -8,8 +8,9 @@ import { vas2flofSefi, k2fQox2n2k, kx2weh2Flak, k2fSak, k2fSiraq, k2fB2tbehaga }
 import { h6w6aP2somani } from "./h6w6.js";
 
 const soqteCac2sexStoko = new Map<string, THREE.CanvasTexture>();
-const soqteCac2sexCatlaq = ( haxe: Soqte, pudal: string ): string =>
-  haxe.ksaka + "|" + haxe.soqteWeh2 + "|" + haxe.tokhaxesai + "|" + haxe.c2h2 + "|" + haxe.nascete + "|" + pudal;
+export const soqteCa3aq = ( haxe: Soqte ): string =>
+  haxe.ksaka + "|" + haxe.soqteWeh2 + "|" + haxe.tokhaxesai + "|" + haxe.c2h2 + "|" + haxe.nascete
+  + "|" + ( haxe.nasceteTokhax ?? haxe.tokhaxesai ) + "|" + ( haxe.sozaHunaq ?? 0o0 );
 
 function kx2weh2P6sca(p2t6zo: CanvasRenderingContext2D, haxe: Soqte): void {
   const p2t6zoSefi = p2t6zo.canvas.width, p2t6zoL6da = p2t6zo.canvas.height;
@@ -240,6 +241,49 @@ function kx2weh2P6sca(p2t6zo: CanvasRenderingContext2D, haxe: Soqte): void {
   p2t6zo.fillRect(0o0, p2t6zoL6da - 0o14, p2t6zoSefi, 0o2);
 }
 
+function kx2weh2Soza(p2t6zo: CanvasRenderingContext2D, haxe: Soqte): void {
+  kx2weh2P6sca(p2t6zo, haxe);
+  if ( ( haxe.sozaHunaq ?? 0o0 ) % 0o2 === 0o1 ) return;
+  const soqteWeh2 = haxe.soqteWeh2, tokhaxWeh2 = haxe.tokhaxesai;
+  const soqteWeh2Ruva = weh2Ruva(soqteWeh2);
+  const p2t6zoSefi = p2t6zo.canvas.width;
+  const s2sabo = 0o36;
+
+  p2t6zo.fillStyle = soqteWeh2Ruva;
+  p2t6zo.fillRect(0o0, 0o40, s2sabo, 0o700);
+  p2t6zo.fillRect(p2t6zoSefi - s2sabo, 0o40, s2sabo, 0o700);
+  p2t6zo.lineCap = "round";
+  p2t6zo.lineJoin = "round";
+
+  const kf2SiraqHuna = ( sost2: number, ka5ik: number, kozonu: number, z2hak: number ) => {
+    p2t6zo.beginPath();
+    p2t6zo.moveTo(sost2 - ka5ik, kozonu);
+    p2t6zo.lineTo(sost2 - ka5ik, z2hak - ka5ik);
+    p2t6zo.quadraticCurveTo(sost2 - ka5ik, z2hak, sost2, z2hak);
+    p2t6zo.quadraticCurveTo(sost2 + ka5ik, z2hak, sost2 + ka5ik, z2hak - ka5ik);
+    p2t6zo.lineTo(sost2 + ka5ik, kozonu);
+  };
+  for ( const sost2 of [ 0o0, p2t6zoSefi ] ) {
+    p2t6zo.strokeStyle = hunanu(soqteWeh2, 0o2);
+    p2t6zo.lineWidth = 0o12;
+    kf2SiraqHuna(sost2, 0o24, 0o110, 0o700);
+    p2t6zo.stroke();
+    p2t6zo.strokeStyle = hunanu(tokhaxWeh2, 0o1);
+    p2t6zo.lineWidth = 0o7;
+    kf2SiraqHuna(sost2, 0o24, 0o110, 0o700);
+    p2t6zo.stroke();
+    p2t6zo.strokeStyle = hunanu(soqteWeh2, 0o2);
+    p2t6zo.lineWidth = 0o10;
+    kf2SiraqHuna(sost2, 0o13, 0o164, 0o540);
+    p2t6zo.stroke();
+    p2t6zo.strokeStyle = hunanu(tokhaxWeh2, 0o1);
+    p2t6zo.lineWidth = 0o5;
+    kf2SiraqHuna(sost2, 0o13, 0o164, 0o540);
+    p2t6zo.stroke();
+    k2fB2tbehaga(p2t6zo, sost2, 0o350, 0o6, 0o10, hunanu(tokhaxWeh2, 0o1), null);
+  }
+}
+
 function kx2weh2C2h2(p2t6zo: CanvasRenderingContext2D, haxe: Soqte): void {
   const p2t6zoSefi = p2t6zo.canvas.width, p2t6zoL6da = p2t6zo.canvas.height;
   const c2h2Weh2 = haxe.c2h2, tokhaxWeh2 = haxe.tokhaxesai;
@@ -343,7 +387,7 @@ function kx2weh2C2h2(p2t6zo: CanvasRenderingContext2D, haxe: Soqte): void {
 
 function kx2weh2Nascete(p2t6zo: CanvasRenderingContext2D, haxe: Soqte): void {
   const p2t6zoSefi = p2t6zo.canvas.width, p2t6zoL6da = p2t6zo.canvas.height;
-  const nasceteWeh2 = haxe.nascete, tokhaxWeh2 = haxe.tokhaxesai;
+  const nasceteWeh2 = haxe.nascete, tokhaxWeh2 = haxe.nasceteTokhax ?? haxe.tokhaxesai;
   const nasceteWeh2Ruva = weh2Ruva(nasceteWeh2), tokhaxWeh2Ruva = weh2Ruva(tokhaxWeh2);
   p2t6zo.fillStyle = nasceteWeh2Ruva;
   p2t6zo.fillRect(0o0, 0o0, p2t6zoSefi, p2t6zoL6da);
@@ -455,7 +499,7 @@ const SOQTEP2T6ZOCA1ARA: Record<string, [ number, number ]> = {
 };
 
 export function soqteCac2sex(haxe: Soqte, pudal: string): THREE.CanvasTexture {
-  const ca3aq = soqteCac2sexCatlaq(haxe, pudal);
+  const ca3aq = soqteCa3aq(haxe) + "|" + pudal;
   const cac2sexStoko = soqteCac2sexStoko.get(ca3aq);
   if ( cac2sexStoko ) return cac2sexStoko;
   const [ sefini, l6da ] = SOQTEP2T6ZOCA1ARA[pudal] ?? SOQTEP2T6ZOCA1ARA.soq;
@@ -463,6 +507,7 @@ export function soqteCac2sex(haxe: Soqte, pudal: string): THREE.CanvasTexture {
   p2t6zo.width = sefini; p2t6zo.height = l6da;
   const kuns2bana = p2t6zo.getContext("2d")!;
   if ( pudal === "soq" ) kx2weh2P6sca(kuns2bana, haxe);
+  else if ( pudal === "soza" ) kx2weh2Soza(kuns2bana, haxe);
   else if ( pudal === "c2h2" ) kx2weh2C2h2(kuns2bana, haxe);
   else if ( pudal === "nascete" ) kx2weh2Nascete(kuns2bana, haxe);
   else kx2weh2Tamasoqtesai(kuns2bana, haxe);

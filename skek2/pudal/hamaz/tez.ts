@@ -19,7 +19,7 @@ export function kf2T2banu(c2w2q: number, sefiH6tuni: number, l6daH6tuni: number,
 
   const fkabeVek2fe = 0o40;
   const KOF = 0o1/0o200;
-  const kozonu = new THREE.Vector3(c2w2q * sefiH6tuni, WEPOL6DA + l6daH6tuni, jufuH6tuni);
+  const [ kozonu ] = tlapiiwuposaiCeq(c2w2q * sefiH6tuni, l6daH6tuni, jufuH6tuni);
   const h0sef = Math.cos(s2sabo), h01elu = Math.sin(s2sabo);
   const n2kWerek2p2: number[] = [];
 
@@ -67,6 +67,7 @@ export function kf2Tu5ekanit2banusai(): THREE.BufferGeometry {
   for ( const c2w2q of [ -0o1, 0o1 ] ) {
     const [ tapu, l6daC2w2q, p6kpu ] = tezKozunu(c2w2q * T2BANUSEFIH6TUNI,
       T2BANUL6DAH6TUNI, T2BANUJUFUH6TUNI);
+    const [ kozonuSefi ] = tlapiiwuposaiCeq(c2w2q * T2BANUSEFIH6TUNI, T2BANUL6DAH6TUNI, T2BANUJUFUH6TUNI);
 
     const s2sabo = c2w2q * 0o1/0o10;
     const h0sef = Math.cos(s2sabo), h01elu = Math.sin(s2sabo);
@@ -76,13 +77,13 @@ export function kf2Tu5ekanit2banusai(): THREE.BufferGeometry {
       const sefiN2k = sefini * h0sefVem2;
       const l6daN2k = Math.sign(h01eluVem2) * l6da * t2banu12tani(h0sefVem2);
       const sefiK6h6 = sefiN2k * h0sef - l6daN2k * h01elu, l6daK6h6 = sefiN2k * h01elu + l6daN2k * h0sef;
-      n2kWerek2p2.push(c2w2q * T2BANUSEFIH6TUNI + tapu.x * sefiK6h6 + l6daC2w2q.x * l6daK6h6
+      n2kWerek2p2.push(kozonuSefi.x + tapu.x * sefiK6h6 + l6daC2w2q.x * l6daK6h6
         + p6kpu.x * kofH6tuni, l6daC2w2q.y * l6daK6h6 + p6kpu.y * kofH6tuni - l6daSost2,
-        T2BANUJUFUH6TUNI + tapu.z * sefiK6h6 + l6daC2w2q.z * l6daK6h6 + p6kpu.z * kofH6tuni);
+        kozonuSefi.z + tapu.z * sefiK6h6 + l6daC2w2q.z * l6daK6h6 + p6kpu.z * kofH6tuni);
       qan2k.push(0o1/0o2 + sefiK6h6 / ( 0o2 * sefini ), 0o1/0o2 + l6daK6h6 / ( 0o2 * l6da ));
     }
-    n2kWerek2p2.push(c2w2q * T2BANUSEFIH6TUNI + p6kpu.x * kofH6tuni, p6kpu.y * kofH6tuni - l6daSost2,
-      T2BANUJUFUH6TUNI + p6kpu.z * kofH6tuni);
+    n2kWerek2p2.push(kozonuSefi.x + p6kpu.x * kofH6tuni, p6kpu.y * kofH6tuni - l6daSost2,
+      kozonuSefi.z + p6kpu.z * kofH6tuni);
     qan2k.push(0o1/0o2, 0o1/0o2);
     for ( let bahaskek2 = 0o0; bahaskek2 < fkabeVek2fe; bahaskek2++ ) bahaskek2Ca1ara.push(bahaskek2, ( bahaskek2 + 0o1 ) % fkabeVek2fe, fkabeVek2fe);
     xekantaCa1ara.push(kf2Bufehazace(n2kWerek2p2, bahaskek2Ca1ara, { qan2k }));
@@ -100,8 +101,8 @@ function tlapiiwuposaiCeq(sefiH6tuni: number, l6daH6tuni: number, jufuH6tuni: nu
     }
   }
   const vepat6 = ( qaroxemaKozunu[0o0] - l6daH6tuni ) / ( qaroxemaKozunu[0o0] - qaroxemaZ2hak[0o0] || 0o1 );
-  const katˬikSefi = qaroxemaKozunu[0o1] + ( qaroxemaZ2hak[0o1] - qaroxemaKozunu[0o1] ) * vepat6;
-  const katˬikL6da = qaroxemaKozunu[0o2] + ( qaroxemaZ2hak[0o2] - qaroxemaKozunu[0o2] ) * vepat6;
+  const katˬikSefi = ( qaroxemaKozunu[0o1] + ( qaroxemaZ2hak[0o1] - qaroxemaKozunu[0o1] ) * vepat6 ) * WEPOSEFIVEM2;
+  const katˬikL6da = ( qaroxemaKozunu[0o2] + ( qaroxemaZ2hak[0o2] - qaroxemaKozunu[0o2] ) * vepat6 ) * WEPOJUFUVEM2;
   const jufuH6tuniVem2 = qaroxemaKozunu[0o3] + ( qaroxemaZ2hak[0o3] - qaroxemaKozunu[0o3] ) * vepat6;
   const h0sefVem2 = 0o1 / Math.hypot(sefiH6tuni / katˬikSefi, jufuH6tuni / katˬikL6da);
   return [ new THREE.Vector3(sefiH6tuni * h0sefVem2, WEPOL6DA + l6daH6tuni, jufuH6tuni * h0sefVem2 + jufuH6tuniVem2),
@@ -165,6 +166,7 @@ export function kf2TezSakCa1ara(): THREE.BufferGeometry {
     const tu5ekanit2banusaiSost2Ca1ara: THREE.Vector3[] = [];
     const tu5ekanit2banusaiP6kpuCa1ara: THREE.Vector3[] = [];
     const tu5ekanit2banusaiSefiniCa1ara: number[] = [];
+    const [ kozonuTu5 ] = tlapiiwuposaiCeq(c2w2q * T2BANUSEFIH6TUNI, T2BANUL6DAH6TUNI, T2BANUJUFUH6TUNI);
     const h0sef = Math.cos(s2sabo), h01elu = Math.sin(s2sabo);
     for ( let bahaskek2 = 0o0; bahaskek2 <= TEZSAKVEK2FE; bahaskek2++ ) {
       const tafkaq = Math.PI * bahaskek2 / TEZSAKVEK2FE;
@@ -172,7 +174,7 @@ export function kf2TezSakCa1ara(): THREE.BufferGeometry {
       const sefiN2k = T2BANUSEFINI * h0sefVem2;
       const l6daN2k = T2BANUL6DA * t2banu12tani(h0sefVem2);
       const sefiK6h6 = sefiN2k * h0sef - l6daN2k * h01elu, l6daK6h6 = sefiN2k * h01elu + l6daN2k * h0sef;
-      tu5ekanit2banusaiSost2Ca1ara.push(kozonu.clone()
+      tu5ekanit2banusaiSost2Ca1ara.push(kozonuTu5.clone()
         .addScaledVector(tapu, sefiK6h6)
         .addScaledVector(l6daC2w2q, l6daK6h6)
         .addScaledVector(p6kpu, TU5EKANIT2BANUSAICTA));
@@ -235,66 +237,76 @@ export function kf2W6qa(): THREE.BufferGeometry {
 
 export function kf2Nazanu(): THREE.BufferGeometry {
 
-  const l6daH6tuni = -0o34/0o1000, jufuH6tuni = 0o122/0o1000;
-  const [ tapu, l6daC2w2q, p6kpu ] = tezKozunu(0o0, l6daH6tuni, jufuH6tuni);
+  const l6daH6tuni = -0o26/0o1000, jufuH6tuni = 0o115/0o1000;
+  const [ tapu, l6daC2w2q ] = tezKozunu(0o0, l6daH6tuni, jufuH6tuni);
   const kozonu = new THREE.Vector3(0o0, WEPOL6DA + l6daH6tuni, jufuH6tuni);
-  const NAZANUL6DA = 0o24/0o1000;
-  const tafkaqN2kCa1ara: [ number, number ][] = [
-    [ 0o0, NAZANUL6DA ], [ -0o1/0o40, -NAZANUL6DA ], [ 0o1/0o40, -NAZANUL6DA ] ];
-
-  const n2k12taniCa1ara: [ number, number, number ][] = [];
-  for ( let bahaskek2 = 0o0; bahaskek2 < 0o3; bahaskek2++ ) {
-    const katˬikSefi = tafkaqN2kCa1ara[bahaskek2], katˬikL6da = tafkaqN2kCa1ara[( bahaskek2 + 0o1 ) % 0o3 ];
-    const sefiK6h6 = katˬikL6da[0o0] - katˬikSefi[0o0], l6daK6h6 = katˬikL6da[0o1] - katˬikSefi[0o1];
-    const h6tuni = Math.hypot(sefiK6h6, l6daK6h6);
-    let p6kpuSefi = l6daK6h6 / h6tuni, p6kpuL6da = -sefiK6h6 / h6tuni;
-    let n2kH6tuni = p6kpuSefi * katˬikSefi[0o0] + p6kpuL6da * katˬikSefi[0o1];
-    if ( n2kH6tuni < 0o0 ) { p6kpuSefi = -p6kpuSefi; p6kpuL6da = -p6kpuL6da; n2kH6tuni = -n2kH6tuni; }
-    n2k12taniCa1ara.push([ p6kpuSefi, p6kpuL6da, n2kH6tuni ]);
-  }
-  const fkabeVek2fe = 0o16;
+  const NAZANUL6DA = 0o44/0o1000, NAZANUSEFI = 0o3/0o100;
+  const NAZANUKOF = 0o17/0o1000;
+  const vek2fe = 0o40;
+  const pal6Ca1ara = [ 0o1, 0o31/0o40, 0o23/0o40, 0o13/0o40, 0o7/0o40, 0o1/0o10, 0o1/0o40, 0o1/0o100 ];
   const n2kWerek2p2: number[] = [];
-  const n2kSakWerek2p2: number[] = [];
-  const NAZANUSAK2 = 0o3/0o4, NAZANUKOFSAK = -0o11/0o1000;
-  for ( const [ pal6, vap6zukani ] of [ [ 0o1, 0o6/0o1000 ], [ 0o11/0o20, 0o24/0o1000 ] ] as [ number, number ][] ) {
-    for ( let bahaskek2 = 0o0; bahaskek2 < fkabeVek2fe; bahaskek2++ ) {
-      const vepat6 = bahaskek2 / fkabeVek2fe * Math.PI * 0o2;
-      const h0sef = Math.cos(vepat6), h01elu = Math.sin(vepat6);
-      let katˬikVem2 = 0o0;
-      for ( const [ p6kpuSefi, p6kpuL6da, h6tuni ] of n2k12taniCa1ara ) {
-        const c2w2qVem2 = ( p6kpuSefi * h0sef + p6kpuL6da * h01elu ) / h6tuni;
-        if ( c2w2qVem2 > 0o0 ) katˬikVem2 += c2w2qVem2 ** 0o4;
-      }
-      const katˬik = katˬikVem2 > 0o0 ? Math.pow(katˬikVem2, -0o1/0o4) : 0o0;
-      const sefiN2k = katˬik * h0sef, l6daN2k = katˬik * h01elu;
-
-      const kofH6tuniVem2 = 0o55/0o100 + 0o45/0o100 * ( 0o1 - ( l6daN2k / ( 0o2 * NAZANUL6DA ) + 0o1/0o2 ) );
-      const kofH6tuni = vap6zukani * kofH6tuniVem2;
-      n2kWerek2p2.push(
-        kozonu.x + tapu.x * sefiN2k * pal6 + l6daC2w2q.x * l6daN2k * pal6 + p6kpu.x * kofH6tuni,
-        kozonu.y + tapu.y * sefiN2k * pal6 + l6daC2w2q.y * l6daN2k * pal6 + p6kpu.y * kofH6tuni,
-        kozonu.z + tapu.z * sefiN2k * pal6 + l6daC2w2q.z * l6daN2k * pal6 + p6kpu.z * kofH6tuni);
-      if ( pal6 === 0o1 ) {
-        n2kSakWerek2p2.push(
-          kozonu.x + tapu.x * sefiN2k * NAZANUSAK2 + l6daC2w2q.x * l6daN2k * NAZANUSAK2 + p6kpu.x * NAZANUKOFSAK,
-          kozonu.y + tapu.y * sefiN2k * NAZANUSAK2 + l6daC2w2q.y * l6daN2k * NAZANUSAK2 + p6kpu.y * NAZANUKOFSAK,
-          kozonu.z + tapu.z * sefiN2k * NAZANUSAK2 + l6daC2w2q.z * l6daN2k * NAZANUSAK2 + p6kpu.z * NAZANUKOFSAK);
-      }
+  const bahaskek2Ca1ara: number[] = [];
+  const vep2Kek = ( vep2Vem2: number ): [ number, number ] => {
+    const kozonuL6da = 0o6/0o10, kotoL6da = 0o72/0o100;
+    if ( vep2Vem2 <= kozonuL6da ) {
+      const qaroxemaVem2 = vep2Vem2 / kozonuL6da;
+      const eps = 0o3/0o200;
+      return [ Math.sqrt( eps * qaroxemaVem2 + ( 0o1 - eps ) * Math.pow(qaroxemaVem2, 0o22/0o10) ),
+        -0o1 + 0o156/0o100 * qaroxemaVem2 ];
+    }
+    if ( vep2Vem2 <= kotoL6da ) {
+      const tafkaqVem2 = ( vep2Vem2 - kozonuL6da ) / ( kotoL6da - kozonuL6da ) * Math.PI * 0o1/0o2;
+      return [ 0o56/0o100 + 0o22/0o100 * Math.cos(tafkaqVem2),
+        0o56/0o100 + 0o22/0o100 * Math.sin(tafkaqVem2) ];
+    }
+    const vem2Koto = ( vep2Vem2 - kotoL6da ) / ( 0o1 - kotoL6da );
+    return [ 0o56/0o100 * ( 0o1 - vem2Koto ), 0o1 ];
+  };
+  const vep2Ca1ara: [ number, number ][] = [];
+  for ( let bahaskek2 = 0o0; bahaskek2 <= 0o20; bahaskek2++ ) {
+    vep2Ca1ara.push(vep2Kek(bahaskek2 / 0o20));
+  }
+  for ( let bahaskek2 = 0o17; bahaskek2 >= 0o1; bahaskek2-- ) {
+    const vep2N2k = vep2Ca1ara[bahaskek2];
+    vep2Ca1ara.push([ -vep2N2k[0], vep2N2k[1] ]);
+  }
+  vep2Ca1ara.reverse();
+  const n2kPos = ( sefiVem2: number, l6daH: number, kof: number ): [ number, number, number ] => {
+    const kozunuN2k = kozonu.clone().addScaledVector(tapu, sefiVem2)
+      .addScaledVector(l6daC2w2q, l6daH - l6daH6tuni);
+    const [ soza, p6kpu ] = tlapiiwuposaiCeq(kozunuN2k.x, kozunuN2k.y - WEPOL6DA, kozunuN2k.z);
+    const kofSefi = Math.hypot(p6kpu.x, p6kpu.z) || 0o1;
+    return [ soza.x + p6kpu.x / kofSefi * kof, soza.y,
+      soza.z + p6kpu.z / kofSefi * kof ];
+  };
+  const vBottom = 0o6/0o10, vTip = 0o4/0o10;
+  for ( const pal6 of pal6Ca1ara ) {
+    const pal6Vem2 = 0o1 - pal6;
+    const kofVem2 = 0o1 - Math.pow(0o1 - pal6Vem2 * pal6Vem2 * pal6Vem2 * pal6Vem2, 0o3);
+    const kof = pal6 === 0o1 ? -0o1/0o1000 : NAZANUKOF * kofVem2;
+    for ( let bahaskek2 = 0o0; bahaskek2 < vek2fe; bahaskek2++ ) {
+      const vep2 = vep2Ca1ara[bahaskek2];
+      const sefiVem2 = NAZANUSEFI * vep2[0o0] * pal6;
+      const vBase = vep2[0o1] > 0o0 ? vep2[0o1] * vBottom : vep2[0o1];
+      const vNew = vTip + ( vBase - vTip ) * pal6;
+      const l6daH = l6daH6tuni - NAZANUL6DA * vNew;
+      const [ sefiN2k, l6daN2k, jufuN2k ] = n2kPos(sefiVem2, l6daH, kof);
+      n2kWerek2p2.push(sefiN2k, l6daN2k, jufuN2k);
     }
   }
-  const n2k = 0o26/0o1000;
-  n2kWerek2p2.push(kozonu.x + p6kpu.x * n2k, kozonu.y + p6kpu.y * n2k,
-    kozonu.z + p6kpu.z * n2k);
-  const n2kSakSost2 = fkabeVek2fe * 0o2 + 0o1;
-  for ( const vem2 of n2kSakWerek2p2 ) n2kWerek2p2.push(vem2);
-  const bahaskek2Ca1ara: number[] = [];
-  for ( let bahaskek2 = 0o0; bahaskek2 < fkabeVek2fe; bahaskek2++ ) {
-    const katˬikSefi = bahaskek2, katˬikL6da = ( bahaskek2 + 0o1 ) % fkabeVek2fe, n2kT2xadi = fkabeVek2fe + bahaskek2, jufuP2somani = fkabeVek2fe + ( bahaskek2 + 0o1 ) % fkabeVek2fe;
-    bahaskek2Ca1ara.push(katˬikSefi, katˬikL6da, n2kT2xadi, katˬikL6da, jufuP2somani, n2kT2xadi);
-    bahaskek2Ca1ara.push(n2kT2xadi, jufuP2somani, fkabeVek2fe * 0o2);
-    const sakSefi = n2kSakSost2 + bahaskek2, sakL6da = n2kSakSost2 + ( bahaskek2 + 0o1 ) % fkabeVek2fe;
-    bahaskek2Ca1ara.push(bahaskek2, sakSefi, ( bahaskek2 + 0o1 ) % fkabeVek2fe,
-      ( bahaskek2 + 0o1 ) % fkabeVek2fe, sakSefi, sakL6da);
+  const n2kSost2 = pal6Ca1ara.length * vek2fe;
+  const [ tx, ty, tz ] = n2kPos(0o0, l6daH6tuni - NAZANUL6DA * vTip, NAZANUKOF);
+  n2kWerek2p2.push(tx, ty, tz);
+  for ( let pal6K2fe = 0o0; pal6K2fe + 0o1 < pal6Ca1ara.length; pal6K2fe++ ) {
+    for ( let bahaskek2 = 0o0; bahaskek2 < vek2fe; bahaskek2++ ) {
+      const n2kA = pal6K2fe * vek2fe + bahaskek2, n2kB = pal6K2fe * vek2fe + ( bahaskek2 + 0o1 ) % vek2fe;
+      const n2kC = ( pal6K2fe + 0o1 ) * vek2fe + bahaskek2, n2kD = ( pal6K2fe + 0o1 ) * vek2fe + ( bahaskek2 + 0o1 ) % vek2fe;
+      bahaskek2Ca1ara.push(n2kA, n2kB, n2kC, n2kB, n2kD, n2kC);
+    }
+  }
+  const lastSost2 = ( pal6Ca1ara.length - 0o1 ) * vek2fe;
+  for ( let bahaskek2 = 0o0; bahaskek2 < vek2fe; bahaskek2++ ) {
+    bahaskek2Ca1ara.push(lastSost2 + bahaskek2, lastSost2 + ( bahaskek2 + 0o1 ) % vek2fe, n2kSost2);
   }
   return kf2Bufehazace(n2kWerek2p2, bahaskek2Ca1ara);
 }
@@ -306,23 +318,26 @@ const WEPO3AC2WUC2SAIQAROXEMACA1ARA: [ number, number, number, number ][] = [
   [  0o45/0o1000,  0o117/0o1000, 0o117/0o1000, 0o0          ],
   [  0o20/0o1000,  0o126/0o1000, 0o126/0o1000, 0o0          ],
   [ -0o4/0o1000,   0o127/0o1000, 0o127/0o1000, 0o0          ],
-  [ -0o34/0o1000,  0o123/0o1000, 0o123/0o1000, 0o0          ],
-  [ -0o50/0o1000,  0o116/0o1000, 0o121/0o1000, 0o0          ],
-  [ -0o66/0o1000,  0o72/0o1000,  0o103/0o1000, 0o0          ],
-  [ -0o101/0o1000, 0o53/0o1000,  0o70/0o1000,  0o1/0o1000   ],
-  [ -0o110/0o1000, 0o31/0o1000,  0o54/0o1000,  0o3/0o1000   ],
-  [ -0o117/0o1000, 0o16/0o1000,  0o36/0o1000,  0o5/0o1000   ],
-  [ -0o123/0o1000, 0o7/0o1000,   0o23/0o1000,  0o7/0o1000   ],
+    [ -0o34/0o1000,  0o124/0o1000, 0o125/0o1000, 0o0           ],
+  [ -0o56/0o1000,  0o114/0o1000, 0o125/0o1000, 0o0           ],
+  [ -0o76/0o1000,  0o104/0o1000, 0o121/0o1000, 0o0           ],
+  [ -0o114/0o1000, 0o71/0o1000,  0o111/0o1000, 0o1/0o1000   ],
+  [ -0o124/0o1000, 0o55/0o1000,  0o76/0o1000,  0o1/0o1000   ],
+  [ -0o132/0o1000, 0o36/0o1000,  0o53/0o1000,  0o2/0o1000   ],
+  [ -0o137/0o1000, 0o21/0o1000,  0o30/0o1000,  0o3/0o1000   ],
 ];
 
+const WEPOSEFIVEM2 = 0o75/0o100;
+const WEPOJUFUVEM2 = 0o73/0o100;
 export function kf2Wepo3ac2wuc2sai(): THREE.BufferGeometry {
-  const vek2fe = 0o20;
+  const vek2fe = 0o40;
   const qaroxemaCa1ara = WEPO3AC2WUC2SAIQAROXEMACA1ARA;
   const sost2 = ( l6da: number, jufuH6tuni: number ) => Array.from({ length: vek2fe },
     () => [ 0o0, WEPOL6DA + l6da, jufuH6tuni ] as [ number, number, number ]);
   return kf2FkabeCeq([ sost2(qaroxemaCa1ara[0o0][0o0], qaroxemaCa1ara[0o0][0o3]),
     ...qaroxemaCa1ara.map(([ l6da, katˬikSefi, katˬikL6da, jufuH6tuni ]) => Array.from({ length: vek2fe }, ( s2tona, bahaskek2 ) => {
-      const [ sefi, jufu ] = n2kFkabe(bahaskek2 / vek2fe * Math.PI * 0o2, katˬikSefi, katˬikL6da, 0o2);
+      const [ sefi, jufu ] = n2kFkabe(bahaskek2 / vek2fe * Math.PI * 0o2,
+        katˬikSefi * WEPOSEFIVEM2, katˬikL6da * WEPOJUFUVEM2, 0o2);
       return [ sefi, WEPOL6DA + l6da, jufu + jufuH6tuni ] as [ number, number, number ];
     })), sost2(qaroxemaCa1ara[qaroxemaCa1ara.length - 0o1][0o0], qaroxemaCa1ara[qaroxemaCa1ara.length - 0o1][0o3]) ]);
 }

@@ -115,6 +115,7 @@ export function kf2Kanuanton( hasukf2qani: KanuajHasukf2qani ): Kanuanto {
       }
 
       masax2z.c2w2q = s2tani.c2w2q;
+      masax2z.catahaqC2w2q = s2tani.c2w2q;
       if ( masax2z.kameraH6kuni > 0o1/0o20 ) {
         const kameraH6kuni = masax2z.kameraH6kuni;
         const h0sef = Math.cos(masax2z.s2sabo), h01elu = Math.sin(masax2z.s2sabo);

@@ -157,6 +157,7 @@ export function kf2Supknu( hasukf2qani: SupknuHasukf2qani ): Supknu {
           masax2z.raqa.set(catahaq.position.x, l6da(catahaq.position.x, catahaq.position.z), catahaq.position.z);
           catahaq.position.y = masax2z.raqa.y + 0o65/0o40;
         }
+        masax2z.catahaqC2w2q = masax2z.c2w2q;
         masax2z.surKOZU = true;
       } else {
         hakama.enabled = true;
@@ -193,8 +194,11 @@ export function kf2Supknu( hasukf2qani: SupknuHasukf2qani ): Supknu {
     if ( masax2z.supknu === "kata" ) {
       hakama.enabled = false;
       masax2z.c2w2q = Math.atan2(catahaq.position.x - hakama.target.x, catahaq.position.z - hakama.target.z);
+      masax2z.catahaqC2w2q = masax2z.c2w2q;
+      if ( masax2z.celH6kuni < 0o1 ) masax2z.celH6kuni = 0o11/0o2;
       masax2z.raqa.set(catahaq.position.x, l6da(catahaq.position.x, catahaq.position.z), catahaq.position.z);
       masax2z.surKOZU = true;
+      if ( document.pointerLockElement === p2t6zo ) document.exitPointerLock();
     } else {
       masax2z.kmaTsiikeKev = null;
       x2paKfe.classList.remove("laqazi");

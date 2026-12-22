@@ -13,6 +13,7 @@ import { kf2T2banu, kf2Tu5ekanit2banusai, kf2Tu5ekanit2banusaiSak, kf2Nazanu, kf
 let s2qenaHavecax2lani: {
   wepo: THREE.BufferGeometry;
   tez: THREE.BufferGeometry;
+  t2banu: THREE.BufferGeometry;
   tezSakCa1ara: THREE.BufferGeometry;
   hatu5ekanit2banusai: THREE.BufferGeometry;
   tu5ekanit2banusaiSak: THREE.BufferGeometry;
@@ -40,7 +41,7 @@ export function s2qenaKefoHakek(): NonNullable<typeof s2qenaHavecax2lani> {
 
   const wepo3ac2wuc2sai = kf2Wepo3ac2wuc2sai();
 
-  const laz = new THREE.CylinderGeometry(0o56/0o1000, 0o71/0o1000, 0o5/0o40, 0o14, 0o1);
+  const laz = new THREE.CylinderGeometry(0o44/0o1000, 0o60/0o1000, 0o140/0o1000, 0o14, 0o1);
   laz.translate(0o0, LAZL6DA, 0o0);
   const wepoHakek: THREE.BufferGeometry[] = [ wepo3ac2wuc2sai, laz ];
 
@@ -90,6 +91,7 @@ export function s2qenaKefoHakek(): NonNullable<typeof s2qenaHavecax2lani> {
 
     wepo,
     tez,
+    t2banu: vakox2qKefoHakek(hat3acet2banusai),
     tezSakCa1ara,
     hatu5ekanit2banusai: kf2Tu5ekanit2banusai(),
     tu5ekanit2banusaiSak: kf2Tu5ekanit2banusaiSak(),

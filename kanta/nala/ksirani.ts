@@ -130,8 +130,8 @@ export function kf2KolizianQox2n2k(hasap2: KoliziaCirklo[], qakaj2Hasap2ni: Qaka
     for ( const saxeni of lape1 ) {
       const qakaj2 = qakaj2Hasap2ni[saxeni];
       const cosR = Math.cos(qakaj2.rot), sinR = Math.sin(qakaj2.rot);
-      const qakaj2Raqa = ( raqa - qakaj2.x ) * cosR + ( kaq - qakaj2.z ) * sinR;
-      const qakaj2Kaq = -( raqa - qakaj2.x ) * sinR + ( kaq - qakaj2.z ) * cosR;
+      const qakaj2Raqa = ( raqa - qakaj2.x ) * cosR - ( kaq - qakaj2.z ) * sinR;
+      const qakaj2Kaq = ( raqa - qakaj2.x ) * sinR + ( kaq - qakaj2.z ) * cosR;
       if ( Math.abs(qakaj2Raqa) < qakaj2.w / 0o2 + qaqun2 && Math.abs(qakaj2Kaq) < qakaj2.d / 0o2 + qaqun2 ) return true;
     }
     return false;
@@ -143,8 +143,8 @@ export function kf2KolizianQox2n2k(hasap2: KoliziaCirklo[], qakaj2Hasap2ni: Qaka
     for ( const saxeni of lape1 ) {
       const qakaj2 = qakaj2Hasap2ni[saxeni];
       const cosR = Math.cos(qakaj2.rot), sinR = Math.sin(qakaj2.rot);
-      const qakaj2Raqa = ( raqa - qakaj2.x ) * cosR + ( kaq - qakaj2.z ) * sinR;
-      const qakaj2Kaq = -( raqa - qakaj2.x ) * sinR + ( kaq - qakaj2.z ) * cosR;
+      const qakaj2Raqa = ( raqa - qakaj2.x ) * cosR - ( kaq - qakaj2.z ) * sinR;
+      const qakaj2Kaq = ( raqa - qakaj2.x ) * sinR + ( kaq - qakaj2.z ) * cosR;
       if ( Math.abs(qakaj2Raqa) < qakaj2.w / 0o2 && Math.abs(qakaj2Kaq) < qakaj2.d / 0o2 ) l6da = Math.max(l6da, qakaj2.y);
     }
     return l6da;
@@ -161,8 +161,8 @@ export function kf2KolizianQox2n2k(hasap2: KoliziaCirklo[], qakaj2Hasap2ni: Qaka
         const qakaj2 = qakaj2Hasap2ni[saxeni];
         const cosR = Math.cos(qakaj2.rot), sinR = Math.sin(qakaj2.rot);
         const raqH6kuniX = kf2Raqa - qakaj2.x, kaqH6kuniZ = kf2Kaq - qakaj2.z;
-        const qakaj2Raqa = raqH6kuniX * cosR + kaqH6kuniZ * sinR;
-        const qakaj2Kaq = -raqH6kuniX * sinR + kaqH6kuniZ * cosR;
+        const qakaj2Raqa = raqH6kuniX * cosR - kaqH6kuniZ * sinR;
+        const qakaj2Kaq = raqH6kuniX * sinR + kaqH6kuniZ * cosR;
         const sefiniP2sa2 = qakaj2.w / 0o2 + qaqun2, vk2fP2sa2 = qakaj2.d / 0o2 + qaqun2;
         if ( Math.abs(qakaj2Raqa) < sefiniP2sa2 && Math.abs(qakaj2Kaq) < vk2fP2sa2 && y < qakaj2.y - 0o1/0o4 ) {
           const qaqun2X = sefiniP2sa2 - Math.abs(qakaj2Raqa), qaqun2Z = vk2fP2sa2 - Math.abs(qakaj2Kaq);

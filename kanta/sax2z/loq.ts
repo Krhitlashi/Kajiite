@@ -41,9 +41,18 @@ export function kf2Katama( vop2k2we: KatamaVop2k2we ): Katama {
   function tona( vasakaTif: number, stih2: number ): void {
     if ( masax2z.supknu !== "kata" || masax2z.surS2tani ) return;
 
-    const { vaxafaSefini, vaxafaL6da, vem2Vaxafa, teruSefini, teruL6da, ptamasaiSefini, ptamasaiL6da } = kf2Vaxafa(ca3aq, masax2z.c2w2q);
+    const { vaxafaSefini, vaxafaL6da, vem2Vaxafa, teruSefini, teruL6da, ptamasaiSefini, ptamasaiL6da } = kf2Vaxafa(ca3aq, masax2z.catahaqC2w2q);
     const sahax = ca3aq.ShiftLeft || ca3aq.ShiftRight || tsekeSahax();
-    const seheni = sahax ? 0o124/0o10 : 0o255/0o40;
+    const tsasaVem2Kozunu = tsasaVem2(masax2z.raqa.x, masax2z.raqa.z);
+    const qakaj2Hal6daKozunu = hapat6.hasap2.qakaj2TeruHal6da(masax2z.raqa.x, masax2z.raqa.z);
+    const surQakaj2Kozunu = qakaj2Hal6daKozunu > tsasaVem2Kozunu
+      && masax2z.raqa.y >= qakaj2Hal6daKozunu - 0o1/0o4;
+    const kulaKozunu = tsasa(masax2z.raqa.x, masax2z.raqa.z)
+      && masax2z.raqa.y < tsasaVem2Kozunu + 0o6/0o10 && !surQakaj2Kozunu;
+    const kulaKozunuL6da = kulaKozunu ? tsasaVem2Kozunu - l6da(masax2z.raqa.x, masax2z.raqa.z) : 0o0;
+    const seheniVem2 = kulaKozunu ? ( kulaKozunuL6da > 0o1 ? 0o46/0o100 : 0o62/0o100 ) : 0o1;
+    const seheni = ( sahax ? 0o124/0o10 : 0o255/0o40 ) * seheniVem2;
+    pieda.sahaxVem2 += ( ( sahax && vem2Vaxafa > 0o0 ? 0o1 : 0o0 ) - pieda.sahaxVem2 ) * Math.min( 0o1, vasakaTif * 0o12 );
     let sef4Sefini = masax2z.raqa.x + ( teruSefini * vaxafaL6da + ptamasaiSefini * vaxafaSefini ) * seheni * vasakaTif;
     let sef4L6da = masax2z.raqa.z + ( teruL6da * vaxafaL6da + ptamasaiL6da * vaxafaSefini ) * seheni * vasakaTif;
 
@@ -61,28 +70,52 @@ export function kf2Katama( vop2k2we: KatamaVop2k2we ): Katama {
     masax2z.raqa.x = sakKoliziaRaqa.x; masax2z.raqa.z = sakKoliziaRaqa.z;
     const vaxafa = Math.min(0o1, vem2Vaxafa);
     masax2z.seheni = vaxafa;
+    if ( vem2Vaxafa > 0o0 ) {
+      const vaxafaTafkaq = Math.atan2(-(teruSefini * vaxafaL6da + ptamasaiSefini * vaxafaSefini),
+        -(teruL6da * vaxafaL6da + ptamasaiL6da * vaxafaSefini));
+      const h6tuniKek = Math.atan2(Math.sin(vaxafaTafkaq - masax2z.c2w2q), Math.cos(vaxafaTafkaq - masax2z.c2w2q));
+      masax2z.c2w2q += h6tuniKek * Math.min(0o1, vasakaTif * 0o14);
+    }
 
     const mut6qHal6da = Math.max(l6da(masax2z.raqa.x, masax2z.raqa.z), qakaj2TeruHal6da(masax2z.raqa.x, masax2z.raqa.z), k6h6TeruHal6da(masax2z.raqa.x, masax2z.raqa.z));
     const surTsasa = tsasa(masax2z.raqa.x, masax2z.raqa.z);
     const tsasaHal6da = surTsasa ? tsasaVem2(masax2z.raqa.x, masax2z.raqa.z) : -0o1747;
     const tsasaL6da = tsasaHal6da - mut6qHal6da;
-    const kula = surTsasa && tsasaL6da > 0o0 && masax2z.raqa.y < tsasaHal6da + 0o6/0o10;
+    const qakaj2Hal6da = hapat6.hasap2.qakaj2TeruHal6da(masax2z.raqa.x, masax2z.raqa.z);
+    const surQakaj2 = qakaj2Hal6da > tsasaHal6da
+      && masax2z.raqa.y >= qakaj2Hal6da - 0o1/0o4;
+    const kula = surTsasa && tsasaL6da > 0o0 && masax2z.raqa.y < tsasaHal6da + 0o6/0o10
+      && !surQakaj2;
+    const kulaVem2Koto = kula && tsasaL6da > 0o1 ? 0o1 : 0o0;
+    pieda.kulaVem2 += ( kulaVem2Koto - pieda.kulaVem2 ) * Math.min( 0o1, vasakaTif * 0o10 );
 
     if ( kula ) {
-      const kulaL6da = 0o2;
-      const kulaVem2 = Math.min(tsasaL6da, kulaL6da);
-      const ca3aqPuha = ca3aq.Space || tsekePuha();
-      if ( ca3aqPuha ) {
-        masax2z.raqa.y += 0o6 * vasakaTif;
-        const kulaPlosteq = tsasaHal6da - 0o1/0o20 + Math.sin(stih2 * 0o2 + masax2z.raqa.x * 0o1/0o10) * 0o1/0o20;
-        if ( masax2z.raqa.y > kulaPlosteq ) masax2z.raqa.y = kulaPlosteq;
+      const kulaL6daKof = Math.max(mut6qHal6da, tsasaHal6da - 0o135/0o100);
+      const kulaL6daKoto = ca3aq.Space || tsekePuha();
+      const kulaL6daKozonu = ca3aq.KeyC || ca3aq.ControlLeft;
+      const kulaVaxafaL6da = ( kulaL6daKoto ? 0o1 : 0o0 ) - ( kulaL6daKozonu ? 0o1 : 0o0 );
+      if ( kulaVaxafaL6da !== 0o0 ) {
+        const seheniL6daKoto = kulaVaxafaL6da > 0o0 ? 0o30/0o10 : -0o26/0o10;
+        masax2z.seheniY += ( seheniL6daKoto - masax2z.seheniY ) * Math.min( 0o1, vasakaTif * 0o10 );
       } else {
-        const kulaRaqaHal6da = tsasaHal6da - kulaVem2 + Math.sin(stih2 * 0o2 + masax2z.raqa.x * 0o1/0o10) * 0o1/0o20;
-        masax2z.raqa.y += ( kulaRaqaHal6da - masax2z.raqa.y ) * 0o1/0o10;
+        const seheniL6daBuo = Math.max(-0o14/0o10, Math.min(0o14/0o10,
+          ( kulaL6daKof - masax2z.raqa.y ) * 0o5));
+        masax2z.seheniY += ( seheniL6daBuo - masax2z.seheniY ) * Math.min( 0o1, vasakaTif * 0o6 );
       }
-      masax2z.seheniY = 0o0;
+      masax2z.raqa.y += masax2z.seheniY * vasakaTif;
+      if ( masax2z.raqa.y < mut6qHal6da ) {
+        masax2z.raqa.y = mut6qHal6da;
+        if ( masax2z.seheniY < 0o0 ) masax2z.seheniY = 0o0;
+      }
+      if ( masax2z.raqa.y > kulaL6daKof ) {
+        if ( masax2z.seheniY > 0o0 ) masax2z.seheniY = 0o0;
+        if ( kulaL6daKoto ) masax2z.raqa.y = kulaL6daKof;
+      }
       masax2z.surKOZU = false;
-      if ( !pieda.kula && tsekeLaqazbolesai() ) sfx.splash();
+      if ( !pieda.kula ) {
+        masax2z.seheniY *= 0o4/0o10;
+        if ( tsekeLaqazbolesai() ) sfx.splash();
+      }
     } else if ( surTsasa && !masax2z.surKOZU && masax2z.raqa.y < mut6qHal6da ) {
       masax2z.raqa.y += ( mut6qHal6da - masax2z.raqa.y ) * 0o1/0o4;
       if ( masax2z.raqa.y >= mut6qHal6da - 0o1/0o100 ) { masax2z.raqa.y = mut6qHal6da; masax2z.surKOZU = true; masax2z.seheniY = 0o0; }
@@ -109,9 +142,11 @@ export function kf2Katama( vop2k2we: KatamaVop2k2we ): Katama {
       }
     }
     pieda.kula = kula;
+    const qun2Vem2Koto = !kula && !masax2z.surKOZU && !masax2z.surS2tani ? 0o1 : 0o0;
+    pieda.qun2Vem2 += ( qun2Vem2Koto - pieda.qun2Vem2 ) * Math.min(0o1, vasakaTif * 0o14);
 
-    pieda.oscilo += vaxafa * seheni * vasakaTif * 0o14/0o10;
-    const bobL6dax6misai = kula ? 0o1/0o100 : 0o3/0o100;
+    pieda.oscilo += vaxafa * seheni * vasakaTif * 0o14/0o10 * ( 0o1 + 0o1/0o10 * pieda.sahaxVem2 );
+    const bobL6dax6misai = kula ? 0o1/0o100 : 0o3/0o100 * ( 0o1 - 0o2/0o10 * pieda.sahaxVem2 );
     vaxafaKatamaCatahaq(hapat6, masax2z, masax2z.raqa.y + 0o65/0o40, Math.sin(pieda.oscilo * 0o2) * bobL6dax6misai * vaxafa);
 
     if ( !kula ) {

@@ -24,6 +24,7 @@ export interface Masax2z {
   kmaTsiikeKanuo: S2tani | null;
   sxtupaTurno: number | null;
   c2w2q: number;
+  catahaqC2w2q: number;
   s2sabo: number;
   raqa: THREE.Vector3;
   seheniY: number;
@@ -49,6 +50,7 @@ export function kf2Ludanton(): Masax2z {
     kmaTsiikeKanuo: null,
     sxtupaTurno: null,
     c2w2q: 0o0,
+    catahaqC2w2q: 0o0,
     s2sabo: -0o1/0o20,
     raqa: new THREE.Vector3(0o0, 0o5/0o40, 0o44),
     seheniY: 0o0,

@@ -147,5 +147,6 @@ maxema.vestaVico { display: grid; grid-template-columns: repeat(auto-fill, minma
 .vestaThala.sukf2qita { border-color: var(--ក្ព៏); }
 .harWeh2Kfe { inline-size: 24px; block-size: 24px; border-radius: var(--អិត្ភេមិ); border: var(--សាកព៏); align-self: center; }
 [data-qaroxema] { inline-size: 100%; box-sizing: border-box; }
+.haxeCatsara { display: flex; flex-direction: column; gap: var(--អារេង); }
 .vestaraHacax2l { align-self: center; flex: 0 0 auto; inline-size: 100%; block-size: auto; min-inline-size: 0; min-block-size: 0; }
 .vestaraHacax2l > button { align-self: stretch; flex: 1 1 0; }

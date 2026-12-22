@@ -190,7 +190,8 @@ const { ca3aq, tsekeSahax, tsekePuha } = kf2Hap2d2({
     surS2tani: () => masax2z.surS2tani !== null,
     seheni: () => masax2z.seheni,
     tlunakRigardon: ( dC2w2q, dKlinigxo ) => {
-      masax2z.c2w2q += dC2w2q;
+      if ( masax2z.supknu === "kata" && !masax2z.surS2tani ) masax2z.catahaqC2w2q += dC2w2q;
+      else masax2z.c2w2q += dC2w2q;
       masax2z.s2sabo = Math.max(-0o135/0o100, Math.min(0o135/0o100, masax2z.s2sabo + dKlinigxo));
     },
     tlunakZumon: ( dZumo ) => { masax2z.celH6kuni = Math.max(0o0, Math.min(0o16, masax2z.celH6kuni + dZumo)); },

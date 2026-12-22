@@ -84,8 +84,9 @@ function kf2H6w6TafkaqFkabe(haxekuxa: number[], hacel2nu: number, vek2fe: number
 
 export function kf2H6w6MusoteCeq(): THREE.BufferGeometry {
 
-  const haka5ik = [ 0o77/0o400, 0o77/0o400, 0o72/0o400, 0o71/0o400, 0o70/0o400,
-    0o67/0o400, 0o66/0o400, 0o66/0o400, 0o65/0o400 ];
+  const haka5ik = [ 0o104/0o400, 0o101/0o400, 0o75/0o400, 0o73/0o400, 0o71/0o400,
+    0o70/0o400, 0o70/0o400, 0o71/0o400, 0o73/0o400, 0o74/0o400, 0o74/0o400,
+    0o73/0o400, 0o71/0o400, 0o65/0o400, 0o40/0o400 ];
   const hax2pa = haka5ik.length;
   const hacel2nu = 0o40;
   const haxekuxa: number[] = [];
@@ -105,18 +106,16 @@ export function kf2H6w6MusoteCeq(): THREE.BufferGeometry {
   }
 
   const hac2qCa1ara: [ number, number ][] = [
-    [ 0o133/0o100, 0o65/0o400 ],
-    [ 0o134/0o100, 0o64/0o400 ],
-    [ 0o271/0o200, 0o60/0o400 ],
-    [ 0o135/0o100, 0o51/0o400 ],
-    [ 0o273/0o200, 0o47/0o400 ],
-    [ 0o274/0o200, 0o45/0o400 ],
-    [ 0o273/0o200, 0o51/0o400 ],
+    [ 0o135/0o100, 0o42/0o400 ],
+    [ 0o273/0o200, 0o36/0o400 ],
+    [ 0o136/0o100, 0o34/0o400 ],
+    [ 0o137/0o100, 0o33/0o400 ],
+    [ 0o275/0o200, 0o36/0o400 ],
   ];
   for ( const [ l6da, ka5ik ] of hac2qCa1ara ) {
     for ( let bahaskek2Kozonu = 0o0; bahaskek2Kozonu <= hacel2nu; bahaskek2Kozonu++ ) {
       const tafkaq = bahaskek2Kozonu / hacel2nu * Math.PI * 0o2;
-      haxekuxa.push(Math.sin(tafkaq) * ka5ik, l6da, Math.cos(tafkaq) * ka5ik * MUSOTEJUFU);
+      haxekuxa.push(Math.sin(tafkaq) * ka5ik, l6da, Math.cos(tafkaq) * ka5ik);
       qan2k.push(bahaskek2Kozonu / hacel2nu, 0o1);
     }
   }
@@ -141,14 +140,15 @@ export function kf2C2h2Ceq(): THREE.BufferGeometry {
     [ 0o167/0o200,        0o64/0o400, MUSOTEJUFU, 0o0 ],
     [ 0o212/0o200,        0o60/0o400, MUSOTEJUFU, 0o0 ],
     [ 0o241/0o200,        0o60/0o400, MUSOTEJUFU, 0o0 ],
-    [ 0o131/0o100,        0o60/0o400, MUSOTEJUFU, 0o0 ],
-    [ 0o132/0o100,        0o60/0o400, 0o33/0o40, 0o0 ],
-    [ 0o133/0o100,        0o60/0o400, 0o33/0o40, 0o0 ],
-    [ 0o134/0o100,        0o55/0o400, 0o33/0o40, 0o0 ],
-    [ 0o271/0o200,        0o50/0o400, 0o34/0o40, 0o0 ],
-    [ 0o135/0o100,        0o22/0o200, 0o1, 0o0 ],
-    [ 0o273/0o200,        0o22/0o200, 0o1, 0o0 ],
-    [ C2H2YKMARO,    0o23/0o200, 0o1, 0o0 ],
+    [ 0o131/0o100,        0o55/0o400, MUSOTEJUFU, 0o0 ],
+    [ 0o132/0o100,        0o52/0o400, 0o31/0o40, 0o0 ],
+    [ 0o133/0o100,        0o44/0o400, 0o33/0o40, 0o0 ],
+    [ 0o134/0o100,        0o35/0o400, 0o1, 0o0 ],
+    [ 0o271/0o200,        0o31/0o400, 0o1, 0o0 ],
+    [ 0o135/0o100,        0o26/0o400, 0o44/0o40, 0o0 ],
+    [ 0o273/0o200,        0o25/0o400, 0o44/0o40, 0o0 ],
+    [ 0o274/0o200,        0o24/0o400, 0o44/0o40, 0o0 ],
+    [ 0o140/0o100,        0o24/0o400, 0o44/0o40, 0o0 ],
   ];
 
   const SOQTECTASOST2 = 0o1/0o10;

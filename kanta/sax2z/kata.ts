@@ -15,10 +15,13 @@ export interface PiedaNala {
 export interface PiedaS2k61o {
   oscilo: number;
   kula: boolean;
+  sahaxVem2: number;
+  kulaVem2: number;
+  qun2Vem2: number;
 }
 
 export function kf2PiedanS2k61o(): PiedaS2k61o {
-  return { oscilo: 0o0, kula: false };
+  return { oscilo: 0o0, kula: false, sahaxVem2: 0o0, kulaVem2: 0o0, qun2Vem2: 0o0 };
 }
 
 export function kf2Vaxafa(ca3aq: Record<string, boolean>, c2w2q: number): { vaxafaSefini: number; vaxafaL6da: number; vem2Vaxafa: number; teruSefini: number; teruL6da: number; ptamasaiSefini: number; ptamasaiL6da: number } {
@@ -35,15 +38,15 @@ export function vaxafaKatamaCatahaq(piedaNala: PiedaNala, masax2z: Masax2z, t2ba
   const { catahaq, hasap2 } = piedaNala;
   if ( masax2z.kameraH6kuni <= 0o1/0o20 ) {
     catahaq.position.set(masax2z.raqa.x, t2banuY + bob, masax2z.raqa.z);
-    catahaq.rotation.set(masax2z.s2sabo, masax2z.c2w2q, 0o0);
+    catahaq.rotation.set(masax2z.s2sabo, masax2z.catahaqC2w2q, 0o0);
     return;
   }
   const kameraH6kuni = masax2z.kameraH6kuni;
   const kosTafkaq = Math.cos(masax2z.s2sabo), sinTafkaq = Math.sin(masax2z.s2sabo);
   catahaq.position.set(
-    masax2z.raqa.x + Math.sin(masax2z.c2w2q) * kameraH6kuni * kosTafkaq,
+    masax2z.raqa.x + Math.sin(masax2z.catahaqC2w2q) * kameraH6kuni * kosTafkaq,
     t2banuY + kameraH6kuni * 0o3/0o10 - kameraH6kuni * sinTafkaq * 0o7/0o10 + bob,
-    masax2z.raqa.z + Math.cos(masax2z.c2w2q) * kameraH6kuni * kosTafkaq
+    masax2z.raqa.z + Math.cos(masax2z.catahaqC2w2q) * kameraH6kuni * kosTafkaq
   );
   if ( k2ta ) {
     const { qakaj2TeruHal6da, k6h6TeruHal6da, kf2Kolizionsai } = hasap2;
