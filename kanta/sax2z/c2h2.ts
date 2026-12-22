@@ -29,6 +29,8 @@ export function kf2Ku3ama( vop2k2we: Ku3amaVop2k2we ): Ku3ama {
 
   function tona( vasakaTif: number, stih2: number ): void {
     if ( masax2z.supknu !== "c2h2" ) return;
+    // Indoors the camera looks where the player faces.
+    masax2z.catahaqC2w2q = masax2z.c2w2q;
 
     // ⟪ ſɟᴜ ɭʃᴜ ֭ſɭᴜȝ 📃 ⟫
     if ( masax2z.fsata ) {
