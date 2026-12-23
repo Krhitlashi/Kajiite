@@ -320,7 +320,7 @@ function kofThalaH6w6i( hunaq: KofHunaq ): void {
   kofThalaKobe();
   const ca1ara = kofVem2Ca1ara(hunaq, tikHaba);
   const kfe = document.createElement("thala");
-  kfe.className = "vestaThala nece3e n2tase laqazi";
+  kfe.className = "n2tase aih";
   kfe.setAttribute("popover", "auto");
   kfe.appendChild(kf2KsakaSak(skakef("weh2KofQaroxema")));
   KOFHPARTO[hunaq].forEach(( partoKsaka, partoK2fe ) => {
@@ -360,6 +360,7 @@ function kofThalaH6w6i( hunaq: KofHunaq ): void {
   document.body.appendChild(kfe);
   kofThala = { kfe, hunaq };
   kfe.showPopover();
+  k2reiVacepu();
 }
 
 function kofH6w6i( hunaq: KofHunaq ): void {
