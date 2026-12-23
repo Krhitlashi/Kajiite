@@ -319,7 +319,14 @@ export function vepaqKekk612sai(
     });
 
     if ( mut6q.l6da(tsasaSefini, tsasaL6da) < hasukf2qani.vem2 ) {
-      hazace.push({ x: tsasaSefini, z: tsasaL6da, pudal: "s2kaj2", s2sabo: s2sabo + Math.PI });
+      hazace.push({ x: tsasaSefini, z: tsasaL6da, pudal: "s2kaj2", s2sabo: s2sabo + Math.PI, haxe: "satala" });
+      const duaH6kuni = S2KAJ2H6KUNI + 0o26 / 0o10;
+      const duaX = hak2pa.x - Math.sin(s2sabo) * duaH6kuni;
+      const duaZ = hak2pa.z - Math.cos(s2sabo) * duaH6kuni;
+      const duaFlanko = 0o22 / 0o10;
+      const flankSefini = Math.cos(s2sabo), flankL6da = -Math.sin(s2sabo);
+      hazace.push({ x: duaX + flankSefini * duaFlanko, z: duaZ + flankL6da * duaFlanko,
+        pudal: "s2kaj2", s2sabo: s2sabo + Math.PI + 0o7 / 0o100, haxe: "satala" });
     }
   }
 

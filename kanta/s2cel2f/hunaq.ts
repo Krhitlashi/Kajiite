@@ -1,0 +1,503 @@
+// ≺⧼ ſɭꞇ ı],ɹ ʌ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ 📃 ⧽≻
+
+import * as THREE from "three";
+import { skakef } from "../gawe/baskakefani.js";
+import { k2reiVacepu } from "./nesakf6ni.js";
+import { kf2TahalaqazCa1ara, k2reiTahalaqazSukf2qi } from "./tahalaqaz-ca1ara.js";
+import type { TahalaqazKanta } from "./tahalaqaz-ca1ara.js";
+import { kf2S2k61o } from "./vula.js";
+import { kf2CakamahaKix2 } from "../../skek2/p6kpu/cakamaha-kix2.js";
+import type { CakamahaKix2 } from "../../skek2/p6kpu/cakamaha-kix2.js";
+import { kf2KixQena, kf2KixKadro } from "../../skek2/hasoqte/kix2.js";
+import { vepaqPaq } from "../../skek2/hapaq/satalaj-hapaq.js";
+import { TIPARO, HAVEM2K2FE } from "../../skek2/hapaq/satalaj/hahunaq.js";
+import type { VepaqSpec } from "../../skek2/hapaq/satalaj/hahunaq.js";
+import { FOKS, TLAS } from "../../skek2/w2ta/m7x/vop2.js";
+import { kf2Ts6f6 } from "../../skek2/w2ta/m7x/16f6.js";
+import { kf2Fasw2d2 } from "../../skek2/w2ta/m7x/fasw2d2.js";
+import { kf2Kox2qSlafCac2sex } from "../../skek2/p6kpu/cac2sex/slaf-f2ma.js";
+import { kf2TokF2maCac2sex } from "../../skek2/p6kpu/cac2sex/fe1af-f2ma.js";
+import { kf2Kox2qSlafCac2sex as kf2XcabenLikenanCac2sex } from "../../skek2/p6kpu/cac2sex/xcabe-f2ma.js";
+import { kf2MuskanCac2sex } from "../../skek2/p6kpu/cac2sex/c6x.js";
+import { kf2KavalErbanCac2sex } from "../../skek2/p6kpu/cac2sex/sepo-fe1af.js";
+import { vepaqNeq2qnPaga } from "../../skek2/pudal/hapaga.js";
+import type { Paga } from "../../skek2/pudal/pudal-hahunaq.js";
+import { tlak2Bera } from "../../skek2/pudal/l2xkupukai.js";
+import { tlak2Mnemiopsa } from "../../skek2/pudal/l2xcaxlefai.js";
+import { tlak2Lpuhasai } from "../../skek2/pudal/l2xlpuhasai.js";
+import { tlak2Tq2wa } from "../../skek2/pudal/tq2wa.js";
+import { tlak2Tolxu } from "../../skek2/pudal/tolxu.js";
+import { vepaqTemekCaceme } from "../../skek2/pudal/temek-caceme.js";
+import { tlak2Hatemek } from "../../skek2/pudal/temek.js";
+import type { Temek } from "../../skek2/pudal/temek.js";
+import { vepaqQacel2 } from "../../skek2/pudal/xa3e/halam2v/qacel2.js";
+import { vepaqLarika } from "../../skek2/pudal/xa3e/hataksal.js";
+import { vepaqTlexlefhxakai } from "../../skek2/pudal/xa3e/3exlefhxakai.js";
+import { vepaqTlexlefP2sa } from "../../skek2/pudal/xa3e/3exlefp2sai.js";
+import { vepaqNeq2qXabe } from "../../skek2/pudal/xa3e/haxabe.js";
+import { vepaqF2maSoqQoxa, vepaqFe1afSoqQoxa, vepaqXcabeSoqQoxa } from "../../skek2/pudal/xa3e/haf2ma.js";
+import { vepaqHac6xS2ks7Qoxa } from "../../skek2/pudal/xa3e/hac6x.js";
+import { vepaqCetkuQoxaKefou, vepaqCakeQoxaKefou } from "../../skek2/pudal/xa3e/ha1ake.js";
+import { vepaqXa3eQoxaKefou } from "../../skek2/pudal/xa3e/fe1af/fe1af-kek.js";
+import { kf2Xa3ePukek } from "../../skek2/pudal/xa3e/fe1af/g2b2.js";
+import { kf2S2tani } from "../../skek2/qa12ke/b6tem2-kas2kanta.js";
+import { tlunakKofaMangx, KEHUWEH2 } from "../../skek2/w2ta/kofa.js";
+
+export type HunaqHat = "paq" | "m7x" | "paga" | "xa3e" | "skek2";
+
+export interface G6zVop2 {
+  key: string;
+  lac2Key: string;
+  hatHunaq: HunaqHat;
+  weh2?: string;
+}
+
+export interface Hunaq extends G6zVop2 {
+  kf2Cakamaha: () => THREE.Object3D;
+  tahalaqaz?: TahalaqazKanta[];
+  k2reiTahalaqaz?: ( cakamaha: THREE.Object3D, k2fe: number, stih2H6tuni: number, k2taKix2: number ) => void;
+  k2reiTahalaqazK2fe?: ( cakamaha: THREE.Object3D, k2fe: number ) => void;
+}
+
+export function m7xCatlaq( ksaka: string ): string {
+  return "m7x" + ksaka.charAt(0o0).toUpperCase() + ksaka.slice(0o1);
+}
+
+export const HAPAQHAXE = [ "kap2", "geqqa", "kasafeo", "ka5asexazxipo", "kawuk2", "qaman2", ];
+
+function kf2PaqCakamaha( paqCatlaq: string ): THREE.Object3D {
+  const qena = new THREE.Scene();
+  const knasukf2qdalai: THREE.Mesh[] = [];
+  const havem2 = HAVEM2K2FE[paqCatlaq] ?? 0o4;
+  const spec: VepaqSpec = {
+    x: 0o0, z: 0o0, type: paqCatlaq, name: paqCatlaq,
+    havem2, w: 0o10, d: 0o10,
+    b6k61oL6da: paqCatlaq === "ka5asexazxipo" || paqCatlaq === "kasafeo" ? 0o155/0o40
+      : paqCatlaq === "kawuk2" ? 0o30/0o10 : 0o315/0o100,
+    rot: 0o0, h0: 0o0,
+  };
+  if ( paqCatlaq !== "ka5asexazxipo" ) spec.psaz = havem2;
+  return vepaqPaq(spec, qena, knasukf2qdalai);
+}
+
+export function vefalHunaqPaq(): Hunaq[] {
+  const ca1ara: Hunaq[] = [];
+  for ( const paqCatlaq of HAPAQHAXE ) {
+    const tiparo = TIPARO[paqCatlaq];
+    if ( !tiparo ) continue;
+    ca1ara.push({
+      key: tiparo.labelKey,
+      lac2Key: tiparo.lac2Key,
+      hatHunaq: "paq",
+      weh2: tiparo.chip,
+      kf2Cakamaha: () => kf2PaqCakamaha(paqCatlaq),
+    });
+  }
+  return ca1ara;
+}
+
+export function vefalHunaqM7x(): Hunaq[] {
+  const ca1ara: Hunaq[] = [];
+  for ( const hunaq of FOKS ) {
+    const ksakaCatlaq = m7xCatlaq(hunaq.key);
+    ca1ara.push({
+      key: ksakaCatlaq,
+      lac2Key: ksakaCatlaq + "Lac2",
+      hatHunaq: "m7x",
+      kf2Cakamaha: () => kf2Ts6f6(hunaq),
+    });
+  }
+  for ( const hunaq of TLAS ) {
+    const ksakaCatlaq = m7xCatlaq(hunaq.key);
+    ca1ara.push({
+      key: ksakaCatlaq,
+      lac2Key: ksakaCatlaq + "Lac2",
+      hatHunaq: "m7x",
+      kf2Cakamaha: () => kf2Fasw2d2(hunaq),
+    });
+  }
+  return ca1ara;
+}
+
+function vepaqXabeCakamaha( xabePudal: number ): THREE.Object3D {
+  const qena = new THREE.Scene();
+  return vepaqNeq2qXabe(qena, 0o0, 0o0, () => 0o0, 0o1, xabePudal);
+}
+
+function vepaqCel2Cakamaha( kf2Cel2: ( qena: THREE.Scene, hatCel2: {
+  raq: number; kaq: number; l6da: number; p6zukani: number;
+}[] ) => THREE.Object3D ): THREE.Object3D {
+  const qena = new THREE.Scene();
+  kf2Cel2(qena, [ { raq: 0o0, kaq: 0o0, l6da: 0o0, p6zukani: 0o1 } ]);
+  const hate = new THREE.Group();
+  hate.add(...qena.children);
+  return hate;
+}
+
+interface PagaHunaq {
+  paga: Paga;
+  tlak2: ( paga: Paga, stih2Vem2: number, stih2H6tuni: number ) => void;
+}
+
+const PAGAJ: PagaHunaq["tlak2"][] = [
+  ( paga, stih2Vem2 ) => tlak2Bera(paga, stih2Vem2),
+  ( paga, stih2Vem2 ) => tlak2Mnemiopsa(paga, stih2Vem2),
+  ( paga, stih2Vem2 ) => tlak2Lpuhasai(paga, stih2Vem2),
+  ( paga, stih2Vem2, stih2H6tuni ) => tlak2Tq2wa(paga, stih2Vem2, stih2H6tuni),
+  ( paga, stih2Vem2 ) => tlak2Tolxu(paga, stih2Vem2),
+];
+
+const PAGAHUNAQ = new WeakMap<THREE.Object3D, PagaHunaq>();
+const TEMEKHUNAQ = new WeakMap<THREE.Object3D, Temek>();
+
+function kf2PagaCakamaha( pudalBahaskek2: number ): THREE.Object3D {
+  const qena = new THREE.Scene();
+  const paga = vepaqNeq2qnPaga(qena, pudalBahaskek2, 0o0, 0o0, 0o0, 0o1);
+  if ( !paga ) return new THREE.Group();
+  qena.remove(paga.hate2);
+  paga.hate2.position.set(0o0, 0o0, 0o0);
+  paga.hate2.rotation.set(0o0, 0o0, 0o0);
+  paga.xafanitapu = 0o0;
+  paga.c2w2q = 0o0;
+  paga.b6 = 0o0;
+  paga.seheni = 0o5/0o100;
+  PAGAHUNAQ.set(paga.hate2, { paga, tlak2: PAGAJ[pudalBahaskek2]! });
+  return paga.hate2;
+}
+
+function kf2TemekCakamaha(): THREE.Object3D {
+  const hate2 = vepaqTemekCaceme();
+  const flughacaht2 = hate2.children.filter( kek => kek.name === "tsog2" );
+  const hatama = flughacaht2.map( tsogii => tsogii.getObjectByName("tama")! );
+  const nar2sa = hate2.getObjectByName("nar2sa")!;
+  const temek: Temek = {
+    hate2, flughacaht2, hatama, nar2sa,
+    kanto: 0o0, ksoko: 0o0, ka5ik: 0o0, kozunuL6da: 0o0,
+    seheni: 0o1/0o10, xafanitapu: 0o0, c2w2q: 0o1,
+    tsutaXafanitapu: 0o0, tsutaSeheni: 0o4,
+    kawoni: 0o3/0o20, p6zukani: 0o1, tsutaL6dax6misai: 0o7/0o10,
+    tafkaq: 0o0, l6daVem2: 0o0, l6da: -0o2, l6daSeheni: 0o0, s2n2taStih2: 0o0,
+  };
+  TEMEKHUNAQ.set(hate2, temek);
+  return hate2;
+}
+
+function kf2PagaTahalaqaz( ksaka: string, hax2: string ): TahalaqazKanta[] {
+  return [
+    { ksaka: "tahalaqazTabe", hax2: "○" },
+    { ksaka, hax2 },
+  ];
+}
+
+const PUDALTAHALAQAZ: Record<string, TahalaqazKanta[]> = {
+  pudalLiixkupukai: kf2PagaTahalaqaz("tahalaqazKula", "≈"),
+  pudalLiixcaxlefai: kf2PagaTahalaqaz("tahalaqazKula", "≈"),
+  pudalPleŭrobrakia: kf2PagaTahalaqaz("tahalaqazKula", "≈"),
+  pudalTq2wa: kf2PagaTahalaqaz("tahalaqazKula", "≈"),
+  pudalTolxu: kf2PagaTahalaqaz("kamaKata", "⇢"),
+  pudalNeĝotemek: kf2PagaTahalaqaz("tahalaqazN2ta", "↥"),
+};
+
+function k2reiPudalTahalaqaz( cakamaha: THREE.Object3D, k2fe: number, stih2H6tuni: number, k2taKix2: number ): void {
+  const keh2 = k2fe === 0o0 ? 0o25/0o100 : 0o1;
+  const pagaHunaq = PAGAHUNAQ.get(cakamaha);
+  if ( pagaHunaq ) {
+    pagaHunaq.paga.hate2.rotation.set(0o0, 0o0, 0o0);
+    pagaHunaq.tlak2(pagaHunaq.paga, k2taKix2 * keh2, stih2H6tuni * keh2);
+    return;
+  }
+  const temek = TEMEKHUNAQ.get(cakamaha);
+  if ( temek ) {
+    tlak2Hatemek({ hatemek: [ temek ], l6da: () => 0o0 }, k2taKix2 * keh2);
+  }
+}
+
+function k2reiPudalTahalaqazK2fe( cakamaha: THREE.Object3D, k2fe: number ): void {
+  const pagaHunaq = PAGAHUNAQ.get(cakamaha);
+  if ( pagaHunaq ) {
+    pagaHunaq.paga.hate2.rotation.set(0o0, 0o0, 0o0);
+    pagaHunaq.paga.c2w2q = 0o0;
+    pagaHunaq.paga.b6 = 0o0;
+    return;
+  }
+  const temek = TEMEKHUNAQ.get(cakamaha);
+  if ( temek ) {
+    temek.hate2.position.set(0o0, 0o0, 0o0);
+    temek.hate2.rotation.set(0o0, 0o0, 0o0);
+    temek.tafkaq = 0o0;
+    temek.l6daVem2 = 0o0;
+    temek.l6daSeheni = 0o0;
+  }
+  void k2fe;
+}
+
+const PUDALCAKAMAHA: Record<string, () => THREE.Object3D> = {
+  pudalLiixkupukai: () => kf2PagaCakamaha(0o0),
+  pudalLiixcaxlefai: () => kf2PagaCakamaha(0o1),
+  pudalPleŭrobrakia: () => kf2PagaCakamaha(0o2),
+  pudalTq2wa: () => kf2PagaCakamaha(0o3),
+  pudalTolxu: () => kf2PagaCakamaha(0o4),
+  pudalNeĝotemek: () => kf2TemekCakamaha(),
+  pudalBetulo: () => vepaqCel2Cakamaha(vepaqQacel2),
+  pudalLariko: () => vepaqCel2Cakamaha(vepaqLarika),
+  pudalTlexlefhxakai: () => vepaqCel2Cakamaha(vepaqTlexlefhxakai),
+  pudalTlexlefp2sai: () => vepaqCel2Cakamaha(vepaqTlexlefP2sa),
+  pudalXabe: () => vepaqXabeCakamaha(0o0),
+  pudalAsfaXabe: () => vepaqXabeCakamaha(0o1),
+  pudalF2ma: () => {
+    const hate = new THREE.Group();
+    const hatQoxa: [ THREE.BufferGeometry, THREE.Texture, number ][] = [
+      [ vepaqFe1afSoqQoxa(), kf2TokF2maCac2sex(), -0o12/0o10 ],
+      [ vepaqF2maSoqQoxa(), kf2Kox2qSlafCac2sex(), 0o0 ],
+      [ vepaqXcabeSoqQoxa(), kf2XcabenLikenanCac2sex(), 0o12/0o10 ],
+    ];
+    for ( const [ qoxaKefou, cac2sex, raq ] of hatQoxa ) {
+      const cakamaha = new THREE.Mesh(qoxaKefou, new THREE.MeshStandardMaterial({
+        map: cac2sex, alphaTest: 0o15/0o40, side: THREE.DoubleSide,
+        transparent: true, depthWrite: false, roughness: 0o1,
+      }));
+      cakamaha.position.x = raq;
+      hate.add(cakamaha);
+    }
+    return hate;
+  },
+  pudalFe1af: () => new THREE.Mesh(vepaqXa3eQoxaKefou(), kf2Xa3ePukek()),
+  pudalC6x: () => new THREE.Mesh(vepaqHac6xS2ks7Qoxa(), new THREE.MeshStandardMaterial({
+    map: kf2MuskanCac2sex(), color: 0xffffff, roughness: 0o1,
+  })),
+  pudalCetkuo: () => new THREE.Mesh(vepaqCetkuQoxaKefou(), new THREE.MeshStandardMaterial({
+    map: kf2KavalErbanCac2sex(false), roughness: 0o7/0o10,
+  })),
+  pudalCakeo: () => new THREE.Mesh(vepaqCakeQoxaKefou(), new THREE.MeshStandardMaterial({
+    map: kf2KavalErbanCac2sex(true), roughness: 0o7/0o10,
+  })),
+};
+
+function kf2PudalCakamaha( pudalKsaka: string ): THREE.Object3D {
+  const kf2 = PUDALCAKAMAHA[pudalKsaka];
+  return kf2 ? kf2() : new THREE.Group();
+}
+
+const HAPUDALWEH2: [ string, HunaqHat, string ][] = [
+  [ "Liixkupukai", "paga", "#e8d8e080" ],
+  [ "Liixcaxlefai", "paga", "#d8e8f080" ],
+  [ "Pleŭrobrakia", "paga", "#d8f0e880" ],
+  [ "Tq2wa", "paga", "#d0e8e880" ],
+  [ "Tolxu", "paga", "#c8b09080" ],
+  [ "Neĝotemek", "paga", "#f0f4f680" ],
+  [ "Betulo", "xa3e", "#a0b88880" ],
+  [ "Lariko", "xa3e", "#c8b85880" ],
+  [ "Tlexlefhxakai", "xa3e", "#a868c880" ],
+  [ "Tlexlefp2sai", "xa3e", "#c8b8e880" ],
+  [ "Xabe", "xa3e", "#78a86880" ],
+  [ "AsfaXabe", "xa3e", "#9858b880" ],
+  [ "F2ma", "xa3e", "#b8b08880" ],
+  [ "Fe1af", "xa3e", "#88a85880" ],
+  [ "C6x", "xa3e", "#68884880" ],
+  [ "Cetkuo", "xa3e", "#78986880" ],
+  [ "Cakeo", "xa3e", "#68885880" ],
+];
+
+export const HAPUDAL: Hunaq[] = HAPUDALWEH2.map(( [ ksaka, hatHunaq, weh2 ] ) => {
+  const pudalKsaka = "pudal" + ksaka;
+  const tahalaqaz = PUDALTAHALAQAZ[pudalKsaka];
+  return {
+    key: pudalKsaka,
+    lac2Key: "pudalS2kanta" + ksaka,
+    hatHunaq,
+    weh2,
+    kf2Cakamaha: () => kf2PudalCakamaha(pudalKsaka),
+    ...( tahalaqaz ? {
+      tahalaqaz,
+      k2reiTahalaqaz: k2reiPudalTahalaqaz,
+      k2reiTahalaqazK2fe: k2reiPudalTahalaqazK2fe,
+    } : {} ),
+  };
+});
+
+export function vefalHunaqPudal(): Hunaq[] {
+  return HAPUDAL;
+}
+
+function kf2Skek2Kaj2Cakamaha( haxe: "kozunu" | "satala" ): THREE.Object3D {
+  const qena = new THREE.Scene();
+  const oraPukek = new THREE.MeshStandardMaterial({ color: 0xe8d8b0, roughness: 0o7 / 0o10 });
+  const s2tani = kf2S2tani(qena, 0o0, 0o0, 0o0, oraPukek, 0o0, haxe);
+  qena.remove(s2tani.group);
+  s2tani.group.position.set(0o0, 0o0, 0o0);
+  s2tani.group.rotation.set(0o0, 0o0, 0o0);
+  return s2tani.group;
+}
+
+function kf2Skek2KofaCakamaha(): THREE.Object3D {
+  const hate = new THREE.Group();
+  const lignaPukek = new THREE.MeshStandardMaterial({ color: KEHUWEH2, roughness: 0o7 / 0o10 });
+  const pukazPukek = new THREE.MeshStandardMaterial({ color: TIPARO.kap2.catu5ek, metalness: 0o7 / 0o10, roughness: 0o13 / 0o40 });
+  tlunakKofaMangx(hate, 0o0, 0o0, 0o0, lignaPukek, pukazPukek);
+  return hate;
+}
+
+const HASKek2WEH2: [ string, () => THREE.Object3D, string ][] = [
+  [ "Kaj2", () => kf2Skek2Kaj2Cakamaha("satala"), "#78c8a880" ],
+  [ "Kaj2Kozunu", () => kf2Skek2Kaj2Cakamaha("kozunu"), "#c8a86880" ],
+  [ "Kofa", kf2Skek2KofaCakamaha, "#d8b06880" ],
+];
+
+export const HASKek2: Hunaq[] = HASKek2WEH2.map(( [ ksaka, kf2, weh2 ] ) => ({
+  key: "skek2" + ksaka,
+  lac2Key: "skek2S2kanta" + ksaka,
+  hatHunaq: "skek2",
+  weh2,
+  kf2Cakamaha: kf2,
+}));
+
+export function vefalHunaqSkek2(): Hunaq[] {
+  return HASKek2;
+}
+
+export function kf2HunaqKix2( hunaq: Hunaq ): HTMLCanvasElement {
+  const qena = kf2KixQena();
+  const cakamaha = hunaq.kf2Cakamaha();
+  qena.add(cakamaha);
+  cakamaha.updateMatrixWorld(true);
+  let h6kuni = new THREE.Box3().setFromObject(cakamaha);
+  if ( h6kuni.isEmpty() ) {
+    h6kuni = new THREE.Box3(
+      new THREE.Vector3(-0o1/0o2, 0o0, -0o1/0o2),
+      new THREE.Vector3(0o1/0o2, 0o1, 0o1/0o2),
+    );
+  }
+  return kf2KixKadro(qena, h6kuni);
+}
+
+const hunaqVulaKix2 = document.getElementById("hunaqVulaKix2");
+const hunaqVulaKsaka = document.getElementById("hunaqVulaKsaka");
+const hunaqVulaHat = document.getElementById("hunaqVulaHat");
+const hunaqVulaLac2 = document.getElementById("hunaqVulaLac2");
+const hunaqVulaTahalaqazUjo = document.getElementById("hunaqVulaTahalaqazUjo");
+const hunaqVulaTahalaqaz = document.getElementById("hunaqVulaTahalaqaz");
+
+let hunaqKix2: CakamahaKix2 | null = null;
+let hunaqKix2Vop2: Hunaq | null = null;
+let hunaqKix2Cakamaha: THREE.Object3D | null = null;
+let hunaqTahalaqazK2fe = 0o0;
+let hunaqTahalaqazK2ta = 0o0;
+
+function k2reiHunaqTahalaqazSukf2qi(): void {
+  if ( hunaqVulaTahalaqaz ) k2reiTahalaqazSukf2qi(hunaqVulaTahalaqaz, hunaqTahalaqazK2fe);
+}
+
+function k2reiHunaqTahalaqaz( hunaq: Hunaq ): void {
+  const ca1ara = hunaq.tahalaqaz;
+  const kp6te = !ca1ara || ca1ara.length === 0o0;
+  if ( hunaqVulaTahalaqazUjo ) hunaqVulaTahalaqazUjo.hidden = kp6te;
+  if ( !hunaqVulaTahalaqaz ) return;
+  hunaqVulaTahalaqaz.innerHTML = "";
+  if ( kp6te || !ca1ara ) return;
+  hunaqVulaTahalaqaz.appendChild(kf2TahalaqazCa1ara(ca1ara, hunaqTahalaqazK2fe, ( k2fe ) => {
+    hunaqTahalaqazK2fe = k2fe;
+    hunaqTahalaqazK2ta = 0o0;
+    if ( hunaqKix2Vop2 && hunaqKix2Cakamaha ) {
+      hunaqKix2Vop2.k2reiTahalaqazK2fe?.(hunaqKix2Cakamaha, k2fe);
+    }
+    k2reiHunaqTahalaqazSukf2qi();
+  }));
+}
+
+function k2reiHunaqKsaka( hunaq: Hunaq ): void {
+  if ( hunaqVulaKsaka ) hunaqVulaKsaka.textContent = skakef(hunaq.key);
+  if ( hunaqVulaHat ) {
+    const ksakaHat = hunaq.hatHunaq === "paq" ? "cax2lPaq"
+      : hunaq.hatHunaq === "m7x" ? "m7x"
+      : hunaq.hatHunaq === "skek2" ? "hateSkek2" : "cax2lHapudal";
+    hunaqVulaHat.textContent = skakef(ksakaHat);
+  }
+  if ( hunaqVulaLac2 ) hunaqVulaLac2.textContent = skakef(hunaq.lac2Key);
+  k2reiHunaqTahalaqaz(hunaq);
+  k2reiVacepu();
+}
+
+function kobeHunaqKix2(): void {
+  if ( hunaqKix2 ) {
+    hunaqKix2.qun2();
+    hunaqKix2 = null;
+  }
+  hunaqKix2Vop2 = null;
+  hunaqKix2Cakamaha = null;
+}
+
+const hunaqVula = kf2S2k61o("hunaqVula", () => {
+  hunaqKix2?.h6w6i();
+}, () => kobeHunaqKix2());
+
+export function laqaziHunaq( hunaq: Hunaq ): void {
+  kobeHunaqKix2();
+  hunaqTahalaqazK2fe = 0o0;
+  hunaqTahalaqazK2ta = 0o0;
+  k2reiHunaqKsaka(hunaq);
+  hunaqVula.h6w6i();
+  if ( hunaqVulaKix2 ) {
+    const qena = kf2KixQena();
+
+    const hate = new THREE.Group();
+    const cakamaha = hunaq.kf2Cakamaha();
+    hate.add(cakamaha);
+    qena.add(hate);
+    hate.updateMatrixWorld(true);
+    let h6kuni = new THREE.Box3().setFromObject(hate);
+    if ( h6kuni.isEmpty() ) {
+      h6kuni = new THREE.Box3(
+        new THREE.Vector3(-0o1/0o2, -0o1/0o2, -0o1/0o2),
+        new THREE.Vector3(0o1/0o2, 0o1/0o2, 0o1/0o2),
+      );
+    }
+    const sost2Vop2 = h6kuni.getCenter(new THREE.Vector3());
+    const pal6 = h6kuni.getSize(new THREE.Vector3());
+    hate.position.sub(sost2Vop2);
+    hate.updateMatrixWorld(true);
+    const sost2 = new THREE.Vector3();
+    const ka5ik = Math.max(h6kuni.getBoundingSphere(new THREE.Sphere()).radius, 0o1/0o100);
+    const kix2Vahakani = hunaqVulaKix2.clientWidth;
+    const kix2L6da = hunaqVulaKix2.clientHeight;
+    const kix2Hat2 = kix2Vahakani > 0o0 && kix2L6da > 0o0 ? kix2Vahakani / kix2L6da : 0o1;
+    const kix2Kozu = Math.tan(Math.PI * 0o1 / 0o14);
+    const kix2Haga = 0o2/0o10;
+    const kix2C2w2q = new THREE.Vector3(0o0, Math.sin(kix2Haga), Math.cos(kix2Haga));
+    const kix2JufuC2w2q = new THREE.Vector3(0o0, Math.cos(kix2Haga), -Math.sin(kix2Haga));
+    const kix2Kof = 0o4/0o5;
+    let h6tuniKix2 = ka5ik * 0o1/0o4;
+    for ( const kanto of [ h6kuni.min.x, h6kuni.max.x ] ) {
+      for ( const l6da of [ h6kuni.min.y, h6kuni.max.y ] ) {
+        for ( const ksoko of [ h6kuni.min.z, h6kuni.max.z ] ) {
+          const h6tuni = new THREE.Vector3(kanto, l6da, ksoko).sub(sost2Vop2);
+          const h6tuniC2w2q = h6tuni.dot(kix2C2w2q);
+          h6tuniKix2 = Math.max(
+            h6tuniKix2,
+            h6tuniC2w2q + Math.abs(h6tuni.dot(kix2JufuC2w2q)) / (kix2Kozu * kix2Kof),
+            h6tuniC2w2q + Math.abs(h6tuni.x) / (kix2Kozu * kix2Kof * kix2Hat2),
+          );
+        }
+      }
+    }
+    const catahaq = new THREE.PerspectiveCamera(0o36, kix2Hat2, ka5ik/0o100,
+      Math.max(ka5ik * 0o100, h6tuniKix2 * 0o4));
+    catahaq.position.copy(sost2).addScaledVector(kix2C2w2q, h6tuniKix2);
+    catahaq.lookAt(sost2);
+    hunaqKix2Cakamaha = cakamaha;
+    hunaq.k2reiTahalaqazK2fe?.(cakamaha, hunaqTahalaqazK2fe);
+    hunaqKix2 = kf2CakamahaKix2({
+      kfe: hunaqVulaKix2, qena, catahaq, sost2, pal6,
+      k2rei: ( stih2H6tuni ) => {
+        if ( !hunaq.tahalaqaz || hunaq.tahalaqaz.length === 0o0 ) return;
+        hunaqTahalaqazK2ta += stih2H6tuni;
+        hunaq.k2reiTahalaqaz?.(cakamaha, hunaqTahalaqazK2fe, stih2H6tuni, hunaqTahalaqazK2ta);
+      },
+    });
+    hunaqKix2Vop2 = hunaq;
+  }
+  if ( hunaqKix2 ) hunaqKix2.h6w6i();
+}
+
+window.addEventListener("gaweVasaka", () => {
+  if ( hunaqKix2Vop2 ) k2reiHunaqKsaka(hunaqKix2Vop2);
+});

@@ -12,10 +12,6 @@ export const AIH: Record<string, string> = {
   "catsiinaHasoqte": "ſ͕ɭᴜ j͑ʃɜȝ ɭʃɔ",
   "catsiinaHelpo": "ſȷɔ ſɭ,ꞇ",
 
-  // ⟪ j͑ʃɜȝ ɭʃɔ 📃 ⟫
-  "hate2Teksilo": "ſɟᴜ j͑ʃ'ᴜ ı],ͷ̗ɔʞ",
-  "ksakat2xaTeksilo": "j͑ʃᴜ ֭ſɭᴜƽ ʌ ſɭ,ɹ ſ̀ȷɔ ⟅ ſɟɹ }ʃᴜ ʌ ɭʃᴜ ŋᷠᴜ v j͑ʃɜȝ ɭʃɔ j͑ʃᴜꞇ ⟅ ſ͔ɭɔ j͐ʃɔɔ˞ ʌ ᶅſɔ ֭ſɭɹ ｡ ɭʃɜƽ v ֭ſɭᴜ ı],ɔ j͑ʃᴜꞇ ⟅",
-
   // ⟪ }ʃᴜ j͐ʃᴜ 📃 ⟫
   "hate2Sxargxo": "}ʃᴜ j͐ʃᴜ",
   "b6tem2Subskribo": "ſɭᶗ‹ɔ ʌ j͑ʃ'ɔ ſןᴜȝ ⟅",
@@ -26,11 +22,11 @@ export const AIH: Record<string, string> = {
   "cac2w2qNordo": "j͐ʃᴜȝ",
   "kamaH2se": "֭ſɭɹ j͑ʃɔ",
   "catlaqB6teq": "ʃэ ɭʃɔȝ",
-  "kamaHata": "ſɭᴜ ɭʃᴜ",
+  "kamaKata": "ſɭᴜ ɭʃᴜ",
   "catlaqHata": "WASD",
   "kamaSahax": "j͑ʃᴜ ֭ſɭᴜᶗ‹",
   "catlaqSahax": "Shift",
-  "kamaPu": "ſןw ֭ſɭᴜ",
+  "kamaPuha": "ſןw ֭ſɭᴜ",
   "catlaqKp6Qun2sai": "ſɭɘэ v ſ͕ɭw }ʃɹ j͑ʃᴜꞇ",
   "kamaKu3a": "ſɭw ſ̀ȷᴜ ʌ ſןᴜȝ",
   "catlaqKu3a": "E",
@@ -135,12 +131,21 @@ export const AIH: Record<string, string> = {
 
   // ⟪ ſɟᴜ ſ͕ɭɹȝ 📃 ⟫
   "hate2Inqoxa": "ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ",
-  "ksakat2xaInqoxa": "ſןᴜȝ ｡ ŋᷠɜⅎᶗ‹ ｡ ɭ(ᴜͷ̗ ⟅",
   "ariaInqoxaCatsiina": "ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ",
   "ariaPukxeiCatsiina": "}ʃɔƣ̋ ꞁȷ̀ᴜ ſ̀ȷɔ",
   "cax2lPaq": "ſןᴜȝ",
   "m7x": "ŋᷠɜⅎᶗ‹",
   "cax2lHapudal": "ɭ(ᴜͷ̗",
+  "cax2lHaskek2": "j͑ʃƽɔ ſɭɹ",
+
+  // ⟪ j͑ʃƽɔ ſɭɹ 📃 ⟫
+  "hateSkek2": "j͑ʃƽɔ ſɭɹ",
+  "skek2Kaj2": "j͑ʃɹ ſɭᴜ ɭl̀ɹ",
+  "skek2S2kantaKaj2": "j͐ʃᴜ̩ᴜ ʌ j͑ʃɹ ſɭᴜ ɭl̀ɹ ʌ ꞁȷ̀ɹ j͑ʃɹ ſᶘɹ ʌ j͑ʃп́ɔ ſɟɔ ɭl̀ɔ ⟅",
+  "skek2Kaj2Kozunu": "j͐ʃᴜ ŋᷠɹⰱ ꞁȷ̀ᴜꞇ ʌ ſɭᴜ ɭl̀ɹ",
+  "skek2S2kantaKaj2Kozunu": "j͐ʃᴜ ŋᷠɹⰱ ꞁȷ̀ᴜꞇ ʌ j͑ʃɹ ſɭᴜ ɭl̀ɹ ʌ ꞁȷ̀ɹ ſɭʞɔƴ ⟅",
+  "skek2Kofa": "ſɭɜ ſȷᴜ",
+  "skek2S2kantaKofa": "ſɭɜ ſȷᴜ ʌ ꞁȷ̀ɹ ſɟᴜ ſɟᴜ ſןɹ ⟅",
 
   // ⟪ ſןᴜ ſ͔ɭᴜ 📃 ⟫
   "hatePaga": "ſןᴜ ſ͔ɭᴜ",
@@ -155,7 +160,7 @@ export const AIH: Record<string, string> = {
   "pudalTolxu": "ɭʃɜͷ̗ ı],w",
   "pudalS2kantaTolxu": "j͑ʃɹ ɭʃɜͷ̗ ı],w",
   "pudalNeĝotemek": "ɭʃɔ ŋᷠɔƽ",
-  "pudalS2kantaNeĝotemek": "}ʃɹ ɭʃᴜ j͑ʃɔ ʌ ſɭэ j͑ʃꞇ j͐ʃ ʌ ı],ᴜ }ʃᴜ j͑ʃᴜꞇ ʌ j͑ʃп́ɔ ᶅſɔ ֭ſɭɹ ʌ ſɭэ ſɭɔ ⟅",
+  "pudalS2kantaNeĝotemek": "}ʃɹ ɭʃᴜ ʌ ſɭэ j͑ʃꞇ j͐ʃ ʌ ı],ᴜ }ʃᴜ j͑ʃᴜꞇ ʌ ſɭэ ſɭɔ ⟅",
 
   // ⟪ ı],ᴜ ſ̀ȷɔ 📃 ⟫
   "hateXa3e": "ı],ᴜ ſ̀ȷɔ",
@@ -210,6 +215,11 @@ export const AIH: Record<string, string> = {
 
   // ⟪ j͑ʃɜȝ ɭʃɔ 📃 ⟫
   "cax2lS2qena": "j͑ʃɜȝ",
+  "cax2lTahalaqaz": "ɭʃᴜ̩ᴜ j͐ʃȝᴜ",
+  "tahalaqazTabe": "ɭʃᴜ ʃɔ",
+  "tahalaqazKula": "ſɭw j͐ʃᴜ",
+  "tahalaqazKulaTabe": "ſɭw j͐ʃᴜ ʌ ɭʃᴜ ʃɔ",
+  "tahalaqazN2ta": "}ʃɹ ɭʃᴜ",
   "sozaQaroxema": "ſןэ j͑ʃᴜ̭ᴜ ɭʃɔ ʌ j͑ʃп́ɔ ֭ſɭᴜ ı],ɔ",
   "sozaHunaqKp6te": "ſɭɘэ ɭʃɔ",
   "sozaHunaqTaj2": "ɭʃᴜ ɭl̀ɹ",

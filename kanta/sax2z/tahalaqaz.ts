@@ -7,7 +7,7 @@ import { tahalaqazHxeuxfa } from "../../skek2/hapaq/hx0xfa/tahalaqaz.js";
 import { tlak2C2h2 } from "../../skek2/hapaq/hac2h2.js";
 import { tahalaqazKrasesxagxa } from "../../skek2/hapaq/krasesxagxa-kosmosxipo.js";
 import { tlak2Hapaga, tlak2Hatemek } from "../../skek2/pudal/hapaga.js";
-import { kataMah2ksaba, kataTahalaqaz } from "../../skek2/pudal/hamaz.js";
+import { kataKaj2, kataMah2ksaba, kataTahalaqaz } from "../../skek2/pudal/hamaz.js";
 import { tlak2Fe1af } from "../../skek2/pudal/xa3e/fe1af/g2b2.js";
 import type { S2qena } from "../../skek2/pudal/hamaz.js";
 import type { Bal2Qoxa } from "../../skek2/p6kpu/mapqoxa.js";
@@ -59,7 +59,6 @@ export interface TahalaqazHasukf2qani {
   masax2z: Masax2z;
   ca3aq: Record<string, boolean>;
   tsekeSahax: () => boolean;
-  tsekePuha: () => boolean;
   s2qena: S2qena;
   bal2: Bal2;
   caxlefkakai: Caxlefkakai;
@@ -84,7 +83,7 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
   const {
     p2t6zo, b6tem2Kfe, x2paKfe,
     k2fcakuk, catahaq, qena, hakama, p6zukPlosteq,
-    masax2z, ca3aq, tsekeSahax, tsekePuha,
+    masax2z, ca3aq, tsekeSahax,
     s2qena, bal2, caxlefkakai, vop2kekai,
     nala, kanuanto, tlak2Q21o, tlak2Hunanu, k2reiK2fcakuk,
     bal2Qoxa, bal2Pal6, hapat6,
@@ -112,7 +111,7 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
 
   const pieda = kf2PiedanS2k61o();
   const promenanto = kf2Katama({
-    masax2z, pieda, nala, hapat6, ca3aq, tsekeSahax, tsekePuha,
+    masax2z, pieda, nala, hapat6, ca3aq, tsekeSahax,
     x2paKfe, catsaraX2pa, bal2Qoxa, bal2Pal6,
   });
   const internanto = kf2Ku3ama({
@@ -303,9 +302,11 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
         s2qena.hate.position.set(masax2z.raqa.x, masax2z.raqa.y, masax2z.raqa.z);
       }
       s2qena.hate.rotation.y = Math.atan2(-Math.sin(masax2z.c2w2q), -Math.cos(masax2z.c2w2q));
-      const vaxafaS2qena = s2tani ? 0o0 : masax2z.seheni;
+      const vaxafaS2qena = s2tani ? 0o0 : pieda.kataVem2;
       kataTahalaqaz(s2qena, pieda.oscilo * 0o2, vaxafaS2qena, deltaTif, pieda.sahaxVem2,
-        pieda.kulaVem2, stih2, pieda.qun2Vem2);
+        pieda.kulaVem2, stih2, pieda.qun2Vem2, pieda.kulaTabeVem2,
+        pieda.qun2S2m2Vem2, pieda.qun2KozuVem2);
+      if ( s2tani ) kataKaj2(s2qena, s2tani.kozunuHal6da, stih2, s2tani.seheni, s2tani.s2loVem2);
     }
     if ( masax2z.supknu === "c2h2" ) tlak2C2h2(c2h2Kanta, stih2);
 

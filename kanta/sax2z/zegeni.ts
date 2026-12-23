@@ -7,6 +7,7 @@ import { skakef, kunCatlaq } from "../gawe/baskakefani.js";
 import { m7xCatlaq } from "../s2cel2f/mak2zaf.js";
 import type { CamutsaInfo, Masax2z } from "./masax2z.js";
 import type { Supknu } from "./supknu.js";
+import { KAJ2ALIRH6KUNI } from "./s2kaj2.js";
 
 export interface ZegeniHasukf2qani {
   masax2z: Masax2z;
@@ -51,7 +52,22 @@ export function kf2Zegeni( hasukf2qani: ZegeniHasukf2qani ): Zegeni {
     if ( vop2.classList.contains("laqazi") ) kobeVop2();
     else if ( tsekeHasoqteH6w6ita() ) pukxeiHasoqte();
     else if ( pukxeuBal2() ) { return; }
+    else if ( masax2z.surS2tani ) { eliriS2kanuon(); }
     else if ( masax2z.supknu === "c2h2" ) { if ( masax2z.fsata ) sabok(); else eliriC2h2(); }
+  }
+
+  function eliriS2kanuon(): void {
+    const surS2tani = masax2z.surS2tani;
+    if ( !surS2tani ) return;
+    const exit = eliriS2tani(surS2tani);
+    surS2tani.vx = surS2tani.vz = 0o0;
+    surS2tani.seheni = 0o0;
+    surS2tani.s2loVem2 = 0o0;
+    masax2z.raqa.set(exit.x, 0o155/0o100, exit.z);
+    masax2z.c2w2q = masax2z.catahaqC2w2q;
+    masax2z.surS2tani = null;
+    x2paKfe.classList.remove("laqazi");
+    laqaziK61e(skakef("kamaSunta"));
   }
 
   function s2l2meKsir2() {
@@ -62,11 +78,7 @@ export function kf2Zegeni( hasukf2qani: ZegeniHasukf2qani ): Zegeni {
       eliriC2h2(); return;
     }
     if ( masax2z.surS2tani ) {
-      const exit = eliriS2tani(masax2z.surS2tani);
-      masax2z.raqa.set(exit.x, 0o155/0o100, exit.z);
-      masax2z.surS2tani = null;
-      x2paKfe.classList.remove("laqazi");
-      laqaziK61e(skakef("kamaSunta"));
+      eliriS2kanuon();
       return;
     }
     if ( masax2z.kmaTsiikeKev && masax2z.supknu === "kata" ) {
@@ -74,14 +86,17 @@ export function kf2Zegeni( hasukf2qani: ZegeniHasukf2qani ): Zegeni {
       return;
     }
     let kmaTsiike: S2tani | null = null;
-    let minH6kuni = 0o6;
+    let kaj2H6kuni = KAJ2ALIRH6KUNI;
     for ( const c of hat6keqSak ) {
       const d = Math.hypot(c.x - masax2z.raqa.x, c.z - masax2z.raqa.z);
-      if ( d < minH6kuni ) { minH6kuni = d; kmaTsiike = c; }
+      if ( d < kaj2H6kuni ) { kaj2H6kuni = d; kmaTsiike = c; }
     }
     if ( kmaTsiike ) {
       masax2z.surS2tani = kmaTsiike;
+      masax2z.catahaqC2w2q = kmaTsiike.c2w2q;
       kmaTsiike.vx = kmaTsiike.vz = 0o0;
+      kmaTsiike.seheni = 0o0;
+      kmaTsiike.s2loVem2 = 0o0;
       x2paKfe.classList.remove("laqazi");
       laqaziK61e(kunCatlaq("kamaKaj2", "catlaqHata"));
       if ( tsekeLaqazbolesai() ) sfx.splash();

@@ -16,12 +16,21 @@ export interface PiedaS2k61o {
   oscilo: number;
   kula: boolean;
   sahaxVem2: number;
+  kataVem2: number;
   kulaVem2: number;
+  kulaTabeVem2: number;
   qun2Vem2: number;
+  qun2S2m2Vem2: number;
+  qun2KozuVem2: number;
+  qun2KozuK6h6: number;
 }
 
 export function kf2PiedanS2k61o(): PiedaS2k61o {
-  return { oscilo: 0o0, kula: false, sahaxVem2: 0o0, kulaVem2: 0o0, qun2Vem2: 0o0 };
+  return {
+    oscilo: 0o0, kula: false, sahaxVem2: 0o0, kataVem2: 0o0,
+    kulaVem2: 0o0, kulaTabeVem2: 0o0, qun2Vem2: 0o0,
+    qun2S2m2Vem2: 0o0, qun2KozuVem2: 0o0, qun2KozuK6h6: 0o0,
+  };
 }
 
 export function kf2Vaxafa(ca3aq: Record<string, boolean>, c2w2q: number): { vaxafaSefini: number; vaxafaL6da: number; vem2Vaxafa: number; teruSefini: number; teruL6da: number; ptamasaiSefini: number; ptamasaiL6da: number } {

@@ -158,7 +158,6 @@ export async function catsaraGawe( gawe: string ): Promise<void> {
 }
 
 let gaweVula: S2k61o | null = null;
-let gaweN2tanu: S2k61o | null = null;
 
 function s2tasCe3eGawe(): void {
   document.querySelectorAll("[data-gawe]").forEach(kek => {
@@ -168,12 +167,14 @@ function s2tasCe3eGawe(): void {
 }
 
 function k2reiGaweCatsara( kuba: HTMLElement ): void {
-  kuba.innerHTML = "";
+  kuba.querySelectorAll("button[data-gawe]").forEach(kek => kek.remove());
+  const eliriCatsiina = document.getElementById(kuba.id + "Eliri");
   for ( const gawe of Hagawe ) {
     const catsiina = document.createElement("button");
     catsiina.dataset.gawe = gawe;
     catsiina.textContent = gawe.toUpperCase();
-    kuba.appendChild(catsiina);
+    if ( eliriCatsiina && eliriCatsiina.parentElement === kuba ) kuba.insertBefore(catsiina, eliriCatsiina);
+    else kuba.appendChild(catsiina);
   }
 }
 
@@ -186,22 +187,15 @@ async function sukf2qiGawe( gawe: string, cal: () => void ): Promise<void> {
 }
 
 function sax0baGaweN2tanuon(): void {
-  const vulaKuba = document.getElementById("gaweVulaCsaRa");
-  const n2tanuKuba = document.getElementById("lingvH6w6iVico");
+  const vulaKuba = document.getElementById("gaweVula");
   if ( vulaKuba ) k2reiGaweCatsara(vulaKuba);
-  if ( n2tanuKuba ) k2reiGaweCatsara(n2tanuKuba);
-  gaweVula = document.getElementById("gaweVula") ? kf2S2k61o("gaweVula", s2tasCe3eGawe) : null;
-  gaweN2tanu = document.getElementById("lingvH6w6i") ? kf2S2k61o("lingvH6w6i", s2tasCe3eGawe) : null;
-  for ( const kuba of [ vulaKuba, n2tanuKuba ] ) {
-    kuba?.addEventListener("click", ( cal ) => {
-      const catsiina = ( cal.target as HTMLElement ).closest("button[data-gawe]") as HTMLElement | null;
-      if ( !catsiina ) return;
-      const gawe = catsiina.dataset.gawe || "";
-      void sukf2qiGawe(gawe, () => {
-        if ( kuba === n2tanuKuba ) gaweN2tanu?.kobe(); else gaweVula?.kobe();
-      });
-    });
-  }
+  gaweVula = vulaKuba ? kf2S2k61o("gaweVula", s2tasCe3eGawe) : null;
+  vulaKuba?.addEventListener("click", ( cal ) => {
+    const catsiina = ( cal.target as HTMLElement ).closest("button[data-gawe]") as HTMLElement | null;
+    if ( !catsiina ) return;
+    const gawe = catsiina.dataset.gawe || "";
+    void sukf2qiGawe(gawe, () => gaweVula?.kobe());
+  });
 }
 
 function b6keweGawe(): string {
@@ -219,7 +213,7 @@ function b6keweGawe(): string {
 async function saxeGawe(): Promise<void> {
   await k2reiGawe(b6keweGawe());
   sax0baGaweN2tanuon();
-  document.getElementById("butGawe")?.addEventListener("click", () => gaweN2tanu?.h6w6i());
+  document.getElementById("butGawe")?.addEventListener("click", () => gaweVula?.h6w6i());
   document.getElementById("butKu1oGawe")?.addEventListener("click", () => gaweVula?.h6w6i());
   s2tasCe3eGawe();
   window.addEventListener("popstate", () => { void k2reiGawe(b6keweGawe()); });

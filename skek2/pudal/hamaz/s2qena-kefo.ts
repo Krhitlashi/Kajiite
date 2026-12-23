@@ -5,6 +5,7 @@ import { vakox2qKefoHakek } from "../../p6kpu/hakox2q.js";
 import { kf2Pat6Hakek } from "./pat6-soqte.js";
 import { kf2L6kCeq, kf2Cac2sexQan2k } from "./haqoxa.js";
 import { kf2SoqCeq, kf2SoqNasce, kf2SoqKnece, kf2SoqTama, kf2SoqPat6, kf2Nascete } from "./soq.js";
+import type { SoqTikCa3aq } from "./soq.js";
 import { T2BANUL6DA, T2BANUSEFIH6TUNI, T2BANUL6DAH6TUNI, T2BANUJUFUH6TUNI, T2BANUSEFINI } from "./t2banu.js";
 import { LAZL6DA, TAFANITAMCESAIL6DA } from "./havecax2l.js";
 import { kf2SoqteLazaHakek, kf2H6w6MusoteCeq, kf2C2h2Ceq } from "./has2cel2.js";
@@ -25,7 +26,7 @@ let s2qenaHavecax2lani: {
   kneceTeru: THREE.BufferGeometry;
   kneceMaltik: THREE.BufferGeometry;
   tama: THREE.BufferGeometry;
-  hacavaxaha: THREE.BufferGeometry;
+  tikCa1ara: SoqTikCa3aq[];
   c2h2: THREE.BufferGeometry;
   musote: THREE.BufferGeometry;
   nasceteTeru: THREE.BufferGeometry;
@@ -102,7 +103,7 @@ export function s2qenaKefoHakek(): NonNullable<typeof s2qenaHavecax2lani> {
     kneceTeru: knece.teru,
     kneceMaltik: knece.ksoto,
     tama: hatama.tama,
-    hacavaxaha: hatama.hacavaxaha,
+    tikCa1ara: hatama.tikCa1ara,
     c2h2: kf2C2h2Ceq(),
 
     musote: kf2H6w6MusoteCeq(),

@@ -73,6 +73,7 @@ const vop2 = document.getElementById("vop2")!;
 const paqſsara = document.getElementById("paqſsara")!;
 const m7xſsara = document.getElementById("m7xſsara")!;
 const pudalſsara = document.getElementById("pudalſsara")!;
+const skek2ſsara = document.getElementById("skek2ſsara")!;
 
 const { laqaziK61e, catsaraX2pa, kf2Kufu, pulsiCafas } = kf2Vop2Kanta({ k61e, x2paKfe, k6liq, kagani, psazDci, teruKo12x });
 const { b6tem2K2fe } = kf2B6tem2({ p2t6zoHav6w6i, b6tem2Kfe });
@@ -141,7 +142,7 @@ const { ku3aPaq, eliriC2h2, tlak2Supknu } = kf2Supknu({
 });
 
 const { kobeVop2, laqaziThala, kobesaiThala } = kf2VulaZegeni({
-  vop212nanu, vop2, paqſsara, m7xſsara, pudalſsara,
+  vop212nanu, vop2, paqſsara, m7xſsara, pudalſsara, skek2ſsara,
   thalaKfe, thalaKsaka, thalaEtikedo, thalaHavop2kekai, thalaLac2, thalaKu3a,
   vepaqPudal,
   vefalSupknu: () => masax2z.supknu,
@@ -180,7 +181,7 @@ const { puha, sunta, s2l2meKsir2 } = kf2Zegeni({
   ku3aPaq, eliriC2h2,
 });
 
-const { ca3aq, tsekeSahax, tsekePuha } = kf2Hap2d2({
+const { ca3aq, tsekeSahax } = kf2Hap2d2({
   p2t6zo, x2paKfe,
   caqaxemaIix: tsinaCaqaxemaZono, caqaxemaKozunu: tsinaCaqaxemaKozunu, caqaxemaKfe: tsinaCaqaxemaKfe,
   vet6limaKama: tsinaVet6limaKama, vet6limaPuha: tsinaVet6limaPuha,
@@ -190,7 +191,7 @@ const { ca3aq, tsekeSahax, tsekePuha } = kf2Hap2d2({
     surS2tani: () => masax2z.surS2tani !== null,
     seheni: () => masax2z.seheni,
     tlunakRigardon: ( dC2w2q, dKlinigxo ) => {
-      if ( masax2z.supknu === "kata" && !masax2z.surS2tani ) masax2z.catahaqC2w2q += dC2w2q;
+      if ( masax2z.supknu === "kata" ) masax2z.catahaqC2w2q += dC2w2q;
       else masax2z.c2w2q += dC2w2q;
       masax2z.s2sabo = Math.max(-0o135/0o100, Math.min(0o135/0o100, masax2z.s2sabo + dKlinigxo));
     },
@@ -231,9 +232,9 @@ document.getElementById("butVesti")!.addEventListener("click", () => soqte.h6w6i
 
 const HELPAJHAVESEFESTAF: [ string, string ][] = [
   [ "kamaH2se", "catlaqB6teq" ],
-  [ "kamaHata", "catlaqHata" ],
+  [ "kamaKata", "catlaqHata" ],
   [ "kamaSahax", "catlaqSahax" ],
-  [ "kamaPu", "catlaqKp6Qun2sai" ],
+  [ "kamaPuha", "catlaqKp6Qun2sai" ],
   [ "kamaKu3a", "catlaqKu3a" ],
   [ "kamaBal2", "catlaqBal2" ],
   [ "kamaSunta", "catlaqSunta" ],
@@ -279,7 +280,7 @@ void bal2.sax0ba();
 const { tahalaqaz } = kf2Tahalaqaz({
   p2t6zo, b6tem2Kfe, x2paKfe,
   k2fcakuk, catahaq, qena, hakama, p6zukPlosteq: plosteqKanaqanidoma,
-  masax2z, ca3aq, tsekeSahax, tsekePuha,
+  masax2z, ca3aq, tsekeSahax,
   s2qena, bal2, caxlefkakai, vop2kekai,
   nala: kaxte,
   tlak2Q21o, tlak2Hunanu, k2reiK2fcakuk, bal2Qoxa, bal2Pal6,
