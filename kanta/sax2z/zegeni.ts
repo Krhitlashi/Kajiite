@@ -25,6 +25,7 @@ export interface ZegeniHasukf2qani {
   pukxeuBal2(): boolean;
   ku3aPaq: Supknu["ku3aPaq"];
   eliriC2h2: () => void;
+  tsiinanusabosaiNaviganPopUp: () => void;
 }
 
 export interface Zegeni {
@@ -38,7 +39,7 @@ export function kf2Zegeni( hasukf2qani: ZegeniHasukf2qani ): Zegeni {
     masax2z, hat6keqSak,
     x2paKfe, vop2, tsekeHasoqteH6w6ita, psazDci, teruKo12x,
     laqaziK61e, kobeVop2, pukxeiHasoqte, eliriS2tani, pukxeuBal2,
-    ku3aPaq, eliriC2h2,
+    ku3aPaq, eliriC2h2, tsiinanusabosaiNaviganPopUp,
   } = hasukf2qani;
 
   function puha(): void {
@@ -54,6 +55,7 @@ export function kf2Zegeni( hasukf2qani: ZegeniHasukf2qani ): Zegeni {
     else if ( pukxeuBal2() ) { return; }
     else if ( masax2z.surS2tani ) { eliriS2kanuon(); }
     else if ( masax2z.supknu === "c2h2" ) { if ( masax2z.fsata ) sabok(); else eliriC2h2(); }
+    else tsiinanusabosaiNaviganPopUp();
   }
 
   function eliriS2kanuon(): void {

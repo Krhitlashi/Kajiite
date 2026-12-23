@@ -24,7 +24,8 @@ const ca12naAranis = document.getElementById("butAranis")!;
 const ca12naNala = document.getElementById("butNala")!;
 const ksakaEnigo = document.getElementById("cafasEnigo") as HTMLInputElement;
 const ca12naKf2Nala = document.getElementById("butKf2Nala")!;
-const mondCa1ara = document.getElementById("mondCatsara")!;
+const vulaNala = document.getElementById("nalaVula")!;
+const ca12naEliri = document.getElementById("nalaVulaEliri")!;
 const ca12naHaku1o = document.getElementById("butHaku1o")!;
 const ca12naGawe = document.getElementById("butKu1oGawe");
 
@@ -55,15 +56,16 @@ function kf2Jaqaz( nala: Nala ): HTMLElement {
 
 function k2fCa1ara(): void {
   const ca1araHanala = vefalHanala();
-  mondCa1ara.textContent = "";
+  vulaNala.querySelectorAll(":scope > ciihii:not(#nalaCafasHate), :scope > .ksakatiixa")
+    .forEach(jaqazVem2 => jaqazVem2.remove());
   if ( ca1araHanala.length === 0o0 ) {
     const jaqazQun2 = document.createElement("p");
     jaqazQun2.className = "ksakatiixa";
     jaqazQun2.textContent = skakef("nalaQun2");
-    mondCa1ara.appendChild(jaqazQun2);
+    vulaNala.insertBefore(jaqazQun2, ca12naEliri);
     return;
   }
-  for ( const nala of ca1araHanala ) mondCa1ara.appendChild(kf2Jaqaz(nala));
+  for ( const nala of ca1araHanala ) vulaNala.insertBefore(kf2Jaqaz(nala), ca12naEliri);
 }
 
 function bokNala( nala: Nala ): void {
@@ -97,7 +99,7 @@ ksakaEnigo.addEventListener("keydown", ( e ) => {
 });
 
 // ⟪ ſɟᴜ ſᶘᴜ ɽ͑ʃ'ᴜ 📃 ⟫
-mondCa1ara.addEventListener("click", ( e ) => {
+vulaNala.addEventListener("click", ( e ) => {
   const ca12naTseke = ( e.target as HTMLElement ).closest("button");
   if ( !ca12naTseke ) return;
   const ca12na = ca12naTseke as HTMLButtonElement;

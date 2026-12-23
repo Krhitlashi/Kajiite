@@ -145,22 +145,28 @@ maxema.vestaVico { display: grid; grid-template-columns: repeat(auto-fill, minma
 .vestaThala.nece3e { cursor: default; }
 .vestaThala.nece3e:hover { transform: none; }
 .vestaThala.sukf2qita { border-color: var(--ក្ព៏); }
+.vestaThala > .vn:empty, .vestaThala > ciihii:empty { display: none; }
 .vestaThala[data-weh2="#68884880"] { background: #68884880; }
 .vestaThala[data-weh2="#68885880"] { background: #68885880; }
 .vestaThala[data-weh2="#78986880"] { background: #78986880; }
 .vestaThala[data-weh2="#78a86880"] { background: #78a86880; }
 .vestaThala[data-weh2="#78a88880"] { background: #78a88880; }
+.vestaThala[data-weh2="#78c8a880"] { background: #78c8a880; }
 .vestaThala[data-weh2="#88a85880"] { background: #88a85880; }
 .vestaThala[data-weh2="#88b8a080"] { background: #88b8a080; }
 .vestaThala[data-weh2="#9858b880"] { background: #9858b880; }
 .vestaThala[data-weh2="#a0b88880"] { background: #a0b88880; }
 .vestaThala[data-weh2="#a868c880"] { background: #a868c880; }
+.vestaThala[data-weh2="#a8b88880"] { background: #a8b88880; }
+.vestaThala[data-weh2="#b0a89880"] { background: #b0a89880; }
 .vestaThala[data-weh2="#b8b08880"] { background: #b8b08880; }
+.vestaThala[data-weh2="#b8c89880"] { background: #b8c89880; }
 .vestaThala[data-weh2="#c8a86880"] { background: #c8a86880; }
 .vestaThala[data-weh2="#c8b09080"] { background: #c8b09080; }
 .vestaThala[data-weh2="#c8b85880"] { background: #c8b85880; }
 .vestaThala[data-weh2="#c8b8e880"] { background: #c8b8e880; }
 .vestaThala[data-weh2="#c8c8c880"] { background: #c8c8c880; }
+.vestaThala[data-weh2="#d0c8a080"] { background: #d0c8a080; }
 .vestaThala[data-weh2="#d0e8e880"] { background: #d0e8e880; }
 .vestaThala[data-weh2="#d8e8f080"] { background: #d8e8f080; }
 .vestaThala[data-weh2="#d8f0e880"] { background: #d8f0e880; }
@@ -181,6 +187,9 @@ maxema.vestaVico { display: grid; grid-template-columns: repeat(auto-fill, minma
 [data-hasoqteKix2] > div > canvas:active, #hunaqVulaKix2 > canvas:active { cursor: grabbing; }
 html[lang="ja"] [data-hasoqteKix2], html[lang="ja"] #hunaqVulaKix2 { align-self: center; inline-size: min(300px, 44vh); block-size: min(220px, 28vh); }
 html[lang="ja"] #hasoqte [data-hasoqteKix2] { inline-size: min(220px, 30vh); block-size: min(160px, 20vh); }
+html[lang="aih"] [data-hasoqteKix2], html[lang="aih"] #hunaqVulaKix2 { align-self: center; inline-size: min(440px, 60vh); block-size: min(320px, 60vw); }
+html[lang="aih"] #hasoqte [data-hasoqteKix2] { inline-size: min(320px, 44vh); block-size: min(220px, 44vw); }
 .vestaVico > .vestaThala > span { display: grid; place-items: center; inline-size: 100%; block-size: 64px; font-size: 40px; line-height: 1; color: var(--ក្ព៏); }
 .vestaThala > canvas { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 17 / 24; border-radius: var(--អិត្ភេមិ); background-color: var(--តានេកខេលេ); }
 .vestaThala:has(> canvas) > ciihii { background: none; border: none; padding: 0; border-radius: 0; box-shadow: none; }
+.vestaThala .lac2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }

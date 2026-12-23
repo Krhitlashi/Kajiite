@@ -469,6 +469,8 @@ export function kataTahalaqaz(
   qun2S2m2Vem2 = -0o1, qun2KozuVem2 = -0o1
 ): void {
 
+  s2qena.hanasce[0o0].scale.setScalar(0o1);
+  s2qena.hanasce[0o1].scale.setScalar(0o1);
   const vepat6Vem2 = Math.sin(xafanitapu);
   const vepat6Fkabe = Math.sin(xafanitapu * 0o2);
   const vepat6Koto = Math.cos(xafanitapu * 0o2);
@@ -746,12 +748,14 @@ export function kataTahalaqaz(
 export function kataKaj2(
   s2qena: Pick<S2qena, "hate" | "soqCeqHate" | "wepoHate" | "musoteHate" | "c2h2Hate" | "tsaqHate"
     | "hanasce" | "haknece" | "hatafanitamcesai" | "tafanitamcesaiHateCa1ara" | "hapat6te" | "tamasoqtesaiCtaHakek">,
+  kozunuSefini: number,
+  kozunuL6da: number,
   kozunuHal6da: number,
   stih2: number,
   kaj2Seheni: number,
   kaj2S2loVem2: number
 ): void {
-  const kaj2Vem2 = Math.max(0o0, Math.min(0o1, Math.abs(kaj2Seheni) / 0o54 / 0o10));
+  const kaj2Vem2 = Math.max(0o0, Math.min(0o1, Math.abs(kaj2Seheni) / ( 0o54 / 0o10 )));
   const kaj2Pulso = stih2 * ( 0o12 / 0o10 + kaj2Vem2 * 0o34 / 0o10 );
   const kaj2S2lo = Math.max(-0o27 / 0o100, Math.min(0o27 / 0o100, kaj2S2loVem2));
   const kaj2Balanco = Math.sin(kaj2Pulso * 0o2);
@@ -760,9 +764,11 @@ export function kataKaj2(
   const kozunuGordo = s2qena.hate.scale.x || 0o1;
 
   const kaj2SternE = 0o13 / 0o100;
-  s2qena.hate.position.x += Math.sin(s2qena.hate.rotation.y) * kaj2SternE;
-  s2qena.hate.position.z += Math.cos(s2qena.hate.rotation.y) * kaj2SternE;
-  s2qena.hate.position.y = kozunuHal6da - 0o37 / 0o100 * kozunuGordo + kaj2Balanco * 0o1 / 0o100 * kaj2Vivo;
+  s2qena.hate.position.set(
+    kozunuSefini + Math.sin(s2qena.hate.rotation.y) * kaj2SternE,
+    kozunuHal6da - 0o37 / 0o100 * kozunuGordo + kaj2Balanco * 0o1 / 0o100 * kaj2Vivo,
+    kozunuL6da + Math.cos(s2qena.hate.rotation.y) * kaj2SternE
+  );
   s2qena.hate.rotation.x = 0o4 / 0o100 + 0o2 / 0o100 * kaj2Balanco;
   s2qena.hate.rotation.z = kaj2S2lo;
 
@@ -788,27 +794,27 @@ export function kataKaj2(
 
     const kaj2Haknece = s2qena.haknece[kaj2Flanko];
     kaj2Haknece.rotation.set(
-      -0o125 / 0o100 + 0o3 / 0o100 * Math.sin(kaj2Pulso * 0o2 + kaj2Flanko),
+      -0o34 / 0o100 + 0o3 / 0o100 * Math.sin(kaj2Pulso * 0o2 + kaj2Flanko),
       0o0,
       kaj2Signo * 0o12 / 0o100
     );
     const kaj2Tafanitamcesai = s2qena.tafanitamcesaiHateCa1ara[kaj2Flanko];
-    kaj2Tafanitamcesai.rotation.set(0o126 / 0o100 + 0o3 / 0o100 * kaj2Balanco, 0o0, 0o0);
+    kaj2Tafanitamcesai.rotation.set(-0o52 / 0o100 + 0o3 / 0o100 * kaj2Balanco, 0o0, 0o0);
     const kaj2Tamasoqtesai = s2qena.tamasoqtesaiCtaHakek[kaj2Flanko];
     kaj2Tamasoqtesai.rotation.set(-0o10 / 0o100 + 0o2 / 0o100 * kaj2Balanco, 0o0, -kaj2Signo * 0o6 / 0o100);
     const kaj2Hapat6 = s2qena.hapat6te[kaj2Flanko];
     kaj2Hapat6.rotation.set(-0o10 / 0o100, 0o0, 0o0);
 
     const kaj2Hanad = s2qena.hanasce[kaj2Flanko];
-    kaj2Hanad.scale.setScalar(0o63 / 0o100);
+    kaj2Hanad.scale.setScalar(0o1);
     kaj2Hanad.rotation.set(
-      0o132 / 0o100 - 0o5 / 0o100 * kaj2FlankaSpuro * kaj2Vivo,
+      -0o125 / 0o100 + 0o5 / 0o100 * kaj2FlankaSpuro * kaj2Vivo,
       0o0,
       -kaj2Signo * 0o12 / 0o100
     );
     const kaj2Hatafanitamcesai = s2qena.hatafanitamcesai[kaj2Flanko];
     kaj2Hatafanitamcesai.rotation.set(
-      -0o3 / 0o100 - 0o7 / 0o100 * Math.sin(kaj2FlankaPulso + 0o7 / 0o10) * kaj2Vivo,
+      0o200 / 0o100 + 0o7 / 0o100 * Math.sin(kaj2FlankaPulso + 0o7 / 0o10) * kaj2Vivo,
       0o0,
       0o0
     );

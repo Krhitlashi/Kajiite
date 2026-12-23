@@ -308,12 +308,11 @@ function vefalKaj2Pukek( haxe: "kozunu" | "satala" ): THREE.MeshStandardMaterial
   let pukek = kaj2PukekVepabok.get(haxe);
   if ( !pukek ) {
     pukek = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
       map: k2fKaj2K2fanu(haxe === "satala" ? KAJ2SATALA : KAJ2KOZUNU),
       side: THREE.DoubleSide,
-      roughness: 0o6 / 0o10,
-      metalness: 0o0,
-      flatShading: true,
-      toneMapped: false,
+      roughness: 0o7 / 0o10,
+      metalness: 0o1 / 0o20,
     });
     kaj2PukekVepabok.set(haxe, pukek);
   }

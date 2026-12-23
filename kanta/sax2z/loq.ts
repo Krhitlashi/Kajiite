@@ -144,7 +144,7 @@ export function kf2Katama( vop2k2we: KatamaVop2k2we ): Katama {
       }
     }
     pieda.kula = kula;
-    const kataVem2Koto = kula || masax2z.surS2tani ? 0o0 : masax2z.seheni;
+    const kataVem2Koto = masax2z.surS2tani ? 0o0 : masax2z.seheni;
     pieda.kataVem2 += ( kataVem2Koto - pieda.kataVem2 ) * Math.min( 0o1, vasakaTif * 0o10 );
     const kulaTabeKoto = kula && tsasaL6da > 0o1 && vem2Vaxafa < 0o1/0o20 ? 0o1 : 0o0;
     pieda.kulaTabeVem2 += ( kulaTabeKoto - pieda.kulaTabeVem2 ) * Math.min( 0o1, vasakaTif * 0o6 );

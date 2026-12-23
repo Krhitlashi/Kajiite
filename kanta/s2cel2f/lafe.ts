@@ -2,7 +2,7 @@
 
 import { ligiHavula } from "./mak2zaf.js";
 import {
-  kf2Paqſsara, kf2M7xſsara, kf2Pudalſsara, kf2Skek2ſsara, kf2PaqHaxeſsara,
+  kf2M7xſsara, kf2Pudalſsara, kf2Skek2ſsara, kf2PaqHaxeſsara,
 } from "./mak2zaf.js";
 import { laqaziHunaq } from "./hunaq.js";
 import { kf2SoqteHakama } from "./qa3aq.js";

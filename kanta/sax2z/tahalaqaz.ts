@@ -306,7 +306,7 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
       kataTahalaqaz(s2qena, pieda.oscilo * 0o2, vaxafaS2qena, deltaTif, pieda.sahaxVem2,
         pieda.kulaVem2, stih2, pieda.qun2Vem2, pieda.kulaTabeVem2,
         pieda.qun2S2m2Vem2, pieda.qun2KozuVem2);
-      if ( s2tani ) kataKaj2(s2qena, s2tani.kozunuHal6da, stih2, s2tani.seheni, s2tani.s2loVem2);
+      if ( s2tani ) kataKaj2(s2qena, s2tani.x, s2tani.z, s2tani.kozunuHal6da, stih2, s2tani.seheni, s2tani.s2loVem2);
     }
     if ( masax2z.supknu === "c2h2" ) tlak2C2h2(c2h2Kanta, stih2);
 

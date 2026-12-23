@@ -1,25 +1,39 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ŋᷠᴜ ſɭɹ ſɭ,ᴜʞ 📃 ⧽≻
 
-import { TIPARO, VepaqSpec, VepaqHunaq } from "../../skek2/hapaq/satalaj/hahunaq.js";
+import { VepaqSpec, VepaqHunaq } from "../../skek2/hapaq/satalaj/hahunaq.js";
 import { skakef, paqKsaka } from "../gawe/baskakefani.js";
 import { k2reiVacepu } from "./nesakf6ni.js";
 import { kf2S2k61o } from "./vula.js";
 import type { S2k61o } from "./vula.js";
 import {
-  HAPAQHAXE, HAPUDAL, m7xCatlaq, kf2HunaqKix2,
+  HAPUDAL, m7xCatlaq, kf2HunaqKix2,
   vefalHunaqPaq, vefalHunaqM7x, vefalHunaqPudal, vefalHunaqSkek2,
 } from "./hunaq.js";
-import type { G6zVop2, Hunaq } from "./hunaq.js";
+import type { G6zVop2, Hunaq, HunaqHat, PudalMut6q } from "./hunaq.js";
 import { kf2Thala, kf2KsakaSak } from "./thala.js";
 
 export { HAPAQHAXE, HAPUDAL, m7xCatlaq } from "./hunaq.js";
 export type { G6zVop2, Hunaq } from "./hunaq.js";
 
+function kf2Sak( cax2l: string, ksaka: string ): HTMLParagraphElement {
+  const sak = document.createElement("p");
+  sak.className = cax2l;
+  sak.textContent = skakef(ksaka);
+  return sak;
+}
+
 export function kf2Ksakap2sa( ksaka: string ): HTMLParagraphElement {
-  const ksakap2sa = document.createElement("p");
-  ksakap2sa.className = "ksakap2sa";
-  ksakap2sa.textContent = skakef(ksaka);
-  return ksakap2sa;
+  return kf2Sak("ksakap2sa", ksaka);
+}
+
+export function kf2Ksakat2xa( ksaka: string ): HTMLParagraphElement {
+  return kf2Sak("ksakat2xa", ksaka);
+}
+
+export function kf2Vico(): HTMLElement {
+  const vico = document.createElement("maxema");
+  vico.className = "vestaVico";
+  return vico;
 }
 
 function kf2Lac2Sak(lac2Catlaq: string): HTMLParagraphElement {
@@ -48,20 +62,6 @@ export function ligiHavula( kfeni: HTMLElement, saxeaCax2l: string ): void {
   catsaraCax2l(kfeni, saxeaCax2l);
 }
 
-export function kf2Paqſsara(
-  paqſsara: HTMLElement, vepaqPudal: VepaqSpec[],
-  ku3aCatahaq: ( hunaq: VepaqSpec, tiparo: VepaqHunaq ) => void,
-): void {
-  paqſsara.innerHTML = "";
-  for ( const hunaq of vepaqPudal ) {
-    const tiparo = TIPARO[hunaq.type] || TIPARO.kap2;
-    const thala = kf2Thala(kf2KsakaSak(skakef(tiparo.labelKey)), [
-      kf2KsakaSak(paqKsaka(hunaq.name, hunaq.type)),
-    ], () => ku3aCatahaq(hunaq, tiparo), undefined, tiparo.chip);
-    paqſsara.appendChild(thala);
-  }
-}
-
 export function kf2M7xſsara(
   m7xſsara: HTMLElement, laqaziThala?: ( ksakaCatlaq: string ) => void,
   ku3aThala?: ( hunaq: Hunaq ) => void,
@@ -79,21 +79,42 @@ export function kf2M7xſsara(
   }
 }
 
+const PUDALHAT2OJ: [ HunaqHat, string ][] = [
+  [ "paga", "hatePaga" ],
+  [ "xa3e", "hateXa3e" ],
+];
+
+const PUDALMUT6QOJ: [ PudalMut6q, string ][] = [
+  [ "t6lima", "hateT6lima" ],
+  [ "iikzehziisla", "hateIikzehziisla" ],
+];
+
 export function kf2Pudalſsara(
   pudalſsara: HTMLElement, laqaziThala?: ( hunaq: G6zVop2 ) => void,
   ku3aThala?: ( hunaq: Hunaq ) => void,
 ): void {
   pudalſsara.innerHTML = "";
-  for ( const hunaq of vefalHunaqPudal() ) {
-    const thala = kf2Thala(kf2KsakaSak(skakef(hunaq.hatHunaq === "paga" ? "hatePaga" : "hateXa3e")), [
-      kf2HunaqKix2(hunaq),
-      kf2KsakaSak(skakef(hunaq.key)),
-      kf2Lac2Sak(hunaq.lac2Key),
-    ], () => {
-      laqaziThala?.(hunaq);
-      ku3aThala?.(hunaq);
-    }, undefined, hunaq.weh2);
-    pudalſsara.appendChild(thala);
+  for ( const [ pudalMut6q, ksakaMut6q ] of PUDALMUT6QOJ ) {
+    const mut6qoj = vefalHunaqPudal().filter(hunaq => hunaq.pudalMut6q === pudalMut6q);
+    if ( mut6qoj.length === 0o0 ) continue;
+    pudalſsara.appendChild(kf2Ksakap2sa(ksakaMut6q));
+    for ( const [ hatHunaq, ksakaHat ] of PUDALHAT2OJ ) {
+      const hatHunaqoj = mut6qoj.filter(hunaq => hunaq.hatHunaq === hatHunaq);
+      if ( hatHunaqoj.length === 0o0 ) continue;
+      pudalſsara.appendChild(kf2Ksakat2xa(ksakaHat));
+      const vico = kf2Vico();
+      for ( const hunaq of hatHunaqoj ) {
+        const thala = kf2Thala(kf2KsakaSak(skakef(hunaq.key)), [
+          kf2HunaqKix2(hunaq),
+          kf2Lac2Sak(hunaq.lac2Key),
+        ], () => {
+          laqaziThala?.(hunaq);
+          ku3aThala?.(hunaq);
+        }, undefined, hunaq.weh2);
+        vico.appendChild(thala);
+      }
+      pudalſsara.appendChild(vico);
+    }
   }
 }
 
@@ -140,12 +161,7 @@ export interface VulaZegeniHasukf2qani {
   thalaHavop2kekai: HTMLElement;
   thalaLac2: HTMLElement;
   thalaKu3a: HTMLElement;
-  vepaqPudal: VepaqSpec[];
-  vefalSupknu: () => "h2se" | "kata" | "c2h2";
-  tlak2Supknu: () => void;
-  hakama: { enabled: boolean; target: { set( pukazSefini: number, pukazHal6da: number, pukazL6da: number ): void }; update(): void };
-  catahaq: { position: { set( pukazSefini: number, pukazHal6da: number, pukazL6da: number ): void } };
-  tlak2Qox2n2k: () => void;
+  laqaziHunaq: ( hunaq: Hunaq ) => void;
   ve3aqFal1iq: ( hunaq: VepaqSpec | null ) => void;
   ku3aPaq: ( hunaq: VepaqSpec ) => void;
 }
@@ -160,8 +176,7 @@ export function kf2VulaZegeni( hasukf2qani: VulaZegeniHasukf2qani ): VulaZegeni 
   const {
     vop212nanu, vop2, paqſsara, m7xſsara, pudalſsara, skek2ſsara,
     thalaKfe, thalaKsaka, thalaEtikedo, thalaHavop2kekai, thalaLac2, thalaKu3a,
-    vepaqPudal, vefalSupknu, tlak2Supknu, hakama, catahaq,
-    tlak2Qox2n2k, ve3aqFal1iq, ku3aPaq,
+    laqaziHunaq, ve3aqFal1iq, ku3aPaq,
   } = hasukf2qani;
 
   const vop2S2k61o: S2k61o = kf2S2k61o("vop2", tlak2Vop2, tlak2Vop212nanu);
@@ -184,7 +199,7 @@ export function kf2VulaZegeni( hasukf2qani: VulaZegeniHasukf2qani ): VulaZegeni 
   });
 
   function tlak2Paqſsara() {
-    kf2Paqſsara(paqſsara, vepaqPudal, ku3aCatahaqPaqn);
+    kf2PaqHaxeſsara(paqſsara, laqaziHunaq);
   }
 
   function tlak2M7xſsara() {
@@ -240,20 +255,6 @@ export function kf2VulaZegeni( hasukf2qani: VulaZegeniHasukf2qani ): VulaZegeni 
       hunaq.weh2 ?? "",
       hunaq.lac2Key
   );
-  }
-
-  function ku3aCatahaqPaqn(hunaq: VepaqSpec, tiparo: VepaqHunaq) {
-    vop2S2k61o.kobe();
-    const supknu = vefalSupknu();
-    if ( supknu === "c2h2" ) return;
-    if ( supknu === "kata" ) tlak2Supknu();
-    hakama.enabled = true;
-    const hunaqHal6da = hunaq.h0 || 0o0;
-    hakama.target.set(hunaq.x, hunaqHal6da + 0o14, hunaq.z);
-    catahaq.position.set(hunaq.x, hunaqHal6da + 0o20, hunaq.z + 0o14);
-    hakama.update();
-    laqaziThala(hunaq, tiparo);
-    tlak2Qox2n2k();
   }
 
   function laqaziThala(hunaq: VepaqSpec, tiparo: VepaqHunaq) {

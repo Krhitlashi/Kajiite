@@ -10,6 +10,7 @@ import { k2reiVacepu, kf2Vop2Kanta } from "../s2cel2f/nesakf6ni.js";
 import { kf2B6tem2 } from "../s2cel2f/b6tem2.js";
 import { kf2Enkonduko } from "../s2cel2f/henexo.js";
 import { kf2VulaZegeni } from "../s2cel2f/mak2zaf.js";
+import { laqaziHunaq } from "../s2cel2f/hunaq.js";
 import { kf2SoqteHakama } from "../s2cel2f/qa3aq.js";
 import { kf2Hap2d2 } from "../s2cel2f/p2d2.js";
 import { kf2N2tanun } from "../s2cel2f/n2tanu.js";
@@ -96,7 +97,7 @@ henexo.saxe();
 
 const kaxte: UrbaKanta = await vepaqNalaKanta(qena, dioritaPukek, andezitaPukek, eniraPukek, oraPukek, henexo.k2fK2fe);
 const {
-  vepaqPudal, hasap2, qakaj2Hasap2ni, knasukf2qdalai,
+  hasap2, qakaj2Hasap2ni, knasukf2qdalai,
   hapaga, hatemek, hat6keqSak, hanpco, c2h2Kanta,
 } = kaxte;
 henexo.kol2();
@@ -144,11 +145,7 @@ const { ku3aPaq, eliriC2h2, tlak2Supknu } = kf2Supknu({
 const { kobeVop2, laqaziThala, kobesaiThala } = kf2VulaZegeni({
   vop212nanu, vop2, paqſsara, m7xſsara, pudalſsara, skek2ſsara,
   thalaKfe, thalaKsaka, thalaEtikedo, thalaHavop2kekai, thalaLac2, thalaKu3a,
-  vepaqPudal,
-  vefalSupknu: () => masax2z.supknu,
-  tlak2Supknu,
-  hakama, catahaq,
-  tlak2Qox2n2k,
+  laqaziHunaq,
   ve3aqFal1iq: ( spec ) => { masax2z.sukf2qitaSpec = spec; },
   ku3aPaq,
 });
@@ -169,7 +166,7 @@ const n2tanu = kf2N2tanun({
   skakef, k2reiVacepu,
   k2reiSupknu, k2reiVet6lima,
 });
-const { pukxeiNaviganN2tanu } = n2tanu;
+const { pukxeiNaviganN2tanu, tsiinanusabosaiNaviganPopUp } = n2tanu;
 
 const { puha, sunta, s2l2meKsir2 } = kf2Zegeni({
   masax2z, hat6keqSak, x2paKfe,
@@ -179,6 +176,7 @@ const { puha, sunta, s2l2meKsir2 } = kf2Zegeni({
   eliriS2tani: ( c ) => kanuanto.eliri(c),
   pukxeuBal2: () => { if ( bal2.tsekeCe3e() ) { bal2.nece3e(); return true; } return false; },
   ku3aPaq, eliriC2h2,
+  tsiinanusabosaiNaviganPopUp,
 });
 
 const { ca3aq, tsekeSahax } = kf2Hap2d2({

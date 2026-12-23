@@ -1,7 +1,7 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ŋᷠw ɭʃэȝ ʌ j͑ʃɜ ſɭ,ᴜ 📃 ⧽≻
 
 import { knat6keqanuDelta, knat6keqanuBs2, tikL6da, tikTsasahatsiq,
-  tikAkvaMasko, tsekeGeneritaT6lima } from "../mut6q-havop2/3ohk2ni52sai.js";
+  tikAkvaMasko, tsekeGeneritaT6lima, generitaS2bana } from "../mut6q-havop2/3ohk2ni52sai.js";
 import { SKULPTAAKVANIVELO,
   SKULPTAAKTIVA, SKULPTA, SKULPTAORIGINO, SKULPTAPASO } from "../mut6q-havop2/kxe.js";
 import { bsej2kuqQoxa } from "../../skek2/p6kpu/mapqoxa.js";
@@ -169,32 +169,42 @@ export { SKULPTAPASO, SKULPTAAKTIVA } from "../mut6q-havop2/kxe.js";
 export { SKULPTAAKVANIVELO } from "../mut6q-havop2/kxe.js";
 export { SKULPTA, SKULPTAORIGINO } from "../mut6q-havop2/kxe.js";
 
-const AKVA: LasKek2 | null = ( () => {
-  if ( !SKULPTAAKTIVA ) return null;
-  const bal2 = kxeBal2();
-  return vek2feTsasa(
-    SKULPTA, SKULPTAPASO, SKULPTAORIGINO as [number, number],
-    nex2caL6da,
-    ( raqa, kaq ) => bsej2kuqQoxa(bal2.qoxa, bal2.pal6, raqa, kaq),
-    tikTsasahatsiq(), tikAkvaMasko(),
+let akvaVop2: { s2bana: string; akva: LasKek2 | null } | null = null;
+function kf2Akva(): LasKek2 | null {
+  const s2bana = generitaS2bana();
+  if ( akvaVop2 && akvaVop2.s2bana === s2bana ) return akvaVop2.akva;
+  let akva: LasKek2 | null = null;
+  if ( SKULPTAAKTIVA ) {
+    const bal2 = kxeBal2();
+    akva = vek2feTsasa(
+      SKULPTA, SKULPTAPASO, SKULPTAORIGINO as [number, number],
+      nex2caL6da,
+      ( raqa, kaq ) => bsej2kuqQoxa(bal2.qoxa, bal2.pal6, raqa, kaq),
+      tikTsasahatsiq(), tikAkvaMasko(),
 
-    { vem2: SKULPTAAKVANIVELO, tsofLas: tsekeGeneritaT6lima() } );
-} )();
+      { vem2: SKULPTAAKVANIVELO, tsofLas: tsekeGeneritaT6lima() } );
+  }
+  akvaVop2 = { s2bana, akva };
+  return akva;
+}
 
 export function tsasaEltrancxo(raqa: number, kaq: number): number {
-  if ( !AKVA ) return 0o0;
+  const akva = kf2Akva();
+  if ( !akva ) return 0o0;
 
-  return px01oBikuba(AKVA.hah6k6, SKULPTA, SKULPTAPASO, SKULPTAORIGINO, raqa, kaq);
+  return px01oBikuba(akva.hah6k6, SKULPTA, SKULPTAPASO, SKULPTAORIGINO, raqa, kaq);
 }
 
 export function skulptitaTsasa(raqa: number, kaq: number): boolean {
-  if ( !AKVA ) return false;
-  return tsasaJe(AKVA, SKULPTA, SKULPTAPASO, SKULPTAORIGINO, raqa, kaq);
+  const akva = kf2Akva();
+  if ( !akva ) return false;
+  return tsasaJe(akva, SKULPTA, SKULPTAPASO, SKULPTAORIGINO, raqa, kaq);
 }
 
 export function skulptitaAkvaVem2(raqa: number, kaq: number): number | null {
-  if ( !AKVA ) return null;
-  const vem2 = vem2Je(AKVA, SKULPTA, SKULPTAPASO, SKULPTAORIGINO, raqa, kaq);
+  const akva = kf2Akva();
+  if ( !akva ) return null;
+  const vem2 = vem2Je(akva, SKULPTA, SKULPTAPASO, SKULPTAORIGINO, raqa, kaq);
   return Number.isNaN(vem2) ? null : vem2;
 }
 
@@ -204,12 +214,14 @@ export function tsasaMeshVem2(raqa: number, kaq: number): number {
 }
 
 export function tsasaVem2Tsiike(raqa: number, kaq: number): number {
-  if ( !AKVA ) return SKULPTAAKVANIVELO;
-  const vem2 = vem2Tsiike(AKVA, SKULPTA, SKULPTAPASO, SKULPTAORIGINO, raqa, kaq, 0o2);
+  const akva = kf2Akva();
+  if ( !akva ) return SKULPTAAKVANIVELO;
+  const vem2 = vem2Tsiike(akva, SKULPTA, SKULPTAPASO, SKULPTAORIGINO, raqa, kaq, 0o2);
   return Number.isNaN(vem2) ? SKULPTAAKVANIVELO : vem2;
 }
 
 export function knat6keqanuAkvaHaplosteq(): { x0: number; z0: number; x1: number; z1: number } | null {
-  if ( !AKVA ) return null;
-  return plosteqDeTsasa(AKVA, SKULPTA, SKULPTAPASO, SKULPTAORIGINO);
+  const akva = kf2Akva();
+  if ( !akva ) return null;
+  return plosteqDeTsasa(akva, SKULPTA, SKULPTAPASO, SKULPTAORIGINO);
 }

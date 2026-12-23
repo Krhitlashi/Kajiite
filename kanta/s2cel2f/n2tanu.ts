@@ -30,6 +30,7 @@ export interface N2tanuHasukf2qani {
 
 export interface N2tanu {
   pukxeiNaviganN2tanu: () => void;
+  tsiinanusabosaiNaviganPopUp: () => void;
 }
 
 export function kf2N2tanun( hasukf2qani: N2tanuHasukf2qani ): N2tanu {
@@ -142,5 +143,5 @@ export function kf2N2tanun( hasukf2qani: N2tanuHasukf2qani ): N2tanu {
 
   vetlaqiEliriKfe.addEventListener("click", () => vetlaqiEliri());
 
-  return { pukxeiNaviganN2tanu };
+  return { pukxeiNaviganN2tanu, tsiinanusabosaiNaviganPopUp };
 }
