@@ -8,7 +8,7 @@ import type { TahalaqazKanta } from "./tahalaqaz-ca1ara.js";
 import { kf2S2k61o } from "./vula.js";
 import { kf2CakamahaKix2 } from "../../skek2/p6kpu/cakamaha-kix2.js";
 import type { CakamahaKix2 } from "../../skek2/p6kpu/cakamaha-kix2.js";
-import { kf2KixQena, kf2KixKadro } from "../../skek2/hasoqte/kix2.js";
+import { kf2KixQena, kf2KixKadro, KIXSEFINI, KIXL6DA } from "../../skek2/hasoqte/kix2.js";
 import { vepaqPaq } from "../../skek2/hapaq/satalaj-hapaq.js";
 import { TIPARO, HAVEM2K2FE } from "../../skek2/hapaq/satalaj/hahunaq.js";
 import type { VepaqSpec } from "../../skek2/hapaq/satalaj/hahunaq.js";
@@ -355,7 +355,7 @@ export function vefalHunaqSkek2(): Hunaq[] {
   return HASKek2;
 }
 
-export function kf2HunaqKix2( hunaq: Hunaq ): HTMLCanvasElement {
+function kf2HunaqKix2Kadro( hunaq: Hunaq ): HTMLCanvasElement {
   const qena = kf2KixQena();
   const cakamaha = hunaq.kf2Cakamaha();
   qena.add(cakamaha);
@@ -368,6 +368,57 @@ export function kf2HunaqKix2( hunaq: Hunaq ): HTMLCanvasElement {
     );
   }
   return kf2KixKadro(qena, h6kuni);
+}
+
+const hunaqKix2Bal2 = new Map<string, HTMLCanvasElement>();
+const hunaqKix2Kafas = new WeakMap<HTMLCanvasElement, Hunaq>();
+
+function kf2HunaqKix2Kanta( hunaq: Hunaq ): string {
+  return hunaq.hatHunaq + " " + hunaq.key;
+}
+
+function k2reiHunaqKix2Kafas( hunaq: Hunaq, kafas: HTMLCanvasElement ): void {
+  const kanta = kf2HunaqKix2Kanta(hunaq);
+  let kadro = hunaqKix2Bal2.get(kanta);
+  if ( !kadro ) {
+    kadro = kf2HunaqKix2Kadro(hunaq);
+    hunaqKix2Bal2.set(kanta, kadro);
+  }
+  kafas.width = kadro.width;
+  kafas.height = kadro.height;
+  kafas.getContext("2d")!.drawImage(kadro, 0o0, 0o0);
+}
+
+function k2reiHunaqKix2Tseke( calCa1ara: IntersectionObserverEntry[] ): void {
+  for ( const calKek of calCa1ara ) {
+    const kafas = calKek.target as HTMLCanvasElement;
+    if ( !kafas.isConnected ) {
+      hunaqKix2Tseke?.unobserve(kafas);
+      continue;
+    }
+    if ( !calKek.isIntersecting ) continue;
+    hunaqKix2Tseke?.unobserve(kafas);
+    const hunaq = hunaqKix2Kafas.get(kafas);
+    if ( !hunaq ) continue;
+    hunaqKix2Kafas.delete(kafas);
+    k2reiHunaqKix2Kafas(hunaq, kafas);
+  }
+}
+
+const hunaqKix2Tseke: IntersectionObserver | null = typeof IntersectionObserver === "undefined"
+  ? null : new IntersectionObserver(k2reiHunaqKix2Tseke);
+
+export function kf2HunaqKix2( hunaq: Hunaq ): HTMLCanvasElement {
+  const kafas = document.createElement("canvas");
+  kafas.width = KIXSEFINI;
+  kafas.height = KIXL6DA;
+  if ( hunaqKix2Bal2.has(kf2HunaqKix2Kanta(hunaq)) || !hunaqKix2Tseke ) {
+    k2reiHunaqKix2Kafas(hunaq, kafas);
+    return kafas;
+  }
+  hunaqKix2Kafas.set(kafas, hunaq);
+  hunaqKix2Tseke.observe(kafas);
+  return kafas;
 }
 
 const hunaqVulaKix2 = document.getElementById("hunaqVulaKix2");
