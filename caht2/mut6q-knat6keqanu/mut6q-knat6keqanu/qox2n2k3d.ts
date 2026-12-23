@@ -59,6 +59,9 @@ interface Krad3DLigo {
   hakaxte: () => Knat6keqanuKuba[];
   hak6h6: () => Knat6keqanuK6h6N2k[];
   haqakaj2: () => Knat6keqanuTap2S2qena[];
+  sukf2qitaK6h6: () => number;
+  sukf2qitaN2k: () => number;
+  sukf2qitaQakaj2: () => number;
 }
 let vidotajHaqox2n2k: () => { vecax2lani: number; b6vakanta: Qox2n2kB6vakanta; ofsX: number; ofsZ: number }[]
   = () => [];
@@ -67,6 +70,9 @@ let ORAPUKEK: THREE.MeshStandardMaterial;
 let hakaxte: () => Knat6keqanuKuba[];
 let hak6h6: () => Knat6keqanuK6h6N2k[];
 let haqakaj2: () => Knat6keqanuTap2S2qena[];
+let sukf2qitaK6h6: () => number = () => 0o0;
+let sukf2qitaN2k: () => number = () => -0o1;
+let sukf2qitaQakaj2: () => number = () => 0o0;
 
 export function c2kQox2n2k3D(C2kLigo: Krad3DLigo): void {
   dioritaPukek = C2kLigo.dioritaPukek;
@@ -74,6 +80,9 @@ export function c2kQox2n2k3D(C2kLigo: Krad3DLigo): void {
   ORAPUKEK = C2kLigo.ORAPUKEK;
   hakaxte = C2kLigo.hakaxte;
   hak6h6 = C2kLigo.hak6h6; haqakaj2 = C2kLigo.haqakaj2;
+  sukf2qitaK6h6 = C2kLigo.sukf2qitaK6h6;
+  sukf2qitaN2k = C2kLigo.sukf2qitaN2k;
+  sukf2qitaQakaj2 = C2kLigo.sukf2qitaQakaj2;
 }
 
 // ⟪ ſɭᴜ ſןᴜ 📏 ⟫
@@ -117,6 +126,7 @@ function c2kanuK6h6(SkeK2V: Knat6keqanuK6h6N2k): { Ca1araA: K6h6N2k; SkeK2B: K6h
 
 export function vepaqTom6K6h6CsaRa3D(): void {
   if ( !k6h6Grupo3D ) return;
+  const grupo3D = k6h6Grupo3D;
   NeVefalTonaHate(k6h6Grupo3D);
   const mut6qL6da = ( N2kX: number, N2kZ: number ): number => mut6q3D(N2kX, N2kZ);
   const k6h6Teru = ( N2kX: number, N2kZ: number, Sukf2qita: number ): number =>
@@ -240,6 +250,40 @@ export function vepaqTom6K6h6CsaRa3D(): void {
     haveb6kek.map(C2kLigo => [ C2kLigo.x + "," + C2kLigo.z, C2kLigo.c2w2qa ]));
   vepaqIntersekcajHapa12(KaganiSkeK2(k6h6Grupo3D), protektcsaRa, harmoniigita, t6g6, t6hna,
     hapukxe, s2sabo, hac2w2q, mut6qL6da);
+  const SeleK6h6 = hak6h6()[sukf2qitaK6h6()];
+  if ( SeleK6h6 && SeleK6h6.n2k.length ) {
+    const Sukf2qita = SeleK6h6.sefini || 0o7/0o2;
+    const P2t6CsaRa = SeleK6h6.n2k.map(SkeK2P => {
+      const N2kX = SkeK2P[0o0], N2kZ = SkeK2P[0o1];
+      const l6da = k6h6TeruBaza(N2kX, N2kZ, Sukf2qita, mut6qL6da) + 0o15/0o10;
+      return new THREE.Vector3(N2kX, l6da, N2kZ);
+    });
+    const kxe = sukf2qitaN2k();
+    P2t6CsaRa.forEach(( P2t6, BaHaSkeK2 ) => {
+      const marko = new THREE.Mesh(
+        new THREE.SphereGeometry(kxe === BaHaSkeK2 ? 0o24/0o10 : 0o16/0o10, 0o12, 0o10),
+        new THREE.MeshStandardMaterial({
+          color: kxe === BaHaSkeK2 ? 0xfff0a0 : 0xffffff,
+          emissive: kxe === BaHaSkeK2 ? 0x806020 : 0x202020,
+          roughness: 0o4/0o10, metalness: 0o0,
+        }));
+      marko.position.copy(P2t6);
+      grupo3D.add(marko);
+    });
+    const linio = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints(P2t6CsaRa),
+      new THREE.LineBasicMaterial({ color: 0xffe070, transparent: true, opacity: 0o7/0o10 }));
+    linio.renderOrder = 0o5;
+    grupo3D.add(linio);
+  }
+  const SeleQakaj2 = haqakaj2()[sukf2qitaQakaj2()];
+  if ( SeleQakaj2 ) {
+    const marko = new THREE.Mesh(
+      new THREE.SphereGeometry(0o22/0o10, 0o12, 0o10),
+      new THREE.MeshStandardMaterial({ color: 0xffd070, emissive: 0x604010, roughness: 0o4/0o10 }));
+    marko.position.set(SeleQakaj2.x, mut6q3D(SeleQakaj2.x, SeleQakaj2.z) + 0o2, SeleQakaj2.z);
+    grupo3D.add(marko);
+  }
   k6h6Grupo3D.visible = tsekeMo("hak6h6");
 }
 

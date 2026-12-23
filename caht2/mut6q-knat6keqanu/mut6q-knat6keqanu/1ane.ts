@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { kozonuL6da } from "../../../kanta/nala/mut6q-soza.js";
 import { katmullRom } from "../../../kanta/k2fe/fkabe.js";
-import { mut6qWeh2 } from "../../../skek2/p6kpu/mut6q-haweh2.js";
+import { T6LIMAHAWEH2, mut6qQoxaWeh2, mut6qWeh2 } from "../../../skek2/p6kpu/mut6q-haweh2.js";
 import { JeL6, JeP2s, CalK2 } from "./havecax2l.js";
 import { tsekeTsasaSoza } from "./1asa.js";
 import { kuns2bana2d } from "../../cas2tas/dom.js";
@@ -55,6 +55,8 @@ const kozunuBildo = kozunuKuns2bana.createImageData(CalK2, CalK2);
 const hakozonu = new Float32Array(CalK2 * CalK2);
 const haga = new Float32Array(CalK2 * CalK2);
 const DeklivoKs2buCsaRa = new Float32Array(CalK2 * CalK2);
+const DeklivoX = new Float32Array(CalK2 * CalK2);
+const DeklivoZ = new Float32Array(CalK2 * CalK2);
 
 export function pentriAntauKozunu(): void {
   for ( let CalN2kY = 0o0; CalN2kY < CalK2; CalN2kY++ ) {
@@ -79,11 +81,16 @@ export function kozuaWeh2(L6DaH: number, N2kX: number, N2kZ: number, haga: numbe
   return vop2Kek;
 }
 
-const JAQONUANCO = [ 0o230, 0o60, 0o300 ];
-const VALANUANCO = [ 0o40, 0o230, 0o260 ];
-const EBENAJANUANCO = [ 0o220, 0o300, 0o110 ];
-const AKVAJPLANTCsaRaNUANCO = [ 0o40, 0o200, 0o260 ];
-const EKVIZETONUANCO = [ 0o100, 0o260, 0o140 ];
+// ⟨ ꞙɭц ᶅſɔ ɭʃɜ ʌ ſɟᴜ ſᶘᴜ ʌ ſɟᴜ ſןᴜ ｡ 〕 ⟅ 📃 ⟩
+function weh2Rgb(weh2: THREE.Color): number[] {
+  const kek = new THREE.Color().copy(weh2).convertLinearToSRGB();
+  return [ Math.round(kek.r * 0o377), Math.round(kek.g * 0o377), Math.round(kek.b * 0o377) ];
+}
+const JAQONUANCO = weh2Rgb(T6LIMAHAWEH2.fe1afTlakak);
+const VALANUANCO = weh2Rgb(T6LIMAHAWEH2.qacacu);
+const EBENAJANUANCO = weh2Rgb(T6LIMAHAWEH2.fas);
+const AKVAJPLANTCsaRaNUANCO = weh2Rgb(T6LIMAHAWEH2.tlutsubaz2);
+const EKVIZETONUANCO = weh2Rgb(T6LIMAHAWEH2.kzi3a);
 const BIOMANUANCO: Record<string, [ number[], number ]> = {
   jaqo: [ JAQONUANCO, 0o23/0o100 ],
   lota: [ VALANUANCO, 0o23/0o100 ],
@@ -92,14 +99,17 @@ const BIOMANUANCO: Record<string, [ number[], number ]> = {
   tsake: [ EKVIZETONUANCO, 0o35/0o100 ],
 };
 
-const AKVAJBESTCsaRaNUANCO = [ 0o110, 0o220, 0o300 ];
-const PETRELANUANCO = [ 0o320, 0o320, 0o320 ];
-const NPCANUANCO = [ 0o320, 0o260, 0o110 ];
+const AKVAJBESTCsaRaNUANCO = weh2Rgb(T6LIMAHAWEH2.c23u);
+const PETRELANUANCO = weh2Rgb(T6LIMAHAWEH2.xana);
+const NPCANUANCO = weh2Rgb(T6LIMAHAWEH2.k6h6T6keq);
 const BESTONUANCO: Record<number, [ number[], number ]> = {
   0o1: [ AKVAJBESTCsaRaNUANCO, 0o13/0o40 ],
   0o2: [ PETRELANUANCO, 0o13/0o40 ],
   0o4: [ NPCANUANCO, 0o13/0o40 ],
 };
+const TSASAHAXEH2 = weh2Rgb(T6LIMAHAWEH2.tlutsubaz2);
+const TSASAJUFUH2 = weh2Rgb(T6LIMAHAWEH2.jufu);
+const TSASAFASH2 = weh2Rgb(T6LIMAHAWEH2.fas);
 
 function bs2Interp(N2kX: number, N2kZ: number): number {
   const BaHaSkeK2 = Math.max(0o0, Math.min(KubK2 - 0o1, Math.floor(( N2kX - N2kX0 ) / TozuP2t6)));
@@ -158,12 +168,14 @@ function kf2TsasaWeh2(voP2: Uint8ClampedArray, Ca1ara: number, L6DaH: number, ve
   hunanu: number, delta: number, N2kX: number, N2kZ: number): void {
   const L6DaTozu = Math.min(0o6, vem2 - L6DaH);
   const KsoT = L6DaTozu / 0o6;
-  let SkeK2R = 0o40 + ( 0o10 - 0o40 ) * KsoT;
-  let SkeK2G = 0o150 - 0o110 * KsoT;
-  let SkeK2B = 0o150 - 0o110 * KsoT;
+  let SkeK2R = TSASAHAXEH2[0o0] + ( TSASAJUFUH2[0o0] - TSASAHAXEH2[0o0] ) * KsoT;
+  let SkeK2G = TSASAHAXEH2[0o1] + ( TSASAJUFUH2[0o1] - TSASAHAXEH2[0o1] ) * KsoT;
+  let SkeK2B = TSASAHAXEH2[0o2] + ( TSASAJUFUH2[0o2] - TSASAHAXEH2[0o2] ) * KsoT;
   if ( delta !== 0o0 ) {
-    const KuMuS2k61o = 0o5/0o40 + Math.min(0o1/0o2, Math.abs(delta) / 0o4);
-    SkeK2R += 0o30 * KuMuS2k61o; SkeK2G -= 0o14 * KuMuS2k61o; SkeK2B -= 0o20 * KuMuS2k61o;
+    const KuMuS2k61o = ( 0o5/0o40 + Math.min(0o1/0o2, Math.abs(delta) / 0o4) ) * 0o35/0o100;
+    SkeK2R += ( TSASAFASH2[0o0] - SkeK2R ) * KuMuS2k61o;
+    SkeK2G += ( TSASAFASH2[0o1] - SkeK2G ) * KuMuS2k61o;
+    SkeK2B += ( TSASAFASH2[0o2] - SkeK2B ) * KuMuS2k61o;
   }
 
   const C2kLigo = SiraqBiomaNuancoCsaRa([ SkeK2R, SkeK2G, SkeK2B ], N2kX, N2kZ, delta);
@@ -224,12 +236,24 @@ export function kx2K2feDeklik6h6CsaRa(N2kX0: number, N2kY0: number, N2kX1: numbe
       const hagaVop2 = l6daKunKx2CsaRa(kx, kz, bakaweHaga);
       const DeklN2kX = hagaVop2[0o1], DeklN2kZ = hagaVop2[0o2];
       DeklivoKs2buCsaRa[BaHaSkeK2] = Math.hypot(DeklN2kX, DeklN2kZ);
+      DeklivoX[BaHaSkeK2] = DeklN2kX;
+      DeklivoZ[BaHaSkeK2] = DeklN2kZ;
       const N2kXNorma = -DeklN2kX * 0o215/0o100, N2kZNorma = -DeklN2kZ * 0o215/0o100, N2kYNorma = 0o1;
       const L6Da = Math.hypot(N2kXNorma, N2kYNorma, N2kZNorma);
       const VasataKso = ( N2kXNorma * lumoX + N2kYNorma * lumoY + N2kZNorma * lumoZ ) / L6Da / lumoLeCsaRa;
       haga[BaHaSkeK2] = 0o55/0o100 + 0o1/0o2 * Math.max(0o0, VasataKso);
     }
   }
+}
+
+export function kozuaWeh2Qoxa(L6DaH: number, N2kX: number, N2kZ: number, dx: number, dz: number, vop2?: number[]): number[] {
+  mut6qQoxaWeh2(bakaweWeh2, L6DaH, N2kX, N2kZ, dx, dz, tsasaVem2Tsiike);
+  bakaweWeh2.convertLinearToSRGB();
+  const vop2Kek = vop2 ?? [ 0o0, 0o0, 0o0 ];
+  vop2Kek[0o0] = Math.max(0o0, Math.min(0o377, bakaweWeh2.r * 0o377));
+  vop2Kek[0o1] = Math.max(0o0, Math.min(0o377, bakaweWeh2.g * 0o377));
+  vop2Kek[0o2] = Math.max(0o0, Math.min(0o377, bakaweWeh2.b * 0o377));
+  return vop2Kek;
 }
 
 const bakaweVop2: number[] = [ 0o0, 0o0, 0o0 ];
@@ -256,7 +280,8 @@ export function kx2weh2(N2kX0: number, N2kY0: number, N2kX1: number, N2kY1: numb
       if ( vem2 !== null && tsekeTsasa(kx, kz) && L6DaH < vem2 - 0o1/0o100 ) {
         kf2TsasaWeh2(voP2, Ca1ara, L6DaH, vem2, hunanu, delta, kx, kz);
       } else {
-        const C2kLigo = SiraqBiomaNuancoCsaRa(kozuaWeh2(L6DaH, kx, kz, DeklivoKs2buCsaRa[BaHaSkeK2] || 0o0, bakaweVop2), kx, kz, delta);
+        const C2kLigo = SiraqBiomaNuancoCsaRa(kozuaWeh2Qoxa(L6DaH, kx, kz,
+          DeklivoX[BaHaSkeK2] || 0o0, DeklivoZ[BaHaSkeK2] || 0o0, bakaweVop2), kx, kz, delta);
         voP2[Ca1ara] = Math.min(0o377, C2kLigo[0o0] * hunanu);
         voP2[Ca1ara + 0o1] = Math.min(0o377, C2kLigo[0o1] * hunanu);
         voP2[Ca1ara + 0o2] = Math.min(0o377, C2kLigo[0o2] * hunanu);

@@ -193,6 +193,9 @@ export const EN: Record<string, string> = {
   "nalaKsaka": "Worlds",
   "nalaCafas": "Seed",
   "catsiinaKf2Nala": "Generate",
+  "nalaLimigita": "Limit the world to the current shape",
+  "planedoGlobo": "Globe",
+  "planedoPlata": "Equal Earth map",
   "nalaSavitaCatsara": "Saved worlds",
   "nalaQun2": "No saved worlds yet",
   "ariaNalaRestauri": "Resume",
@@ -201,7 +204,6 @@ export const EN: Record<string, string> = {
   "catsiinaVetlaqiEliri": "Save and exit world.",
 
   "hate2Haku1o": "Settings",
-  "ksakat2xaHaku1o": "Language, sound, music, wardrobe.",
   "catsiinaSono": "Sound",
   "catsiinaFamaf": "Background noise",
   "ariaGaweCatsiina": "Language",

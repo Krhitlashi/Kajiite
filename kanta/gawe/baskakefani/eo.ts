@@ -193,6 +193,9 @@ export const EO: Record<string, string> = {
   "nalaKsaka": "Mondoj",
   "nalaCafas": "Semo",
   "catsiinaKf2Nala": "Krei",
+  "nalaLimigita": "Limiĝi la mondon al la nuna formo",
+  "planedoGlobo": "Globo",
+  "planedoPlata": "Mapo Equal Earth",
   "nalaSavitaCatsara": "Konservitaj mondoj",
   "nalaQun2": "Ankoraŭ neniuj konservitaj mondoj",
   "ariaNalaRestauri": "Daŭrigi",
@@ -201,7 +204,6 @@ export const EO: Record<string, string> = {
   "catsiinaVetlaqiEliri": "Konservi kaj eliri el la mondo.",
 
   "hate2Haku1o": "Agordoj",
-  "ksakat2xaHaku1o": "Lingvo, sono, muziko, vestaro.",
   "catsiinaSono": "Sono",
   "catsiinaFamaf": "Fona bruo",
   "ariaGaweCatsiina": "Lingvo",

@@ -143,5 +143,5 @@ export function kf2Swikez4(): SpuroDateno {
   [ [ 0o0, 0o0, 0o3 ], [ 0o3, 0o3, 0o2 ], [ 0o5, 0o1, 0o3 ] ].forEach(( [ p, dg, l ] ) => ev.push({ t: t0 + p * e8, i: "inanga", f: F(P[dg]), d: l * e8, v: 0o33/0o40, dur: l * e8 }));
   ev.push({ t: t0 + 0o6 * e8, i: "inanga", f: F(P[0o0] - 0o14), d: e8 * 0o2, v: 0o33/0o40, dur: e8 * 0o2 });
 
-  return { events: ev.sort(( a, b ) => a.t - b.t), dur: 0o600 * HE, secs };
+  return { events: ev.sort(( a, b ) => a.t - b.t), bpq: 0o40, ppb: 0o10, dur: 0o600 * HE, secs };
 }

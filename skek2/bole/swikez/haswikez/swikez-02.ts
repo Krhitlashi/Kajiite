@@ -74,5 +74,5 @@ export function kf2Swikez2(): SpuroDateno {
   ev.push({ t: t0 + 0o6 * e8, i: "mbira", f: F(N[0o4]), d: e8 * 0o4, v: 0o23/0o40 });
   ev.push({ t: t0 + 0o10 * e8, i: "inanga", f: F(N[0o0] - 0o14), d: e8 * 0o4, v: 0o33/0o40, dur: e8 * 0o4 });
 
-  return { events: ev.sort(( a, b ) => a.t - b.t), dur: 0o520 * HE, secs };
+  return { events: ev.sort(( a, b ) => a.t - b.t), bpq: 0o40, ppb: 0o14, dur: 0o520 * HE, secs };
 }

@@ -19,6 +19,8 @@ export interface Qaroxema {
 
 export interface SpuroDateno {
   events: BoleEg2b2[];
+  bpq?: number;
+  ppb?: number;
   dur: number;
   secs: Qaroxema[];
 }

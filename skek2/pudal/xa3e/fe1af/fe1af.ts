@@ -25,7 +25,7 @@ export interface TsiicaXa3e {
 
 export const XA3EPAL6 = 0o2;
 export const XA3ETANEKSAK = "tsiicaTanek";
-const XA3ECECAX2L = 0o40;
+const XA3ECECAX2L = 0o200;
 
 const XA3EPLOSTEQ = CAK2P2KUFU3OHENI ? 0o50 : 0o120;
 
@@ -39,7 +39,7 @@ export const XA3EWEH2VEM2 = 0o3;
 
 export const XA3ECUK = 0o2715;
 export const XA3ECUKH6KUNI = 0o1436;
-const XA3ECECAX2LKOL2 = 0o4;
+const XA3ECECAX2LKOL2 = 0o1;
 
 const XA3EMALTSIIKEH6KUNI = CAK2P2KUFU3OHENI ? 0o4 : 0o12;
 const XA3EMALTSIIKETANEKVEM2 = 0o1;

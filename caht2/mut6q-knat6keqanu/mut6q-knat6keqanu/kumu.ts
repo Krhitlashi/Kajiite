@@ -42,10 +42,12 @@ export function s2k61oKuMu(): KuMuN2k {
   };
 }
 
+let tlak2KuMu: () => void = () => { };
 export function s2k61oKuMuT2f(): void {
   NeKaL2S2KuMu.length = 0o0;
   KuMu.push(s2k61oKuMu());
   if ( KuMu.length > 0o40 ) KuMu.shift();
+  tlak2KuMu();
 }
 
 export function vasataS2k61o(KuMuS2k61o: KuMuN2k): void {
@@ -83,6 +85,7 @@ export function neKaL2KufKuMu(): void {
   if ( !KuMuS2k61o ) return;
   NeKaL2S2KuMu.push(s2k61oKuMu());
   vasataS2k61o(KuMuS2k61o);
+  tlak2KuMu();
 }
 
 export function neKaL2S2(): void {
@@ -90,6 +93,7 @@ export function neKaL2S2(): void {
   if ( !KuMuS2k61o ) return;
   KuMu.push(s2k61oKuMu());
   vasataS2k61o(KuMuS2k61o);
+  tlak2KuMu();
 }
 
 interface KuMuLigo {
@@ -100,6 +104,7 @@ interface KuMuLigo {
   vem2Kama: HTMLInputElement;
   tlak2Haskek2: () => void;
   s2tasVeq6k2itaCsaRa: () => void;
+  tlak2KuMu: () => void;
 }
 let hal6da: Float32Array;
 let k6liqani: Uint8Array;
@@ -111,5 +116,6 @@ let s2tasVeq6k2itaCsaRa: () => void;
 
 export function c2kKuMuLigo(KuMuLigo: KuMuLigo): void {
   ( { hal6da, k6liqani, habs2, hapaga, vem2Kama, tlak2Haskek2,
-    s2tasVeq6k2itaCsaRa: s2tasVeq6k2itaCsaRa } = KuMuLigo );
+    s2tasVeq6k2itaCsaRa: s2tasVeq6k2itaCsaRa, tlak2KuMu: tlak2KuMu } = KuMuLigo );
+  tlak2KuMu();
 }

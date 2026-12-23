@@ -23,6 +23,7 @@ const vulaSaxe = document.getElementById("saxe")!;
 const ca12naAranis = document.getElementById("butAranis")!;
 const ca12naNala = document.getElementById("butNala")!;
 const ksakaEnigo = document.getElementById("cafasEnigo") as HTMLInputElement;
+const limigitaEnigo = document.getElementById("cafasLimigita") as HTMLInputElement | null;
 const ca12naKf2Nala = document.getElementById("butKf2Nala")!;
 const vulaNala = document.getElementById("nalaVula")!;
 const ca12naEliri = document.getElementById("nalaVulaEliri")!;
@@ -89,7 +90,7 @@ ca12naNala.addEventListener("click", () => mondVula.h6w6i());
 
 function kf2NalaEl(): void {
   const ksaka = ksakaEnigo.value.trim();
-  kf2Nala({ smino: ksaka || ruvaEnBazo8(hazardaRuva()) });
+  kf2Nala({ smino: ksaka || ruvaEnBazo8(hazardaRuva()), limigita: limigitaEnigo?.checked === true });
   ksakaEnigo.value = "";
   k2fCa1ara();
 }

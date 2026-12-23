@@ -268,6 +268,9 @@ export const AIH: Record<string, string> = {
   "nalaKsaka": "}ʃᴜ j͐ʃᴜ",
   "nalaCafas": "ɽ͑ʃ'w j͑ʃ'ᴜ",
   "catsiinaKf2Nala": "ſɭʞɹ",
+  "nalaLimigita": "j͑ʃ'ᴜ ſɭɜ ſɭᴜ j͐ʃᴜ ʌ }ʃᴜ j͐ʃᴜ",
+  "planedoGlobo": "ʃэȝ ꞁȷ̀ᴜꞇ ʌ ʃᴜ j͐ʃɹ",
+  "planedoPlata": "ſɭᴜ }ʃᴜȝ ꞁȷ̀ᴜꞇ ʌ ʃᴜ j͐ʃɹ",
   "nalaSavitaCatsara": "j͐ʃэ j͑ʃ'ɔ ſ̀ȷᴜȝ ꞁȷ̀ᴜꞇ ʌ }ʃᴜ j͐ʃᴜ",
   "nalaQun2": "ſ͕ɭw }ʃɹ ʌ }ʃᴜ j͐ʃᴜ",
   "ariaNalaRestauri": "ſɭᴜ j͐ʃᴜ",
@@ -277,7 +280,6 @@ export const AIH: Record<string, string> = {
 
   // ⟪ ſ͔ɭᴜ ᶅſɔ 📃 ⟫
   "hate2Haku1o": "ſɭw ſᶘɜ",
-  "ksakat2xaHaku1o": "ſ͔ɭᴜ ᶅſɔ ｡ ʃɔ ｡ j͑ʃп́ꞇ ſɭɔƴ ｡ ſ͕ɭᴜ j͑ʃɜȝ ɭʃɔ ⟅",
   "catsiinaSono": "ʃɜ j͐ʃɔ",
   "catsiinaFamaf": "ſȷᴜ ŋᷠᴜʞ",
   "ariaGaweCatsiina": "ſ͔ɭᴜ ᶅſɔ",

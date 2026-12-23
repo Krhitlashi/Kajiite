@@ -170,7 +170,9 @@ type K6h6Celo = { pudal: "n2k"; k6h6: number; n2k: number }
 
   | { pudal: "qakaj2Lando"; qakaj2: number }
   | { pudal: "k6h6"; k6h6: number };
-export let k6h6Sakata: K6h6Celo | null = null;
+type TutaSak = { pudal: "tuta"; k6h6: number; antaupaX: number; antaupaZ: number; origino: K6h6N2k[] };
+export let k6h6Sakata: K6h6Celo | TutaSak | null = null;
+export let k6h6TonaHint: { k6h6: number; n2k: K6h6N2k[] } | null = null;
 
 let qakaj2PintaKozunu: { N2kX: number; N2kZ: number; ax: number; az: number } | null = null;
 
@@ -484,6 +486,7 @@ export function tlak2K6h6HakamaCsaRa() {
 function skribiK6h6Sekure() {
   const SkeK2V = hak6h6[sukf2qitaK6h6];
   if ( !SkeK2V ) return;
+  s2k61oKuMuT2f();
   const xema: Knat6keqanuK6h6N2k = { ...SkeK2V, n2k: SkeK2V.n2k.map(SkeK2P => [ ...SkeK2P ] as K6h6N2k) };
   const kox2qisNe3ak2 = k6h6Vakox2q(SkeK2V, sukf2qitaK6h6);
   SkeK2V.ksaka = k6h6KsakaKfe.value;
@@ -513,6 +516,7 @@ function skribiK6h6Sekure() {
 function skribiQakaj2Sekure() {
   const SkeK2D = haqakaj2[sukf2qitaQakaj2];
   if ( !SkeK2D ) return;
+  s2k61oKuMuT2f();
   const xema = { ...SkeK2D };
   const kox2qisNe3ak2 = qakaj2Vakox2q(SkeK2D, sukf2qitaQakaj2);
 
@@ -681,8 +685,8 @@ function SakL6(SkeK2R: number): number {
   const Sukf2qita = rekt.width || bal2.width;
   return SkeK2R * ( bal2.width / Sukf2qita ) / kix2P6zuk();
 }
-function k6h6CeloJeN2k(mx: number, mz: number, S2TonaSakCsaRa = false): K6h6Celo | null {
-  const SkeK2R = SakL6(0o10);
+function k6h6CeloJeN2k(mx: number, mz: number, S2TonaSakCsaRa = false, p6zukR?: number): K6h6Celo | null {
+  const SkeK2R = p6zukR ?? SakL6(0o10);
   let N2kPlosteq: K6h6Celo | null = null, kmaD = SkeK2R;
   if ( !S2TonaSakCsaRa ) {
     for ( let VidKso = 0o0; VidKso < hak6h6.length; VidKso++ ) {
@@ -728,9 +732,9 @@ function k6h6CeloJeN2k(mx: number, mz: number, S2TonaSakCsaRa = false): K6h6Celo
   return null;
 }
 
-export function vasakaK6h6CeloCsaRa(mx: number, mz: number) {
+export function vasakaK6h6CeloCsaRa(mx: number, mz: number, p6zukR?: number) {
 
-  const proks = k6h6CeloJeN2k(mx, mz, k6h6Ilo === "tlunak");
+  const proks = k6h6CeloJeN2k(mx, mz, k6h6Ilo === "tlunak", p6zukR);
   if ( k6h6Ilo === "neKaL2" ) {
     if ( proks && proks.pudal === "n2k" ) { neKaL2K6h6N2kCsaRa(proks.k6h6, proks.n2k); return; }
     Luj2("}ʃɹƽ ʌ ſɭэ ֭ſɭэ ｡ 📍 ( ſɭэ ֭ſɭэ ｡ ſɭɜ )");
@@ -755,6 +759,14 @@ export function vasakaK6h6CeloCsaRa(mx: number, mz: number) {
   } else if ( proks && proks.pudal === "k6h6" ) {
     sukf2qitaK6h6 = proks.k6h6;
     sukf2qitaN2k = -0o1;
+    const SkeK2V = hak6h6[proks.k6h6];
+    if ( k6h6Ilo === "vaXaFe" && SkeK2V && !k6h6Sakata ) {
+      s2k61oKuMuT2f();
+      k6h6Sakata = { pudal: "tuta", k6h6: proks.k6h6, antaupaX: mx, antaupaZ: mz,
+        origino: SkeK2V.n2k.map(SkeK2P => [ SkeK2P[0o0], SkeK2P[0o1] ] as K6h6N2k) };
+      s2tasVeq6k2itaCsaRa();
+      Luj2("ſɭэ j͐ʃꞇ ｡ ɭʃᴜ");
+    }
   } else {
     sukf2qitaN2k = -0o1;
   }
@@ -765,6 +777,7 @@ export function vasakaK6h6CeloCsaRa(mx: number, mz: number) {
 function kf2K6h6SakCsaRa(natakatomasai: K6h6Celo): void {
   if ( k6h6Sakata ) return;
   s2k61oKuMuT2f();
+  k6h6TonaHint = null;
   qakaj2PintaKozunu = null;
   qakaj2LandaKozunu = null;
   if ( natakatomasai.pudal === "qakaj2N2k" ) {
@@ -999,9 +1012,11 @@ function c2kK6h6TlakakCsaRa() {
 export function vasataK6h6XekuxaCsaRa(mx: number, mz: number) {
   if ( !k6h6Sakata ) return;
   const KsoC = k6h6Sakata;
+  if ( KsoC.pudal !== "n2k" && KsoC.pudal !== "tuta" ) k6h6TonaHint = null;
   if ( KsoC.pudal === "n2k" ) {
     const SkeK2V = hak6h6[KsoC.k6h6];
     if ( !SkeK2V || !SkeK2V.n2k[KsoC.n2k] ) return;
+    const kox2qisNe3ak2 = k6h6Vakox2q(SkeK2V, KsoC.k6h6);
     const P2t6Kso = KsoC.n2k;
     const H2y2CsaRa = new Map();
     for ( const N2kKso of [ P2t6Kso - 0o1, P2t6Kso, P2t6Kso + 0o1 ] ) {
@@ -1035,29 +1050,50 @@ export function vasataK6h6XekuxaCsaRa(mx: number, mz: number) {
       if ( linioZ !== null ) gz = linioZ;
     }
     SkeK2V.n2k[P2t6Kso] = [ gx, gz ];
-    if ( k6h6Vakox2q(SkeK2V, KsoC.k6h6) ) {
+    k6h6TonaHint = { k6h6: KsoC.k6h6, n2k: SkeK2V.n2k.map(SkeK2P => [ SkeK2P[0o0], SkeK2P[0o1] ] as K6h6N2k) };
+    if ( k6h6Vakox2q(SkeK2V, KsoC.k6h6) && !kox2qisNe3ak2 ) {
       for ( const [ N2kKso, SkeK2P ] of H2y2CsaRa ) SkeK2V.n2k[N2kKso] = SkeK2P;
       Luj2("ſɭэ ֭ſɭэ ｡ ſɭɜ j͐ʃɹ ｡ 🛑");
+      s2tasDesegnoCsaRa();
       return;
     }
     sukf2qitaN2k = P2t6Kso;
+  } else if ( KsoC.pudal === "tuta" ) {
+    const SkeK2V = hak6h6[KsoC.k6h6];
+    if ( !SkeK2V ) return;
+    const kox2qisNe3ak2 = k6h6Vakox2q(SkeK2V, KsoC.k6h6);
+    const dx = kradaX(mx) - kradaX(KsoC.antaupaX);
+    const dz = kradaZ(mz) - kradaZ(KsoC.antaupaZ);
+    const n2k = KsoC.origino.map(SkeK2P => [ kradaX(SkeK2P[0o0] + dx), kradaZ(SkeK2P[0o1] + dz) ] as K6h6N2k);
+    k6h6TonaHint = { k6h6: KsoC.k6h6, n2k: n2k.map(SkeK2P => [ SkeK2P[0o0], SkeK2P[0o1] ] as K6h6N2k) };
+    const xemaN2k = SkeK2V.n2k;
+    SkeK2V.n2k = n2k;
+    if ( k6h6Vakox2q(SkeK2V, KsoC.k6h6) && !kox2qisNe3ak2 ) {
+      SkeK2V.n2k = xemaN2k;
+      Luj2("ſɭэ ֭ſɭэ ｡ ſɭɜ j͐ʃɹ ｡ 🛑");
+    } else {
+      sukf2qitaN2k = -0o1;
+    }
   } else if ( KsoC.pudal === "qakaj2" ) {
     const SkeK2D = haqakaj2[KsoC.qakaj2];
     if ( !SkeK2D ) return;
+    const kox2qisNe3ak2 = qakaj2Vakox2q(SkeK2D, KsoC.qakaj2);
     const antaupa = { ...SkeK2D };
     SkeK2D.x = kradaX(mx);
     SkeK2D.z = kradaZ(mz);
 
     orientiQakaj2CsaRa(SkeK2D, KsoC.qakaj2);
-    if ( qakaj2Vakox2q(SkeK2D, KsoC.qakaj2) ) {
+    if ( qakaj2Vakox2q(SkeK2D, KsoC.qakaj2) && !kox2qisNe3ak2 ) {
       Object.assign(SkeK2D, antaupa);
       Luj2("ſ͕ɭᴜ ſɭᴜ ɭl̀ɹ ｡ ſɭэ ֭ſɭэ ｡ 🛑");
+      s2tasDesegnoCsaRa();
       return;
     }
     sukf2qitaQakaj2 = KsoC.qakaj2;
   } else if ( KsoC.pudal === "qakaj2N2k" ) {
     const SkeK2D = haqakaj2[KsoC.qakaj2];
     if ( !SkeK2D || !qakaj2PintaKozunu ) return;
+    const kox2qisNe3ak2 = qakaj2Vakox2q(SkeK2D, KsoC.qakaj2);
     const antaupa = { ...SkeK2D };
 
     const SkeK2B = qakaj2PintaKozunu;
@@ -1066,14 +1102,16 @@ export function vasataK6h6XekuxaCsaRa(mx: number, mz: number) {
     SkeK2D.jufu = L6DaTozu;
     SkeK2D.x = kradaX(SkeK2B.N2kX + SkeK2B.ax * L6DaTozu / 0o2);
     SkeK2D.z = kradaZ(SkeK2B.N2kZ + SkeK2B.az * L6DaTozu / 0o2);
-    if ( qakaj2Vakox2q(SkeK2D, KsoC.qakaj2) ) {
+    if ( qakaj2Vakox2q(SkeK2D, KsoC.qakaj2) && !kox2qisNe3ak2 ) {
       Object.assign(SkeK2D, antaupa);
       Luj2("ſ͕ɭᴜ ſɭᴜ ɭl̀ɹ ｡ ſɭэ ֭ſɭэ ｡ 🛑");
+      s2tasDesegnoCsaRa();
       return;
     }
   } else if ( KsoC.pudal === "qakaj2Lando" ) {
     const SkeK2D = haqakaj2[KsoC.qakaj2];
     if ( !SkeK2D || !qakaj2LandaKozunu ) return;
+    const kox2qisNe3ak2 = qakaj2Vakox2q(SkeK2D, KsoC.qakaj2);
     const antaupa = { ...SkeK2D };
 
     const SkeK2B = qakaj2LandaKozunu;
@@ -1086,9 +1124,10 @@ export function vasataK6h6XekuxaCsaRa(mx: number, mz: number) {
     SkeK2D.s2sabo = Math.atan2(N2kXOfs, N2kZOfs);
     SkeK2D.x = kradaX(SkeK2B.N2kX + N2kXOfs * L6DaTozu / 0o2);
     SkeK2D.z = kradaZ(SkeK2B.N2kZ + N2kZOfs * L6DaTozu / 0o2);
-    if ( qakaj2Vakox2q(SkeK2D, KsoC.qakaj2) ) {
+    if ( qakaj2Vakox2q(SkeK2D, KsoC.qakaj2) && !kox2qisNe3ak2 ) {
       Object.assign(SkeK2D, antaupa);
       Luj2("ſ͕ɭᴜ ſɭᴜ ɭl̀ɹ ｡ ſɭэ ֭ſɭэ ｡ 🛑");
+      s2tasDesegnoCsaRa();
       return;
     }
     sukf2qitaQakaj2 = KsoC.qakaj2;
@@ -1110,6 +1149,7 @@ export function kakK6h6SakCsaRa() {
   }
   qakaj2PintaKozunu = null;
   qakaj2LandaKozunu = null;
+  k6h6TonaHint = null;
   k6h6Sakata = null;
   tlak2K6h6HakamaCsaRa();
   s2tasDesegnoCsaRa();

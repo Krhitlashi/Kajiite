@@ -1,7 +1,7 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ŋᷠw ɭʃэȝ ʌ j͑ʃɜ ſɭ,ᴜ 📃 ⧽≻
 
 import { knat6keqanuDelta, knat6keqanuBs2, tikL6da, tikTsasahatsiq,
-  tikAkvaMasko, tsekeGeneritaT6lima, generitaS2bana } from "../mut6q-havop2/3ohk2ni52sai.js";
+  tikAkvaMasko, tsekeGeneritaT6lima, generitaS2bana, tsekePlanedaMondo } from "../mut6q-havop2/3ohk2ni52sai.js";
 import { SKULPTAAKVANIVELO,
   SKULPTAAKTIVA, SKULPTA, SKULPTAORIGINO, SKULPTAPASO } from "../mut6q-havop2/kxe.js";
 import { bsej2kuqQoxa } from "../../skek2/p6kpu/mapqoxa.js";
@@ -176,10 +176,11 @@ function kf2Akva(): LasKek2 | null {
   let akva: LasKek2 | null = null;
   if ( SKULPTAAKTIVA ) {
     const bal2 = kxeBal2();
+    const sferaMondo = tsekePlanedaMondo();
     akva = vek2feTsasa(
       SKULPTA, SKULPTAPASO, SKULPTAORIGINO as [number, number],
       nex2caL6da,
-      ( raqa, kaq ) => bsej2kuqQoxa(bal2.qoxa, bal2.pal6, raqa, kaq),
+      ( raqa, kaq ) => sferaMondo || bsej2kuqQoxa(bal2.qoxa, bal2.pal6, raqa, kaq),
       tikTsasahatsiq(), tikAkvaMasko(),
 
       { vem2: SKULPTAAKVANIVELO, tsofLas: tsekeGeneritaT6lima() } );

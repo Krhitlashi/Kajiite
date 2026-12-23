@@ -199,6 +199,9 @@ export const KM: Record<string, string> = {
   "nalaKsaka": "ពិភពលោក",
   "nalaCafas": "ពូជ",
   "catsiinaKf2Nala": "បង្កើត",
+  "nalaLimigita": "កំណត់ពិភពលោកតាមទម្រង់បច្ចុប្បន្ន",
+  "planedoGlobo": "ស្វែងភព",
+  "planedoPlata": "ផែនទី Equal Earth",
   "nalaSavitaCatsara": "ពិភពលោកដែលបានរក្ទក់",
   "nalaQun2": "មិនទាន់មានពិភពលោកដែលបានរក្ទក់ទេ",
   "ariaNalaRestauri": "បន្ត",
@@ -207,7 +210,6 @@ export const KM: Record<string, string> = {
   "catsiinaVetlaqiEliri": "រក្ទក់ និង ចេញពីពិភពលោក។",
 
   "hate2Haku1o": "ការកំណត់",
-  "ksakat2xaHaku1o": "ភាសា, សំឡេង, តន្ត្រី, សម្លៀកបំពាក់។",
   "catsiinaSono": "សំឡេង",
   "catsiinaFamaf": "សំឡេងផ្ទៃខាងក្រោយ",
   "ariaGaweCatsiina": "ភាសា",

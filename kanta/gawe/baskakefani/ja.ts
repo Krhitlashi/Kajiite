@@ -199,6 +199,9 @@ export const JA: Record<string, string> = {
   "nalaKsaka": "ワールド",
   "nalaCafas": "シード",
   "catsiinaKf2Nala": "作成",
+  "nalaLimigita": "世界を現在の形に制限する",
+  "planedoGlobo": "球体",
+  "planedoPlata": "正積地球地図",
   "nalaSavitaCatsara": "保存済みワールド",
   "nalaQun2": "保存されたワールドはまだありません",
   "ariaNalaRestauri": "再開",
@@ -207,7 +210,6 @@ export const JA: Record<string, string> = {
   "catsiinaVetlaqiEliri": "保存してワールドから出る。",
 
   "hate2Haku1o": "設定",
-  "ksakat2xaHaku1o": "言語、音、音楽、ワードローブ。",
   "catsiinaSono": "音",
   "catsiinaFamaf": "背景ノイズ",
   "ariaGaweCatsiina": "言語",

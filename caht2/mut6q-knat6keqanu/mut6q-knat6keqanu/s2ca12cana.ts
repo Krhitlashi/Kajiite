@@ -7,6 +7,7 @@ import type { KradKaCsa } from "./havecax2l.js";
 import { kx2weh2, kx2K2feDeklik6h6CsaRa } from "./1ane.js";
 import { s2tasTsasaS2tlohk2saiCsaRa, tsekeTsasaK2pa } from "./1asa.js";
 import { kradaN2kX, kradaN2kZ, kradaPaso } from "./krado.js";
+import { h6kuniQoxa, type Bal2Qoxa } from "../../../skek2/p6kpu/mapqoxa.js";
 
 const ALTSKALO = 0o1/0o10;
 function kvantiguL6da(SkeK2V: number): number {
@@ -68,6 +69,8 @@ export function siicatsiicanaApliki(N2kXCenter: number, N2kZCenter: number, SkeK
 
       const SkeK2D = Math.max(Math.abs(N2kX - N2kXCenter), Math.abs(N2kZ - N2kZCenter));
       if ( SkeK2D > SkeK2R ) continue;
+      const [ QoxaKso, Pal6Kso ] = qoxa();
+      if ( h6kuniQoxa(QoxaKso, Pal6Kso, N2kX, N2kZ) > 0o0 ) continue;
       const Ca1ara = 0o1 - ( SkeK2D / SkeK2R ) * ( SkeK2D / SkeK2R );
       const idx = BaHaSkeK2Z * KubK2 + BaHaSkeK2X;
 
@@ -162,6 +165,7 @@ interface S2l2meLigo {
   s2tasVeq6k2itaCsaRa: () => void;
   ka5ikKama: HTMLInputElement;
   g2saKama: HTMLInputElement;
+  qoxa: () => [ Bal2Qoxa, number ];
   muso: () => CaN2kS2k61o;
 }
 let hal6da: Float32Array;
@@ -177,13 +181,14 @@ let s2tasDesegnoCsaRa: () => void = () => { };
 let s2tasVeq6k2itaCsaRa: () => void = () => { };
 let ka5ikKama: HTMLInputElement;
 let g2saKama: HTMLInputElement;
+let qoxa: () => [ Bal2Qoxa, number ] = () => [ "t6hk2", 0o200 ];
 let TozuN2k: number | null = null;
 let Sak: S2l2meSak | null = null;
 let CaN2kTlak: () => CaN2kS2k61o = () => ( { TozuN2k: null, Sak: null } );
 
 export function catsaraS2l2meCsaRa(KuMuLigo: S2l2meLigo): void {
   ( { hal6da, k6liqani, habs2, hapaga, KubK2: KubK2, TozuP2t6: TozuP2t6, N2kX0: N2kX0, N2kZ0: N2kZ0, Luj2: Luj2, s2tasDesegnoCsaRa: s2tasDesegnoCsaRa,
-    s2tasVeq6k2itaCsaRa: s2tasVeq6k2itaCsaRa, ka5ikKama, g2saKama } = KuMuLigo );
+    s2tasVeq6k2itaCsaRa: s2tasVeq6k2itaCsaRa, ka5ikKama, g2saKama, qoxa } = KuMuLigo );
   CaN2kTlak = KuMuLigo.muso;
 }
 

@@ -440,13 +440,15 @@ export async function vepaqNalaKanta(
   const tsijeTlunakani = kf2LampTlunakani(vepaqPudal, tsijeHaqar);
   const tsijeK2pa = kf2LampK2pa(tsijeTlunakani, tsijeHaqar);
   for ( const [ haqotawaSefini, haqotawaL6da ] of qakaj2HaqotawaHamaxema ) {
-    const [ kx, kz ] = kradaPunkto(haqotawaSefini, haqotawaL6da);
+    const [ kx, kz ] = s2l2meKekk612sai()
+      ? [ haqotawaSefini, haqotawaL6da ] : kradaPunkto(haqotawaSefini, haqotawaL6da);
     tsijeK2pa(kx, kz, 0o4);
   }
 
   const tsijeKvantoNe3ak2Hatoxemani = tsijeHaqar.length;
   for ( const zace of HatoxemaniK2pa ) {
-    const [ zaceSefini, zaceL6da ] = kradaPunkto(zace.x, zace.z);
+    const [ zaceSefini, zaceL6da ] = s2l2meKekk612sai()
+      ? [ zace.x, zace.z ] : kradaPunkto(zace.x, zace.z);
     if ( zace.pudal === "hxeuxfo" ) {
       tsijeHaqar.push({ x: zaceSefini, z: zaceL6da, y: l6da(zaceSefini, zaceL6da) + 0o1/0o40, s2sabo: zace.s2sabo });
     } else if ( zace.pudal === "hxeuxfoPa12" ) {
@@ -478,7 +480,7 @@ export async function vepaqNalaKanta(
   }
   const hxeuxfoPa12Haqar = HatoxemaniK2pa.filter(zace => zace.pudal === "hxeuxfoPa12");
   const k6h6Xa3eTsiike = ( raqa: number, kaq: number, surok: number ) => {
-    const qox2n2kQakaj2 = Math.ceil(surok / kozuP2somani) + 0o1;
+    const qox2n2kQakaj2 = Math.max(0o1, Math.ceil(surok / kozuP2somani));
     const qox2n2kRaqa = Math.floor(raqa / kozuP2somani), qox2n2kKaq = Math.floor(kaq / kozuP2somani);
     const surok2 = surok * surok;
     for ( let raqaK2p2 = -qox2n2kQakaj2; raqaK2p2 <= qox2n2kQakaj2; raqaK2p2++ ) {
@@ -522,7 +524,7 @@ export async function vepaqNalaKanta(
 
   // ⟪ ſȷɔ ſᶘᴜʞ ｡ ſɭэ ֭ſɭэ ʌ }ʃɹƽ ｡ }ʃɹƽ ｡ ſɟᴜ ɭʃw ſɭˬɔƽ ⟅ 📃 ⟫
   const k6h6W2d2 = ( raqa: number, kaq: number, maks: number ): number => {
-    const qox2n2kQakaj2 = Math.ceil(maks / kozuP2somani) + 0o1;
+    const qox2n2kQakaj2 = Math.max(0o1, Math.ceil(maks / kozuP2somani));
     const qox2n2kRaqa = Math.floor(raqa / kozuP2somani), qox2n2kKaq = Math.floor(kaq / kozuP2somani);
     let kmaHafe = Infinity;
     for ( let raqaK2p2 = -qox2n2kQakaj2; raqaK2p2 <= qox2n2kQakaj2; raqaK2p2++ ) {

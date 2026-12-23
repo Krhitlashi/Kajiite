@@ -86,5 +86,5 @@ export function kf2Swikez1(): SpuroDateno {
   ev.push({ t: t0, i: "hiwe", f: F(S[0o0] - 0o14), d: 0o13 * e8, v: 0o33/0o40 });
   ev.push({ t: t0 + 0o10 * e8, i: "hiwe", f: F(S[0o4] - 0o14), d: 0o6 * e8, v: 0o23/0o40 });
 
-  return { events: ev.sort(( a, b ) => a.t - b.t), dur: 0o500 * HE, secs };
+  return { events: ev.sort(( a, b ) => a.t - b.t), bpq: 0o40, ppb: 0o10, dur: 0o500 * HE, secs };
 }

@@ -5,7 +5,7 @@ body { display: block; overscroll-behavior: none; user-select: none; }
 body > canvas, kubapuc2qx2t2 > canvas { touch-action: none; cursor: grab; }
 body > canvas:active, kubapuc2qx2t2 > canvas:active { cursor: grabbing; }
 body > canvas { display: block; border-radius: 0; border: none; position: fixed; inset: 0; }
-kubapuc2qx2t2 > canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+kubapuc2qx2t2 > canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; border: none; border-radius: 0; }
 
 /* ⟪ ɭʃɹ ʃᴜ ʌ j͑ʃɜ ſɭ,ᴜ ⟅ 📃 ⟫ */
 hunanu, kuba, psazDci, teruKo12x, k6liq, tsinaHakama, b6tem2 { position: fixed; inset: 0; }
@@ -42,8 +42,11 @@ x2pa.laqazi { transform: translateX(-50%); opacity: 1; pointer-events: auto; }
 /* ⟪ ɭʃɹ ʃᴜ ʌ ɽ͑ʃ'ᴜ ſ͕ɭᴜ ⟅ 📃 ⟫ */
 kubapuc2qx2t2 { position: fixed; inset: 0; z-index: 6; display: grid; place-items: center; }
 .sozanu.laqazi { scale: 1; opacity: 1; pointer-events: auto; }
-kubapuc2qx2t2.bal2 { z-index: 7; place-items: stretch; background: none; }
+kubapuc2qx2t2.bal2 { z-index: 7; place-items: stretch; overflow: hidden; border-radius: 0; background: var(--ច្ហិវេហិ); -webkit-backdrop-filter: var(--ច្ហិនី); backdrop-filter: var(--ច្ហិនី); }
 kubapuc2qx2t2.bal2 > thala { display: none; }
+kubapuc2qx2t2 > cac2w2qbal2 { display: none; position: absolute; z-index: 2; inset-block-start: calc(24px + var(--សុហ្រា)); inset-inline-start: calc(24px + var(--ច្តាមា)); inline-size: 84px; block-size: 84px; box-sizing: border-box; border: var(--សាកព៏); border-radius: 24px; transform: rotate(45deg); pointer-events: none; }
+kubapuc2qx2t2.bal2:not(.planedo) > cac2w2qbal2 { display: block; }
+kubapuc2qx2t2 > cac2w2qbal2 > canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; border: none; border-radius: 0; transform: rotate(-45deg); }
 kubapuc2qx2t2 > thala { position: relative; max-inline-size: 512px; max-block-size: calc(100% - 64px); overflow: auto; padding: var(--អារេងព៏); justify-content: start; }
 kubapuc2qx2t2 maxema { display: flex; justify-content: center; flex-wrap: wrap; min-inline-size: 0; }
 kubapuc2qx2t2 > button { position: absolute; z-index: 1; top: calc(var(--អារេងព៏) + var(--សុហ្រា)); writing-mode: horizontal-tb; }
@@ -51,12 +54,14 @@ kubapuc2qx2t2 > button:first-of-type { right: calc(var(--អារេងព៏) 
 kubapuc2qx2t2 > sabosuc2w2q { position: absolute; z-index: 1; top: calc(var(--អារេងព៏) + var(--សុហ្រា)); right: calc(var(--អារេងព៏) + var(--ព្តាមា) + 60px); inline-size: auto; display: none; gap: var(--អារេង); writing-mode: horizontal-tb; }
 kubapuc2qx2t2.bal2 > sabosuc2w2q { display: flex; }
 kubapuc2qx2t2 > sabosuc2w2q > button { inline-size: 52px; block-size: 52px; }
+kubapuc2qx2t2 > #kubapuc2qx2t2PlanedoSukf2q { display: none; left: 50%; right: auto; transform: translateX(-50%); }
+kubapuc2qx2t2.bal2.planedo > #kubapuc2qx2t2PlanedoSukf2q { display: flex; }
+kubapuc2qx2t2.bal2.planedo > #kubapuc2qx2t2QoxaSukf2q { display: none; }
 
 /* ⟪ ɭʃɹ ʃᴜ ʌ ɭʃɔƴ ⟅ 📃 ⟫ */
 cac2w2q { position: fixed; z-index: 3; top: calc(var(--អារេងព៏) + var(--សុហ្រា)); right: calc(var(--អារេងព៏) + var(--ព្តាមា)); inline-size: 56px; block-size: 56px; display: grid; place-items: center; overflow: hidden; border-radius: var(--អិត្ភេ); border: var(--សាកព៏); cursor: pointer; touch-action: manipulation; }
 cac2w2q > div { position: absolute; inset: 0; will-change: transform; }
-cac2w2q span { position: absolute; top: 0; left: 50%; transform: translateX(-50%); color: #fff; -webkit-text-stroke: 2px #000; paint-order: stroke fill; text-shadow: 0 0 2px #000; }
-cac2w2q > div::before { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); inline-size: var(--sagoGpukaz, 0px); block-size: var(--sagoGpukaz, 0px); background-image: var(--sago, none); background-repeat: no-repeat; background-position: center; background-size: contain; }
+cac2w2q span { position: absolute; top: 0; left: 50%; transform: translateX(-50%); color: var(--ក្ព៏); -webkit-text-stroke: 2px var(--អិតិល); paint-order: stroke fill; }
 cac2w2q > canvas { inline-size: 100%; block-size: 100%; }
 
 /* ⟪ ɭʃɹ ʃᴜ ʌ ſɭᴜ ſןɹ ⟅ 📃 ⟫ */
@@ -94,6 +99,8 @@ section:has(> sabosuc2w2q) > .ksakap2sa { align-self: stretch; }
 section > section > ciihii { padding: var(--អារេង); gap: var(--អារេងមិ); }
 section > section > sabosuc2w2q { display: grid; gap: var(--អារេងមិ); grid-template-columns: repeat(2, minmax(0, 1fr)); }
 ciihii > sabosuc2w2q { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--អារេងមិ); overflow: auto; }
+#limigitaEtikedo { display: flex; align-items: center; gap: var(--អារេងមិ); cursor: pointer; }
+#limigitaEtikedo input { flex: none; inline-size: 24px; block-size: 24px; margin: 0; }
 thala > div:has(> ciihii) { display: grid; grid-template-columns: 64px 1fr; align-items: center; }
 thala > div:first-of-type > ciihii { flex-direction: row; align-items: center; }
 thala > div:first-of-type > ciihii input[type="range"] { flex: 1; min-inline-size: 0; }

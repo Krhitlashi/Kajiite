@@ -1,6 +1,7 @@
 // ≺⧼ ſɭᴜ ɭʃᴜ 📃 ⧽≻
 
 import { ka5ikH6kuni } from "../../skek2/p6kpu/mapqoxa.js";
+import { tsekePlanedaMondo } from "../mut6q-havop2/3ohk2ni52sai.js";
 import type { Bal2Qoxa } from "../../skek2/p6kpu/mapqoxa.js";
 import { tsekeLaqazbolesai, sfx } from "../../skek2/bole/bole-s2t2bakano.js";
 import { l6da, tsasa, tsasaVem2 } from "../nala/mut6q-soza.js";
@@ -56,12 +57,22 @@ export function kf2Katama( vop2k2we: KatamaVop2k2we ): Katama {
     let sef4Sefini = masax2z.raqa.x + ( teruSefini * vaxafaL6da + ptamasaiSefini * vaxafaSefini ) * seheni * vasakaTif;
     let sef4L6da = masax2z.raqa.z + ( teruL6da * vaxafaL6da + ptamasaiL6da * vaxafaSefini ) * seheni * vasakaTif;
 
-    const h6kuniKa5ik = ka5ikH6kuni(bal2Qoxa, bal2Pal6, Math.atan2(sef4L6da, sef4Sefini)) - 0o3;
-    const h6kuni = Math.hypot(sef4Sefini, sef4L6da);
-    if ( h6kuni > h6kuniKa5ik ) {
-      const vap6zukani = h6kuniKa5ik / h6kuni;
-      sef4Sefini *= vap6zukani;
-      sef4L6da *= vap6zukani;
+    if ( tsekePlanedaMondo() ) {
+      const rando = 0o570;
+      const h6kuni = Math.hypot(sef4Sefini, sef4L6da);
+      if ( h6kuni > rando ) {
+        const vap6zukani = rando / h6kuni;
+        sef4Sefini *= vap6zukani;
+        sef4L6da *= vap6zukani;
+      }
+    } else {
+      const h6kuniKa5ik = ka5ikH6kuni(bal2Qoxa, bal2Pal6, Math.atan2(sef4L6da, sef4Sefini)) - 0o3;
+      const h6kuni = Math.hypot(sef4Sefini, sef4L6da);
+      if ( h6kuni > h6kuniKa5ik ) {
+        const vap6zukani = h6kuniKa5ik / h6kuni;
+        sef4Sefini *= vap6zukani;
+        sef4L6da *= vap6zukani;
+      }
     }
 
     const { kf2Kolizionsai, kf2Qakaj2nKolizionsai, qakaj2TeruHal6da, k6h6TeruHal6da } = hapat6.hasap2;
