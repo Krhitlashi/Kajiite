@@ -35,16 +35,16 @@ export function kf2Swikez3(): SpuroDateno {
     }
   }
 
-  secs.push({ n: "slenthem , ſɭэ ſɭ,w , ֭ſɭэ ᶅſэ", a: 0o0, b: 0o4 * bar });
+  secs.push({ n: "slenthem ʌ ſɭэ ʌ ſɭ,w ʌ ֭ſɭэ ᶅſэ", a: 0o0, b: 0o4 * bar });
   ev.push({ t: 0o0, i: "slenthem", f: F(SL[0o0] - 0o14), d: e8 * 0o6, v: 0o55/0o100 });
   [ [ 0o2, 0o2 ], [ 0o10, 0o4 ], [ 0o16, 0o3 ], [ 0o24, 0o1 ], [ 0o30, 0o0 ] ].forEach(( [ p, dg ] ) => ev.push({ t: p * e8, i: "slenthem", f: F(SL[dg]), d: e8 * 0o3, v: 0o43/0o100 }));
   ev.push({ t: 0o34 * e8, i: "guiro", d: e8 * 0o4, v: 0o23/0o40, cresc: 0o1 });
 
-  secs.push({ n: "slenthem , ꞙɭı ʃɜ j͐ʃɔ", a: 0o4 * bar, b: 0o14 * bar }); cycle(0o4 * bar, { guiro: true });
-  secs.push({ n: "ſɭэ ſɭ,w , ſɭᴜ ſ͕ȷɔ , ʃɜ j͐ʃɔ", a: 0o14 * bar, b: 0o24 * bar }); cycle(0o14 * bar, { guiro: true, ocarina: true });
-  secs.push({ n: "mbira , ſɭᴜ ſןᴜ , ꞙɭɿ ʃɜ j͐ʃɔ", a: 0o24 * bar, b: 0o34 * bar }); cycle(0o24 * bar, { guiro: true, kotekan: true });
+  secs.push({ n: "slenthem ʌ ꞙɭı ʃɜ j͐ʃɔ", a: 0o4 * bar, b: 0o14 * bar }); cycle(0o4 * bar, { guiro: true });
+  secs.push({ n: "ſɭэ ʌ ſɭ,w ʌ ſɭᴜ ſ͕ȷɔ ʌ ʃɜ j͐ʃɔ", a: 0o14 * bar, b: 0o24 * bar }); cycle(0o14 * bar, { guiro: true, ocarina: true });
+  secs.push({ n: "mbira ʌ ſɭᴜ ſןᴜ ʌ ꞙɭɿ ʃɜ j͐ʃɔ", a: 0o24 * bar, b: 0o34 * bar }); cycle(0o24 * bar, { guiro: true, kotekan: true });
 
-  secs.push({ n: "ſɭᴜ ſןᴜ , ꞙɭı ʃɜ j͐ʃɔ", a: 0o34 * bar, b: 0o50 * bar });
+  secs.push({ n: "ſɭᴜ ſןᴜ ʌ ꞙɭı ʃɜ j͐ʃɔ", a: 0o34 * bar, b: 0o50 * bar });
   for ( let b = 0o0; b < 0o14; b++ ) {
     const tb = ( 0o34 + b ) * bar;
     ev.push({ t: tb, i: "slenthem", f: F(SL[bal[b % 0o10]]), d: e8 * 0o3, v: 0o43/0o100 });
@@ -58,7 +58,7 @@ export function kf2Swikez3(): SpuroDateno {
     if ( b % 0o4 === 0o0 ) ev.push({ t: tb, i: "kiiqflak", f: F(SL[0o0] - 0o5), d: HE / 0o2, v: 0o63/0o100 });
   }
 
-  secs.push({ n: "ᶅſɜ ֭ſɭᴜ , ſɭɜ ſɭᴜƽ , ꞙɭı", a: 0o50 * bar, b: 0o540 * HE });
+  secs.push({ n: "ᶅſɜ ֭ſɭᴜ ʌ ſɭɜ ſɭᴜƽ ʌ ꞙɭı", a: 0o50 * bar, b: 0o540 * HE });
   const t0 = 0o50 * bar;
   [ [ 0o2, 0o2 ], [ 0o12, 0o4 ], [ 0o22, 0o3 ], [ 0o30, 0o1 ] ].forEach(( [ p, dg ] ) => ev.push({ t: t0 + p * e8, i: "slenthem", f: F(SL[dg]), d: e8 * 0o3, v: 0o55/0o100 }));
   ev.push({ t: t0 + 0o34 * e8, i: "ocarina", f: F(SL2[0o7]), d: e8 * 0o4, v: 0o4/0o10 });

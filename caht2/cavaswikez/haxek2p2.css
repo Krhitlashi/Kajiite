@@ -1,56 +1,26 @@
 /* ≺⧼ j͑ʃп́ꞇ ſɭɔƴ 🎵 📃 ⧽≻ */
 
-html { overflow: hidden; block-size: 100%; inline-size: 100%; }
+html { overflow: hidden; }
 
 body.cepufal {
-  display: flex;
-  width: 100vw;
-  height: 100vh;
-  min-height: 0;
-  padding: var(--អារេងព៏);
-  gap: var(--អារេងចិ);
   overflow-x: auto;
   overflow-y: hidden;
   user-select: auto;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
 }
 body.cepufal > * { flex: none; }
 body.cepufal > h1 { align-self: center; margin: 0; }
-
-body.cepufal > thala.cakaxa {
-  align-self: center;
-  padding: var(--អារេង);
-  border-radius: var(--អិត្ភេពឺ);
-  background-color: var(--តានេកខេលេ);
-  border: var(--សាកព៏);
-}
-body.cepufal > thala.cakaxa > sak {
-  inline-size: auto;
-  block-size: auto;
-  align-self: center;
-  padding: 0;
-  border: 0;
-  background: none;
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: var(--អារេងមិ);
-}
-body.cepufal > thala.cakaxa a { padding: var(--អារេង); border-radius: var(--អិត្ភេ); }
 
 body.cepufal > thala.n2tase {
   align-self: stretch;
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
 }
-thala details.flak > summary { cursor: pointer; }
 
 body.cepufal > canvas#rulo {
   position: static;
   inset: auto;
-  display: block;
   width: auto;
   height: min(100%, 72vh);
   aspect-ratio: 16 / 9;
@@ -64,61 +34,31 @@ body.cepufal > canvas#rulo[data-c2w2q="cepu"] {
   height: min(100%, 96vh);
   aspect-ratio: 9 / 16;
 }
-body.cepufal > canvas#rulo[data-ilo="sukf2qi"] { cursor: default; }
-body.cepufal > canvas#rulo[data-ilo="k2f"] { cursor: crosshair; }
-body.cepufal > canvas#rulo[data-ilo="h2li"] { cursor: not-allowed; }
 
 #instrCatsara,
 #qaroxemaCatsara {
   display: flex;
-  flex-direction: row;
   flex-wrap: wrap;
-  align-content: flex-start;
+  align-items: center;
   align-self: center;
+  align-content: flex-start;
   gap: var(--អារេងមិ);
   max-inline-size: 100%;
   min-block-size: 0;
   flex: none;
 }
 
-#instrCatsara > haksaka {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  align-self: center;
-  gap: var(--អារេងមិ);
-  padding: var(--អារេងមិ);
-  border: var(--សាកព៏);
-  border-radius: var(--អិត្ភេមិ);
-  background-color: var(--តានេកខេលេ);
-  flex: none;
-}
-#instrCatsara > haksaka[aria-pressed="true"] {
-  background-color: var(--តានេក២);
-  border-color: var(--ក្ព៏២);
-}
-#instrCatsara > haksaka[data-muta="true"] { opacity: 0.5; }
-#instrCatsara > haksaka > p { cursor: pointer; padding: var(--អារេងមិ); white-space: nowrap; }
-#instrCatsara > haksaka > button {
-  block-size: 40px;
-  inline-size: 40px;
-  min-block-size: 0;
-  padding: 0;
-  border-radius: var(--អិត្ភេមិ);
-  flex: none;
-}
+#instrCatsara > ca12na { flex: none; }
+#instrCatsara > ca12na[data-muta="true"] { opacity: 0.5; }
+#instrCatsara > ca12na > p { cursor: pointer; white-space: nowrap; }
 
 #qaroxemaCatsara > ciihii {
-  flex-direction: column;
+  flex: none;
   align-items: center;
-  align-self: center;
   gap: var(--អារេងមិ);
   padding: var(--អារេងមិ);
-  border-radius: var(--អិត្ភេមិ);
-  flex: none;
 }
 #qaroxemaCatsara > ciihii > input {
-  align-self: center;
   block-size: 32px;
   inline-size: 200px;
   padding: var(--អារេងមិ);
@@ -126,7 +66,6 @@ body.cepufal > canvas#rulo[data-ilo="h2li"] { cursor: not-allowed; }
 }
 #qaroxemaCatsara > ciihii > sabosuc2w2q {
   inline-size: auto;
-  align-self: center;
   flex-wrap: nowrap;
   gap: var(--អារេងមិ);
 }
