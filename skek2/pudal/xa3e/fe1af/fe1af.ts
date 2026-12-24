@@ -88,6 +88,9 @@ export function kf2Xa3eTanekPucuta(xaqadiCecax2l: THREE.BufferGeometry, vem2: nu
   }
   const vecax2lani = xaqadiCecax2l.getIndex();
   if ( vecax2lani ) cecax2l.setIndex(vecax2lani);
+  // Every chunk shares the same vertices: measure them once, not once per chunk.
+  if ( xaqadiCecax2l.boundingSphere === null ) xaqadiCecax2l.computeBoundingSphere();
+  cecax2l.boundingSphere = xaqadiCecax2l.boundingSphere;
 
   cecax2l.setAttribute("tsiicaSlafCax2l", slafCax2l
     ?? new THREE.InstancedBufferAttribute(new Float32Array(vem2 * 0o2), 0o2));
@@ -235,30 +238,23 @@ export async function vepaqXa3eTanek(
 ): Promise<void> {
   const pukek = kf2Xa3eTanekPukek();
   const tanekHate = kf2TanekHate(qena);
-  const hunaqQoxa: THREE.BufferGeometry[] = [];
+  // Each detail level holds the tufts and the undergrowth between them, so a chunk is one draw.
+  const hatanekQoxa: THREE.BufferGeometry[][] = [];
   for ( let hunaqK2fe = 0o0; hunaqK2fe < XA3EWEH2VEM2; hunaqK2fe++ ) {
-    hunaqQoxa.push(vepaqXa3eQoxaKefou(XA3EKXASAHAKANI, vek2fe,
-      XA3ECUK + hunaqK2fe * XA3ECUKH6KUNI));
+    const cuk = XA3ECUK + hunaqK2fe * XA3ECUKH6KUNI;
+    const soza = ( has2nasce?: number, vepat6 = 0o1, sefini = 0o1 ): THREE.BufferGeometry =>
+      vepaqXa3eQoxaKefou(XA3EKXASAHAKANI, vek2fe, cuk, has2nasce, false, vepat6, sefini);
+    const wuk2 = ( vepat6 = 0o1, sefini = 0o1 ): THREE.BufferGeometry =>
+      vepaqXa3eQoxaKefou(XA3EKXASAHAKANI, XA3EWUK2VEK2FE, cuk, XA3EWUK2TANEKVEM2, true, vepat6, sefini);
+    const wuk2Qoxa = wuk2();
+    hatanekQoxa.push([
+      vakox2qB6Vecax2l([ soza(), wuk2Qoxa ]),
+      vakox2qB6Vecax2l([ soza(XA3EMALTSIIKETANEKVEM2), wuk2Qoxa ]),
+      ...XA3EKOBESAI.map(({ vepat6, sefini }) => vakox2qB6Vecax2l([
+        soza(XA3EMALTSIIKETANEKVEM2, vepat6, sefini), wuk2(vepat6, sefini) ])),
+    ]);
+    await kol2();
   }
-
-  // ⟨ ſȷɔ ſᶘᴜʞ ⟅ 📃 ⟩
-  const wuk2Qoxa: THREE.BufferGeometry[] = [];
-  for ( let hunaqK2fe = 0o0; hunaqK2fe < XA3EWEH2VEM2; hunaqK2fe++ ) {
-    wuk2Qoxa.push(vepaqXa3eQoxaKefou(XA3EKXASAHAKANI, XA3EWUK2VEK2FE,
-      XA3ECUK + hunaqK2fe * XA3ECUKH6KUNI, XA3EWUK2TANEKVEM2, true));
-  }
-
-  const maltsiikeQoxa: THREE.BufferGeometry[] = [];
-  for ( let hunaqK2fe = 0o0; hunaqK2fe < XA3EWEH2VEM2; hunaqK2fe++ ) {
-    maltsiikeQoxa.push(vepaqXa3eQoxaKefou(XA3EKXASAHAKANI, vek2fe,
-      XA3ECUK + hunaqK2fe * XA3ECUKH6KUNI, XA3EMALTSIIKETANEKVEM2));
-  }
-  const kobesaiQoxa = hunaqQoxa.map(( _, hunaqK2fe ) => XA3EKOBESAI.map(kobesai =>
-    vepaqXa3eQoxaKefou(XA3EKXASAHAKANI, vek2fe, XA3ECUK + hunaqK2fe * XA3ECUKH6KUNI,
-      XA3EMALTSIIKETANEKVEM2, false, kobesai.vepat6, kobesai.sefini)));
-  const wuk2KobesaiQoxa = hunaqQoxa.map(( _, hunaqK2fe ) => XA3EKOBESAI.map(kobesai =>
-    vepaqXa3eQoxaKefou(XA3EKXASAHAKANI, XA3EWUK2VEK2FE, XA3ECUK + hunaqK2fe * XA3ECUKH6KUNI,
-      XA3EWUK2TANEKVEM2, true, kobesai.vepat6, kobesai.sefini)));
   const tanekSefini = SKULPTAVEM2 * SKULPTAPASO;
   const k2fePoCecax2l = Math.round(XA3ECECAX2L / XA3EPAL6);
   const cecax2lVem2 = Math.ceil(tanekSefini / XA3ECECAX2L);
@@ -270,7 +266,6 @@ export async function vepaqXa3eTanek(
   const p6zukani = new THREE.Vector3();
   const weh2 = new THREE.Color();
   const mut6qWeh2 = new THREE.Color();
-  const hatRaqa: TsiicaXa3e[][] = hunaqQoxa.map(() => []);
   const bs2Weh2 = kf2Bs2Weh2();
   const xa3eHasukf2qani: TsiicaXa3eHasukf2qani = {
     l6daRaqa, s2tonaK6si, s2tonaK6h6, s2tonaPaq,
@@ -280,21 +275,20 @@ export async function vepaqXa3eTanek(
   let neq2qVem2 = 0o0;
   for ( let kaqCecax2l = 0o0; kaqCecax2l < cecax2lVem2; kaqCecax2l++ ) {
     for ( let raqCecax2l = 0o0; raqCecax2l < cecax2lVem2; raqCecax2l++ ) {
-      for ( let hunaqK2fe = 0o0; hunaqK2fe < hatRaqa.length; hunaqK2fe++ ) hatRaqa[hunaqK2fe].length = 0o0;
+      const hatXa3e: TsiicaXa3e[] = [];
       const xaqadiRaq = xaqadiK2fe + raqCecax2l * k2fePoCecax2l;
       const xaqadiKaq = xaqadiKaqK2fe + kaqCecax2l * k2fePoCecax2l;
       for ( let kaqK2fe = 0o0; kaqK2fe < k2fePoCecax2l; kaqK2fe++ ) {
         for ( let raqK2fe = 0o0; raqK2fe < k2fePoCecax2l; raqK2fe++ ) {
           const xa3e = kf2Xa3eRaqa(xaqadiRaq + raqK2fe, xaqadiKaq + kaqK2fe, xa3eHasukf2qani);
-          if ( xa3e !== null ) hatRaqa[xa3e.hunaq].push(xa3e);
+          if ( xa3e !== null ) hatXa3e.push(xa3e);
         }
       }
-      for ( let hunaqK2fe = 0o0; hunaqK2fe < hatRaqa.length; hunaqK2fe++ ) {
-        const hatXa3e = hatRaqa[hunaqK2fe];
-        if ( hatXa3e.length === 0o0 ) continue;
-        const cecax2l = kf2Xa3eTanekPucuta(hunaqQoxa[hunaqK2fe], hatXa3e.length);
+      if ( hatXa3e.length > 0o0 ) {
+        // One tuft shape per chunk; every tuft still has its own turn, size and colour.
+        const hatanekKek = hatanekQoxa[( raqCecax2l * 0o7 + kaqCecax2l * 0o13 ) % XA3EWEH2VEM2];
+        const cecax2l = kf2Xa3eTanekPucuta(hatanekKek[0o0], hatXa3e.length);
         const slafCax2l = cecax2l.getAttribute("tsiicaSlafCax2l") as THREE.InstancedBufferAttribute;
-        const maltsiike = kf2Xa3eTanekPucuta(maltsiikeQoxa[hunaqK2fe], hatXa3e.length, slafCax2l);
         const cakamaha = new THREE.InstancedMesh(cecax2l, pukek, hatXa3e.length);
         for ( let tom6K2fe = 0o0; tom6K2fe < hatXa3e.length; tom6K2fe++ ) {
           const xa3e = hatXa3e[tom6K2fe];
@@ -309,36 +303,15 @@ export async function vepaqXa3eTanek(
         if ( cakamaha.instanceColor ) cakamaha.instanceColor.needsUpdate = true;
         cakamaha.name = XA3ETANEKSAK;
         cakamaha.matrixWorldAutoUpdate = false;
-
         cakamaha.computeBoundingSphere();
-        const kobesai = kobesaiQoxa[hunaqK2fe].map(kobesaiKek =>
-          kf2Xa3eTanekPucuta(kobesaiKek, hatXa3e.length, slafCax2l));
-
-        // ⟨ ſȷɔ ſᶘᴜʞ ⟅ 📃 ⟩
-        const wuk2Cecax2l = kf2Xa3eTanekPucuta(wuk2Qoxa[hunaqK2fe], hatXa3e.length, slafCax2l);
-        const wuk2Cakamaha = new THREE.InstancedMesh(wuk2Cecax2l, pukek, hatXa3e.length);
-        wuk2Cakamaha.instanceMatrix = cakamaha.instanceMatrix;
-        if ( cakamaha.instanceColor ) {
-          wuk2Cakamaha.instanceColor = cakamaha.instanceColor;
-          wuk2Cakamaha.instanceColor.needsUpdate = true;
-        }
-        wuk2Cakamaha.name = XA3ETANEKSAK;
-        wuk2Cakamaha.matrixWorldAutoUpdate = false;
-        wuk2Cakamaha.computeBoundingSphere();
-        const raqKozunu = ( xaqadiRaq + k2fePoCecax2l * 0o1/0o2 ) * XA3EPAL6;
-        const kaqKxa = ( xaqadiKaq + k2fePoCecax2l * 0o1/0o2 ) * XA3EPAL6;
         tlunakTanek(tanekHate, {
-          cakamaha, raqKozunu, kaqKxa,
-          hatanek: [ cecax2l, maltsiike, ...kobesai ],
+          cakamaha,
+          raqKozunu: ( xaqadiRaq + k2fePoCecax2l * 0o1/0o2 ) * XA3EPAL6,
+          kaqKxa: ( xaqadiKaq + k2fePoCecax2l * 0o1/0o2 ) * XA3EPAL6,
+          hatanek: [ cecax2l, ...hatanekKek.slice(0o1).map(kek =>
+            kf2Xa3eTanekPucuta(kek, hatXa3e.length, slafCax2l)) ],
           hatanekH6kuni: [ XA3EMALTSIIKEH6KUNI, XA3EKOBESAIH6KUNI, XA3EKOBESAIH6KUNI2 ],
         });
-        tlunakTanek(tanekHate, {
-          cakamaha: wuk2Cakamaha, raqKozunu, kaqKxa,
-          hatanek: [ wuk2Cecax2l, ...wuk2KobesaiQoxa[hunaqK2fe].map(kobesaiKek =>
-            kf2Xa3eTanekPucuta(kobesaiKek, hatXa3e.length, slafCax2l)) ],
-          hatanekH6kuni: [ XA3EKOBESAIH6KUNI, XA3EKOBESAIH6KUNI2 ],
-        });
-
         kf23ak2Xa3e();
       }
       if ( ++neq2qVem2 % XA3ECECAX2LKOL2 === 0o0 ) await kol2();

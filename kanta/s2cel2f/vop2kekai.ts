@@ -4,6 +4,7 @@ import * as THREE from "three";
 import { vakox2qVop2kekai } from "../../skek2/p6kpu/hakox2q.js";
 import { kuqaDe, kobeVop2kekai } from "../tahaq/kobe.js";
 import { tbo, knak2fecajasai, HEKE } from "../k2fe/s2cax2l.js";
+import type { PaqkobeKanta } from "../tahaq/paqkobe.js";
 import type { Catu5ek3oheni } from "../tahaq/3ohk2ni52sai.js";
 
 const KAK2SEFINISOZASAI = 0o34;
@@ -18,6 +19,7 @@ export interface Vop2kekai {
   ce3e: ( ceme: boolean ) => void;
   k3ak2: ( catu5ek3oheni?: Catu5ek3oheni ) => void;
   catu5ek3oheni: Catu5ek3oheni | null;
+  paqkobe: PaqkobeKanta | null;
 }
 
 export function kf2Vop2kekai(k2fcakuk: THREE.WebGLRenderer, qena: THREE.Scene,
@@ -119,6 +121,7 @@ export function kf2Vop2kekai(k2fcakuk: THREE.WebGLRenderer, qena: THREE.Scene,
     k2fcakuk,
     ceme: ksaka,
     catu5ek3oheni: null,
+    paqkobe: null,
     ce3e: ( ceme: boolean ) => {
       vop2kekai.ceme = ceme;
       cafasKfe.style.display = ceme ? "block" : "none";

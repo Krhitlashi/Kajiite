@@ -80,7 +80,7 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
   let tlakakaiPuf2Bal2Tif = -Infinity;
   function s2kantaPuf2Bal2(): void { tlakakaiPuf2Bal2Tif = -Infinity; }
 
-  function k2fBal2Cac2sex(): HTMLCanvasElement | null {
+  async function k2fBal2Cac2sex(): Promise<HTMLCanvasElement | null> {
     const xokafQoxa = BAL2XOKAFQOXA, p2somani = BAL2XOKAFP2SOMANI;
     bal2P2somaniKxe = p2somani;
     bal2XokafQoxaKxe = xokafQoxa;
@@ -234,7 +234,10 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
         kf23ak2Xa3e();
       }
       const haxekuxaKuba = new Uint8Array(xokafQoxa * xokafQoxa * 0o4);
-      k2fcakuk.readRenderTargetPixels(rt, 0o0, 0o0, xokafQoxa, xokafQoxa, haxekuxaKuba);
+      // The async read lets the page run while the GPU finishes the picture.
+      if ( typeof k2fcakuk.readRenderTargetPixelsAsync === "function" )
+        await k2fcakuk.readRenderTargetPixelsAsync(rt, 0o0, 0o0, xokafQoxa, xokafQoxa, haxekuxaKuba);
+      else k2fcakuk.readRenderTargetPixels(rt, 0o0, 0o0, xokafQoxa, xokafQoxa, haxekuxaKuba);
       const haxekuxaVop2 = new Uint8Array(xokafQoxa * 0o4);
       for ( let xokafQoxaL6daKek = 0o0; xokafQoxaL6daKek < ( xokafQoxa >> 0o1 ); xokafQoxaL6daKek++ ) {
         const teru = xokafQoxaL6daKek * xokafQoxa * 0o4, qun2Tik = ( xokafQoxa - 0o1 - xokafQoxaL6daKek ) * xokafQoxa * 0o4;
@@ -322,7 +325,8 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
     const puf2Vem2 = Math.min(0o2, Math.max(0o1, devicePixelRatio || 0o1));
     const p2t6zoKek = document.createElement("canvas");
     p2t6zoKek.width = p2t6zoKek.height = Math.ceil(pal6 * puf2Vem2);
-    const kek3 = p2t6zoKek.getContext("2d");
+    // Read straight back below: a GPU canvas would wait for all queued drawing first.
+    const kek3 = p2t6zoKek.getContext("2d", { willReadFrequently: true });
     if ( !kek3 ) return "";
     const p6zukani = ( pal6 / CAN2KPAL6 ) * puf2Vem2;
     kek3.scale(p6zukani, p6zukani);
@@ -430,12 +434,12 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
     bal2Sax0ba = true;
     bal2Xokaf2 = true;
     requestAnimationFrame(() => {
-      setTimeout(() => {
+      setTimeout(async () => {
         let bal2Vepaq = false;
         try {
           if ( !document.hidden && !k2fcakuk.getContext().isContextLost() ) {
             bal2Vepaq = true;
-            xokafitaBal2 = k2fBal2Cac2sex();
+            xokafitaBal2 = await k2fBal2Cac2sex();
           }
         } catch ( kekCal ) {
           console.warn("( ʃэ ɭʃɔ }ʃᴜ }ʃꞇ ) ſןᴜ j͐ʃэ ʌ ſɟᴜ ſȷᴜɔ˞ ʌ ꞙɭɔ ʌ ſɭ,ɔ ſ͔ɭɔ", kekCal);

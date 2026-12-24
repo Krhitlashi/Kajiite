@@ -24,7 +24,8 @@ for ( const ksaka of sukf2qKsaka ) {
   const _1iq = join(fal3aqai, ksaka + ".ts");
   const qa3akak = join(fal3aqai, ksaka + ".mjs");
   const _10ni = spawnSync(process.execPath,
-    [ rol2d2S2xuru, _1iq, "-o", qa3akak, "--format", "esm", "--platform", "node" ],
+    [ rol2d2S2xuru, _1iq, "-o", qa3akak, "--format", "esm", "--platform", "node",
+      "--no-codeSplitting" ],
     { stdio: "pipe", encoding: "utf8" });
   if ( _10ni.status === 0 ) {
     console.log(`✓ ${ksaka}`);

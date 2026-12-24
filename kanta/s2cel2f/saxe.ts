@@ -11,6 +11,7 @@ import {
 import "./lafe.js";
 import { kf2S2k61o, pukxeiCa1araVula } from "./vula.js";
 import { sax0baGrafika } from "./grafika.js";
+import { KEV2FE } from "./kev2fe.js";
 import type { Bole } from "./bole.js";
 import { laqaziSargxaTlohk2nik2p2 } from "../tahaq/scena/3ohk2nik2p2.js";
 
@@ -129,3 +130,9 @@ const ku1oVulaKanta = kf2S2k61o("ku1oVula", () => {
 
 ca12naHaku1o.addEventListener("click", () => ku1oVulaKanta.h6w6i());
 sax0baGrafika(document.getElementById("ku1oVula")!);
+document.getElementById("butKev2fe")?.addEventListener("click", () => {
+  const ruva = new URL(window.location.href);
+  ruva.searchParams.set("bench", "1");
+  window.location.href = ruva.toString();
+});
+if ( KEV2FE ) bokNala(certigiCxefanNala());

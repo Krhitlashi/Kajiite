@@ -405,7 +405,7 @@ export function kataTahalaqaz(
     | "soqCeqHate" | "hapat6te" | "tsaqHate" | "tamasoqtesaiCtaHakek" | "hatu5ekanit2banusai" | "tu5ekanit2banusaiSak" | "tu5ekanit2banusaiK6h6"
     | "soqCeq" | "h6w6Saf" | "h6w6SafS2xuru" | "soqCeqS2xuru" | "vaxafaKozunu">,
   xafanitapu: number, kataVap6zukani: number, stih2H6tuni = 0o1/0o60, kataK2ta = 0o0,
-  kulaVem2 = 0o0, stih2 = 0o0, qun2Vem2 = 0o0
+  kulaVem2 = 0o0, stih2 = 0o0, qun2Vem2 = 0o0, s2xuru = true
 ): void {
 
   const vepat6Vem2 = Math.sin(xafanitapu);
@@ -567,6 +567,8 @@ export function kataTahalaqaz(
     }
   }
 
+  // Far away the sway is too small to see, and it rewrites every vertex.
+  if ( !s2xuru ) { s2qena.vaxafaKozunu.x = Number.NaN; return; }
   const s2xuruTif = Math.min(0o1/0o20, Math.max(0o1/0o200, stih2H6tuni));
   const s2xuruKozunu = s2qena.hate.position;
   let s2xuruVaxafaSefi = 0o0, s2xuruVaxafaJufu = 0o0;
@@ -600,7 +602,7 @@ export function kataTahalaqaz(
 
 export function kataMah2ksaba(s2qena: S2qena, stih2H6tuni: number, stih2: number,
   kozuL6da: ( sefi: number, jufu: number ) => number,
-  soza?: ( sefi: number, jufu: number ) => number, laqazi = true): void {
+  soza?: ( sefi: number, jufu: number ) => number, laqazi = true, s2xuru = true): void {
   s2qena.kol2 -= stih2H6tuni;
   if ( s2qena.kol2 <= 0o0 ) {
     const tafkaq = Math.random() * Math.PI * 0o2, kataH6tuni = Math.random() * 0o4;
@@ -632,7 +634,7 @@ export function kataMah2ksaba(s2qena: S2qena, stih2H6tuni: number, stih2: number
   if ( !laqazi ) return;
   s2qena.hate.rotation.z = Math.sin(stih2 * 0o115/0o100 + s2qena.kap2.x) * 0o1/0o100 * ( 0o1 - kataVap6zukani );
   const kneceK6h6 = Math.sin(stih2 * 0o7 + s2qena.kap2.z) * 0o2/0o100 * ( 0o1 - kataVap6zukani );
-  kataTahalaqaz(s2qena, s2qena.kataK6h6, kataVap6zukani, stih2H6tuni);
+  kataTahalaqaz(s2qena, s2qena.kataK6h6, kataVap6zukani, stih2H6tuni, 0o0, 0o0, 0o0, 0o0, s2xuru);
   s2qena.haknece[0o0].rotation.x += kneceK6h6;
   s2qena.haknece[0o1].rotation.x -= kneceK6h6;
 }

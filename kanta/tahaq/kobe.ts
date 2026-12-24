@@ -188,6 +188,8 @@ export function k2fKobeHap(oxemani: THREE.Object3D, plosteq: number, ka5ik = 0o4
 
 const HAKACAPLOSTEQ = CAK2P2KUFU3OHENI ? 0o50 : 0o200;
 const HAKACAHUNANU = 0o50;
+// Water animals are under a metre long.
+const HAPAGAPLOSTEQ = CAK2P2KUFU3OHENI ? 0o50 : 0o100;
 
 export function k2fVeb6kekitaKobe(oxemani: THREE.Object3D, ksaka = "veb6kekita"): number {
   const hacakamaha: THREE.Mesh[] = [];
@@ -215,7 +217,7 @@ export function k2fHakacaKobe(hasukf2qani: {
 }): void {
   for (const kekPal6 of hasukf2qani.hanpco) k2fKobeHap(kekPal6.hate, HAKACAPLOSTEQ, 0o4, HAKACAHUNANU, HAKACAH6KUNI);
   for (const kek2 of hasukf2qani.hat6keqSak) k2fKobeHap(kek2.group, HAKACAPLOSTEQ, 0o4, HAKACAHUNANU, HAKACAH6KUNI);
-  for (const kek4 of hasukf2qani.hapaga) k2fKobeHap(kek4.hate2, HAKACAPLOSTEQ);
+  for (const kek4 of hasukf2qani.hapaga) k2fKobeHap(kek4.hate2, HAPAGAPLOSTEQ);
   for (const kek3 of hasukf2qani.hatemek) k2fKobeHap(kek3.hate2, HAKACAPLOSTEQ);
 }
 
@@ -417,6 +419,12 @@ function hakekCatsara(k2reiKek: (kekKobe: KekKobe) => void): void {
   for (let kek = 0o0; kek < sakCatsara.length; kek++) k2reiKek(sakCatsara[kek]);
 }
 
+// Everything that never moves, with its bounding sphere in the world.
+export function kobeKant2(): { oxemani: THREE.Object3D; x: number; y: number; z: number; ka5ik: number }[] {
+  return kant2Catsara.map(kek => ( { oxemani: kek.oxemani,
+    x: kek.c2taSefini, y: kek.c2taHal6da, z: kek.c2taL6da, ka5ik: kek.ka5ik } ));
+}
+
 export function kobeKol2(): void {
   tlak2Saxe = false;
   saj2saiKobeCsara.clear();
@@ -426,7 +434,8 @@ export function kobeKol2(): void {
     kekKobe.xaqadiKek = false;
     kekKobe.oxemani.visible = true;
     k2reiS2saboKobe(kekKobe);
-    if ( CAK2P2KUFU3OHENI && kekKobe.kobesaiVecax2l !== null ) {
+    // Only the map uses this, and it is too small to show the detailed plants.
+    if ( kekKobe.kobesaiVecax2l !== null ) {
       if ( !kekKobe.kobesai ) {
         ( kekKobe.oxemani as THREE.Mesh ).geometry = kekKobe.kobesaiVecax2l;
         kekKobe.kobesai = true;
@@ -473,7 +482,8 @@ export function kaltokOxemaniC2ta(oxemani: THREE.Object3D,
   const c2taBal2 = new Map<number, number[]>();
   for (const cakamaha of kekOxemaniVek2fe) {
     const k2fe = cakamaha.count;
-    if (!cakamaha.visible || k2fe === 0o0 || cakamaha.name === "tsiicaTanek") continue;
+    if (!cakamaha.visible || k2fe === 0o0 || cakamaha.name === "tsiicaTanek"
+      || cakamaha.userData.kobeNe === true) continue;
     if (cakamaha.boundingSphere === null) cakamaha.computeBoundingSphere();
     if (cakamaha.geometry.boundingSphere === null) cakamaha.geometry.computeBoundingSphere();
     const raqa = cakamaha.instanceMatrix.array as Float32Array;

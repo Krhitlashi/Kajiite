@@ -951,8 +951,16 @@ export function kf2K2fcakukC2c2k( k2fcakuk: THREE.WebGLRenderer, ku1o: K2fcakukC
             }
             #pragma unroll_loop_end
           #endif
+          #ifdef XA3ESLAFCAX2L
+            // Grass covers the screen many layers deep and keeps an eighth of this outline, so it
+            // takes the smooth term without the edge search.
+            float kWereP6sca = ${0o1}.0 - clamp( dot( pukazC2w2q, pukazCatahaqKox2q ), ${0o0}.0, ${0o1}.0 );
+            float kWereVem2 = kWereP6sca * kWereP6sca * ${0o5 / 0o2}
+              + clamp( ${0o1 / 0o2} - dot( pukazC2w2q, pukaz1ijeC2w2q ) * ${0o1 / 0o2}, ${0o0}.0, ${0o1}.0 ) * ${0o5 / 0o10};
+          #else
           float kWereVem2 = pukazWere( pukazC2w2q, vPukazUv, vPukazPoz,
             pukazTeruKox2q, pukaz1ijeC2w2q, vPukazBary, vPukazFlanko );
+          #endif
           #ifdef PUKAZMUT6Q
             float kTeruVem2 = clamp( dot( pukazC2w2q, pukazTeruKox2q ), ${0o0}.0, ${0o1}.0 );
             float kHagaMut6q = ${0o1}.0 - kTeruVem2;

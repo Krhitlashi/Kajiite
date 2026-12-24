@@ -40,6 +40,9 @@ export function kf2Kagani(p2t6zo: HTMLCanvasElement, b6tem2Kuba: HTMLElement): S
   kf2K2fcakukC2c2k( k2fcakuk, { hahunanu: HUNANUKAK2, hunanuHunaq: THREE.PCFShadowMap,
     pikslaVem2: Math.min( devicePixelRatio, KMAKANAQANIDOMAC2TA ) } );
 
+  // Asking the driver for shader errors makes it finish each shader before starting the next.
+  k2fcakuk.debug.checkShaderErrors = new URLSearchParams(location.search).has("vop2kekai");
+
   k2fcakuk.shadowMap.autoUpdate = false;
   k2fcakuk.shadowMap.needsUpdate = true;
 

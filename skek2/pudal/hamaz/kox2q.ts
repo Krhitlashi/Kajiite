@@ -9,6 +9,27 @@ import type { S2qena } from "../hamaz.js";
 
 const vecax2lBal2 = new Map<string, THREE.BufferGeometry | null>();
 
+// Gives every part the same attributes. Missing ones get ( 0, 0, 0, 1 ), which is what WebGL
+// feeds a shader for an attribute that is not there, so nothing changes on screen.
+function tapuHave( hazace: THREE.BufferGeometry[] ): THREE.BufferGeometry[] {
+  const hahave = new Map<string, number>();
+  for ( const zace of hazace )
+    for ( const [ ksaka, have ] of Object.entries(zace.attributes) ) hahave.set(ksaka, have.itemSize);
+  return hazace.map(zace => {
+    const sef4 = new THREE.BufferGeometry();
+    sef4.setIndex(zace.index);
+    const vem2 = zace.getAttribute("position").count;
+    for ( const [ ksaka, pal6 ] of hahave ) {
+      const have = zace.getAttribute(ksaka);
+      if ( have !== undefined ) { sef4.setAttribute(ksaka, have); continue; }
+      const havop2 = new Float32Array(vem2 * pal6);
+      if ( pal6 === 0o4 ) for ( let kek = 0o3; kek < havop2.length; kek += 0o4 ) havop2[kek] = 0o1;
+      sef4.setAttribute(ksaka, new THREE.BufferAttribute(havop2, pal6));
+    }
+    return sef4;
+  });
+}
+
 function kf2Proksi( cakamaha: THREE.Object3D ): THREE.Group {
   const proksi = new THREE.Group();
   proksi.position.copy(cakamaha.position);
@@ -64,8 +85,9 @@ export function vakox2qS2qena( s2qena: S2qena ): void {
     const ca3aq = hakek.map(({ cakamaha, n2k }) => cakamaha.geometry.uuid + ":" + n2k).join(",");
     let vecax2l = vecax2lBal2.get(ca3aq);
     if ( vecax2l === undefined ) {
-      vecax2l = vakox2qCaxoniVecax2l(hakek.map(({ cakamaha }) => ( {
-        zace: cakamaha.geometry, qox2n2k: hateNebereq.clone().multiply(cakamaha.matrixWorld) } )));
+      const hazace = tapuHave(hakek.map(({ cakamaha }) => cakamaha.geometry));
+      vecax2l = vakox2qCaxoniVecax2l(hakek.map(({ cakamaha }, kek) => ( {
+        zace: hazace[kek], qox2n2k: hateNebereq.clone().multiply(cakamaha.matrixWorld) } )));
       if ( vecax2l !== null ) {
         const vem2 = vecax2l.getAttribute("position").count;
         const skinIndex = new Uint16Array(vem2 * 0o4), skinWeight = new Float32Array(vem2 * 0o4);

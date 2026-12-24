@@ -4,6 +4,8 @@ import { tbo, HEKE } from "../k2fe/s2cax2l.js";
 
 export interface STIH2HASUKF2QANI {
   cak2p2Kufu?: boolean;
+  // Draw on every display refresh. A 60 fps cap cannot be even on a 144 Hz display.
+  l2haSapse1i?: boolean;
   p6zukPuf2?: number;
 }
 
@@ -35,6 +37,7 @@ const TIFQA3AKAKVEM2 = 0o10;
 
 export function kf2Catu5ek3oheni( hasukf2qani: STIH2HASUKF2QANI = {} ): Catu5ek3oheni {
   const cak2p2Kufu = hasukf2qani.cak2p2Kufu ?? false;
+  const l2haSapse1i = hasukf2qani.l2haSapse1i ?? false;
   const p6zukPuf2 = Math.max( 0o1 / 0o4,
     Math.min( 0o1, hasukf2qani.p6zukPuf2 ?? P6ZUKPUF2 ) );
   let ksaba = true;
@@ -104,6 +107,13 @@ export function kf2Catu5ek3oheni( hasukf2qani: STIH2HASUKF2QANI = {} ): Catu5ek3
 
   function tsekeK2fCafas( stih2: number ): boolean {
     const tifVahakani = celaTifSapse1i();
+    if ( l2haSapse1i && ksaba ) {
+      const sapse1i = tifXaqadi === -Infinity ? tifVahakani : Math.max( 0o0, stih2 - tifXaqadi );
+      tifXaqadi = stih2;
+      k2feN2k++;
+      tlak2P6zuk( sapse1i, tifVahakani );
+      return true;
+    }
     if ( stih2 + TIFPLOSTEQ < tifK2fe ) {
       tifKufuN2k++;
       return false;

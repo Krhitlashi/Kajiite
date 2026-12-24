@@ -132,6 +132,8 @@ export interface Vakox2qHasukf2qani {
   ve3aq?: ( m: THREE.Mesh ) => boolean;
   // Batch parts that have no twin in their tile too, so they are culled by distance like the rest.
   sakKek?: boolean;
+  // Never culled by distance: buildings are the skyline.
+  kobeNe?: boolean;
 }
 
 const vakox2qHatseuni = { ne3ak2: 0o0, kvoz: 0o0 };
@@ -305,6 +307,7 @@ export function vakox2qNalaKox2qCakamaha(mavaluj2: THREE.Object3D, hazace: THREE
     let vekant2: Record<string, unknown> | null = xaqadi.userData;
     for ( const a of ca1ara ) if ( a.cakamaha.userData !== vekant2 ) { vekant2 = null; break; }
     if ( vekant2 !== null ) cakamaha.userData = vekant2;
+    if ( hasukf2qani.kobeNe === true ) cakamaha.userData = { kobeNe: true };
     cakamaha.name = "veb6kekita";
     mavaluj2.add(cakamaha);
     for ( const a of ca1ara ) a.cakamaha.removeFromParent();

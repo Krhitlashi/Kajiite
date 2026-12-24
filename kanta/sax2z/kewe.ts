@@ -268,13 +268,15 @@ const bal2 = kf2Bal2({
   skakef, k2reiVacepu,
 });
 
+// Everything slow happens behind the loading screen: shaders compile side by side while the page
+// stays responsive, then the map is drawn.
+await k2fcakuk.compileAsync(qena, catahaq);
 henexo.vaxafa();
+await bal2.sax0ba();
 henexo.tlakak();
 
 qun2Vop2();
 tlak2Qox2n2k();
-
-void bal2.sax0ba();
 
 const { tahalaqaz } = kf2Tahalaqaz({
   p2t6zo, b6tem2Kfe, x2paKfe,
