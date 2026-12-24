@@ -47,6 +47,20 @@ const FONTADISTANCO = 0o40;
 const FONTAKVANTO = 0o24;
 const FONTAFLUO = 0o20;
 
+const PLANEDOFORTO = 0o1 * 0o150/0o100;
+const PLANEDOFORTO2 = 0o1 * 0o650/0o100;
+const PLANEDOTERPROCENTO = 0o51/0o100;
+const PLANEDOAKVOPROF = 0o24;
+const PLANEDOMONTOJ = 0o3 * 0o24/0o100;
+
+export interface PlanedaKrado {
+  grandeco: number;
+  l6da: Float32Array;
+  habs2: Uint8Array;
+  tsasaMasko: Uint8Array;
+  vem2: number;
+}
+
 export interface GeneritaT6lima {
   ruva: number;
   l6da: ( x: number, z: number ) => number;
@@ -55,6 +69,8 @@ export interface GeneritaT6lima {
   hapaga: Uint8Array;
   hatsiq: LasTsiq[];
   jaqoRuvaKozunu: number;
+  planedo: boolean;
+  planedoKrado: PlanedaKrado | null;
 }
 
 function miksu( a: number, b: number, s: number ): number {
@@ -99,6 +115,51 @@ function kresto( x: number, z: number, oktoj: number, s: number ): number {
   return tlunakani / xiix2q;
 }
 
+function miksu3( a: number, b: number, c: number, s: number ): number {
+  let n = ( Math.imul(a, 0x1B873593) ^ Math.imul(b, 0x27D4EB2D)
+    ^ Math.imul(c, 0x165667B1) ^ s ) | 0o0;
+  n = Math.imul(n ^ ( n >>> 0o15 ), 0x85EBCA6B);
+  n = Math.imul(n ^ ( n >>> 0o13 ), 0xC2B2AE35);
+  return ( ( n ^ ( n >>> 0o16 ) ) >>> 0o0 ) / 0o40000000000;
+}
+
+function famaf3( x: number, y: number, z: number, s: number ): number {
+  const ix = Math.floor(x), iy = Math.floor(y), iz = Math.floor(z);
+  const u = xaha(x - ix), v = xaha(y - iy), w = xaha(z - iz);
+  const a = miksu3(ix, iy, iz, s), b = miksu3(ix + 0o1, iy, iz, s);
+  const c = miksu3(ix, iy + 0o1, iz, s), d = miksu3(ix + 0o1, iy + 0o1, iz, s);
+  const e = miksu3(ix, iy, iz + 0o1, s), f = miksu3(ix + 0o1, iy, iz + 0o1, s);
+  const g = miksu3(ix, iy + 0o1, iz + 0o1, s), h = miksu3(ix + 0o1, iy + 0o1, iz + 0o1, s);
+  const ab = a + ( b - a ) * u, cd = c + ( d - c ) * u;
+  const ef = e + ( f - e ) * u, gh = g + ( h - g ) * u;
+  const aba = ab + ( cd - ab ) * v, efa = ef + ( gh - ef ) * v;
+  return aba + ( efa - aba ) * w;
+}
+
+function multoblaFamaf3( x: number, y: number, z: number, oktoj: number, s: number ): number {
+  let tlunakani = 0o0, s2karanu = 0o1, xiix2q = 0o0, f = 0o1;
+  for ( let i = 0o0; i < oktoj; i++ ) {
+    tlunakani += s2karanu * famaf3(x * f, y * f, z * f, s + i * 0x51ED27);
+    xiix2q += s2karanu;
+    s2karanu *= 0o1/0o2;
+    f *= 0o2;
+  }
+  return tlunakani / xiix2q;
+}
+
+function kresto3( x: number, y: number, z: number, oktoj: number, s: number ): number {
+  let tlunakani = 0o0, s2karanu = 0o1, xiix2q = 0o0, f = 0o1;
+  for ( let i = 0o0; i < oktoj; i++ ) {
+    const n = famaf3(x * f, y * f, z * f, s + i * 0x27D4EB2D);
+    const k = 0o1 - Math.abs(0o2 * n - 0o1);
+    tlunakani += k * k * s2karanu;
+    xiix2q += s2karanu;
+    s2karanu *= 0o1/0o2;
+    f *= 0o2;
+  }
+  return tlunakani / xiix2q;
+}
+
 export function vepaqNalaKozu(
   tk2ni: number,
   n: number,
@@ -106,7 +167,9 @@ export function vepaqNalaKozu(
   tsiq: [ number, number ],
   vem2: number,
   enQoxa: ( x: number, z: number ) => boolean,
+  limigita = false,
 ): GeneritaT6lima {
+  const planedo = !limigita;
   const sKontinento = subRuva(tk2ni, KANALOKONTINENTO);
   const sJaqo = subRuva(tk2ni, KANALOJaqo);
   const sHakhacaht2 = subRuva(tk2ni, KANALOHAKHACAHT2);
@@ -116,6 +179,17 @@ export function vepaqNalaKozu(
 
   const N = n * n;
   const x0 = tsiq[0o0], z0 = tsiq[0o1];
+  const centroX = x0 + ( n - 0o1 ) * vepat6ni / 0o2;
+  const centroZ = z0 + ( n - 0o1 ) * vepat6ni / 0o2;
+  const duono = ( n - 0o1 ) * vepat6ni / 0o2;
+
+  const planedaDirekto = ( x: number, z: number ): [ number, number, number ] => {
+    const lon = ( x - centroX ) / duono * Math.PI;
+    let lat = ( z - centroZ ) / duono * ( Math.PI / 0o2 );
+    lat = Math.max(-Math.PI / 0o2, Math.min(Math.PI / 0o2, lat));
+    const cl = Math.cos(lat);
+    return [ cl * Math.cos(lon), Math.sin(lat), cl * Math.sin(lon) ];
+  };
 
   const kontinentoj: number[] = [];
   const kontinentajHevem2 = new Float64Array(N);
@@ -124,10 +198,17 @@ export function vepaqNalaKozu(
     for ( let i = 0o0; i < n; i++ ) {
       const x = x0 + i * vepat6ni, z = z0 + j * vepat6ni;
       const id = j * n + i;
-      const ena = enQoxa(x, z);
+      const ena = planedo || enQoxa(x, z);
       c2h2Nala[id] = ena ? 0o1 : 0o0;
       if ( !ena ) continue;
-      const tutul = multoblaFamaf(x / KONTINENTASKALO, z / KONTINENTASKALO, 0o5, sKontinento);
+      let tutul: number;
+      if ( planedo ) {
+        const d = planedaDirekto(x, z);
+        tutul = multoblaFamaf3(d[0o0] * PLANEDOFORTO, d[0o1] * PLANEDOFORTO, d[0o2] * PLANEDOFORTO,
+          0o5, sKontinento);
+      } else {
+        tutul = multoblaFamaf(x / KONTINENTASKALO, z / KONTINENTASKALO, 0o5, sKontinento);
+      }
       kontinentajHevem2[id] = tutul;
       kontinentoj.push(tutul);
     }
@@ -138,6 +219,9 @@ export function vepaqNalaKozu(
   const plosteq = havecax2l > 0o0
     ? kontinentoj[Math.floor(havecax2l * MONTARAKVANTILO)]
     : KONTINENTAMEDIANO;
+  const terSojlo = havecax2l > 0o0
+    ? kontinentoj[Math.floor(havecax2l * PLANEDOTERPROCENTO)]
+    : mediano;
   const montoVap6zukani = KARAKTERABAZO
     + ( subRuva(tk2ni, KANALOKARAKT6LIMA) % 0o1000 ) / 0o1000 * KARAKTERAVARIO;
 
@@ -151,7 +235,31 @@ export function vepaqNalaKozu(
       + hakhacaht2 * HAKILAFORTO + ondetoj * ONDETAFORTO;
   }
 
+  function planedaL6daNe( x: number, z: number, tutul: number ): number {
+    const d = planedaDirekto(x, z);
+    const hakhacaht2 = multoblaFamaf3(d[0o0] * PLANEDOFORTO2, d[0o1] * PLANEDOFORTO2,
+      d[0o2] * PLANEDOFORTO2, 0o4, sHakhacaht2) - 0o1/0o2;
+    const montoJaqo = kresto3(d[0o0] * 0o25/0o10, d[0o1] * 0o25/0o10, d[0o2] * 0o25/0o10,
+      0o4, sJaqo);
+    const maro = multoblaFamaf3(d[0o0] * 0o23/0o10, d[0o1] * 0o23/0o10, d[0o2] * 0o23/0o10,
+      0o3, sOndetoj) - 0o1/0o2;
+    const con = tutul - terSojlo;
+    if ( con > 0o0 ) {
+      const altajxo = con * 0o110 + 0o1/0o2;
+      const montoMasko = baz2Tona(0o0, 0o1/0o10, con);
+      return altajxo + hakhacaht2 * 0o4
+        + montoJaqo * montoJaqo * PLANEDOMONTOJ * montoMasko * montoVap6zukani * 0o4;
+    }
+    return Math.max(-PLANEDOAKVOPROF - 0o4, -0o4 + con * 0o120 + maro * 0o3);
+  }
+
   function l6da( x: number, z: number ): number {
+    if ( planedo ) {
+      const d = planedaDirekto(x, z);
+      const tutul = multoblaFamaf3(d[0o0] * PLANEDOFORTO, d[0o1] * PLANEDOFORTO, d[0o2] * PLANEDOFORTO,
+        0o5, sKontinento);
+      return planedaL6daNe(x, z, tutul);
+    }
     const tutul = multoblaFamaf(x / KONTINENTASKALO, z / KONTINENTASKALO, 0o5, sKontinento);
     return l6daElKontinento(x, z, tutul);
   }
@@ -160,21 +268,37 @@ export function vepaqNalaKozu(
     return l6daV <= 0o0 ? l6daV : Math.round(l6daV / 0o1) * 0o1;
   }
 
+  const hal6da = new Float32Array(N);
+  let planedoKrado: PlanedaKrado | null = null;
+
   function l6daKrado( x: number, z: number ): number {
+    if ( planedoKrado ) {
+      const fx = ( x - x0 ) / vepat6ni, fz = ( z - z0 ) / vepat6ni;
+      const i = Math.max(0o0, Math.min(n - 0o2, Math.floor(fx)));
+      const j = Math.max(0o0, Math.min(n - 0o2, Math.floor(fz)));
+      const tx = Math.max(0o0, Math.min(0o1, fx - i));
+      const tz = Math.max(0o0, Math.min(0o1, fz - j));
+      const id = j * n + i;
+      const a = hal6da[id], b = hal6da[id + 0o1];
+      const c = hal6da[id + n], d = hal6da[id + n + 0o1];
+      return kvantiguL6da(a + ( b - a ) * tx + ( c - a ) * tz + ( a - b - c + d ) * tx * tz);
+    }
     const kx = x0 + Math.round(( x - x0 ) / vepat6ni) * vepat6ni;
     const kz = z0 + Math.round(( z - z0 ) / vepat6ni) * vepat6ni;
     const tutul = multoblaFamaf(kx / KONTINENTASKALO, kz / KONTINENTASKALO, 0o5, sKontinento);
     return kvantiguL6da(l6daElKontinento(kx, kz, tutul));
   }
-
-  const hal6da = new Float32Array(N);
   for ( let j = 0o0; j < n; j++ ) {
     for ( let i = 0o0; i < n; i++ ) {
       const id = j * n + i;
       const x = x0 + i * vepat6ni, z = z0 + j * vepat6ni;
-      hal6da[id] = kvantiguL6da(c2h2Nala[id]
-        ? l6daElKontinento(x, z, kontinentajHevem2[id])
-        : l6da(x, z));
+      if ( planedo ) {
+        hal6da[id] = kvantiguL6da(planedaL6daNe(x, z, kontinentajHevem2[id]));
+      } else {
+        hal6da[id] = kvantiguL6da(c2h2Nala[id]
+          ? l6daElKontinento(x, z, kontinentajHevem2[id])
+          : l6da(x, z));
+      }
     }
   }
 
@@ -197,9 +321,21 @@ export function vepaqNalaKozu(
       if ( !c2h2Nala[id] ) continue;
       const h = hal6da[id];
       if ( h < vem2 ) {
-
         habs2[id] = famaf(x0 / 0o44 + i, z0 / 0o44 + j, sPlantoj) > 0o1/0o2
           ? BIOMOAKVAJPLANTOJ : BIOMOEKVIZETO;
+        continue;
+      }
+      if ( planedo ) {
+        const lat = (( j / ( n - 0o1 ) ) - 0o1/0o2 ) * Math.PI;
+        const d = planedaDirekto(x0 + i * vepat6ni, z0 + j * vepat6ni);
+        const malseka = multoblaFamaf3(d[0o0] * 0o31/0o10, d[0o1] * 0o31/0o10, d[0o2] * 0o31/0o10,
+          0o3, sPlantoj);
+        const absLat = Math.abs(lat);
+        if ( h > BIOMAMONTAL6DA ) habs2[id] = BIOMOJAQO;
+        else if ( absLat > 0o23/0o100 * Math.PI || h > 0o26 ) habs2[id] = BIOMOVALO;
+        else if ( absLat > 0o10/0o100 * Math.PI && absLat < 0o25/0o100 * Math.PI && malseka < 0o45/0o100 ) habs2[id] = BIOMOEBENAJXO;
+        else if ( h > BIOMAVALAL6DA ) habs2[id] = malseka > 0o42/0o100 ? BIOMOEKVIZETO : BIOMOVALO;
+        else habs2[id] = malseka > 0o40/0o100 ? BIOMOEKVIZETO : BIOMOEBENAJXO;
         continue;
       }
       if ( h > BIOMAMONTAL6DA ) habs2[id] = BIOMOJAQO;
@@ -260,6 +396,10 @@ export function vepaqNalaKozu(
 
   const ruvaKozunu = subRuva(tk2ni, KANALOMONTARASEMO);
   const jaqoRuvaKozunu = 0o123/0o100 + ( ruvaKozunu % 0o4000 ) / 0o4000 * 0o100;
+  planedoKrado = planedo
+    ? { grandeco: n, l6da: hal6da, habs2, tsasaMasko, vem2 }
+    : null;
 
-  return { ruva: tk2ni, l6da: l6daKrado, tsasaMasko, habs2, hapaga, hatsiq, jaqoRuvaKozunu };
+  return { ruva: tk2ni, l6da: l6daKrado, tsasaMasko, habs2, hapaga, hatsiq, jaqoRuvaKozunu,
+    planedo, planedoKrado };
 }

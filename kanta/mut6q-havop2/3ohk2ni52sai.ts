@@ -7,7 +7,7 @@ import { bikubaPx01o } from "../k2fe/fkabe.js";
 import { kf2Sakxo } from "../../skek2/p6kpu/caq2q.js";
 import { bsej2kuqQoxa, h6kuniQoxa } from "../../skek2/p6kpu/mapqoxa.js";
 import { kxeBal2 } from "./bal2-s2kanta.js";
-import { tikRuva } from "../s2cel2f/nala.js";
+import { tikRuva, tikLimigita } from "../s2cel2f/nala.js";
 import { ruvaDeS2bana, subRuva } from "../nala/ruva.js";
 import { vepaqNalaKozu, type GeneritaT6lima } from "../nala/csararuvasai.js";
 import { vepaqKekk612sai, type GeneritaSetlejo } from "../nala/kekk612sai.js";
@@ -39,41 +39,88 @@ export function kf2K6liq(ne1anesai: string, vem2: number): Uint8Array | null {
   } catch { return null; }
 }
 
-export const GENERITAT6LIMA: GeneritaT6lima | null = ( () => {
-  const ruvaS2bana = tikRuva();
-  if ( ruvaS2bana === "" ) return null;
-  const bal2 = kxeBal2();
-  return vepaqNalaKozu(
-    ruvaDeS2bana(ruvaS2bana), SKULPTA, SKULPTAPASO,
-    SKULPTAORIGINO as [ number, number ], SKULPTAAKVANIVELO,
-    ( x, z ) => bsej2kuqQoxa(bal2.qoxa, bal2.pal6, x, z));
-} )();
+interface GeneritaVop2 {
+  s2bana: string;
+  t6lima: GeneritaT6lima | null;
+  setlejo: GeneritaSetlejo | null;
+  l6daVop2: Int16Array | null;
+  akvaMasko: Uint8Array | null;
+  xa3evop2: Uint8Array | null;
+  pagaVop2: Uint8Array | null;
+}
 
-export const GENERITASETLEJO: GeneritaSetlejo | null = ( () => {
-  if ( !GENERITAT6LIMA ) return null;
+let generitaVop2: GeneritaVop2 | null = null;
+
+export function generitaS2bana(): string {
+  return tikRuva() + ( tikLimigita() ? "|L" : "|P" );
+}
+
+export function tsekePlanedaMondo(): boolean {
+  return tikRuva() !== "" && !tikLimigita();
+}
+
+function kf2GeneritaVop2(): GeneritaVop2 {
+  const s2bana = tikRuva();
+  const limigita = tikLimigita();
+  const klosilo = s2bana + ( limigita ? "|L" : "|P" );
+  if ( generitaVop2 && generitaVop2.s2bana === klosilo ) return generitaVop2;
   const bal2 = kxeBal2();
-  return vepaqKekk612sai(GENERITAT6LIMA.ruva, GENERITAT6LIMA, {
+  let t6lima: GeneritaT6lima | null = null;
+  const centro = SKULPTAORIGINO[0o0] + ( SKULPTA - 0o1 ) * SKULPTAPASO / 0o2;
+  const duono = ( SKULPTA - 0o1 ) * SKULPTAPASO / 0o2;
+  const randoPukaz = ( x: number, z: number ): number =>
+    Math.hypot(x, z) - 0o560;
+  const enQoxa = limigita
+    ? ( x: number, z: number ): boolean => bsej2kuqQoxa(bal2.qoxa, bal2.pal6, x, z)
+    : ( x: number, z: number ): boolean => randoPukaz(x, z) <= 0o0;
+  const pukazDeQoxa = limigita
+    ? ( x: number, z: number ): number => h6kuniQoxa(bal2.qoxa, bal2.pal6, x, z)
+    : randoPukaz;
+  const proksimeDeRando = limigita
+    ? ( x: number, z: number ): boolean =>
+      Math.max(Math.abs(x - centro), Math.abs(z - centro)) >= duono - 0o120
+    : ( x: number, z: number ): boolean => Math.hypot(x, z) >= 0o600 - 0o120;
+  if ( s2bana !== "" ) {
+    t6lima = vepaqNalaKozu(
+      ruvaDeS2bana(s2bana), SKULPTA, SKULPTAPASO,
+      SKULPTAORIGINO as [ number, number ], SKULPTAAKVANIVELO,
+      enQoxa, limigita);
+  }
+  const setlejo = t6lima ? vepaqKekk612sai(t6lima.ruva, t6lima, {
     vem2: SKULPTAAKVANIVELO,
-    enQoxa: ( x, z ) => bsej2kuqQoxa(bal2.qoxa, bal2.pal6, x, z),
-    pukazDeQoxa: ( x, z ) => h6kuniQoxa(bal2.qoxa, bal2.pal6, x, z),
-  });
-} )();
+    enQoxa,
+    pukazDeQoxa,
+    proksimeDeRando,
+    limigita,
+  }) : null;
+  const l6daVop2Sak = t6lima || !SKULPTAAKTIVA ? null : kf2Int16(SKULPTADELTAJ);
+  const l6daVop2 = l6daVop2Sak && l6daVop2Sak.length === SKULPTA * SKULPTA ? l6daVop2Sak : null;
+  const akvaMasko = t6lima ? t6lima.tsasaMasko
+    : SKULPTAAKTIVA ? kf2K6liq(SKULPTAAKVAMASKO, SKULPTA * SKULPTA) : null;
+  const xa3evop2 = t6lima ? t6lima.habs2
+    : SKULPTAAKTIVA ? kf2Bit3(SKULPTABIOMOJ, SKULPTA * SKULPTA) : null;
+  const pagaVop2 = t6lima ? t6lima.hapaga
+    : SKULPTAAKTIVA ? kf2Bit3(SKULPTABESTOJ, SKULPTA * SKULPTA) : null;
+  generitaVop2 = { s2bana: klosilo, t6lima, setlejo, l6daVop2, akvaMasko, xa3evop2, pagaVop2 };
+  return generitaVop2;
+}
 
-const L6DAVOP2: Int16Array | null = ( ( d ) => d && d.length === SKULPTA * SKULPTA ? d : null )(
-  GENERITAT6LIMA || !SKULPTAAKTIVA ? null : kf2Int16(SKULPTADELTAJ));
-const AKVAMASKO: Uint8Array | null = GENERITAT6LIMA ? GENERITAT6LIMA.tsasaMasko
-  : SKULPTAAKTIVA ? kf2K6liq(SKULPTAAKVAMASKO, SKULPTA * SKULPTA) : null;
-const XA3EVOP2: Uint8Array | null = GENERITAT6LIMA ? GENERITAT6LIMA.habs2
-  : SKULPTAAKTIVA ? kf2Bit3(SKULPTABIOMOJ, SKULPTA * SKULPTA) : null;
-const PAGAVOP2: Uint8Array | null = GENERITAT6LIMA ? GENERITAT6LIMA.hapaga
-  : SKULPTAAKTIVA ? kf2Bit3(SKULPTABESTOJ, SKULPTA * SKULPTA) : null;
+export function kf2GeneritaT6lima(): GeneritaT6lima | null {
+  return kf2GeneritaVop2().t6lima;
+}
+
+export function kf2GeneritaSetlejo(): GeneritaSetlejo | null {
+  return kf2GeneritaVop2().setlejo;
+}
 
 export function tikL6da( x: number, z: number ): number {
-  return GENERITAT6LIMA ? GENERITAT6LIMA.l6da(x, z) : 0o0;
+  const t6lima = kf2GeneritaT6lima();
+  return t6lima ? t6lima.l6da(x, z) : 0o0;
 }
 
 export function tikTsasahatsiq(): LasTsiq[] {
-  const hatsiq = GENERITAT6LIMA ? GENERITAT6LIMA.hatsiq : SKULPTAHAXAIQ;
+  const t6lima = kf2GeneritaT6lima();
+  const hatsiq = t6lima ? t6lima.hatsiq : SKULPTAHAXAIQ;
   return hatsiq.map(fonto => ( {
     ...fonto,
     x: kradaN2kX(fonto.x),
@@ -82,23 +129,30 @@ export function tikTsasahatsiq(): LasTsiq[] {
 }
 
 export function tikAkvaMasko(): Uint8Array | null {
-  return AKVAMASKO;
+  return kf2GeneritaVop2().akvaMasko;
 }
 
 export function jaqoRuvaKozunu(): number {
-  return GENERITAT6LIMA ? GENERITAT6LIMA.jaqoRuvaKozunu : 0o123/0o100;
+  const t6lima = kf2GeneritaT6lima();
+  return t6lima ? t6lima.jaqoRuvaKozunu : 0o123/0o100;
 }
 
 export function tsekeGeneritaT6lima(): boolean {
-  return GENERITAT6LIMA !== null;
+  return kf2GeneritaT6lima() !== null;
 }
 
 export function s2l2meKekk612sai(): boolean {
-  return GENERITASETLEJO !== null;
+  return kf2GeneritaSetlejo() !== null;
 }
 
 export function tikHakaxte(): Knat6keqanuKuba[] {
-  const hakaxte = GENERITASETLEJO ? GENERITASETLEJO.hakaxte : SKULPTAHAKAXTE as Knat6keqanuKuba[];
+  const setlejo = kf2GeneritaSetlejo();
+  if ( setlejo ) return setlejo.hakaxte.map(kaxte => ( {
+    ...kaxte,
+    tlunakHak6liq: kaxte.tlunakHak6liq?.map(k6liq => ( { ...k6liq } )),
+    hateru: kaxte.hateru ? { ...kaxte.hateru } : undefined,
+  } ));
+  const hakaxte = SKULPTAHAKAXTE as Knat6keqanuKuba[];
   return hakaxte.map(kaxte => ( {
     ...kaxte,
     ofsX: kradaN2kX(kaxte.ofsX),
@@ -113,7 +167,12 @@ export function tikHakaxte(): Knat6keqanuKuba[] {
 }
 
 export function tikHak6h6(): Knat6keqanuK6h6N2k[] {
-  const hak6h6 = GENERITASETLEJO ? GENERITASETLEJO.hak6h6 : SKULPTAHAKAS2KANTA as Knat6keqanuK6h6N2k[];
+  const setlejo = kf2GeneritaSetlejo();
+  if ( setlejo ) return setlejo.hak6h6.map(k6h6 => ( {
+    ...k6h6,
+    n2k: k6h6.n2k.map(n2k => [ n2k[0o0], n2k[0o1] ] as [ number, number ]),
+  } ));
+  const hak6h6 = SKULPTAHAKAS2KANTA as Knat6keqanuK6h6N2k[];
   return hak6h6.map(k6h6 => ( {
     ...k6h6,
     n2k: k6h6.n2k.map(n2k => [ kradaN2kX(n2k[0o0]), kradaN2kZ(n2k[0o1]) ] as [ number, number ]),
@@ -121,7 +180,12 @@ export function tikHak6h6(): Knat6keqanuK6h6N2k[] {
 }
 
 export function tikHaqakaj2(): Knat6keqanuTap2S2qena[] {
-  const haqakaj2 = GENERITASETLEJO ? GENERITASETLEJO.haqakaj2 : SKULPTAHAQAKAJ2 as Knat6keqanuTap2S2qena[];
+  const setlejo = kf2GeneritaSetlejo();
+  if ( setlejo ) return setlejo.haqakaj2.map(qakaj2 => ( {
+    ...qakaj2,
+    jufu: Math.max(0o4, qakaj2.jufu),
+  } ));
+  const haqakaj2 = SKULPTAHAQAKAJ2 as Knat6keqanuTap2S2qena[];
   return haqakaj2.map(qakaj2 => ( {
     ...qakaj2,
     x: kradaN2kX(qakaj2.x),
@@ -131,7 +195,9 @@ export function tikHaqakaj2(): Knat6keqanuTap2S2qena[] {
 }
 
 export function tikHatoxemani(): Neq2qObjekto[] {
-  const hazace = GENERITASETLEJO ? GENERITASETLEJO.hazace : SKULPTAOBJEKTOJ as Neq2qObjekto[];
+  const setlejo = kf2GeneritaSetlejo();
+  if ( setlejo ) return setlejo.hazace.map(zace => ( { ...zace } ));
+  const hazace = SKULPTAOBJEKTOJ as Neq2qObjekto[];
   return hazace.map(zace => ( {
     ...zace,
     x: kradaN2kX(zace.x),
@@ -140,23 +206,26 @@ export function tikHatoxemani(): Neq2qObjekto[] {
 }
 
 export function vegetajxaRuva( kozunuRuva: number ): number {
-  if ( !GENERITAT6LIMA ) return kozunuRuva;
-  return subRuva(GENERITAT6LIMA.ruva, ( kozunuRuva & 0o777777 ) + 0o1);
+  const t6lima = kf2GeneritaT6lima();
+  if ( !t6lima ) return kozunuRuva;
+  return subRuva(t6lima.ruva, ( kozunuRuva & 0o777777 ) + 0o1);
 }
 
 const MONDIAPLIIGO = 0x7F4A7C15;
 const KANALOSURTERA = 0o33;
 
 export function nalaK2ma(): () => number {
-  if ( !GENERITAT6LIMA ) return Math.random;
-  return kf2Sakxo(subRuva(GENERITAT6LIMA.ruva, KANALOSURTERA), MONDIAPLIIGO);
+  const t6lima = kf2GeneritaT6lima();
+  if ( !t6lima ) return Math.random;
+  return kf2Sakxo(subRuva(t6lima.ruva, KANALOSURTERA), MONDIAPLIIGO);
 }
 
 export function knat6keqanuDelta(x: number, z: number): number {
-  if ( !L6DAVOP2 ) return 0o0;
+  const l6daVop2 = kf2GeneritaVop2().l6daVop2;
+  if ( !l6daVop2 ) return 0o0;
   const fx = ( x - SKULPTAORIGINO[0o0] ) / SKULPTAPASO;
   const fz = ( z - SKULPTAORIGINO[0o1] ) / SKULPTAPASO;
-  return bikubaPx01o(L6DAVOP2, SKULPTA, fx, fz) / 0o20;
+  return bikubaPx01o(l6daVop2, SKULPTA, fx, fz) / 0o20;
 }
 
 export function kf2Bit3(ne1anesai: string, vem2: number): Uint8Array | null {
@@ -175,19 +244,21 @@ export function kf2Bit3(ne1anesai: string, vem2: number): Uint8Array | null {
 }
 
 export function knat6keqanuBs2(x: number, z: number): number {
-  if ( !XA3EVOP2 ) return 0o0;
+  const xa3evop2 = kf2GeneritaVop2().xa3evop2;
+  if ( !xa3evop2 ) return 0o0;
   const fx = ( x - SKULPTAORIGINO[0o0] ) / SKULPTAPASO;
   const fz = ( z - SKULPTAORIGINO[0o1] ) / SKULPTAPASO;
   const i = Math.max(0o0, Math.min(SKULPTA - 0o1, Math.floor(fx)));
   const j = Math.max(0o0, Math.min(SKULPTA - 0o1, Math.floor(fz)));
-  return XA3EVOP2[j * SKULPTA + i];
+  return xa3evop2[j * SKULPTA + i];
 }
 
 export function knat6keqanuPaga(x: number, z: number): number {
-  if ( !PAGAVOP2 ) return 0o0;
+  const pagaVop2 = kf2GeneritaVop2().pagaVop2;
+  if ( !pagaVop2 ) return 0o0;
   const fx = ( x - SKULPTAORIGINO[0o0] ) / SKULPTAPASO;
   const fz = ( z - SKULPTAORIGINO[0o1] ) / SKULPTAPASO;
   const i = Math.max(0o0, Math.min(SKULPTA - 0o1, Math.floor(fx)));
   const j = Math.max(0o0, Math.min(SKULPTA - 0o1, Math.floor(fz)));
-  return PAGAVOP2[j * SKULPTA + i];
+  return pagaVop2[j * SKULPTA + i];
 }

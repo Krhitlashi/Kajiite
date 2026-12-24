@@ -59,6 +59,7 @@ export function kf2Supknu( hasukf2qani: SupknuHasukf2qani ): Supknu {
   } = hasukf2qani;
 
   function h2liS2tani(): void {
+    masax2z.c2w2q = masax2z.catahaqC2w2q;
     masax2z.surS2tani = null;
     masax2z.raqa.set(catahaq.position.x, 0o155/0o100, catahaq.position.z);
   }

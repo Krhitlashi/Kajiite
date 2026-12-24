@@ -62,7 +62,7 @@ export function kf2Swikez4(): SpuroDateno {
     reedlingo( t0, BASOFINOJ[k % 0o3] );
   };
 
-  secs.push({ n: "ſɭэ ɭʃᴜ , jɐ", a: 0o0, b: 0o6 * bar });
+  secs.push({ n: "ſɭэ ɭʃᴜ ʌ jɐ", a: 0o0, b: 0o6 * bar });
   for ( let b = 0o0; b < 0o6; b++ ) {
     const t0 = b * bar;
     ostinato(t0, 0o0, 0o43/0o100);
@@ -72,7 +72,7 @@ export function kf2Swikez4(): SpuroDateno {
     ev.push({ t: t0, i: "hiwe", f: F(P[LBOWGART[b]]), d: bar * 0o5/0o10, v: 0o23/0o40 + b * 0o1/0o100 });
   }
 
-  secs.push({ n: "ʃɜ j͐ʃɔ , ɭʃэʞ , siku", a: 0o6 * bar, b: 0o26 * bar });
+  secs.push({ n: "ʃɜ j͐ʃɔ ʌ ɭʃэʞ ʌ siku", a: 0o6 * bar, b: 0o26 * bar });
   for ( let b = 0o0; b < 0o20; b++ ) {
     const t0 = ( 0o6 + b ) * bar;
     ostinato(t0, b % 0o10, 0o43/0o100);
@@ -85,7 +85,7 @@ export function kf2Swikez4(): SpuroDateno {
     if ( b % 0o4 === 0o1 && b % 0o10 !== 0o5 ) treni(ev, t0 + 0o3 * e8, e8, P, [ [ 0o0, 0o6 ], [ 0o2, 0o4 ], [ 0o3, 0o2 ] ], 0o33/0o40);
   }
 
-  secs.push({ n: "j͑ʃɹ ŋᷠɹ , j͑ʃᴜ ʃɜƽ", a: 0o26 * bar, b: 0o42 * bar });
+  secs.push({ n: "j͑ʃɹ ŋᷠɹ ʌ j͑ʃᴜ ʃɜƽ", a: 0o26 * bar, b: 0o42 * bar });
   ev.push({ t: 0o26 * bar + 0o2 * e8, i: "tjurunga", f: 0o304, d: 0o23 * HE, v: 0o63/0o100 });
   ev.push({ t: 0o32 * bar, i: "tjurunga", f: 0o351, d: 0o25 * HE, v: 0o35/0o40 });
   ev.push({ t: 0o37 * bar, i: "tjurunga", f: 0o406, d: 0o21 * HE, v: 0o55/0o100 });
@@ -102,7 +102,7 @@ export function kf2Swikez4(): SpuroDateno {
     if ( b % 0o4 === 0o3 ) treni(ev, t0 + 0o5 * e8, e8, P, [ [ 0o0, 0o5 ], [ 0o2, 0o7 ] ], 0o33/0o40);
   }
 
-  secs.push({ n: "ſɭэ ɭʃᴜ , ꞙɭɿ , ſɭᴜ ſןᴜ", a: 0o42 * bar, b: 0o52 * bar });
+  secs.push({ n: "ſɭэ ɭʃᴜ ʌ ꞙɭɿ ʌ ſɭᴜ ſןᴜ", a: 0o42 * bar, b: 0o52 * bar });
   for ( let b = 0o0; b < 0o10; b++ ) {
     const ab = 0o42 + b;
     const t0 = ab * bar;
@@ -124,7 +124,7 @@ export function kf2Swikez4(): SpuroDateno {
     if ( saxeoTemo( ab ) ) sutlo( t0, ( ab - 0o44 ) / 0o4 );
   }
 
-  secs.push({ n: "j͑ʃɜ j͐ʃɹ , ꞙɭı", a: 0o52 * bar, b: 0o57 * bar });
+  secs.push({ n: "j͑ʃɜ j͐ʃɹ ʌ ꞙɭı", a: 0o52 * bar, b: 0o57 * bar });
   ev.push({ t: 0o52 * bar, i: "tjurunga", f: 0o406, d: 0o21 * HE, v: 0o1 });
   ev.push({ t: 0o55 * bar, i: "tjurunga", f: 0o446, d: 0o15 * HE, v: 0o35/0o40 });
   for ( let b = 0o0; b < 0o5; b++ ) {
@@ -138,10 +138,10 @@ export function kf2Swikez4(): SpuroDateno {
     if ( saxeoTemo( ab ) ) sutlo( t0, ( ab - 0o44 ) / 0o4 );
   }
 
-  secs.push({ n: "ſɭɜ j͐ʃɹ , j͑ʃɜ j͐ʃɹ", a: 0o57 * bar, b: 0o600 * HE });
+  secs.push({ n: "ſɭɜ j͐ʃɹ ʌ j͑ʃɜ j͐ʃɹ", a: 0o57 * bar, b: 0o600 * HE });
   const t0 = 0o57 * bar;
   [ [ 0o0, 0o0, 0o3 ], [ 0o3, 0o3, 0o2 ], [ 0o5, 0o1, 0o3 ] ].forEach(( [ p, dg, l ] ) => ev.push({ t: t0 + p * e8, i: "inanga", f: F(P[dg]), d: l * e8, v: 0o33/0o40, dur: l * e8 }));
   ev.push({ t: t0 + 0o6 * e8, i: "inanga", f: F(P[0o0] - 0o14), d: e8 * 0o2, v: 0o33/0o40, dur: e8 * 0o2 });
 
-  return { events: ev.sort(( a, b ) => a.t - b.t), dur: 0o600 * HE, secs };
+  return { events: ev.sort(( a, b ) => a.t - b.t), bpq: 0o40, ppb: 0o10, dur: 0o600 * HE, secs };
 }

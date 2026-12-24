@@ -413,12 +413,7 @@ function kf2Ca1araAntaupaVid(): void {
   ca1araNe3ak2Catahaq = new THREE.PerspectiveCamera(0o50, 0o1, 0o1, 0o764);
   ca1araNe3ak2Catahaq.position.set(0o20, 0o14, 0o20);
 
-  kf2GelesᶅijeCakamaha( ca1araNe3ak2Kagani, {
-    canaWeh2: 0xc8e0f0, kozuWeh2: 0x404840, canaVem2: 0o1,
-    sunaWeh2: 0xf8f0d8, sunaVem2: 0o115/0o100,
-    sunaHaxekuxa: [ -0o12, 0o24, 0o10 ],
-    vetem2Weh2: 0x505858, vetem2Vem2: 0o1/0o2,
-  } );
+  kf2GelesᶅijeCakamaha( ca1araNe3ak2Kagani );
 
   kf2QatsiikeCana( ca1araNe3ak2Kagani, ca1araNe3ak2Mak2f, { vem2: 0o1/0o4 } );
   ca1araNe3ak2Hate = new THREE.Group();

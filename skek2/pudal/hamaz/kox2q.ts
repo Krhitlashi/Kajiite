@@ -33,7 +33,7 @@ function tapuHave( hazace: THREE.BufferGeometry[] ): THREE.BufferGeometry[] {
 function kf2Proksi( cakamaha: THREE.Object3D ): THREE.Group {
   const proksi = new THREE.Group();
   proksi.position.copy(cakamaha.position);
-  proksi.quaternion.copy(cakamaha.quaternion);
+  proksi.rotation.copy(cakamaha.rotation);
   proksi.scale.copy(cakamaha.scale);
   cakamaha.parent!.add(proksi);
   return proksi;
@@ -51,12 +51,20 @@ export function vakox2qS2qena( s2qena: S2qena ): void {
     return proksi;
   };
   s2qena.tamasoqtesaiCtaHakek = s2qena.tamasoqtesaiCtaHakek.map(lap2lProksi);
+  // So do parts that carry other joints: the fingers hang off the hands.
+  const kozunuHakek: THREE.Object3D[] = [];
+  hate.traverse(kek => {
+    if ( ( kek as THREE.Mesh ).isMesh === true && !proksiBal2.has(kek)
+      && kek.children.some(kek2 => ( kek2 as THREE.Mesh ).isMesh !== true) ) kozunuHakek.push(kek);
+  });
+  for ( const kek of kozunuHakek ) lap2lProksi(kek);
   hate.updateWorldMatrix(true, true);
 
   const han2k: THREE.Object3D[] = [
     hate, s2qena.soqCeqHate, s2qena.musoteHate, s2qena.c2h2Hate, s2qena.wepoHate, s2qena.tsaqHate,
     ...s2qena.hanasce, ...s2qena.haknece, ...s2qena.hatafanitamcesai,
     ...s2qena.tafanitamcesaiHateCa1ara, ...s2qena.hapat6te, ...proksiBal2.values(),
+    ...s2qena.tikTamc2k.flat().flatMap(tik => [ tik.tamc2kKozu, tik.tamc2k1, tik.tamc2k2 ]),
   ];
   const hateNebereq = hate.matrixWorld.clone().invert();
   const hanebereq = han2k.map(n2k => hateNebereq.clone().multiply(n2k.matrixWorld).invert());
@@ -114,8 +122,9 @@ export function vakox2qS2qena( s2qena: S2qena ): void {
     for ( const { cakamaha } of hakek ) kobe.push(cakamaha);
   }
   for ( const kek of kobe ) {
-    // Fingernails hang off the hands: keep any child that was not merged.
-    for ( const kek2 of [ ...kek.children ] ) if ( !kobe.includes(kek2) ) kek.parent?.attach(kek2);
+    // Keep any child that was not merged, on the joint that took this part's place.
+    for ( const kek2 of [ ...kek.children ] )
+      if ( !kobe.includes(kek2) ) ( proksiBal2.get(kek) ?? kek.parent )?.attach(kek2);
     kek.removeFromParent();
   }
   if ( hasef4.length > 0o0 ) hate.add(...hasef4);

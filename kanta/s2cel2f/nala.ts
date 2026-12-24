@@ -8,6 +8,8 @@ export interface Nala {
   ksaka: string;
   smino: string;
   tif: number;
+  limigita: boolean;
+  pudalsukf2q: string[];
 }
 
 export interface KreaNalaHasukf2qani {
@@ -15,11 +17,15 @@ export interface KreaNalaHasukf2qani {
   ca3aq?: string;
   ksaka?: string;
   smino?: string;
+  limigita?: boolean;
+  pudalsukf2q?: string[];
 }
 
 const MONDASXLOSILO = "aranis-hanala";
 const AKTIVASXLOSILO = "aranis-kxe-nala";
-const CXEFANO = "aranis";
+export const CXEFANO = "aranis";
+
+let aktivaNalaMemoro: { id: string; nala: Nala | null } | null = null;
 
 export function vefalHanala(): Nala[] {
   try {
@@ -39,6 +45,7 @@ export function vefalHanala(): Nala[] {
 }
 
 export function skribiHanala( hanala: Nala[] ): void {
+  aktivaNalaMemoro = null;
   try {
     localStorage.setItem(MONDASXLOSILO, JSON.stringify(hanala));
   } catch {
@@ -56,6 +63,10 @@ function k2reiNala( ne1anesai: unknown ): Nala | null {
     ksaka: typeof vop2.ksaka === "string" ? vop2.ksaka : "",
     smino: typeof vop2.smino === "string" ? vop2.smino : "",
     tif: typeof vop2.tif === "number" ? vop2.tif : 0o0,
+    limigita: vop2.limigita === true,
+    pudalsukf2q: Array.isArray(vop2.pudalsukf2q)
+      ? vop2.pudalsukf2q.filter(( ksaka: unknown ): ksaka is string => typeof ksaka === "string")
+      : [],
   };
 }
 
@@ -78,6 +89,8 @@ export function kf2Nala( hasukf2qani: KreaNalaHasukf2qani = {} ): Nala {
     ksaka,
     smino,
     tif: Date.now(),
+    limigita: hasukf2qani.limigita === true,
+    pudalsukf2q: hasukf2qani.pudalsukf2q ? [ ...hasukf2qani.pudalsukf2q ] : [],
   };
   hanala.push(valaqaz);
   skribiHanala(hanala);
@@ -116,6 +129,8 @@ export function duobligiNala( id: string ): Nala | null {
     ksaka,
     smino: tsiq.smino,
     tif: Date.now(),
+    limigita: tsiq.limigita === true,
+    pudalsukf2q: [ ...tsiq.pudalsukf2q ],
   };
   hanala.splice(vecax2l + 0o1, 0o0, xema);
   skribiHanala(hanala);
@@ -131,6 +146,7 @@ export function vefalAktivanId(): string {
 }
 
 export function catsaraAktivanNala( id: string ): void {
+  aktivaNalaMemoro = null;
   try {
     localStorage.setItem(AKTIVASXLOSILO, id);
   } catch {
@@ -139,16 +155,24 @@ export function catsaraAktivanNala( id: string ): void {
 }
 
 export function tikNala(): Nala | null {
+  if ( aktivaNalaMemoro ) return aktivaNalaMemoro.nala;
   const id = vefalAktivanId();
   if ( !id ) return null;
-  return vefalHanala().find(m => m.id === id) ?? null;
+  const nala = vefalHanala().find(m => m.id === id) ?? null;
+  aktivaNalaMemoro = { id, nala };
+  return nala;
 }
 
 export function tikRuva(): string {
   return ( tikNala()?.smino ?? "" ).trim();
 }
 
+export function tikLimigita(): boolean {
+  return tikNala()?.limigita === true;
+}
+
 function h2liAktivan(): void {
+  aktivaNalaMemoro = null;
   try {
     localStorage.removeItem(AKTIVASXLOSILO);
   } catch {

@@ -3,17 +3,15 @@
 import * as THREE from "three";
 import { vepaqS2qena } from "../pudal/hamaz.js";
 import { n2k1aqPukek } from "../pudal/hamaz/1aq.js";
-import { kf2KixKadro, kf2KixQena, kf2KixVexo } from "./kix2.js";
+import { kf2KixKadro, kf2KixQena } from "./kix2.js";
 import { HASOQTE, type TsaqHaxe } from "./hasoqte.js";
 
 const TSAQKIXKOF = 0o1;
-const TSAQKIXVEXOKOF = 0o1/0o2;
 const TSAQKIXPALUK = 0o12/0o10;
 const TSAQKIXC2W2Q = new THREE.Vector3(0o3, 0o2, 0o6);
 
 export function kf2TsaqKix2( haxe: TsaqHaxe, weh2?: number ): HTMLCanvasElement {
   const qena = kf2KixQena(TSAQKIXKOF);
-  kf2KixVexo(qena, TSAQKIXVEXOKOF);
 
   const s2qena = vepaqS2qena(HASOQTE[0o0], haxe.ksaka, 0o1);
   const tsaqPukek = n2k1aqPukek(weh2 ?? haxe.weh2);

@@ -2,8 +2,8 @@
 
 import { Habal2 } from "../../../kanta/mut6q-havop2/bal2.js";
 import caqavop2Ca1ara from "../../../kanta/mut6q-havop2/caqavop2-ca1ara.json" with { type: "json" };
-import { bal2DeS2kanta } from "../../../kanta/mut6q-havop2/bal2-s2kanta.js";
-import { QOXA, qoxaPukazN2k } from "../../../skek2/p6kpu/mapqoxa.js";
+import { bal2DeS2kanta, vefalQoxaSukf2q } from "../../../kanta/mut6q-havop2/bal2-s2kanta.js";
+import { QOXA, qoxaPukazN2k, h6kuniQoxa, bsej2kuqQoxa } from "../../../skek2/p6kpu/mapqoxa.js";
 import { kf2Int16, kf2K6liq, kf2Bit3 } from "../../../kanta/mut6q-havop2/3ohk2ni52sai.js";
 import { catsaraHatsiqCsaRa, catsaraSukf2qitanTsiqCsaRa, catsaraTsiqSakataCsaRa, catsaraAkvanVem2CsaRa,
   tsasaVem2Vem2, hatsiq, s2tasTsasaS2tlohk2saiCsaRa, kx2K2feTsasa } from "./1asa.js";
@@ -23,7 +23,8 @@ import type { KuMuN2k } from "./kumu.js";
 
 export const bal2S2kanta = new URLSearchParams(location.search).get("bal2");
 export const bal2Vop2 = bal2DeS2kanta(bal2S2kanta);
-export let bal2Qoxa: Bal2Qoxa = bal2Vop2.qoxa;
+const qoxaSukf2qURL = vefalQoxaSukf2q();
+export let bal2Qoxa: Bal2Qoxa = qoxaSukf2qURL ?? bal2Vop2.qoxa;
 export let bal2Pal6: number = bal2Vop2.pal6;
 export let bal2Havalaqaz: Bal2Vop2[] = Habal2.map(K2feM => ( { ...K2feM } ));
 export let HunaqPukazCsaRa = qoxaPukazN2k(bal2Qoxa, bal2Pal6, 0o100);
@@ -900,23 +901,82 @@ export function bal2Sukf2qiAktivaCsaRa(): void {
   Luj2("ʃᴜ j͐ʃɹ ɭʃɜ ｡ ɭʃᴜ ɭl̀ɹ ɭʃɔ ⭐");
 }
 
-export function tlak2QoxaCsaRa(): void {
+// ⟨ ꞙɭц }ʃᴜ }ʃw ʌ ſɟᴜ ſ͕ɭᴜ ı],ᴜ ʌ j͑ʃ'ᴜ j͐ʃᴜ̭ɔ }ʃᴜ ʌ ꞁɭɹ ↕ ⟅ 📃 ⟩
+function filtruJtCnene<T>( arr: T[], restas: ( t: T ) => boolean ): boolean {
+  let k = 0o0;
+  for ( let i = 0o0; i < arr.length; i++ ) if ( restas(arr[i]) ) { if ( k !== i ) arr[k] = arr[i]; k++; }
+  if ( k === arr.length ) return false;
+  arr.length = k;
+  return true;
+}
+
+export function qoxaClipCsaRa(): boolean {
+  if ( !KubK2 || !TozuP2t6 || !hal6da || !k6liqani || !habs2 || !hapaga ) return false;
+  const qoxa = bal2Qoxa, pal6 = bal2Pal6;
+  const ene = ( x: number, z: number ): boolean => h6kuniQoxa(qoxa, pal6, x, z) <= 0o0;
+  let sxangha = false;
+  for ( let z = 0o0; z < KubK2; z++ ) {
+    const wz = N2kZ0 + z * TozuP2t6;
+    for ( let x = 0o0; x < KubK2; x++ ) {
+      const wx = N2kX0 + x * TozuP2t6;
+      if ( ene(wx, wz) ) continue;
+      const i = z * KubK2 + x;
+      if ( hal6da[i] !== 0o0 ) { hal6da[i] = 0o0; sxangha = true; }
+      if ( k6liqani[i] !== 0o0 ) { k6liqani[i] = 0o0; sxangha = true; }
+      if ( habs2[i] !== 0o0 ) { habs2[i] = 0o0; sxangha = true; }
+      if ( hapaga[i] !== 0o0 ) { hapaga[i] = 0o0; sxangha = true; }
+    }
+  }
+  if ( filtruJtCnene(hatsiq, p => ene(p.x, p.z)) ) {
+    catsaraSukf2qitanTsiqCsaRa(-0o1);
+    catsaraTsiqSakataCsaRa(-0o1);
+    sxangha = true;
+  }
+  if ( filtruJtCnene(ca1ara, p => ene(p.x, p.z)) ) {
+    catsaraSukf2qitanCa1araCsaRa(-0o1);
+    sxangha = true;
+  }
+  for ( const Ca1ara of hakaxte ) {
+    if ( Array.isArray(Ca1ara.tlunakHak6liq)
+      && filtruJtCnene(Ca1ara.tlunakHak6liq, p => ene(Ca1ara.ofsX + p.x, Ca1ara.ofsZ + p.z)) ) sxangha = true;
+  }
+  for ( const SkeK2V of hak6h6 ) {
+    if ( Array.isArray(SkeK2V.n2k) && filtruJtCnene(SkeK2V.n2k, p => ene(p[0o0], p[0o1])) ) sxangha = true;
+  }
+  if ( filtruJtCnene(haqakaj2, p => ene(p.x, p.z)) ) sxangha = true;
+  return sxangha;
+}
+
+export function qoxaCsaRaAktuala(): void {
+  const sxangha = qoxaClipCsaRa();
+  tlak2Ca1araCatsara();
+  vepaqTom6Ca1ara();
+  tlak2K6h6HakamaCsaRa();
+  if ( sxangha ) s2tasVeq6k2itaCsaRa();
+}
+
+export function tlak2QoxaCsaRa(klipe = false): void {
   HunaqPukazCsaRa = qoxaPukazN2k(bal2Qoxa, bal2Pal6, 0o100);
   bal2Pal6Vem2.textContent = K2fe(bal2Pal6) + " · " + Math.round(bal2Pal6) + " u";
+  if ( klipe ) qoxaCsaRaAktuala();
   s2tasVeq6k2itaCsaRa();
   tlak2N2k3D();
-  tlak2L2han2DCsaRa();
+  kx2K2feTsasa();
   Luj2("ſ͕ɭɜ ı],ᴜ " + bal2Qoxa + " ｡ ſןᴜ j͐ʃэ " + Math.round(bal2Pal6)
     + " ｡ j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ bal2.ts");
 }
 
 bal2QoxaMasukf2q.addEventListener("change", () => {
   bal2Qoxa = bal2QoxaMasukf2q.value as Bal2Qoxa;
-  tlak2QoxaCsaRa();
+  tlak2QoxaCsaRa(true);
 });
 bal2Pal6Masukf2q.addEventListener("input", () => {
   bal2Pal6 = Number(bal2Pal6Masukf2q.value);
-  tlak2QoxaCsaRa();
+  tlak2QoxaCsaRa(false);
+});
+bal2Pal6Masukf2q.addEventListener("change", () => {
+  bal2Pal6 = Number(bal2Pal6Masukf2q.value);
+  tlak2QoxaCsaRa(true);
 });
 kfe<HTMLButtonElement>("bal2Sef4").addEventListener("click", bal2Sef4);
 kfe<HTMLButtonElement>("bal2KsakaCsaRa").addEventListener("click", bal2KsakaCsaRa);

@@ -108,10 +108,10 @@ export interface T2banuWeh2 {
 }
 
 export const T2BANUWEH2J: T2banuWeh2[] = [
-  { ksaka: "t2banuWeh2Ciq1ine", weh2Cax2lo: [ 0x582888, 0x301850 ] },
-  { ksaka: "t2banuWeh2Kohk6", weh2Cax2lo: [ 0x402810, 0x381848 ] },
-  { ksaka: "t2banuWeh2C2s2k", weh2Cax2lo: [ 0x182848, 0x483818 ] },
-  { ksaka: "t2banuWeh2T6kx2ce", weh2Cax2lo: [ 0x483818, 0x402810 ] },
+  { ksaka: "t2banuWeh2Ciq1ine", weh2Cax2lo: [ 0x582888, 0xe0d038 ] },
+  { ksaka: "t2banuWeh2Kohk6", weh2Cax2lo: [ 0x402810, 0xe0d038 ] },
+  { ksaka: "t2banuWeh2C2s2k", weh2Cax2lo: [ 0x182848, 0xe0d038 ] },
+  { ksaka: "t2banuWeh2T6kx2ce", weh2Cax2lo: [ 0x483818, 0xe0d038 ] },
 ];
 const T2BANUWEH2CA1ARA: [ number, number ][] = T2BANUWEH2J.map( t2banu => t2banu.weh2Cax2lo );
 
@@ -162,9 +162,9 @@ function t2banuCac2sex(weh2Cax2lo: T2banuWeh2Cax2lo, sefiK2fe = 0o0): THREE.Canv
   p2t6zo.clip();
   p2t6zo.fillStyle = weh2Ruva(teru);
   p2t6zo.fillRect(sefiSost2 - sefiIris, l6daIrisSost2 - l6daIris, sefiIris * 0o2, l6daIris * 0o2);
-  p2t6zo.fillStyle = weh2Ruva(t2banuWeh2Sost2(teru, 0xe0d038));
+  p2t6zo.fillStyle = weh2Ruva(t2banuWeh2Sost2(teru, maltik));
   p2t6zo.fillRect(sefiSost2 - sefiIris, l6daIrisSost2 + l6daIris * 0o1/0o10, sefiIris * 0o2, l6daIris * 0o11/0o10);
-  p2t6zo.fillStyle = weh2Ruva(0xe0d038);
+  p2t6zo.fillStyle = weh2Ruva(maltik);
   p2t6zo.fillRect(sefiSost2 - sefiIris, l6daIrisSost2 + l6daIris * 0o5/0o10, sefiIris * 0o2, l6daIris);
   p2t6zo.restore();
 

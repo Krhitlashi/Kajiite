@@ -27,7 +27,7 @@ export const XA3EPAL6 = 0o2;
 export const XA3ETANEKSAK = "tsiicaTanek";
 const XA3ECECAX2L = 0o20;
 
-const XA3EPLOSTEQ = CAK2P2KUFU3OHENI ? 0o40 : SOST2PAL6 ? 0o60 : 0o100;
+const XA3EPLOSTEQ = CAK2P2KUFU3OHENI ? 0o50 : SOST2PAL6 ? 0o74 : 0o120;
 
 export const XA3EKXASAHAKANI = 0o4;
 export const XA3ETANEKKA5IK = 0o17/0o10;

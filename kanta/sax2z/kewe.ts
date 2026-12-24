@@ -10,6 +10,7 @@ import { k2reiVacepu, kf2Vop2Kanta } from "../s2cel2f/nesakf6ni.js";
 import { kf2B6tem2 } from "../s2cel2f/b6tem2.js";
 import { kf2Enkonduko } from "../s2cel2f/henexo.js";
 import { kf2VulaZegeni } from "../s2cel2f/mak2zaf.js";
+import { laqaziHunaq } from "../s2cel2f/hunaq.js";
 import { kf2SoqteHakama } from "../s2cel2f/qa3aq.js";
 import { kf2Hap2d2 } from "../s2cel2f/p2d2.js";
 import { kf2N2tanun } from "../s2cel2f/n2tanu.js";
@@ -73,6 +74,7 @@ const vop2 = document.getElementById("vop2")!;
 const paqſsara = document.getElementById("paqſsara")!;
 const m7xſsara = document.getElementById("m7xſsara")!;
 const pudalſsara = document.getElementById("pudalſsara")!;
+const skek2ſsara = document.getElementById("skek2ſsara")!;
 
 const { laqaziK61e, catsaraX2pa, kf2Kufu, pulsiCafas } = kf2Vop2Kanta({ k61e, x2paKfe, k6liq, kagani, psazDci, teruKo12x });
 const { b6tem2K2fe } = kf2B6tem2({ p2t6zoHav6w6i, b6tem2Kfe });
@@ -95,7 +97,7 @@ henexo.saxe();
 
 const kaxte: UrbaKanta = await vepaqNalaKanta(qena, dioritaPukek, andezitaPukek, eniraPukek, oraPukek, henexo.k2fK2fe);
 const {
-  vepaqPudal, hasap2, qakaj2Hasap2ni, knasukf2qdalai,
+  hasap2, qakaj2Hasap2ni, knasukf2qdalai,
   hapaga, hatemek, hat6keqSak, hanpco, c2h2Kanta,
 } = kaxte;
 henexo.kol2();
@@ -141,13 +143,9 @@ const { ku3aPaq, eliriC2h2, tlak2Supknu } = kf2Supknu({
 });
 
 const { kobeVop2, laqaziThala, kobesaiThala } = kf2VulaZegeni({
-  vop212nanu, vop2, paqſsara, m7xſsara, pudalſsara,
+  vop212nanu, vop2, paqſsara, m7xſsara, pudalſsara, skek2ſsara,
   thalaKfe, thalaKsaka, thalaEtikedo, thalaHavop2kekai, thalaLac2, thalaKu3a,
-  vepaqPudal,
-  vefalSupknu: () => masax2z.supknu,
-  tlak2Supknu,
-  hakama, catahaq,
-  tlak2Qox2n2k,
+  laqaziHunaq,
   ve3aqFal1iq: ( spec ) => { masax2z.sukf2qitaSpec = spec; },
   ku3aPaq,
 });
@@ -168,7 +166,7 @@ const n2tanu = kf2N2tanun({
   skakef, k2reiVacepu,
   k2reiSupknu, k2reiVet6lima,
 });
-const { pukxeiNaviganN2tanu } = n2tanu;
+const { pukxeiNaviganN2tanu, tsiinanusabosaiNaviganPopUp } = n2tanu;
 
 const { puha, sunta, s2l2meKsir2 } = kf2Zegeni({
   masax2z, hat6keqSak, x2paKfe,
@@ -178,9 +176,10 @@ const { puha, sunta, s2l2meKsir2 } = kf2Zegeni({
   eliriS2tani: ( c ) => kanuanto.eliri(c),
   pukxeuBal2: () => { if ( bal2.tsekeCe3e() ) { bal2.nece3e(); return true; } return false; },
   ku3aPaq, eliriC2h2,
+  tsiinanusabosaiNaviganPopUp,
 });
 
-const { ca3aq, tsekeSahax, tsekePuha } = kf2Hap2d2({
+const { ca3aq, tsekeSahax } = kf2Hap2d2({
   p2t6zo, x2paKfe,
   caqaxemaIix: tsinaCaqaxemaZono, caqaxemaKozunu: tsinaCaqaxemaKozunu, caqaxemaKfe: tsinaCaqaxemaKfe,
   vet6limaKama: tsinaVet6limaKama, vet6limaPuha: tsinaVet6limaPuha,
@@ -190,7 +189,7 @@ const { ca3aq, tsekeSahax, tsekePuha } = kf2Hap2d2({
     surS2tani: () => masax2z.surS2tani !== null,
     seheni: () => masax2z.seheni,
     tlunakRigardon: ( dC2w2q, dKlinigxo ) => {
-      if ( masax2z.supknu === "kata" && !masax2z.surS2tani ) masax2z.catahaqC2w2q += dC2w2q;
+      if ( masax2z.supknu === "kata" ) masax2z.catahaqC2w2q += dC2w2q;
       else masax2z.c2w2q += dC2w2q;
       masax2z.s2sabo = Math.max(-0o135/0o100, Math.min(0o135/0o100, masax2z.s2sabo + dKlinigxo));
     },
@@ -231,9 +230,9 @@ document.getElementById("butVesti")!.addEventListener("click", () => soqte.h6w6i
 
 const HELPAJHAVESEFESTAF: [ string, string ][] = [
   [ "kamaH2se", "catlaqB6teq" ],
-  [ "kamaHata", "catlaqHata" ],
+  [ "kamaKata", "catlaqHata" ],
   [ "kamaSahax", "catlaqSahax" ],
-  [ "kamaPu", "catlaqKp6Qun2sai" ],
+  [ "kamaPuha", "catlaqKp6Qun2sai" ],
   [ "kamaKu3a", "catlaqKu3a" ],
   [ "kamaBal2", "catlaqBal2" ],
   [ "kamaSunta", "catlaqSunta" ],
@@ -281,7 +280,7 @@ tlak2Qox2n2k();
 const { tahalaqaz } = kf2Tahalaqaz({
   p2t6zo, b6tem2Kfe, x2paKfe,
   k2fcakuk, catahaq, qena, hakama, p6zukPlosteq: plosteqKanaqanidoma,
-  masax2z, ca3aq, tsekeSahax, tsekePuha,
+  masax2z, ca3aq, tsekeSahax,
   s2qena, bal2, caxlefkakai, vop2kekai,
   nala: kaxte,
   tlak2Q21o, tlak2Hunanu, k2reiK2fcakuk, bal2Qoxa, bal2Pal6,

@@ -58,7 +58,7 @@ export interface TsiicaPukekHasukf2qani {
 
 let xaqadiTsiicaBacac2sex: THREE.CanvasTexture | null = null;
 
-export function kf2Xa3ePukek(plosteq = 0o100,
+export function kf2Xa3ePukek(plosteq = 0o120,
   cac2sex?: THREE.CanvasTexture,
   hasukf2qani?: TsiicaPukekHasukf2qani ): THREE.MeshStandardMaterial {
   const kxaBacac2sex = cac2sex

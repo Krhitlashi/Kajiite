@@ -133,11 +133,11 @@ function vepaqS2cel2QoxaKefou(tanekVem2Puf2: number, hatTok2q: boolean, hatKanto
   return cecax2l;
 }
 
-function vepaqCetkuQoxaKefou(): THREE.BufferGeometry {
+export function vepaqCetkuQoxaKefou(): THREE.BufferGeometry {
   return vepaqS2cel2QoxaKefou(0o13, false, true);
 }
 
-function vepaqCakeQoxaKefou(): THREE.BufferGeometry {
+export function vepaqCakeQoxaKefou(): THREE.BufferGeometry {
   return vepaqS2cel2QoxaKefou(0o6, true, false);
 }
 

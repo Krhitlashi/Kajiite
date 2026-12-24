@@ -16,8 +16,8 @@ export interface AltaVeb6kek {
 }
 
 export const K6H6ATERARADII = [ 0o1/0o2, 0o1, 0o2 ];
-export const K6H6AT12NAVEK2FE = 0o20;
-export const K6H6AALTECAKVANTO = 0o4;
+export const K6H6AT12NAVEK2FE = 0o12;
+export const K6H6AALTECAKVANTO = 0o2;
 
 const KOZUTAFKAQOFXETOCSARA: readonly ( readonly [ number, number, number ] )[] = ( () => {
   const csara: [ number, number, number ][] = [];

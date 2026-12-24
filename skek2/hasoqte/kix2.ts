@@ -1,6 +1,7 @@
 // ≺⧼ ſɭꞇ ı],ɹ ʌ ſ͕ɭᴜ ſ͔ɭᴜ 📃 ⧽≻
 
 import * as THREE from "three";
+import { kf2GelesᶅijeCakamaha, kf2K2fcakukC2c2k } from "../p6kpu/1ije.js";
 
 export const KIXSEFINI = 0o210;
 export const KIXL6DA = 0o300;
@@ -26,17 +27,16 @@ function vefalKixK2fcakuk(): THREE.WebGLRenderer {
   kixK2fcakuk = new THREE.WebGLRenderer({ antialias: false, alpha: true, preserveDrawingBuffer: true });
   kixK2fcakuk.setSize(KIXSEFINI, KIXL6DA, false);
   kixK2fcakuk.setClearColor(0x000000, 0o0);
-  kixK2fcakuk.outputColorSpace = THREE.SRGBColorSpace;
-  kixK2fcakuk.toneMapping = THREE.ACESFilmicToneMapping;
+  kf2K2fcakukC2c2k(kixK2fcakuk);
   return kixK2fcakuk;
 }
 
 export function kf2KixQena( kof = 0o1 ): THREE.Scene {
   const qena = new THREE.Scene();
-  qena.add(new THREE.HemisphereLight(0xf0f0e0, 0x183028, 0o3 * kof));
-  const sunaTsije = new THREE.DirectionalLight(0xfff0d8, 0o3 * kof);
-  sunaTsije.position.set(0o3, 0o5, 0o6);
-  qena.add(sunaTsije);
+  kf2GelesᶅijeCakamaha(qena, {
+    canaVem2: 0o63 / 0o100 * kof,
+    sunaVem2: 0o45 / 0o40 * kof,
+  });
   return qena;
 }
 

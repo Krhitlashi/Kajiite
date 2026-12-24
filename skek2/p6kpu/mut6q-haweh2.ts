@@ -210,3 +210,25 @@ export function mut6qWeh2(natakatomasai: THREE.Color, h: number, pukazSefini: nu
   natakatomasai.r = weh2Xaqadi; natakatomasai.g = weh2Sost2; natakatomasai.b = weh2Tlakak;
   return natakatomasai;
 }
+
+// ⟨ ſɟᴜ j͑ʃ'ɔ j͐ʃᴜ̭ɔ }ʃᴜ ʌ j͑ʃᴜ ɭ пӡ ʌ ſɟᴜ }ʃᴜ ʌ ʃᴜ j͐ʃꞇ ɭʃэ ⟅ 📃 ⟩
+export function mut6qQoxaWeh2( natakatomasai: THREE.Color, h: number, pukazSefini: number, pukazL6da: number,
+  dx: number, dz: number, vem2Fn?: ( pukazSefini: number, pukazL6da: number ) => number ): THREE.Color {
+  mut6qWeh2(natakatomasai, h, pukazSefini, pukazL6da, Math.hypot(dx, dz), vem2Fn);
+  const h6kuniKek = 0o1 / Math.hypot(dx, 0o1, dz);
+  const ktuhaKek = ( -dx * 0o5/0o10 + 0o7/0o10 - dz * 0o5/0o10 ) * h6kuniKek;
+  const hunanuK2fe = 0o3/0o4 + Math.max(0o0, Math.min(0o1, ktuhaKek)) * 0o3/0o10;
+  let hunanuKek = hunanuK2fe;
+  if ( h > 0o1/0o4 ) {
+    const l6daSakXaqadi = ( ( h % 0o4 ) + 0o4 ) % 0o4;
+    const l6daSakK2fe = ( ( h % 0o20 ) + 0o20 ) % 0o20;
+    if ( l6daSakK2fe < 0o3/0o10 ) hunanuKek *= 0o15/0o20;
+    else if ( l6daSakXaqadi < 0o2/0o10 ) hunanuKek *= 0o17/0o20;
+  } else if ( Math.abs(h) < 0o3/0o10 ) {
+    hunanuKek *= 0o13/0o20;
+  }
+  natakatomasai.r = Math.min(0o1, natakatomasai.r * hunanuKek);
+  natakatomasai.g = Math.min(0o1, natakatomasai.g * hunanuKek);
+  natakatomasai.b = Math.min(0o1, natakatomasai.b * hunanuKek);
+  return natakatomasai;
+}

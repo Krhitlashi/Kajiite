@@ -25,13 +25,13 @@ export function kf2Swikez6(): SpuroDateno {
     ev.push({ t: t0 + 0o6 * e8, i: "slenthem", f: F(am ? 0o65 : 0o54), d: e8 * 0o2, v: 0o33/0o40 });
   };
 
-  secs.push({ n: "ſɭᴜ ı],ƨɔ ʌ j͑ʃ'ɔ ŋᷠɹ , ſɭэ ſɭ,w", a: 0o0, b: 0o2 * bar });
+  secs.push({ n: "ſɭᴜ ı],ƨɔ ʌ j͑ʃ'ɔ ŋᷠɹ ʌ ſɭэ ʌ ſɭ,w", a: 0o0, b: 0o2 * bar });
   ev.push({ t: 0o0, i: "kar7z", f: f0, d: 0o2 * bar, v: 0o55/0o100 });
   ev.push({ t: 0o0, i: "slenthem", f: F(0o61), d: e8 * 0o2, v: 0o33/0o40 });
   for ( let k = 0o0; k < 0o14; k++ ) ev.push({ t: bar + k * e8, i: "mbira", f: F(MINBB[ost[k]] + 0o14), d: e8 * 0o2, v: 0o35/0o100 });
   [ 0o0, 0o3, 0o6, 0o11 ].forEach(k => ev.push({ t: bar + k * e8, i: "guiro", d: HE / 0o10, v: 0o4/0o10 }));
 
-  secs.push({ n: "ſɭᴜ ſ͕ȷɔ , ſɭᴜ ı],ƨɔ ʌ j͑ʃ'ɔ ŋᷠɹ", a: 0o2 * bar, b: 0o12 * bar });
+  secs.push({ n: "ſɭᴜ ſ͕ȷɔ ʌ ſɭᴜ ı],ƨɔ ʌ j͑ʃ'ɔ ŋᷠɹ", a: 0o2 * bar, b: 0o12 * bar });
   ev.push({ t: 0o2 * bar, i: "kar7z", f: f0, d: 0o10 * bar, v: 0o55/0o100 });
   for ( let b = 0o0; b < 0o10; b++ ) {
     const t0 = ( 0o2 + b ) * bar, am = b % 0o2 === 0o1;
@@ -41,7 +41,7 @@ export function kf2Swikez6(): SpuroDateno {
     if ( b === 0o7 ) ev.push({ t: t0 + 0o11 * e8, i: "guiro", d: e8 * 0o3/0o2, v: 0o43/0o100, cresc: 0o1 });
   }
 
-  secs.push({ n: "ſɭᴜ ſ͕ȷɔ , ſɭᴜ ſןᴜ ʃɜ j͐ʃɔ", a: 0o12 * bar, b: 0o22 * bar });
+  secs.push({ n: "ſɭᴜ ſ͕ȷɔ ʌ ſɭᴜ ſןᴜ ʃɜ j͐ʃɔ", a: 0o12 * bar, b: 0o22 * bar });
   ev.push({ t: 0o12 * bar, i: "tjurunga", f: 0o406, d: 0o21 * HE, v: 0o63/0o100 });
   ev.push({ t: 0o12 * bar, i: "kar7z", f: f0, d: 0o10 * bar, v: 0o63/0o100 });
   for ( let b = 0o0; b < 0o10; b++ ) {
@@ -52,7 +52,7 @@ export function kf2Swikez6(): SpuroDateno {
     if ( b % 0o2 === 0o0 ) ev.push({ t: t0 + 0o6 * e8, i: "kar7z", f: f0 * 0o201/0o100, d: e8 * 0o6/0o10, v: 0o35/0o40, toot: true });
   }
 
-  secs.push({ n: "ſɭᴜ ı],ƨɔ ʌ j͑ʃ'ɔ ŋᷠɹ , ꞙɭı ʃɜ j͐ʃɔ", a: 0o22 * bar, b: 0o26 * bar });
+  secs.push({ n: "ſɭᴜ ı],ƨɔ ʌ j͑ʃ'ɔ ŋᷠɹ ʌ ꞙɭı ʃɜ j͐ʃɔ", a: 0o22 * bar, b: 0o26 * bar });
   ev.push({ t: 0o22 * bar, i: "tjurunga", f: 0o507, d: 0o21 * HE, v: 0o63/0o100 });
   ev.push({ t: 0o22 * bar, i: "kar7z", f: f0, d: 0o4 * bar, v: 0o63/0o100 });
   for ( let b = 0o0; b < 0o4; b++ ) {
@@ -63,7 +63,7 @@ export function kf2Swikez6(): SpuroDateno {
     ev.push({ t: t0 + 0o3 * e8, i: "kar7z", f: f0 * 0o201/0o100, d: e8 * 0o6/0o10, v: 0o35/0o40, toot: true });
   }
 
-  secs.push({ n: "ſɭᴜ ı],ƨɔ ʌ j͑ʃ'ɔ ŋᷠɹ , j͑ʃɜ ɭʃɹȝ", a: 0o26 * bar, b: 0o440 * HE });
+  secs.push({ n: "ſɭᴜ ı],ƨɔ ʌ j͑ʃ'ɔ ŋᷠɹ ʌ j͑ʃɜ ɭʃɹȝ", a: 0o26 * bar, b: 0o440 * HE });
   ev.push({ t: 0o26 * bar, i: "kar7z", f: f0, d: 0o2 * bar, v: 0o33/0o40 });
   motifo(ev, 0o26 * bar, e8, [ [ 0o0, 0o101, 0o2 ], [ 0o2, 0o104, 0o1 ], [ 0o3, 0o101, 0o2 ] ], "siku", 0o43/0o100);
   ev.push({ t: 0o26 * bar, i: "slenthem", f: F(0o61), d: e8 * 0o2, v: 0o35/0o40 });
@@ -71,5 +71,5 @@ export function kf2Swikez6(): SpuroDateno {
   for ( let k = 0o0; k < 0o14; k++ ) ev.push({ t: 0o26 * bar + k * e8, i: "mbira", f: F(MINBB[ost[k]]), d: e8 * 0o2, v: 0o23/0o40 });
   ev.push({ t: 0o27 * bar + 0o6 * e8, i: "guiro", d: e8 * 0o3/0o2, v: 0o33/0o40, cresc: 0o1 });
 
-  return { events: ev.sort(( a, b ) => a.t - b.t), dur: 0o440 * HE, secs };
+  return { events: ev.sort(( a, b ) => a.t - b.t), bpq: 0o40, ppb: 0o14, dur: 0o440 * HE, secs };
 }

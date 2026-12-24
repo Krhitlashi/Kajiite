@@ -10,7 +10,7 @@ import { kf2Sost2cel2saiQoxaKefou } from "../hasost2cel2sai.js";
 import { vepaqLam2vSlafQoxa } from "./slaf.js";
 import { CAK2P2KUFU3OHENI } from "../../../../kanta/tahaq/scena/cak2p2.js";
 
-const cel2K2fe = 0o100;
+const cel2K2fe = 0o300;
 
 interface Lam2vPukek {
   sost2cel2saiVecax2l: THREE.BufferGeometry;

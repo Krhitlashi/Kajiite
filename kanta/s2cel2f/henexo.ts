@@ -32,6 +32,7 @@ export function kf2Enkonduko( hasukf2qani: EnkondukajHasukf2qani ): Enkonduko {
 
   let kol2da = false;
   let kumukalasai = false;
+  let b6tem2Malfermita = false;
   p2t6zo.addEventListener("webglcontextlost", ( e ) => {
     e.preventDefault();
     kumukalasai = true;
@@ -61,6 +62,11 @@ export function kf2Enkonduko( hasukf2qani: EnkondukajHasukf2qani ): Enkonduko {
   function vepaqJaqaz(): void {
     k2fK2feRaf = false;
     if ( kol2da || document.hidden || kumukalasai ) return;
+    if ( !b6tem2Malfermita ) {
+      k2fK2feRaf = true;
+      requestAnimationFrame(vepaqJaqaz);
+      return;
+    }
     const kanaqanidomaNalasai = Math.min(devicePixelRatio, p6zukPlosteq);
     if ( p2t6zo.width !== Math.floor(innerWidth * kanaqanidomaNalasai) || p2t6zo.height !== Math.floor(innerHeight * kanaqanidomaNalasai) ) {
       catahaq.aspect = innerWidth / innerHeight;
@@ -104,6 +110,7 @@ export function kf2Enkonduko( hasukf2qani: EnkondukajHasukf2qani ): Enkonduko {
   }
 
   function tlakak(): void {
+    b6tem2Malfermita = true;
     b6tem2Kfe.classList.add("l2ha");
   }
 
