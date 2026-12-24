@@ -12,6 +12,7 @@ import { S2tani } from "../../../skek2/qa12ke/b6tem2-kas2kanta.js";
 import type { S2qena, Soqte } from "../../../skek2/pudal/hamaz.js";
 import type { C2h2Kanta } from "../../../skek2/hapaq/hac2h2/hahunaq.js";
 import type { Krasesxagxo } from "../../../skek2/hapaq/krasesxagxa-kosmosxipo.js";
+import type { Tp2kaKanta } from "../../../skek2/pudal/tp2ka/tp2ka-nala.js";
 
 export interface F2m2Kanta {
   n2k: THREE.Points;
@@ -31,6 +32,7 @@ export interface UrbaKanta {
   s2xuru: Vop21asa | null;
   knat6keqanuTsasa: Vop21asa | null;
   hapaga: PagaKanta;
+  tp2kaPaga: Tp2kaKanta;
   hatemek: TemekKanta;
   tsijeKanta: HxeuxfaKanta;
   f2m2Kanta: F2m2Kanta;

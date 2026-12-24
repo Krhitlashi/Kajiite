@@ -45,6 +45,8 @@ import { vepaqSo3akakSost2cel2sai } from "../../skek2/pudal/xa3e/so3akak-hasost2
 import { vepaqCetku, vepaqCake } from "../../skek2/pudal/xa3e/ha1ake.js";
 import { vepaqFe1af,
   vepaqFe1afS2xuru } from "../../skek2/pudal/xa3e/fe1af/fe1af-kek.js";
+import { vepaqFkohne } from "../../skek2/pudal/xa3e/fkohne.js";
+import { vepaqFkopse } from "../../skek2/pudal/xa3e/fkopse.js";
 import { vepaqXa3eTanek, vepaqK6h6Xa3e, XA3EKAKOVEM2 } from "../../skek2/pudal/xa3e/fe1af/fe1af.js";
 import { k6h6Teru, k6h6TeruDeVeb6kek } from "../../skek2/qa12ke/hak6h6/haqoxa.js";
 import { KEUXFHXESOKA5IK } from "../../skek2/w2ta/kubes.js";
@@ -66,7 +68,8 @@ import { kf2Haknece, tamc2kTap2L6da } from "../../skek2/qa12ke/hak6h6/hapa12.js"
 import { qakaj2L6daJe } from "../../skek2/qa12ke/hak6h6/veb6kek-havem2.js";
 import { CAK2P2KUFU3OHENI, SOST2PAL6 } from "../tahaq/scena/cak2p2.js";
 import { knat6keqanuPaga, tikHakaxte, tikHak6h6, tikHaqakaj2,
-  tikHatoxemani, s2l2meKekk612sai, nalaK2ma } from "../mut6q-havop2/3ohk2ni52sai.js";
+  tikHatoxemani, s2l2meKekk612sai, nalaK2ma, tsekeGeneritaT6lima } from "../mut6q-havop2/3ohk2ni52sai.js";
+import { vepaqTp2kaNala, type Tp2kaKanta } from "../../skek2/pudal/tp2ka/tp2ka-nala.js";
 import { vepaqHxeuxfoHatoxemani } from "../../skek2/hapaq/hx0xfa/hahufwuk2.js";
 import { vepaqXabe } from "../../skek2/pudal/xa3e/haxabe.js";
 import { vepaqAsfaXa3e,
@@ -870,6 +873,17 @@ export async function vepaqNalaKanta(
   const hapaga = vepaqHapaga(qena, 0o30, k6siZ, k6siAkvaVem2,
     { kanto: LAGOX, ksoko: s2xuruZ(), ka5ikVem2: LAGORZ, vem2: s2xuruVem2() },
     ( ksaka: string ) => tsekePudal(ksaka));
+  const tp2kaPaga: Tp2kaKanta = tsekeGeneritaT6lima()
+    ? vepaqTp2kaNala(qena, ( ksaka: string ) => tsekePudal(ksaka))
+    : { paga: [] };
+
+  if ( tsekePudal("pudalFkohne") ) {
+    vepaqFkohne(qena, 0o140, l6da, tsasaS2tona, tsasaVem2, k6h6Tsiike, paqTsiike);
+  }
+  if ( tsekePudal("pudalFkopse") ) {
+    vepaqFkopse(qena, 0o60, l6da, tsasaS2tona, tsasaVem2, k6h6Tsiike, paqTsiike);
+  }
+  await s2pebe();
 
   // ⟨ ſןᴜ ſ͔ɭᴜ ʌ ɭl̀ɜ ı],ᴜ̭ɔ ʌ ſɟɔ j͐ʃɹ 📃 ⟩
   if ( tsekePudal("pudalJosce") ) {
@@ -955,7 +969,8 @@ export async function vepaqNalaKanta(
 
   return {
     vepaqPudal, hasap2, qakaj2Hasap2ni, knasukf2qdalai, vepaqHahate,
-    kas2kantaHapx01o, haqotawaHamaxema,    k6siVop2, k6siNordOrienta, s2xuru, knat6keqanuTsasa, hapaga, hatemek, tsijeKanta,
+    kas2kantaHapx01o, haqotawaHamaxema,    k6siVop2, k6siNordOrienta, s2xuru, knat6keqanuTsasa, hapaga, tp2kaPaga,
+    hatemek, tsijeKanta,
     f2m2Kanta, hat6keqSak, tlexlefp2saiBero, hanpco, c2h2Kanta, xipo, kas2kantaHavop2ni: k21eHavop2ni, kas2kantaP2somaniSefini: ( p2somaniKek: number ) => 0o7/0o10,
     MAH2KSABARAKAQA: HATOXEMANIRAQA, SOQTEHAT,
   };

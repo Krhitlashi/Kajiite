@@ -12,6 +12,7 @@ const KANALOPLANTOJ = 0o5;
 const KANALOBESTOJ = 0o10;
 const KANALOMONTARASEMO = 0o11;
 const KANALOKARAKT6LIMA = 0o12;
+const KANALO1ASA1EQAI = 0o13;
 
 const KONTINENTASKALO = 0o420;
 const JAQOSAHAKANI = 0o160;
@@ -35,6 +36,7 @@ const BIOMOVALO = 0o2;
 const BIOMOEBENAJXO = 0o3;
 const BIOMOAKVAJPLANTOJ = 0o4;
 const BIOMOEKVIZETO = 0o5;
+export const BIOMO1ASA1EQAI = 0o6;
 export const BIOMAMONTAL6DA = 0o22;
 export const BIOMAVALAL6DA = 0o4;
 
@@ -176,6 +178,7 @@ export function vepaqNalaKozu(
   const sOndetoj = subRuva(tk2ni, KANALOONDETOJ);
   const sPlantoj = subRuva(tk2ni, KANALOPLANTOJ);
   const sHapaga = subRuva(tk2ni, KANALOBESTOJ);
+  const s1asa1eqai = subRuva(tk2ni, KANALO1ASA1EQAI);
 
   const N = n * n;
   const x0 = tsiq[0o0], z0 = tsiq[0o1];
@@ -321,8 +324,12 @@ export function vepaqNalaKozu(
       if ( !c2h2Nala[id] ) continue;
       const h = hal6da[id];
       if ( h < vem2 ) {
-        habs2[id] = famaf(x0 / 0o44 + i, z0 / 0o44 + j, sPlantoj) > 0o1/0o2
-          ? BIOMOAKVAJPLANTOJ : BIOMOEKVIZETO;
+        if ( famaf(x0 / 0o44 + i, z0 / 0o44 + j, s1asa1eqai) > 0o1/0o2 ) {
+          habs2[id] = BIOMO1ASA1EQAI;
+        } else {
+          habs2[id] = famaf(x0 / 0o44 + i, z0 / 0o44 + j, sPlantoj) > 0o1/0o2
+            ? BIOMOAKVAJPLANTOJ : BIOMOEKVIZETO;
+        }
         continue;
       }
       if ( planedo ) {

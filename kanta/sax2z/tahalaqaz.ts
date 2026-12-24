@@ -7,8 +7,11 @@ import { tahalaqazHxeuxfa } from "../../skek2/hapaq/hx0xfa/tahalaqaz.js";
 import { tlak2C2h2 } from "../../skek2/hapaq/hac2h2.js";
 import { tahalaqazKrasesxagxa } from "../../skek2/hapaq/krasesxagxa-kosmosxipo.js";
 import { tlak2Hapaga, tlak2Hatemek } from "../../skek2/pudal/hapaga.js";
+import { tlak2Tp2kaNala } from "../../skek2/pudal/tp2ka/tp2ka-nala.js";
 import { kataKaj2, kataMah2ksaba, kataTahalaqaz } from "../../skek2/pudal/hamaz.js";
 import { tlak2Fe1af } from "../../skek2/pudal/xa3e/fe1af/g2b2.js";
+import { tlak2Fkohne } from "../../skek2/pudal/xa3e/fkohne.js";
+import { tlak2Fkopse } from "../../skek2/pudal/xa3e/fkopse.js";
 import type { S2qena } from "../../skek2/pudal/hamaz.js";
 import type { Bal2Qoxa } from "../../skek2/p6kpu/mapqoxa.js";
 import { l6da } from "../nala/mut6q-soza.js";
@@ -93,7 +96,7 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
     vefalSoqte, catsaraX2pa,
   } = hasukf2qani;
   const {
-    k6siVop2, k6siNordOrienta, s2xuru, knat6keqanuTsasa, hapaga, hatemek,
+    k6siVop2, k6siNordOrienta, s2xuru, knat6keqanuTsasa, hapaga, tp2kaPaga, hatemek,
     tsijeKanta, f2m2Kanta, hanpco, c2h2Kanta, xipo,
   } = nala;
 
@@ -254,7 +257,10 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
     if ( s2xuru ) tlak2Stih21asa(s2xuru, stih2);
     if ( knat6keqanuTsasa ) tlak2Stih21asa(knat6keqanuTsasa, stih2);
     tlak2Hapaga(hapaga, stih2);
+    tlak2Tp2kaNala(tp2kaPaga, stih2);
     tlak2Hatemek(hatemek, stih2);
+    tlak2Fkohne(stih2);
+    tlak2Fkopse(stih2);
     if ( xipo ) tahalaqazKrasesxagxa(xipo, stih2, false);
 
 // ⟪ ſɭᴜ ſןᴜ 📃 ⟫

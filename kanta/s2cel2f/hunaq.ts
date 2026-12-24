@@ -27,8 +27,19 @@ import { tlak2Mnemiopsa } from "../../skek2/pudal/l2xcaxlefai.js";
 import { tlak2Lpuhasai } from "../../skek2/pudal/l2xlpuhasai.js";
 import { tlak2Tq2wa } from "../../skek2/pudal/tq2wa.js";
 import { tlak2Tolxu } from "../../skek2/pudal/tolxu.js";
+import { tlak2Phane } from "../../skek2/pudal/phane.js";
+import { tlak2Pha3e } from "../../skek2/pudal/pha3e.js";
+import { kf2FkohneCakamaha } from "../../skek2/pudal/xa3e/fkohne.js";
+import { kf2FkopseCakamaha } from "../../skek2/pudal/xa3e/fkopse.js";
 import { vepaqTemekCaceme } from "../../skek2/pudal/temek-caceme.js";
 import { vepaqJosceCaceme, tlak2Josce, k2reiJosceTahalaqazK2fe } from "../../skek2/pudal/josce.js";
+import type { Tp2kaPudal } from "../../skek2/pudal/tp2ka/tp2ka-kefo.js";
+import { vepaqKuntoqu } from "../../skek2/pudal/tp2ka/kuntoqu.js";
+import { vepaqF2m2su } from "../../skek2/pudal/tp2ka/f2m2su.js";
+import { vepaqSozasu } from "../../skek2/pudal/tp2ka/sozasu.js";
+import { vepaqTintaj2su } from "../../skek2/pudal/tp2ka/tintaj2su.js";
+import { vepaqM2m2 } from "../../skek2/pudal/tp2ka/m2m2.js";
+import { vepaqVehposu } from "../../skek2/pudal/tp2ka/vehposu.js";
 import { tlak2Hatemek } from "../../skek2/pudal/temek.js";
 import type { Temek } from "../../skek2/pudal/temek.js";
 import { vepaqQacel2 } from "../../skek2/pudal/xa3e/halam2v/qacel2.js";
@@ -152,6 +163,8 @@ const PAGAJ: PagaHunaq["tlak2"][] = [
   ( paga, stih2Vem2 ) => tlak2Lpuhasai(paga, stih2Vem2),
   ( paga, stih2Vem2, stih2H6tuni ) => tlak2Tq2wa(paga, stih2Vem2, stih2H6tuni),
   ( paga, stih2Vem2 ) => tlak2Tolxu(paga, stih2Vem2),
+  ( paga, stih2Vem2 ) => tlak2Phane(paga, stih2Vem2),
+  ( paga, stih2Vem2 ) => tlak2Pha3e(paga, stih2Vem2),
 ];
 
 const PAGAHUNAQ = new WeakMap<THREE.Object3D, PagaHunaq>();
@@ -204,6 +217,15 @@ const PUDALTAHALAQAZ: Record<string, TahalaqazKanta[]> = {
   pudalTolxu: kf2PagaTahalaqaz("kamaKata", "⇢"),
   pudalNeĝotemek: kf2PagaTahalaqaz("tahalaqazN2ta", "↥"),
   pudalJosce: kf2PagaTahalaqaz("kamaKata", "⇢"),
+  pudalTp2kaKuntoqu: kf2PagaTahalaqaz("kamaKata", "⇢"),
+  pudalTp2kaF2m2su: kf2PagaTahalaqaz("kamaKata", "⇢"),
+  pudalTp2kaSozasu: kf2PagaTahalaqaz("kamaKata", "⇢"),
+  pudalTp2kaTintaj2su: kf2PagaTahalaqaz("kamaKata", "⇢"),
+  pudalTp2kaM2m2: kf2PagaTahalaqaz("kamaKata", "⇢"),
+  pudalTp2kaVehposu: kf2PagaTahalaqaz("kamaKata", "⇢"),
+  pudalPha3e: kf2PagaTahalaqaz("tahalaqazKula", "≈"),
+  pudalFkohne: kf2PagaTahalaqaz("tahalaqazKula", "≈"),
+  pudalFkopse: kf2PagaTahalaqaz("tahalaqazKula", "≈"),
 };
 
 function k2reiPudalTahalaqaz( cakamaha: THREE.Object3D, k2fe: number, stih2H6tuni: number, k2taKix2: number ): void {
@@ -217,6 +239,11 @@ function k2reiPudalTahalaqaz( cakamaha: THREE.Object3D, k2fe: number, stih2H6tun
   const temek = TEMEKHUNAQ.get(cakamaha);
   if ( temek ) {
     tlak2Hatemek({ hatemek: [ temek ], l6da: () => 0o0 }, k2taKix2 * keh2);
+    return;
+  }
+  const hkoTlak2 = cakamaha.userData.tlak2 as (( stih2Vem2: number ) => void) | undefined;
+  if ( hkoTlak2 ) {
+    hkoTlak2(k2taKix2 * keh2);
     return;
   }
   tlak2Josce(cakamaha, k2taKix2 * keh2, k2fe);
@@ -238,8 +265,19 @@ function k2reiPudalTahalaqazK2fe( cakamaha: THREE.Object3D, k2fe: number ): void
     temek.l6daVem2 = 0o0;
     temek.l6daSeheni = 0o0;
   }
+  const hkoTlak2 = cakamaha.userData.tlak2 as (( stih2Vem2: number ) => void) | undefined;
+  if ( hkoTlak2 ) {
+    hkoTlak2(0o0);
+    return;
+  }
   k2reiJosceTahalaqazK2fe(cakamaha);
   void k2fe;
+}
+
+function kf2Tp2kaCakamaha( vepaq: () => Tp2kaPudal ): THREE.Object3D {
+  const pudal = vepaq();
+  pudal.hate.userData.tlak2 = pudal.tlak2;
+  return pudal.hate;
 }
 
 const PUDALCAKAMAHA: Record<string, () => THREE.Object3D> = {
@@ -248,8 +286,16 @@ const PUDALCAKAMAHA: Record<string, () => THREE.Object3D> = {
   pudalPleŭrobrakia: () => kf2PagaCakamaha(0o2),
   pudalTq2wa: () => kf2PagaCakamaha(0o3),
   pudalTolxu: () => kf2PagaCakamaha(0o4),
+  pudalPhane: () => kf2PagaCakamaha(0o5),
+  pudalPha3e: () => kf2PagaCakamaha(0o6),
   pudalNeĝotemek: () => kf2TemekCakamaha(),
   pudalJosce: () => vepaqJosceCaceme().caceme,
+  pudalTp2kaKuntoqu: () => kf2Tp2kaCakamaha(vepaqKuntoqu),
+  pudalTp2kaF2m2su: () => kf2Tp2kaCakamaha(vepaqF2m2su),
+  pudalTp2kaSozasu: () => kf2Tp2kaCakamaha(vepaqSozasu),
+  pudalTp2kaTintaj2su: () => kf2Tp2kaCakamaha(vepaqTintaj2su),
+  pudalTp2kaM2m2: () => kf2Tp2kaCakamaha(vepaqM2m2),
+  pudalTp2kaVehposu: () => kf2Tp2kaCakamaha(vepaqVehposu),
   pudalBetulo: () => vepaqCel2Cakamaha(vepaqQacel2),
   pudalLariko: () => vepaqCel2Cakamaha(vepaqLarika),
   pudalTlexlefhxakai: () => vepaqCel2Cakamaha(vepaqTlexlefhxakai),
@@ -295,6 +341,8 @@ const PUDALCAKAMAHA: Record<string, () => THREE.Object3D> = {
   pudalCakeo: () => new THREE.Mesh(vepaqCakeQoxaKefou(), new THREE.MeshStandardMaterial({
     map: kf2KavalErbanCac2sex(true), roughness: 0o7/0o10,
   })),
+  pudalFkohne: () => kf2FkohneCakamaha(),
+  pudalFkopse: () => kf2FkopseCakamaha(),
 };
 
 function kf2PudalCakamaha( pudalKsaka: string ): THREE.Object3D {
@@ -310,6 +358,14 @@ const HAPUDALWEH2: [ string, HunaqHat, string, PudalMut6q ][] = [
   [ "Tolxu", "paga", "#c8b09080", "t6lima" ],
   [ "Neĝotemek", "paga", "#f0f4f680", "t6lima" ],
   [ "Josce", "paga", "#b0a89880", "iikzehziisla" ],
+  [ "Tp2kaKuntoqu", "paga", "#88b8d880", "iikzehziisla" ],
+  [ "Tp2kaF2m2su", "paga", "#78c8c880", "iikzehziisla" ],
+  [ "Tp2kaSozasu", "paga", "#90a8d880", "iikzehziisla" ],
+  [ "Tp2kaTintaj2su", "paga", "#a8b8c880", "iikzehziisla" ],
+  [ "Tp2kaM2m2", "paga", "#b8e0e080", "iikzehziisla" ],
+  [ "Tp2kaVehposu", "paga", "#c8a8c880", "iikzehziisla" ],
+  [ "Phane", "paga", "#b8c8a080", "iikzehziisla" ],
+  [ "Pha3e", "paga", "#98c8c880", "iikzehziisla" ],
   [ "Betulo", "xa3e", "#a0b88880", "t6lima" ],
   [ "Lariko", "xa3e", "#c8b85880", "t6lima" ],
   [ "Tlexlefhxakai", "xa3e", "#a868c880", "iikzehziisla" ],
@@ -323,6 +379,8 @@ const HAPUDALWEH2: [ string, HunaqHat, string, PudalMut6q ][] = [
   [ "C6x", "xa3e", "#68884880", "iikzehziisla" ],
   [ "Cetkuo", "xa3e", "#78986880", "t6lima" ],
   [ "Cakeo", "xa3e", "#68885880", "t6lima" ],
+  [ "Fkohne", "xa3e", "#a8d0b080", "iikzehziisla" ],
+  [ "Fkopse", "xa3e", "#a0c8c880", "iikzehziisla" ],
 ];
 
 export const HAPUDAL: Hunaq[] = HAPUDALWEH2.map(( [ ksaka, hatHunaq, weh2, pudalMut6q ] ) => {

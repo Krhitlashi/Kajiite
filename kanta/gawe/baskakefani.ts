@@ -31,7 +31,7 @@ function vefalGaweK2fe( gawe: string ): Promise<void> {
 }
 
 const Hagawe = [ "aih", "eo", "en", "ja", "km", ];
-const GAWEKSAKA: Record<string, string> = { eo: "Esperanto", en: "English", ja: "日本語", km: "ភាសាខ្មែរ" };
+const GAWEKSAKA: Record<string, string> = { aih: "ꞁȷ̀ɹ ſɭˬɔ", eo: "Esperanto", en: "English", ja: "日本語", km: "ភាសាខ្មែរ" };
 let tikGawe = "aih";
 
 export function ksakaAih(ca3aq: string, hunaq = ca3aq): string {
@@ -113,7 +113,7 @@ function k2reiGaweSe(gawe: string): void {
 
   document.querySelectorAll("[data-oskakefani-aria=\"ariaGaweCatsiina\"]").forEach(kek => {
     kek.textContent = kek.id === "butKu1oGawe"
-      ? "🌐 Language • " + ( GAWEKSAKA[gawe] ?? gawe.toUpperCase() ) : gawe.toUpperCase();
+      ? skakef("ariaGaweCatsiina") + " • " + ( GAWEKSAKA[gawe] ?? gawe.toUpperCase() ) : gawe.toUpperCase();
   });
   try { localStorage.setItem("aranis-gawe", gawe); } catch {  }
 
@@ -167,8 +167,6 @@ function s2tasCe3eGawe(): void {
     const gawe = ( kek as HTMLElement ).dataset.gawe || "";
     kek.setAttribute("aria-pressed", String(gawe === tikGawe));
   });
-  const ca12naEnglish = document.getElementById("butEnglish");
-  if ( ca12naEnglish ) ca12naEnglish.style.display = tikGawe === "en" ? "none" : "";
 }
 
 function k2reiGaweCatsara( kuba: HTMLElement ): void {
@@ -219,7 +217,6 @@ async function saxeGawe(): Promise<void> {
   await k2reiGawe(b6keweGawe());
   sax0baGaweN2tanuon();
   document.getElementById("butGawe")?.addEventListener("click", () => gaweVula?.h6w6i());
-  document.getElementById("butEnglish")?.addEventListener("click", () => { void catsaraGawe("en"); });
   document.getElementById("butKu1oGawe")?.addEventListener("click", () => gaweVula?.h6w6i());
   s2tasCe3eGawe();
   window.addEventListener("popstate", () => { void k2reiGawe(b6keweGawe()); });

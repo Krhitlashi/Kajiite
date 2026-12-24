@@ -10,6 +10,7 @@ import { vek2feTsasa, tsasaJe, vem2Je, vem2Tsiike, px01oBikuba,
   plosteqDeTsasa, LasKek2 } from "./1asa-vek2fe.js";
 import { baz2Tona } from "../k2fe/fkabe.js";
 import { kradaN2k } from "./krado.js";
+import { BIOMO1ASA1EQAI } from "./csararuvasai.js";
 
 export function k6siZ(raqa: number): number { return 0o14 * Math.sin(raqa * 0o1/0o100) - 0o160; }
 
@@ -143,7 +144,7 @@ export function l6daKrado(raqa: number, kaq: number): number {
     : kradaN2k(nivel, 0o1, 0o0);
 }
 
-export type Bs2 = "tsasa" | "lota" | "qun2nu" | "jaqo" | "tsasa-haxa3e" | "tsake" | "qun2";
+export type Bs2 = "tsasa" | "lota" | "qun2nu" | "jaqo" | "tsasa-haxa3e" | "tsake" | "qun2" | "iikzehziisla";
 
 export function tsasa(raqa: number, kaq: number): boolean {
   return skulptitaTsasa(raqa, kaq);
@@ -151,6 +152,7 @@ export function tsasa(raqa: number, kaq: number): boolean {
 
 export function bs2(raqa: number, kaq: number): Bs2 {
   const pentrita = knat6keqanuBs2(raqa, kaq);
+  if ( pentrita === BIOMO1ASA1EQAI ) return "iikzehziisla";
   if ( pentrita === 0o4 && tsasa(raqa, kaq) ) return "tsasa-haxa3e";
   if ( pentrita === 0o5 && tsasa(raqa, kaq) ) return "tsake";
   if ( tsasa(raqa, kaq) ) return "tsasa";
