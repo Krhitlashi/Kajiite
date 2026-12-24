@@ -468,6 +468,8 @@ function kf2HunaqKix2Kadro( hunaq: Hunaq ): HTMLCanvasElement {
 
 const hunaqKix2Bal2 = new Map<string, HTMLCanvasElement>();
 const hunaqKix2Kafas = new WeakMap<HTMLCanvasElement, Hunaq>();
+const hunaqKix2Kom2ani: HTMLCanvasElement[] = [];
+let hunaqKix2Kom2aniTif: ReturnType<typeof setTimeout> | null = null;
 
 function kf2HunaqKix2Kanta( hunaq: Hunaq ): string {
   return hunaq.hatHunaq + " " + hunaq.key;
@@ -485,19 +487,53 @@ function k2reiHunaqKix2Kafas( hunaq: Hunaq, kafas: HTMLCanvasElement ): void {
   kafas.getContext("2d")!.drawImage(kadro, 0o0, 0o0);
 }
 
+function sukf2qiHunaqKix2Kom2ani(): void {
+  hunaqKix2Kom2aniTif = null;
+  let k2fe = 0o0;
+  let k2rei = false;
+  while ( k2fe < hunaqKix2Kom2ani.length ) {
+    const kafas = hunaqKix2Kom2ani[k2fe];
+    const hunaq = hunaqKix2Kafas.get(kafas);
+    if ( !hunaq || !kafas.isConnected ) {
+      hunaqKix2Kafas.delete(kafas);
+      hunaqKix2Kom2ani.splice(k2fe, 0o1);
+      continue;
+    }
+    if ( !kafas.closest(".laqazi") || kafas.offsetWidth === 0o0 ) {
+      k2fe++;
+      continue;
+    }
+    hunaqKix2Kom2ani.splice(k2fe, 0o1);
+    hunaqKix2Kafas.delete(kafas);
+    hunaqKix2Tseke?.unobserve(kafas);
+    k2reiHunaqKix2Kafas(hunaq, kafas);
+    k2rei = true;
+    break;
+  }
+  if ( k2rei && hunaqKix2Kom2ani.length > 0o0 ) {
+    hunaqKix2Kom2aniTif = setTimeout(sukf2qiHunaqKix2Kom2ani, 0o0);
+  }
+}
+
+export function k2reiHunaqKix2Kom2ani(): void {
+  if ( hunaqKix2Kom2ani.length === 0o0 || hunaqKix2Kom2aniTif !== null ) return;
+  hunaqKix2Kom2aniTif = setTimeout(sukf2qiHunaqKix2Kom2ani, 0o0);
+}
+
 function k2reiHunaqKix2Tseke( calCa1ara: IntersectionObserverEntry[] ): void {
   for ( const calKek of calCa1ara ) {
     const kafas = calKek.target as HTMLCanvasElement;
     if ( !kafas.isConnected ) {
       hunaqKix2Tseke?.unobserve(kafas);
+      hunaqKix2Kafas.delete(kafas);
       continue;
     }
     if ( !calKek.isIntersecting ) continue;
     hunaqKix2Tseke?.unobserve(kafas);
     const hunaq = hunaqKix2Kafas.get(kafas);
     if ( !hunaq ) continue;
-    hunaqKix2Kafas.delete(kafas);
-    k2reiHunaqKix2Kafas(hunaq, kafas);
+    if ( !hunaqKix2Kom2ani.includes(kafas) ) hunaqKix2Kom2ani.push(kafas);
+    k2reiHunaqKix2Kom2ani();
   }
 }
 

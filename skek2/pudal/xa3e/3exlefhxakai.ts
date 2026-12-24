@@ -55,6 +55,7 @@ export function vepaqTlexlefhxakai(qena: THREE.Scene,
 
   hatCel2.forEach(( cel2, cel2K2fe ) => {
     const l6da = ( 0o110/0o10 + cel2.p6zukani * 0o40/0o10 ) * ( 0o3/0o4 + sakxoCasacakai() * 0o1/0o2 );
+    cel2.xa3eL6da = l6da;
     const sost2cel2saiTafkaqS2sabo = kf2S2sabo(sakxoCasacakai, 0o1/0o10, sakxoCasacakai() * Math.PI * 0o2);
     const kozui = new THREE.Vector3(cel2.raq, cel2.l6da, cel2.kaq);
     const hafeRaqa = kf2HafeRaqa(kozui, sost2cel2saiTafkaqS2sabo);

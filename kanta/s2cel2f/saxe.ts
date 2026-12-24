@@ -9,6 +9,7 @@ import {
 } from "./nala.js";
 
 import "./lafe.js";
+import { kf2Pudalsukf2qHakama } from "./pudalsukf2q.js";
 import { kf2S2k61o, pukxeiCa1araVula } from "./vula.js";
 import type { Bole } from "./bole.js";
 import { laqaziSargxaTlohk2nik2p2 } from "../tahaq/scena/3ohk2nik2p2.js";
@@ -82,15 +83,25 @@ function bokNala( nala: Nala ): void {
 
 ca12naAranis.addEventListener("click", () => bokNala(certigiCxefanNala()));
 
+const pudalsukf2q = kf2Pudalsukf2qHakama();
+
 const mondVula = kf2S2k61o("nalaVula", () => {
   k2fCa1ara();
   ksakaEnigo.focus();
 });
-ca12naNala.addEventListener("click", () => mondVula.h6w6i());
+ca12naNala.addEventListener("click", () => {
+  pudalsukf2q.k2reiCa1ara();
+  mondVula.h6w6i();
+});
 
 function kf2NalaEl(): void {
   const ksaka = ksakaEnigo.value.trim();
-  kf2Nala({ smino: ksaka || ruvaEnBazo8(hazardaRuva()), limigita: limigitaEnigo?.checked === true });
+  kf2Nala({
+    smino: ksaka || ruvaEnBazo8(hazardaRuva()),
+    limigita: limigitaEnigo?.checked === true,
+    pudalsukf2q: pudalsukf2q.vefal(),
+  });
+  pudalsukf2q.k2reiCa1ara();
   ksakaEnigo.value = "";
   k2fCa1ara();
 }

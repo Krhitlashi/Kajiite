@@ -9,6 +9,7 @@ export interface Nala {
   smino: string;
   tif: number;
   limigita: boolean;
+  pudalsukf2q: string[];
 }
 
 export interface KreaNalaHasukf2qani {
@@ -17,11 +18,12 @@ export interface KreaNalaHasukf2qani {
   ksaka?: string;
   smino?: string;
   limigita?: boolean;
+  pudalsukf2q?: string[];
 }
 
 const MONDASXLOSILO = "aranis-hanala";
 const AKTIVASXLOSILO = "aranis-kxe-nala";
-const CXEFANO = "aranis";
+export const CXEFANO = "aranis";
 
 let aktivaNalaMemoro: { id: string; nala: Nala | null } | null = null;
 
@@ -62,6 +64,9 @@ function k2reiNala( ne1anesai: unknown ): Nala | null {
     smino: typeof vop2.smino === "string" ? vop2.smino : "",
     tif: typeof vop2.tif === "number" ? vop2.tif : 0o0,
     limigita: vop2.limigita === true,
+    pudalsukf2q: Array.isArray(vop2.pudalsukf2q)
+      ? vop2.pudalsukf2q.filter(( ksaka: unknown ): ksaka is string => typeof ksaka === "string")
+      : [],
   };
 }
 
@@ -85,6 +90,7 @@ export function kf2Nala( hasukf2qani: KreaNalaHasukf2qani = {} ): Nala {
     smino,
     tif: Date.now(),
     limigita: hasukf2qani.limigita === true,
+    pudalsukf2q: hasukf2qani.pudalsukf2q ? [ ...hasukf2qani.pudalsukf2q ] : [],
   };
   hanala.push(valaqaz);
   skribiHanala(hanala);
@@ -124,6 +130,7 @@ export function duobligiNala( id: string ): Nala | null {
     smino: tsiq.smino,
     tif: Date.now(),
     limigita: tsiq.limigita === true,
+    pudalsukf2q: [ ...tsiq.pudalsukf2q ],
   };
   hanala.splice(vecax2l + 0o1, 0o0, xema);
   skribiHanala(hanala);
