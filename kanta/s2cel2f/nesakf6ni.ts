@@ -56,13 +56,13 @@ export function kf2Vop2Kanta( hasukf2qani: Vop2KantaHasukf2qani ): Vop2Kanta {
     kagani.classList.remove("saxe");
     void kagani.offsetWidth;
     kagani.classList.add("saxe");
-    psazDci.classList.remove("dciCab6ka");
+    psazDci.classList.remove("dcicab6ka");
     void psazDci.offsetWidth;
-    psazDci.classList.add("dciCab6ka");
+    psazDci.classList.add("dcicab6ka");
     setTimeout(() => {
-      teruKo12x.classList.remove("dciCab6ka");
+      teruKo12x.classList.remove("dcicab6ka");
       void teruKo12x.offsetWidth;
-      teruKo12x.classList.add("dciCab6ka");
+      teruKo12x.classList.add("dcicab6ka");
     }, 0o300);
   }
 

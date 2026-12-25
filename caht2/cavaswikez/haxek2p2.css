@@ -17,6 +17,35 @@ body.cepufal > thala.n2tase {
   overflow-y: auto;
   overscroll-behavior: contain;
 }
+body > thala.n2tase[hidden] { display: none; }
+
+#taboIlaro {
+  display: flex;
+  flex-wrap: nowrap;
+  align-self: stretch;
+  inline-size: auto;
+  min-block-size: 0;
+  flex: none;
+  gap: var(--អារេងមិ);
+  overflow-x: auto;
+  overscroll-behavior: contain;
+}
+
+#historioIlaro {
+  display: flex;
+  flex-wrap: nowrap;
+  align-self: center;
+  inline-size: auto;
+  min-block-size: 0;
+  flex: none;
+  gap: var(--អារេងមិ);
+}
+#historioIlaro > button { white-space: nowrap; }
+#taboIlaro > button {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  white-space: nowrap;
+}
 
 body.cepufal > canvas#rulo {
   position: static;
@@ -51,6 +80,43 @@ body.cepufal > canvas#rulo[data-c2w2q="cepu"] {
 #instrCatsara > ca12na { flex: none; }
 #instrCatsara > ca12na[data-muta="true"] { opacity: 0.5; }
 #instrCatsara > ca12na > p { cursor: pointer; white-space: nowrap; }
+
+#grupojCatsara {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-self: center;
+  align-content: flex-start;
+  gap: var(--អារេងមិ);
+  max-inline-size: 100%;
+  min-block-size: 0;
+  flex: none;
+}
+#grupojCatsara > ciihii {
+  flex: none;
+  align-items: center;
+  gap: var(--អារេងមិ);
+  padding: var(--អារេងមិ);
+}
+#grupojCatsara > ciihii > p { margin: 0; white-space: nowrap; }
+#grupojCatsara > ciihii > input {
+  block-size: 32px;
+  inline-size: 180px;
+  padding: var(--អារេងមិ);
+  font-size: 0.875rem;
+}
+#grupojCatsara > ciihii > sabosuc2w2q {
+  inline-size: auto;
+  flex-wrap: nowrap;
+  gap: var(--អារេងមិ);
+}
+#grupojCatsara > ciihii > sabosuc2w2q > button {
+  block-size: 40px;
+  inline-size: 40px;
+  min-block-size: 0;
+  padding: 0;
+  border-radius: var(--អិត្ភេមិ);
+}
 
 #qaroxemaCatsara > ciihii {
   flex: none;

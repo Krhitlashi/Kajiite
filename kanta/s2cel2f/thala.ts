@@ -1,6 +1,6 @@
 export function kf2Thala(ksaka: HTMLElement, hatC2h2: HTMLElement[], catsiinaKu3a?: () => void, sukf2qita?: boolean, weh2?: string): HTMLElement {
   const thala = document.createElement("thala");
-  thala.className = "vestaThala";
+  thala.className = "sukf2qthala";
   if ( weh2 ) thala.dataset.weh2 = weh2;
   const soq = document.createElement("ciihii");
   const hatKafas = hatC2h2.filter( kek => kek instanceof HTMLCanvasElement );
@@ -17,7 +17,7 @@ export function kf2Thala(ksaka: HTMLElement, hatC2h2: HTMLElement[], catsiinaKu3
 
 export function kf2KsakaSak(ksakaNom: string): HTMLParagraphElement {
   const ksakaSak = document.createElement("p");
-  ksakaSak.className = "vn";
+  ksakaSak.className = "ksaka";
   ksakaSak.textContent = ksakaNom;
   return ksakaSak;
 }

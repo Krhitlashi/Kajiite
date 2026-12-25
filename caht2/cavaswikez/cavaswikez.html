@@ -15,7 +15,21 @@ j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ꞁȷ̀ɔ ʌ swikez-NN.ts ʌ kanta/ ʌ ſɭᴜͷ̗ ⟅ �
 </head>
 <body class="cepufal">
 <h1 class="saxesukef"> ſɟᴜ j͑ʃ'ᴜ j͑ʃп́ꞇ ſɭɔƴ 🎹 </h1>
-<thala class="n2tase">
+<canvas id="rulo" width="1280" height="720" data-ilo="sukf2qi"></canvas>
+<sabosuc2w2q id="historioIlaro">
+<button id="malfari" title="Undo (Ctrl+Z)" aria-label="Undo" aria-keyshortcuts="Control+Z"> }ʃɔ ſɭᴜ j͐ʃᴜ ↩️ </button>
+<button id="refari" title="Redo (Ctrl+Y or Ctrl+Shift+Z)" aria-label="Redo" aria-keyshortcuts="Control+Y Control+Shift+Z"> j͑ʃ'ɔ ʃэ ſɭw ŋᷠw ↪️ </button>
+</sabosuc2w2q>
+<sabosuc2w2q id="taboIlaro">
+<button data-tabo="tabo1" aria-pressed="true"> j͑ʃп́ꞇ ſɭɔƴ 🎧 </button>
+<button data-tabo="tabo2" aria-pressed="false"> j͑ʃп́ꞇ ſɭɔƴ 🎵 </button>
+<button data-tabo="tabo3" aria-pressed="false"> ſɟᴜᴜ̩ ɭʃɹ 🛠️ </button>
+<button data-tabo="tabo4" aria-pressed="false"> ſɟᴜ j͑ʃп́ꞇ ſɭɔƴ 🎛️ </button>
+<button data-tabo="tabo5" aria-pressed="false"> ſɭᴜ ɭʃɔ ʌ ſᶘᴜ j͐ʃɹ 🧱 </button>
+<button data-tabo="tabo6" aria-pressed="false"> ſ͕ɭᴜƣ̋ ꞁȷ̀ɜ ı],ɔ ŋᷠᴜ 🧩 </button>
+<button data-tabo="tabo7" aria-pressed="false"> ſɟᴜ j͑ʃ'ɜ ſןɹ 💾 </button>
+</sabosuc2w2q>
+<thala class="n2tase" data-tabo="tabo1">
 <p class="ksakap2sa"> j͑ʃп́ꞇ ſɭɔƴ 🎧 </p>
   <sabosuc2w2q>
 <button id="veqapahakani" aria-label="j͑ʃ'ɔ j͑ʃп́ꞇ ſɭɔƴ ｡ ſɭɜ j͐ʃɹ"> ▶ </button>
@@ -30,7 +44,7 @@ j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ꞁȷ̀ɔ ʌ swikez-NN.ts ʌ kanta/ ʌ ſɭᴜͷ̗ ⟅ �
 <label> ᶅſɜ ֭ſɭᴜ <output id="revVal"> 0o23/0o100 </output> </label>
 <input id="reverb" type="range" min="0" max="1" step="0.01" value="0.18" aria-label="ᶅſɜ ֭ſɭᴜ">
 </thala>
-<thala class="n2tase">
+<thala class="n2tase" data-tabo="tabo2">
 <p class="ksakap2sa"> j͑ʃп́ꞇ ſɭɔƴ 🎵 </p>
 <label> j͑ʃп́ꞇ ſɭɔƴ <select id="swikezMasukf2q"></select> </label>
   <sabosuc2w2q>
@@ -58,8 +72,7 @@ j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ꞁȷ̀ɔ ʌ swikez-NN.ts ʌ kanta/ ʌ ſɭᴜͷ̗ ⟅ �
 <label> ſ͕ɭᴜƣ̋ ꞁȷ̀ɜ ı],ɔ ŋᷠᴜ <input id="haqal6kx2" type="number" min="1" max="512" step="1" value="16"> </label>
   <p id="havop2kekai" class="kefhuruq"> ⋯ </p>
 </thala>
-<canvas id="rulo" width="1280" height="720" data-ilo="sukf2qi"></canvas>
-<thala class="n2tase">
+<thala class="n2tase" data-tabo="tabo3">
 <p class="ksakap2sa"> j͑ʃɔ j͑ʃп́ꞇ ſɭɔƴ ʌ ſɟᴜᴜ̩ ɭʃɹ 🛠️ </p>
   <sabosuc2w2q id="iloHacatsiina">
 <button data-ilo="sukf2qi" aria-pressed="true"> ɭʃᴜ ŋᷠᴜ ✋ </button>
@@ -112,13 +125,9 @@ j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ꞁȷ̀ɔ ʌ swikez-NN.ts ʌ kanta/ ʌ ſɭᴜͷ̗ ⟅ �
 <button id="sukf2qoDuplikati"> ſןw ſɟw ɭʃᴜ ʌ ſᶘᴜ j͐ʃɹ 📋 </button>
 <button id="sukf2qoH2li"> }ʃɔ ſ̀ȷw }ʃᴜƽ ʌ ſᶘᴜ j͐ʃɹ 🗑️ </button>
   </sabosuc2w2q>
-  <sabosuc2w2q>
-<button id="malfari"> }ʃɔ ſɭᴜ j͐ʃᴜ ↩️ </button>
-<button id="refari"> j͑ʃ'ɔ ʃэ ſɭw ŋᷠw ↪️ </button>
-  </sabosuc2w2q>
   </details>
 </thala>
-<thala class="n2tase">
+<thala class="n2tase" data-tabo="tabo4">
 <p class="ksakap2sa"> ſɟᴜ j͑ʃп́ꞇ ſɭɔƴ 🎛️ </p>
   <catsara id="instrCatsara"></catsara>
 <label> ſ̀ȷw }ʃᴜƽ
@@ -127,7 +136,13 @@ j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ꞁȷ̀ɔ ʌ swikez-NN.ts ʌ kanta/ ʌ ſɭᴜͷ̗ ⟅ �
 <button id="instrAldoniBut"> ſ̀ȷw }ʃᴜƽ ʌ ſɟᴜ j͑ʃп́ꞇ ſɭɔƴ ➕ </button>
 <p class="kefhuruq"> 🔇 j͑ʃɜ ɭʃɹȝ ʌ 🎧 ֭ſɭᴜ ı],ᴜ ſ͕ɭᴜ ʌ ▶ j͑ʃ'ɔ ʃɜ j͐ʃɔ ʌ ✕ }ʃɔ ſ̀ȷw }ʃᴜƽ ⟅ </p>
 </thala>
-<thala class="n2tase">
+<thala class="n2tase" data-tabo="tabo5">
+<p class="ksakap2sa"> ſɭᴜ ɭʃɔ ʌ ſᶘᴜ j͐ʃɹ 🧱 </p>
+  <catsara id="grupojCatsara"></catsara>
+<button id="hateTlak2" title="Update groups for this instrument" aria-label="Update groups"> ſɭᴜ ɭʃɔ ʌ ſᶘᴜ j͐ʃɹ 🔄 </button>
+<p class="kefhuruq"> 📋 ſɟw ɭʃᴜ ʌ ſɟᴜ j͑ʃп́ꞇ ſɭɔƴ ʌ ſɭᴜ ɭʃɔ ｡ 📥 ſ̀ȷw }ʃᴜƽ ʌ ſɭᴜ ɭʃɔ ｡ ✋ ɭʃᴜ ŋᷠᴜ ʌ ſɭᴜ ɭʃɔ ｡ ✕ }ʃɔ ſ̀ȷw }ʃᴜƽ ʌ ſɭᴜ ɭʃɔ ⟅ </p>
+</thala>
+<thala class="n2tase" data-tabo="tabo6">
 <p class="ksakap2sa"> ſ͕ɭᴜƣ̋ ꞁȷ̀ɜ ı],ɔ ŋᷠᴜ 🧩 </p>
   <catsara id="qaroxemaCatsara"></catsara>
 <button id="qaroxemaAldoni"> ſ̀ȷw }ʃᴜƽ ʌ ſ͕ɭᴜƣ̋ ꞁȷ̀ɜ ı],ɔ ŋᷠᴜ ➕ </button>
@@ -138,7 +153,7 @@ j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ꞁȷ̀ɔ ʌ swikez-NN.ts ʌ kanta/ ʌ ſɭᴜͷ̗ ⟅ �
 <button id="sekciaAlglui" title="Paste at playhead or selection" aria-label="Paste at playhead or selection" disabled> 📥 </button>
   </sabosuc2w2q>
 </thala>
-<thala class="n2tase">
+<thala class="n2tase" data-tabo="tabo7">
 <p class="ksakap2sa"> ſɟᴜ j͑ʃ'ɜ ſןɹ 💾 </p>
   <sabosuc2w2q>
 <button id="savi"> j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ſɟᴜ j͑ʃ'ɜ ſןɹ 💾 </button>

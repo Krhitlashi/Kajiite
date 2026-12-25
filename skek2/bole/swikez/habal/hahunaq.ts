@@ -9,6 +9,26 @@ export interface BoleEg2b2 {
   dur?: number;
   cresc?: number;
   toot?: boolean;
+  g?: number;
+  gi?: number;
+}
+
+export interface HateCal {
+  t: number;
+  f: number;
+  d: number;
+  v: number;
+  dur?: number;
+  cresc?: boolean;
+  toot?: boolean;
+}
+
+export interface Hate {
+  id: number;
+  n: string;
+  i: string;
+  len: number;
+  notes: HateCal[];
 }
 
 export interface Qaroxema {
@@ -22,5 +42,6 @@ export interface SpuroDateno {
   bpq?: number;
   ppb?: number;
   dur: number;
+  grupoj?: Hate[];
   secs: Qaroxema[];
 }

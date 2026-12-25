@@ -161,9 +161,9 @@ export function kf2Zegeni( hasukf2qani: ZegeniHasukf2qani ): Zegeni {
     const lac2 = skakef(m7xCa3aq + "Lac2");
     laqaziK61e("<i>" + skakef(m7xCa3aq) + "</i><br>" + ( lac2 === m7xCa3aq + "Lac2" ? "" : lac2 ));
     const dciSak = isFok ? psazDci : teruKo12x;
-    dciSak.classList.remove("dciCab6ka");
+    dciSak.classList.remove("dcicab6ka");
     void dciSak.offsetWidth;
-    dciSak.classList.add("dciCab6ka");
+    dciSak.classList.add("dcicab6ka");
   }
 
   return { puha, sunta, s2l2meKsir2 };

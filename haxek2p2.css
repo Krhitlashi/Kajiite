@@ -11,13 +11,13 @@ hunanu, kuba, psazDci, teruKo12x, k6liq, tsinaHakama, b6tem2 { position: fixed; 
 hunanu, kuba, psazDci, teruKo12x, k6liq { pointer-events: none; }
 hunanu { z-index: 2; box-shadow: inset 0 0 256px var(--តានេកនេ១); transition: opacity calc(var(--ព្សេត្សិព៏) * 2); }
 kuba { z-index: 5; opacity: 0; background: linear-gradient(104deg, transparent 28%, var(--តានេកខេលេ) 48%, var(--តានេកនេ១) 68%, transparent 88%); }
-kuba.saxe { animation: kubaCab6ka calc(var(--ព្សេត្សិព៏) * 2) ease forwards; }
-@keyframes kubaCab6ka { 0% { opacity: 0; transform: translateX(-28%); } 32% { opacity: 1; } 100% { opacity: 0; transform: translateX(28%); } }
+kuba.saxe { animation: kubacab6ka calc(var(--ព្សេត្សិព៏) * 2) ease forwards; }
+@keyframes kubacab6ka { 0% { opacity: 0; transform: translateX(-28%); } 32% { opacity: 1; } 100% { opacity: 0; transform: translateX(28%); } }
 psazDci, teruKo12x { z-index: 4; opacity: 0; }
 psazDci { background: radial-gradient(88% 68% at 50% 62.5%, var(--តានេក២), transparent 68%); }
 teruKo12x { background: radial-gradient(88% 68% at 50% 37.5%, var(--តានេក), transparent 68%); }
-.dciCab6ka { animation: dciCab6ka calc(var(--ព្សេត្សិព៏) * 2) ease forwards; }
-@keyframes dciCab6ka { 0% { opacity: 0; } 32% { opacity: 1; } 100% { opacity: 0; } }
+.dcicab6ka { animation: dcicab6ka calc(var(--ព្សេត្សិព៏) * 2) ease forwards; }
+@keyframes dcicab6ka { 0% { opacity: 0; } 32% { opacity: 1; } 100% { opacity: 0; } }
 
 /* ⟪ ɭʃɹ ʃᴜ ʌ ŋᷠᴜ ֭ſɭᴜ ⟅ 📃 ⟫ */
 k6liq.n2tase { z-index: 8; opacity: 0; transition: opacity var(--ព្សេត្សិព៏); backdrop-filter: none; }
@@ -106,7 +106,7 @@ thala > div:first-of-type > ciihii input[type="range"] { flex: 1; min-inline-siz
 thala > div:nth-of-type(2) > ciihii { flex-direction: row; align-items: center; justify-content: center; text-align: center; }
 
 /* ⟪ ɭʃɹ ʃᴜ ʌ ſɭᴜc̗ ɭʃɜ ⟅ 📃 ⟫ */
-[data-hasoqteUjo], .vestaraSoq { display: contents; }
+[data-hasoqteUjo], .hasoqte { display: contents; }
 
 /* ⟪ ɭʃɹ ʃᴜ ʌ ſɭэ ֭ſɭэ ⟅ 📃 ⟫ */
 b6tem2 { z-index: 9; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: var(--អារេងព៏); transition: opacity calc(var(--ព្សេត្សិព៏) * 2); }
@@ -114,7 +114,7 @@ b6tem2.l2ha { opacity: 0; pointer-events: none; backdrop-filter: none; }
 b6tem2 cab6tem2 { inline-size: min(224px, 48vh); transform: rotate(-90deg); margin-inline: calc((24px - min(224px, 48vh)) / 2); align-self: center; flex: none; }
 
 /* ⟪ ɭʃɹ ʃᴜ ʌ ſ͔ɭᴜ ᶅſɔ ⟅ 📃 ⟫ */
-html[lang="ja"] :is(div.sozanu, thala.sozanu, body > section, body > thala:first-of-type, body > thala:nth-of-type(2), x2pa, kubapuc2qx2t2 > thala, .vestaThala) { writing-mode: vertical-rl; }
+html[lang="ja"] :is(div.sozanu, thala.sozanu, body > section, body > thala:first-of-type, body > thala:nth-of-type(2), x2pa, kubapuc2qx2t2 > thala, .sukf2qthala) { writing-mode: vertical-rl; }
 :is(html[lang="eo"], html[lang="en"], html[lang="km"]) :is(.aih, body > section:nth-of-type(3)) { writing-mode: horizontal-tb; }
 :is(html[lang="aih"], html[lang="ja"]) x2pa { left: auto; right: calc(var(--អារេងព៏) + var(--ព្តាមា)); top: 50%; bottom: auto; transform: translateY(-50%) translateX(var(--អារេង)); white-space: normal; max-inline-size: 75%; overflow: hidden; }
 :is(html[lang="aih"], html[lang="ja"]) x2pa.laqazi { transform: translateY(-50%); }
@@ -145,57 +145,57 @@ html[lang="ja"] body > section:first-of-type maxema { block-size: auto; }
 body > section:not(:first-of-type) { z-index: 12; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--ព្សេត្សិព៏), visibility var(--ព្សេត្សិព៏); }
 body > section:not(:first-of-type).laqazi { opacity: 1; visibility: visible; pointer-events: auto; }
 
-maxema.vestaVico { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); align-content: start; gap: var(--អារេង); block-size: auto; overflow: visible; }
-.vestaThala { cursor: pointer; transition: transform var(--ព្សេត្សិព៏), border-color var(--ព្សេត្សិព៏); }
-.vestaThala:hover { transform: translateY(-4px); border-color: var(--តានេក២); }
-.vestaThala.nece3e { cursor: default; }
-.vestaThala.nece3e:hover { transform: none; }
-.vestaThala.sukf2qita { background-color: var(--តានេក២); border-color: var(--តានេក); border-radius: 32px; }
-.vestaThala.sukf2qita:not(:has(> canvas)) > ciihii { background-color: var(--តានេក២); border-radius: 24px; }
-.vestaThala > .vn:empty, .vestaThala > ciihii:empty { display: none; }
-.vestaThala[data-weh2="#68884880"] { background: #68884880; }
-.vestaThala[data-weh2="#68885880"] { background: #68885880; }
-.vestaThala[data-weh2="#78986880"] { background: #78986880; }
-.vestaThala[data-weh2="#78a86880"] { background: #78a86880; }
-.vestaThala[data-weh2="#78a88880"] { background: #78a88880; }
-.vestaThala[data-weh2="#78c8a880"] { background: #78c8a880; }
-.vestaThala[data-weh2="#78c8c880"] { background: #78c8c880; }
-.vestaThala[data-weh2="#88a85880"] { background: #88a85880; }
-.vestaThala[data-weh2="#88b8a080"] { background: #88b8a080; }
-.vestaThala[data-weh2="#88b8d880"] { background: #88b8d880; }
-.vestaThala[data-weh2="#90a8d880"] { background: #90a8d880; }
-.vestaThala[data-weh2="#9858b880"] { background: #9858b880; }
-.vestaThala[data-weh2="#98c8c880"] { background: #98c8c880; }
-.vestaThala[data-weh2="#a0b88880"] { background: #a0b88880; }
-.vestaThala[data-weh2="#a0c8c880"] { background: #a0c8c880; }
-.vestaThala[data-weh2="#a868c880"] { background: #a868c880; }
-.vestaThala[data-weh2="#a8b88880"] { background: #a8b88880; }
-.vestaThala[data-weh2="#a8b8c880"] { background: #a8b8c880; }
-.vestaThala[data-weh2="#a8d0b080"] { background: #a8d0b080; }
-.vestaThala[data-weh2="#b0a89880"] { background: #b0a89880; }
-.vestaThala[data-weh2="#b8b08880"] { background: #b8b08880; }
-.vestaThala[data-weh2="#b8c8a080"] { background: #b8c8a080; }
-.vestaThala[data-weh2="#b8c89880"] { background: #b8c89880; }
-.vestaThala[data-weh2="#b8e0e080"] { background: #b8e0e080; }
-.vestaThala[data-weh2="#c8a86880"] { background: #c8a86880; }
-.vestaThala[data-weh2="#c8a8c880"] { background: #c8a8c880; }
-.vestaThala[data-weh2="#c8b09080"] { background: #c8b09080; }
-.vestaThala[data-weh2="#c8b85880"] { background: #c8b85880; }
-.vestaThala[data-weh2="#c8b8e880"] { background: #c8b8e880; }
-.vestaThala[data-weh2="#c8c8c880"] { background: #c8c8c880; }
-.vestaThala[data-weh2="#d0c8a080"] { background: #d0c8a080; }
-.vestaThala[data-weh2="#d0e8e880"] { background: #d0e8e880; }
-.vestaThala[data-weh2="#d8e8f080"] { background: #d8e8f080; }
-.vestaThala[data-weh2="#d8f0e880"] { background: #d8f0e880; }
-.vestaThala[data-weh2="#e0c07880"] { background: #e0c07880; }
-.vestaThala[data-weh2="#e0d0a880"] { background: #e0d0a880; }
-.vestaThala[data-weh2="#e8d8e080"] { background: #e8d8e080; }
-.vestaThala[data-weh2="#f0f4f680"] { background: #f0f4f680; }
-.harWeh2Kfe { inline-size: 24px; block-size: 24px; border-radius: var(--អិត្ភេមិ); border: var(--សាកព៏); align-self: center; }
+maxema.sukf2qhate { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); align-content: start; gap: var(--អារេង); block-size: auto; overflow: visible; }
+.sukf2qthala { cursor: pointer; transition: transform var(--ព្សេត្សិព៏), border-color var(--ព្សេត្សិព៏); }
+.sukf2qthala:hover { transform: translateY(-4px); border-color: var(--តានេក២); }
+.sukf2qthala.nece3e { cursor: default; }
+.sukf2qthala.nece3e:hover { transform: none; }
+.sukf2qthala.sukf2qita { background-color: var(--តានេក២); border-color: var(--តានេក); border-radius: 32px; }
+.sukf2qthala.sukf2qita:not(:has(> canvas)) > ciihii { background-color: var(--តានេក២); border-radius: 24px; }
+.sukf2qthala > .ksaka:empty, .sukf2qthala > ciihii:empty { display: none; }
+.sukf2qthala[data-weh2="#68884880"] { background: #68884880; }
+.sukf2qthala[data-weh2="#68885880"] { background: #68885880; }
+.sukf2qthala[data-weh2="#78986880"] { background: #78986880; }
+.sukf2qthala[data-weh2="#78a86880"] { background: #78a86880; }
+.sukf2qthala[data-weh2="#78a88880"] { background: #78a88880; }
+.sukf2qthala[data-weh2="#78c8a880"] { background: #78c8a880; }
+.sukf2qthala[data-weh2="#78c8c880"] { background: #78c8c880; }
+.sukf2qthala[data-weh2="#88a85880"] { background: #88a85880; }
+.sukf2qthala[data-weh2="#88b8a080"] { background: #88b8a080; }
+.sukf2qthala[data-weh2="#88b8d880"] { background: #88b8d880; }
+.sukf2qthala[data-weh2="#90a8d880"] { background: #90a8d880; }
+.sukf2qthala[data-weh2="#9858b880"] { background: #9858b880; }
+.sukf2qthala[data-weh2="#98c8c880"] { background: #98c8c880; }
+.sukf2qthala[data-weh2="#a0b88880"] { background: #a0b88880; }
+.sukf2qthala[data-weh2="#a0c8c880"] { background: #a0c8c880; }
+.sukf2qthala[data-weh2="#a868c880"] { background: #a868c880; }
+.sukf2qthala[data-weh2="#a8b88880"] { background: #a8b88880; }
+.sukf2qthala[data-weh2="#a8b8c880"] { background: #a8b8c880; }
+.sukf2qthala[data-weh2="#a8d0b080"] { background: #a8d0b080; }
+.sukf2qthala[data-weh2="#b0a89880"] { background: #b0a89880; }
+.sukf2qthala[data-weh2="#b8b08880"] { background: #b8b08880; }
+.sukf2qthala[data-weh2="#b8c8a080"] { background: #b8c8a080; }
+.sukf2qthala[data-weh2="#b8c89880"] { background: #b8c89880; }
+.sukf2qthala[data-weh2="#b8e0e080"] { background: #b8e0e080; }
+.sukf2qthala[data-weh2="#c8a86880"] { background: #c8a86880; }
+.sukf2qthala[data-weh2="#c8a8c880"] { background: #c8a8c880; }
+.sukf2qthala[data-weh2="#c8b09080"] { background: #c8b09080; }
+.sukf2qthala[data-weh2="#c8b85880"] { background: #c8b85880; }
+.sukf2qthala[data-weh2="#c8b8e880"] { background: #c8b8e880; }
+.sukf2qthala[data-weh2="#c8c8c880"] { background: #c8c8c880; }
+.sukf2qthala[data-weh2="#d0c8a080"] { background: #d0c8a080; }
+.sukf2qthala[data-weh2="#d0e8e880"] { background: #d0e8e880; }
+.sukf2qthala[data-weh2="#d8e8f080"] { background: #d8e8f080; }
+.sukf2qthala[data-weh2="#d8f0e880"] { background: #d8f0e880; }
+.sukf2qthala[data-weh2="#e0c07880"] { background: #e0c07880; }
+.sukf2qthala[data-weh2="#e0d0a880"] { background: #e0d0a880; }
+.sukf2qthala[data-weh2="#e8d8e080"] { background: #e8d8e080; }
+.sukf2qthala[data-weh2="#f0f4f680"] { background: #f0f4f680; }
+.weh2kfe { inline-size: 24px; block-size: 24px; border-radius: var(--អិត្ភេមិ); border: var(--សាកព៏); align-self: center; }
 [data-qaroxema] { inline-size: 100%; box-sizing: border-box; }
-.haxeCatsara { display: flex; flex-direction: column; gap: var(--អារេង); }
-.vestaraHacax2l { align-self: center; flex: 0 0 auto; inline-size: 100%; block-size: auto; min-inline-size: 0; min-block-size: 0; }
-.vestaraHacax2l > button { align-self: stretch; flex: 1 1 0; }
+.haxecsara { display: flex; flex-direction: column; gap: var(--អារេង); }
+.hasoqteca12na { align-self: center; flex: 0 0 auto; inline-size: 100%; block-size: auto; min-inline-size: 0; min-block-size: 0; }
+.hasoqteca12na > button { align-self: stretch; flex: 1 1 0; }
 
 /* ⟪ ſןэ ſɭɘw ʌ ſɭꞇ ı],ɹ 📃 ⟫ */
 [data-hasoqteKix2], section > h1.saxesukef + div { position: relative; flex: 0 0 auto; align-self: stretch; block-size: min(320px, 40vh); overflow: hidden; border-radius: var(--អិត្ភេពឺ); border: var(--សាកព៏); background-color: var(--តានេកខេលេ); }
@@ -207,8 +207,8 @@ html[lang="ja"] [data-hasoqteKix2], html[lang="ja"] section > h1.saxesukef + div
 html[lang="ja"] thala.sozanu [data-hasoqteKix2] { inline-size: min(220px, 30vh); block-size: min(160px, 20vh); }
 html[lang="aih"] [data-hasoqteKix2], html[lang="aih"] section > h1.saxesukef + div { align-self: center; inline-size: min(440px, 60vh); block-size: min(320px, 60vw); }
 html[lang="aih"] thala.sozanu [data-hasoqteKix2] { inline-size: min(320px, 44vh); block-size: min(220px, 44vw); }
-.vestaVico > .vestaThala > span { display: grid; place-items: center; inline-size: 100%; block-size: 64px; font-size: 40px; line-height: 1; color: var(--ក្ព៏); }
-.vestaThala > canvas { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 17 / 24; border-radius: var(--អិត្ភេមិ); background-color: var(--តានេកខេលេ); }
-.vestaThala.sukf2qita > canvas { background-color: var(--តានេក២); border-radius: 16px; }
-.vestaThala:has(> canvas) > ciihii { background: none; border: none; padding: 0; border-radius: 0; box-shadow: none; }
-.vestaThala .lac2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.sukf2qhate > .sukf2qthala > span { display: grid; place-items: center; inline-size: 100%; block-size: 64px; font-size: 40px; line-height: 1; color: var(--ក្ព៏); }
+.sukf2qthala > canvas { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 17 / 24; border-radius: var(--អិត្ភេមិ); background-color: var(--តានេកខេលេ); }
+.sukf2qthala.sukf2qita > canvas { background-color: var(--តានេក២); border-radius: 16px; }
+.sukf2qthala:has(> canvas) > ciihii { background: none; border: none; padding: 0; border-radius: 0; box-shadow: none; }
+.sukf2qthala .lac2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }

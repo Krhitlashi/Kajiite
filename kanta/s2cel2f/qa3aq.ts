@@ -172,10 +172,10 @@ const TAHALAQAZJ: TahalaqazKanta[] = [
 
 function vepaqSoqteKfon(): SoqteKfe {
   const kfe = document.createElement("div");
-  kfe.className = "vestaraSoq";
+  kfe.className = "hasoqte";
 
   const hacax2l = document.createElement("sabosuc2w2q");
-  hacax2l.className = "cakaxa vestaraHacax2l";
+  hacax2l.className = "cakaxa hasoqteca12na";
   for ( const [ cax2l ] of Hacax2l ) {
     const catsiina = document.createElement("button");
     catsiina.type = "button";
@@ -186,19 +186,19 @@ function vepaqSoqteKfon(): SoqteKfe {
   const soqteQaroxema = document.createElement("div");
   soqteQaroxema.dataset.qaroxema = "hasoqte";
   const soqteCatsara = document.createElement("div");
-  soqteCatsara.className = "haxeCatsara";
+  soqteCatsara.className = "haxecsara";
   soqteQaroxema.appendChild(soqteCatsara);
 
   const s2qenaQaroxema = document.createElement("div");
   s2qenaQaroxema.dataset.qaroxema = "s2qena";
   const s2qenaCatsara = document.createElement("div");
-  s2qenaCatsara.className = "haxeCatsara";
+  s2qenaCatsara.className = "haxecsara";
   s2qenaQaroxema.appendChild(s2qenaCatsara);
 
   const tahalaqazQaroxema = document.createElement("div");
   tahalaqazQaroxema.dataset.qaroxema = "tahalaqaz";
   const tahalaqazCatsara = document.createElement("div");
-  tahalaqazCatsara.className = "haxeCatsara";
+  tahalaqazCatsara.className = "haxecsara";
   tahalaqazQaroxema.appendChild(tahalaqazCatsara);
 
   kfe.append(hacax2l, soqteQaroxema, s2qenaQaroxema, tahalaqazQaroxema);
@@ -230,7 +230,7 @@ const KOFHPARTO: Record<KofHunaq, string[]> = {
 
 function kf2Weh2Kfe( teru: number, maltik?: number ): HTMLCanvasElement {
   const weh2Kfe = document.createElement("canvas");
-  weh2Kfe.className = "harWeh2Kfe";
+  weh2Kfe.className = "weh2kfe";
   weh2Kfe.width = 0o30; weh2Kfe.height = 0o30;
   const kuns2bana = weh2Kfe.getContext("2d")!;
   kuns2bana.fillStyle = weh2Ruva(teru);

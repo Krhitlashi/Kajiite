@@ -34,7 +34,7 @@ export function kf2Ksakat2xa( ksaka: string ): HTMLParagraphElement {
 
 export function kf2Vico(): HTMLElement {
   const vico = document.createElement("maxema");
-  vico.className = "vestaVico";
+  vico.className = "sukf2qhate";
   return vico;
 }
 
