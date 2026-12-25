@@ -1,15 +1,16 @@
 // ≺⧼ ʃᴜ j͐ʃɹ ʌ ʃэ j͑ʃ'ᴜ ſɭᴜ }ʃƨᴜ 🗺️ ⧽≻
 
-import { kf2Qox2n2k, hunaqDeK6liq } from "./kxawa.js";
+import { kf2Qox2n2k, hunaqDeK6liq, sukf2qiQox2n2kK2pojn, s2l2meSekcioTere } from "./kxawa.js";
 import { k2reiHatik } from "./teru.js";
 import { qox2n2kSef4 } from "./qox2n2k-sef4.js";
 import { skaniK6h6nCaxlefkakai } from "./s2t2bakano.js";
 import type { Nek2resaiK6liq, K2paHunaq, Qox2n2kPtalu, Qox2n2kKekkozusai, Qox2n2kB6vakanta,
-  Qox2n2kC2k, Qox2n2kKas2kantaS2nasce } from "./hahunaq.js";
-export function kf2Qox2n2kB6vakanta(ptalu: Qox2n2kPtalu, hateru?: Map<string, K2paHunaq>, tlunakHak6liq?: Nek2resaiK6liq[]): Qox2n2kB6vakanta {
+  Qox2n2kC2k, Qox2n2kKas2kantaS2nasce, TereK2pa } from "./hahunaq.js";
+export function kf2Qox2n2kB6vakanta(ptalu: Qox2n2kPtalu, hateru?: Map<string, K2paHunaq>, tlunakHak6liq?: Nek2resaiK6liq[], tere?: TereK2pa): Qox2n2kB6vakanta {
   const { TONA, laqN2k, t2q2X, t2q2Kaq, kaqK6h6, ka5asexazZ, kukc2qLaq, K6LIQ } = qox2n2kSef4(ptalu);
   const pal6 = ptalu.ptaluPal6;
-  const haKekkozusai = kf2Qox2n2k(ptalu);
+  let haKekkozusai = kf2Qox2n2k(ptalu);
+  if ( tere ) haKekkozusai = sukf2qiQox2n2kK2pojn(ptalu, tere);
   k2reiHatik(haKekkozusai, hateru);
   // ⟨ ſɟɔȝ 📃 ⟩
   const paq: Qox2n2kKekkozusai[] = [];
@@ -83,14 +84,26 @@ export function kf2Qox2n2kB6vakanta(ptalu: Qox2n2kPtalu, hateru?: Map<string, K2
     EWekstentoj.set(roadZ, [ hakamekai[0o0], hakamekai[hakamekai.length - 0o1] ]);
     for ( let saxeni = 0o0; saxeni < hakamekai.length - 0o1; saxeni++ ) {
       const x1 = hakamekai[saxeni], x2 = hakamekai[saxeni + 0o1];
-      if ( Math.abs(x2 - x1) > 0o1/0o10 ) hak6h6.push({ kanto: "EW", haxekuxa: roadZ, l6: x1, sai: x2 });
+      const dl = Math.abs(x2 - x1);
+      if ( dl > 0o1/0o10 && dl <= TONA + 0o1/0o10 ) hak6h6.push({ kanto: "EW", haxekuxa: roadZ, l6: x1, sai: x2 });
     }
   }
   for ( const [ roadX, hakamekai ] of NS ) {
     NSekstentoj.set(roadX, [ hakamekai[0o0], hakamekai[hakamekai.length - 0o1] ]);
     for ( let saxeni = 0o0; saxeni < hakamekai.length - 0o1; saxeni++ ) {
       const z1 = hakamekai[saxeni], z2 = hakamekai[saxeni + 0o1];
-      if ( Math.abs(z2 - z1) > 0o1/0o10 ) hak6h6.push({ kanto: "NS", haxekuxa: roadX, l6: z1, sai: z2 });
+      const dl = Math.abs(z2 - z1);
+      if ( dl > 0o1/0o10 && dl <= TONA + 0o1/0o10 ) hak6h6.push({ kanto: "NS", haxekuxa: roadX, l6: z1, sai: z2 });
+    }
+  }
+
+  if ( tere ) {
+    for ( let saxeni = hak6h6.length - 0o1; saxeni >= 0o0; saxeni-- ) {
+      const seg = hak6h6[saxeni];
+      const sekura = seg.kanto === "EW"
+        ? s2l2meSekcioTere(tere, seg.l6, seg.haxekuxa, seg.sai, seg.haxekuxa, 0o7/0o4)
+        : s2l2meSekcioTere(tere, seg.haxekuxa, seg.l6, seg.haxekuxa, seg.sai, 0o7/0o4);
+      if ( !sekura ) hak6h6.splice(saxeni, 0o1);
     }
   }
 
@@ -101,26 +114,14 @@ export function kf2Qox2n2kB6vakanta(ptalu: Qox2n2kPtalu, hateru?: Map<string, K2
       for ( const hxeuxfo of hahufwuk2 ) if ( Math.hypot(hxeuxfo.x - raqa, hxeuxfo.z - kaq) < LAMPADEDUPO ) return;
       hahufwuk2.push({ x: raqa, z: kaq });
     };
-    const qotawaKvaropo = 0o4;
     const krucaKvaropo = 0o4;
-    const qotawaKvaropoOfsetoj = [ [ -qotawaKvaropo, -qotawaKvaropo ], [ qotawaKvaropo, -qotawaKvaropo ], [ -qotawaKvaropo, qotawaKvaropo ], [ qotawaKvaropo, qotawaKvaropo ] ];
     const krucaKvaropoOfsetoj = [ [ -krucaKvaropo, -krucaKvaropo ], [ krucaKvaropo, -krucaKvaropo ], [ -krucaKvaropo, krucaKvaropo ], [ krucaKvaropo, krucaKvaropo ] ];
-    for ( const [ raqa, [ l6, sai ] ] of NSekstentoj ) {
-      for ( const kaq of [ l6, sai ] ) {
-        for ( const [ dx, dz ] of qotawaKvaropoOfsetoj ) tlunakLampon(raqa + dx, kaq + dz);
-      }
-    }
-    for ( const [ kaq, [ l6, sai ] ] of EWekstentoj ) {
-      for ( const raqa of [ l6, sai ] ) {
-        for ( const [ dx, dz ] of qotawaKvaropoOfsetoj ) tlunakLampon(raqa + dx, kaq + dz);
-      }
-    }
     for ( const kakNS of hak6h6 ) {
       if ( kakNS.kanto !== "NS" ) continue;
       for ( const kakEW of hak6h6 ) {
         if ( kakEW.kanto !== "EW" ) continue;
-        if ( kakEW.haxekuxa < kakNS.l6 - 0o10 ** -0o7 || kakEW.haxekuxa > kakNS.sai + 0o10 ** -0o7 ) continue;
-        if ( kakNS.haxekuxa < kakEW.l6 - 0o10 ** -0o7 || kakNS.haxekuxa > kakEW.sai + 0o10 ** -0o7 ) continue;
+        if ( kakEW.haxekuxa <= kakNS.l6 + 0o1/0o10 || kakEW.haxekuxa >= kakNS.sai - 0o1/0o10 ) continue;
+        if ( kakNS.haxekuxa <= kakEW.l6 + 0o1/0o10 || kakNS.haxekuxa >= kakEW.sai - 0o1/0o10 ) continue;
         for ( const [ dx, dz ] of krucaKvaropoOfsetoj ) tlunakLampon(kakNS.haxekuxa + dx, kakEW.haxekuxa + dz);
       }
     }

@@ -16,7 +16,7 @@ import { vepaqKekufxeso } from "../../../skek2/w2ta/kubes.js";
 import { kf2S2tani, S2tani } from "../../../skek2/qa12ke/b6tem2-kas2kanta.js";
 import { vepaqS2qena } from "../../../skek2/pudal/hamaz.js";
 import type { S2qena } from "../../../skek2/pudal/hamaz.js";
-import { vepaqKrasesxagxon } from "../../../skek2/hapaq/krasesxagxa-kosmosxipo.js";
+import { vepaqKrasesxagxon, SXIPANIVELOJ, SXIPATIERO } from "../../../skek2/hapaq/krasesxagxa-kosmosxipo.js";
 import type { Krasesxagxo } from "../../../skek2/hapaq/krasesxagxa-kosmosxipo.js";
 import { vefalSoqte } from "../../../skek2/hasoqte/hasoqte.js";
 import type { Neq2qObjekto } from "./hahunaq.js";
@@ -72,7 +72,10 @@ export function vepaqNeq2qnHatoxemani(
     } else if ( zace.pudal === "kekufxeso" ) {
       vepaqKekufxeso(qena, [ { x: zace.x, z: zace.z, s2sabo: zace.s2sabo ?? 0o0 } ], l6daFn, oraPukek);
     } else if ( zace.pudal === "spacosxipo" ) {
-      hatsaaf6k6k.push(vepaqKrasesxagxon(qena, zace.x, 0o40, zace.z, oraPukek, eniraPukek));
+      const spacoSupraStacio = HAVEM2K2FE.ka5asexazxipo * ( 0o155/0o40 )
+        + SXIPANIVELOJ * SXIPATIERO + 0o4;
+      const spacoL6da = l6daFn(zace.x, zace.z) + spacoSupraStacio;
+      hatsaaf6k6k.push(vepaqKrasesxagxon(qena, zace.x, spacoL6da, zace.z, oraPukek, eniraPukek));
     } else if ( zace.pudal === "qaman2" || zace.pudal === "kawuk2" || zace.pudal === "kap2"
         || zace.pudal === "geqqa" || zace.pudal === "kasafeo" || zace.pudal === "ka5asexaz" ) {
       const hunaq = zace.pudal === "ka5asexaz" ? "ka5asexazxipo" : zace.pudal;

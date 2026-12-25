@@ -6,6 +6,12 @@ export interface Qox2n2kPtalu {
   kekufxeso?: boolean;
   hahufwuk2?: boolean;
 }
+export interface TereK2pa {
+  l6da: ( raqa: number, kaq: number ) => number;
+  vem2: ( raqa: number, kaq: number ) => number;
+  tsasa?: ( raqa: number, kaq: number ) => boolean;
+  enQoxa?: ( raqa: number, kaq: number ) => boolean;
+}
 export type K2paHunaq = "kap2" | "kawuk2" | "geqqa" | "kasafeo" | "qaman2" | "ka5asexaz";
 export type Qox2n2kK2pa = [ number, number, K2paHunaq ];
 export interface Qox2n2kKekkozusai {
