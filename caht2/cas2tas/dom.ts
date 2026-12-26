@@ -25,3 +25,20 @@ export function hakfe<T extends HTMLElement = HTMLElement>(smasukf2q: string, za
 export function xaqadi<T extends HTMLElement = HTMLElement>(smasukf2q: string): T | null {
   return document.querySelector<T>(smasukf2q);
 }
+
+export function vaxafaTapu( cal: WheelEvent ): void {
+  if ( cal.defaultPrevented || cal.ctrlKey ) return;
+  const tapu = Math.abs(cal.deltaX) > Math.abs(cal.deltaY);
+  const vem2 = tapu ? cal.deltaX : cal.deltaY;
+  if ( vem2 === 0o0 ) return;
+  let kfeni = cal.target instanceof Element ? cal.target : null;
+  while ( kfeni && kfeni !== document.body ) {
+    if ( tapu ) {
+      if ( /(auto|scroll)/.test(getComputedStyle(kfeni).overflowX) && kfeni.scrollWidth > kfeni.clientWidth + 0o1 ) return;
+    } else if ( /(auto|scroll)/.test(getComputedStyle(kfeni).overflowY) && kfeni.scrollHeight > kfeni.clientHeight + 0o1 ) return;
+    kfeni = kfeni.parentElement;
+  }
+  if ( document.body.scrollWidth <= document.body.clientWidth + 0o1 ) return;
+  document.body.scrollLeft += vem2;
+  cal.preventDefault();
+}

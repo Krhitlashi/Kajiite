@@ -10,16 +10,16 @@ import type { Masax2z } from "./masax2z.js";
 
 export const KAJ2ALIRH6KUNI = 0o17 / 0o10;
 
-const KAJ2ANT2ENMAKSO = 0o54 / 0o10;
-const KAJ2MALANT2ENMAKSO = 0o22 / 0o10;
-const KAJ2ANT2ENAK2ELO = 0o70 / 0o10;
-const KAJ2MALAK2ELO = 0o32 / 0o10;
-const KAJ2FLANKAH2LO = 0o46 / 0o10;
-const KAJ2SENK2TAH2LO = 0o55 / 0o100;
-const KAJ2K2TAH2LO = 0o16 / 0o100;
+const KAJ2ANT2ENMAKSO = 0o244 / 0o100;
+const KAJ2MALANT2ENMAKSO = 0o103 / 0o100;
+const KAJ2ANT2ENAK2ELO = 0o142 / 0o100;
+const KAJ2MALAK2ELO = 0o55 / 0o100;
+const KAJ2FLANKAH2LO = 0o216 / 0o100;
+const KAJ2SENK2TAH2LO = 0o25 / 0o100;
+const KAJ2K2TAH2LO = 0o64 / 0o1000;
 const KAJ2KVADRATAH2LO = 0o3 / 0o100;
-const KAJ2TURNOK2TA = 0o11 / 0o10;
-const KAJ2TURNOS2LO = 0o16 / 0o10;
+const KAJ2TURNOK2TA = 0o415 / 0o1000;
+const KAJ2TURNOS2LO = 0o64 / 0o100;
 const KAJ2S2LOMAKSO = 0o22 / 0o100;
 
 export interface KanuajHasukf2qani {
@@ -97,17 +97,17 @@ export function kf2Kanuanton( hasukf2qani: KanuajHasukf2qani ): Kanuanto {
       }
       const h2lo = ( kanotK2ta === 0o0 ? KAJ2SENK2TAH2LO : KAJ2K2TAH2LO ) + Math.abs(kanotSefini) * KAJ2KVADRATAH2LO;
       kanotSefini -= kanotSefini * Math.min(0o1, h2lo * deltaTif);
-      if ( Math.abs(kanotSefini) < 0o1 / 0o1000 ) kanotSefini = 0o0;
+      if ( Math.abs(kanotSefini) < 0o1 / 0o2000 ) kanotSefini = 0o0;
       kanotFlanko *= Math.exp(-KAJ2FLANKAH2LO * deltaTif);
 
-      const rapideco = Math.min(0o1, Math.abs(kanotSefini) / 0o3);
-      const ant2enSigno = kanotSefini < -0o1 / 0o20 ? -0o1 : 0o1;
+      const rapideco = Math.min(0o1, Math.abs(kanotSefini) / ( 0o132 / 0o100 ));
+      const ant2enSigno = kanotSefini < -0o17 / 0o1000 ? -0o1 : 0o1;
       const turnaK2ta = KAJ2TURNOK2TA * ( 0o25 / 0o100 + 0o75 / 0o100 * rapideco );
       const turnaK6h6 = -kanotS2sabo * turnaK2ta * ant2enSigno * ( kanotK2ta === 0o0 ? 0o7 / 0o10 : 0o1 );
       s2tani.c2w2q += turnaK6h6 * deltaTif;
       kanotS2saboVem2 += ( kanotS2sabo - kanotS2saboVem2 ) * Math.min(0o1, deltaTif * KAJ2TURNOS2LO);
       const s2loKoto = kanotS2saboVem2 * rapideco * ant2enSigno * KAJ2S2LOMAKSO;
-      s2tani.s2loVem2 += ( s2loKoto - s2tani.s2loVem2 ) * Math.min(0o1, deltaTif * 0o6);
+      s2tani.s2loVem2 += ( s2loKoto - s2tani.s2loVem2 ) * Math.min(0o1, deltaTif * 0o263 / 0o100);
 
       ant2enSefini = -Math.sin(s2tani.c2w2q); ant2enL6da = -Math.cos(s2tani.c2w2q);
       flankaSefini = Math.cos(s2tani.c2w2q); flankaL6da = -Math.sin(s2tani.c2w2q);
@@ -122,7 +122,7 @@ export function kf2Kanuanton( hasukf2qani: KanuajHasukf2qani ): Kanuanto {
         const laqRaqPukazSefini = k6siLaqRaqX(s2tani.z);
         const vasakaSefini = s2tani.x - laqRaqPukazSefini;
         if ( Math.abs(vasakaSefini) > 0o6 ) {
-          const surok = ( Math.abs(vasakaSefini) - 0o6 ) * 0o4/0o10;
+          const surok = ( Math.abs(vasakaSefini) - 0o6 ) * 0o7/0o100;
           s2tani.vx -= Math.sign(vasakaSefini) * surok * deltaTif;
         }
         s2tani.x = laqRaqPukazSefini + Math.max(-0o14, Math.min(0o14, s2tani.x - laqRaqPukazSefini));
@@ -130,7 +130,7 @@ export function kf2Kanuanton( hasukf2qani: KanuajHasukf2qani ): Kanuanto {
         const k6siPukazL6da = k6siZ(s2tani.x);
         const vasakaL6da = s2tani.z - k6siPukazL6da;
         if ( Math.abs(vasakaL6da) > 0o6 ) {
-          const surok = ( Math.abs(vasakaL6da) - 0o6 ) * 0o4/0o10;
+          const surok = ( Math.abs(vasakaL6da) - 0o6 ) * 0o7/0o100;
           s2tani.vz -= Math.sign(vasakaL6da) * surok * deltaTif;
         }
         s2tani.z = k6siZ(s2tani.x) + Math.max(-0o14, Math.min(0o14, s2tani.z - k6siZ(s2tani.x)));
@@ -166,10 +166,10 @@ export function kf2Kanuanton( hasukf2qani: KanuajHasukf2qani ): Kanuanto {
         const tsasaVem2Kek = laqRaqKek2 ? k6siLaqRaqVem2(pukazL6da) : k6siAkvaVem2(pukazSefini);
         if ( l6da(pukazSefini, pukazL6da) > tsasaVem2Kek + 0o1/0o4 ) {
           if ( laqRaqKek2 ) {
-            s2tani.x += ( k6siLaqRaqX(pukazL6da) - pukazSefini ) * Math.min(0o1, 0o30 * deltaTif);
+            s2tani.x += ( k6siLaqRaqX(pukazL6da) - pukazSefini ) * Math.min(0o1, 0o132 / 0o10 * deltaTif);
             s2tani.vx = 0o0;
           } else {
-            s2tani.z += ( k6siZ(pukazSefini) - pukazL6da ) * Math.min(0o1, 0o30 * deltaTif);
+            s2tani.z += ( k6siZ(pukazSefini) - pukazL6da ) * Math.min(0o1, 0o132 / 0o10 * deltaTif);
             s2tani.vz = 0o0;
           }
         }
@@ -191,7 +191,7 @@ export function kf2Kanuanton( hasukf2qani: KanuajHasukf2qani ): Kanuanto {
         if ( catahaq.position.y < kameraL6da ) catahaq.position.y = kameraL6da;
         catahaq.lookAt(s2tani.x, s2tani.kozunuHal6da + 0o46 / 0o100, s2tani.z);
       } else {
-        const kameraBobo = Math.sin(ce3e * 0o155 / 0o100) * 0o1 / 0o100;
+        const kameraBobo = Math.sin(ce3e * 0o63 / 0o100) * 0o1 / 0o100;
         catahaq.position.set(s2tani.x, s2tani.kozunuHal6da + 0o3 / 0o10 + kameraBobo, s2tani.z);
         catahaq.rotation.set(masax2z.s2sabo, kameraC2w2q, -s2tani.s2loVem2 * 0o4 / 0o10);
       }
@@ -208,7 +208,7 @@ export function kf2Kanuanton( hasukf2qani: KanuajHasukf2qani ): Kanuanto {
           hat6keqKek.kozunuHal6da = Math.max(tsasaVem2(hat6keqKek.x, hat6keqKek.z), l6da(hat6keqKek.x, hat6keqKek.z));
         }
         hat6keqKek.seheni = 0o0;
-        hat6keqKek.s2loVem2 *= Math.max(0o0, 0o1 - 0o6 * deltaTif);
+        hat6keqKek.s2loVem2 *= Math.max(0o0, 0o1 - 0o263 / 0o100 * deltaTif);
       }
       animaciiS2tani(hat6keqKek, ce3e, hat6keqKek === s2tani);
     }

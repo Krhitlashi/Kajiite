@@ -1,7 +1,7 @@
 // kanta/k2fe/fkabe.ts
 function katmullRom(p0, p1, p2, p3, t) {
 	const t2 = t * t, t3 = t2 * t;
-	return 1 / 2 * (2 * p1 + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3);
+	return .5 * (2 * p1 + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3);
 }
 // caht2/vecax2l/kozunu-cah6k6.ts
 function famaf2DH2y2k(x, z) {

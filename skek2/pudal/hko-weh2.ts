@@ -45,8 +45,8 @@ export function kf2HkoG2b2Pukek(): HkoG2b2Pukek {
         "#include <begin_vertex>",
         "#include <begin_vertex>\n"
         + "  float hkoTafaq = aFlak;\n"
-        + "  transformed.x += sin(tlak2Vem2 * 1.3 + position.y * 0.45 + position.x * 0.3) * hkoTafaq * 0.16;\n"
-        + "  transformed.z += cos(tlak2Vem2 * 1.1 + position.y * 0.4 + position.z * 0.35) * hkoTafaq * 0.12;",
+        + "  transformed.x += sin(tlak2Vem2 * 0.609375 + position.y * 0.45 + position.x * 0.3) * hkoTafaq * 0.16;\n"
+        + "  transformed.z += cos(tlak2Vem2 * 0.515625 + position.y * 0.4 + position.z * 0.35) * hkoTafaq * 0.12;",
       );
   };
   return { pukek, g2b2Tlak2 };

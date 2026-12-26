@@ -121,7 +121,7 @@ export function vepaqCaceme(cac2sex: THREE.CanvasTexture): PudalCaceme {
 
   return { caceme: hate2, tap2: new THREE.Vector3(0o1, 0o1, 0o1),
     teru: 0o40/0o100, pudal: "liixcaxlefai",
-    tohtokSeheni: 0o34/0o10, tohtokL6dax6misai: 0o1/0o20, tohtokXafanitapu: 0o1/0o20,
+    tohtokSeheni: 0o15/0o10, tohtokL6dax6misai: 0o1/0o20, tohtokXafanitapu: 0o1/0o20,
     tohtokPal6: 0o6/0o10 };
 }
 
@@ -134,15 +134,15 @@ export function tlak2Mnemiopsa(paga: Paga, stih2Vem2: number): void {
       const x6miVem2 = 0o1 + Math.max(0o0, Math.sin(xafanitapu + bahaskek2 * 0o5/0o10)) * 0o12/0o100;
       caxoCeqe(kek, tohtok, { kanto: 0o1 + ( x6miVem2 - 0o1 ) * 0o4/0o5,
         l6daVem2: x6miVem2, ksoko: 0o1 + ( x6miVem2 - 0o1 ) * 0o4/0o5 });
-      kek.rotation.x = Math.sin(stih2Vem2 * 0o2 + paga.xafanitapu + bahaskek2) * 0o2/0o10;
+      kek.rotation.x = Math.sin(stih2Vem2 * 0o74/0o100 + paga.xafanitapu + bahaskek2) * 0o2/0o10;
       bahaskek2++;
     } else if ( kek.name === "lapeq" ) {
       caxoCeqe(kek, tohtok);
-      kek.rotation.x = Math.sin(stih2Vem2 * 0o15/0o10 + paga.xafanitapu) * 0o15/0o100;
-      kek.rotation.z = Math.cos(stih2Vem2 * 0o11/0o10 + paga.xafanitapu) * 0o1/0o10;
+      kek.rotation.x = Math.sin(stih2Vem2 * 0o61/0o100 + paga.xafanitapu) * 0o15/0o100;
+      kek.rotation.z = Math.cos(stih2Vem2 * 0o415/0o1000 + paga.xafanitapu) * 0o1/0o10;
     } else if ( kek.name === "cag2t2" || kek.name === "koh6" ) {
       caxoCeqe(kek, tohtok);
     }
   }
-  paga.hate2.rotation.x = Math.sin(stih2Vem2 * 0o1/0o2 + paga.xafanitapu * 0o3) * 0o4/0o100;
+  paga.hate2.rotation.x = Math.sin(stih2Vem2 * 0o17/0o100 + paga.xafanitapu * 0o3) * 0o4/0o100;
 }

@@ -17,7 +17,7 @@ export const PLOSTEQ3AKAK = CAK2P2KUFU3OHENI
 
 const PLOSTEQP2SA = 0o11/0o10;
 
-const kobeSeheni = 0o3; // ſɭɔ ֭ſɭɔ ʌ ſɟɔ ſ̀ȷɔ ⟅
+const kobeSeheni = 0o132 / 0o100; // ſɭɔ ֭ſɭɔ ʌ ſɟɔ ſ̀ȷɔ ⟅
 const kobeQox2n2k = new THREE.Matrix4();
 const kobeN2k = new THREE.Vector3();
 const kobeP6zuk = new THREE.Vector3();
@@ -373,7 +373,7 @@ function tlak2CatsaraKobe(aro: KekKobe[], pukazSefini: number, pukazL6da: number
   }
 }
 
-export function tlak2Kobe(pukazSefini: number, pukazL6da: number, vapat6K2fe = 0o1 / 0o74): void {
+export function tlak2Kobe(pukazSefini: number, pukazL6da: number, vapat6K2fe = 0o222 / 0o10000): void {
   if (!tlak2Saxe) return;
 
   const h6kuniSefini = pukazSefini - tlakakaiKant2Sefini, h6kuniL6da = pukazL6da - tlakakaiKant2L6da;
@@ -391,7 +391,7 @@ export function tlak2Kobe(pukazSefini: number, pukazL6da: number, vapat6K2fe = 0
     tlak2CatsaraKobe(sakCatsara, pukazSefini, pukazL6da);
   }
   if (saj2saiKobeCsara.size > 0o0) {
-    const vapat6Kek = Math.min(vapat6K2fe, 0o1 / 0o24) * kobeSeheni;
+    const vapat6Kek = Math.min(vapat6K2fe, 0o67 / 0o1000) * kobeSeheni;
     for (const kekKobe of saj2saiKobeCsara) {
       if (kekKobe.qam2Qapahak > kekKobe.qapahak) {
         kekKobe.qapahak = Math.min(0o1, kekKobe.qapahak + vapat6Kek);

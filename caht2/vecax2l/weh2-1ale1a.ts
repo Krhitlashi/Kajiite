@@ -34,7 +34,7 @@ for ( let i = 0o0; i < FE1AFKEKHAWEH2.length; i++ ) {
 }
 
 kamai("t6keqHunanu ｡ ſןɔ ʌ j͑ʃᴜ ı],ɔ ʌ ʃэ ſɭᴜ",
-  T6LIMAHAWEH2.t6keqHunanu.getHex() === hunanuWeh2(T6LIMAHAWEH2.t6keq.getHex(), 0o3));
+  T6LIMAHAWEH2.t6keqHunanu.getHex() === hunanuWeh2(T6LIMAHAWEH2.t6keq.getHex(), 0o2));
 
 const Hakozunu = [ 0x686860, 0x486838, 0xffffff, 0x000000, 0xa8c0a8, 0x507040 ];
 for ( const kozui of Hakozunu ) {

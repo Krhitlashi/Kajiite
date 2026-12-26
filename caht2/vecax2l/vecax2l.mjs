@@ -69,7 +69,7 @@ if (!ksaka) {
 	for (const k of Object.keys(T6LIMI).sort()) console.log(`  ${k.padEnd(24)} ${T6LIMI[k]}`);
 	process.exit(0);
 }
-if (!(ksaka in T6LIMI)) {
+if (!Object.hasOwn(T6LIMI, ksaka)) {
 	console.error(`${KEF3OHK2NI} ${ksaka} ｡ ſɭɜ j͑ʃɹ j͐ʃɹ ŋᷠɔ`);
 	process.exit(2);
 }

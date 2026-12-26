@@ -288,7 +288,7 @@ export class Tp2kaVepaqCagaqi {
         haxekuxa.needsUpdate = true;
         cakamaha.geometry.computeVertexNormals();
       }
-      soq.position.y = kf2L6da * Math.sin(stih2 * ( 0o1 + 0o23/0o100 ));
+      soq.position.y = kf2L6da * Math.sin(stih2 * ( 0o47/0o100 ));
     };
     tlak2(0o0);
 

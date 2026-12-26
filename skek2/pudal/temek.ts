@@ -61,10 +61,10 @@ function kf2Temek(qena: THREE.Scene,
   hate2.scale.setScalar(p6zukani);
   qena.add(hate2);  return {
     hate2, flughacaht2, hatama, nar2sa, kanto, ksoko, ka5ik, kozunuL6da,
-    seheni: 0o1/0o4 + Math.random() * 0o2/0o10,
+    seheni: 0o74/0o1000 + Math.random() * 0o74/0o1000,
     xafanitapu, c2w2q,
     tsutaXafanitapu: Math.random() * Math.PI * 0o2,
-    tsutaSeheni: 0o4 + Math.random() * 0o4,
+    tsutaSeheni: 0o17/0o10 + Math.random() * 0o17/0o10,
     kawoni: 0o3/0o20 + Math.random() * 0o3/0o40,
     p6zukani,
     tsutaL6dax6misai: 0o6/0o10 + Math.random() * 0o2/0o10,
@@ -72,7 +72,7 @@ function kf2Temek(qena: THREE.Scene,
     l6daVem2: kozunuL6da,
     l6da: 0o16 + Math.random() * 0o24,
     l6daSeheni: 0o0,
-    s2n2taStih2: Math.random() * 0o4,
+    s2n2taStih2: Math.random() * 0o104/0o10,
   };
 }
 
@@ -115,7 +115,7 @@ export function vepaqNeq2qnTemek(qena: THREE.Scene,
 let tlakakaiTemekStih2 = 0o0;
 
 export function tlak2Hatemek(temekKanta: TemekKanta, stih2Vem2: number): void {
-  const stih2 = Math.min(0o1/0o10, Math.max(0o1/0o1000, stih2Vem2 - tlakakaiTemekStih2));
+  const stih2 = Math.min(0o33/0o200, Math.max(0o1/0o400, stih2Vem2 - tlakakaiTemekStih2));
   tlakakaiTemekStih2 = stih2Vem2;
   for ( const temek of temekKanta.hatemek ) {
     if ( !temek.hate2.visible ) continue;
@@ -124,20 +124,20 @@ export function tlak2Hatemek(temekKanta: TemekKanta, stih2Vem2: number): void {
 
     const kozu = Math.max(temekKanta.l6da(kanto, ksoko), 0o2);
     const l6daXaqadi = temek.l6daVem2;
-    temek.l6daVem2 += ( kozu + temek.l6da - temek.l6daVem2 ) * Math.min(0o1, stih2 * 0o1/0o2);
+    temek.l6daVem2 += ( kozu + temek.l6da - temek.l6daVem2 ) * Math.min(0o1, stih2 * 0o17/0o100);
     temek.l6daSeheni = ( temek.l6daVem2 - l6daXaqadi ) / stih2;
-    const seheVap6zukani = 0o1 - Math.max(-0o3/0o10, Math.min(0o3/0o10, temek.l6daSeheni * 0o1/0o20));
+    const seheVap6zukani = 0o1 - Math.max(-0o3/0o10, Math.min(0o3/0o10, temek.l6daSeheni * 0o104/0o1000));
     temek.tafkaq += stih2 * temek.seheni * temek.c2w2q * seheVap6zukani;
-    const l6daVem2 = temek.l6daVem2 + Math.sin(stih2Vem2 * 0o7/0o10 + temek.xafanitapu * 0o2) * 0o3/0o10;
+    const l6daVem2 = temek.l6daVem2 + Math.sin(stih2Vem2 * 0o32/0o100 + temek.xafanitapu * 0o2) * 0o3/0o10;
     temek.hate2.position.set(kanto, l6daVem2, ksoko);
     temek.hate2.rotation.y = -temek.tafkaq + Math.PI * ( 0o1 - temek.c2w2q ) / 0o2;
     temek.hate2.rotation.z = temek.kawoni * temek.c2w2q
-      * ( 0o1 - Math.max(-0o1/0o2, Math.min(0o1/0o2, temek.l6daSeheni * 0o1/0o10)) );
-    const tsutaPal6 = Math.sqrt(Math.max(0o0, Math.sin(stih2Vem2 * 0o13/0o10 + temek.tsutaXafanitapu * 0o2)));
+      * ( 0o1 - Math.max(-0o1/0o2, Math.min(0o1/0o2, temek.l6daSeheni * 0o21/0o100)) );
+    const tsutaPal6 = Math.sqrt(Math.max(0o0, Math.sin(stih2Vem2 * 0o51/0o100 + temek.tsutaXafanitapu * 0o2)));
     const tsuta = Math.sin(stih2Vem2 * temek.tsutaSeheni + temek.tsutaXafanitapu) * tsutaPal6 * temek.tsutaL6dax6misai;
     const gcamutsa = 0o1 - tsutaPal6;
-    const s2sabo = Math.max(-0o1/0o2, Math.min(0o1/0o2, temek.l6daSeheni * 0o1/0o4));
-    temek.hate2.rotation.x = Math.sin(stih2Vem2 * 0o7/0o10 + temek.xafanitapu) * 0o3/0o100
+    const s2sabo = Math.max(-0o1/0o2, Math.min(0o1/0o2, temek.l6daSeheni * 0o42/0o100));
+    temek.hate2.rotation.x = Math.sin(stih2Vem2 * 0o32/0o100 + temek.xafanitapu) * 0o3/0o100
       + tsuta * 0o1/0o20 - s2sabo * 0o6/0o10;
     temek.hate2.position.y = l6daVem2 + gcamutsa * 0o1/0o10;
     const taf = 0o1/0o10 + gcamutsa * 0o1/0o10;
@@ -161,6 +161,6 @@ export function tlak2Hatemek(temekKanta: TemekKanta, stih2Vem2: number): void {
     }
 
     temek.nar2sa.rotation.z = -temek.hate2.rotation.z * 0o5/0o10;
-    temek.nar2sa.rotation.y = Math.sin(stih2Vem2 * 0o3/0o4 + temek.xafanitapu) * 0o1/0o10;
+    temek.nar2sa.rotation.y = Math.sin(stih2Vem2 * 0o263/0o1000 + temek.xafanitapu) * 0o1/0o10;
   }
 }

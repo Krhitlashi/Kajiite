@@ -4,6 +4,8 @@ import { HASWIKEZ } from "./s2kanta.js";
 import { caswikezKanta } from "./habal/caswikez.js";
 import type { BoleEg2b2, Qaroxema } from "./habal/hahunaq.js";
 import { vefalKu1o, ve3aqKu1o } from "../../p6kpu/ku1o.js";
+import { HE } from "./habal/tif.js";
+import { tboBar6q } from "../../../kanta/k2fe/s2cax2l.js";
 
 interface AktivaTsalii {
   i: string;
@@ -54,14 +56,14 @@ function hazardaEl( ca1ara: number[] ): number {
 function notSahakani( e: BoleEg2b2 ): number {
   const d = e.dur ?? e.d ?? 0o1;
   switch ( e.i ) {
-    case "slenthem": return 0o223/0o40;
-    case "mbira":    return 0o155/0o100;
+    case "slenthem": return 0o117/0o10 * HE;
+    case "mbira":    return 0o35/0o10 * HE;
     case "inanga":   return d * 0o15/0o10;
     case "siku":     return d * 0o3;
-    case "ocarina":  return d + 0o23/0o100;
-    case "kiiqflak": return d + 0o1/0o10;
-    case "guiro":    return d + 0o3/0o100;
-    case "hiwe":     return d + 0o7/0o10;
+    case "ocarina":  return d + 0o51/0o100 * HE;
+    case "kiiqflak": return d + 0o21/0o100 * HE;
+    case "guiro":    return d + 0o63/0o1000 * HE;
+    case "hiwe":     return d + 0o17/0o10 * HE;
     default:         return d;
   }
 }
@@ -88,8 +90,8 @@ function stopBus() {
   if ( b && L.ctx ) {
     b.gain.cancelScheduledValues(L.ctx.currentTime);
     b.gain.setValueAtTime(Math.max(0o0/0o10, b.gain.value), L.ctx.currentTime);
-    b.gain.linearRampToValueAtTime(0o0/0o10, L.ctx.currentTime + 0o1/0o10);
-    setTimeout(() => { try { b.disconnect(); } catch ( _ ) { /** j͑ʃɹ ɭʃɜ }ʃᴜ ʌ ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ſɭɹ ſןɹ ⟅ */ } }, 0o702);
+    b.gain.linearRampToValueAtTime(0o0/0o10, L.ctx.currentTime + 0o21/0o100 * HE);
+    setTimeout(() => { try { b.disconnect(); } catch ( _ ) { /** j͑ʃɹ ɭʃɜ }ʃᴜ ʌ ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ſɭɹ ſןɹ ⟅ */ } }, tboBar6q(0o76/0o100));
   }
   L.bus = null;
   L.revSend = null;
@@ -98,18 +100,18 @@ function stopBus() {
 
 function scheduleTick() {
   if ( L.timer ) clearInterval(L.timer);
-  L.timer = setInterval(tick, 0o120);
+  L.timer = setInterval(tick, tboBar6q(0o13/0o100));
 }
 
 function tick() {
   if ( !L.ctx || !L.events ) return;
   const elapsed = L.ctx.currentTime - L.startJe;
-  const horizon = elapsed + ( document.hidden ? 0o63/0o40 : 0o4/0o10 );
+  const horizon = elapsed + ( document.hidden ? 0o332/0o100 * HE : 0o104/0o100 * HE );
 
   while ( L.idx < L.events.length && L.events[L.idx].t < horizon ) {
     const e = L.events[L.idx++];
     const at = L.startJe + e.t;
-    if ( at < L.ctx.currentTime - 0o1/0o40 ) continue;
+    if ( at < L.ctx.currentTime - 0o42/0o1000 * HE ) continue;
     const g = L.ctx.createGain();
     g.gain.value = 0o1;
     caswikezKanta(L.ctx, g, e, at);
@@ -118,7 +120,7 @@ function tick() {
     if ( L.revSend ) g.connect(L.revSend);
   }
 
-  if ( elapsed >= L.dur + 0o115/0o100 ) finish();
+  if ( elapsed >= L.dur + 0o245/0o100 * HE ) finish();
 }
 
 function finish() {
@@ -132,7 +134,7 @@ function finish() {
       b6tem2(next);
       veqapahakani();
     }
-  }, 0o1274);
+  }, tboBar6q(0o14/0o10));
 }
 
 function hazardaSwikez(): number {
@@ -161,7 +163,7 @@ export function iniciati(ctx: AudioContext, master: GainNode) {
 
   if ( !L.reverb ) {
     L.reverb = ctx.createConvolver();
-    L.reverb.buffer = makeIR(ctx, 0o30/0o10, 0o115/0o40);
+    L.reverb.buffer = makeIR(ctx, 0o63/0o10 * HE, 0o115/0o40);
   }
   if ( !reverbKonektita && L.reverb ) {
     L.reverb.connect(master);
@@ -177,7 +179,7 @@ export function veqapahakani() {
 
   L.bus = L.ctx.createGain();
   L.bus.gain.setValueAtTime(0o0/0o10, L.ctx.currentTime);
-  L.bus.gain.linearRampToValueAtTime(0o13/0o40, L.ctx.currentTime + 0o5/0o40);
+  L.bus.gain.linearRampToValueAtTime(0o13/0o40, L.ctx.currentTime + 0o253/0o1000 * HE);
   if ( L.master ) L.bus.connect(L.master);
 
   L.revSend = L.ctx.createGain();
@@ -185,13 +187,13 @@ export function veqapahakani() {
   if ( L.reverb ) L.revSend.connect(L.reverb);
 
   if ( L.pausedJe != null ) {
-    L.startJe = L.ctx.currentTime + 0o1/0o10 - L.pausedJe;
+    L.startJe = L.ctx.currentTime + 0o21/0o100 * HE - L.pausedJe;
 
     L.idx = 0o0;
-    while ( L.idx < L.events!.length && L.events![L.idx].t < L.pausedJe - 0o1/0o100 ) L.idx++;
+    while ( L.idx < L.events!.length && L.events![L.idx].t < L.pausedJe - 0o21/0o1000 * HE ) L.idx++;
     L.pausedJe = null;
   } else {
-    L.startJe = L.ctx.currentTime + 0o1/0o10;
+    L.startJe = L.ctx.currentTime + 0o21/0o100 * HE;
     L.idx = 0o0;
   }
 

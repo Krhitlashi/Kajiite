@@ -8,6 +8,7 @@ import { kobeKol2, kobeSaxe } from "./kobe.js";
 import { CAK2P2KUFU3OHENI } from "./scena/cak2p2.js";
 import { mut6qWeh2, k2w2k } from "../../skek2/p6kpu/mut6q-haweh2.js";
 import { baz2Tona } from "../k2fe/fkabe.js";
+import { tbo } from "../k2fe/s2cax2l.js";
 import { KOZUNUQOXA } from "./scena.js";
 import { QOXASUKF2QJ, h6kuniQoxa, qoxaPukazN2k, type QoxaSukf2q, type Bal2Qoxa } from "../../skek2/p6kpu/mapqoxa.js";
 import { kf2GeneritaT6lima, kf2GeneritaSetlejo } from "../mut6q-havop2/3ohk2ni52sai.js";
@@ -362,7 +363,7 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
   const cac2w2qP2t6zo = document.getElementById("kubapuc2qx2t2Cac2w2qP2t6zo") as HTMLCanvasElement | null;
   const cac2w2qKuns2bana = cac2w2qP2t6zo?.getContext("2d") ?? null;
 
-  const PUF2BAL2STIH2 = 0o100;
+  const PUF2BAL2STIH2 = 0o43/0o400;
   let tlakakaiPuf2Bal2Tif = -Infinity;
   function s2kantaPuf2Bal2(): void { tlakakaiPuf2Bal2Tif = -Infinity; }
   tom6nuLumo.addEventListener("change", ( kekCal ) => {
@@ -1325,7 +1326,7 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
 
   function k2fPuf2Bal2(): void {
     if ( !puf2Bal2P2t6zo || !puf2Bal2Kuns2bana || ( !xokafitaBal2 && !planedaKrado ) ) return;
-    const tif = performance.now();
+    const tif = tbo(performance.now());
     if ( tif - tlakakaiPuf2Bal2Tif < PUF2BAL2STIH2 ) return;
     tlakakaiPuf2Bal2Tif = tif;
     const p2t6zoKek = puf2Bal2P2t6zo;

@@ -8,6 +8,7 @@ import { bokTavolajnQoxaKefoujn, hatanekHavem2 } from "./satalaj-hapaq.js";
 import { vakox2qKefoHakek } from "../p6kpu/hakox2q.js";
 import { sax0baPukazQan2kS2qena } from "../p6kpu/haqoxa.js";
 import { kf2Cah6k6Pukek } from "../p6kpu/pukek.js";
+import { tbo } from "../../kanta/k2fe/s2cax2l.js";
 
 export const SXIPALARGO = 0o10;
 export const SXIPATIERO = 0o315/0o100;
@@ -154,13 +155,13 @@ export function tahalaqazKrasesxagxa(krasesxagxa: Krasesxagxo,
     if ( krasesxagxa.group.userData.kozunuHal6da === undefined ) {
       krasesxagxa.group.userData.kozunuHal6da = krasesxagxa.group.position.y;
     }
-    krasesxagxa.group.position.y = ( krasesxagxa.group.userData.kozunuHal6da as number ) + Math.sin(stih2 * 0o23/0o100) * 0o1/0o20;
+    krasesxagxa.group.position.y = ( krasesxagxa.group.userData.kozunuHal6da as number ) + Math.sin(stih2 * 0o107/0o1000) * 0o1/0o20;
   }
   krasesxagxa.group.rotation.y += 0o0/0o10;
-  krasesxagxa.group.rotation.z = Math.sin(stih2 * 0o2/0o10) * 0o1/0o40;
+  krasesxagxa.group.rotation.z = Math.sin(stih2 * 0o74/0o1000) * 0o1/0o40;
 
   if ( vaxafa ) {
-    const pulso = 0o23/0o100 + 0o15/0o100 * Math.sin(stih2 * 0o3);
+    const pulso = 0o23/0o100 + 0o15/0o100 * Math.sin(stih2 * 0o132/0o100);
     const fenestraPukek = krasesxagxa.windows[0o0]?.material as THREE.MeshStandardMaterial;
     if ( fenestraPukek ) {
       fenestraPukek.emissiveIntensity = 0o15/0o40 + pulso;
@@ -172,15 +173,15 @@ export function saxeiFlugon(ship: Krasesxagxo,
   onProgress: ( pct: number ) => void,
   onComplete: () => void
 ): () => void {
-  const dauxro = 0o40/0o10;
-  const saxeaTif = performance.now() / 0o1740;
+  const dauxro = 0o104/0o10;
+  const saxeaTif = tbo(performance.now());
   const saxeaY = ship.group.position.y;
   const celaY = saxeaY + 0o110;
   let nuligita = false;
 
   function tiktako() {
     if ( nuligita ) { ship.group.position.y = saxeaY; return; }
-    const pasinta = performance.now() / 0o1740 - saxeaTif;
+    const pasinta = tbo(performance.now()) - saxeaTif;
     const t = Math.min(0o1, pasinta / dauxro);
     const mildigita = t < 0o4/0o10 ? 0o4 * t * t * t : 0o1 - Math.pow(-0o2 * t + 0o2, 0o3) / 0o2;
 

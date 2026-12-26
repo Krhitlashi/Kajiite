@@ -4,6 +4,10 @@
 #vula > [data-vula-panel] { display: flex; flex-direction: column; align-items: stretch; overflow: visible; padding: 0; border: 0; border-radius: 0; background: none; backdrop-filter: none; box-shadow: none; gap: var(--អារេងមិ); }
 #vula > [data-vula-panel] > thala { flex: 0 1 auto; min-block-size: 0; align-self: center; block-size: auto; inline-size: auto; max-block-size: min(32rem, 40vw); max-inline-size: min(32rem, 70vh); overflow: auto; gap: var(--អារេងមិ); }
 #vula > [data-vula-panel] > * { flex: none; }
+#hunanuQox2n2k { align-self: center; width: min(27rem, 32vw); height: auto; }
+@media (orientation: landscape) and (max-height: 64rem) {
+  #vula > button[data-vula-tabo] { padding-inline: var(--អារេងមិ); font-size: min(1rem, 1.7vh); }
+}
 @media (orientation: landscape) {
   #vula > [data-vula-panel] { position: fixed; inset-block-start: calc(var(--អារេង) * 9 + var(--ព្សារ)); inset-block-end: calc(var(--អារេង) + var(--សុហ្រា)); inset-inline: calc(var(--អារេង) + var(--ព្សារ)) calc(var(--អារេង) + var(--សុហ្រា)); block-size: auto; inline-size: auto; max-block-size: none; max-inline-size: none; }
 }

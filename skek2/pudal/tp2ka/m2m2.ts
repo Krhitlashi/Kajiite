@@ -22,10 +22,10 @@ export function vepaqM2m2(): Tp2kaPudal {
   const sahakani = ( kadroKantoMaks - kadroKantoMin ) * TP2KAPAL6;
   const pudal = kefo.kf2Pudal("tp2ka m2m2", ( havem2, stih2 ) => {
     const soqK2fe = kefo.soqK2fe(havem2.x);
-    const c2w2k = 0o1 + 0o12/0o100 * Math.sin(stih2 * 0o5 - soqK2fe * ( 0o3 + 0o4/0o10 ));
+    const c2w2k = 0o1 + 0o12/0o100 * Math.sin(stih2 * 0o225/0o100 - soqK2fe * ( 0o3 + 0o4/0o10 ));
     havem2.y *= c2w2k;
     havem2.z *= c2w2k;
-    havem2.z += sahakani * ( 0o3/0o100 + 0o5/0o100 * soqK2fe ) * Math.sin(soqK2fe * 0o7 - stih2 * 0o11);
+    havem2.z += sahakani * ( 0o3/0o100 + 0o5/0o100 * soqK2fe ) * Math.sin(soqK2fe * 0o7 - stih2 * 0o415/0o100);
   }, 0o1/0o10);
   pudal.hate.rotation.z = (qoxa.tafkaq ?? 0o0) * Math.PI * 0o2;
   return pudal;

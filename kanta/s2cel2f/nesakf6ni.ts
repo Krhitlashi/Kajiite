@@ -1,6 +1,7 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ }ʃɔ j͑ʃᴜ ſɭʞэ }ʃꞇ 📃 ⧽≻
 
 import { tsekeAih } from "../gawe/baskakefani.js";
+import { tboBar6q } from "../k2fe/s2cax2l.js";
 
 export function k2reiVacepu(): void {
   if ( tsekeAih() && typeof vacepu === "function" ) {
@@ -29,12 +30,12 @@ export function kf2Vop2Kanta( hasukf2qani: Vop2KantaHasukf2qani ): Vop2Kanta {
   let k61eTifS2tosax: ReturnType<typeof setTimeout> | null = null;
   let tlakakaiCa3aq = "";
 
-  function laqaziK61e(k61eCa3aq: string, tif = 0o4220) {
+  function laqaziK61e(k61eCa3aq: string, tif = 0o113/0o20) {
     if ( k61eTifS2tosax ) clearTimeout(k61eTifS2tosax);
     k61e.innerHTML = k61eCa3aq;
     k2reiVacepu();
     k61e.classList.add("laqazi");
-    k61eTifS2tosax = setTimeout(() => k61e.classList.remove("laqazi"), tif);
+    k61eTifS2tosax = setTimeout(() => k61e.classList.remove("laqazi"), tboBar6q(tif));
   }
 
   function catsaraX2pa(k2fe: string): void {
@@ -44,12 +45,12 @@ export function kf2Vop2Kanta( hasukf2qani: Vop2KantaHasukf2qani ): Vop2Kanta {
     k2reiVacepu();
   }
 
-  function kf2Kufu(vepaq: () => void, tif = 0o1120) {
+  function kf2Kufu(vepaq: () => void, tif = 0o121/0o100) {
     k6liq.classList.add("laqazi");
     setTimeout(() => {
       vepaq();
-      setTimeout(() => { k6liq.classList.remove("laqazi"); }, 0o300);
-    }, tif / 0o2);
+      setTimeout(() => { k6liq.classList.remove("laqazi"); }, tboBar6q(0o32/0o100));
+    }, tboBar6q(tif) / 0o2);
   }
 
   function pulsiCafas() {
@@ -63,7 +64,7 @@ export function kf2Vop2Kanta( hasukf2qani: Vop2KantaHasukf2qani ): Vop2Kanta {
       teruKo12x.classList.remove("dcicab6ka");
       void teruKo12x.offsetWidth;
       teruKo12x.classList.add("dcicab6ka");
-    }, 0o300);
+    }, tboBar6q(0o32/0o100));
   }
 
   return { laqaziK61e, catsaraX2pa, kf2Kufu, pulsiCafas };

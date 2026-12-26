@@ -93,7 +93,7 @@ export function kf2Supknu( hasukf2qani: SupknuHasukf2qani ): Supknu {
     if ( tsekeLaqazbolesai() ) sfx.door();
     pulsiCafas();
     const haVepaq = c2h2Kanta.kuba.has(ca3aqDePudal(spec));
-    b6tem2K2fe(haVepaq ? 0o100 : 0o400, () => {
+    b6tem2K2fe(haVepaq ? 0o11/0o100 : 0o44/0o100, () => {
       masax2z.ne3ak2Supknu = masax2z.supknu as "h2se" | "kata";
       try {
         masax2z.supknu = "c2h2";

@@ -104,7 +104,7 @@ export function vepaqCaceme(cac2sex: THREE.CanvasTexture): PudalCaceme {
 
   return { caceme: hate2, tap2: new THREE.Vector3(0o1, 0o1, 0o1),
     teru: 0o63/0o100, pudal: "liixlpuhasai",
-    tohtokSeheni: 0o4, tohtokL6dax6misai: 0o3/0o40, tohtokXafanitapu: 0o1/0o10,
+    tohtokSeheni: 0o17/0o10, tohtokL6dax6misai: 0o3/0o40, tohtokXafanitapu: 0o1/0o10,
     tohtokPal6: 0o7/0o10 };
 }
 
@@ -114,13 +114,13 @@ export function tlak2Lpuhasai(paga: Paga, stih2Vem2: number): void {
   for ( const kek of paga.hatahalaqaz ) {
     if ( kek.name === "lapeq" ) {
       caxoCeqe(kek, tohtok);
-      kek.rotation.x = Math.sin(stih2Vem2 * 0o1/0o2 + paga.xafanitapu + bahaskek2) * 0o2/0o10;
-      kek.rotation.z = Math.cos(stih2Vem2 * 0o3/0o4 + paga.xafanitapu + bahaskek2) * 0o1/0o10;
+      kek.rotation.x = Math.sin(stih2Vem2 * 0o17/0o100 + paga.xafanitapu + bahaskek2) * 0o2/0o10;
+      kek.rotation.z = Math.cos(stih2Vem2 * 0o263/0o1000 + paga.xafanitapu + bahaskek2) * 0o1/0o10;
       bahaskek2++;
     } else if ( kek.name === "spuq" || kek.name === "cag2t2"
       || kek.name === "tlace" ) {
       caxoCeqe(kek, tohtok);
     }
   }
-  paga.hate2.rotation.x = Math.sin(stih2Vem2 * 0o1/0o2 + paga.xafanitapu * 0o3) * 0o3/0o100;
+  paga.hate2.rotation.x = Math.sin(stih2Vem2 * 0o17/0o100 + paga.xafanitapu * 0o3) * 0o3/0o100;
 }

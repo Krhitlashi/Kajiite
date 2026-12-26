@@ -47,7 +47,7 @@ export function kf2Ku3ama( vop2k2we: Ku3amaVop2k2we ): Ku3ama {
     const sukf2qitaSpec = masax2z.sukf2qitaSpec;
     if ( !sukf2qitaSpec ) return;
     const { vaxafaSefini, vaxafaL6da, vem2Vaxafa, teruSefini, teruL6da, ptamasaiSefini, ptamasaiL6da } = kf2Vaxafa(ca3aq, masax2z.c2w2q);
-    const seheni = 0o215/0o40;
+    const seheni = 0o204/0o100;
     let sef4X = masax2z.raqa.x + ( teruSefini * vaxafaL6da + ptamasaiSefini * vaxafaSefini ) * seheni * vasakaTif;
     let sef4Z = masax2z.raqa.z + ( teruL6da * vaxafaL6da + ptamasaiL6da * vaxafaSefini ) * seheni * vasakaTif;
 
@@ -133,7 +133,7 @@ export function kf2Ku3ama( vop2k2we: Ku3amaVop2k2we ): Ku3ama {
       masax2z.seheniY = 0o0;
       if ( Math.abs(masax2z.raqa.y - raqaL6da) < 0o1/0o200 ) masax2z.raqa.y = raqaL6da;
     } else {
-      masax2z.seheniY -= 0o22 * vasakaTif;
+      masax2z.seheniY -= 0o373/0o100 * vasakaTif;
       masax2z.raqa.y += masax2z.seheniY * vasakaTif;
       if ( masax2z.raqa.y <= raqaL6da ) {
         masax2z.raqa.y = raqaL6da;

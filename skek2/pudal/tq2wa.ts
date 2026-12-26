@@ -249,18 +249,18 @@ export function vepaqTq2waCaceme(): PudalCaceme {
 export function tlak2Tq2wa(paga: Paga, stih2Vem2: number, stih2: number): void {
 
   const kantoSeheni = Math.cos(stih2Vem2 * paga.seheni + paga.xafanitapu) * paga.l6dax6misai * paga.seheni;
-  const ksokoSeheni = Math.cos(stih2Vem2 * 0o3/0o4 + paga.xafanitapu * 0o2) * 0o3/0o4;
+  const ksokoSeheni = Math.cos(stih2Vem2 * 0o263/0o1000 + paga.xafanitapu * 0o2) * 0o263/0o1000;
   let c2w2q = Math.atan2(kantoSeheni, ksokoSeheni) - paga.c2w2q;
   c2w2q = Math.atan2(Math.sin(c2w2q), Math.cos(c2w2q));
-  const b6 = c2w2q * Math.min(0o1, 0o4 * stih2);
+  const b6 = c2w2q * Math.min(0o1, 0o17/0o10 * stih2);
   paga.c2w2q += b6;
   paga.b6 = b6 / stih2;
   paga.hate2.rotation.y = paga.c2w2q;
-  paga.hate2.rotation.z = Math.max(-0o6/0o10, Math.min(0o6/0o10, -paga.b6 * 0o3/0o10))
-    + Math.sin(stih2Vem2 * 0o3/0o4 + paga.xafanitapu) * 0o3/0o40;
-  paga.hate2.rotation.x = -Math.cos(stih2Vem2 * 0o2 + paga.xafanitapu * 0o3) * 0o4/0o100;
+  paga.hate2.rotation.z = Math.max(-0o6/0o10, Math.min(0o6/0o10, -paga.b6 * 0o63/0o100))
+    + Math.sin(stih2Vem2 * 0o263/0o1000 + paga.xafanitapu) * 0o3/0o40;
+  paga.hate2.rotation.x = -Math.cos(stih2Vem2 * 0o74/0o100 + paga.xafanitapu * 0o3) * 0o4/0o100;
 
-  const x6miXafanitapu = stih2Vem2 * 0o15/0o10 + paga.xafanitapu * 0o4;
+  const x6miXafanitapu = stih2Vem2 * 0o61/0o100 + paga.xafanitapu * 0o4;
   const pal6 = [ 0o7/0o100, 0o17/0o100, 0o24/0o100 ];
   for ( let haka5asexazBahaskek2 = 0o0; haka5asexazBahaskek2 < paga.has2nasce.length; haka5asexazBahaskek2++ ) {
     const s2nasce = paga.has2nasce[haka5asexazBahaskek2];
@@ -274,8 +274,8 @@ export function tlak2Tq2wa(paga: Paga, stih2Vem2: number, stih2: number): void {
     paga.nar2sa.rotation.x = Math.cos(nar2saXafanitapu) * 0o5/0o100;
   }
 
-  const tohtokXafanitapu = stih2Vem2 * 0o11/0o4 + paga.xafanitapu;
-  const tohtokL6dax6misai = 0o4/0o5 + Math.sin(stih2Vem2 * 0o7/0o10 + paga.xafanitapu * 0o2) * 0o2/0o10;
+  const tohtokXafanitapu = stih2Vem2 * 0o103/0o100 + paga.xafanitapu;
+  const tohtokL6dax6misai = 0o4/0o5 + Math.sin(stih2Vem2 * 0o32/0o100 + paga.xafanitapu * 0o2) * 0o2/0o10;
   for ( const kaca of paga.hakaca ) {
     const kozunuKsoko = kaca.userData.kozunuKsoko as number | undefined;
     const kozunuL6da = kaca.userData.kozunuL6da as number | undefined;
@@ -289,9 +289,9 @@ export function tlak2Tq2wa(paga: Paga, stih2Vem2: number, stih2: number): void {
       }
       kaca.rotation.x = Math.cos(xafanitapu) * 0o1/0o10;
     } else if ( kaca.name === "kafu" && kozunuKsoko !== undefined ) {
-      kaca.rotation.x = Math.sin(stih2Vem2 * 0o2 + paga.xafanitapu) * 0o1/0o10;
+      kaca.rotation.x = Math.sin(stih2Vem2 * 0o74/0o100 + paga.xafanitapu) * 0o1/0o10;
       kaca.rotation.z = kozunuKsoko
-        + Math.sin(stih2Vem2 * 0o3/0o2 + paga.xafanitapu + 0o6/0o10) * 0o1/0o20;
+        + Math.sin(stih2Vem2 * 0o55/0o100 + paga.xafanitapu + 0o6/0o10) * 0o1/0o20;
     }
   }
 }

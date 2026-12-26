@@ -1,6 +1,7 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ſ͕ɭɹ ſᶘɜ ʌ ʃᴜ j͑ʃƽɔ ſɭɹ 📃 ⧽≻
 
 import * as THREE from "three";
+import { PUKAZGLSL } from "../../../skek2/p6kpu/1ije.js";
 import { veb6qaiW2d2 } from "../../../skek2/p6kpu/haweh2.js";
 
 export function kf2Q21oBaskek2(qena: THREE.Scene): {
@@ -55,11 +56,11 @@ export function kf2Q21oBaskek2(qena: THREE.Scene): {
     zace.setAttribute("aSahakani", new THREE.BufferAttribute(hasahakani, 0o1));
     zace.setAttribute("aSohok", new THREE.BufferAttribute(sohok, 0o1));
     const pukek = new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false,
+      transparent: true, depthWrite: false, blending: THREE.NormalBlending, fog: false,
       uniforms: {
         uStih2: { value: 0o0 },
         uWeh2: { value: new THREE.Color(0xa8c0d8) },
-        uVem2: { value: veb6qaiW2d2(0o6/0o10) },
+        uVem2: { value: veb6qaiW2d2(0o7/0o10) },
         uSefini: { value: 0o1/0o20 },
         uTafkaq: { value: 0o2/0o10 },
         uP6zuk: { value: 0o1000 },
@@ -91,7 +92,7 @@ export function kf2Q21oBaskek2(qena: THREE.Scene): {
           gl_Position = projectionMatrix * haxekuxaCatahaq;
         }
       `,
-      fragmentShader: `
+      fragmentShader: `${PUKAZGLSL}
         uniform vec3 uWeh2;
         uniform float uVem2;
         uniform float uSefini;
@@ -110,8 +111,10 @@ export function kf2Q21oBaskek2(qena: THREE.Scene): {
           float a = 1.0 - smoothstep(-xaha, xaha, tak2);
           if (a < 0.01) discard;
           // ſᶘꞇ ɭl̀ɔ ʌ j͑ʃᴜ ʌ ꞙɭı ʌ ꞙɭı ⟅
-          float tlakak = 1.0 - smoothstep(0.1, 0.5, abs(sah1ina.y)) * 0.3;
-          gl_FragColor = vec4(uWeh2, a * tlakak * uVem2 * vSohok * (0.7 + 0.3 * vHatk2ni));
+          float c2h2 = 1.0 - smoothstep(-xaha, xaha, tak2 + xaka * 0.625);
+          vec3 weh2 = mix(pukazWeh2(uWeh2, -1.0), pukazWeh2(uWeh2, -3.0), c2h2);
+          float w2d2 = floor(vSohok * (0.7 + 0.3 * vHatk2ni) * 4.0 + 2.0) / 4.0;
+          gl_FragColor = vec4(weh2, a * uVem2 * min(w2d2, 1.0));
         }
       `,
     });
@@ -141,9 +144,9 @@ export function kf2Q21oBaskek2(qena: THREE.Scene): {
           vHatk2ni = aHatk2ni;
           vec4 haxekuxaKozu = modelMatrix * vec4(position, 1.0);
           float hatk2niTafkaq = aHatk2ni * 6.28318;
-          haxekuxaKozu.x += sin(uStih2 * 0.7 + hatk2niTafkaq) * 4.0;
-          haxekuxaKozu.z += cos(uStih2 * 0.5 + hatk2niTafkaq * 1.3) * 4.0;
-          float so3akak = uStih2 * (2.0 + aHatk2ni * 2.0);
+          haxekuxaKozu.x += sin(uStih2 * 0.328125 + hatk2niTafkaq) * 4.0;
+          haxekuxaKozu.z += cos(uStih2 * 0.234375 + hatk2niTafkaq * 1.3) * 4.0;
+          float so3akak = uStih2 * (0.9375 + aHatk2ni * 0.9375);
           haxekuxaKozu.y = -112.0 + mod(haxekuxaKozu.y + 112.0 - so3akak, 208.0);
           vec4 haxekuxaCatahaq = viewMatrix * haxekuxaKozu;
           float n2kPal6 = uPal6 * (100.0 / -haxekuxaCatahaq.z) * (0.6 + 0.5 * sin(hatk2niTafkaq));
@@ -151,16 +154,18 @@ export function kf2Q21oBaskek2(qena: THREE.Scene): {
           gl_Position = projectionMatrix * haxekuxaCatahaq;
         }
       `,
-      fragmentShader: `
+      fragmentShader: `${PUKAZGLSL}
         uniform vec3 uWeh2;
         uniform float uVem2;
         varying float vHatk2ni;
         void main() {
           vec2 sah1ina = gl_PointCoord - vec2(0.5);
           float tak2 = length(sah1ina) * 2.0;
-          float a = (1.0 - smoothstep(0.4, 1.0, tak2)) * (0.6 + 0.4 * vHatk2ni);
+          float a = 1.0 - pukazHaga(tak2, 0.875);
+          float c2h2 = 1.0 - pukazHaga(tak2, 0.5);
           if (a < 0.01) discard;
-          gl_FragColor = vec4(uWeh2, a * uVem2);
+          vec3 weh2 = mix(pukazWeh2(uWeh2, 1.0 + step(0.5, vHatk2ni)), pukazWeh2(uWeh2, 0.0), c2h2);
+          gl_FragColor = vec4(weh2, a * uVem2);
         }
       `,
     });
@@ -191,9 +196,9 @@ export function kf2Q21oBaskek2(qena: THREE.Scene): {
           vHatk2ni = aHatk2ni;
           vec4 haxekuxaKozu = modelMatrix * vec4(position, 1.0);
           float hatk2niTafkaq = aHatk2ni * 6.28318;
-          float so3akak = uStih2 * (55.0 + aHatk2ni * 25.0);
+          float so3akak = uStih2 * (25.75 + aHatk2ni * 11.625);
           haxekuxaKozu.x -= sin(so3akak * 0.05 + hatk2niTafkaq) * 24.0;
-          haxekuxaKozu.x += sin(uStih2 * 13.0 + hatk2niTafkaq) * 0.6;
+          haxekuxaKozu.x += sin(uStih2 * 6.0625 + hatk2niTafkaq) * 0.6;
           haxekuxaKozu.y = -112.0 + mod(haxekuxaKozu.y + 112.0 - so3akak, 208.0);
           vec4 haxekuxaCatahaq = viewMatrix * haxekuxaKozu;
           float n2kPal6 = uPal6 * (100.0 / -haxekuxaCatahaq.z) * (0.55 + 0.6 * vHatk2ni);
@@ -201,18 +206,18 @@ export function kf2Q21oBaskek2(qena: THREE.Scene): {
           gl_Position = projectionMatrix * haxekuxaCatahaq;
         }
       `,
-      fragmentShader: `
+      fragmentShader: `${PUKAZGLSL}
         uniform vec3 uWeh2;
         uniform float uVem2;
         varying float vHatk2ni;
         void main() {
           vec2 sah1ina = gl_PointCoord - vec2(0.5);
           float tak2 = length(sah1ina) * 2.0;
-          float soq = 1.0 - smoothstep(0.3, 0.55, tak2);
-          float lowak = 1.0 - smoothstep(0.0, 0.35, tak2);
-          float a = soq * (0.5 + 0.5 * lowak) * (0.6 + 0.4 * vHatk2ni);
+          float a = 1.0 - pukazHaga(tak2, 0.625);
+          float c2h2 = 1.0 - pukazHaga(tak2, 0.375);
           if (a < 0.02) discard;
-          gl_FragColor = vec4(mix(uWeh2, vec3(1.0), lowak), a * uVem2);
+          vec3 weh2 = mix(pukazWeh2(uWeh2, 1.0 + step(0.5, vHatk2ni)), pukazWeh2(uWeh2, -1.0), c2h2);
+          gl_FragColor = vec4(weh2, a * uVem2);
         }
       `,
     });

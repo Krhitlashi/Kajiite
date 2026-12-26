@@ -18,7 +18,7 @@ class Ceh2Kunteksto {
   createPattern() { return null; }
   measureText( t ) { return { width: String(t).length * 7 }; }
   setTransform() {} resetTransform() {} save() {} restore() {} translate() {} rotate() {} scale() {}
-  beginPath() {} closePath() {} moveTo() {} lineTo() {} arc() {} arcTo() {} rect() {} ellipse() {}
+  beginPath() {} closePath() {} moveTo() {} lineTo() {} arc() {} arcTo() {} rect() {} roundRect() {} ellipse() {}
   quadraticCurveTo() {} bezierCurveTo() {} fill() {} stroke() {} clip() {}
   fillRect() {} strokeRect() {} clearRect() {} fillText() {} strokeText() {}
   drawImage() {} setLineDash() {} getLineDash() { return []; }
@@ -27,7 +27,7 @@ class Ceh2Kunteksto {
 // ⟨ ſɭэ ֭ſɭэ ʌ ſɟᴜ ſȷᴜɔ˞ 📏 ⟩ ⟅ j͐ʃƽɜ ʌ j͑ʃͷ̗ᴜʞ ʌ Path2D ⟅ ſɟᴜᴜ̩ ɭʃɹ
 // ꞙɭɔ ʌ ſɟᴜ ſȷᴜɔ˞ ⟅ ſɭᴜ ſɭ,w j͐ʃᴜ ʌ j͑ʃᴜꞇ 📃 ⟩
 class Ceh2Path2D {
-  moveTo() {} lineTo() {} closePath() {} arc() {} arcTo() {} rect() {} ellipse() {}
+  moveTo() {} lineTo() {} closePath() {} arc() {} arcTo() {} rect() {} roundRect() {} ellipse() {}
   quadraticCurveTo() {} bezierCurveTo() {} translate() {} rotate() {} scale() {}
   addPath() {}
 }
@@ -77,11 +77,16 @@ stokejo.set("aranis-hanala", JSON.stringify([
 ]));
 stokejo.set("aranis-aktiva-mondo", "kajiite");
 
+const haS2k61o = new Map();
+
 const documento = {
   createElement( tag ) { const el = new Ceh2Elemento(); el.tagName = tag; return el; },
   createElementNS( ns, tag ) { return documento.createElement(tag); },
   createTextNode( t ) { return { textContent: t }; },
-  getElementById() { return null; },
+  getElementById( ksaka ) {
+    if ( !haS2k61o.has(ksaka) ) haS2k61o.set(ksaka, documento.createElement("div"));
+    return haS2k61o.get(ksaka);
+  },
   querySelector() { return null; },
   querySelectorAll() { return []; },
   addEventListener() {},

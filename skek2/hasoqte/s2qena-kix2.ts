@@ -27,7 +27,7 @@ export function kf2S2qenaKix2(): S2qenaKix2 {
   const s2qenaKix2 = vepaqS2qena(HASOQTE[0o0], "c2na1aq", 0o1);
   qena.add(s2qenaKix2.hate);
 
-  kataTahalaqaz(s2qenaKix2, 0o0, 0o0, 0o1/0o60, 0o0, 0o0, 0o0, 0o0);
+  kataTahalaqaz(s2qenaKix2, 0o0, 0o0, 0o27/0o1000, 0o0, 0o0, 0o0, 0o0);
   s2qenaKix2.hate.updateMatrixWorld(true);
   const h6kuni = new THREE.Box3().setFromObject(s2qenaKix2.hate);
   const sost2 = h6kuni.getCenter(new THREE.Vector3());
@@ -48,19 +48,19 @@ export function kf2S2qenaKix2(): S2qenaKix2 {
     s2qenaKix2.hate.rotation.x = 0o0;
     s2qenaKix2.hate.rotation.z = 0o0;
     if ( tahalaqazK2fe === 0o1 || tahalaqazK2fe === 0o2 ) {
-      tahalaqazK2ta += stih2H6tuni * ( tahalaqazK2fe === 0o1 ? 0o24/0o10 : 0o34/0o10 );
+      tahalaqazK2ta += stih2H6tuni * ( tahalaqazK2fe === 0o1 ? 0o113/0o100 : 0o15/0o10 );
       kataTahalaqaz(s2qenaKix2, tahalaqazK2ta, 0o1, stih2H6tuni,
         tahalaqazK2fe === 0o2 ? 0o1 : 0o0, 0o0, k2taKix2, 0o0);
     } else if ( tahalaqazK2fe === 0o3 ) {
-      tahalaqazK2ta += stih2H6tuni * 0o34/0o10;
+      tahalaqazK2ta += stih2H6tuni * 0o15/0o10;
       kataTahalaqaz(s2qenaKix2, tahalaqazK2ta, 0o1, stih2H6tuni, 0o0, 0o0, k2taKix2, 0o1);
       s2qenaKix2.hate.position.y += Math.max(0o0, Math.sin(tahalaqazK2ta)) * 0o3/0o10;
     } else if ( tahalaqazK2fe === 0o4 ) {
-      tahalaqazK2ta += stih2H6tuni * 0o24/0o10;
+      tahalaqazK2ta += stih2H6tuni * 0o113/0o100;
       kataTahalaqaz(s2qenaKix2, 0o0, 0o3/0o5, stih2H6tuni, 0o0, 0o1, k2taKix2, 0o0, 0o0);
       s2qenaKix2.hate.position.y += Math.sin(tahalaqazK2ta * 0o2) * 0o2/0o100;
     } else if ( tahalaqazK2fe === 0o5 ) {
-      tahalaqazK2ta += stih2H6tuni * 0o24/0o10;
+      tahalaqazK2ta += stih2H6tuni * 0o113/0o100;
       kataTahalaqaz(s2qenaKix2, 0o0, 0o1, stih2H6tuni, 0o0, 0o1, k2taKix2, 0o0, 0o1);
       s2qenaKix2.hate.position.y += Math.sin(tahalaqazK2ta) * 0o5/0o100;
     } else {
@@ -75,8 +75,8 @@ export function kf2S2qenaKix2(): S2qenaKix2 {
 
   function vetem2iTahalaqazCentro( k2fe: number ): void {
     const ciklo = k2fe === 0o2 || k2fe === 0o3
-      ? Math.PI * 0o2 / ( 0o34/0o10 )
-      : k2fe === 0o0 ? 0o2 : Math.PI * 0o2 / ( 0o24/0o10 );
+      ? Math.PI * 0o2 / ( 0o15/0o10 )
+      : k2fe === 0o0 ? 0o42/0o10 : Math.PI * 0o2 / ( 0o113/0o100 );
     const paso = 0o30;
     const pasoH6tuni = ciklo / paso;
     tahalaqazCentro.set(0o0, 0o0, 0o0);

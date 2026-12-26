@@ -1,4 +1,4 @@
-const HEKEBAR6Q = 9192631770 / 4294967296 / 1e3;
+const HEKEBAR6Q = .0021403263718821107;
 function tbo(bar6q) {
 	return bar6q * HEKEBAR6Q;
 }

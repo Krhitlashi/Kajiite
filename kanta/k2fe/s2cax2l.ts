@@ -32,6 +32,10 @@ export function tbo(bar6q: number): number {
   return bar6q * HEKEBAR6Q;
 }
 
+export function tboBar6q(he: number): number {
+  return he / HEKEBAR6Q;
+}
+
 export const KNAK2FECAJASAI = "ɔıɿцэꞟɩƨ";
 
 export function knak2fecajasai( k2fe: number, kuxa = 0o2 ): string {

@@ -1,0 +1,7 @@
+/* ≺⧼ j͑ʃп́ꞇ ſɭɔƴ 🎵 📃 ⧽≻ */
+
+html { overflow: hidden; }
+body.cepufal { overflow-x: auto; overflow-y: hidden; }
+body.cepufal > * { flex: none; }
+
+#sonCatsara > button { block-size: auto; min-block-size: 56px; }

@@ -2,6 +2,7 @@
 
 import * as THREE from "three";
 import { kf2GelesᶅijeCakamaha, kf2K2fcakukC2c2k } from "../p6kpu/1ije.js";
+import { tboBar6q } from "../../kanta/k2fe/s2cax2l.js";
 
 export const KIXSEFINI = 0o210;
 export const KIXL6DA = 0o300;
@@ -72,6 +73,6 @@ export function kf2KixKadro( qena: THREE.Scene, h6kuni: THREE.Box3,
   p2t6zo.getContext("2d")!.drawImage(k2fcakuk.domElement, 0o0, 0o0);
   k2fcakuk.renderLists.dispose();
   if ( kixQun2Tif !== null ) clearTimeout(kixQun2Tif);
-  kixQun2Tif = setTimeout(qun2KixK2fcakuk, 0o2000);
+  kixQun2Tif = setTimeout(qun2KixK2fcakuk, tboBar6q(0o43/0o20));
   return p2t6zo;
 }

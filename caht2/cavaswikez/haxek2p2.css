@@ -21,7 +21,7 @@ body > thala.n2tase[hidden] { display: none; }
 
 #taboIlaro {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-self: stretch;
   inline-size: auto;
   min-block-size: 0;
@@ -42,7 +42,7 @@ body > thala.n2tase[hidden] { display: none; }
 }
 #historioIlaro > button { white-space: nowrap; }
 #taboIlaro > button {
-  flex: 1 1 0;
+  flex: 1 0 auto;
   min-inline-size: 0;
   white-space: nowrap;
 }

@@ -34,7 +34,7 @@ import type { Kanuanto } from "./s2kaj2.js";
 import { veb6qaiSef4Qena } from "../../skek2/p6kpu/haweh2.js";
 import { catsaraSwikezRaqa } from "../../skek2/bole/swikez/cagaqi.js";
 import { tikHakaxte } from "../mut6q-havop2/3ohk2ni52sai.js";
-import { tbo } from "../k2fe/s2cax2l.js";
+import { HEKE, tbo } from "../k2fe/s2cax2l.js";
 import { kf2Catu5ek3oheni } from "../tahaq/3ohk2ni52sai.js";
 import { SAPSE1IKUFU, L2HASAPSE1I, P6ZUKPUF2 } from "../tahaq/scena/cak2p2.js";
 
@@ -237,9 +237,9 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
   let swikezTif = 0o0;
   function k2fCafas(): void {
     castih2Kanta.update();
-    const deltaTifQoxa = castih2Kanta.getDelta();
-    const deltaTif = Math.min(deltaTifQoxa, 0o3/0o100);
-    const stih2 = castih2Kanta.getElapsed();
+    const deltaTifQoxa = castih2Kanta.getDelta() * HEKE;
+    const deltaTif = Math.min(deltaTifQoxa, 0o63/0o1000);
+    const stih2 = castih2Kanta.getElapsed() * HEKE;
     kev2fe?.saxe(stih2);
 
     const p2t6zoP6zuk = Math.min(cak2p2P6zuk, p6zukPlosteq) * _3oheni.p6zukani * ( kev2fe?.p6zukani() ?? 0o1 );
@@ -268,7 +268,7 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
     internanto.tona(deltaTif, stih2);
     kanuanto.tona(deltaTif, stih2);
 
-    if ( stih2 - swikezTif > 0o1/0o2 ) {
+    if ( stih2 - swikezTif > 0o104/0o100 ) {
       swikezTif = stih2;
       catsaraSwikezRaqa(tsekeKaxte(masax2z.raqa.x, masax2z.raqa.z));
     }
@@ -323,7 +323,7 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
       caxlefkakai.tahalaqaz(deltaTif, stih2);
     }
 
-    masax2z.kameraH6kuni += ( masax2z.celH6kuni - masax2z.kameraH6kuni ) * Math.min(0o1, deltaTif * 0o10);
+    masax2z.kameraH6kuni += ( masax2z.celH6kuni - masax2z.kameraH6kuni ) * Math.min(0o1, deltaTif * 0o36/0o10);
     if ( masax2z.celH6kuni < 0o1/0o20 ) masax2z.kameraH6kuni = 0o0;
     const vidasHat6keq = masax2z.kameraH6kuni > 0o1/0o20 && ( masax2z.supknu === "kata" || masax2z.supknu === "c2h2" );
     s2qena.hate.visible = vidasHat6keq;
@@ -353,7 +353,7 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
 
     if ( k2fcakuk.shadowMap.enabled ) {
       const vaxafa = masax2z.seheni > 0o1/0o100;
-      const hunanuQapahak = vaxafa ? ( deltaTif > 0o1/0o40 ? 0o10 : 0o4 ) : 0o40;
+      const hunanuQapahak = vaxafa ? ( deltaTif > 0o42/0o1000 ? 0o10 : 0o4 ) : 0o40;
       hunanuN2k = ( hunanuN2k + 0o1 ) % hunanuQapahak;
       if ( hunanuN2k === 0o0 ) {
         const hunanuVaxafa = tlak2Hunanu(hakaxteSefini, hakaxteL6da);
@@ -384,7 +384,7 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
         catahaq.getWorldDirection(kameraC2w2q);
         kameraC2w2q.y = 0o0; kameraC2w2q.normalize();
         const hakamaKanta = HAKAMAKANTA.crossVectors(kameraC2w2q, HAKAMAKOZU).normalize();
-        const seheni = 0o40 * deltaTif;
+        const seheni = 0o17 * deltaTif;
         const tahalaqazKanta = HAKAMATAHALAQAZ.set(0o0, 0o0, 0o0)
           .addScaledVector(hakamaKanta, tahalaqazSefini * seheni)
           .addScaledVector(kameraC2w2q, -tahalaqazL6da * seheni);

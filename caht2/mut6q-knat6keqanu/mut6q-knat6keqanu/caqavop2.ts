@@ -13,7 +13,7 @@ import { catsaraKaxteCsaRa, catsaraSukf2qitanKaxteCsaRa, catsaraK6h6CsaRa, catsa
   tlak2K6h6HakamaCsaRa, kx2Hateru, hakaxte, hak6h6, haqakaj2, sukf2qitaKaxte } from "./haqox2n2k.js";
 import { tlak2N2k3D } from "./p6kpu.js";
 import { kfe } from "../../cas2tas/dom.js";
-import { knak2fecajasai, KNAK2FECAJASAI } from "../../../kanta/k2fe/s2cax2l.js";
+import { knak2fecajasai, KNAK2FECAJASAI, tboBar6q } from "../../../kanta/k2fe/s2cax2l.js";
 import type { Bal2Qoxa } from "../../../skek2/p6kpu/mapqoxa.js";
 import type { Bal2Vop2 } from "../../../kanta/mut6q-havop2/bal2-s2kanta.js";
 import type { LasTsiq } from "./1asa.js";
@@ -42,38 +42,39 @@ export function kalTok(Ca1araA: number, SkeK2B: number): number {
   while ( SkeK2B ) { const SkeK2R = Ca1araA % SkeK2B; Ca1araA = SkeK2B; SkeK2B = SkeK2R; }
   return Ca1araA || 0o1;
 }
+export function kf2K2fe(skek2: number): string {
+  const K2feNi = Math.round(skek2 * 0o100);
+  if ( K2feNi === 0o0 ) return "0o0";
+  const h6kuni = Math.abs(K2feNi);
+  return ( K2feNi < 0o0 ? "-" : "" ) + "0o"
+    + ( h6kuni % 0o100 === 0o0 ? ( h6kuni / 0o100 ).toString(0o10) : h6kuni.toString(0o10) + "/0o100");
+}
 export function C2qSkeK2(skek2: number): string | null {
   if ( !Number.isFinite(skek2) ) return null;
   const SkeK2R = skek2 / Math.PI;
-  if ( Math.abs(SkeK2R) < 0o10 ** -0o12 ) return "0";
   for ( let SkeK2D = 0o1; SkeK2D <= 0o20; SkeK2D++ ) {
     const C2kLigo = Math.round(SkeK2R * SkeK2D);
-    if ( Math.abs(SkeK2R - C2kLigo / SkeK2D) < 0o10 ** -0o11 ) {
-      if ( C2kLigo === 0o0 ) return "0";
-      const SkeK2G = kalTok(C2kLigo, SkeK2D);
-      const kk = C2kLigo / SkeK2G, dd = SkeK2D / SkeK2G;
+    if ( C2kLigo === 0o0 ) continue;
+    const SkeK2G = kalTok(C2kLigo, SkeK2D);
+    const kk = C2kLigo / SkeK2G, dd = SkeK2D / SkeK2G;
+    if ( kk * Math.PI / dd === skek2 ) {
       const kaatse = kk < 0o0 ? "-" : "";
       const abso = Math.abs(kk);
       if ( dd === 0o1 ) {
-        return abso === 0o1 ? kaatse + "Math.PI" : kaatse + abso + " * Math.PI";
+        return abso === 0o1 ? kaatse + "Math.PI" : kaatse + "0o" + abso.toString(0o10) + " * Math.PI";
       }
-      return abso === 0o1 ? kaatse + "Math.PI / " + dd : kaatse + abso + " * Math.PI / " + dd;
+      return kaatse + ( abso === 0o1 ? "" : "0o" + abso.toString(0o10) + " * " ) + "Math.PI / 0o" + dd.toString(0o10);
     }
   }
   return null;
 }
 export function knak2feVem2(skek2: number): string {
   if ( !Number.isFinite(skek2) ) return "null";
-  if ( skek2 === 0o0 ) return "0";
+  if ( skek2 === 0o0 ) return "0o0";
   const SkeK2P = C2qSkeK2(skek2);
   if ( SkeK2P !== null ) return SkeK2P;
-  if ( Number.isInteger(skek2) && Math.abs(skek2) <= 0o7777777777 ) {
-    return knak2fecajasai(skek2, 0o0);
-  }
   const n64 = skek2 * 0o100;
-  if ( Number.isInteger(n64) && Math.abs(n64) <= 0o7777777777 ) {
-    return ( n64 < 0o0 ? "-" : "" ) + "ꞙɭ" + Math.abs(n64).toString(0o10).replace( /[0-7]/g, KsoC => KNAK2FECAJASAI[ Number( KsoC ) ] ) + "/ꞙɭıɔɔ";
-  }
+  if ( Number.isInteger(n64) && Math.abs(n64) <= 0o777777777777 ) return kf2K2fe(skek2);
   return String(skek2);
 }
 
@@ -331,16 +332,12 @@ export function kf2Hacaqavop(s2kanta: string = bal2Vop2.s2kanta): Record<string,
     ...p6kpuKom,
     "",
     "// ≺⧼ ſɭɹ ſןᴜ ʌ j͑ʃ'ɔ ſ̀ȷᴜȝ 📃 ⧽≻ ʌ ſɭᴜ ſןᴜ ʌ ſɭɜ ʌ ſᶘꞇȝ ʌ",
-    "export const K6h6Sak = " + K2fe(TozuP2t6) + ";",
-    "export const SKULPTAPASO = K6h6Sak;",
-    "export const K6h6 = " + K2fe(KubK2) + ";",
-    "export const SKULPTA = K6h6;",
-    "export const K6h6SoSt2 = [ " + K2fe(N2kX0) + ", " + K2fe(N2kZ0) + " ];",
-    "export const SKULPTAORIGINO = K6h6SoSt2;",
-    "export const K6h6Aktiva = " + ( kxe ? "true" : "false" ) + ";",
-    "export const SKULPTAAKTIVA = K6h6Aktiva;",
-    "export const K6h6DeltaCsaRa = " + JSON.stringify(delta64) + ";",
-    "export const SKULPTADELTAJ = K6h6DeltaCsaRa;",
+    "export const SKULPTAPASO = " + kf2K2fe(TozuP2t6) + ";",
+    "export const SKULPTA = " + kf2K2fe(KubK2) + ";",
+    "export const SKULPTAORIGINO = [ " + kf2K2fe(N2kX0) + ", " + kf2K2fe(N2kZ0) + " ];",
+    "export const SKULPTAAKTIVA = " + ( kxe ? "true" : "false" ) + ";",
+    "export const SKULPTADELTAJ = " + JSON.stringify(delta64) + ";",
+    "",
   ].join("\n");
   const tsasaS2bana = [
     "// ≺⧼ ſᶘᴜ j͑ʃᴜ 📃 ⧽≻",
@@ -349,10 +346,9 @@ export function kf2Hacaqavop(s2kanta: string = bal2Vop2.s2kanta): Record<string,
     "// ≺⧼ ſᶘᴜ j͑ʃᴜ ɭʃᴜ 📃 ⧽≻ ʌ ſᶘꞇȝ ʌ",
     "// ( ſᶘᴜ j͑ʃᴜ ʌ ſᶘᴜ j͑ʃᴜ ʌ",
     "// ſᶘꞇȝ ʌ kanta/nala/1asa-vek2fe.ts ) ⟅",
-    "export const SaNivelK6h6 = " + K2fe(tsasaVem2Vem2) + ";",
-    "export const SKULPTAAKVANIVELO = SaNivelK6h6;",
-    "export const SaMaskK6h6 = " + JSON.stringify(masko64) + ";",
-    "export const SKULPTAAKVAMASKO = SaMaskK6h6;",
+    "export const SKULPTAAKVANIVELO = " + kf2K2fe(tsasaVem2Vem2) + ";",
+    "export const SKULPTAAKVAMASKO = " + JSON.stringify(masko64) + ";",
+    "",
   ].join("\n");
   const tsiqS2bana = [
     "// ≺⧼ ſᶘꞇȝ 🌊 ⧽≻",
@@ -362,8 +358,8 @@ export function kf2Hacaqavop(s2kanta: string = bal2Vop2.s2kanta): Record<string,
     "// ſᶘꞇȝ ſɭɹ ſȷɔ ɭl̀ᴜ j͑ʃᴜ ( kanta/nala/1asa-vek2fe.ts ) ʌ",
     "// ſᶘᴜ j͑ʃᴜ ʌ j͑ʃɹ ı],w ɽ͑ʃ'w ⟅ ſᶘꞇȝ ɭʃᴜ - x, z ( }ʃᴜ j͐ʃᴜ",
     "// ) ʌ j͐ʃᴜɔ˞ ( j͐ʃᴜɔ˞ ſɭᴜ = ſɭэ j͑ʃꞇ ſɭɜ ſɟᴜ ) ⟅",
-    "export const SaTsiqK6h6 = " + kf2Vem2(hatsiq) + ";",
-    "export const SKULPTAHAXAIQ = SaTsiqK6h6;",
+    "export const SKULPTAHAXAIQ = " + kf2Vem2(hatsiq) + ";",
+    "",
   ].join("\n");
   const bs2QaVoP2 = [
     "// ≺⧼ ʃɔ˞ɹ 📃 ⧽≻",
@@ -371,16 +367,16 @@ export function kf2Hacaqavop(s2kanta: string = bal2Vop2.s2kanta): Record<string,
     "",
     "// ≺⧼ ſɭɜ ſɭ,w j͑ʃƨɹ 📃 ⧽≻ ( 0 = ſɭᴜ ſןᴜ ɭʃᴜ ʌ 1 = ſɭƨw ֭ſɭᴜ ʌ 2 = j͐ʃɜ ɭʃᴜ ʌ 3 = ſ͕ɭw }ʃɹ ʌ",
     "// 4 = ı],ᴜ ſ̀ȷɔ ʌ ſᶘᴜ j͑ʃᴜ ʌ 5 = ſɭᴜ ſןɹ ɭʃɜ ) ⟅",
-    "export const K6h6BiomoCsaRa = " + JSON.stringify(bs264) + ";",
-    "export const SKULPTABIOMOJ = K6h6BiomoCsaRa;",
+    "export const SKULPTABIOMOJ = " + JSON.stringify(bs264) + ";",
+    "",
   ].join("\n");
   const pagaQaVoP2 = [
     "// ≺⧼ ſןᴜ ſ͔ɭᴜ 📃 ⧽≻",
     ...p6kpuKom,
     "",
     "// ≺⧼ ſɭɜ ſɭ,w ſןᴜ ſ͔ɭᴜ 📃 ⧽≻ ( 1 = ſןᴜ ſ͔ɭᴜ ʌ ſᶘᴜ j͑ʃᴜ ʌ 2 = ſᶘɹ ſɭᴜ ʌ 4 = NPC ) ⟅",
-    "export const K6h6BestoCsaRa = " + JSON.stringify(paga64) + ";",
-    "export const SKULPTABESTOJ = K6h6BestoCsaRa;",
+    "export const SKULPTABESTOJ = " + JSON.stringify(paga64) + ";",
+    "",
   ].join("\n");
   const ca1araS2bana = [
     "// ≺⧼ j͑ʃƽɔ ſɭɹ ı],ɔ ŋᷠᴜ j͑ʃᴜꞇ 📃 ⧽≻",
@@ -392,8 +388,8 @@ export function kf2Hacaqavop(s2kanta: string = bal2Vop2.s2kanta): Record<string,
     "// | tlexlefp2sai | t6keq | xabe | akvapaga | temek | npco | qaman2 | kawuk2",
     "// | kap2 | geqqa | kasafeo | ka5asexaz | hxeuxfo | hxeuxfoPa12 | kekufxeso | s2kaj2 | spacosxipo ) ,",
     "// ſɭɜ ʌ j͑ʃɹ j͑ʃᴜ ʃɜ ʌ ſןᴜ ſ͔ɭᴜ ʌ ſɭᴜ ſɭˬꞇƽ ʌ ſɭᴜ ſןɹ ʌ ſᶘꞇȝ ʌ",
-    "export const K6h6Ca1araCsaRa = " + kf2Vem2(ca1ara) + ";",
-    "export const SKULPTAOBJEKTOJ = K6h6Ca1araCsaRa;",
+    "export const SKULPTAOBJEKTOJ = " + kf2Vem2(ca1ara) + ";",
+    "",
   ].join("\n");
   const kaxteS2bana = [
     "// ≺⧼ ſɭᴜ ı],ƨɔ 📃 ⧽≻",
@@ -404,8 +400,8 @@ export function kf2Hacaqavop(s2kanta: string = bal2Vop2.s2kanta): Record<string,
     "// ſɭɹ ſȷɔ ) ʌ hahufwuk2 ( ſɭᴜ ʌ ) ʌ hateru ( ſןᴜ ɭʃᴜ ʌ ſɭɹ ſןᴜ",
     "// ʌ \"c,r\" ʌ \"c,r,SUB\" → ſɭᴜ ) ʌ tlunakHak6liq",
     "// ( x, z, hunaq, rot, c2w2q, kuk, c2k ) ⟅",
-    "export const K6h6Kaxte = " + kf2Vem2(hakaxte) + ";",
-    "export const SKULPTAHAKAXTE = K6h6Kaxte;",
+    "export const SKULPTAHAKAXTE = " + kf2Vem2(hakaxte) + ";",
+    "",
   ].join("\n");
   const k6h6S2bana = [
     "// ≺⧼ ſɭэ ֭ſɭэ 📃 ⧽≻",
@@ -413,10 +409,9 @@ export function kf2Hacaqavop(s2kanta: string = bal2Vop2.s2kanta): Record<string,
     "// ſɭэ ֭ſɭэ ʌ }ʃᴜ j͐ʃᴜ ( ſɭᴜ ʌ ſɭэ ֭ſɭэ ) ʌ",
     "// j͑ʃɔ ſȷꞇ }ʃꞇ ʌ ſ͕ɭᴜ ſɭᴜ ɭl̀ɹ ʌ ſɭɹ ſȷɔ ʌ",
     "// ſɭэ ֭ſɭэ ʌ ſɭᴜ ſןᴜ ʌ ⟅",
-    "export const K6h6K6h6S2Kant = " + kf2Vem2(hak6h6) + ";",
-    "export const SKULPTAHAKAS2KANTA = K6h6K6h6S2Kant;",
-    "export const K6h6Qakaj2 = " + kf2Vem2(haqakaj2) + ";",
-    "export const SKULPTAHAQAKAJ2 = K6h6Qakaj2;",
+    "export const SKULPTAHAKAS2KANTA = " + kf2Vem2(hak6h6) + ";",
+    "export const SKULPTAHAQAKAJ2 = " + kf2Vem2(haqakaj2) + ";",
+    "",
   ].join("\n");
 
   const Bal2VoP2 = bal2Havalaqaz.find(K2feM => K2feM.s2kanta === bal2Vop2.s2kanta);
@@ -442,8 +437,9 @@ export function kf2Hacaqavop(s2kanta: string = bal2Vop2.s2kanta): Record<string,
     "export const Habal2: Bal2Vop2[] = [",
     ...bal2Havalaqaz.map(K2feM => "  { s2kanta: " + JSON.stringify(K2feM.s2kanta) + ", ksaka: " + JSON.stringify(K2feM.ksaka)
       + ", kxe: " + ( K2feM.kxe ? "true" : "false" ) + ", qoxa: " + JSON.stringify(K2feM.qoxa)
-      + ", pal6: " + K2fe(K2feM.pal6) + " },"),
+      + ", pal6: " + kf2K2fe(K2feM.pal6) + " },"),
     "];",
+    "",
   ].join("\n");
   const kxeS2kanta = ( bal2Havalaqaz.find(K2feM => K2feM.kxe) ?? bal2Havalaqaz[0o0] ).s2kanta;
   const kxeS2bana = [
@@ -452,10 +448,11 @@ export function kf2Hacaqavop(s2kanta: string = bal2Vop2.s2kanta): Record<string,
     "",
     "// ≺⧼ ʃᴜ j͐ʃɹ ʌ j͑ʃw ſןͷ̗ɔͷ̗ ꞁȷ̀ᴜꞇ 📃 ⧽≻ ʌ ʃᴜ j͐ʃɹ ʌ",
     "// }ʃᴜ j͐ʃᴜ ɭʃɜ ⟅ ʃᴜ j͐ʃɹ ɭʃᴜ ( bal2.ts ) ʌ ſɟᴜ ʌ",
-    "// ſɟᴜ ʌ ꞙɭ" + K2FEKSAKACAQAVOP2.length.toString(0o10) + " ʌ ſɭᴜ ı],ƨɔ ɭʃɜ ʌ",
+    "// ſɟᴜ ʌ " + knak2fecajasai(K2FEKSAKACAQAVOP2.length, 0o0) + " ʌ ſɭᴜ ı],ƨɔ ɭʃɜ ʌ",
     "// ( kozu.ts, kaxte.ts, ... ) ʌ ſɭᴜ ſןᴜ ʌ j͑ʃ'ɔ ſ̀ȷᴜȝ",
     "// ɭʃɜ ʌ ʃᴜ j͐ʃɹ ʌ j͑ʃw ſןͷ̗ɔͷ̗ ꞁȷ̀ᴜꞇ ⟅",
     ...K2FEKSAKACAQAVOP2.map(SkeK2D => "export * from \"./" + kxeS2kanta + "/" + SkeK2D + ".js\";"),
+    "",
   ].join("\n");
   return {
     [qaVoP2KubaElBal2 + "qox2n2k.ts"]: qox2n2kS2bana,
@@ -471,63 +468,55 @@ export function kf2Hacaqavop(s2kanta: string = bal2Vop2.s2kanta): Record<string,
   };
 }
 export function b6tem2VoP2nKfeBal2(hacaqavop2: Record<string, string>): boolean {
-  const bok = ( ksaka: string ): string | null => {
-    const cakukkaj2sai = "export const " + ksaka + " = ";
-    for ( const KsoT of Object.values(hacaqavop2) ) {
-      const BaHaSkeK2 = KsoT.indexOf(cakukkaj2sai);
-      if ( BaHaSkeK2 < 0o0 ) continue;
-      const resto = KsoT.slice(BaHaSkeK2 + cakukkaj2sai.length);
-      const CalE = resto.indexOf(";");
-      if ( CalE < 0o0 ) continue;
-      return resto.slice(0o0, CalE).trim();
+  let hasukf2qani = 0o0;
+  const bok = ( ...haksaka: string[] ): string | null => {
+    for ( const ksaka of haksaka ) {
+      const cakukkaj2sai = new RegExp("export const " + ksaka + "(?:: [^=]+)? = ([\\s\\S]*?);[ \\t]*(?:\\r?\\n|$)");
+      for ( const KsoT of Object.values(hacaqavop2) ) {
+        const kef = cakukkaj2sai.exec(KsoT);
+        if ( !kef ) continue;
+        hasukf2qani++;
+        return kef[0o1].trim();
+      }
     }
     return null;
   };
-  const K2feK2fe0o = ( KuMuS2k61o: string | null ): number | null => {
+  const parzVoP2 = ( KuMuS2k61o: string | null ): any => {
     if ( KuMuS2k61o === null ) return null;
-    const NeK2fe = KuMuS2k61o.startsWith("-");
-    const Kso = NeK2fe ? KuMuS2k61o.slice(0o1) : KuMuS2k61o;
-    const KsoCsaRa = Kso.split("/");
-    const K2feAno = parseInt(KsoCsaRa[0o0].replace(/^0o/, ""), 0o10);
-    const K2feTozu = KsoCsaRa.length > 0o1 ? parseInt(KsoCsaRa[0o1].replace(/^0o/, ""), 0o10) : 0o1;
-    const skek2 = K2feAno / K2feTozu;
-    return NeK2fe ? -skek2 : skek2;
+    try { return parzVem2(KuMuS2k61o); } catch { return undefined; }
   };
-  if ( K2feK2fe0o(bok("K6h6Sak")) !== TozuP2t6 || K2feK2fe0o(bok("K6h6")) !== KubK2 ) return false;
-  const tsiq = bok("K6h6SoSt2");
-  if ( tsiq ) {
-    const KsoCsaRa = tsiq.replace(/[\[\]]/g, "").split(",");
-    if ( KsoCsaRa.length !== 0o2
-      || K2feK2fe0o(KsoCsaRa[0o0].trim())!== N2kX0
-      || K2feK2fe0o(KsoCsaRa[0o1].trim())!== N2kZ0 ) return false;
-  }
-  const vem22 = K2feK2fe0o(bok("SaNivelK6h6"));
+  const Paso = parzVoP2(bok("K6h6Sak", "SKULPTAPASO"));
+  const Pal6 = parzVoP2(bok("K6h6", "SKULPTA"));
+  const tsiq = parzVoP2(bok("K6h6SoSt2", "SKULPTAORIGINO"));
+  if ( Paso !== null && Paso !== TozuP2t6 || Pal6 !== null && Pal6 !== KubK2 ) return false;
+  if ( tsiq !== null && ( !Array.isArray(tsiq) || tsiq[0o0] !== N2kX0 || tsiq[0o1] !== N2kZ0 ) ) return false;
+  const vem22 = parzVoP2(bok("SaNivelK6h6", "SKULPTAAKVANIVELO"));
   const neKaL2Kuba = ( KuMuS2k61o: string | null ): string | null => ( KuMuS2k61o === null ? null : KuMuS2k61o.replace(/^"|"$/g, "") );
-  const DeltaKso = neKaL2Kuba(bok("K6h6DeltaCsaRa"));
+  const DeltaKso = neKaL2Kuba(bok("K6h6DeltaCsaRa", "SKULPTADELTAJ"));
   if ( DeltaKso !== null ) {
     hal6da.fill(0o0);
     const SkeK2D = kf2Int16(DeltaKso);
     if ( SkeK2D ) for ( let BaHaSkeK2 = 0o0; BaHaSkeK2 < hal6da.length && BaHaSkeK2 < SkeK2D.length; BaHaSkeK2++ ) hal6da[BaHaSkeK2] = SkeK2D[BaHaSkeK2] / 0o20;
   }
-  const MaskKso = neKaL2Kuba(bok("SaMaskK6h6"));
+  const MaskKso = neKaL2Kuba(bok("SaMaskK6h6", "SKULPTAAKVAMASKO"));
   if ( MaskKso !== null ) {
     k6liqani.fill(0o0);
     const K2feM = kf2K6liq(MaskKso, KubK2 * KubK2);
     if ( K2feM ) k6liqani.set(K2feM);
   }
-  const Bs2Kso = neKaL2Kuba(bok("K6h6BiomoCsaRa"));
+  const Bs2Kso = neKaL2Kuba(bok("K6h6BiomoCsaRa", "SKULPTABIOMOJ"));
   if ( Bs2Kso !== null ) {
     habs2.fill(0o0);
     const SkeK2B = kf2Bit3(Bs2Kso, KubK2 * KubK2);
     if ( SkeK2B ) habs2.set(SkeK2B);
   }
-  const PagaKso = neKaL2Kuba(bok("K6h6BestoCsaRa"));
+  const PagaKso = neKaL2Kuba(bok("K6h6BestoCsaRa", "SKULPTABESTOJ"));
   if ( PagaKso !== null ) {
     hapaga.fill(0o0);
     const be = kf2Bit3(PagaKso, KubK2 * KubK2);
     if ( be ) hapaga.set(be);
   }
-  const SaTsiqKso = bok("SaTsiqK6h6");
+  const SaTsiqKso = bok("SaTsiqK6h6", "SKULPTAHAXAIQ");
   if ( SaTsiqKso !== null ) {
     try {
       const ParzCsaRa = parzVem2(SaTsiqKso);
@@ -541,16 +530,17 @@ export function b6tem2VoP2nKfeBal2(hacaqavop2: Record<string, string>): boolean 
     catsaraTsiqSakataCsaRa(-0o1);
     tlak2SaVoP2Kekai();
   }
-  const csaRa = bok("K6h6Ca1araCsaRa");
+  const csaRa = bok("K6h6Ca1araCsaRa", "SKULPTAOBJEKTOJ");
   if ( csaRa !== null ) {
     try { kf2Ca1araCsaRa(parzVem2(csaRa) ?? []); } catch { }
     catsaraSukf2qitanCa1araCsaRa(-0o1);
     tlak2Ca1araCatsara();
     vepaqTom6Ca1ara();
   }
-  const kas2kanta = bok("K6h6K6h6S2Kant");
-  const dok = bok("K6h6Qakaj2");
-  const uCsaRa = bok("K6h6Kaxte");
+  const kas2kanta = bok("K6h6K6h6S2Kant", "SKULPTAHAKAS2KANTA");
+  const dok = bok("K6h6Qakaj2", "SKULPTAHAQAKAJ2");
+  const uCsaRa = bok("K6h6Kaxte", "SKULPTAHAKAXTE");
+  if ( !hasukf2qani ) return false;
   try {
     const ParzCsaRa = uCsaRa !== null ? parzVem2(uCsaRa) : null;
     if ( ParzCsaRa && Array.isArray(ParzCsaRa) && ParzCsaRa.length ) catsaraKaxteCsaRa(ParzCsaRa.map(Ca1ara => ( {
@@ -585,7 +575,7 @@ export function b6tem2VoP2nKfeBal2(hacaqavop2: Record<string, string>): boolean 
     if ( parz && Array.isArray(parz) ) catsaraQakaj2CsaRa(parz.map(SkeK2D => ( { ...SkeK2D } )));
   } catch { }
   tlak2K6h6HakamaCsaRa();
-  if ( vem22 !== null ) {
+  if ( typeof vem22 === "number" && Number.isFinite(vem22) ) {
     catsaraAkvanVem2CsaRa(vem22);
     vem2Kama.value = String(tsasaVem2Vem2);
   }
@@ -688,18 +678,18 @@ export function vefal(s2banani: string, ksaka: string): void {
   Ca1araA.href = url;
   Ca1araA.download = ksaka;
   Ca1araA.click();
-  setTimeout(() => URL.revokeObjectURL(url), 0o4000);
+  setTimeout(() => URL.revokeObjectURL(url), tboBar6q(0o43/0o10));
 }
 export async function kf2PerKfe(cakuk: FileSystemFileHandle, s2banani: string): Promise<boolean> {
   try {
     const skribilo = await cakuk.createWritable();
     await skribilo.write(s2banani);
     await skribilo.close();
-    s2tasSavitaCsaRa();
     Luj2("j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ }ʃᴜ j͐ʃᴜ " + cakuk.name + " ✔️");
     return true;
   } catch { return false; }
 }
+function kefKsaka(ksaka: string): string { return ksaka.split("/").pop() ?? ksaka; }
 export async function ve3aqQaVoP2(): Promise<void> {
   const hacaqavop2 = kf2Hacaqavop();
   if ( !c2qB6teq() || !c2qDeVoP2B6teq() ){
@@ -708,7 +698,7 @@ export async function ve3aqQaVoP2(): Promise<void> {
   }
   const masukf2q = window.showSaveFilePicker;
   if ( !masukf2q ) {
-    for ( const [ ksaka, s2banani ] of Object.entries(hacaqavop2) ) vefal(s2banani, ksaka);
+    for ( const [ ksaka, s2banani ] of Object.entries(hacaqavop2) ) vefal(s2banani, kefKsaka(ksaka));
     s2tasSavitaCsaRa();
     Luj2("ɭʃɜ ʌ ſɭᴜ ſ͕ɭᴜ ｡ kanta/ ｡ j͑ʃɹ ɭʃɜ j͑ʃᴜᶗ‹");
     return;
@@ -723,7 +713,7 @@ export async function ve3aqQaVoP2(): Promise<void> {
     if ( !cakuk ) {
       try {
         cakuk = await masukf2q({
-          suggestedName: ksaka,
+          suggestedName: kefKsaka(ksaka),
           types: [ { description: "ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ TypeScript", accept: { "text/plain": [ ".ts" ] } } ],
         });
       } catch {
@@ -731,13 +721,14 @@ export async function ve3aqQaVoP2(): Promise<void> {
         return;
       }
       if ( !await kf2PerKfe(cakuk, s2banani) ) {
-        vefal(s2banani, ksaka);
+        vefal(s2banani, kefKsaka(ksaka));
         continue;
       }
       QaVoP2KfeS2kanta[ksaka] = cakuk;
       await FetchQaVoP2Kfe(cakuk, ksaka);
     }
   }
+  s2tasSavitaCsaRa();
 }
 export async function xeMaQaVoP2(): Promise<void> {
   const masukf2q = window.showOpenFilePicker;
@@ -746,17 +737,20 @@ export async function xeMaQaVoP2(): Promise<void> {
     return;
   }
   try {
-    const [ cakuk ] = await masukf2q({
-          types: [ { description: "ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ TypeScript", accept: { "text/plain": [ ".ts" ] } } ],
-      multiple: false,
+    const hacakuk = await masukf2q({
+      types: [ { description: "ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ TypeScript", accept: { "text/plain": [ ".ts" ] } } ],
+      multiple: true,
     });
-    const qaVoP2 = await cakuk.getFile();
-    const s2banani = await qaVoP2.text();
-    if ( b6tem2VoP2nKfeBal2({ [ cakuk.name ]: s2banani }) ) {
-      const ksaka = Object.keys(CAQAVOP2KSAKA).find(K2feNi => K2feNi.split("/").pop() === cakuk.name) ?? cakuk.name;
-      await FetchQaVoP2Kfe(cakuk, ksaka);
-      QaVoP2KfeS2kanta[ksaka] = cakuk;
-      Luj2("j͑ʃɹ ɭʃɜ j͑ʃᴜᶗ‹ " + cakuk.name + " 📂");
+    const hacaqavop2: Record<string, string> = {};
+    for ( const cakuk of hacakuk ) hacaqavop2[cakuk.name] = await ( await cakuk.getFile() ).text();
+    if ( b6tem2VoP2nKfeBal2(hacaqavop2) ) {
+      for ( const cakuk of hacakuk ) {
+        const ksaka = Object.keys(CAQAVOP2KSAKA).find(K2feNi => kefKsaka(K2feNi) === cakuk.name) ?? cakuk.name;
+        await FetchQaVoP2Kfe(cakuk, ksaka);
+        QaVoP2KfeS2kanta[ksaka] = cakuk;
+      }
+      s2tasVeq6k2itaCsaRa();
+      Luj2("j͑ʃɹ ɭʃɜ j͑ʃᴜᶗ‹ " + Object.keys(hacaqavop2).join(" ｡ ") + " 📂");
     } else {
       Luj2("ſɟᴜ ｡ ʌ j͑ʃ'ɔ ſ̀ȷᴜȝ ｡");
     }
@@ -834,6 +828,7 @@ export function tsiinanusabosaiBal2(s2kanta: string): void {
     tlak2Bal2Masukf2q();
     return;
   }
+  s2tasSavitaCsaRa();
   location.search = "?bal2=" + encodeURIComponent(s2kanta);
 }
 bal2Masukf2q.addEventListener("change", () => tsiinanusabosaiBal2(bal2Masukf2q.value));
@@ -855,11 +850,18 @@ export async function kf2PerVetlaqilo(hacaqavop2: Record<string, string>): Promi
   }
 }
 
+function sef4S2kanta(ksaka: string): string {
+  const s2kanta = s2kantaDeKsaka(ksaka);
+  if ( s2kanta.length > 0o2 ) return s2kanta;
+  let k2feBal2 = bal2Havalaqaz.length + 0o1;
+  while ( bal2Havalaqaz.some(K2feM => K2feM.s2kanta === "bal2-" + k2feBal2.toString(0o10)) ) k2feBal2++;
+  return "bal2-" + k2feBal2.toString(0o10);
+}
+
 export async function bal2Sef4(): Promise<void> {
   const ksaka = prompt("ſɭɔ˞ᴜ ſɭᴜ ʌ ʃᴜ j͐ʃɹ ʌ j͑ʃɔ ſȷэⅎ", "ſɭᴜ ı],ƨɔ ʌ j͑ʃɔ ſȷэⅎ");
   if ( !ksaka ) return;
-  const s2kanta = s2kantaDeKsaka(ksaka);
-  if ( !s2kanta ) { Luj2("ſɭɔ˞ᴜ ｡ ſɭɹ ſןᴜ ｡"); return; }
+  const s2kanta = sef4S2kanta(ksaka);
   if ( bal2Havalaqaz.some(K2feM => K2feM.s2kanta === s2kanta) ) { Luj2("ʃᴜ j͐ʃɹ ɭʃɜ ｡"); return; }
   bal2Havalaqaz.push({ s2kanta, ksaka, kxe: false, qoxa: bal2Qoxa, pal6: bal2Pal6 });
   Luj2("ɭʃɜ ʌ ʃᴜ j͐ʃɹ " + s2kanta + " …");
@@ -870,6 +872,7 @@ export async function bal2Sef4(): Promise<void> {
     return;
   }
   Luj2("ʃᴜ j͐ʃɹ " + ksaka + " ɭʃɜ ✔️ ｡ ɭʃɜ ʌ ｡");
+  s2tasSavitaCsaRa();
   location.search = "?bal2=" + encodeURIComponent(s2kanta);
 }
 
@@ -883,14 +886,25 @@ export function bal2KsakaCsaRa(): void {
   Luj2("ſɭɔ˞ᴜ ɭʃɜ ｡ j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ bal2.ts");
 }
 
-export function bal2NeKaL2(): void {
+export async function bal2NeKaL2(): Promise<void> {
   if ( bal2Havalaqaz.length <= 0o1 ) { Luj2("ʃᴜ j͐ʃɹ ｡ ſɭɜ ʃɔ ſɟᴜᴜ̩ ɭʃɹ"); return; }
   const KalCsaRa = bal2Havalaqaz.find(K2feM => K2feM.s2kanta === bal2Vop2.s2kanta);
   if ( !confirm("ı],ɔ j͑ʃᴜ̭ɔ ɭʃꞇ ʃᴜ j͐ʃɹ „" + ( KalCsaRa ? KalCsaRa.ksaka : bal2Vop2.s2kanta ) + "“ ? ( ſɟᴜ ｡ )") ) return;
-  bal2Havalaqaz = bal2Havalaqaz.filter(K2feM => K2feM.s2kanta !== bal2Vop2.s2kanta);
+  const xema = bal2Havalaqaz;
+  bal2Havalaqaz = xema.filter(K2feM => K2feM.s2kanta !== bal2Vop2.s2kanta).map(K2feM => ( { ...K2feM } ));
   if ( !bal2Havalaqaz.some(K2feM => K2feM.kxe) ) bal2Havalaqaz[0o0].kxe = true;
-  s2tasVeq6k2itaCsaRa();
   const ksoz = ( bal2Havalaqaz.find(K2feM => K2feM.kxe) ?? bal2Havalaqaz[0o0] ).s2kanta;
+  const hacaqavop2 = kf2Hacaqavop();
+  const tseuni = await kf2PerVetlaqilo({
+    "mut6q-havop2/bal2.ts": hacaqavop2["mut6q-havop2/bal2.ts"],
+    "mut6q-havop2/kxe.ts": hacaqavop2["mut6q-havop2/kxe.ts"],
+  });
+  if ( !tseuni ) {
+    bal2Havalaqaz = xema;
+    tlak2Bal2Masukf2q();
+    return;
+  }
+  s2tasSavitaCsaRa();
   location.search = "?bal2=" + encodeURIComponent(ksoz);
 }
 

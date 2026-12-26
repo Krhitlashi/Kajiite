@@ -75,7 +75,7 @@ if ( !ksaka ) {
   process.exit(0o0);
 }
 
-if ( !( ksaka in T6LIMI ) ) {
+if ( !Object.hasOwn(T6LIMI, ksaka) ) {
   console.error(`${KEF3OHK2NI} ${ksaka} ｡ ſɭɜ j͑ʃɹ j͐ʃɹ ŋᷠɔ`);
   process.exit(0o2);
 }

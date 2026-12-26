@@ -57,10 +57,10 @@ function kf2SakxoRuva(ruva, santaKozuni, p6zukKozuni, tlunak) {
 		return ((kox2qai ^ kox2qai >>> 12) >>> 0) / 4294967296;
 	};
 }
-function kf2Sakxo(ruva, tlunak = 1831565813) {
+function kf2Sakxo(ruva, tlunak = 0x6d2b79f5) {
 	return kf2SakxoRuva(ruva, 16, 64, tlunak);
 }
-function kf2SakxoKlasika(ruva, tlunak = 1831565813) {
+function kf2SakxoKlasika(ruva, tlunak = 0x6d2b79f5) {
 	return kf2SakxoRuva(ruva, 15, 61, tlunak);
 }
 // caht2/vecax2l/3aqk2p2-1ale1a.ts
@@ -172,10 +172,10 @@ test("sakxo / preserved sequences, custom increments and independent generators"
 			0,
 			void 0,
 			[
-				2346270044,
-				3287765106,
+				0x8bd93d5c,
+				0xc3f75072,
 				632847469,
-				3876904306
+				0xe714dd72
 			]
 		],
 		[
@@ -183,9 +183,9 @@ test("sakxo / preserved sequences, custom increments and independent generators"
 			1,
 			void 0,
 			[
-				3468013031,
-				2052987402,
-				2765660418,
+				0xceb5ade7,
+				0x7a5e1a0a,
+				0xa4d8a102,
 				806325440
 			]
 		],
@@ -194,7 +194,7 @@ test("sakxo / preserved sequences, custom increments and independent generators"
 			-1,
 			void 0,
 			[
-				222327173,
+				0xd407185,
 				610865140,
 				561332082,
 				919339756
@@ -216,7 +216,7 @@ test("sakxo / preserved sequences, custom increments and independent generators"
 			0,
 			void 0,
 			[
-				1144121326,
+				0x4431e7ee,
 				1416504,
 				959130913,
 				628048481
@@ -227,10 +227,10 @@ test("sakxo / preserved sequences, custom increments and independent generators"
 			1,
 			void 0,
 			[
-				2693750960,
-				11747376,
-				2265753781,
-				4213864758
+				0xa08f60b0,
+				0xb34030,
+				0x870ca8b5,
+				0xfb2a7936
 			]
 		],
 		[
@@ -238,10 +238,10 @@ test("sakxo / preserved sequences, custom increments and independent generators"
 			-1,
 			void 0,
 			[
-				3849728436,
+				0xe57631b4,
 				813854647,
-				3074206770,
-				4053874014
+				0xb73cac32,
+				0xf1a1355e
 			]
 		],
 		[

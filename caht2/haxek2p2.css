@@ -6,6 +6,7 @@ body > canvas { display: block; position: fixed; inset: 0; inline-size: 100%; bl
 
 /* ⟪ ſɭᴜ ſןɹ ｡ j͑ʃᴜ 📃 ⟫ */
 #vula { position: fixed; z-index: 3; overflow: visible; padding: 0; border: 0; background: none; backdrop-filter: none; gap: var(--អារេងមិ); align-items: stretch; pointer-events: none; }
+body, body * { scrollbar-width: thin; scrollbar-color: currentColor transparent; }
 #vula > * { flex: none; }
 #vula > button[data-vula-tabo] { flex: 1 1 0; justify-content: center; align-items: center; pointer-events: auto; }
 #vula > [data-vula-panel] { position: absolute; overflow: auto; pointer-events: none; }

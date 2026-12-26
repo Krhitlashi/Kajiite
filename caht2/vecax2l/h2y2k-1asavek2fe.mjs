@@ -1,7 +1,7 @@
 // kanta/k2fe/fkabe.ts
 function katmullRom(p0, p1, p2, p3, t) {
 	const t2 = t * t, t3 = t2 * t;
-	return 1 / 2 * (2 * p1 + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3);
+	return .5 * (2 * p1 + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3);
 }
 // caht2/vecax2l/h2y2k-1asavek2fe.ts
 const SIRAQPAL6 = [
@@ -20,7 +20,7 @@ function vek2feTsasa(n, vepat6ni, tsiq, l6da, enQoxa, hatsiq, hatk2ni, haku1o) {
 	const N = n * n;
 	const x0 = tsiq[0], z0 = tsiq[1];
 	const vem2 = haku1o.vem2;
-	const jufuPuf2 = haku1o.jufuPuf2 ?? 6 / 8;
+	const jufuPuf2 = haku1o.jufuPuf2 ?? .75;
 	const lasP6zuk = haku1o.lasP6zuk ?? 8;
 	const m2m2Jufu = haku1o.m2m2Jufu ?? 1 / 32;
 	const H = new Float32Array(N);
@@ -49,7 +49,7 @@ function vek2feTsasa(n, vepat6ni, tsiq, l6da, enQoxa, hatsiq, hatk2ni, haku1o) {
 			}
 		}
 	}
-	const havesukani = new Float32Array(N).fill(Infinity);
+	const havesukani = new Float32Array(N).fill(1e400);
 	const ca1ara = new Int32Array(N).fill(-1);
 	{
 		const kom2 = new Kom2(N);
@@ -105,7 +105,7 @@ function vek2feTsasa(n, vepat6ni, tsiq, l6da, enQoxa, hatsiq, hatk2ni, haku1o) {
 			const i = id % n, j = (id - i) / n;
 			let pana = -1, panaL6da = H[id];
 			let kmaFruta = -1, kmaFrutaOrdo = ca1ara[id];
-			let kmaPsazai = -1, kmaPsazaiInundo = Infinity, kmaPsazaiOrdo = Infinity;
+			let kmaPsazai = -1, kmaPsazaiInundo = 1e400, kmaPsazaiOrdo = 1e400;
 			for (const [di, dj] of SIRAQPAL6) {
 				const ni = i + di, nj = j + dj;
 				if (ni < 0 || nj < 0 || ni >= n || nj >= n) continue;
@@ -160,7 +160,7 @@ function vek2feTsasa(n, vepat6ni, tsiq, l6da, enQoxa, hatsiq, hatk2ni, haku1o) {
 		const jufu = Math.min(jufu0, Math.max(0, H[id] - vem2));
 		if (jufu < m2m2Jufu) continue;
 		hah6k6[id] = jufu;
-		const soza = H[id] - jufu * (1 / 4);
+		const soza = H[id] - jufu * .25;
 		havem2[id] = soza;
 		k6liqani[id] = 1;
 		const sefini = jufu / jufuPuf2;
@@ -170,7 +170,7 @@ function vek2feTsasa(n, vepat6ni, tsiq, l6da, enQoxa, hatsiq, hatk2ni, haku1o) {
 			if (ni < 0 || nj < 0 || ni >= n || nj >= n) continue;
 			const nid = nj * n + ni;
 			if (!c2h2Nala[nid] || !qar6xe[nid] || k6liqani[nid] || H[nid] < vem2) continue;
-			const kav = jufu * (di === 0 || dj === 0 ? 1 / 2 : 1 / 16) * sefini;
+			const kav = jufu * (di === 0 || dj === 0 ? .5 : 1 / 16) * sefini;
 			if (H[nid] - kav >= soza) continue;
 			if (kav > hah6k6[nid]) hah6k6[nid] = kav;
 			if (Number.isNaN(havem2[nid]) || havem2[nid] > soza) havem2[nid] = soza;
@@ -179,7 +179,7 @@ function vek2feTsasa(n, vepat6ni, tsiq, l6da, enQoxa, hatsiq, hatk2ni, haku1o) {
 	}
 	for (let id = 0; id < N; id++) {
 		if (!k6liqani[id] || hah6k6[id] <= 0 || !qar6xe[id]) continue;
-		const m2m2 = H[id] - hah6k6[id] + m2m2Jufu * (3 / 4);
+		const m2m2 = H[id] - hah6k6[id] + m2m2Jufu * .75;
 		if (havem2[id] < m2m2) havem2[id] = m2m2;
 	}
 	if (hatk2ni) {
@@ -187,7 +187,7 @@ function vek2feTsasa(n, vepat6ni, tsiq, l6da, enQoxa, hatsiq, hatk2ni, haku1o) {
 	}
 	for (const id of tsiqjHak2pa) if (H[id] < vem2) s2tasQoxun(H, k6liqani, havem2, c2h2Nala, n, id, vem2);
 	if (tsofLas) {
-		for (let id = 0; id < N; id++) if (!k6liqani[id]) havem2[id] = H[id] - 1 / 4;
+		for (let id = 0; id < N; id++) if (!k6liqani[id]) havem2[id] = H[id] - .25;
 	}
 	let hatsasa = 0, haqar6xe = 0;
 	for (let id = 0; id < N; id++) if (k6liqani[id]) {
@@ -288,7 +288,7 @@ function px01oBikuba(qox2n2k, n, vepat6ni, tsiq, x, z) {
 	return Math.max(0, katmullRom(katmullRom(qox2n2k[r0 + c0], qox2n2k[r0 + c1], qox2n2k[r0 + c2], qox2n2k[r0 + c3], u), katmullRom(qox2n2k[r1 + c0], qox2n2k[r1 + c1], qox2n2k[r1 + c2], qox2n2k[r1 + c3], u), katmullRom(qox2n2k[r2 + c0], qox2n2k[r2 + c1], qox2n2k[r2 + c2], qox2n2k[r2 + c3], u), katmullRom(qox2n2k[r3 + c0], qox2n2k[r3 + c1], qox2n2k[r3 + c2], qox2n2k[r3 + c3], u), v));
 }
 function tsasaJe(tseuni, n, vepat6ni, tsiq, x, z) {
-	return px01oX2pa2(tseuni.k6liqani, n, vepat6ni, tsiq, x, z) >= 1 / 2;
+	return px01oX2pa2(tseuni.k6liqani, n, vepat6ni, tsiq, x, z) >= .5;
 }
 function vem2Je(tseuni, n, vepat6ni, tsiq, x, z, r = 1) {
 	const fx = (x - tsiq[0]) / vepat6ni, fz = (z - tsiq[1]) / vepat6ni;

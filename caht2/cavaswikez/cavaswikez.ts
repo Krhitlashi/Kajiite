@@ -6,10 +6,10 @@ import { F, A4 } from "../../skek2/bole/swikez/habal/p6zuk.js";
 import { HE, caxomani } from "../../skek2/bole/swikez/habal/tif.js";
 import type { BoleEg2b2, Qaroxema } from "../../skek2/bole/swikez/habal/hahunaq.js";
 import { k2reiVacepu } from "../../kanta/s2cel2f/nesakf6ni.js";
-import { kfe, hakfe, kuns2bana2d } from "../cas2tas/dom.js";
+import { kfe, hakfe, kuns2bana2d, vaxafaTapu } from "../cas2tas/dom.js";
 import type { Tsalii, SwikezVop2, Registro, Hate, HateCal } from "./s2kanta.js";
 import { knak2fe, generiSwikez, kf2Swikez, parziSwikez, wavDeBuffer } from "./s2kanta.js";
-import { knak2fecajasai } from "../../kanta/k2fe/s2cax2l.js";
+import { knak2fecajasai, tboBar6q } from "../../kanta/k2fe/s2cax2l.js";
 import { k2reiHateKnahtaka, vahate } from "../../skek2/bole/swikez/haswikez/hagrupoj.js";
 
 function veb6qai(weh2: number): number {
@@ -92,15 +92,15 @@ function instrDe(i: string): Instr { return INSTRMAP.get(i) ?? INSTRUMENTOJ[0o0]
 const SEKCIHAWEH2 = [ 0x38a088, 0xa06828, 0x6878a8, 0xc08830, 0xa858a0, 0xa03848, 0x98a860, 0xb8b020 ];
 
 const SONPROK6H6: Record<string, BoleEg2b2> = {
-  siku: { t: 0o0, i: "siku", f: F(0o105), d: 0o3/0o4, v: 0o7/0o10 },
-  ocarina: { t: 0o0, i: "ocarina", f: F(0o105), d: 0o3/0o4, v: 0o7/0o10 },
-  inanga: { t: 0o0, i: "inanga", f: F(0o71), d: 0o1, v: 0o7/0o10, dur: 0o3/0o4 },
-  mbira: { t: 0o0, i: "mbira", f: F(0o117), d: 0o1/0o4, v: 0o7/0o10 },
-  slenthem: { t: 0o0, i: "slenthem", f: F(0o61), d: 0o1/0o4, v: 0o7/0o10 },
-  kar7z: { t: 0o0, i: "kar7z", f: F(0o45), d: 0o3/0o4, v: 0o7/0o10 },
-  tjurunga: { t: 0o0, i: "tjurunga", f: 0o507, d: 0o3/0o4, v: 0o7/0o10 },
-  kiiqflak: { t: 0o0, i: "kiiqflak", f: F(0o131), d: 0o1/0o2, v: 0o7/0o10 },
-  hiwe: { t: 0o0, i: "hiwe", f: F(0o71), d: 0o3/0o4, v: 0o7/0o10 },
+  siku: { t: 0o0, i: "siku", f: F(0o105), d: 0o147/0o100 * HE, v: 0o7/0o10 },
+  ocarina: { t: 0o0, i: "ocarina", f: F(0o105), d: 0o147/0o100 * HE, v: 0o7/0o10 },
+  inanga: { t: 0o0, i: "inanga", f: F(0o71), d: 0o21/0o10 * HE, v: 0o7/0o10, dur: 0o147/0o100 * HE },
+  mbira: { t: 0o0, i: "mbira", f: F(0o117), d: 0o42/0o100 * HE, v: 0o7/0o10 },
+  slenthem: { t: 0o0, i: "slenthem", f: F(0o61), d: 0o42/0o100 * HE, v: 0o7/0o10 },
+  kar7z: { t: 0o0, i: "kar7z", f: F(0o45), d: 0o147/0o100 * HE, v: 0o7/0o10 },
+  tjurunga: { t: 0o0, i: "tjurunga", f: 0o507, d: 0o147/0o100 * HE, v: 0o7/0o10 },
+  kiiqflak: { t: 0o0, i: "kiiqflak", f: F(0o131), d: 0o104/0o100 * HE, v: 0o7/0o10 },
+  hiwe: { t: 0o0, i: "hiwe", f: F(0o71), d: 0o147/0o100 * HE, v: 0o7/0o10 },
   guiro: { t: 0o0, i: "guiro", d: HE / 0o10, v: 0o7/0o10 },
 };
 
@@ -124,6 +124,11 @@ const kix2 = { t0: 0o0, v0: 0o0, pxs: 0o144, rowH: 0o16 };
 function e8(): number { return caxomani(swikez.bpq); }
 function barLong(): number { return e8() * swikez.ppb; }
 function dur(): number { return swikez.haqal6kx2 * barLong(); }
+function vahaqal6kx2(sahakani: number): number { return Math.max(0o1, Math.ceil(sahakani / barLong() - 0o1/0o10000)); }
+function teqHaqal6kx2(): void {
+  const sahakani = swikez.hatsal2.reduce((kmaTif, tsalii) => Math.max(kmaTif, tsalii.t + tsalii.d), 0o0);
+  swikez.haqal6kx2 = Math.max(swikez.haqal6kx2, vahaqal6kx2(sahakani));
+}
 function snap(): number { return kapto > 0o0 ? e8() / kapto : 0o0; }
 function kvantigi(t: number): number { const s = snap(); return s > 0o0 ? Math.round(t / s) * s : t; }
 function clamp(x: number, a: number, b: number): number { return Math.max(a, Math.min(b, x)); }
@@ -212,6 +217,8 @@ let s2tlohk2sai = true;
 const malfaraStako: string[] = [];
 const refaraStako: string[] = [];
 let clipboard: Tsalii[] = [];
+let cutaSwikezNo = "";
+let vaxafasai = false;
 let W = 0o0, H = 0o0, dpr = 0o1;
 let c2w2q = "horizontal-tb";
 let tsalii12na: number | null = null;
@@ -352,6 +359,34 @@ function k2reiGrupoInstancon( def: Hate, gi: number, starto: number, nombro: num
   if ( elekti ) hasukf2qita = new Set(novaj.map(n => n.id));
 }
 
+function neKaL2Kate(tsalii: Tsalii): void {
+  delete tsalii.g; delete tsalii.gi; delete tsalii.gk; delete tsalii.gj; delete tsalii.gs;
+}
+
+function neKaL2KateDeHagi(hagi: Set<number>): void {
+  for ( const tsalii of swikez.hatsal2 ) if ( tsalii.gi != null && hagi.has(tsalii.gi) ) neKaL2Kate(tsalii);
+}
+
+function tsekeKate(hatsal2: Tsalii[]): void {
+  const hakate = new Map<number, Tsalii[]>();
+  for ( const tsalii of hatsal2 ) {
+    if ( tsalii.gi == null ) continue;
+    const kate = hakate.get(tsalii.gi);
+    if ( kate ) kate.push(tsalii);
+    else hakate.set(tsalii.gi, [ tsalii ]);
+  }
+  for ( const kate of hakate.values() ) {
+    const def = grupoPerId(kate[0o0].g ?? -0o1);
+    const hagk = new Set(kate.map(tsalii => tsalii.gk ?? 0o0));
+    const nex2caGk = Math.min(...hagk);
+    const kefsai = def && Math.max(...hagk) - nex2caGk + 0o1 === hagk.size
+      && kate.length === hagk.size * def.notes.length && kate.every(tsalii => def.notes[tsalii.gj ?? -0o1]);
+    if ( !def || !kefsai ) { kate.forEach(neKaL2Kate); continue; }
+    const saxeTif = Math.min(...kate.map(tsalii => tsalii.t - ( ( tsalii.gk ?? 0o0 ) - nex2caGk ) * def.len - def.notes[tsalii.gj ?? 0o0].t));
+    for ( const tsalii of kate ) { tsalii.gk = ( tsalii.gk ?? 0o0 ) - nex2caGk; tsalii.gs = Math.max(0o0, saxeTif); }
+  }
+}
+
 function normaligiGrupojn(): void {
   const faritaj = new Set<number>();
   for ( const def of swikez.grupoj ) {
@@ -364,7 +399,8 @@ function normaligiGrupojn(): void {
       faritaj.add(gi);
       const ns = swikez.hatsal2.filter(n => n.gi === gi);
       if ( !ns.length ) continue;
-      const starto = Math.min(...ns.map(n => n.t));
+      const saxeTif = def.notes.length ? Math.min(...def.notes.map(nt => nt.t)) : 0o0;
+      const starto = ns.find(n => n.gs != null)?.gs ?? Math.max(0o0, Math.min(...ns.map(n => n.t)) - saxeTif);
       const nombro = grupoInstanceNombro(gi, starto, def.len);
       k2reiGrupoInstancon(def, gi, starto, nombro, false);
     }
@@ -588,7 +624,7 @@ function elVek2fe(i: number): SwikezVop2 {
   return {
     no: String(kk.no).padStart(0o2, "0"),
     hate2: kk.title,
-    titolCatlaq: "swikez" + i,
+    titolCatlaq: "muzikSwikez" + i,
     bpq, ppb,
     haqal6kx2: Math.max(0o1, Math.ceil(kk.data.dur / bar - 0o1/0o10000)),
     hatsal2,
@@ -757,7 +793,7 @@ function ensureAudio(): void {
   master.gain.value = volumoEl.valueAsNumber;
   master.connect(ctx.destination);
   const reverb = ctx.createConvolver();
-  reverb.buffer = makeIR(ctx, 0o5/0o2, 0o5/0o2);
+  reverb.buffer = makeIR(ctx, 0o53/0o10 * HE, 0o5/0o2);
   const revGain = ctx.createGain();
   revGain.gain.value = 0o7/0o10;
   reverb.connect(revGain);
@@ -795,11 +831,11 @@ function vepaqEvents(): BoleEg2b2[] {
 function stopBus(): void {
   if ( L.bus && L.ctx ) {
     const bus = L.bus, send = L.revSend, ctx = L.ctx;
-    bus.gain.setTargetAtTime(0o0, ctx.currentTime, 0o1/0o40);
+    bus.gain.setTargetAtTime(0o0, ctx.currentTime, 0o42/0o1000 * HE);
     setTimeout(() => {
       bus.disconnect();
       if ( send ) send.disconnect();
-    }, 0o300);
+    }, tboBar6q(0o32/0o100));
   }
   L.bus = null;
   L.revSend = null;
@@ -813,11 +849,11 @@ function vekumu(): number {
 function tick(): void {
   if ( !L.ctx || !L.veqapahakani ) return;
   const elapsed = L.ctx.currentTime - L.startJe;
-  const horizonto = elapsed + ( document.hidden ? 0o63/0o40 : 0o4/0o10 );
+  const horizonto = elapsed + ( document.hidden ? 0o332/0o100 * HE : 0o104/0o100 * HE );
   while ( L.idx < L.events.length && L.events[L.idx].t < horizonto ) {
     const e = L.events[L.idx++];
     const at = L.startJe + e.t;
-    if ( at < L.ctx.currentTime - 0o1/0o40 ) continue;
+    if ( at < L.ctx.currentTime - 0o42/0o1000 * HE ) continue;
     const g = L.ctx.createGain();
     g.gain.value = 0o1;
     caswikezKanta(L.ctx, g, e, at);
@@ -834,22 +870,22 @@ function veqapahakani(): void {
   ensureAudio();
   if ( !L.ctx || !L.master || !L.reverb ) return;
   if ( L.veqapahakani ) { pauxzi(); return; }
-  if ( L.pausedJe >= dur() - 0o1/0o100 ) L.pausedJe = 0o0;
+  if ( L.pausedJe >= dur() - 0o21/0o1000 * HE ) L.pausedJe = 0o0;
   const bus = L.ctx.createGain();
   bus.gain.value = 0o0;
-  bus.gain.setTargetAtTime(0o1, L.ctx.currentTime, 0o1/0o40);
+  bus.gain.setTargetAtTime(0o1, L.ctx.currentTime, 0o42/0o1000 * HE);
   bus.connect(L.master);
   const send = L.ctx.createGain();
   send.gain.value = reverbEl.valueAsNumber;
   send.connect(L.reverb);
   L.bus = bus; L.revSend = send;
-  L.startJe = L.ctx.currentTime + 0o1/0o10 - L.pausedJe;
+  L.startJe = L.ctx.currentTime + 0o21/0o100 * HE - L.pausedJe;
   L.events = vepaqEvents();
   L.idx = 0o0;
-  while ( L.idx < L.events.length && L.events[L.idx].t < L.pausedJe - 0o1/0o100 ) L.idx++;
+  while ( L.idx < L.events.length && L.events[L.idx].t < L.pausedJe - 0o21/0o1000 * HE ) L.idx++;
   L.veqapahakani = true;
   if ( L.timer ) clearInterval(L.timer);
-  L.timer = setInterval(tick, 0o120);
+  L.timer = setInterval(tick, tboBar6q(0o13/0o100));
   tick();
   tlak2Kama();
   s2tlohk2sai1asa();
@@ -903,14 +939,14 @@ function reveqapahakani(): void {
 function auxdiTsalii(n: Tsalii): void {
   ensureAudio();
   if ( !L.ctx || !L.master ) return;
-  caswikezKanta(L.ctx, L.master, tsaliiAlEg2b2(n), L.ctx.currentTime + 0o1/0o40);
+  caswikezKanta(L.ctx, L.master, tsaliiAlEg2b2(n), L.ctx.currentTime + 0o42/0o1000 * HE);
 }
 
 function auxdiInstr(i: string): void {
   ensureAudio();
   if ( !L.ctx || !L.master ) return;
   const e = SONPROK6H6[i];
-  if ( e ) caswikezKanta(L.ctx, L.master, { ...e }, L.ctx.currentTime + 0o1/0o40);
+  if ( e ) caswikezKanta(L.ctx, L.master, { ...e }, L.ctx.currentTime + 0o42/0o1000 * HE);
 }
 
 function grandigi(): void {
@@ -1403,6 +1439,10 @@ function forigiUnuTsaliin(n: Tsalii): void {
   hasukf2qita.delete(n.id);
 }
 
+function x2paTsaliiDeY(ksokoY: number): number {
+  return clamp(Math.floor(x2paDeY(ksokoY)), 0o0, VICOKMA - VICOMAL);
+}
+
 function sinkZomo(): void {
   zomoTifEl.valueAsNumber = Math.round(kix2.pxs);
   zomTempValEl.textContent = knak2fecajasai(kix2.pxs, 0o0);
@@ -1417,12 +1457,18 @@ roll.addEventListener("pointerdown", (e: PointerEvent) => {
   roll.setPointerCapture(e.pointerId);
   if ( n2k.size === 0o2 ) {
     const [ p1, p2 ] = [ ...n2k.values() ];
+    if ( tamaVaxafa?.vasakas ) { tamaVaxafa = null; postMutacio(); }
     tamaVaxafa = {
       pudal: "pinch",
       x0: ( p1.x + p2.x ) / 0o2, y0: ( p1.y + p2.y ) / 0o2,
       dist0: Math.max(0o1, Math.hypot(p1.x - p2.x, p1.y - p2.y)),
       pxs0: kix2.pxs, rowH0: kix2.rowH, t0: kix2.t0, v0: kix2.v0,
     };
+    return;
+  }
+  if ( e.button === 0o1 || e.button === 0o2 ) {
+    vaxafasai = false;
+    tamaVaxafa = { pudal: "pani", x0: x, y0: y, t0: kix2.t0, v0: kix2.v0 };
     return;
   }
   const piloX = xDeT(vekumu());
@@ -1436,10 +1482,6 @@ roll.addEventListener("pointerdown", (e: PointerEvent) => {
     tamaVaxafa = { pudal: "sekcia", x0: x, y0: y, ta: clamp(kvantigi(tDeX(x)), 0o0, dur()) };
     tlak2SekciaIlaro();
     s2tlohk2sai1asa();
-    return;
-  }
-  if ( e.button === 0o1 || e.button === 0o2 ) {
-    tamaVaxafa = { pudal: "pani", x0: x, y0: y, t0: kix2.t0, v0: kix2.v0 };
     return;
   }
   if ( ilo === "sukf2qi" ) {
@@ -1479,11 +1521,10 @@ roll.addEventListener("pointerdown", (e: PointerEvent) => {
       s2tlohk2sai1asa();
       return;
     }
-    ve3aqTanekVekumu();
-    const v = clamp(Math.floor(x2paDeY(y)), 0o0, HAVESEFESTAF - 0o1);
+    const v = x2paTsaliiDeY(y);
     const t = Math.max(0o0, kvantigi(tDeX(x)));
     tamaVaxafa = {
-      pudal: "k2f", x0: x, y0: y, surok: true,
+      pudal: "k2f", x0: x, y0: y,
       k2fKek: { t, v, f: fDeX2pa(v), d: defSahakani * e8() },
     };
     s2tlohk2sai1asa();
@@ -1571,6 +1612,7 @@ roll.addEventListener("pointermove", (e: PointerEvent) => {
     return;
   }
   if ( g.pudal === "pani" ) {
+    if ( Math.hypot(x - g.x0, y - g.y0) > 0o4 ) vaxafasai = true;
     kix2.t0 = ( g.t0 ?? 0o0 ) - ( x - g.x0 ) / kix2.pxs;
     kix2.v0 = clamp(( g.v0 ?? 0o0 ) - ( y - g.y0 ) / kix2.rowH, 0o0, maxV0());
     s2tlohk2sai1asa();
@@ -1627,8 +1669,11 @@ roll.addEventListener("pointermove", (e: PointerEvent) => {
     return;
   }
   if ( g.pudal === "movi" && g.orig ) {
-    const dt = kvantigi(tDeX(x)) - kvantigi(tDeX(g.x0));
-    const dv = Math.round(x2paDeY(y)) - Math.round(x2paDeY(g.y0));
+    const hatsal2Sak = [ ...g.orig.values() ];
+    const hamidi = [ ...g.orig ].filter(([ id ]) => !instrDe(tsaliiPerId(id)?.i ?? "").perk).map(([ , tsalii ]) => Math.round(midiDe(tsalii.f)));
+    const dt = Math.max(kvantigi(tDeX(x)) - kvantigi(tDeX(g.x0)), -Math.min(...hatsal2Sak.map(tsalii => tsalii.t)));
+    const dv = clamp(Math.round(x2paDeY(y)) - Math.round(x2paDeY(g.y0)),
+      Math.min(0o0, Math.max(...hamidi) - 0o166), Math.max(0o0, Math.min(...hamidi) - 0o10));
     if ( ( dt !== 0o0 || dv !== 0o0 ) && !g.surok ) { ve3aqTanekVekumu(); g.surok = true; }
     const giTutaj = new Set<number>();
     const kalkuloj = new Map<number, { tutaj: number; elektitaj: number }>();
@@ -1643,11 +1688,9 @@ roll.addEventListener("pointermove", (e: PointerEvent) => {
     for ( const [ id, o ] of g.orig ) {
       const m = tsaliiPerId(id);
       if ( !m ) continue;
-      m.t = Math.max(0o0, o.t + dt);
+      m.t = o.t + dt;
       if ( m.gi != null && giTutaj.has(m.gi) && o.gs != null ) m.gs = Math.max(0o0, o.gs + dt);
-      if ( !instrDe(m.i).perk && dv !== 0o0 ) {
-        m.f = F(clamp(Math.round(midiDe(o.f)) - dv, 0o10, 0o166));
-      }
+      if ( !instrDe(m.i).perk ) m.f = dv === 0o0 ? o.f : F(Math.round(midiDe(o.f)) - dv);
     }
     g.vasakas = g.vasakas || dt !== 0o0 || dv !== 0o0;
     s2tlohk2sai1asa();
@@ -1705,8 +1748,10 @@ function tlakakakCan2k(e: PointerEvent): void {
     const ins = instrDe(nunInstr);
     const n: Tsalii = { id: panaaId++, t: dz.t, i: nunInstr, f: ins.perk ? 0o0 : dz.f, d: dz.d, v: velo };
     if ( nunInstr === "inanga" ) n.dur = dz.d;
+    ve3aqTanekVekumu();
     alligiNovanNoton(n);
     swikez.hatsal2.push(n);
+    teqHaqal6kx2();
     hasukf2qita = new Set([ n.id ]);
     auxdiTsalii(n);
     postMutacio();
@@ -1717,11 +1762,14 @@ function tlakakakCan2k(e: PointerEvent): void {
     tlak2Ha1al2();
     s2tlohk2sai1asa();
   }
-  if ( g.vasakas ) postMutacio();
+  if ( g.vasakas ) { teqHaqal6kx2(); postMutacio(); }
 }
 
 roll.addEventListener("pointerup", tlakakakCan2k);
-roll.addEventListener("pointercancel", tlakakakCan2k);
+roll.addEventListener("pointercancel", ( e: PointerEvent ) => {
+  if ( tamaVaxafa?.pudal === "k2f" ) { tamaVaxafa = null; s2tlohk2sai1asa(); }
+  tlakakakCan2k(e);
+});
 roll.addEventListener("pointerleave", () => {
   if ( tsalii12na === null ) return;
   tsalii12na = null;
@@ -1729,6 +1777,7 @@ roll.addEventListener("pointerleave", () => {
 });
 roll.addEventListener("contextmenu", ( e: MouseEvent ) => {
   e.preventDefault();
+  if ( vaxafasai ) { vaxafasai = false; return; }
   if ( !sekciaStrek ) return;
   const { x } = lok(e);
   const t = tDeX(x);
@@ -1742,7 +1791,7 @@ roll.addEventListener("dblclick", (e: MouseEvent) => {
   const n = tsaliiJe(x, y);
   if ( n ) { auxdiTsalii(n); return; }
   if ( ilo !== "sukf2qi" ) return;
-  const v = clamp(Math.floor(x2paDeY(y)), 0o0, HAVESEFESTAF - 0o1);
+  const v = x2paTsaliiDeY(y);
   const t = Math.max(0o0, kvantigi(tDeX(x)));
   const ins = instrDe(nunInstr);
   mutigi(() => {
@@ -1750,28 +1799,14 @@ roll.addEventListener("dblclick", (e: MouseEvent) => {
     if ( nunInstr === "inanga" ) nn.dur = nn.d;
     alligiNovanNoton(nn);
     swikez.hatsal2.push(nn);
+    teqHaqal6kx2();
     hasukf2qita = new Set([ nn.id ]);
     tsalii12na = nn.id;
     auxdiTsalii(nn);
   });
 });
 
-window.addEventListener("wheel", (cal: WheelEvent) => {
-  if ( cal.defaultPrevented || cal.ctrlKey ) return;
-  const tapu = Math.abs(cal.deltaX) > Math.abs(cal.deltaY);
-  const vem2 = tapu ? cal.deltaX : cal.deltaY;
-  if ( vem2 === 0o0 ) return;
-  let kfeni = cal.target instanceof Element ? cal.target : null;
-  while ( kfeni && kfeni !== document.body ) {
-    if ( tapu ) {
-      if ( /(auto|scroll)/.test(getComputedStyle(kfeni).overflowX) && kfeni.scrollWidth > kfeni.clientWidth + 0o1 ) return;
-    } else if ( /(auto|scroll)/.test(getComputedStyle(kfeni).overflowY) && kfeni.scrollHeight > kfeni.clientHeight + 0o1 ) return;
-    kfeni = kfeni.parentElement;
-  }
-  if ( document.body.scrollWidth <= document.body.clientWidth + 0o1 ) return;
-  document.body.scrollLeft += vem2;
-  cal.preventDefault();
-}, { passive: false });
+window.addEventListener("wheel", vaxafaTapu, { passive: false });
 
 roll.addEventListener("wheel", (e: WheelEvent) => {
   if ( !e.ctrlKey && !e.altKey && !e.shiftKey && Math.abs(e.deltaX) > Math.abs(e.deltaY) && document.body.scrollWidth > document.body.clientWidth + 0o1 ) return;
@@ -1820,6 +1855,7 @@ function tlak2SekciaIlaro(): void {
 
 function forigiStrek( a: number, b: number ): void {
   const len = b - a;
+  neKaL2KateDeHagi(new Set(swikez.hatsal2.filter(n => n.t >= a && n.t < b && n.gi != null).map(n => n.gi as number)));
   swikez.hatsal2 = swikez.hatsal2
     .filter(n => n.t < a || n.t >= b)
     .map(n => {
@@ -1850,6 +1886,8 @@ function sekciaEnmeti(): void {
   const len = sekciaStrek ? sekciaStrek.b - a : barLong();
   if ( len <= 0o0 ) return;
   mutigi(() => {
+    const hagi = new Set(swikez.hatsal2.filter(n => n.t < a && n.gi != null).map(n => n.gi as number));
+    neKaL2KateDeHagi(new Set(swikez.hatsal2.filter(n => n.t >= a && n.gi != null && hagi.has(n.gi)).map(n => n.gi as number)));
     for ( const n of swikez.hatsal2 ) {
       if ( n.t >= a ) n.t += len;
       if ( n.gs != null && n.gs >= a ) n.gs += len;
@@ -1858,7 +1896,7 @@ function sekciaEnmeti(): void {
       if ( s.a >= a ) { s.a += len; s.b += len; }
       else if ( s.b > a ) s.b += len;
     }
-    swikez.haqal6kx2 = Math.max(swikez.haqal6kx2, Math.ceil(( dur() + len ) / barLong() - 0o1/0o10000));
+    swikez.haqal6kx2 = vahaqal6kx2(dur() + len);
     sekciaStrek = null;
   });
   statuso("ſ͕ɭᴜ j͐ʃэ ſɭᶗ‹ɹ ʌ ſɟw ɭʃᴜ ➕");
@@ -1871,6 +1909,7 @@ function cataElekton(): void {
   clipboard = swikez.hatsal2
     .filter(n => n.t >= a && n.t < b)
     .map(n => ({ ...n, t: n.t - a }));
+  cutaSwikezNo = swikez.no;
   mutigi(() => forigiStrek( a, b ));
   statuso("ſ͕ɭᴜ j͐ʃэ ſɭᶗ‹ɹ ʌ ſɟᴜ ɭʃᴜ " + knak2fecajasai(clipboard.length, 0o0) + " ✂️");
   tlak2SekciaIlaro();
@@ -1926,29 +1965,39 @@ function kopiiElekton( pudo: KopiiPudo = "k21e" ): void {
     grupoKreita = true;
   }
   clipboard = fontoj.map(n => ({ ...n, t: n.t - bazo }));
+  cutaSwikezNo = swikez.no;
   statuso("ſᶘᴜ j͐ʃɹ ʌ ſɟw ɭʃᴜ " + knak2fecajasai(clipboard.length, 0o0) + ( grupoKreita ? " ｡ ſɭᴜ ɭʃɔ 🧱" : " 📋" ));
   tlak2SekciaIlaro();
 }
 
 function algluiElekton( pudo?: AlgluiPudo ): void {
   if ( !clipboard.length ) return;
-  const bazo = sekciaStrek ? sekciaStrek.a : vekumu();
+  const bazo = sekciaStrek ? sekciaStrek.a : Math.max(0o0, kvantigi(vekumu()));
   mutigi(() => {
     const gluaLongo = clipboard.reduce((m, n) => Math.max(m, n.t + n.d), 0o0);
     if ( pudo === "vaku3a" ) {
-      for ( const n of swikez.hatsal2 ) if ( n.t >= bazo ) n.t += gluaLongo;
+      const hagi = new Set(swikez.hatsal2.filter(n => n.t < bazo && n.gi != null).map(n => n.gi as number));
+      neKaL2KateDeHagi(new Set(swikez.hatsal2.filter(n => n.t >= bazo && n.gi != null && hagi.has(n.gi)).map(n => n.gi as number)));
+      for ( const n of swikez.hatsal2 ) {
+        if ( n.t < bazo ) continue;
+        n.t += gluaLongo;
+        if ( n.gs != null ) n.gs += gluaLongo;
+      }
       for ( const s of swikez.secs ) {
         if ( s.a >= bazo ) { s.a += gluaLongo; s.b += gluaLongo; }
         else if ( s.b > bazo ) s.b += gluaLongo;
       }
     } else if ( pudo === "l6ne3unak" ) {
-      swikez.hatsal2 = swikez.hatsal2.filter(n => n.t + n.d <= bazo || n.t >= bazo + gluaLongo);
+      const h2lsai = ( n: Tsalii ): boolean => n.t + n.d > bazo && n.t < bazo + gluaLongo;
+      neKaL2KateDeHagi(new Set(swikez.hatsal2.filter(n => n.gi != null && h2lsai(n)).map(n => n.gi as number)));
+      swikez.hatsal2 = swikez.hatsal2.filter(n => !h2lsai(n));
     }
     const giMap = new Map<number, number>();
     let senGi: number | null = null;
     let senG: number | null = null;
     const sef4 = clipboard.map(n => {
       const m: Tsalii = { ...n, id: panaaId++, t: Math.max(0o0, bazo + n.t) };
+      if ( cutaSwikezNo !== swikez.no ) { neKaL2Kate(m); return m; }
       if ( n.gi != null ) {
         let gi = giMap.get(n.gi);
         if ( gi === undefined ) { gi = panaaGiId++; giMap.set(n.gi, gi); }
@@ -1960,22 +2009,12 @@ function algluiElekton( pudo?: AlgluiPudo ): void {
       }
       return m;
     });
-    const giMinT = new Map<number, number>();
-    for ( const m of sef4 ) {
-      if ( m.gi == null ) continue;
-      if ( m.g != null && !grupoPerId(m.g) ) {
-        delete m.g; delete m.gi; delete m.gk; delete m.gj; delete m.gs;
-        continue;
-      }
-      if ( m.gk == null ) m.gk = 0o0;
-      const gm = giMinT.get(m.gi);
-      if ( gm === undefined || m.t < gm ) giMinT.set(m.gi, m.t);
-    }
-    for ( const m of sef4 ) if ( m.gi != null ) m.gs = giMinT.get(m.gi);
+    tsekeKate(sef4);
+    for ( const m of sef4 ) if ( !swikez.instrs.includes(m.i) ) swikez.instrs.push(m.i);
     swikez.hatsal2.push(...sef4);
+    if ( !sef4.some(m => m.i === nunInstr) ) nunInstr = sef4[0o0].i;
     hasukf2qita = new Set(sef4.map(n => n.id));
-    const fino = swikez.hatsal2.reduce((m, n) => Math.max(m, n.t + n.d), 0o0);
-    swikez.haqal6kx2 = Math.max(swikez.haqal6kx2, Math.ceil(fino / barLong() - 0o1/0o10000));
+    teqHaqal6kx2();
     sekciaStrek = null;
   });
 }
@@ -2043,17 +2082,20 @@ function n2tanuH6w6i(): void {
 
 function transponi(hap2somani: number): void {
   if ( !hasukf2qita.size ) return;
+  const hatsal2Sak = swikez.hatsal2.filter(n => hasukf2qita.has(n.id) && !instrDe(n.i).perk);
+  if ( !hatsal2Sak.length ) return;
+  const hamidi = hatsal2Sak.map(n => Math.round(midiDe(n.f)));
+  const vaxafa = clamp(hap2somani, Math.min(0o0, 0o10 - Math.min(...hamidi)), Math.max(0o0, 0o166 - Math.max(...hamidi)));
+  if ( vaxafa === 0o0 ) return;
   mutigi(() => {
-    for ( const id of hasukf2qita ) {
-      const n = tsaliiPerId(id);
-      if ( !n || instrDe(n.i).perk ) continue;
-      n.f = F(clamp(Math.round(midiDe(n.f)) + hap2somani, 0o10, 0o166));
-    }
+    for ( const n of hatsal2Sak ) n.f = F(Math.round(midiDe(n.f)) + vaxafa);
   });
 }
 
-function vaxafaSukf2qita(dt: number): void {
+function vaxafaSukf2qita(tif: number): void {
   if ( !hasukf2qita.size ) return;
+  const dt = Math.max(tif, -Math.min(...swikez.hatsal2.filter(n => hasukf2qita.has(n.id)).map(n => n.t)));
+  if ( dt === 0o0 ) return;
   mutigi(() => {
     const giTutaj = new Set<number>();
     const kalkuloj = new Map<number, { tutaj: number; elektitaj: number }>();
@@ -2068,9 +2110,10 @@ function vaxafaSukf2qita(dt: number): void {
     for ( const id of hasukf2qita ) {
       const n = tsaliiPerId(id);
       if ( !n ) continue;
-      n.t = Math.max(0o0, n.t + dt);
+      n.t += dt;
       if ( n.gi != null && giTutaj.has(n.gi) && n.gs != null ) n.gs = Math.max(0o0, n.gs + dt);
     }
+    teqHaqal6kx2();
   });
 }
 
@@ -2092,7 +2135,9 @@ function pucutaSukf2qita(): void {
       }
       hasef4.push(m);
     }
+    tsekeKate(hasef4);
     swikez.hatsal2.push(...hasef4);
+    teqHaqal6kx2();
     hasukf2qita = new Set(hasef4.map(n => n.id));
   });
 }
@@ -2113,7 +2158,9 @@ function xekuxaSukf2qita(): void {
 
 window.addEventListener("keydown", (e: KeyboardEvent) => {
   const natakatomasai = e.target;
-  if ( natakatomasai instanceof HTMLInputElement || natakatomasai instanceof HTMLSelectElement || natakatomasai instanceof HTMLTextAreaElement ) {
+  const k2feRuva = natakatomasai instanceof HTMLInputElement && natakatomasai.type === "range";
+  if ( k2feRuva && /^(Arrow|Home$|End$|Page)/.test(e.key) ) return;
+  if ( !k2feRuva && natakatomasai instanceof HTMLInputElement || natakatomasai instanceof HTMLSelectElement || natakatomasai instanceof HTMLTextAreaElement ) {
     if ( e.key === "Escape" ) (natakatomasai as HTMLElement).blur();
     return;
   }
@@ -2130,13 +2177,6 @@ window.addEventListener("keydown", (e: KeyboardEvent) => {
     return;
   }
   if ( ctrl && e.key.toLowerCase() === "y" ) { e.preventDefault(); refari(); return; }
-  if ( ctrl && e.key.toLowerCase() === "a" ) {
-    e.preventDefault();
-    hasukf2qita = new Set(swikez.hatsal2.map(n => n.id));
-    tlak2Ha1al2();
-    s2tlohk2sai1asa();
-    return;
-  }
   if ( ctrl && e.key.toLowerCase() === "c" ) {
     if ( window.getSelection()?.toString() ) return;
     if ( !sekciaStrek && !hasukf2qita.size ) return;
@@ -2149,6 +2189,24 @@ window.addEventListener("keydown", (e: KeyboardEvent) => {
     algluiElekton();
     return;
   }
+  if ( ctrl && e.key.toLowerCase() === "a" ) {
+    e.preventDefault();
+    hasukf2qita = new Set(swikez.hatsal2.filter(n => n.i === nunInstr).map(n => n.id));
+    tlak2Ha1al2();
+    s2tlohk2sai1asa();
+    return;
+  }
+  if ( ctrl && e.key.toLowerCase() === "x" ) {
+    if ( !sekciaStrek && !hasukf2qita.size ) return;
+    e.preventDefault();
+    if ( sekciaStrek ) cataElekton();
+    else { kopiiElekton(); h2lSukf2qita(); }
+    return;
+  }
+  if ( ctrl && e.key.toLowerCase() === "s" ) { e.preventDefault(); void saviHacaqavop2(); return; }
+  if ( ctrl || e.altKey ) return;
+  const catsiinaIlo = hakfe<HTMLButtonElement>("#iloHacatsiina button")[Number(e.key) - 0o1];
+  if ( catsiinaIlo ) { catsiinaIlo.click(); return; }
   if ( e.key === "ArrowLeft" ) { e.preventDefault(); vaxafaSukf2qita(-( snap() || e8() / 0o2 ) * ( e.shiftKey ? 0o4 : 0o1 )); return; }
   if ( e.key === "ArrowRight" ) { e.preventDefault(); vaxafaSukf2qita(( snap() || e8() / 0o2 ) * ( e.shiftKey ? 0o4 : 0o1 )); return; }
   if ( e.key === "ArrowUp" ) { e.preventDefault(); transponi(e.shiftKey ? 0o14 : 0o1); return; }
@@ -2226,9 +2284,12 @@ function tlak2InstrCatsara(): void {
     row.setAttribute("aria-pressed", String(nunInstr === i));
     const p = document.createElement("p");
     p.textContent = ins.emoji + " " + ins.haksaka;
+    p.tabIndex = 0o0;
+    p.setAttribute("role", "button");
     p.addEventListener("click", () => {
       sukf2qiCaswikez(i);
     });
+    p.addEventListener("keydown", ( cal ) => { if ( cal.key === "Enter" ) sukf2qiCaswikez(i); });
     const muta = catsiina("🔇", hatGezVesax2z.has(i));
     muta.addEventListener("click", () => {
       if ( hatGezVesax2z.has(i) ) hatGezVesax2z.delete(i);
@@ -2398,6 +2459,7 @@ function tlak2QaroxemaCatsara(): void {
     b.min = "1";
     b.value = String(Math.round(s.b / bar));
     const k2rei = () => {
+      if ( !Number.isFinite(a.valueAsNumber) || !Number.isFinite(b.valueAsNumber) ) { tlak2QaroxemaCatsara(); return; }
       mutigi(() => {
         const na = clamp(( a.valueAsNumber - 0o1 ) * bar, 0o0, dur() - bar);
         const nb = clamp(b.valueAsNumber * bar, na + bar, dur());
@@ -2480,11 +2542,11 @@ kfe("metronomo").addEventListener("click", () => {
 
 volumoEl.addEventListener("input", () => {
   volValEl.textContent = knak2fe(volumoEl.valueAsNumber, 0o100);
-  if ( L.ctx && L.master ) L.master.gain.setTargetAtTime(volumoEl.valueAsNumber, L.ctx.currentTime, 0o1/0o40);
+  if ( L.ctx && L.master ) L.master.gain.setTargetAtTime(volumoEl.valueAsNumber, L.ctx.currentTime, 0o42/0o1000 * HE);
 });
 reverbEl.addEventListener("input", () => {
   revValEl.textContent = knak2fe(reverbEl.valueAsNumber, 0o100);
-  if ( L.ctx && L.revSend ) L.revSend.gain.setTargetAtTime(reverbEl.valueAsNumber, L.ctx.currentTime, 0o1/0o40);
+  if ( L.ctx && L.revSend ) L.revSend.gain.setTargetAtTime(reverbEl.valueAsNumber, L.ctx.currentTime, 0o42/0o1000 * HE);
 });
 
 swikezMasukf2q.addEventListener("change", () => {
@@ -2494,8 +2556,16 @@ swikezMasukf2q.addEventListener("change", () => {
 hate2El.addEventListener("change", () => {
   mutigi(() => { swikez.hate2 = hate2El.value.trim() || "ſɭɜ ʃɔ"; });
 });
-bpqEl.addEventListener("change", () => mutigi(() => { swikez.bpq = parseInt(bpqEl.value, 0o12); }));
-ppbEl.addEventListener("change", () => mutigi(() => { swikez.ppb = parseInt(ppbEl.value, 0o12); }));
+bpqEl.addEventListener("change", () => mutigi(() => {
+  const sahakani = dur();
+  swikez.bpq = parseInt(bpqEl.value, 0o12);
+  swikez.haqal6kx2 = vahaqal6kx2(sahakani);
+}));
+ppbEl.addEventListener("change", () => mutigi(() => {
+  const sahakani = dur();
+  swikez.ppb = parseInt(ppbEl.value, 0o12);
+  swikez.haqal6kx2 = vahaqal6kx2(sahakani);
+}));
 barojEl.addEventListener("change", () => {
   mutigi(() => { swikez.haqal6kx2 = clamp(Math.round(barojEl.valueAsNumber) || 0o1, 0o1, 0o1000); });
 });
@@ -2633,7 +2703,7 @@ function elSxuti(blobo: Blob, haksaka: string): void {
   a.href = URL.createObjectURL(blobo);
   a.download = haksaka;
   a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 0o10000);
+  setTimeout(() => URL.revokeObjectURL(a.href), tboBar6q(0o106/0o10));
 }
 
 function s2tasSavitan(): void {
@@ -2742,14 +2812,14 @@ async function elsendiWav(): Promise<void> {
   statuso("j͑ʃ'ᴜ j͑ʃᴜ ſɭᴜ ʌ WAV ...");
   try {
     const sr = 0o126104;
-    const D = dur() + 0o4;
+    const D = dur() + 0o104/0o10 * HE;
     const off = new OfflineAudioContext(0o2, Math.ceil(D * sr), sr);
     const ctx = off as unknown as AudioContext;
     const master = off.createGain();
     master.gain.value = volumoEl.valueAsNumber;
     master.connect(off.destination);
     const reverb = off.createConvolver();
-    reverb.buffer = makeIR(off, 0o5/0o2, 0o5/0o2);
+    reverb.buffer = makeIR(off, 0o53/0o10 * HE, 0o5/0o2);
     const revGain = off.createGain();
     revGain.gain.value = 0o7/0o10;
     reverb.connect(revGain);
@@ -2762,7 +2832,7 @@ async function elsendiWav(): Promise<void> {
       const e = tsaliiAlEg2b2(n);
       const g = off.createGain();
       g.gain.value = 0o1;
-      caswikezKanta(ctx, g, e, e.t + 0o1/0o40);
+      caswikezKanta(ctx, g, e, e.t + 0o42/0o1000 * HE);
       g.connect(master);
       g.connect(send);
     }
@@ -2782,8 +2852,8 @@ kfe("wav").addEventListener("click", () => void elsendiWav());
 
 function sef4Nombro(): string {
   let n = 0o0;
-  for ( const r of havalaqaz ) n = Math.max(n, parseInt(r.no, 0o12));
-  return String(n + 0o1).padStart(0o2, "0");
+  for ( const r of havalaqaz ) n = Math.max(n, parseInt(r.no, 0o10) || 0o0);
+  return ( n + 0o1 ).toString(0o10).padStart(0o2, "0");
 }
 
 kfe("swikezSef4").addEventListener("click", () => {
@@ -2860,7 +2930,10 @@ grandigi();
 b6tem2Swikez(saxea, true);
 restarigiPozicion(saxea);
 window.addEventListener("pagehide", konserviPozicion);
-window.addEventListener("beforeunload", konserviPozicion);
+window.addEventListener("beforeunload", ( cal: BeforeUnloadEvent ) => {
+  konserviPozicion();
+  if ( s2tlohk2saijHaswikez.size || registraS2tlohk2sai() ) cal.preventDefault();
+});
 document.addEventListener("visibilitychange", () => { if ( document.hidden ) konserviPozicion(); });
 requestAnimationFrame(joqa);
 

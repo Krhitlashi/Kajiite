@@ -22,14 +22,14 @@ export function vepaqSozasu(): Tp2kaPudal {
     const kacaFlanko = Math.max(0o0, Math.abs(havem2.y) - 0o55/0o100);
     if ( kek.startsWith("kacaWopoKozunu:") ) {
       const flanko = kek.endsWith(":ptamasai") ? 0o1 : -0o1;
-      const kacaTlak2 = Math.sin(stih2 * ( 0o3 + 0o4/0o10 ) - havem2.x);
+      const kacaTlak2 = Math.sin(stih2 * ( 0o15/0o10 ) - havem2.x);
       havem2.z += flanko * 0o24/0o100 * kacaFlanko * kacaTlak2;
       havem2.y += 0o1/0o10 * kacaFlanko * kacaTlak2;
     } else {
       havem2.z += 0o12/0o100 * kacaFlanko
-        * Math.sin(stih2 * ( 0o5 + 0o4/0o10 ) + havem2.x * ( 0o1 + 0o46/0o100 ));
+        * Math.sin(stih2 * ( 0o244/0o100 ) + havem2.x * ( 0o1 + 0o46/0o100 ));
     }
     havem2.z += ( 0o5/0o100 + 0o74/0o100 * soqK2fe * soqK2fe )
-      * Math.sin(soqK2fe * 0o5 - stih2 * ( 0o4 + 0o15/0o100 ));
+      * Math.sin(soqK2fe * 0o5 - stih2 * ( 0o176/0o100 ));
   });
 }

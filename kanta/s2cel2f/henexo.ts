@@ -2,6 +2,7 @@
 
 import * as THREE from "three";
 import { laqaziSargxaTlohk2nik2p2 } from "../tahaq/scena/3ohk2nik2p2.js";
+import { tbo } from "../k2fe/s2cax2l.js";
 
 export interface EnkondukajHasukf2qani {
   p2t6zo: HTMLCanvasElement;
@@ -47,7 +48,7 @@ export function kf2Enkonduko( hasukf2qani: EnkondukajHasukf2qani ): Enkonduko {
 
 // ⟨ ſɭэ ֭ſɭэ 📃 ⟩
 
-  const STIH2PLOTEQ = 0o1000;
+  const STIH2PLOTEQ = 0o106/0o100;
   const STIH2K2FE = 0o10;
   let saxeTlakakai = -Infinity;
   let k2feTlakakai = 0o0;
@@ -73,10 +74,10 @@ export function kf2Enkonduko( hasukf2qani: EnkondukajHasukf2qani ): Enkonduko {
       catahaq.updateProjectionMatrix();
       k2fcakuk.setSize(innerWidth, innerHeight);
     }
-    const stih2 = performance.now();
+    const stih2 = tbo(performance.now());
     if ( stih2 - saxeTlakakai >= Math.max(STIH2PLOTEQ, k2feTlakakai * STIH2K2FE) ) {
       saxeTlakakai = stih2;
-      const k2feTafkaq = ( stih2 / 0o1000 ) * 0o1/0o10;
+      const k2feTafkaq = stih2 * 0o35/0o400;
       catahaq.position.set(Math.cos(k2feTafkaq) * 0o110, 0o30 + Math.sin(k2feTafkaq * 0o1/0o2) * 0o4, Math.sin(k2feTafkaq) * 0o110);
       catahaq.lookAt(0o0, 0o10, 0o0);
       try {
@@ -86,7 +87,7 @@ export function kf2Enkonduko( hasukf2qani: EnkondukajHasukf2qani ): Enkonduko {
         laqaziSargxaTlohk2nik2p2(b6tem2Kfe, tlohk2nik2p2);
         return;
       }
-      k2feTlakakai = performance.now() - stih2;
+      k2feTlakakai = tbo(performance.now()) - stih2;
     }
     k2fK2feRaf = true;
     requestAnimationFrame(vepaqJaqaz);

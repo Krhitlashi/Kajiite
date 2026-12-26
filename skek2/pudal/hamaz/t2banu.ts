@@ -47,8 +47,8 @@ export const T2BANUP6KPUL6DA = T2BANUL6DAH6TUNI / Math.sqrt(
 
 export const TU5EKANIT2BANUSAISAK = 0o14/0o1000;
 export const TU5EKANIT2BANUSAIFATA = 0o1/0o40;
-export const TU5EKANIT2BANUSAIK6H6H6TUNI = 0o33/0o10;
-export const TU5EKANIT2BANUSAIK6H6SAHAK = 0o12/0o100;
+export const TU5EKANIT2BANUSAIK6H6H6TUNI = 0o72/0o10;
+export const TU5EKANIT2BANUSAIK6H6SAHAK = 0o253/0o1000;
 export function t2banu12tani(vepat6: number): number {
   const kof = 0o3/0o2;
   return Math.pow(Math.max(0o0, 0o1 - Math.pow(Math.abs(vepat6), kof)), 0o1 / kof);

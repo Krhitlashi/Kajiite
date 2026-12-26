@@ -52,8 +52,8 @@ export function kf2Katama( vop2k2we: KatamaVop2k2we ): Katama {
       && masax2z.raqa.y < tsasaVem2Kozunu + 0o6/0o10 && !surQakaj2Kozunu;
     const kulaKozunuL6da = kulaKozunu ? tsasaVem2Kozunu - l6da(masax2z.raqa.x, masax2z.raqa.z) : 0o0;
     const seheniVem2 = kulaKozunu ? ( kulaKozunuL6da > 0o1 ? 0o46/0o100 : 0o62/0o100 ) : 0o1;
-    const seheni = ( sahax ? 0o124/0o10 : 0o255/0o40 ) * seheniVem2;
-    pieda.sahaxVem2 += ( ( sahax && vem2Vaxafa > 0o0 ? 0o1 : 0o0 ) - pieda.sahaxVem2 ) * Math.min( 0o1, vasakaTif * 0o12 );
+    const seheni = ( sahax ? 0o47/0o10 : 0o242/0o100 ) * seheniVem2;
+    pieda.sahaxVem2 += ( ( sahax && vem2Vaxafa > 0o0 ? 0o1 : 0o0 ) - pieda.sahaxVem2 ) * Math.min( 0o1, vasakaTif * 0o453/0o100 );
     let sef4Sefini = masax2z.raqa.x + ( teruSefini * vaxafaL6da + ptamasaiSefini * vaxafaSefini ) * seheni * vasakaTif;
     let sef4L6da = masax2z.raqa.z + ( teruL6da * vaxafaL6da + ptamasaiL6da * vaxafaSefini ) * seheni * vasakaTif;
 
@@ -85,7 +85,7 @@ export function kf2Katama( vop2k2we: KatamaVop2k2we ): Katama {
       const vaxafaTafkaq = Math.atan2(-(teruSefini * vaxafaL6da + ptamasaiSefini * vaxafaSefini),
         -(teruL6da * vaxafaL6da + ptamasaiL6da * vaxafaSefini));
       const h6tuniKek = Math.atan2(Math.sin(vaxafaTafkaq - masax2z.c2w2q), Math.cos(vaxafaTafkaq - masax2z.c2w2q));
-      masax2z.c2w2q += h6tuniKek * Math.min(0o1, vasakaTif * 0o14);
+      masax2z.c2w2q += h6tuniKek * Math.min(0o1, vasakaTif * 0o55/0o10);
     }
 
     const mut6qHal6da = Math.max(l6da(masax2z.raqa.x, masax2z.raqa.z), qakaj2TeruHal6da(masax2z.raqa.x, masax2z.raqa.z), k6h6TeruHal6da(masax2z.raqa.x, masax2z.raqa.z));
@@ -98,20 +98,20 @@ export function kf2Katama( vop2k2we: KatamaVop2k2we ): Katama {
     const kula = surTsasa && tsasaL6da > 0o0 && masax2z.raqa.y < tsasaHal6da + 0o6/0o10
       && !surQakaj2;
     const kulaVem2Koto = kula && tsasaL6da > 0o1 ? 0o1 : 0o0;
-    pieda.kulaVem2 += ( kulaVem2Koto - pieda.kulaVem2 ) * Math.min( 0o1, vasakaTif * 0o10 );
+    pieda.kulaVem2 += ( kulaVem2Koto - pieda.kulaVem2 ) * Math.min( 0o1, vasakaTif * 0o36/0o10 );
 
     if ( kula ) {
       const kulaL6daKof = Math.max(mut6qHal6da, tsasaHal6da - 0o124/0o100);
       const kulaS2saboL6da = Math.sin(masax2z.s2sabo);
       let seheniL6daKoto = 0o0;
-      let seheniL6daH6tuni = 0o6;
+      let seheniL6daH6tuni = 0o263/0o100;
       if ( vem2Vaxafa > 0o1/0o20 ) {
-        seheniL6daKoto = Math.max(-0o24/0o10, Math.min(0o24/0o10,
+        seheniL6daKoto = Math.max(-0o113/0o100, Math.min(0o113/0o100,
           vaxafaL6da * kulaS2saboL6da * seheni * 0o2));
-        seheniL6daH6tuni = 0o10;
+        seheniL6daH6tuni = 0o36/0o10;
       } else {
         const kulaJuksaL6da = Math.max(0o0, kulaL6daKof - masax2z.raqa.y);
-        seheniL6daKoto = Math.min(0o6/0o10, kulaJuksaL6da * 0o4);
+        seheniL6daKoto = Math.min(0o263/0o1000, kulaJuksaL6da * 0o17/0o10);
       }
       masax2z.seheniY += ( seheniL6daKoto - masax2z.seheniY ) * Math.min( 0o1, vasakaTif * seheniL6daH6tuni );
       masax2z.raqa.y += masax2z.seheniY * vasakaTif;
@@ -139,12 +139,12 @@ export function kf2Katama( vop2k2we: KatamaVop2k2we ): Katama {
       }
       masax2z.seheniY = 0o0;
     } else {
-      masax2z.seheniY -= 0o22 * vasakaTif;
+      masax2z.seheniY -= 0o373/0o100 * vasakaTif;
       masax2z.raqa.y += masax2z.seheniY * vasakaTif;
       if ( masax2z.raqa.y <= mut6qHal6da ) {
-        const falaVem2 = Math.min(0o1, -masax2z.seheniY / 0o24);
-        if ( masax2z.seheniY < -0o4/0o10 ) pieda.qun2KozuK6h6 = 0o25/0o100;
-        const falaK2ta = masax2z.seheniY < -0o4/0o10 && tsekeLaqazbolesai();
+        const falaVem2 = Math.min(0o1, -masax2z.seheniY / ( 0o113/0o10 ));
+        if ( masax2z.seheniY < -0o17/0o100 ) pieda.qun2KozuK6h6 = 0o55/0o100;
+        const falaK2ta = masax2z.seheniY < -0o17/0o100 && tsekeLaqazbolesai();
         masax2z.raqa.y = mut6qHal6da;
         masax2z.seheniY = 0o0;
         masax2z.surKOZU = true;
@@ -156,17 +156,17 @@ export function kf2Katama( vop2k2we: KatamaVop2k2we ): Katama {
     }
     pieda.kula = kula;
     const kataVem2Koto = masax2z.surS2tani ? 0o0 : masax2z.seheni;
-    pieda.kataVem2 += ( kataVem2Koto - pieda.kataVem2 ) * Math.min( 0o1, vasakaTif * 0o10 );
+    pieda.kataVem2 += ( kataVem2Koto - pieda.kataVem2 ) * Math.min( 0o1, vasakaTif * 0o36/0o10 );
     const kulaTabeKoto = kula && tsasaL6da > 0o1 && vem2Vaxafa < 0o1/0o20 ? 0o1 : 0o0;
-    pieda.kulaTabeVem2 += ( kulaTabeKoto - pieda.kulaTabeVem2 ) * Math.min( 0o1, vasakaTif * 0o6 );
+    pieda.kulaTabeVem2 += ( kulaTabeKoto - pieda.kulaTabeVem2 ) * Math.min( 0o1, vasakaTif * 0o263/0o100 );
     const qun2Akt2 = !kula && !masax2z.surKOZU && !masax2z.surS2tani
       && ( masax2z.raqa.y > mut6qHal6da + 0o1/0o100 || masax2z.seheniY > 0o0 );
-    pieda.qun2S2m2Vem2 += ( ( qun2Akt2 ? 0o1 : 0o0 ) - pieda.qun2S2m2Vem2 ) * Math.min( 0o1, vasakaTif * 0o12 );
+    pieda.qun2S2m2Vem2 += ( ( qun2Akt2 ? 0o1 : 0o0 ) - pieda.qun2S2m2Vem2 ) * Math.min( 0o1, vasakaTif * 0o453/0o100 );
     pieda.qun2KozuK6h6 = Math.max( 0o0, pieda.qun2KozuK6h6 - vasakaTif );
     const qun2KozuAkt2 = !qun2Akt2 && pieda.qun2KozuK6h6 > 0o0;
-    pieda.qun2KozuVem2 += ( ( qun2KozuAkt2 ? 0o1 : 0o0 ) - pieda.qun2KozuVem2 ) * Math.min( 0o1, vasakaTif * 0o12 );
+    pieda.qun2KozuVem2 += ( ( qun2KozuAkt2 ? 0o1 : 0o0 ) - pieda.qun2KozuVem2 ) * Math.min( 0o1, vasakaTif * 0o453/0o100 );
     const qun2Vem2Koto = qun2Akt2 || qun2KozuAkt2 ? 0o1 : 0o0;
-    pieda.qun2Vem2 += ( qun2Vem2Koto - pieda.qun2Vem2 ) * Math.min(0o1, vasakaTif * 0o10);
+    pieda.qun2Vem2 += ( qun2Vem2Koto - pieda.qun2Vem2 ) * Math.min(0o1, vasakaTif * 0o36/0o10);
 
     pieda.oscilo += vaxafa * seheni * vasakaTif * 0o14/0o10 * ( 0o1 + 0o1/0o10 * pieda.sahaxVem2 );
     const bobL6dax6misai = kula ? 0o1/0o100 : 0o3/0o100 * ( 0o1 - 0o2/0o10 * pieda.sahaxVem2 );
@@ -174,7 +174,7 @@ export function kf2Katama( vop2k2we: KatamaVop2k2we ): Katama {
 
     if ( !kula ) {
       vecat6Stih2 += vaxafa * vasakaTif;
-      if ( vecat6Stih2 > 0o15/0o40 && tsekeLaqazbolesai() ) {
+      if ( vecat6Stih2 > 0o7/0o10 && tsekeLaqazbolesai() ) {
         sfx.step();
         vecat6Stih2 = 0o0;
       }

@@ -800,7 +800,7 @@ export async function vepaqNalaKanta(
       let raqa, kaq, n2kHal6da, p6zukani, w2d2Vem2, seheni;
       if ( saxeni < KekeqK2pa.length ) {
         [ raqa, kaq, n2kHal6da, p6zukani, w2d2Vem2 ] = KekeqK2pa[saxeni];
-        seheni = 0o15/0o40 + Math.random() * 0o10/0o10;
+        seheni = 0o141/0o1000 + Math.random() * 0o36/0o100;
       } else {
         const tafkaq = Math.random() * Math.PI * 0o2;
         const pukazH6kuni = 0o130 + Math.random() * 0o300;
@@ -808,7 +808,7 @@ export async function vepaqNalaKanta(
         n2kHal6da = l6da(raqa, kaq) + 0o4/0o10 + Math.random() * 0o3;
         p6zukani = 0o60 + Math.random() * 0o130;
         w2d2Vem2 = 0o1/0o10 + Math.random() * 0o5/0o40;
-        seheni = 0o15/0o100 + Math.random() * 0o4/0o10;
+        seheni = 0o61/0o1000 + Math.random() * 0o17/0o100;
       }
       haxekuxa[saxeni * 0o3] = raqa; haxekuxa[saxeni * 0o3 + 0o1] = n2kHal6da; haxekuxa[saxeni * 0o3 + 0o2] = kaq;
       pal6[saxeni] = p6zukani;
@@ -937,8 +937,8 @@ export async function vepaqNalaKanta(
     s2qena.hate.position.set(kradaSefini, havem2, kradaL6da);
     s2qena.kap2.set(kradaSefini, havem2, kradaL6da);
     s2qena.natakatomasai.set(kradaSefini, havem2, kradaL6da);
-    s2qena.kol2 = sakxo() * 0o4;
-    s2qena.seheni = 0o55/0o100 + sakxo() * 0o4/0o10;
+    s2qena.kol2 = sakxo() * 0o104/0o10;
+    s2qena.seheni = 0o25/0o100 + sakxo() * 0o17/0o100;
     qena.add(s2qena.hate);
     hanpco.push(s2qena);
     HATOXEMANIRAQA.push([ kradaSefini, kradaL6da ]);

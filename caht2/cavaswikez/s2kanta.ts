@@ -1,7 +1,7 @@
 // ≺⧼ j͑ʃп́ꞇ ſɭɔƴ ʌ j͑ʃɹ ſɭᴜ }ʃƨᴜ 🎵 ⧽≻
 
 import type { Hate, HateCal, Qaroxema } from "../../skek2/bole/swikez/habal/hahunaq.js";
-import { caxomani } from "../../skek2/bole/swikez/habal/tif.js";
+import { HE, caxomani } from "../../skek2/bole/swikez/habal/tif.js";
 import { KNAK2FECAJASAI, knak2fecajasai } from "../../kanta/k2fe/s2cax2l.js";
 
 export type { Hate, HateCal } from "../../skek2/bole/swikez/habal/hahunaq.js";
@@ -69,6 +69,10 @@ export function k2fK2fe(k2fe: number, domani: number): string {
   return k61e + "0o" + ( h6kuni / vap6zukani ).toString(0o10) + " / 0o" + ( domani / vap6zukani ).toString(0o10);
 }
 
+function k2fHe(stih2: number): string {
+  return k2fK2fe(stih2 / HE, 0o30000);
+}
+
 function vefalK2fe(k2fe: string): number {
   let vem2 = 0o0;
   for ( const caxef2 of k2fe ) {
@@ -84,11 +88,11 @@ export function generiSwikez(d: SwikezVop2): string {
   const dur = d.haqal6kx2 * bar;
   const hatsal2 = [ ...d.hatsal2 ].sort(( a, b ) => a.t - b.t || a.id - b.id);
   const hacalSak = hatsal2.map(nt => {
-    const hakek = [ "t: " + k2fK2fe(nt.t, 0o10000), "i: " + JSON.stringify(nt.i) ];
+    const hakek = [ "t: " + k2fHe(nt.t), "i: " + JSON.stringify(nt.i) ];
     if ( nt.i !== "guiro" ) hakek.push("f: " + k2fK2fe(nt.f, 0o100));
-    hakek.push("d: " + k2fK2fe(nt.d, 0o10000));
+    hakek.push("d: " + k2fHe(nt.d));
     hakek.push("v: " + k2fK2fe(nt.v, 0o100));
-    if ( nt.dur != null ) hakek.push("dur: " + k2fK2fe(nt.dur, 0o10000));
+    if ( nt.dur != null ) hakek.push("dur: " + k2fHe(nt.dur));
     if ( nt.cresc ) hakek.push("cresc: 1");
     if ( nt.toot ) hakek.push("toot: true");
     if ( nt.g != null ) hakek.push("g: 0o" + nt.g.toString(0o10));
@@ -96,20 +100,20 @@ export function generiSwikez(d: SwikezVop2): string {
     return "    { " + hakek.join(", ") + " },";
   });
   const hasakQaroxema = [ ...d.secs ].sort(( a, b ) => a.a - b.a).map(s =>
-    "    { n: " + JSON.stringify(s.n) + ", a: " + k2fK2fe(s.a, 0o10000) + ", b: " + k2fK2fe(s.b, 0o10000) + " },");
+    "    { n: " + JSON.stringify(s.n) + ", a: " + k2fHe(s.a) + ", b: " + k2fHe(s.b) + " },");
   const hasakGrupo = d.grupoj.map(g => {
     const notoj = g.notes.map(nt => {
       const hakek = [
-        "t: " + k2fK2fe(nt.t, 0o10000), "f: " + k2fK2fe(nt.f, 0o100),
-        "d: " + k2fK2fe(nt.d, 0o10000), "v: " + k2fK2fe(nt.v, 0o100),
+        "t: " + k2fHe(nt.t), "f: " + k2fK2fe(nt.f, 0o100),
+        "d: " + k2fHe(nt.d), "v: " + k2fK2fe(nt.v, 0o100),
       ];
-      if ( nt.dur != null ) hakek.push("dur: " + k2fK2fe(nt.dur, 0o10000));
+      if ( nt.dur != null ) hakek.push("dur: " + k2fHe(nt.dur));
       if ( nt.cresc ) hakek.push("cresc: true");
       if ( nt.toot ) hakek.push("toot: true");
       return "{ " + hakek.join(", ") + " }";
     });
     return "    { id: 0o" + g.id.toString(0o10) + ", n: " + JSON.stringify(g.n) + ", i: " + JSON.stringify(g.i)
-      + ", len: " + k2fK2fe(g.len, 0o10000) + ", notes: [ " + notoj.join(", ") + " ] },";
+      + ", len: " + k2fHe(g.len) + ", notes: [ " + notoj.join(", ") + " ] },";
   });
   const ksaka = d.no + "_·_" + d.hate2.replace( /[^\p{L}\p{M}\p{N}.-]/gu, ( kef ) => {
     if ( kef === " " ) return "_";
@@ -122,6 +126,7 @@ export function generiSwikez(d: SwikezVop2): string {
     "// " + knak2fecajasai(d.ppb, 0o0) + " j͑ʃᴜꞇ ʌ ɭʃɜᴜ̩ ɭʃɜƽ ⟅",
     "",
     "import type { BoleEg2b2, Hate, Qaroxema, SpuroDateno } from \"../habal/hahunaq.js\";",
+    "import { tboSwikez } from \"../habal/tif.js\";",
     "",
     "export function kf2Swikez" + n + "(): SpuroDateno {",
     "  const ev: BoleEg2b2[] = [",
@@ -133,7 +138,7 @@ export function generiSwikez(d: SwikezVop2): string {
     "  const secs: Qaroxema[] = [",
     ...hasakQaroxema,
     "  ];",
-    "  return { events: ev.sort(( a, b ) => a.t - b.t), bpq: 0o" + d.bpq.toString(0o10) + ", ppb: 0o" + d.ppb.toString(0o10) + ", dur: " + k2fK2fe(dur, 0o10000) + ", grupoj, secs };",
+    "  return tboSwikez({ events: ev.sort(( a, b ) => a.t - b.t), bpq: 0o" + d.bpq.toString(0o10) + ", ppb: 0o" + d.ppb.toString(0o10) + ", dur: " + k2fHe(dur) + ", grupoj, secs });",
     "}",
     "",
   ].join("\n");
@@ -154,6 +159,7 @@ export function kf2Swikez(havalaqaz: Registro[]): string {
   for ( const r of hahaxe )
     hax2pa.push("import { kf2Swikez" + parseInt(r.no, 0o12) + " } from \"./haswikez/swikez-" + r.no + ".js\";");
   hax2pa.push(
+    "import { kunHate } from \"./haswikez/hagrupoj.js\";",
     "",
     "export interface Vek2fe {",
     "  no: string;",
@@ -168,7 +174,7 @@ export function kf2Swikez(havalaqaz: Registro[]): string {
     const tit = r.titolCatlaq ? "AIH[" + JSON.stringify(r.titolCatlaq) + "]" : JSON.stringify(r.hate2);
     hax2pa.push("  { no: " + JSON.stringify(r.no) + ", title: " + tit
       + ", instrs: [ " + r.instrs.map(x => JSON.stringify(x)).join(", ")
-      + " ], data: kf2Swikez" + parseInt(r.no, 0o12) + "() },");
+      + " ], data: kunHate(" + JSON.stringify(r.no) + ", kf2Swikez" + parseInt(r.no, 0o12) + "()) },");
   }
   hax2pa.push("];", "");
   return hax2pa.join("\n");
@@ -323,11 +329,12 @@ export function parziSwikez(s2banani: string): SwikezVop2 | null {
     const evResto = eltiri(s2banani, "const ev: BoleEg2b2[] = ");
     const secResto = eltiri(s2banani, "const secs: Qaroxema[] = ");
     const grResto = eltiri(s2banani, "const grupoj: Hate[] = ");
-    const durM = /dur: ([^,]+), grupoj, secs \};/.exec(s2banani) ?? /dur: ([^,]+), secs \};/.exec(s2banani);
+    const durM = /dur: ([^,]+), grupoj, secs \}\)?;/.exec(s2banani) ?? /dur: ([^,]+), secs \}\)?;/.exec(s2banani);
     if ( !evResto || !secResto || !durM ) return null;
     const ev = new Parzilo(evResto).skek2();
     const secs = new Parzilo(secResto).skek2() as Qaroxema[];
-    const dur = new Parzilo(durM[0o1]).adicio();
+    const stih2P6zukani = /return tboSwikez\(/.test(s2banani) ? HE : 0o1;
+    const dur = new Parzilo(durM[0o1]).adicio() * stih2P6zukani;
     if ( !Array.isArray(ev) || !Array.isArray(secs) || !Number.isFinite(dur) ) return null;
     const hatsal2: Tsalii[] = [];
     let id = 0o1;
@@ -336,12 +343,12 @@ export function parziSwikez(s2banani: string): SwikezVop2 | null {
       if ( typeof o.t !== "number" || typeof o.d !== "number" || typeof o.i !== "string" ) return null;
       const nt: Tsalii = {
         id: id++,
-        t: o.t,
+        t: o.t * stih2P6zukani,
         i: o.i,
         f: typeof o.f === "number" ? o.f : 0o0,
-        d: o.d,
+        d: o.d * stih2P6zukani,
         v: typeof o.v === "number" ? o.v : 0o6/0o10,
-        dur: typeof o.dur === "number" ? o.dur : undefined,
+        dur: typeof o.dur === "number" ? o.dur * stih2P6zukani : undefined,
         cresc: !!o.cresc,
         toot: !!o.toot,
       };
@@ -349,8 +356,11 @@ export function parziSwikez(s2banani: string): SwikezVop2 | null {
       if ( typeof o.gi === "number" ) nt.gi = o.gi;
       hatsal2.push(nt);
     }
-    for ( const s of secs )
+    for ( const s of secs ) {
       if ( typeof s.n !== "string" || typeof s.a !== "number" || typeof s.b !== "number" ) return null;
+      s.a *= stih2P6zukani;
+      s.b *= stih2P6zukani;
+    }
     const haqal6kx2 = Math.max(0o1, Math.round(dur / ( caxomani(bpq) * ppb )));
     const instrs = [ ...new Set(hatsal2.map(n => n.i)) ];
     let grupoj: Hate[] = [];
@@ -364,13 +374,13 @@ export function parziSwikez(s2banani: string): SwikezVop2 | null {
         for ( const nt of o.notes ) {
           const q = nt as Record<string, unknown>;
           if ( typeof q.t !== "number" || typeof q.f !== "number" || typeof q.d !== "number" || typeof q.v !== "number" ) return null;
-          const noto: HateCal = { t: q.t, f: q.f, d: q.d, v: q.v };
-          if ( typeof q.dur === "number" ) noto.dur = q.dur;
+          const noto: HateCal = { t: q.t * stih2P6zukani, f: q.f, d: q.d * stih2P6zukani, v: q.v };
+          if ( typeof q.dur === "number" ) noto.dur = q.dur * stih2P6zukani;
           if ( q.cresc ) noto.cresc = true;
           if ( q.toot ) noto.toot = true;
           notes.push(noto);
         }
-        grupoj.push({ id: o.id, n: o.n, i: o.i, len: o.len, notes });
+        grupoj.push({ id: o.id, n: o.n, i: o.i, len: o.len * stih2P6zukani, notes });
       }
     }
     return { no, hate2, titolCatlaq: null, bpq, ppb, haqal6kx2, hatsal2, secs, instrs, grupoj };

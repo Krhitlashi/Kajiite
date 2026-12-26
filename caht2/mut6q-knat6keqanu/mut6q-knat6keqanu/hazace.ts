@@ -509,7 +509,7 @@ export function tlak2Ca1araS2HaCsaRa(): void {
       + hasukf2qani.map(( op, BaHaSkeK2 ) => "<option value=\"" + BaHaSkeK2 + "\"" + ( ca1araS2Ha[ca3aq] === BaHaSkeK2 ? " selected" : "" ) + ">" + op + "</option>").join("")
       + "</select></label>";
   };
-  html += glitilo("ſןᴜ j͐ʃэ", "p6zuk", 0o1/0o4, 0o3, 0o1/0o20, "");
+  html += glitilo("ſןᴜ j͐ʃэ", "p6zukani", 0o1/0o4, 0o3, 0o1/0o20, "");
   if ( KuMuS2k61o === "npco" ) {
   html += glitilo("j͑ʃɹ j͑ʃᴜ ʃɜ", "s2sabo", 0o0, 0o311/0o40, 0o1/0o20, " rad");
   html += masukf2q("ſɭᴜ ſןɹ", "soqte", Ca1araHasoqteCsaRa);

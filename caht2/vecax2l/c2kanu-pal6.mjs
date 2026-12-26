@@ -169,8 +169,8 @@ const WebGLCoordinateSystem = 2e3;
 * This type represents mouse buttons and interaction types in context of controls.
 *
 * @typedef {Object} ConstantsMouse
-* @property {number} MIDDLE - The left mouse button.
-* @property {number} LEFT - The middle mouse button.
+* @property {number} LEFT - The left mouse button.
+* @property {number} MIDDLE - The middle mouse button.
 * @property {number} RIGHT - The right mouse button.
 * @property {number} ROTATE - A rotate interaction.
 * @property {number} DOLLY - A dolly interaction.
@@ -234,6 +234,26 @@ function arrayNeedsUint32(array) {
 	for (let i = array.length - 1; i >= 0; --i) if (array[i] >= 65535) return true;
 	return false;
 }
+/**
+* Map of typed array constructor names to their constructors.
+* This mapping enables dynamic creation of typed arrays based on string type names.
+*
+* @private
+* @constant
+* @type {Object<string, TypedArrayConstructor>}
+*/
+const TYPED_ARRAYS = {
+	Int8Array,
+	Uint8Array,
+	Uint8ClampedArray,
+	Int16Array,
+	Uint16Array,
+	Int32Array,
+	Uint32Array,
+	Float32Array,
+	Float64Array
+};
+if (typeof Float16Array !== "undefined") TYPED_ARRAYS.Float16Array = Float16Array;
 /**
 * Returns `true` if the given object is a typed array.
 *
@@ -675,10 +695,10 @@ const _lut = [
 * @return {string} The UUID.
 */
 function generateUUID() {
-	const d0 = Math.random() * 4294967295 | 0;
-	const d1 = Math.random() * 4294967295 | 0;
-	const d2 = Math.random() * 4294967295 | 0;
-	const d3 = Math.random() * 4294967295 | 0;
+	const d0 = Math.random() * 0xffffffff | 0;
+	const d1 = Math.random() * 0xffffffff | 0;
+	const d2 = Math.random() * 0xffffffff | 0;
+	const d3 = Math.random() * 0xffffffff | 0;
 	return (_lut[d0 & 255] + _lut[d0 >> 8 & 255] + _lut[d0 >> 16 & 255] + _lut[d0 >> 24 & 255] + "-" + _lut[d1 & 255] + _lut[d1 >> 8 & 255] + "-" + _lut[d1 >> 16 & 15 | 64] + _lut[d1 >> 24 & 255] + "-" + _lut[d2 & 63 | 128] + _lut[d2 >> 8 & 255] + "-" + _lut[d2 >> 16 & 255] + _lut[d2 >> 24 & 255] + _lut[d3 & 255] + _lut[d3 >> 8 & 255] + _lut[d3 >> 16 & 255] + _lut[d3 >> 24 & 255]).toLowerCase();
 }
 /**
@@ -724,11 +744,11 @@ function lerp(x, y, t) {
 */
 function getNormalizationScale(array) {
 	switch (array.constructor) {
-		case Uint32Array: return 4294967295;
+		case Uint32Array: return 0xffffffff;
 		case Uint16Array: return 65535;
 		case Uint8Array:
 		case Uint8ClampedArray: return 255;
-		case Int32Array: return 2147483647;
+		case Int32Array: return 0x7fffffff;
 		case Int16Array: return 32767;
 		case Int8Array: return 127;
 		default: return;
@@ -742,7 +762,7 @@ function getNormalizationScale(array) {
 * @return {number} The denormalized (float) value in the range `[0,1]` or `[-1,1]`
 */
 function denormalize(value, array) {
-	if (array.constructor === Float32Array) return value;
+	if (array.constructor === Float32Array || typeof Float16Array !== "undefined" && array.constructor === Float16Array) return value;
 	const scale = getNormalizationScale(array);
 	if (scale === void 0) throw new Error("THREE.MathUtils: Invalid component type.");
 	return Math.max(value / scale, -1);
@@ -755,7 +775,7 @@ function denormalize(value, array) {
 * @return {number} The normalized value.
 */
 function normalize(value, array) {
-	if (array.constructor === Float32Array) return value;
+	if (array.constructor === Float32Array || typeof Float16Array !== "undefined" && array.constructor === Float16Array) return value;
 	const scale = getNormalizationScale(array);
 	if (scale === void 0) throw new Error("THREE.MathUtils: Invalid component type.");
 	return Math.round(value * scale);
@@ -1197,7 +1217,7 @@ var Vector2 = class {
 		return this.x * v.x + this.y * v.y;
 	}
 	/**
-	* Calculates the cross product of the given vector with this instance.
+	* Calculates the cross product of this vector and the given one (in that order).
 	*
 	* @param {Vector2} v - The vector to compute the cross product with.
 	* @return {number} The result of the cross product.
@@ -2401,7 +2421,7 @@ var Vector3 = class {
 	/**
 	* Applies the given Quaternion to this vector.
 	*
-	* @param {Quaternion} q - The Quaternion.
+	* @param {Quaternion} q - The Quaternion (assumed to be normalized).
 	* @return {Vector3} A reference to this vector.
 	*/
 	applyQuaternion(q) {
@@ -2685,10 +2705,11 @@ var Vector3 = class {
 		return this;
 	}
 	/**
-	* Calculates the cross product of the given vector with this instance.
+	* Calculates the cross product of this vector and the given one (in that order)
+	* and stores the result in this instance.
 	*
 	* @param {Vector3} v - The vector to compute the cross product with.
-	* @return {Vector3} The result of the cross product.
+	* @return {Vector3} A reference to this vector.
 	*/
 	cross(v) {
 		return this.crossVectors(this, v);
@@ -2999,7 +3020,7 @@ const _quaternion$5 = /*@__PURE__*/ new Quaternion();
 * order, while internally they are stored in the {@link Matrix3#elements} array in column-major order.
 * This means that calling:
 * ```js
-* const m = new THREE.Matrix();
+* const m = new THREE.Matrix3();
 * m.set( 11, 12, 13,
 *        21, 22, 23,
 *        31, 32, 33 );
@@ -3756,6 +3777,8 @@ const _tempVec3 = /*@__PURE__*/ new Vector3();
 *
 * Note: After the initial use of a texture, its dimensions, format, and type
 * cannot be changed. Instead, call {@link Texture#dispose} on the texture and instantiate a new one.
+* Changing sampling or upload parameters like wrap modes, filters, anisotropy or `flipY`
+* after the initial use requires setting {@link Texture#needsUpdate} to `true`.
 *
 * @augments EventDispatcher
 */
@@ -3845,7 +3868,7 @@ var Texture = class Texture extends EventDispatcher {
 		*/
 		this.wrapS = wrapS;
 		/**
-		* This defines how the texture is wrapped horizontally and corresponds to
+		* This defines how the texture is wrapped vertically and corresponds to
 		* *V* in UV mapping.
 		*
 		* @type {(RepeatWrapping|ClampToEdgeWrapping|MirroredRepeatWrapping)}
@@ -3974,8 +3997,9 @@ var Texture = class Texture extends EventDispatcher {
 		* If set to `true`, the alpha channel, if present, is multiplied into the
 		* color channels when the texture is uploaded to the GPU.
 		*
-		* Note that this property has no effect when using `ImageBitmap`. You need to
-		* configure premultiply alpha on bitmap creation instead.
+		* Note that with `WebGLRenderer` and the WebGL backend of `WebGPURenderer` this property
+		* has no effect when using `ImageBitmap`. You need to configure premultiply alpha on bitmap
+		* creation instead. The WebGPU backend applies this property to `ImageBitmap` as well.
 		*
 		* @type {boolean}
 		* @default false
@@ -3985,8 +4009,9 @@ var Texture = class Texture extends EventDispatcher {
 		* If set to `true`, the texture is flipped along the vertical axis when
 		* uploaded to the GPU.
 		*
-		* Note that this property has no effect when using `ImageBitmap`. You need to
-		* configure the flip on bitmap creation instead.
+		* Note that with `WebGLRenderer` and the WebGL backend of `WebGPURenderer` this property
+		* has no effect when using `ImageBitmap`. You need to configure the flip on bitmap
+		* creation instead. The WebGPU backend applies this property to `ImageBitmap` as well.
 		*
 		* @type {boolean}
 		* @default true
@@ -4016,8 +4041,8 @@ var Texture = class Texture extends EventDispatcher {
 		*/
 		this.userData = {};
 		/**
-		* This can be used to only update a subregion or specific rows of the texture (for example, just the
-		* first 3 rows). Use the `addUpdateRange()` function to add ranges to this array.
+		* This can be used to only update parts of a data texture (for example, just a few rows).
+		* Use the `addUpdateRange()` function to add ranges to this array.
 		*
 		* @type {Array<Object>}
 		*/
@@ -4062,8 +4087,8 @@ var Texture = class Texture extends EventDispatcher {
 		*/
 		this.isArrayTexture = image && image.depth && image.depth > 1 ? true : false;
 		/**
-		* Indicates whether this texture should be processed by `PMREMGenerator` or not
-		* (only relevant for render target textures).
+		* Counts how many times {@link Texture#needsPMREMUpdate} was set to `true`. Used
+		* by the renderer to detect when the PMREM of this texture must be regenerated.
 		*
 		* @type {number}
 		* @readonly
@@ -4089,19 +4114,22 @@ var Texture = class Texture extends EventDispatcher {
 		this.normalized = false;
 	}
 	/**
-	* The width of the texture in pixels.
+	* The width of the texture in pixels. Returns `0` for cube textures (whose
+	* `image` is an array) and when no image is set.
 	*/
 	get width() {
 		return this.source.getSize(_tempVec3).x;
 	}
 	/**
-	* The height of the texture in pixels.
+	* The height of the texture in pixels. Returns `0` for cube textures (whose
+	* `image` is an array) and when no image is set.
 	*/
 	get height() {
 		return this.source.getSize(_tempVec3).y;
 	}
 	/**
-	* The depth of the texture in pixels.
+	* The depth of the texture in pixels, read from `image.depth`. Returns `0` if the
+	* image has no depth, e.g. for cube textures and image, canvas or video sources.
 	*/
 	get depth() {
 		return this.source.getSize(_tempVec3).z;
@@ -4127,8 +4155,12 @@ var Texture = class Texture extends EventDispatcher {
 	/**
 	* Adds a range of data in the data texture to be updated on the GPU.
 	*
-	* @param {number} start - Position at which to start update.
-	* @param {number} count - The number of components to update.
+	* Update ranges assume four components per texel, so they currently only work with `RGBAFormat`.
+	* Each range must stay within a single row of the texture. To update several rows, add one
+	* range per row. Update ranges are only supported in `WebGLRenderer`.
+	*
+	* @param {number} start - Index of the first array element to update.
+	* @param {number} count - The number of array elements to update.
 	*/
 	addUpdateRange(start, count) {
 		this.updateRanges.push({
@@ -4325,7 +4357,8 @@ var Texture = class Texture extends EventDispatcher {
 	}
 	/**
 	* Setting this property to `true` indicates the engine the PMREM
-	* must be regenerated.
+	* must be regenerated. Note that `WebGLRenderer` only honors this
+	* property for render target textures.
 	*
 	* @type {boolean}
 	* @default false
@@ -4747,8 +4780,9 @@ var Vector4 = class {
 	* @return {Vector4} A reference to this vector.
 	*/
 	setAxisAngleFromQuaternion(q) {
-		this.w = 2 * Math.acos(q.w);
-		const s = Math.sqrt(1 - q.w * q.w);
+		const qw = clamp(q.w, -1, 1);
+		this.w = 2 * Math.acos(qw);
+		const s = Math.sqrt(1 - qw * qw);
 		if (s < 1e-4) {
 			this.x = 1;
 			this.y = 0;
@@ -5147,9 +5181,9 @@ var Vector4 = class {
 *
 * A Note on Row-Major and Column-Major Ordering:
 *
-* The constructor and {@link Matrix3#set} method take arguments in
+* The constructor and {@link Matrix4#set} method take arguments in
 * [row-major](https://en.wikipedia.org/wiki/Row-_and_column-major_order#Column-major_order)
-* order, while internally they are stored in the {@link Matrix3#elements} array in column-major order.
+* order, while internally they are stored in the {@link Matrix4#elements} array in column-major order.
 * This means that calling:
 * ```js
 * const m = new THREE.Matrix4();
@@ -5332,7 +5366,8 @@ var Matrix4 = class Matrix4 {
 		return this;
 	}
 	/**
-	* Set the upper 3x3 elements of this matrix to the values of given 3x3 matrix.
+	* Sets the upper-left 3x3 elements of this matrix to the values of the given 3x3 matrix
+	* and the remaining elements to the identity (the translation is reset).
 	*
 	* @param {Matrix3} m - The 3x3 matrix.
 	* @return {Matrix4} A reference to this matrix.
@@ -5513,7 +5548,8 @@ var Matrix4 = class Matrix4 {
 	}
 	/**
 	* Sets the rotation component of the transformation matrix, looking from `eye` towards
-	* `target`, and oriented by the up-direction.
+	* `target`, and oriented by the up-direction. Following the camera convention, the
+	* negative z-axis of the result points towards `target`. The translation is not modified.
 	*
 	* @param {Vector3} eye - The eye vector.
 	* @param {Vector3} target - The target vector.
@@ -6194,6 +6230,11 @@ var Euler = class Euler {
 	/**
 	* A string representing the order that the rotations are applied.
 	*
+	* three.js uses intrinsic rotations, meaning each rotation is performed around
+	* the local axes of the already rotated object. For `'XYZ'`, the object is rotated
+	* around its local X axis first, then its local Y axis and finally its local Z axis,
+	* which equals the rotation matrix `Rx * Ry * Rz`.
+	*
 	* @type {string}
 	* @default 'XYZ'
 	*/
@@ -6422,7 +6463,7 @@ Euler.DEFAULT_ORDER = "XYZ";
 /**
 * A layers object assigns an 3D object to 1 or more of 32
 * layers numbered `0` to `31` - internally the layers are stored as a
-* bit mask], and by default all 3D objects are a member of layer `0`.
+* bit mask, and by default all 3D objects are a member of layer `0`.
 *
 * This can be used to control visibility - an object must share a layer with
 * a camera to be visible when that camera's view is
@@ -6523,6 +6564,8 @@ const _zAxis = /*@__PURE__*/ new Vector3(0, 0, 1);
 /**
 * Fires when the object has been added to its parent object.
 *
+* Adding 3D objects inside a listener of this event is not supported.
+*
 * @event Object3D#added
 * @type {Object}
 */
@@ -6530,12 +6573,16 @@ const _addedEvent = { type: "added" };
 /**
 * Fires when the object has been removed from its parent object.
 *
+* Removing 3D objects inside a listener of this event is not supported.
+*
 * @event Object3D#removed
 * @type {Object}
 */
 const _removedEvent = { type: "removed" };
 /**
 * Fires when a new child object has been added.
+*
+* Adding 3D objects inside a listener of this event is not supported.
 *
 * @event Object3D#childadded
 * @type {Object}
@@ -6547,6 +6594,8 @@ const _childaddedEvent = {
 /**
 * Fires when a child object has been removed.
 *
+* Removing 3D objects inside a listener of this event is not supported.
+*
 * @event Object3D#childremoved
 * @type {Object}
 */
@@ -6554,6 +6603,8 @@ const _childremovedEvent = {
 	type: "childremoved",
 	child: null
 };
+let _defaultMatrixAutoUpdate = true;
+let _defaultMatrixWorldAutoUpdate = true;
 /**
 * This is the base class for most objects in three.js and provides a set of
 * properties and methods for manipulating objects in 3D space.
@@ -6718,23 +6769,19 @@ var Object3D = class Object3D extends EventDispatcher {
 		* rotation and scale every frame. If set to `false`, the app is responsible for recomputing
 		* the local matrix by calling `updateMatrix()`.
 		*
-		* The default values for all 3D objects is defined by `Object3D.DEFAULT_MATRIX_AUTO_UPDATE`.
-		*
 		* @type {boolean}
 		* @default true
 		*/
-		this.matrixAutoUpdate = Object3D.DEFAULT_MATRIX_AUTO_UPDATE;
+		this.matrixAutoUpdate = _defaultMatrixAutoUpdate;
 		/**
 		* When set to `true`, the engine automatically computes the world matrix from the current local
 		* matrix and the object's transformation hierarchy. If set to `false`, the app is responsible for
 		* recomputing the world matrix by directly updating the `matrixWorld` property.
 		*
-		* The default values for all 3D objects is defined by `Object3D.DEFAULT_MATRIX_WORLD_AUTO_UPDATE`.
-		*
 		* @type {boolean}
 		* @default true
 		*/
-		this.matrixWorldAutoUpdate = Object3D.DEFAULT_MATRIX_WORLD_AUTO_UPDATE;
+		this.matrixWorldAutoUpdate = _defaultMatrixWorldAutoUpdate;
 		/**
 		* When set to `true`, it calculates the world matrix in that frame and resets this property
 		* to `false`.
@@ -6782,7 +6829,7 @@ var Object3D = class Object3D extends EventDispatcher {
 		/**
 		* This value allows the default rendering order of scene graph objects to be
 		* overridden although opaque and transparent objects remain sorted independently.
-		* When this property is set for an instance of {@link Group},all descendants
+		* When this property is set for an instance of {@link Group}, all descendants
 		* objects will be sorted and rendered together. Sorting is from lowest to highest
 		* render order.
 		*
@@ -6798,7 +6845,7 @@ var Object3D = class Object3D extends EventDispatcher {
 		this.animations = [];
 		/**
 		* Custom depth material to be used when rendering to the depth map. Can only be used
-		* in context of meshes. When shadow-casting with a {@link DirectionalLight} or {@link SpotLight},
+		* in context of meshes, lines and points. When shadow-casting with a {@link DirectionalLight} or {@link SpotLight},
 		* if you are modifying vertex positions in the vertex shader you must specify a custom depth
 		* material for proper shadows.
 		*
@@ -6820,8 +6867,10 @@ var Object3D = class Object3D extends EventDispatcher {
 		/**
 		* Whether the 3D object is supposed to be static or not. If set to `true`, it means
 		* the 3D object is not going to be changed after the first render. This includes
-		* geometry and material settings. A static 3D object can be processed by the renderer
-		* slightly faster since certain state checks can be bypassed.
+		* world transform, geometry, and material settings. A static 3D object can be processed
+		* by the renderer slightly faster since certain state checks can be bypassed.
+		*
+		* The flag is not implicitly applied to children.
 		*
 		* Only relevant in context of {@link WebGPURenderer}.
 		*
@@ -6872,6 +6921,8 @@ var Object3D = class Object3D extends EventDispatcher {
 	onAfterShadow() {}
 	/**
 	* A callback that is executed immediately before a 3D object is rendered.
+	* Only invoked for renderable 3D objects like meshes, lines, points or sprites, and for
+	* the scene passed to `render()` (with different arguments).
 	*
 	* @param {Renderer|WebGLRenderer} renderer - The renderer.
 	* @param {Object3D} scene - The scene.
@@ -6883,6 +6934,8 @@ var Object3D = class Object3D extends EventDispatcher {
 	onBeforeRender() {}
 	/**
 	* A callback that is executed immediately after a 3D object is rendered.
+	* Only invoked for renderable 3D objects like meshes, lines, points or sprites, and for
+	* the scene passed to `render()` (with different arguments).
 	*
 	* @param {Renderer|WebGLRenderer} renderer - The renderer.
 	* @param {Object3D} scene - The scene.
@@ -6961,7 +7014,9 @@ var Object3D = class Object3D extends EventDispatcher {
 		return this;
 	}
 	/**
-	* Rotates the 3D object along an axis in world space.
+	* Rotates the 3D object along an axis in world space. The method assumes the
+	* 3D object has no rotated parent; otherwise the axis is interpreted in the
+	* parent's space.
 	*
 	* @param {Vector3} axis - The (normalized) axis vector.
 	* @param {number} angle - The angle in radians.
@@ -7040,6 +7095,7 @@ var Object3D = class Object3D extends EventDispatcher {
 	}
 	/**
 	* Converts the given vector from this 3D object's local space to world space.
+	* The vector is interpreted as a position, so the translation is applied as well.
 	*
 	* @param {Vector3} vector - The vector to convert.
 	* @return {Vector3} The converted vector.
@@ -7049,7 +7105,8 @@ var Object3D = class Object3D extends EventDispatcher {
 		return vector.applyMatrix4(this.matrixWorld);
 	}
 	/**
-	* Converts the given vector from this 3D object's world space to local space.
+	* Converts the given vector from world space to this 3D object's local space.
+	* The vector is interpreted as a position, so the translation is applied as well.
 	*
 	* @param {Vector3} vector - The vector to convert.
 	* @return {Vector3} The converted vector.
@@ -7227,7 +7284,7 @@ var Object3D = class Object3D extends EventDispatcher {
 	*
 	* @param {string} name - The name of the property.
 	* @param {any} value - The value.
-	* @param {Array<Object3D>} result - The method stores the result in this array.
+	* @param {Array<Object3D>} [result=[]] - The method stores the result in this array.
 	* @return {Array<Object3D>} The found 3D objects.
 	*/
 	getObjectsByProperty(name, value, result = []) {
@@ -7247,7 +7304,7 @@ var Object3D = class Object3D extends EventDispatcher {
 		return target.setFromMatrixPosition(this.matrixWorld);
 	}
 	/**
-	* Returns a Quaternion representing the position of the 3D object in world space.
+	* Returns a Quaternion representing the rotation of the 3D object in world space.
 	*
 	* @param {Quaternion} target - The target Quaternion the result is stored to.
 	* @return {Quaternion} The 3D object's rotation in world space.
@@ -7388,10 +7445,13 @@ var Object3D = class Object3D extends EventDispatcher {
 	* @param {boolean} [updateChildren=false] Whether descendant nodes should be updated or not.
 	* @param {boolean} [force=false] - When set to `true`, a recomputation of world matrices is forced even
 	* when {@link Object3D#matrixWorldNeedsUpdate} is `false`.
+	* @return {boolean} Whether the world matrix has changed or not.
 	*/
 	updateWorldMatrix(updateParents, updateChildren, force = false) {
 		const parent = this.parent;
-		if (updateParents === true && parent !== null) parent.updateWorldMatrix(true, false);
+		if (updateParents === true && parent !== null) {
+			if (parent.updateWorldMatrix(true, false) === true) force = true;
+		}
 		if (this.matrixAutoUpdate) this.updateMatrix();
 		if (this.matrixWorldNeedsUpdate || force) {
 			if (this.matrixWorldAutoUpdate === true) {
@@ -7405,6 +7465,7 @@ var Object3D = class Object3D extends EventDispatcher {
 			const children = this.children;
 			for (let i = 0, l = children.length; i < l; i++) children[i].updateWorldMatrix(false, true, force);
 		}
+		return force;
 	}
 	/**
 	* Serializes the 3D object into JSON.
@@ -7444,6 +7505,7 @@ var Object3D = class Object3D extends EventDispatcher {
 		object.renderOrder = this.renderOrder;
 		object.static = this.static;
 		object.matrixAutoUpdate = this.matrixAutoUpdate;
+		object.matrixWorldAutoUpdate = this.matrixWorldAutoUpdate;
 		if (Object.keys(this.userData).length > 0) object.userData = this.userData;
 		object.layers = this.layers.mask;
 		object.matrix = this.matrix.toArray();
@@ -7451,11 +7513,12 @@ var Object3D = class Object3D extends EventDispatcher {
 		if (this.pivot !== null) object.pivot = this.pivot.toArray();
 		if (this.morphTargetDictionary !== void 0) object.morphTargetDictionary = Object.assign({}, this.morphTargetDictionary);
 		if (this.morphTargetInfluences !== void 0) object.morphTargetInfluences = this.morphTargetInfluences.slice();
+		if (this.isMesh) object.count = this.count;
 		if (this.isInstancedMesh) {
 			object.type = "InstancedMesh";
-			object.count = this.count;
 			object.instanceMatrix = this.instanceMatrix.toJSON();
 			if (this.instanceColor !== null) object.instanceColor = this.instanceColor.toJSON();
+			if (this.morphTexture !== null) object.morphTexture = this.morphTexture.toJSON(meta);
 		}
 		if (this.isBatchedMesh) {
 			object.type = "BatchedMesh";
@@ -7624,6 +7687,40 @@ var Object3D = class Object3D extends EventDispatcher {
 		*/
 		this.dispatchEvent({ type: "dispose" });
 	}
+	/**
+	* The default setting for {@link Object3D#matrixAutoUpdate} for
+	* newly created 3D objects.
+	*
+	* @static
+	* @type {boolean}
+	* @default true
+	* @deprecated since r188. Set {@link Object3D#matrixAutoUpdate} per object instead.
+	*/
+	static get DEFAULT_MATRIX_AUTO_UPDATE() {
+		warnOnce("Object3D: \"DEFAULT_MATRIX_AUTO_UPDATE\" has been deprecated. Set \"matrixAutoUpdate\" per object instead.");
+		return _defaultMatrixAutoUpdate;
+	}
+	static set DEFAULT_MATRIX_AUTO_UPDATE(value) {
+		warnOnce("Object3D: \"DEFAULT_MATRIX_AUTO_UPDATE\" has been deprecated. Set \"matrixAutoUpdate\" per object instead.");
+		_defaultMatrixAutoUpdate = value;
+	}
+	/**
+	* The default setting for {@link Object3D#matrixWorldAutoUpdate} for
+	* newly created 3D objects.
+	*
+	* @static
+	* @type {boolean}
+	* @default true
+	* @deprecated since r188. Set {@link Object3D#matrixWorldAutoUpdate} per object instead.
+	*/
+	static get DEFAULT_MATRIX_WORLD_AUTO_UPDATE() {
+		warnOnce("Object3D: \"DEFAULT_MATRIX_WORLD_AUTO_UPDATE\" has been deprecated. Set \"matrixWorldAutoUpdate\" per object instead.");
+		return _defaultMatrixWorldAutoUpdate;
+	}
+	static set DEFAULT_MATRIX_WORLD_AUTO_UPDATE(value) {
+		warnOnce("Object3D: \"DEFAULT_MATRIX_WORLD_AUTO_UPDATE\" has been deprecated. Set \"matrixWorldAutoUpdate\" per object instead.");
+		_defaultMatrixWorldAutoUpdate = value;
+	}
 };
 /**
 * The default up direction for objects, also used as the default
@@ -7634,24 +7731,6 @@ var Object3D = class Object3D extends EventDispatcher {
 * @default (0,1,0)
 */
 Object3D.DEFAULT_UP = /*@__PURE__*/ new Vector3(0, 1, 0);
-/**
-* The default setting for {@link Object3D#matrixAutoUpdate} for
-* newly created 3D objects.
-*
-* @static
-* @type {boolean}
-* @default true
-*/
-Object3D.DEFAULT_MATRIX_AUTO_UPDATE = true;
-/**
-* The default setting for {@link Object3D#matrixWorldAutoUpdate} for
-* newly created 3D objects.
-*
-* @static
-* @type {boolean}
-* @default true
-*/
-Object3D.DEFAULT_MATRIX_WORLD_AUTO_UPDATE = true;
 /**
 * This is almost identical to an {@link Object3D}. Its purpose is to
 * make working with groups of objects syntactically clearer.
@@ -7684,154 +7763,154 @@ var Group = class extends Object3D {
 	}
 };
 const _colorKeywords = {
-	"aliceblue": 15792383,
-	"antiquewhite": 16444375,
+	"aliceblue": 0xf0f8ff,
+	"antiquewhite": 0xfaebd7,
 	"aqua": 65535,
 	"aquamarine": 8388564,
-	"azure": 15794175,
-	"beige": 16119260,
-	"bisque": 16770244,
+	"azure": 0xf0ffff,
+	"beige": 0xf5f5dc,
+	"bisque": 0xffe4c4,
 	"black": 0,
-	"blanchedalmond": 16772045,
+	"blanchedalmond": 0xffebcd,
 	"blue": 255,
 	"blueviolet": 9055202,
-	"brown": 10824234,
-	"burlywood": 14596231,
+	"brown": 0xa52a2a,
+	"burlywood": 0xdeb887,
 	"cadetblue": 6266528,
 	"chartreuse": 8388352,
-	"chocolate": 13789470,
-	"coral": 16744272,
+	"chocolate": 0xd2691e,
+	"coral": 0xff7f50,
 	"cornflowerblue": 6591981,
-	"cornsilk": 16775388,
-	"crimson": 14423100,
+	"cornsilk": 0xfff8dc,
+	"crimson": 0xdc143c,
 	"cyan": 65535,
 	"darkblue": 139,
 	"darkcyan": 35723,
-	"darkgoldenrod": 12092939,
-	"darkgray": 11119017,
+	"darkgoldenrod": 0xb8860b,
+	"darkgray": 0xa9a9a9,
 	"darkgreen": 25600,
-	"darkgrey": 11119017,
-	"darkkhaki": 12433259,
+	"darkgrey": 0xa9a9a9,
+	"darkkhaki": 0xbdb76b,
 	"darkmagenta": 9109643,
 	"darkolivegreen": 5597999,
-	"darkorange": 16747520,
-	"darkorchid": 10040012,
+	"darkorange": 0xff8c00,
+	"darkorchid": 0x9932cc,
 	"darkred": 9109504,
-	"darksalmon": 15308410,
+	"darksalmon": 0xe9967a,
 	"darkseagreen": 9419919,
 	"darkslateblue": 4734347,
 	"darkslategray": 3100495,
 	"darkslategrey": 3100495,
 	"darkturquoise": 52945,
 	"darkviolet": 9699539,
-	"deeppink": 16716947,
+	"deeppink": 0xff1493,
 	"deepskyblue": 49151,
 	"dimgray": 6908265,
 	"dimgrey": 6908265,
 	"dodgerblue": 2003199,
-	"firebrick": 11674146,
-	"floralwhite": 16775920,
+	"firebrick": 0xb22222,
+	"floralwhite": 0xfffaf0,
 	"forestgreen": 2263842,
-	"fuchsia": 16711935,
-	"gainsboro": 14474460,
-	"ghostwhite": 16316671,
-	"gold": 16766720,
-	"goldenrod": 14329120,
+	"fuchsia": 0xff00ff,
+	"gainsboro": 0xdcdcdc,
+	"ghostwhite": 0xf8f8ff,
+	"gold": 0xffd700,
+	"goldenrod": 0xdaa520,
 	"gray": 8421504,
 	"green": 32768,
-	"greenyellow": 11403055,
+	"greenyellow": 0xadff2f,
 	"grey": 8421504,
-	"honeydew": 15794160,
-	"hotpink": 16738740,
-	"indianred": 13458524,
+	"honeydew": 0xf0fff0,
+	"hotpink": 0xff69b4,
+	"indianred": 0xcd5c5c,
 	"indigo": 4915330,
-	"ivory": 16777200,
-	"khaki": 15787660,
-	"lavender": 15132410,
-	"lavenderblush": 16773365,
+	"ivory": 0xfffff0,
+	"khaki": 0xf0e68c,
+	"lavender": 0xe6e6fa,
+	"lavenderblush": 0xfff0f5,
 	"lawngreen": 8190976,
-	"lemonchiffon": 16775885,
-	"lightblue": 11393254,
-	"lightcoral": 15761536,
-	"lightcyan": 14745599,
-	"lightgoldenrodyellow": 16448210,
-	"lightgray": 13882323,
+	"lemonchiffon": 0xfffacd,
+	"lightblue": 0xadd8e6,
+	"lightcoral": 0xf08080,
+	"lightcyan": 0xe0ffff,
+	"lightgoldenrodyellow": 0xfafad2,
+	"lightgray": 0xd3d3d3,
 	"lightgreen": 9498256,
-	"lightgrey": 13882323,
-	"lightpink": 16758465,
-	"lightsalmon": 16752762,
+	"lightgrey": 0xd3d3d3,
+	"lightpink": 0xffb6c1,
+	"lightsalmon": 0xffa07a,
 	"lightseagreen": 2142890,
 	"lightskyblue": 8900346,
 	"lightslategray": 7833753,
 	"lightslategrey": 7833753,
-	"lightsteelblue": 11584734,
-	"lightyellow": 16777184,
+	"lightsteelblue": 0xb0c4de,
+	"lightyellow": 0xffffe0,
 	"lime": 65280,
 	"limegreen": 3329330,
-	"linen": 16445670,
-	"magenta": 16711935,
+	"linen": 0xfaf0e6,
+	"magenta": 0xff00ff,
 	"maroon": 8388608,
 	"mediumaquamarine": 6737322,
 	"mediumblue": 205,
-	"mediumorchid": 12211667,
+	"mediumorchid": 0xba55d3,
 	"mediumpurple": 9662683,
 	"mediumseagreen": 3978097,
 	"mediumslateblue": 8087790,
 	"mediumspringgreen": 64154,
 	"mediumturquoise": 4772300,
-	"mediumvioletred": 13047173,
+	"mediumvioletred": 0xc71585,
 	"midnightblue": 1644912,
-	"mintcream": 16121850,
-	"mistyrose": 16770273,
-	"moccasin": 16770229,
-	"navajowhite": 16768685,
+	"mintcream": 0xf5fffa,
+	"mistyrose": 0xffe4e1,
+	"moccasin": 0xffe4b5,
+	"navajowhite": 0xffdead,
 	"navy": 128,
-	"oldlace": 16643558,
+	"oldlace": 0xfdf5e6,
 	"olive": 8421376,
 	"olivedrab": 7048739,
-	"orange": 16753920,
-	"orangered": 16729344,
-	"orchid": 14315734,
-	"palegoldenrod": 15657130,
-	"palegreen": 10025880,
-	"paleturquoise": 11529966,
-	"palevioletred": 14381203,
-	"papayawhip": 16773077,
-	"peachpuff": 16767673,
-	"peru": 13468991,
-	"pink": 16761035,
-	"plum": 14524637,
-	"powderblue": 11591910,
+	"orange": 0xffa500,
+	"orangered": 0xff4500,
+	"orchid": 0xda70d6,
+	"palegoldenrod": 0xeee8aa,
+	"palegreen": 0x98fb98,
+	"paleturquoise": 0xafeeee,
+	"palevioletred": 0xdb7093,
+	"papayawhip": 0xffefd5,
+	"peachpuff": 0xffdab9,
+	"peru": 0xcd853f,
+	"pink": 0xffc0cb,
+	"plum": 0xdda0dd,
+	"powderblue": 0xb0e0e6,
 	"purple": 8388736,
 	"rebeccapurple": 6697881,
-	"red": 16711680,
-	"rosybrown": 12357519,
+	"red": 0xff0000,
+	"rosybrown": 0xbc8f8f,
 	"royalblue": 4286945,
 	"saddlebrown": 9127187,
-	"salmon": 16416882,
-	"sandybrown": 16032864,
+	"salmon": 0xfa8072,
+	"sandybrown": 0xf4a460,
 	"seagreen": 3050327,
-	"seashell": 16774638,
-	"sienna": 10506797,
-	"silver": 12632256,
+	"seashell": 0xfff5ee,
+	"sienna": 0xa0522d,
+	"silver": 0xc0c0c0,
 	"skyblue": 8900331,
 	"slateblue": 6970061,
 	"slategray": 7372944,
 	"slategrey": 7372944,
-	"snow": 16775930,
+	"snow": 0xfffafa,
 	"springgreen": 65407,
 	"steelblue": 4620980,
-	"tan": 13808780,
+	"tan": 0xd2b48c,
 	"teal": 32896,
-	"thistle": 14204888,
-	"tomato": 16737095,
+	"thistle": 0xd8bfd8,
+	"tomato": 0xff6347,
 	"turquoise": 4251856,
-	"violet": 15631086,
-	"wheat": 16113331,
-	"white": 16777215,
-	"whitesmoke": 16119285,
-	"yellow": 16776960,
-	"yellowgreen": 10145074
+	"violet": 0xee82ee,
+	"wheat": 0xf5deb3,
+	"white": 0xffffff,
+	"whitesmoke": 0xf5f5f5,
+	"yellow": 0xffff00,
+	"yellowgreen": 0x9acd32
 };
 const _hslA = {
 	h: 0,
@@ -7847,7 +7926,7 @@ function hue2rgb(p, q, t) {
 	if (t < 0) t += 1;
 	if (t > 1) t -= 1;
 	if (t < 1 / 6) return p + (q - p) * 6 * t;
-	if (t < 1 / 2) return q;
+	if (t < .5) return q;
 	if (t < 2 / 3) return p + (q - p) * 6 * (2 / 3 - t);
 	return p;
 }
@@ -8000,7 +8079,7 @@ var Color = class {
 		return this;
 	}
 	/**
-	* Sets this color from RGB values.
+	* Sets this color from HSL values.
 	*
 	* @param {number} h - Hue value between `0.0` and `1.0`.
 	* @param {number} s - Saturation value between `0.0` and `1.0`.
@@ -8291,6 +8370,7 @@ var Color = class {
 	}
 	/**
 	* Subtracts the RGB values of the given color from the RGB values of this color.
+	* The resulting components are clamped to a minimum of `0`.
 	*
 	* @param {Color} color - The color to subtract.
 	* @return {Color} A reference to this color.
@@ -8370,6 +8450,8 @@ var Color = class {
 	lerpHSL(color, alpha) {
 		this.getHSL(_hslA);
 		color.getHSL(_hslB);
+		if (_hslA.s === 0) _hslA.h = _hslB.h;
+		if (_hslB.s === 0) _hslB.h = _hslA.h;
 		const h = lerp(_hslA.h, _hslB.h, alpha);
 		const s = lerp(_hslA.s, _hslB.s, alpha);
 		const l = lerp(_hslA.l, _hslB.l, alpha);
@@ -8502,16 +8584,18 @@ var Scene = class extends Object3D {
 		*
 		* - A color for defining a uniform colored background.
 		* - A texture for defining a (flat) textured background.
-		* - Cube textures or equirectangular textures for defining a skybox.
+		* - Cube textures, or equirectangular textures with `mapping` set to
+		* `EquirectangularReflectionMapping`, for defining a skybox.
 		*
 		* @type {?(Color|Texture)}
 		* @default null
 		*/
 		this.background = null;
 		/**
-		* Sets the environment map for all physical materials in the scene. However,
-		* it's not possible to overwrite an existing texture assigned to the `envMap`
-		* material property.
+		* Sets the environment map used for image-based lighting of {@link MeshStandardMaterial}
+		* and {@link MeshPhysicalMaterial} (with `WebGLRenderer` also {@link MeshLambertMaterial}
+		* and {@link MeshPhongMaterial}). However, it's not possible to overwrite an existing
+		* texture assigned to the `envMap` material property.
 		*
 		* @type {?Texture}
 		* @default null
@@ -8551,15 +8635,18 @@ var Scene = class extends Object3D {
 		this.backgroundRotation = new Euler();
 		/**
 		* Attenuates the color of the environment. Only influences environment maps
-		* assigned to {@link Scene#environment}.
+		* assigned to {@link Scene#environment}. Materials lit by the scene environment
+		* use this value instead of their own `envMapIntensity`, which only applies to
+		* a material's own `envMap`.
 		*
 		* @type {number}
 		* @default 1
 		*/
 		this.environmentIntensity = 1;
 		/**
-		* The rotation of the environment map in radians. Only influences physical materials
-		* in the scene when {@link Scene#environment} is used.
+		* The rotation of the environment map in radians. Only influences materials
+		* lit by {@link Scene#environment}, which use this value instead of their own
+		* `envMapRotation`.
 		*
 		* @type {Euler}
 		* @default (0,0,0)
@@ -8714,11 +8801,11 @@ var Triangle = class Triangle {
 	* @param {Vector3} p1 - The first corner of the triangle.
 	* @param {Vector3} p2 - The second corner of the triangle.
 	* @param {Vector3} p3 - The third corner of the triangle.
-	* @param {Vector3} v1 - Value to interpolate of first vertex.
-	* @param {Vector3} v2 - Value to interpolate of second vertex.
-	* @param {Vector3} v3 - Value to interpolate of third vertex.
-	* @param {Vector3} target - The target vector that is used to store the method's result.
-	* @return {?Vector3} The interpolated value.
+	* @param {(Vector2|Vector3|Vector4)} v1 - Value to interpolate of first vertex.
+	* @param {(Vector2|Vector3|Vector4)} v2 - Value to interpolate of second vertex.
+	* @param {(Vector2|Vector3|Vector4)} v3 - Value to interpolate of third vertex.
+	* @param {(Vector2|Vector3|Vector4)} target - The target vector that is used to store the method's result.
+	* @return {?(Vector2|Vector3|Vector4)} The interpolated value.
 	*/
 	static getInterpolation(point, p1, p2, p3, v1, v2, v3, target) {
 		if (this.getBarycoord(point, p1, p2, p3, _v3$2) === null) {
@@ -8742,8 +8829,8 @@ var Triangle = class Triangle {
 	* @param {number} i2 - Index of second vertex.
 	* @param {number} i3 - Index of third vertex.
 	* @param {Vector3} barycoord - The barycoordinate value to use to interpolate.
-	* @param {Vector3} target - The target vector that is used to store the method's result.
-	* @return {Vector3} The interpolated attribute value.
+	* @param {(Vector2|Vector3|Vector4)} target - The target vector that is used to store the method's result.
+	* @return {(Vector2|Vector3|Vector4)} The interpolated attribute value.
 	*/
 	static getInterpolatedAttribute(attr, i1, i2, i3, barycoord, target) {
 		_v40.setScalar(0);
@@ -8759,13 +8846,14 @@ var Triangle = class Triangle {
 		return target;
 	}
 	/**
-	* Returns `true` if the triangle is oriented towards the given direction.
+	* Returns `true` if the triangle is front facing when viewed along the given
+	* direction, that is, its normal points against `direction`.
 	*
 	* @param {Vector3} a - The first corner of the triangle.
 	* @param {Vector3} b - The second corner of the triangle.
 	* @param {Vector3} c - The third corner of the triangle.
 	* @param {Vector3} direction - The (normalized) direction vector.
-	* @return {boolean} Whether the triangle is oriented towards the given direction or not.
+	* @return {boolean} Whether the triangle is front facing when viewed along the given direction or not.
 	*/
 	static isFrontFacing(a, b, c, direction) {
 		_v0$2.subVectors(c, b);
@@ -8889,11 +8977,11 @@ var Triangle = class Triangle {
 	* triangle. Returns `null` if the triangle is degenerate.
 	*
 	* @param {Vector3} point - Position of interpolated point.
-	* @param {Vector3} v1 - Value to interpolate of first vertex.
-	* @param {Vector3} v2 - Value to interpolate of second vertex.
-	* @param {Vector3} v3 - Value to interpolate of third vertex.
-	* @param {Vector3} target - The target vector that is used to store the method's result.
-	* @return {?Vector3} The interpolated value.
+	* @param {(Vector2|Vector3|Vector4)} v1 - Value to interpolate of first vertex.
+	* @param {(Vector2|Vector3|Vector4)} v2 - Value to interpolate of second vertex.
+	* @param {(Vector2|Vector3|Vector4)} v3 - Value to interpolate of third vertex.
+	* @param {(Vector2|Vector3|Vector4)} target - The target vector that is used to store the method's result.
+	* @return {?(Vector2|Vector3|Vector4)} The interpolated value.
 	*/
 	getInterpolation(point, v1, v2, v3, target) {
 		return Triangle.getInterpolation(point, this.a, this.b, this.c, v1, v2, v3, target);
@@ -8910,10 +8998,11 @@ var Triangle = class Triangle {
 		return Triangle.containsPoint(point, this.a, this.b, this.c);
 	}
 	/**
-	* Returns `true` if the triangle is oriented towards the given direction.
+	* Returns `true` if the triangle is front facing when viewed along the given
+	* direction, that is, its normal points against `direction`.
 	*
 	* @param {Vector3} direction - The (normalized) direction vector.
-	* @return {boolean} Whether the triangle is oriented towards the given direction or not.
+	* @return {boolean} Whether the triangle is front facing when viewed along the given direction or not.
 	*/
 	isFrontFacing(direction) {
 		return Triangle.isFrontFacing(this.a, this.b, this.c, direction);
@@ -8992,7 +9081,7 @@ var Box3 = class {
 	* @param {Vector3} [min=(Infinity,Infinity,Infinity)] - A vector representing the lower boundary of the box.
 	* @param {Vector3} [max=(-Infinity,-Infinity,-Infinity)] - A vector representing the upper boundary of the box.
 	*/
-	constructor(min = new Vector3(Infinity, Infinity, Infinity), max = new Vector3(-Infinity, -Infinity, -Infinity)) {
+	constructor(min = new Vector3(1e400, 1e400, 1e400), max = new Vector3(-1e400, -1e400, -1e400)) {
 		/**
 		* This flag can be used for type testing.
 		*
@@ -9121,8 +9210,8 @@ var Box3 = class {
 	* @return {Box3} A reference to this bounding box.
 	*/
 	makeEmpty() {
-		this.min.x = this.min.y = this.min.z = Infinity;
-		this.max.x = this.max.y = this.max.z = -Infinity;
+		this.min.x = this.min.y = this.min.z = 1e400;
+		this.max.x = this.max.y = this.max.z = -1e400;
 		return this;
 	}
 	/**
@@ -9198,7 +9287,7 @@ var Box3 = class {
 	* necessary (unless the precise parameter is set to true).
 	*
 	* @param {Object3D} object - The 3D object that should expand the bounding box.
-	* @param {boolean} precise - If set to `true`, the method expands the bounding box
+	* @param {boolean} [precise=false] - If set to `true`, the method expands the bounding box
 	* as little as necessary at the expense of more computation.
 	* @return {Box3} A reference to this bounding box.
 	*/
@@ -9274,6 +9363,7 @@ var Box3 = class {
 	* @return {boolean} Whether the given bounding sphere intersects with this bounding box.
 	*/
 	intersectsSphere(sphere) {
+		if (sphere.isEmpty()) return false;
 		this.clampPoint(sphere.center, _vector$b);
 		return _vector$b.distanceToSquared(sphere.center) <= sphere.radius * sphere.radius;
 	}
@@ -9321,6 +9411,7 @@ var Box3 = class {
 		_v0$1.subVectors(triangle.a, _center);
 		_v1$4.subVectors(triangle.b, _center);
 		_v2$3.subVectors(triangle.c, _center);
+		if (!satForAxes(_aabbAxes, _v0$1, _v1$4, _v2$3, _extents)) return false;
 		_f0.subVectors(_v1$4, _v0$1);
 		_f1.subVectors(_v2$3, _v1$4);
 		_f2.subVectors(_v0$1, _v2$3);
@@ -9352,18 +9443,6 @@ var Box3 = class {
 			-_f2.y,
 			_f2.x,
 			0
-		];
-		if (!satForAxes(axes, _v0$1, _v1$4, _v2$3, _extents)) return false;
-		axes = [
-			1,
-			0,
-			0,
-			0,
-			1,
-			0,
-			0,
-			0,
-			1
 		];
 		if (!satForAxes(axes, _v0$1, _v1$4, _v2$3, _extents)) return false;
 		_triangleNormal.crossVectors(_f0, _f1);
@@ -9488,7 +9567,7 @@ var Box3 = class {
 		};
 	}
 	/**
-	* Returns a serialized structure of the bounding box.
+	* Sets this bounding box from the given serialized structure.
 	*
 	* @param {Object} json - The serialized json to set the box from.
 	* @return {Box3} A reference to this bounding box.
@@ -9521,6 +9600,17 @@ const _center = /*@__PURE__*/ new Vector3();
 const _extents = /*@__PURE__*/ new Vector3();
 const _triangleNormal = /*@__PURE__*/ new Vector3();
 const _testAxis = /*@__PURE__*/ new Vector3();
+const _aabbAxes = [
+	1,
+	0,
+	0,
+	0,
+	1,
+	0,
+	0,
+	0,
+	1
+];
 function satForAxes(axes, v0, v1, v2, extents) {
 	for (let i = 0, j = axes.length - 3; i <= j; i += 3) {
 		_testAxis.fromArray(axes, i);
@@ -9659,7 +9749,7 @@ var BufferAttribute = class extends EventDispatcher {
 	* Flag to indicate that this attribute has changed and should be re-sent to
 	* the GPU. Set this to `true` when you modify the value of the array.
 	*
-	* @type {number}
+	* @type {boolean}
 	* @default false
 	* @param {boolean} value
 	*/
@@ -9677,9 +9767,10 @@ var BufferAttribute = class extends EventDispatcher {
 		return this;
 	}
 	/**
-	* Adds a range of data in the data array to be updated on the GPU.
+	* Adds a range of data in the data array to be updated on the GPU. The ranges are
+	* applied with the next upload triggered via `needsUpdate` and cleared afterwards.
 	*
-	* @param {number} start - Position at which to start update.
+	* @param {number} start - The index into the array (in elements, not items) at which to start the update.
 	* @param {number} count - The number of components to update.
 	*/
 	addUpdateRange(start, count) {
@@ -10158,10 +10249,12 @@ var Sphere = class {
 		return this;
 	}
 	/**
-	* Computes the minimum bounding sphere for list of points.
+	* Computes a bounding sphere for the given list of points.
 	* If the optional center point is given, it is used as the sphere's
 	* center. Otherwise, the center of the axis-aligned bounding box
-	* encompassing the points is calculated.
+	* encompassing the points is calculated. The radius is the distance
+	* to the farthest point, so the result is not necessarily the minimal
+	* bounding sphere.
 	*
 	* @param {Array<Vector3>} points - A list of points in 3D space.
 	* @param {Vector3} [optionalCenter] - The center of the sphere.
@@ -10216,7 +10309,7 @@ var Sphere = class {
 	* @return {boolean} Whether this sphere contains the given point or not.
 	*/
 	containsPoint(point) {
-		return point.distanceToSquared(this.center) <= this.radius * this.radius;
+		return this.radius >= 0 && point.distanceToSquared(this.center) <= this.radius * this.radius;
 	}
 	/**
 	* Returns the closest distance from the boundary of the sphere to the
@@ -10236,6 +10329,7 @@ var Sphere = class {
 	* @return {boolean} Whether this sphere intersects with the given one or not.
 	*/
 	intersectsSphere(sphere) {
+		if (this.isEmpty() || sphere.isEmpty()) return false;
 		const radiusSum = this.radius + sphere.radius;
 		return sphere.center.distanceToSquared(this.center) <= radiusSum * radiusSum;
 	}
@@ -10262,7 +10356,7 @@ var Sphere = class {
 	* will clamp it to the closest point on the edge of the sphere. Points
 	* already inside the sphere will not be affected.
 	*
-	* @param {Vector3} point - The plane to clamp.
+	* @param {Vector3} point - The point to clamp.
 	* @param {Vector3} target - The target vector that is used to store the method's result.
 	* @return {Vector3} The clamped point.
 	*/
@@ -10382,7 +10476,7 @@ var Sphere = class {
 		};
 	}
 	/**
-	* Returns a serialized structure of the bounding sphere.
+	* Sets this bounding sphere from the given serialized structure.
 	*
 	* @param {Object} json - The serialized json to set the sphere from.
 	* @return {Sphere} A reference to this bounding sphere.
@@ -10400,6 +10494,8 @@ const _offset = /*@__PURE__*/ new Vector3();
 const _box$2 = /*@__PURE__*/ new Box3();
 const _boxMorphTargets = /*@__PURE__*/ new Box3();
 const _vector$9 = /*@__PURE__*/ new Vector3();
+const _min = /*@__PURE__*/ new Vector3();
+const _max = /*@__PURE__*/ new Vector3();
 /**
 * A representation of mesh, line, or point geometry. Includes vertex
 * positions, face indices, normals, colors, UVs, and custom attributes
@@ -10524,8 +10620,9 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 		*
 		* Use `addGroup()` and `clearGroups()` to edit groups, rather than modifying this array directly.
 		*
-		* Every vertex and index must belong to exactly one group — groups must not share vertices or
-		* indices, and must not leave vertices or indices unused.
+		* Groups are only used when the 3D object has an array of materials. Groups should not overlap,
+		* since overlapping ranges are rendered (and raycast) more than once. Vertices or indices that are
+		* not part of any group are not rendered.
 		*
 		* @type {Array<Object>}
 		*/
@@ -10552,7 +10649,7 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 		*/
 		this.drawRange = {
 			start: 0,
-			count: Infinity
+			count: 1e400
 		};
 		/**
 		* An object that can be used to store custom data about the geometry.
@@ -10618,7 +10715,7 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 	*
 	* @param {string} name - The attribute name.
 	* @return {BufferAttribute|InterleavedBufferAttribute|undefined} The buffer attribute.
-	* Returns `undefined` if not attribute has been found.
+	* Returns `undefined` if no attribute has been found.
 	*/
 	getAttribute(name) {
 		return this.attributes[name];
@@ -10657,7 +10754,7 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 	* Adds a group to this geometry.
 	*
 	* @param {number} start - The first element in this draw call. That is the first
-	* vertex for non-indexed geometry, otherwise the first triangle index.
+	* vertex for non-indexed geometry, otherwise the offset (in indices) into the index buffer.
 	* @param {number} count - Specifies how many vertices (or indices) are part of this group.
 	* @param {number} [materialIndex=0] - The material array index to use.
 	*/
@@ -10677,7 +10774,7 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 	/**
 	* Sets the draw range for this geometry.
 	*
-	* @param {number} start - The first vertex for non-indexed geometry, otherwise the first triangle index.
+	* @param {number} start - The first vertex for non-indexed geometry, otherwise the offset (in indices) into the index buffer.
 	* @param {number} count - For non-indexed BufferGeometry, `count` is the number of vertices to render.
 	* For indexed BufferGeometry, `count` is the number of indices to render.
 	*/
@@ -10766,7 +10863,7 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 	/**
 	* Translates the geometry. This is typically done as a one time
 	* operation, and not during a loop. Use {@link Object3D#position} for typical
-	* real-time mesh rotation.
+	* real-time mesh translation.
 	*
 	* @param {number} x - The x offset.
 	* @param {number} y - The y offset.
@@ -10781,7 +10878,7 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 	/**
 	* Scales the geometry. This is typically done as a one time
 	* operation, and not during a loop. Use {@link Object3D#scale} for typical
-	* real-time mesh rotation.
+	* real-time mesh scaling.
 	*
 	* @param {number} x - The x scale.
 	* @param {number} y - The y scale.
@@ -10860,7 +10957,7 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 		const morphAttributesPosition = this.morphAttributes.position;
 		if (position && position.isGLBufferAttribute) {
 			error("BufferGeometry.computeBoundingBox(): GLBufferAttribute requires a manual bounding box.", this);
-			this.boundingBox.set(new Vector3(-Infinity, -Infinity, -Infinity), new Vector3(Infinity, Infinity, Infinity));
+			this.boundingBox.set(new Vector3(-1e400, -1e400, -1e400), new Vector3(1e400, 1e400, 1e400));
 			return;
 		}
 		if (position !== void 0) {
@@ -10869,10 +10966,10 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 				const morphAttribute = morphAttributesPosition[i];
 				_box$2.setFromBufferAttribute(morphAttribute);
 				if (this.morphTargetsRelative) {
-					_vector$9.addVectors(this.boundingBox.min, _box$2.min);
-					this.boundingBox.expandByPoint(_vector$9);
-					_vector$9.addVectors(this.boundingBox.max, _box$2.max);
-					this.boundingBox.expandByPoint(_vector$9);
+					_min.addVectors(this.boundingBox.min, _box$2.min);
+					_max.addVectors(this.boundingBox.max, _box$2.max);
+					this.boundingBox.expandByPoint(_min);
+					this.boundingBox.expandByPoint(_max);
 				} else {
 					this.boundingBox.expandByPoint(_box$2.min);
 					this.boundingBox.expandByPoint(_box$2.max);
@@ -10892,7 +10989,7 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 		const morphAttributesPosition = this.morphAttributes.position;
 		if (position && position.isGLBufferAttribute) {
 			error("BufferGeometry.computeBoundingSphere(): GLBufferAttribute requires a manual bounding sphere.", this);
-			this.boundingSphere.set(new Vector3(), Infinity);
+			this.boundingSphere.set(new Vector3(), 1e400);
 			return;
 		}
 		if (position) {
@@ -10902,10 +10999,10 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 				const morphAttribute = morphAttributesPosition[i];
 				_boxMorphTargets.setFromBufferAttribute(morphAttribute);
 				if (this.morphTargetsRelative) {
-					_vector$9.addVectors(_box$2.min, _boxMorphTargets.min);
-					_box$2.expandByPoint(_vector$9);
-					_vector$9.addVectors(_box$2.max, _boxMorphTargets.max);
-					_box$2.expandByPoint(_vector$9);
+					_min.addVectors(_box$2.min, _boxMorphTargets.min);
+					_max.addVectors(_box$2.max, _boxMorphTargets.max);
+					_box$2.expandByPoint(_min);
+					_box$2.expandByPoint(_max);
 				} else {
 					_box$2.expandByPoint(_boxMorphTargets.min);
 					_box$2.expandByPoint(_boxMorphTargets.max);
@@ -10938,7 +11035,7 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 	*
 	* The computation is only supported for indexed geometries and if position, normal, and uv attributes
 	* are defined. When using a tangent space normal map, prefer the MikkTSpace algorithm provided by
-	* {@link BufferGeometryUtils#computeMikkTSpaceTangents} instead.
+	* {@link module:BufferGeometryUtils~computeMikkTSpaceTangents | BufferGeometryUtils.computeMikkTSpaceTangents()} instead.
 	*/
 	computeTangents() {
 		const index = this.index;
@@ -10994,7 +11091,7 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 			const group = groups[i];
 			const start = group.start;
 			const count = group.count;
-			for (let j = start, jl = start + count; j < jl; j += 3) handleTriangle(index.getX(j + 0), index.getX(j + 1), index.getX(j + 2));
+			for (let j = start, jl = Math.min(index.count, start + count); j < jl; j += 3) handleTriangle(index.getX(j + 0), index.getX(j + 1), index.getX(j + 2));
 		}
 		const tmp = new Vector3(), tmp2 = new Vector3();
 		const n = new Vector3(), n2 = new Vector3();
@@ -11004,6 +11101,11 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 			const t = tan1[v];
 			tmp.copy(t);
 			tmp.sub(n.multiplyScalar(n.dot(t))).normalize();
+			if (tmp.lengthSq() === 0) {
+				if (Math.abs(n2.x) < .9) tmp.set(1, 0, 0);
+				else tmp.set(0, 1, 0);
+				tmp.crossVectors(n2, tmp).normalize();
+			}
 			tmp2.crossVectors(n2, t);
 			const w = tmp2.dot(tan2[v]) < 0 ? -1 : 1;
 			tangentAttribute.setXYZW(v, tmp.x, tmp.y, tmp.z, w);
@@ -11078,7 +11180,7 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 	}
 	/**
 	* Return a new non-index version of this indexed geometry. If the geometry
-	* is already non-indexed, the method is a NOOP.
+	* is already non-indexed, the method is a NOOP and returns this instance.
 	*
 	* @return {BufferGeometry} The non-indexed version of this indexed geometry.
 	*/
@@ -11104,8 +11206,7 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 		const indices = this.index.array;
 		const attributes = this.attributes;
 		for (const name in attributes) {
-			const attribute = attributes[name];
-			const newAttribute = convertBufferAttribute(attribute, indices);
+			const newAttribute = convertBufferAttribute(attributes[name], indices);
 			geometry2.setAttribute(name, newAttribute);
 		}
 		const morphAttributes = this.morphAttributes;
@@ -11113,8 +11214,7 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 			const morphArray = [];
 			const morphAttribute = morphAttributes[name];
 			for (let i = 0, il = morphAttribute.length; i < il; i++) {
-				const attribute = morphAttribute[i];
-				const newAttribute = convertBufferAttribute(attribute, indices);
+				const newAttribute = convertBufferAttribute(morphAttribute[i], indices);
 				morphArray.push(newAttribute);
 			}
 			geometry2.morphAttributes[name] = morphArray;
@@ -11258,7 +11358,7 @@ var Plane = class {
 	* Constructs a new plane.
 	*
 	* @param {Vector3} [normal=(1,0,0)] - A unit length vector defining the normal of the plane.
-	* @param {number} [constant=0] - The signed distance from the origin to the plane.
+	* @param {number} [constant=0] - The signed distance from the plane to the origin.
 	*/
 	constructor(normal = new Vector3(1, 0, 0), constant = 0) {
 		/**
@@ -11276,7 +11376,9 @@ var Plane = class {
 		*/
 		this.normal = normal;
 		/**
-		* The signed distance from the origin to the plane.
+		* The signed distance from the plane to the origin. The plane is the set of
+		* points `p` for which `normal.dot( p ) + constant = 0`, so the point on the
+		* plane closest to the origin is `normal * - constant`.
 		*
 		* @type {number}
 		* @default 0
@@ -11371,7 +11473,8 @@ var Plane = class {
 		return this;
 	}
 	/**
-	* Returns the signed distance from the given point to this plane.
+	* Returns the signed distance from the given point to this plane. The distance is
+	* positive if the point lies on the side of the plane the normal points to.
 	*
 	* @param {Vector3} point - The point to compute the distance for.
 	* @return {number} The signed distance.
@@ -11467,7 +11570,7 @@ var Plane = class {
 	* ```
 	*
 	* @param {Matrix4} matrix - The transformation matrix.
-	* @param {Matrix4} [optionalNormalMatrix] - A pre-computed normal matrix.
+	* @param {Matrix3} [optionalNormalMatrix] - A pre-computed normal matrix.
 	* @return {Plane} A reference to this plane.
 	*/
 	applyMatrix4(matrix, optionalNormalMatrix) {
@@ -11586,6 +11689,9 @@ var Material = class extends EventDispatcher {
 		* It must be set to `CustomBlending` if custom blending properties like
 		* {@link Material#blendSrc}, {@link Material#blendDst} or {@link Material#blendEquation}
 		* should have any effect.
+		*
+		* `SubtractiveBlending` and `MultiplyBlending` require {@link Material#premultipliedAlpha}
+		* to be `true`.
 		*
 		* @type {(NoBlending|NormalBlending|AdditiveBlending|SubtractiveBlending|MultiplyBlending|CustomBlending)}
 		* @default NormalBlending
@@ -11710,7 +11816,9 @@ var Material = class extends EventDispatcher {
 		this.depthFunc = 3;
 		/**
 		* Whether to have depth test enabled when rendering this material.
-		* When the depth test is disabled, the depth write will also be implicitly disabled.
+		* With `WebGLRenderer`, disabling the depth test also implicitly disables the depth write.
+		* With the WebGPU backend of `WebGPURenderer`, depth is still written unless
+		* {@link Material#depthWrite} is set to `false`.
 		*
 		* @type {boolean}
 		* @default true
@@ -11793,13 +11901,15 @@ var Material = class extends EventDispatcher {
 		* (not rendered). This requires {@link WebGLRenderer#localClippingEnabled} to
 		* be `true`.
 		*
+		* Only supported with `WebGLRenderer`. With `WebGPURenderer`, use {@link ClippingGroup}.
+		*
 		* @type {?Array<Plane>}
 		* @default null
 		*/
 		this.clippingPlanes = null;
 		/**
 		* Changes the behavior of clipping planes so that only their intersection is
-		* clipped, rather than their union.
+		* clipped, rather than their union. Only supported with `WebGLRenderer`.
 		*
 		* @type {boolean}
 		* @default false
@@ -11807,7 +11917,7 @@ var Material = class extends EventDispatcher {
 		this.clipIntersection = false;
 		/**
 		* Defines whether to clip shadows according to the clipping planes specified
-		* on this material.
+		* on this material. Only supported with `WebGLRenderer`.
 		*
 		* @type {boolean}
 		* @default false
@@ -11821,6 +11931,8 @@ var Material = class extends EventDispatcher {
 		* - When {@link Material#side} is set to `BackSide`, the front side cast shadows.
 		* - When {@link Material#side} is set to `DoubleSide`, both sides cast shadows.
 		*
+		* With `VSMShadowMap`, the side casting shadows matches {@link Material#side} instead.
+		*
 		* @type {?(FrontSide|BackSide|DoubleSide)}
 		* @default null
 		*/
@@ -11828,7 +11940,7 @@ var Material = class extends EventDispatcher {
 		/**
 		* Whether to render the material's color.
 		*
-		* This can be used in conjunction with {@link Object3D#renderOder} to create invisible
+		* This can be used in conjunction with {@link Object3D#renderOrder} to create invisible
 		* objects that occlude other objects.
 		*
 		* @type {boolean}
@@ -11951,7 +12063,6 @@ var Material = class extends EventDispatcher {
 	* will not be rendered if the opacity is lower than this value.
 	*
 	* @type {number}
-	* @readonly
 	* @default 0
 	*/
 	get alphaTest() {
@@ -12237,7 +12348,7 @@ var Material = class extends EventDispatcher {
 		}
 		if (json.transmission !== void 0) this.transmission = json.transmission;
 		if (json.thickness !== void 0) this.thickness = json.thickness;
-		if (json.attenuationDistance !== void 0) this.attenuationDistance = json.attenuationDistance;
+		if (json.attenuationDistance !== void 0) this.attenuationDistance = json.attenuationDistance === null ? 1e400 : json.attenuationDistance;
 		if (json.attenuationColor !== void 0 && this.attenuationColor !== void 0) this.attenuationColor.setHex(json.attenuationColor);
 		if (json.anisotropy !== void 0) this.anisotropy = json.anisotropy;
 		if (json.anisotropyRotation !== void 0) this.anisotropyRotation = json.anisotropyRotation;
@@ -12662,7 +12773,7 @@ var Ray = class {
 	* does not intersect with the plane.
 	*
 	* @param {Plane} plane - The plane to compute the distance to.
-	* @return {?number} Whether this ray intersects with the given sphere or not.
+	* @return {?number} The distance from the ray's origin to the plane, or `null` if there is no intersection.
 	*/
 	distanceToPlane(plane) {
 		const denominator = plane.normal.dot(this.direction);
@@ -12926,7 +13037,7 @@ var MeshBasicMaterial = class extends Material {
 		* @type {Color}
 		* @default (1,1,1)
 		*/
-		this.color = new Color(16777215);
+		this.color = new Color(0xffffff);
 		/**
 		* The color map. May optionally include an alpha channel, typically combined
 		* with {@link Material#transparent} or {@link Material#alphaTest}. The texture map
@@ -12941,7 +13052,8 @@ var MeshBasicMaterial = class extends Material {
 		*/
 		this.map = null;
 		/**
-		* The light map. Requires a second set of UVs.
+		* The light map. Uses `uv` by default, set {@link Texture#channel} to use
+		* a different set of UVs.
 		*
 		* `lightMap` represents pre-baked illuminance data, and the texture must be assigned
 		* a {@link Texture#colorSpace}. Most `lightMap` textures set
@@ -12960,8 +13072,10 @@ var MeshBasicMaterial = class extends Material {
 		*/
 		this.lightMapIntensity = 1;
 		/**
-		* The red channel of this texture is used as the ambient occlusion map.
-		* Requires a second set of UVs.
+		* The red channel of this texture is used as the ambient occlusion map,
+		* where `0` fully occludes ambient light and `1` does not occlude it.
+		* Uses `uv` by default, set {@link Texture#channel} to use a different
+		* set of UVs.
 		*
 		* `aoMap` represents non-color data. Any texture assigned must have
 		* `texture.colorSpace = NoColorSpace` (default).
@@ -12972,15 +13086,15 @@ var MeshBasicMaterial = class extends Material {
 		this.aoMap = null;
 		/**
 		* Intensity of the ambient occlusion effect. Range is `[0,1]`, where `0`
-		* disables ambient occlusion. Where intensity is `1` and the AO map's
-		* red channel is also `1`, ambient light is fully occluded on a surface.
+		* disables ambient occlusion and `1` applies the AO map at full strength.
 		*
 		* @type {number}
 		* @default 1
 		*/
 		this.aoMapIntensity = 1;
 		/**
-		* Specular map used by the material.
+		* The red channel of this texture is used as a scalar strength that affects
+		* how much of the environment map affects the surface.
 		*
 		* `specularMap` represents color data, and the texture must be assigned a
 		* {@link Texture#colorSpace}. Most `specularMap` textures set
@@ -13127,8 +13241,14 @@ const _sphereHitAt = /*@__PURE__*/ new Vector3();
 const _vA = /*@__PURE__*/ new Vector3();
 const _vB = /*@__PURE__*/ new Vector3();
 const _vC = /*@__PURE__*/ new Vector3();
-const _tempA = /*@__PURE__*/ new Vector3();
-const _morphA = /*@__PURE__*/ new Vector3();
+const _nA = /*@__PURE__*/ new Vector3();
+const _nB = /*@__PURE__*/ new Vector3();
+const _nC = /*@__PURE__*/ new Vector3();
+const _uvA = /*@__PURE__*/ new Vector2();
+const _uvB = /*@__PURE__*/ new Vector2();
+const _uvC = /*@__PURE__*/ new Vector2();
+const _tempA = /*@__PURE__*/ new Vector4();
+const _morphA = /*@__PURE__*/ new Vector4();
 const _intersectionPoint = /*@__PURE__*/ new Vector3();
 const _intersectionPointWorld = /*@__PURE__*/ new Vector3();
 /**
@@ -13210,6 +13330,7 @@ var Mesh = class extends Object3D {
 		else this.morphTargetDictionary = void 0;
 		this.material = Array.isArray(source.material) ? source.material.slice() : source.material;
 		this.geometry = source.geometry;
+		this.count = source.count;
 		return this;
 	}
 	/**
@@ -13241,19 +13362,30 @@ var Mesh = class extends Object3D {
 	* @return {Vector3} The vertex position in local space.
 	*/
 	getVertexPosition(index, target) {
+		return this.getVertexAttribute("position", index, target);
+	}
+	/**
+	* Returns the local-space value of the given vertex attribute at the given index,
+	* taking into account the current animation state of both morph targets and skinning.
+	*
+	* @param {string} name - The attribute name.
+	* @param {number} index - The vertex index.
+	* @param {Vector2|Vector3|Vector4} target - The target object that is used to store the method's result.
+	* @return {Vector2|Vector3|Vector4} The vertex attribute value in local space.
+	*/
+	getVertexAttribute(name, index, target) {
 		const geometry = this.geometry;
-		const position = geometry.attributes.position;
-		const morphPosition = geometry.morphAttributes.position;
+		const attribute = geometry.attributes[name];
+		const morphAttribute = geometry.morphAttributes[name];
 		const morphTargetsRelative = geometry.morphTargetsRelative;
-		target.fromBufferAttribute(position, index);
+		target.fromBufferAttribute(attribute, index);
 		const morphInfluences = this.morphTargetInfluences;
-		if (morphPosition && morphInfluences) {
-			_morphA.set(0, 0, 0);
-			for (let i = 0, il = morphPosition.length; i < il; i++) {
+		if (morphAttribute && morphInfluences) {
+			_morphA.setScalar(0);
+			for (let i = 0, il = morphAttribute.length; i < il; i++) {
 				const influence = morphInfluences[i];
-				const morphAttribute = morphPosition[i];
 				if (influence === 0) continue;
-				_tempA.fromBufferAttribute(morphAttribute, index);
+				_tempA.fromBufferAttribute(morphAttribute[i], index);
 				if (morphTargetsRelative) _morphA.addScaledVector(_tempA, influence);
 				else _morphA.addScaledVector(_tempA.sub(target), influence);
 			}
@@ -13271,7 +13403,7 @@ var Mesh = class extends Object3D {
 		return frustum.intersectsObject(this);
 	}
 	/**
-	* Computes intersection points between a casted ray and this line.
+	* Computes intersection points between a casted ray and this mesh.
 	*
 	* @param {Raycaster} raycaster - The raycaster.
 	* @param {Array<Object>} intersects - The target array that holds the intersection points.
@@ -13390,17 +13522,30 @@ function checkIntersection$1(object, material, raycaster, ray, pA, pB, pC, point
 	};
 }
 function checkGeometryIntersection(object, material, raycaster, ray, uv, uv1, normal, a, b, c) {
-	object.getVertexPosition(a, _vA);
-	object.getVertexPosition(b, _vB);
-	object.getVertexPosition(c, _vC);
+	object.getVertexAttribute("position", a, _vA);
+	object.getVertexAttribute("position", b, _vB);
+	object.getVertexAttribute("position", c, _vC);
 	const intersection = checkIntersection$1(object, material, raycaster, ray, _vA, _vB, _vC, _intersectionPoint);
 	if (intersection) {
 		const barycoord = new Vector3();
 		Triangle.getBarycoord(_intersectionPoint, _vA, _vB, _vC, barycoord);
-		if (uv) intersection.uv = Triangle.getInterpolatedAttribute(uv, a, b, c, barycoord, new Vector2());
-		if (uv1) intersection.uv1 = Triangle.getInterpolatedAttribute(uv1, a, b, c, barycoord, new Vector2());
+		if (uv) {
+			object.getVertexAttribute("uv", a, _uvA);
+			object.getVertexAttribute("uv", b, _uvB);
+			object.getVertexAttribute("uv", c, _uvC);
+			intersection.uv = new Vector2().addScaledVector(_uvA, barycoord.x).addScaledVector(_uvB, barycoord.y).addScaledVector(_uvC, barycoord.z);
+		}
+		if (uv1) {
+			object.getVertexAttribute("uv1", a, _uvA);
+			object.getVertexAttribute("uv1", b, _uvB);
+			object.getVertexAttribute("uv1", c, _uvC);
+			intersection.uv1 = new Vector2().addScaledVector(_uvA, barycoord.x).addScaledVector(_uvB, barycoord.y).addScaledVector(_uvC, barycoord.z);
+		}
 		if (normal) {
-			intersection.normal = Triangle.getInterpolatedAttribute(normal, a, b, c, barycoord, new Vector3());
+			object.getVertexAttribute("normal", a, _nA);
+			object.getVertexAttribute("normal", b, _nB);
+			object.getVertexAttribute("normal", c, _nC);
+			intersection.normal = new Vector3().addScaledVector(_nA, barycoord.x).addScaledVector(_nB, barycoord.y).addScaledVector(_nC, barycoord.z);
 			if (intersection.normal.dot(ray.direction) > 0) intersection.normal.multiplyScalar(-1);
 		}
 		const face = {
@@ -13919,7 +14064,7 @@ var ArcCurve = class extends EllipseCurve {
 	*
 	* @param {number} [aX=0] - The X center of the ellipse.
 	* @param {number} [aY=0] - The Y center of the ellipse.
-	* @param {number} [aRadius=1] - The radius of the ellipse in the x direction.
+	* @param {number} [aRadius=1] - The radius of the arc.
 	* @param {number} [aStartAngle=0] - The start angle of the curve in radians starting from the positive X axis.
 	* @param {number} [aEndAngle=Math.PI*2] - The end angle of the curve in radians starting from the positive X axis.
 	* @param {boolean} [aClockwise=false] - Whether the ellipse is drawn clockwise or not.
@@ -13980,7 +14125,7 @@ const pz = /*@__PURE__*/ new CubicPoly();
 * A curve representing a Catmull-Rom spline.
 *
 * ```js
-* //Create a closed wavey loop
+* //Create a wavey curve
 * const curve = new THREE.CatmullRomCurve3( [
 * 	new THREE.Vector3( -10, 0, 10 ),
 * 	new THREE.Vector3( -5, 5, 5 ),
@@ -14007,7 +14152,7 @@ var CatmullRomCurve3 = class extends Curve {
 	* @param {Array<Vector3>} [points] - An array of 3D points defining the curve.
 	* @param {boolean} [closed=false] - Whether the curve is closed or not.
 	* @param {('centripetal'|'chordal'|'catmullrom')} [curveType='centripetal'] - The curve type.
-	* @param {number} [tension=0.5] - Tension of the curve.
+	* @param {number} [tension=0.5] - Tension of the curve. Only used when `curveType` is `'catmullrom'`.
 	*/
 	constructor(points = [], closed = false, curveType = "centripetal", tension = .5) {
 		super();
@@ -14041,7 +14186,7 @@ var CatmullRomCurve3 = class extends Curve {
 		*/
 		this.curveType = curveType;
 		/**
-		* Tension of the curve.
+		* Tension of the curve. Only used when {@link CatmullRomCurve3#curveType} is `'catmullrom'`.
 		*
 		* @type {number}
 		* @default 0.5
@@ -14514,7 +14659,7 @@ var LineCurve3 = class extends Curve {
 		/**
 		* The end point.
 		*
-		* @type {Vector2}
+		* @type {Vector3}
 		*/
 		this.v2 = v2;
 	}
@@ -14951,12 +15096,30 @@ var CurvePath = class extends Curve {
 		this.cacheLengths = lengths;
 		return lengths;
 	}
+	/**
+	* This method samples the curve path via {@link CurvePath#getPoint} and returns an array of
+	* equi-spaced points across the entire path. If {@link CurvePath#autoClose} is `true`, the
+	* first point is appended at the end.
+	*
+	* @param {number} [divisions=40] - The number of divisions.
+	* @return {Array<(Vector2|Vector3)>} An array holding the sampled curve values.
+	*/
 	getSpacedPoints(divisions = 40) {
 		const points = [];
 		for (let i = 0; i <= divisions; i++) points.push(this.getPoint(i / divisions));
 		if (this.autoClose) points.push(points[0]);
 		return points;
 	}
+	/**
+	* This method samples each curve of the path and returns an array of points representing
+	* the path shape. Consecutive duplicate points are removed. If {@link CurvePath#autoClose}
+	* is `true`, the first point is appended at the end if necessary.
+	*
+	* @param {number} [divisions=12] - The number of divisions per curve. Line curves always use
+	* one division, ellipse curves twice this value and {@link SplineCurve} instances this value times their
+	* point count. All other curves use this value.
+	* @return {Array<(Vector2|Vector3)>} An array holding the sampled curve values.
+	*/
 	getPoints(divisions = 12) {
 		const points = [];
 		let last;
@@ -15134,8 +15297,8 @@ var Path = class extends CurvePath {
 	* Adds an arc as an instance of {@link EllipseCurve} to the path, positioned relative
 	* to the current point.
 	*
-	* @param {number} [aX=0] - The x coordinate of the center of the arc offsetted from the previous curve.
-	* @param {number} [aY=0] - The y coordinate of the center of the arc offsetted from the previous curve.
+	* @param {number} aX - The x offset of the center of the arc from {@link Path#currentPoint}.
+	* @param {number} aY - The y offset of the center of the arc from {@link Path#currentPoint}.
 	* @param {number} [aRadius=1] - The radius of the arc.
 	* @param {number} [aStartAngle=0] - The start angle in radians.
 	* @param {number} [aEndAngle=Math.PI*2] - The end angle in radians.
@@ -15167,8 +15330,8 @@ var Path = class extends CurvePath {
 	* Adds an ellipse as an instance of {@link EllipseCurve} to the path, positioned relative
 	* to the current point
 	*
-	* @param {number} [aX=0] - The x coordinate of the center of the ellipse offsetted from the previous curve.
-	* @param {number} [aY=0] - The y coordinate of the center of the ellipse offsetted from the previous curve.
+	* @param {number} aX - The x offset of the center of the ellipse from {@link Path#currentPoint}.
+	* @param {number} aY - The y offset of the center of the ellipse from {@link Path#currentPoint}.
 	* @param {number} [xRadius=1] - The radius of the ellipse in the x axis.
 	* @param {number} [yRadius=1] - The radius of the ellipse in the y axis.
 	* @param {number} [aStartAngle=0] - The start angle in radians.
@@ -15508,7 +15671,7 @@ function findHoleBridge(hole, outerNode) {
 	let p = outerNode;
 	const hx = hole.x;
 	const hy = hole.y;
-	let qx = -Infinity;
+	let qx = -1e400;
 	let m;
 	if (equals(hole, p)) return p;
 	do {
@@ -15527,7 +15690,7 @@ function findHoleBridge(hole, outerNode) {
 	const stop = m;
 	const mx = m.x;
 	const my = m.y;
-	let tanMin = Infinity;
+	let tanMin = 1e400;
 	p = m;
 	do {
 		if (hx >= p.x && p.x >= mx && hx !== p.x && pointInTriangle(hy < my ? hx : qx, hy, mx, my, hy < my ? qx : hx, hy, p.x, p.y)) {
@@ -15600,14 +15763,14 @@ function sortLinked(list) {
 function zOrder(x, y, minX, minY, invSize) {
 	x = (x - minX) * invSize | 0;
 	y = (y - minY) * invSize | 0;
-	x = (x | x << 8) & 16711935;
-	x = (x | x << 4) & 252645135;
+	x = (x | x << 8) & 0xff00ff;
+	x = (x | x << 4) & 0xf0f0f0f;
 	x = (x | x << 2) & 858993459;
-	x = (x | x << 1) & 1431655765;
-	y = (y | y << 8) & 16711935;
-	y = (y | y << 4) & 252645135;
+	x = (x | x << 1) & 0x55555555;
+	y = (y | y << 8) & 0xff00ff;
+	y = (y | y << 4) & 0xf0f0f0f;
 	y = (y | y << 2) & 858993459;
-	y = (y | y << 1) & 1431655765;
+	y = (y | y << 1) & 0x55555555;
 	return x | y << 1;
 }
 function getLeftmost(start) {
@@ -15752,10 +15915,11 @@ var Earcut = class {
 */
 var ShapeUtils = class ShapeUtils {
 	/**
-	* Calculate area of a ( 2D ) contour polygon.
+	* Calculate the signed area of a ( 2D ) contour polygon. The result is
+	* negative for a clockwise winding order.
 	*
 	* @param {Array<Vector2>} contour - An array of 2D points.
-	* @return {number} The area.
+	* @return {number} The signed area.
 	*/
 	static area(contour) {
 		const n = contour.length;
@@ -15859,10 +16023,7 @@ var ExtrudeGeometry = class ExtrudeGeometry extends BufferGeometry {
 		const scope = this;
 		const verticesArray = [];
 		const uvArray = [];
-		for (let i = 0, l = shapes.length; i < l; i++) {
-			const shape = shapes[i];
-			addShape(shape);
-		}
+		for (let i = 0, l = shapes.length; i < l; i++) addShape(shapes[i]);
 		this.setAttribute("position", new Float32BufferAttribute(verticesArray, 3));
 		this.setAttribute("uv", new Float32BufferAttribute(uvArray, 2));
 		this.computeVertexNormals();
@@ -15899,12 +16060,10 @@ var ExtrudeGeometry = class ExtrudeGeometry extends BufferGeometry {
 			const shapePoints = shape.extractPoints(curveSegments);
 			let vertices = shapePoints.shape;
 			const holes = shapePoints.holes;
-			if (!ShapeUtils.isClockWise(vertices)) {
-				vertices = vertices.reverse();
-				for (let h = 0, hl = holes.length; h < hl; h++) {
-					const ahole = holes[h];
-					if (ShapeUtils.isClockWise(ahole)) holes[h] = ahole.reverse();
-				}
+			if (!ShapeUtils.isClockWise(vertices)) vertices = vertices.reverse();
+			for (let h = 0, hl = holes.length; h < hl; h++) {
+				const ahole = holes[h];
+				if (ShapeUtils.isClockWise(ahole)) holes[h] = ahole.reverse();
 			}
 			/**Merges index-adjacent points that are within a threshold distance of each other. Array is modified in-place. Threshold distance is empirical, and scaled based on the magnitude of point coordinates.
 			* @param {Array<Vector2>} points
@@ -16169,9 +16328,7 @@ var ExtrudeGeometry = class ExtrudeGeometry extends BufferGeometry {
 	}
 	toJSON() {
 		const data = super.toJSON();
-		const shapes = this.parameters.shapes;
-		const options = this.parameters.options;
-		return toJSON$1(shapes, options, data);
+		return toJSON$1(this.parameters.shapes, this.parameters.options, data);
 	}
 	/**
 	* Factory method for creating an instance of this class from the given
@@ -16306,7 +16463,7 @@ var MeshStandardMaterial = class extends Material {
 		* @type {Color}
 		* @default (1,1,1)
 		*/
-		this.color = new Color(16777215);
+		this.color = new Color(0xffffff);
 		/**
 		* How rough the material appears. `0.0` means a smooth mirror reflection, `1.0`
 		* means fully diffuse. If `roughnessMap` is also provided,
@@ -16340,7 +16497,8 @@ var MeshStandardMaterial = class extends Material {
 		*/
 		this.map = null;
 		/**
-		* The light map. Requires a second set of UVs.
+		* The light map. Uses `uv` by default, set {@link Texture#channel} to use
+		* a different set of UVs.
 		*
 		* `lightMap` represents pre-baked illuminance data, and the texture must be assigned
 		* a {@link Texture#colorSpace}. Most `lightMap` textures set
@@ -16359,8 +16517,10 @@ var MeshStandardMaterial = class extends Material {
 		*/
 		this.lightMapIntensity = 1;
 		/**
-		* The red channel of this texture is used as the ambient occlusion map.
-		* Requires a second set of UVs.
+		* The red channel of this texture is used as the ambient occlusion map,
+		* where `0` fully occludes ambient light and `1` does not occlude it.
+		* Uses `uv` by default, set {@link Texture#channel} to use a different
+		* set of UVs.
 		*
 		* `aoMap` represents non-color data. Any texture assigned must have
 		* `texture.colorSpace = NoColorSpace` (default).
@@ -16371,8 +16531,7 @@ var MeshStandardMaterial = class extends Material {
 		this.aoMap = null;
 		/**
 		* Intensity of the ambient occlusion effect. Range is `[0,1]`, where `0`
-		* disables ambient occlusion. Where intensity is `1` and the AO map's
-		* red channel is also `1`, ambient light is fully occluded on a surface.
+		* disables ambient occlusion and `1` applies the AO map at full strength.
 		*
 		* @type {number}
 		* @default 1
@@ -16450,6 +16609,7 @@ var MeshStandardMaterial = class extends Material {
 		this.normalMapType = 0;
 		/**
 		* How much the normal map affects the material. Typical value range is `[0,1]`.
+		* Only affects tangent space normal maps.
 		*
 		* @type {Vector2}
 		* @default (1,1)
@@ -16543,14 +16703,18 @@ var MeshStandardMaterial = class extends Material {
 		*/
 		this.envMap = null;
 		/**
-		* The rotation of the environment map in radians.
+		* The rotation of the environment map in radians. Only applies to
+		* {@link MeshStandardMaterial#envMap}. When the material is lit by
+		* {@link Scene#environment}, {@link Scene#environmentRotation} is used instead.
 		*
 		* @type {Euler}
 		* @default (0,0,0)
 		*/
 		this.envMapRotation = new Euler();
 		/**
-		* Scales the effect of the environment map by multiplying its color.
+		* Scales the effect of the environment map by multiplying its color. Only applies to
+		* {@link MeshStandardMaterial#envMap}. When the material is lit by
+		* {@link Scene#environment}, {@link Scene#environmentIntensity} is used instead.
 		*
 		* @type {number}
 		* @default 1
@@ -16687,7 +16851,7 @@ var Interpolant = class {
 	/**
 	* Constructs a new interpolant.
 	*
-	* @param {TypedArray} parameterPositions - The parameter positions hold the interpolation factors.
+	* @param {TypedArray} parameterPositions - The ascending parameter positions of the samples, e.g. keyframe times.
 	* @param {TypedArray} sampleValues - The sample values.
 	* @param {number} sampleSize - The sample size
 	* @param {TypedArray} [resultBuffer] - The result buffer.
@@ -16722,7 +16886,7 @@ var Interpolant = class {
 		/**
 		* The value size.
 		*
-		* @type {TypedArray}
+		* @type {number}
 		*/
 		this.valueSize = sampleSize;
 		/**
@@ -16742,7 +16906,7 @@ var Interpolant = class {
 	/**
 	* Evaluate the interpolant at position `t`.
 	*
-	* @param {number} t - The interpolation factor.
+	* @param {number} t - The parameter position (e.g. time) at which to evaluate.
 	* @return {TypedArray} The result buffer.
 	*/
 	evaluate(t) {
@@ -16832,13 +16996,14 @@ var Interpolant = class {
 		return result;
 	}
 	/**
-	* Copies a sample value to the result buffer.
+	* Interpolates between the samples at `i1 - 1` and `i1` and writes the result
+	* to the result buffer.
 	*
 	* @abstract
 	* @param {number} i1 - An index into the sample value buffer.
-	* @param {number} t0 - The previous interpolation factor.
-	* @param {number} t - The current interpolation factor.
-	* @param {number} t1 - The next interpolation factor.
+	* @param {number} t0 - The previous parameter position.
+	* @param {number} t - The current parameter position.
+	* @param {number} t1 - The next parameter position.
 	* @return {TypedArray} The result buffer.
 	*/
 	interpolate_() {
@@ -16848,8 +17013,8 @@ var Interpolant = class {
 	* Optional method that is executed when the interval has changed.
 	*
 	* @param {number} i1 - An index into the sample value buffer.
-	* @param {number} t0 - The previous interpolation factor.
-	* @param {number} t1 - The next interpolation factor.
+	* @param {number} t0 - The previous parameter position.
+	* @param {number} t1 - The next parameter position.
 	*/
 	intervalChanged_() {}
 };
@@ -16866,7 +17031,7 @@ var CubicInterpolant = class extends Interpolant {
 	/**
 	* Constructs a new cubic interpolant.
 	*
-	* @param {TypedArray} parameterPositions - The parameter positions hold the interpolation factors.
+	* @param {TypedArray} parameterPositions - The ascending parameter positions of the samples, e.g. keyframe times.
 	* @param {TypedArray} sampleValues - The sample values.
 	* @param {number} sampleSize - The sample size
 	* @param {TypedArray} [resultBuffer] - The result buffer.
@@ -16936,7 +17101,7 @@ var LinearInterpolant = class extends Interpolant {
 	/**
 	* Constructs a new linear interpolant.
 	*
-	* @param {TypedArray} parameterPositions - The parameter positions hold the interpolation factors.
+	* @param {TypedArray} parameterPositions - The ascending parameter positions of the samples, e.g. keyframe times.
 	* @param {TypedArray} sampleValues - The sample values.
 	* @param {number} sampleSize - The sample size
 	* @param {TypedArray} [resultBuffer] - The result buffer.
@@ -16960,7 +17125,7 @@ var DiscreteInterpolant = class extends Interpolant {
 	/**
 	* Constructs a new discrete interpolant.
 	*
-	* @param {TypedArray} parameterPositions - The parameter positions hold the interpolation factors.
+	* @param {TypedArray} parameterPositions - The ascending parameter positions of the samples, e.g. keyframe times.
 	* @param {TypedArray} sampleValues - The sample values.
 	* @param {number} sampleSize - The sample size
 	* @param {TypedArray} [resultBuffer] - The result buffer.
@@ -17370,8 +17535,7 @@ var KeyframeTrack = class {
 	clone() {
 		const times = this.times.slice();
 		const values = this.values.slice();
-		const TypedKeyframeTrack = this.constructor;
-		const track = new TypedKeyframeTrack(this.name, times, values);
+		const track = new this.constructor(this.name, times, values);
 		track.createInterpolant = this.createInterpolant;
 		if (hasTangents(this.settings)) track.settings = {
 			inTangents: this.settings.inTangents.slice(),
@@ -17396,15 +17560,15 @@ KeyframeTrack.prototype.ValueTypeName = "";
 /**
 * The time buffer type of this keyframe track.
 *
-* @type {TypedArray|Array}
-* @default Float32Array.constructor
+* @type {(TypedArray.constructor|Array.constructor)}
+* @default Float32Array
 */
 KeyframeTrack.prototype.TimeBufferType = Float32Array;
 /**
 * The value buffer type of this keyframe track.
 *
-* @type {TypedArray|Array}
-* @default Float32Array.constructor
+* @type {(TypedArray.constructor|Array.constructor)}
+* @default Float32Array
 */
 KeyframeTrack.prototype.ValueBufferType = Float32Array;
 /**
@@ -17444,8 +17608,8 @@ BooleanKeyframeTrack.prototype.ValueTypeName = "bool";
 /**
 * The value buffer type of this keyframe track.
 *
-* @type {TypedArray|Array}
-* @default Array.constructor
+* @type {(TypedArray.constructor|Array.constructor)}
+* @default Array
 */
 BooleanKeyframeTrack.prototype.ValueBufferType = Array;
 /**
@@ -17469,7 +17633,7 @@ var ColorKeyframeTrack = class extends KeyframeTrack {
 	* @param {string} name - The keyframe track's name.
 	* @param {Array<number>} times - A list of keyframe times.
 	* @param {Array<number>} values - A list of keyframe values.
-	* @param {(InterpolateLinear|InterpolateDiscrete|InterpolateSmooth)} [interpolation] - The interpolation type.
+	* @param {(InterpolateLinear|InterpolateDiscrete|InterpolateSmooth|InterpolateBezier)} [interpolation] - The interpolation type.
 	*/
 	constructor(name, times, values, interpolation) {
 		super(name, times, values, interpolation);
@@ -17494,7 +17658,7 @@ var NumberKeyframeTrack = class extends KeyframeTrack {
 	* @param {string} name - The keyframe track's name.
 	* @param {Array<number>} times - A list of keyframe times.
 	* @param {Array<number>} values - A list of keyframe values.
-	* @param {(InterpolateLinear|InterpolateDiscrete|InterpolateSmooth)} [interpolation] - The interpolation type.
+	* @param {(InterpolateLinear|InterpolateDiscrete|InterpolateSmooth|InterpolateBezier)} [interpolation] - The interpolation type.
 	*/
 	constructor(name, times, values, interpolation) {
 		super(name, times, values, interpolation);
@@ -17516,7 +17680,7 @@ var QuaternionLinearInterpolant = class extends Interpolant {
 	/**
 	* Constructs a new SLERP interpolant.
 	*
-	* @param {TypedArray} parameterPositions - The parameter positions hold the interpolation factors.
+	* @param {TypedArray} parameterPositions - The ascending parameter positions of the samples, e.g. keyframe times.
 	* @param {TypedArray} sampleValues - The sample values.
 	* @param {number} sampleSize - The sample size
 	* @param {TypedArray} [resultBuffer] - The result buffer.
@@ -17543,7 +17707,7 @@ var QuaternionKeyframeTrack = class extends KeyframeTrack {
 	* @param {string} name - The keyframe track's name.
 	* @param {Array<number>} times - A list of keyframe times.
 	* @param {Array<number>} values - A list of keyframe values.
-	* @param {(InterpolateLinear|InterpolateDiscrete|InterpolateSmooth)} [interpolation] - The interpolation type.
+	* @param {(InterpolateLinear|InterpolateDiscrete)} [interpolation] - The interpolation type. `InterpolateSmooth` is not supported for quaternions.
 	*/
 	constructor(name, times, values, interpolation) {
 		super(name, times, values, interpolation);
@@ -17597,8 +17761,8 @@ StringKeyframeTrack.prototype.ValueTypeName = "string";
 /**
 * The value buffer type of this keyframe track.
 *
-* @type {TypedArray|Array}
-* @default Array.constructor
+* @type {(TypedArray.constructor|Array.constructor)}
+* @default Array
 */
 StringKeyframeTrack.prototype.ValueBufferType = Array;
 /**
@@ -17622,7 +17786,7 @@ var VectorKeyframeTrack = class extends KeyframeTrack {
 	* @param {string} name - The keyframe track's name.
 	* @param {Array<number>} times - A list of keyframe times.
 	* @param {Array<number>} values - A list of keyframe values.
-	* @param {(InterpolateLinear|InterpolateDiscrete|InterpolateSmooth)} [interpolation] - The interpolation type.
+	* @param {(InterpolateLinear|InterpolateDiscrete|InterpolateSmooth|InterpolateBezier)} [interpolation] - The interpolation type.
 	*/
 	constructor(name, times, values, interpolation) {
 		super(name, times, values, interpolation);
@@ -17657,8 +17821,8 @@ var LoadingManager = class {
 	* Constructs a new loading manager.
 	*
 	* @param {Function} [onLoad] - Executes when all items have been loaded.
-	* @param {Function} [onProgress] - Executes when single items have been loaded.
-	* @param {Function} [onError] - Executes when an error occurs.
+	* @param {Function} [onProgress] - Executes when single items have been loaded. Receives `( url, itemsLoaded, itemsTotal )`.
+	* @param {Function} [onError] - Executes when an error occurs. Receives the `url` of the item that failed.
 	*/
 	constructor(onLoad, onProgress, onError) {
 		const scope = this;
@@ -17668,7 +17832,8 @@ var LoadingManager = class {
 		let urlModifier = void 0;
 		const handlers = [];
 		/**
-		* Executes when an item starts loading.
+		* Executes when the first item of a new loading batch starts loading.
+		* Receives `( url, itemsLoaded, itemsTotal )`.
 		*
 		* @type {Function|undefined}
 		* @default undefined
@@ -17683,13 +17848,14 @@ var LoadingManager = class {
 		this.onLoad = onLoad;
 		/**
 		* Executes when single items have been loaded.
+		* Receives `( url, itemsLoaded, itemsTotal )`.
 		*
 		* @type {Function|undefined}
 		* @default undefined
 		*/
 		this.onProgress = onProgress;
 		/**
-		* Executes when an error occurs.
+		* Executes when an error occurs. Receives the `url` of the item that failed.
 		*
 		* @type {Function|undefined}
 		* @default undefined
@@ -17765,7 +17931,11 @@ var LoadingManager = class {
 		* const objectURLs = [];
 		* manager.setURLModifier( ( url ) => {
 		*
-		* 	url = URL.createObjectURL( blobs[ url ] );
+		* 	// resources of the glTF asset are requested relative to it, e.g. './diffuse.png'
+		* 	const blob = blobs[ url.replace( /^\.\//, '' ) ];
+		* 	if ( blob === undefined ) return url;
+		*
+		* 	url = URL.createObjectURL( blob );
 		* 	objectURLs.push( url );
 		* 	return url;
 		*
@@ -17798,7 +17968,7 @@ var LoadingManager = class {
 		* manager.addHandler( /\.tga$/i, new TGALoader() );
 		* ```
 		*
-		* @param {string} regex - A regular expression.
+		* @param {RegExp} regex - A regular expression.
 		* @param {Loader} loader - A loader that should handle matched cases.
 		* @return {LoadingManager} A reference to this loading manager.
 		*/
@@ -17809,7 +17979,7 @@ var LoadingManager = class {
 		/**
 		* Removes the loader for the given regular expression.
 		*
-		* @param {string} regex - A regular expression.
+		* @param {RegExp} regex - The same regular expression instance that was passed to {@link LoadingManager#addHandler}.
 		* @return {LoadingManager} A reference to this loading manager.
 		*/
 		this.removeHandler = function(regex) {
@@ -17834,7 +18004,8 @@ var LoadingManager = class {
 		};
 		/**
 		* Can be used to abort ongoing loading requests in loaders using this manager.
-		* The abort only works if the loaders implement {@link Loader#abort} and `AbortSignal.any()`
+		* The abort only works for loaders that observe {@link LoadingManager#abortController}
+		* (e.g. {@link FileLoader} and {@link ImageBitmapLoader}) and if `AbortSignal.any()`
 		* is supported in the browser.
 		*
 		* @return {LoadingManager} A reference to this loading manager.
@@ -17890,7 +18061,7 @@ var Loader = class {
 		*/
 		this.crossOrigin = "anonymous";
 		/**
-		* Whether the XMLHttpRequest uses credentials.
+		* Whether cross-origin `fetch()` requests include credentials.
 		*
 		* @type {boolean}
 		* @default false
@@ -17976,10 +18147,12 @@ var Loader = class {
 		return this;
 	}
 	/**
-	* Whether the XMLHttpRequest uses credentials such as cookies, authorization
-	* headers or TLS client certificates, see [XMLHttpRequest.withCredentials](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/withCredentials).
+	* Whether `fetch()` requests include credentials such as cookies, authorization
+	* headers or TLS client certificates on cross-origin requests, see [Request.credentials](https://developer.mozilla.org/en-US/docs/Web/API/Request/credentials).
 	*
 	* Note: This setting has no effect if you are loading files locally or from the same domain.
+	* Loaders using `HTMLImageElement` (e.g. {@link ImageLoader} or {@link TextureLoader}) ignore it,
+	* use {@link Loader#setCrossOrigin} with `'use-credentials'` instead.
 	*
 	* @param {boolean} value - The `withCredentials` value.
 	* @return {Loader} A reference to this instance.
@@ -18091,6 +18264,11 @@ const _supportedObjectNames = [
 	"bones",
 	"map"
 ];
+const _unsafeKeys = [
+	"__proto__",
+	"constructor",
+	"prototype"
+];
 var Composite = class {
 	constructor(targetGroup, path, optionalParsedPath) {
 		const parsedPath = optionalParsedPath || PropertyBinding.parseTrackName(path);
@@ -18188,7 +18366,7 @@ var PropertyBinding = class PropertyBinding {
 	* - uuid.objectName[objectIndex].propertyName[propertyIndex]
 	* - parentName/nodeName.property
 	* - parentName/parentName/nodeName.property[index]
-	* - .bone[Armature.DEF_cog].position
+	* - .bones[Armature.DEF_cog].position
 	* - scene:helium_balloon_model:helium_balloon_model.position
 	*
 	* @static
@@ -18335,6 +18513,10 @@ var PropertyBinding = class PropertyBinding {
 			warn("PropertyBinding: No target node found for track: " + this.path + ".");
 			return;
 		}
+		if (_unsafeKeys.includes(objectName) || _unsafeKeys.includes(parsedPath.objectIndex) || _unsafeKeys.includes(propertyName) || _unsafeKeys.includes(propertyIndex)) {
+			error("PropertyBinding: Can not bind to unsafe property for track: " + this.path + ".");
+			return;
+		}
 		if (objectName) {
 			let objectIndex = parsedPath.objectIndex;
 			switch (objectName) {
@@ -18392,8 +18574,7 @@ var PropertyBinding = class PropertyBinding {
 		}
 		const nodeProperty = targetObject[propertyName];
 		if (nodeProperty === void 0) {
-			const nodeName = parsedPath.nodeName;
-			error("PropertyBinding: Trying to update property for track: " + nodeName + "." + propertyName + " but it wasn't found.", targetObject);
+			error("PropertyBinding: Trying to update property for track: " + parsedPath.nodeName + "." + propertyName + " but it wasn't found.", targetObject);
 			return;
 		}
 		let versioning = this.Versioning.None;
@@ -18412,6 +18593,10 @@ var PropertyBinding = class PropertyBinding {
 					return;
 				}
 				if (targetObject.morphTargetDictionary[propertyIndex] !== void 0) propertyIndex = targetObject.morphTargetDictionary[propertyIndex];
+			}
+			if (nodeProperty[propertyIndex] === void 0) {
+				error("PropertyBinding: Trying to update property index for track: " + this.path + " but it wasn't found.", targetObject);
+				return;
 			}
 			bindingType = this.BindingType.ArrayElement;
 			this.resolvedProperty = nodeProperty;
@@ -18575,10 +18760,10 @@ var Matrix2 = class {
 		return this;
 	}
 };
-if (typeof __THREE_DEVTOOLS__ !== "undefined") __THREE_DEVTOOLS__.dispatchEvent(new CustomEvent("register", { detail: { revision: "187" } }));
+if (typeof __THREE_DEVTOOLS__ !== "undefined") __THREE_DEVTOOLS__.dispatchEvent(new CustomEvent("register", { detail: { revision: "188" } }));
 if (typeof window !== "undefined") {
 	if (window.__THREE__) warn("WARNING: Multiple instances of Three.js being imported.");
-	else window.__THREE__ = "187";
+	else window.__THREE__ = "188";
 }
 // skek2/p6kpu/haqoxa.ts
 function sax0baPukazQan2k(qoxa) {
@@ -18598,7 +18783,7 @@ function sax0baPukazQan2k(qoxa) {
 		ca1ara.push(i);
 	}
 	for (const ca1ara of bal2.values()) {
-		let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+		let minX = 1e400, minY = 1e400, maxX = -1e400, maxY = -1e400;
 		for (const i of ca1ara) {
 			const x = uv.getX(i), y = uv.getY(i);
 			if (x < minX) minX = x;
@@ -18615,17 +18800,17 @@ function sax0baPukazQan2k(qoxa) {
 }
 // skek2/qa12ke/hak6h6/havecax2l.ts
 const K6H6ASEFINI = 5 / 64;
-const K6H6ABORDASEFINI = 3 / 5;
+const K6H6ABORDASEFINI = .6;
 function k6h6SefiniP2somani(sefini) {
-	return (sefini || 7 / 2) / 4 + K6H6ABORDASEFINI;
+	return (sefini || 3.5) / 4 + K6H6ABORDASEFINI;
 }
 // skek2/qa12ke/qakaj2/c2kanu.ts
 const C2KANUSEFINI = K6H6ASEFINI;
-const C2KANUKORPADIKECO = 6 / 8;
+const C2KANUKORPADIKECO = .75;
 const C2KANUTERAPROFUNDECO = 1 / 8;
-const C2KANUK6H6AKMAERPONO = 1 / 2;
-const C2KANUFINAORDO = 1 / 5;
-const C2KANUFINAORDOMAKSO = 1 / 2;
+const C2KANUK6H6AKMAERPONO = .5;
+const C2KANUFINAORDO = .2;
+const C2KANUFINAORDOMAKSO = .5;
 const C2KANUHAPX01OPORMETRO = 4;
 const C2KANUHAPX01OMINIMUME = 16;
 const C2KANUHAPX01OMAKSIMUME = 128;
@@ -18797,7 +18982,7 @@ for (const sahakani of NASA) {
 	}
 	if (arkaStarto > ca1ara + tolero) hajeqani.push("ſ̀ȷᴜ ſɭᴜƽ ｡ ſןᴜ j͐ʃэ ɭl̀ᴜ");
 	if (Math.abs(arkaStarto - (1 - arkatlakak)) > tolero) hajeqani.push("ſןɔ ʌ j͑ʃɜ j͑ʃƨɹ");
-	if (kofJe(teru, psaz, 1 / 2) < bando - 8 ** -7) hajeqani.push("j͑ʃɜ j͑ʃƨɹ ｡ ſןᴜ j͐ʃэ ŋᷠɹ");
+	if (kofJe(teru, psaz, .5) < bando - 8 ** -7) hajeqani.push("j͑ʃɜ j͑ʃƨɹ ｡ ſןᴜ j͐ʃэ ŋᷠɹ");
 	let ne3ak2 = psaz(0);
 	for (let i = 1; i <= 64; i++) {
 		const d = psaz(i / 128);
@@ -18828,7 +19013,7 @@ for (const sahakani of NASA) {
 		}
 		if (!n2kValidaj) hajeqani.push("}ʃɹƽ ʌ ſ̀ȷɜᴜ̩ ſɭɹ j͑ʃᴜꞇ");
 		if (Math.abs(bbox.min.y - 1.875) > .05) hajeqani.push("ɭl̀ᴜȝ ſןᴜ ɭʃɔ ʌ ſןɔ ʌ ſɭɜ ſɭ,w");
-		if (Math.abs(bbox.max.y - (teru(1 / 2) + 1 / 128)) > .05) hajeqani.push("ſןͷ̗ɜ j͑ʃƨɔȝ ʌ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ");
+		if (Math.abs(bbox.max.y - (teru(.5) + 1 / 128)) > .05) hajeqani.push("ſןͷ̗ɜ j͑ʃƨɔȝ ʌ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ");
 		const tutaSahakani = sahakani + C2KANUK6H6AKMAERPONO * 2;
 		if (Math.abs(bbox.max.x - bbox.min.x - tutaSahakani) > .05 && Math.abs(bbox.max.z - bbox.min.z - tutaSahakani) > .05) hajeqani.push("ſɭэ }ʃᴜ ʌ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ");
 	}

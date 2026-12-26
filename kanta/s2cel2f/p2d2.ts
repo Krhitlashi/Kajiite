@@ -1,5 +1,6 @@
 // ≺⧼ ſןɹ ɭ(ɹ }ʃꞇ ʌ ſןɹ ɭ(ɹ 🎹 ⧽≻
 import { ts2na } from "./12na.js";
+import { tboBar6q } from "../k2fe/s2cax2l.js";
 
 export interface P2d2Kanta {
   supknu(): "h2se" | "kata" | "c2h2";
@@ -53,7 +54,7 @@ export function kf2Hap2d2( hasukf2qani: P2d2Hasukf2qani ): Hap2d2 {
     ts2naStih2 = window.setTimeout(() => {
       if ( caqaxemaTik ) { laqaziTs2na(); return; }
       document.body.classList.remove("ts2na");
-    }, 0o5660);
+    }, tboBar6q(0o63/0o10));
   }
   function tsekeTs2na(e: PointerEvent): void {
     if ( e.pointerType === "touch" ) laqaziTs2na();

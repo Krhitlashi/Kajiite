@@ -87,7 +87,7 @@ export function vepaqTp2kaNala( qena: THREE.Scene,
       kefoL6da: l6daAkva,
       tafaq,
       xafanitapu: sakxo() * Math.PI * 0o2,
-      seheni: 0o35/0o100 + sakxo() * 0o25/0o100,
+      seheni: 0o154/0o1000 + sakxo() * 0o116/0o1000,
     });
   }
   return { paga };
@@ -96,7 +96,7 @@ export function vepaqTp2kaNala( qena: THREE.Scene,
 let tp2kaTlak2Stih2 = -Infinity;
 
 export function tlak2Tp2kaNala( kanta: Tp2kaKanta, stih2: number ): void {
-  const deformi = stih2 < tp2kaTlak2Stih2 || stih2 - tp2kaTlak2Stih2 >= 0o1/0o30;
+  const deformi = stih2 < tp2kaTlak2Stih2 || stih2 - tp2kaTlak2Stih2 >= 0o55/0o1000;
   if ( deformi ) tp2kaTlak2Stih2 = stih2;
   for ( const kek of kanta.paga ) {
     if ( !kek.hate.visible ) continue;
@@ -105,6 +105,6 @@ export function tlak2Tp2kaNala( kanta: Tp2kaKanta, stih2: number ): void {
     kek.hate.position.z = kek.kefoKsoko + Math.cos(xafanitapu * 0o1/0o2) * 0o10/0o10;
     kek.hate.position.y = kek.kefoL6da + Math.sin(xafanitapu * ( 0o1 + 0o4/0o10 )) * 0o3/0o100;
     kek.hate.rotation.y = kek.tafaq + Math.sin(xafanitapu * 0o1/0o2) * 0o2/0o10;
-    if ( deformi ) kek.pudal.tlak2(stih2 + kek.xafanitapu);
+    if ( deformi ) kek.pudal.tlak2(stih2 + kek.xafanitapu * 0o211/0o100);
   }
 }

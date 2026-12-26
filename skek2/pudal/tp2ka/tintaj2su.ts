@@ -19,10 +19,10 @@ export function vepaqTintaj2su(): Tp2kaPudal {
     const kacaFlanko = Math.max(0o0, Math.abs(havem2.z) - 0o5/0o10) / ( 0o4 + 0o4/0o100 );
     const soqK2fe = kefo.soqK2fe(havem2.x);
     const nar2saK2fe = baz2Tona(0o5/0o10, 0o1, soqK2fe);
-    const xafanitapu = stih2 * ( 0o2 + 0o15/0o100 ) + havem2.x * 0o27/0o100;
+    const xafanitapu = stih2 * ( 0o102/0o100 ) + havem2.x * 0o27/0o100;
     havem2.y += ( 0o1 + 0o75/0o100 ) * Math.pow(kacaFlanko, 0o1 + 0o4/0o10) * Math.sin(xafanitapu)
       - 0o14/0o100 * Math.sin(xafanitapu);
     havem2.z *= 0o1 - 0o4/0o100 * kacaFlanko * Math.abs(Math.sin(xafanitapu));
-    havem2.z += 0o55/0o100 * nar2saK2fe * nar2saK2fe * Math.sin(stih2 * ( 0o2 + 0o15/0o100 ) - soqK2fe * 0o5);
+    havem2.z += 0o55/0o100 * nar2saK2fe * nar2saK2fe * Math.sin(stih2 * ( 0o102/0o100 ) - soqK2fe * 0o5);
   });
 }

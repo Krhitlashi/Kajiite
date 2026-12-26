@@ -233,13 +233,13 @@ export function eniriSxipanC2h2(sys: C2h2Kanta, spec: VepaqSpec, gelesKagani: TH
   const ekranoMat = ekrano.material as THREE.MeshStandardMaterial;
   sys.animated.push({
     update: ( t: number ) => {
-      holoringo.rotation.y = t * 0o46/0o100;
-      holoringo2.rotation.y = -t * 0o63/0o100;
-      holosfero.scale.setScalar(0o1 + 0o1/0o10 * Math.sin(t * 0o2));
-      ekranoMat.emissiveIntensity = 0o7/0o10 + 0o1/0o4 * Math.sin(t * 0o2);
-      const pulso = 0o3/0o10 + 0o1/0o4 * Math.sin(t * 0o3);
+      holoringo.rotation.y = t * 0o216/0o1000;
+      holoringo2.rotation.y = -t * 0o3/0o10;
+      holosfero.scale.setScalar(0o1 + 0o1/0o10 * Math.sin(t * 0o74/0o100));
+      ekranoMat.emissiveIntensity = 0o7/0o10 + 0o1/0o4 * Math.sin(t * 0o74/0o100);
+      const pulso = 0o3/0o10 + 0o1/0o4 * Math.sin(t * 0o132/0o100);
       for ( const k of kapsuloj ) (k.material as THREE.MeshStandardMaterial).emissiveIntensity = pulso;
-      if ( glaso.map ) glaso.map.offset.x = ( t * 0o1/0o100 ) % 0o1;
+      if ( glaso.map ) glaso.map.offset.x = ( t * 0o36/0o10000 ) % 0o1;
     },
   });
 

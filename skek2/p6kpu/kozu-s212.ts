@@ -47,7 +47,6 @@ float kozuPukaz( float vem2, float plosteq ) {
 }
 // ⟨ j͑ʃɹ ſᶘɹ 📃 ⟩
 float kozuS212( vec3 raqa, vec3 kox2q, float h6kuni ) {
-  float kSost2H6kuni = ${0o1}.0 - smoothstep( ${0o140}.0, ${0o440}.0, h6kuni );
   vec2 kQanRaqa = raqa.xz;
   float kHaga = ${0o1}.0 - clamp( kox2q.y, ${0o0}.0, ${0o1}.0 );
 
@@ -64,7 +63,7 @@ float kozuS212( vec3 raqa, vec3 kox2q, float h6kuni ) {
     + vec2( kHagaMaha * ${0o2}.0 + kHagaSost2 * ${0o1 / 0o2}, kHagaSost2 * ${0o2}.0 + kHagaMaha * ${0o1 / 0o2} )
     + kox2q.xz * ( kL6daHaga * ${0o1 / 0o4} );
   float kPtowokHat = kozuPtowok( kQanPtowok );
-  float kWere = mix( kL6daFkabe, kPtowokHat * ${0o5 / 0o10} + kL6daFkabe * ${0o3 / 0o10}, ${0o1 / 0o4} + ${0o3 / 0o4} * kSost2H6kuni );
+  float kWere = kPtowokHat * ${0o5 / 0o10} + kL6daFkabe * ${0o3 / 0o10};
 
   float kS212Saxe = kozuPukaz( kWere, ${0o1 / 0o4} );
   float kS212K2fe = kozuPukaz( kWere, ${0o1 / 0o2} );

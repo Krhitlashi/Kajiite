@@ -14,8 +14,8 @@ const hacaqavop2 = caqavop2Ca1ara.k2fe;
 const k2feKsaka = Object.keys(hacaqavop2).map(caqavop2 => caqavop2.replace(/\.ts$/, ""));
 // ⟪ ſɭэ ᶗ‹ , 📃 ⟫
 const HASUKF2QANICA1ARA = {
-  "mapoj.ts": caqavop2Ca1ara.ca1ara["mapoj.ts"],
-  "aktiva.ts": [ new RegExp("^export \\* from \"\\./[a-z0-9\\-]+/(" + k2feKsaka.join("|") + ")\\.js\";", "m") ],
+  "bal2.ts": caqavop2Ca1ara.ca1ara["bal2.ts"],
+  "kxe.ts": [ new RegExp("^export \\* from \"\\./[a-z0-9\\-]+/(" + k2feKsaka.join("|") + ")\\.js\";", "m") ],
 };
 
 // ⟪ ſȷwɔ˞ , 📃 ⟫

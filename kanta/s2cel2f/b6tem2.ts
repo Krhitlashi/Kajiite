@@ -1,5 +1,7 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ʃэ ɭʃɔ ŋᷠɹ 📃 ⧽≻
 
+import { tboBar6q } from "../k2fe/s2cax2l.js";
+
 export interface B6tem2Hasukf2qani {
   p2t6zoHav6w6i: HTMLElement;
   b6tem2Kfe: HTMLElement;
@@ -31,11 +33,11 @@ export function kf2B6tem2( hasukf2qani: B6tem2Hasukf2qani ): { b6tem2K2fe: ( tif
             b6tem2TifS2tosax = setTimeout(() => {
               b6tem2Kfe.style.transition = "";
               b6tem2TifS2tosax = null;
-            }, 0o300);
-          }, 0o300);
+            }, tboBar6q(0o32/0o100));
+          }, tboBar6q(0o32/0o100));
         }
       }
-    }, tif / tifN2k);
+    }, tboBar6q(tif) / tifN2k);
   }
 
   return { b6tem2K2fe };

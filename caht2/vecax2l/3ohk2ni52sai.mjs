@@ -1,4 +1,4 @@
-const HEKE = 9192631770 / 4294967296;
+const HEKE = 2.140326371882111;
 const HEKEBAR6Q = HEKE / 1e3;
 function tbo(bar6q) {
 	return bar6q * HEKEBAR6Q;
@@ -15,24 +15,26 @@ function knak2fecajasai(k2fe, kuxa = 2) {
 // kanta/tahaq/3ohk2ni52sai.ts
 const SAPSE1ITIF = HEKE / 60;
 const SAPSE1ITIFL6DA = HEKE / 30;
-const SAPSE1ITIFKOL2 = HEKE / 24;
-const TIFPLOSTEQ = tbo(1 / 4);
+const SAPSE1ITIFKOL2 = HEKE / 6;
+const SAPSE1ITIFCAK2P2KOL2 = HEKE / 4;
+const TIFPLOSTEQ = tbo(.25);
 const TIFL6DAVEM2 = 5 / 4;
 const TIFPUF2VEM2 = 9 / 8;
 const K2FETIFN2K = 8;
-const TIFL6DAN2K = 8;
+const TIFL6DAN2K = 4;
 const TIFPUF2N2K = 512;
 const P6ZUKPAL6 = 1 / 8;
-const P6ZUKPUF2 = 1 / 2;
+const P6ZUKPUF2 = .5;
 const P6ZUKSOST2 = 1 / 8;
 const TIFQA3AKAKVEM2 = 8;
 function kf2Catu5ek3oheni(hasukf2qani = {}) {
 	const cak2p2Kufu = hasukf2qani.cak2p2Kufu ?? false;
-	const p6zukPuf2 = Math.max(1 / 4, Math.min(1, hasukf2qani.p6zukPuf2 ?? P6ZUKPUF2));
+	const l2haSapse1i = hasukf2qani.l2haSapse1i ?? false;
+	const p6zukPuf2 = Math.max(.25, Math.min(1, hasukf2qani.p6zukPuf2 ?? P6ZUKPUF2));
 	let ksaba = true;
 	let p6zuk = 1;
-	let tifK2fe = -Infinity;
-	let tifXaqadi = -Infinity;
+	let tifK2fe = -1e400;
+	let tifXaqadi = -1e400;
 	let k2feTifN2k = K2FETIFN2K;
 	let tifL6daN2k = 0;
 	let tifPuf2N2k = 0;
@@ -40,12 +42,12 @@ function kf2Catu5ek3oheni(hasukf2qani = {}) {
 	let tifKufuN2k = 0;
 	let tifSapse1i = cak2p2Kufu ? SAPSE1ITIFL6DA : SAPSE1ITIF;
 	function celaTifSapse1i() {
-		if (!ksaba) return SAPSE1ITIFKOL2;
+		if (!ksaba) return cak2p2Kufu ? SAPSE1ITIFCAK2P2KOL2 : SAPSE1ITIFKOL2;
 		return cak2p2Kufu ? SAPSE1ITIFL6DA : SAPSE1ITIF;
 	}
 	function s2tosax() {
-		tifK2fe = -Infinity;
-		tifXaqadi = -Infinity;
+		tifK2fe = -1e400;
+		tifXaqadi = -1e400;
 		k2feTifN2k = K2FETIFN2K;
 		tifL6daN2k = 0;
 		tifPuf2N2k = 0;
@@ -88,13 +90,20 @@ function kf2Catu5ek3oheni(hasukf2qani = {}) {
 	}
 	function tsekeK2fCafas(stih2) {
 		const tifVahakani = celaTifSapse1i();
+		if (l2haSapse1i && ksaba) {
+			const sapse1i = tifXaqadi === -1e400 ? tifVahakani : Math.max(0, stih2 - tifXaqadi);
+			tifXaqadi = stih2;
+			k2feN2k++;
+			tlak2P6zuk(sapse1i, tifVahakani);
+			return true;
+		}
 		if (stih2 + TIFPLOSTEQ < tifK2fe) {
 			tifKufuN2k++;
 			return false;
 		}
-		if (tifK2fe === -Infinity) tifK2fe = stih2;
+		if (tifK2fe === -1e400) tifK2fe = stih2;
 		tifK2fe = stih2 - tifK2fe >= tifVahakani ? stih2 + tifVahakani : tifK2fe + tifVahakani;
-		const sapse1i = tifXaqadi === -Infinity ? tifVahakani : Math.max(0, stih2 - tifXaqadi);
+		const sapse1i = tifXaqadi === -1e400 ? tifVahakani : Math.max(0, stih2 - tifXaqadi);
 		tifXaqadi = stih2;
 		k2feN2k++;
 		tlak2P6zuk(sapse1i, tifVahakani);
@@ -123,7 +132,7 @@ function kf2Catu5ek3oheni(hasukf2qani = {}) {
 }
 // caht2/vecax2l/3ohk2ni52sai.ts
 const SAPSE1I = 32;
-const FIKSITAPARTO = 1 / 4;
+const FIKSITAPARTO = .25;
 const ETATOLEREMO = tbo(1 / 512);
 const SAKXOMUQ = tbo(1e3 / 48);
 const SAKXOSEHE = tbo(1e3 / 56);
@@ -134,14 +143,14 @@ function simuliSakxo(hakagani) {
 	let p6zukani = 1;
 	let tifL6daN2k = 0;
 	let tifPuf2N2k = 0;
-	let ne3ak2Tif = -Infinity;
+	let ne3ak2Tif = -1e400;
 	let kfekoc2kai = 0;
 	let k2feN2k = 0;
 	let haf = 0;
 	let ciitaHaf = 0;
 	for (let tif = 0; tif <= SAPSE1I; tif += hakagani.kf2TahaqSapse1i) {
 		if (tif + ETATOLEREMO < kfekoc2kai) continue;
-		const sapse1i = ne3ak2Tif === -Infinity ? hakagani.kf2TahaqSapse1i : tif - ne3ak2Tif;
+		const sapse1i = ne3ak2Tif === -1e400 ? hakagani.kf2TahaqSapse1i : tif - ne3ak2Tif;
 		ne3ak2Tif = tif;
 		if (sapse1i > SAKXOMUQ) {
 			tifL6daN2k++;
@@ -150,8 +159,8 @@ function simuliSakxo(hakagani) {
 			tifPuf2N2k++;
 			tifL6daN2k = 0;
 		}
-		if (tifL6daN2k >= 12 && p6zukani > 6 / 8) {
-			p6zukani = Math.max(6 / 8, p6zukani - 2 / 8);
+		if (tifL6daN2k >= 12 && p6zukani > .75) {
+			p6zukani = Math.max(.75, p6zukani - .25);
 			tifL6daN2k = 0;
 		} else if (tifPuf2N2k >= 88 && p6zukani < 1) {
 			p6zukani = Math.min(1, p6zukani + 1 / 8);
@@ -209,8 +218,8 @@ function cel2nu(thaweni, vop2lna) {
 	if (!thaweni) throw new Error(`( ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ) ${vop2lna}`);
 }
 cel2nu(knak2fecajasai(8, 0) === "ꞙɭıɔ", "ſɭɹ ſȷɔ ʌ j͑ʃᴜ ı],ɔ ｡ ꞙɭıɔ ｡ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ");
-cel2nu(knak2fecajasai(1 / 2) === "ꞙɭɔ.эɔ", "ſ͕ɭᴜƣ̋ ʌ ſɭɹ ſȷɔ ｡ ꞙɭıɔ ｡ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ");
-cel2nu(knak2fecajasai(-1 / 2) === "-ꞙɭɔ.эɔ", "ſ͕ɭᴜƣ̋ ʌ ſןɔ ｡ ꞙɭıɔ ｡ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ");
+cel2nu(knak2fecajasai(.5) === "ꞙɭɔ.эɔ", "ſ͕ɭᴜƣ̋ ʌ ſɭɹ ſȷɔ ｡ ꞙɭıɔ ｡ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ");
+cel2nu(knak2fecajasai(-.5) === "-ꞙɭɔ.эɔ", "ſ͕ɭᴜƣ̋ ʌ ſןɔ ｡ ꞙɭıɔ ｡ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ");
 const l6da = s2pebe({
 	ksaka: "ſɟᴜ ſȷᴜɔ˞ ʌ j͑ʃƨꞇʞ ŋᷠɹ",
 	kf2TahaqSapse1i: tbo(1e3 / 120),
@@ -248,7 +257,7 @@ const ksabaKufu = s2pebe({
 	kozunuHaf: tbo(6),
 	ksabaKufu: true
 });
-cel2nu(ksabaKufu.catu5ek3oheni.celaTifSapse1i === HEKE / 24, "ſɟᴜ ſȷᴜɔ˞ ʌ ſɭɜ ʃɔ j͑ʃᴜꞇ ｡ j͑ʃ'ɔ ſɟᴜ ı],ɹͷ̗ ʌ j͑ʃƨꞇʞ ʌ ſɭэ }ʃᴜ ɭl̀ᴜ");
+cel2nu(ksabaKufu.catu5ek3oheni.celaTifSapse1i === HEKE / 6, "ſɟᴜ ſȷᴜɔ˞ ʌ ſɭɜ ʃɔ j͑ʃᴜꞇ ｡ j͑ʃ'ɔ ſɟᴜ ı],ɹͷ̗ ʌ j͑ʃƨꞇʞ ʌ ſɭэ }ʃᴜ ɭl̀ᴜ");
 cel2nu(ksabaKufu.catu5ek3oheni.hafParto < ksabaKufu.sakxo.hafParto / 4, "ſɟᴜ ſȷᴜɔ˞ ʌ ſɭɜ ʃɔ j͑ʃᴜꞇ ｡ ſןɔ ʌ j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ j͑ʃ'ɔ ſɟᴜ ı],ɹͷ̗");
 const hafTifCatu5ek = kf2Catu5ek3oheni();
 let hafTif = 0;

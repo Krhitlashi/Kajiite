@@ -62,9 +62,9 @@ export function vasataS2k61o(KuMuS2k61o: KuMuN2k): void {
   s2tasTsasaS2tlohk2saiCsaRa();
   kf2Ca1araCsaRa(KuMuS2k61o.ca1ara ? KuMuS2k61o.ca1ara.slice() : []);
   catsaraSukf2qitanCa1araCsaRa(KuMuS2k61o.ca1araSukf2qo ?? -0o1);
-  if ( KuMuS2k61o.hakaxte && KuMuS2k61o.hakaxte.length ) catsaraKaxteCsaRa(KuMuS2k61o.hakaxte);
-  if ( KuMuS2k61o.hak6h6 && KuMuS2k61o.hak6h6.length ) catsaraK6h6CsaRa(KuMuS2k61o.hak6h6);
-  if ( KuMuS2k61o.haqakaj2 && KuMuS2k61o.haqakaj2.length ) catsaraQakaj2CsaRa(KuMuS2k61o.haqakaj2);
+  catsaraKaxteCsaRa(KuMuS2k61o.hakaxte);
+  catsaraK6h6CsaRa(KuMuS2k61o.hak6h6);
+  catsaraQakaj2CsaRa(KuMuS2k61o.haqakaj2);
 
   catsaraSukf2qitanKaxteCsaRa(Math.max(0o0, Math.min(KuMuS2k61o.sukf2qitaKaxte ?? 0o0, hakaxte.length - 0o1)));
   tlak2Ca1araCatsara();

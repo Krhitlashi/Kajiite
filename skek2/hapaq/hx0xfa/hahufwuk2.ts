@@ -161,7 +161,7 @@ export function vepaqHxeuxfoHatoxemani(qena: THREE.Scene,
       uniform float uTime, kanaqanidoma;
       varying float t6fani;
       void main() {
-        t6fani = 0.75 + 0.25 * sin(uTime * 9.0 + xafanitapu * 7.0);
+        t6fani = 0.75 + 0.25 * sin(uTime * 4.1875 + xafanitapu * 7.0);
         vec4 catahaqN2k = modelViewMatrix * vec4(position, 1.0);
         gl_PointSize = pal6 * kanaqanidoma * (160.0 / -catahaqN2k.z);
         gl_Position = projectionMatrix * catahaqN2k;
@@ -177,11 +177,13 @@ export function vepaqHxeuxfoHatoxemani(qena: THREE.Scene,
         // ⟪ ſᶘꞇ ɭl̀ɔ ʌ }ʃɹƽ 📃 ⟫
         float nenllani = abs( mod( tafkaq + 0.7853982, 1.5707963 ) - 0.7853982 );
         float qoxaKa5ik = pow( pow( cos( nenllani ), 0.6 ) + pow( sin( nenllani ), 0.6 ), -1.6667 );
-        float tu5ekani = qoxaKa5ik;
-        float qoxaT6fani = 1.0 - smoothstep( tu5ekani - 0.3, tu5ekani, ka5ik );
-        float sost2T6fani = 0.25 + 0.75 * ( 1.0 - smoothstep( 0.0, tu5ekani, ka5ik ) );
-        float tsije = 1.0 - smoothstep( 0.0, 0.3, ka5ik );
-        gl_FragColor = vec4( weh2, max( qoxaT6fani * sost2T6fani, tsije * 0.85 ) * vem2 * t6fani );
+        // ⟨ ផ្កាយបីជាន់រាបស្មើ 📃 ⟩
+        float tu5ekani = ka5ik / min( qoxaKa5ik, ${0o7 / 0o10} );
+        float tasa = max( fwidth( ka5ik ) * 2.0, ${0o1 / 0o100} );
+        float s212 = 3.0 - smoothstep( 1.0 - tasa, 1.0, tu5ekani )
+          - smoothstep( ${0o5 / 0o10} - tasa, ${0o5 / 0o10} + tasa, tu5ekani )
+          - smoothstep( ${0o1 / 0o4} - tasa, ${0o1 / 0o4} + tasa, tu5ekani );
+        gl_FragColor = vec4( weh2, s212 * ${0o1 / 0o4} * vem2 * t6fani );
       }
     `,
   });

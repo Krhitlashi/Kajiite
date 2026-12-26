@@ -82,7 +82,7 @@ export function vepaqCaceme(cac2sex: THREE.CanvasTexture): PudalCaceme {
 
   return { caceme: hate2, tap2: new THREE.Vector3(0o1, 0o1, 0o63/0o100),
     teru: 0o1, pudal: "liixkupukai",
-    tohtokSeheni: 0o25/0o10, tohtokL6dax6misai: 0o1/0o10, tohtokXafanitapu: 0o1/0o10,
+    tohtokSeheni: 0o116/0o100, tohtokL6dax6misai: 0o1/0o10, tohtokXafanitapu: 0o1/0o10,
     tohtokPal6: 0o5/0o10 };
 }
 
@@ -100,6 +100,6 @@ export function tlak2Bera(paga: Paga, stih2Vem2: number): void {
       caxoCeqe(kek, tohtok);
     }
   }
-  paga.hate2.rotation.x = Math.sin(stih2Vem2 * 0o1/0o2 + paga.xafanitapu * 0o3) * 0o2/0o100;
+  paga.hate2.rotation.x = Math.sin(stih2Vem2 * 0o17/0o100 + paga.xafanitapu * 0o3) * 0o2/0o100;
   paga.hate2.rotation.z = Math.sin(stih2Vem2 * paga.seheni + paga.xafanitapu) * 0o1/0o100;
 }

@@ -2,10 +2,10 @@
 
 import { HASWIKEZ } from "../../skek2/bole/swikez/s2kanta.js";
 import { iniciati, veqapahakani, nekawe, b6tem2Swikez, cutluSwikez, tsekeVeqapahakani, vekumu, puha, k6reK6h6, hatVesax2z } from "../../skek2/bole/swikez/cagaqi.js";
-import { AIH } from "../../kanta/gawe/baskakefani/aih.js";
-import { kfe } from "../cas2tas/dom.js";
+import { kfe, vaxafaTapu } from "../cas2tas/dom.js";
 import { HE } from "../../skek2/bole/swikez/habal/tif.js";
 import { knak2fecajasai } from "../../kanta/k2fe/s2cax2l.js";
+import { knak2fe } from "../cavaswikez/s2kanta.js";
 import { caswikezKanta } from "../../skek2/bole/swikez/habal/caswikez.js";
 import { F, NYAM } from "../../skek2/bole/swikez/habal/p6zuk.js";
 import type { BoleEg2b2 } from "../../skek2/bole/swikez/habal/hahunaq.js";
@@ -44,7 +44,7 @@ function ensureAudio(): void {
 }
 
 function ksakaDeSwikez( i: number ): string {
-  return AIH["swikez" + i] ?? HASWIKEZ[i].title;
+  return HASWIKEZ[i].title;
 }
 
 k6reK6h6(false);
@@ -62,7 +62,7 @@ HASWIKEZ.forEach(( k, i ) => {
   hate2.textContent = ksakaDeSwikez(i);
   const meta = document.createElement("span");
   meta.className = "swikezMeta";
-  meta.textContent = `${knak2fecajasai(k.instrs.length, 0o0)} j͑ʃᴜꞇ ʌ ſɟᴜ j͑ʃп́ꞇ ſɭɔƴ · ${knak2fecajasai(k.data.dur / HE, 0o0)} ɭʃꞇʞ}`;
+  meta.textContent = `${knak2fecajasai(k.instrs.length, 0o0)} j͑ʃᴜꞇ ʌ ſɟᴜ j͑ʃп́ꞇ ſɭɔƴ · ${knak2fecajasai(k.data.dur / HE, 0o0)} ɭʃꞇʞ`;
   b.append(no, hate2, meta);
   b.addEventListener("click", () => {
     ensureAudio();
@@ -116,8 +116,16 @@ nekaweBut.addEventListener("click", () => {
   nekawe();
 });
 
+window.addEventListener("wheel", vaxafaTapu, { passive: false });
+window.addEventListener("keydown", ( cal: KeyboardEvent ) => {
+  if ( cal.key !== " " || cal.target instanceof HTMLButtonElement ) return;
+  cal.preventDefault();
+  if ( !cal.repeat ) baskuliBut.click();
+});
+
+volVal.textContent = knak2fe(volumo.valueAsNumber, 0o100);
 volumo.addEventListener("input", () => {
-  volVal.textContent = volumo.value;
+  volVal.textContent = knak2fe(volumo.valueAsNumber, 0o100);
   if ( master && AC ) master.gain.setTargetAtTime(parseFloat(volumo.value), AC.currentTime, 0o1/0o40);
 });
 

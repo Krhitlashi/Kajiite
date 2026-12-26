@@ -8,6 +8,7 @@ import { m7xCatlaq } from "../s2cel2f/mak2zaf.js";
 import type { CamutsaInfo, Masax2z } from "./masax2z.js";
 import type { Supknu } from "./supknu.js";
 import { KAJ2ALIRH6KUNI } from "./s2kaj2.js";
+import { tbo } from "../k2fe/s2cax2l.js";
 
 export interface ZegeniHasukf2qani {
   masax2z: Masax2z;
@@ -44,7 +45,7 @@ export function kf2Zegeni( hasukf2qani: ZegeniHasukf2qani ): Zegeni {
 
   function puha(): void {
     if ( masax2z.supknu !== "kata" || masax2z.surS2tani || !masax2z.surKOZU ) return;
-    masax2z.seheniY = 0o74/0o10;
+    masax2z.seheniY = 0o34/0o10;
     masax2z.surKOZU = false;
     if ( tsekeLaqazbolesai() ) sfx.jump(0o4/0o10 + 0o6/0o10 * masax2z.seheni);
   }
@@ -152,7 +153,7 @@ export function kf2Zegeni( hasukf2qani: ZegeniHasukf2qani ): Zegeni {
     const f = item.vop2, isFok = item.key.startsWith("fok"), m = item.kox2q;
     const start = performance.now();
     ( function vam2m2() {
-      const t = ( performance.now() - start ) / 0o740;
+      const t = tbo(performance.now() - start) / ( 0o203/0o200 );
       m.scale.setScalar(Math.max(0o1/0o2000, 0o1 - t));
       if ( t < 0o1 ) item.vam2m2 = requestAnimationFrame(vam2m2); else { m.visible = false; item.vam2m2 = null; }
     } )();

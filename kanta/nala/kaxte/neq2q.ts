@@ -60,8 +60,8 @@ export function vepaqNeq2qnHatoxemani(
       s2qena.kap2.set(zace.x, havem2, zace.z);
       s2qena.natakatomasai.set(zace.x, havem2, zace.z);
       s2qena.hate.rotation.y = zace.s2sabo ?? 0o0;
-      s2qena.kol2 = Math.random() * 0o4;
-      s2qena.seheni = 0o55/0o100 + Math.random() * 0o4/0o10;
+      s2qena.kol2 = Math.random() * 0o104/0o10;
+      s2qena.seheni = 0o25/0o100 + Math.random() * 0o17/0o100;
       qena.add(s2qena.hate);
       hanpco.push(s2qena);
     } else if ( zace.pudal === "s2kaj2" ) {

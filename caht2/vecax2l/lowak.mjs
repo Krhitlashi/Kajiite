@@ -144,6 +144,26 @@ const SRGBTransfer = "srgb";
 */
 const WebGLCoordinateSystem = 2e3;
 /**
+* Map of typed array constructor names to their constructors.
+* This mapping enables dynamic creation of typed arrays based on string type names.
+*
+* @private
+* @constant
+* @type {Object<string, TypedArrayConstructor>}
+*/
+const TYPED_ARRAYS = {
+	Int8Array,
+	Uint8Array,
+	Uint8ClampedArray,
+	Int16Array,
+	Uint16Array,
+	Int32Array,
+	Uint32Array,
+	Float32Array,
+	Float64Array
+};
+if (typeof Float16Array !== "undefined") TYPED_ARRAYS.Float16Array = Float16Array;
+/**
 * Returns `true` if the given object is a typed array.
 *
 * @param {any} array - The object to check.
@@ -584,10 +604,10 @@ const _lut = [
 * @return {string} The UUID.
 */
 function generateUUID() {
-	const d0 = Math.random() * 4294967295 | 0;
-	const d1 = Math.random() * 4294967295 | 0;
-	const d2 = Math.random() * 4294967295 | 0;
-	const d3 = Math.random() * 4294967295 | 0;
+	const d0 = Math.random() * 0xffffffff | 0;
+	const d1 = Math.random() * 0xffffffff | 0;
+	const d2 = Math.random() * 0xffffffff | 0;
+	const d3 = Math.random() * 0xffffffff | 0;
 	return (_lut[d0 & 255] + _lut[d0 >> 8 & 255] + _lut[d0 >> 16 & 255] + _lut[d0 >> 24 & 255] + "-" + _lut[d1 & 255] + _lut[d1 >> 8 & 255] + "-" + _lut[d1 >> 16 & 15 | 64] + _lut[d1 >> 24 & 255] + "-" + _lut[d2 & 63 | 128] + _lut[d2 >> 8 & 255] + "-" + _lut[d2 >> 16 & 255] + _lut[d2 >> 24 & 255] + _lut[d3 & 255] + _lut[d3 >> 8 & 255] + _lut[d3 >> 16 & 255] + _lut[d3 >> 24 & 255]).toLowerCase();
 }
 /**
@@ -1061,7 +1081,7 @@ var Vector2 = class {
 		return this.x * v.x + this.y * v.y;
 	}
 	/**
-	* Calculates the cross product of the given vector with this instance.
+	* Calculates the cross product of this vector and the given one (in that order).
 	*
 	* @param {Vector2} v - The vector to compute the cross product with.
 	* @return {number} The result of the cross product.
@@ -2265,7 +2285,7 @@ var Vector3 = class {
 	/**
 	* Applies the given Quaternion to this vector.
 	*
-	* @param {Quaternion} q - The Quaternion.
+	* @param {Quaternion} q - The Quaternion (assumed to be normalized).
 	* @return {Vector3} A reference to this vector.
 	*/
 	applyQuaternion(q) {
@@ -2549,10 +2569,11 @@ var Vector3 = class {
 		return this;
 	}
 	/**
-	* Calculates the cross product of the given vector with this instance.
+	* Calculates the cross product of this vector and the given one (in that order)
+	* and stores the result in this instance.
 	*
 	* @param {Vector3} v - The vector to compute the cross product with.
-	* @return {Vector3} The result of the cross product.
+	* @return {Vector3} A reference to this vector.
 	*/
 	cross(v) {
 		return this.crossVectors(this, v);
@@ -2863,7 +2884,7 @@ const _quaternion$5 = /*@__PURE__*/ new Quaternion();
 * order, while internally they are stored in the {@link Matrix3#elements} array in column-major order.
 * This means that calling:
 * ```js
-* const m = new THREE.Matrix();
+* const m = new THREE.Matrix3();
 * m.set( 11, 12, 13,
 *        21, 22, 23,
 *        31, 32, 33 );
@@ -3620,6 +3641,8 @@ const _tempVec3 = /*@__PURE__*/ new Vector3();
 *
 * Note: After the initial use of a texture, its dimensions, format, and type
 * cannot be changed. Instead, call {@link Texture#dispose} on the texture and instantiate a new one.
+* Changing sampling or upload parameters like wrap modes, filters, anisotropy or `flipY`
+* after the initial use requires setting {@link Texture#needsUpdate} to `true`.
 *
 * @augments EventDispatcher
 */
@@ -3709,7 +3732,7 @@ var Texture = class Texture extends EventDispatcher {
 		*/
 		this.wrapS = wrapS;
 		/**
-		* This defines how the texture is wrapped horizontally and corresponds to
+		* This defines how the texture is wrapped vertically and corresponds to
 		* *V* in UV mapping.
 		*
 		* @type {(RepeatWrapping|ClampToEdgeWrapping|MirroredRepeatWrapping)}
@@ -3838,8 +3861,9 @@ var Texture = class Texture extends EventDispatcher {
 		* If set to `true`, the alpha channel, if present, is multiplied into the
 		* color channels when the texture is uploaded to the GPU.
 		*
-		* Note that this property has no effect when using `ImageBitmap`. You need to
-		* configure premultiply alpha on bitmap creation instead.
+		* Note that with `WebGLRenderer` and the WebGL backend of `WebGPURenderer` this property
+		* has no effect when using `ImageBitmap`. You need to configure premultiply alpha on bitmap
+		* creation instead. The WebGPU backend applies this property to `ImageBitmap` as well.
 		*
 		* @type {boolean}
 		* @default false
@@ -3849,8 +3873,9 @@ var Texture = class Texture extends EventDispatcher {
 		* If set to `true`, the texture is flipped along the vertical axis when
 		* uploaded to the GPU.
 		*
-		* Note that this property has no effect when using `ImageBitmap`. You need to
-		* configure the flip on bitmap creation instead.
+		* Note that with `WebGLRenderer` and the WebGL backend of `WebGPURenderer` this property
+		* has no effect when using `ImageBitmap`. You need to configure the flip on bitmap
+		* creation instead. The WebGPU backend applies this property to `ImageBitmap` as well.
 		*
 		* @type {boolean}
 		* @default true
@@ -3880,8 +3905,8 @@ var Texture = class Texture extends EventDispatcher {
 		*/
 		this.userData = {};
 		/**
-		* This can be used to only update a subregion or specific rows of the texture (for example, just the
-		* first 3 rows). Use the `addUpdateRange()` function to add ranges to this array.
+		* This can be used to only update parts of a data texture (for example, just a few rows).
+		* Use the `addUpdateRange()` function to add ranges to this array.
 		*
 		* @type {Array<Object>}
 		*/
@@ -3926,8 +3951,8 @@ var Texture = class Texture extends EventDispatcher {
 		*/
 		this.isArrayTexture = image && image.depth && image.depth > 1 ? true : false;
 		/**
-		* Indicates whether this texture should be processed by `PMREMGenerator` or not
-		* (only relevant for render target textures).
+		* Counts how many times {@link Texture#needsPMREMUpdate} was set to `true`. Used
+		* by the renderer to detect when the PMREM of this texture must be regenerated.
 		*
 		* @type {number}
 		* @readonly
@@ -3953,19 +3978,22 @@ var Texture = class Texture extends EventDispatcher {
 		this.normalized = false;
 	}
 	/**
-	* The width of the texture in pixels.
+	* The width of the texture in pixels. Returns `0` for cube textures (whose
+	* `image` is an array) and when no image is set.
 	*/
 	get width() {
 		return this.source.getSize(_tempVec3).x;
 	}
 	/**
-	* The height of the texture in pixels.
+	* The height of the texture in pixels. Returns `0` for cube textures (whose
+	* `image` is an array) and when no image is set.
 	*/
 	get height() {
 		return this.source.getSize(_tempVec3).y;
 	}
 	/**
-	* The depth of the texture in pixels.
+	* The depth of the texture in pixels, read from `image.depth`. Returns `0` if the
+	* image has no depth, e.g. for cube textures and image, canvas or video sources.
 	*/
 	get depth() {
 		return this.source.getSize(_tempVec3).z;
@@ -3991,8 +4019,12 @@ var Texture = class Texture extends EventDispatcher {
 	/**
 	* Adds a range of data in the data texture to be updated on the GPU.
 	*
-	* @param {number} start - Position at which to start update.
-	* @param {number} count - The number of components to update.
+	* Update ranges assume four components per texel, so they currently only work with `RGBAFormat`.
+	* Each range must stay within a single row of the texture. To update several rows, add one
+	* range per row. Update ranges are only supported in `WebGLRenderer`.
+	*
+	* @param {number} start - Index of the first array element to update.
+	* @param {number} count - The number of array elements to update.
 	*/
 	addUpdateRange(start, count) {
 		this.updateRanges.push({
@@ -4189,7 +4221,8 @@ var Texture = class Texture extends EventDispatcher {
 	}
 	/**
 	* Setting this property to `true` indicates the engine the PMREM
-	* must be regenerated.
+	* must be regenerated. Note that `WebGLRenderer` only honors this
+	* property for render target textures.
 	*
 	* @type {boolean}
 	* @default false
@@ -4611,8 +4644,9 @@ var Vector4 = class {
 	* @return {Vector4} A reference to this vector.
 	*/
 	setAxisAngleFromQuaternion(q) {
-		this.w = 2 * Math.acos(q.w);
-		const s = Math.sqrt(1 - q.w * q.w);
+		const qw = clamp(q.w, -1, 1);
+		this.w = 2 * Math.acos(qw);
+		const s = Math.sqrt(1 - qw * qw);
 		if (s < 1e-4) {
 			this.x = 1;
 			this.y = 0;
@@ -5011,9 +5045,9 @@ var Vector4 = class {
 *
 * A Note on Row-Major and Column-Major Ordering:
 *
-* The constructor and {@link Matrix3#set} method take arguments in
+* The constructor and {@link Matrix4#set} method take arguments in
 * [row-major](https://en.wikipedia.org/wiki/Row-_and_column-major_order#Column-major_order)
-* order, while internally they are stored in the {@link Matrix3#elements} array in column-major order.
+* order, while internally they are stored in the {@link Matrix4#elements} array in column-major order.
 * This means that calling:
 * ```js
 * const m = new THREE.Matrix4();
@@ -5196,7 +5230,8 @@ var Matrix4 = class Matrix4 {
 		return this;
 	}
 	/**
-	* Set the upper 3x3 elements of this matrix to the values of given 3x3 matrix.
+	* Sets the upper-left 3x3 elements of this matrix to the values of the given 3x3 matrix
+	* and the remaining elements to the identity (the translation is reset).
 	*
 	* @param {Matrix3} m - The 3x3 matrix.
 	* @return {Matrix4} A reference to this matrix.
@@ -5377,7 +5412,8 @@ var Matrix4 = class Matrix4 {
 	}
 	/**
 	* Sets the rotation component of the transformation matrix, looking from `eye` towards
-	* `target`, and oriented by the up-direction.
+	* `target`, and oriented by the up-direction. Following the camera convention, the
+	* negative z-axis of the result points towards `target`. The translation is not modified.
 	*
 	* @param {Vector3} eye - The eye vector.
 	* @param {Vector3} target - The target vector.
@@ -6058,6 +6094,11 @@ var Euler = class Euler {
 	/**
 	* A string representing the order that the rotations are applied.
 	*
+	* three.js uses intrinsic rotations, meaning each rotation is performed around
+	* the local axes of the already rotated object. For `'XYZ'`, the object is rotated
+	* around its local X axis first, then its local Y axis and finally its local Z axis,
+	* which equals the rotation matrix `Rx * Ry * Rz`.
+	*
 	* @type {string}
 	* @default 'XYZ'
 	*/
@@ -6286,7 +6327,7 @@ Euler.DEFAULT_ORDER = "XYZ";
 /**
 * A layers object assigns an 3D object to 1 or more of 32
 * layers numbered `0` to `31` - internally the layers are stored as a
-* bit mask], and by default all 3D objects are a member of layer `0`.
+* bit mask, and by default all 3D objects are a member of layer `0`.
 *
 * This can be used to control visibility - an object must share a layer with
 * a camera to be visible when that camera's view is
@@ -6387,6 +6428,8 @@ const _zAxis = /*@__PURE__*/ new Vector3(0, 0, 1);
 /**
 * Fires when the object has been added to its parent object.
 *
+* Adding 3D objects inside a listener of this event is not supported.
+*
 * @event Object3D#added
 * @type {Object}
 */
@@ -6394,12 +6437,16 @@ const _addedEvent = { type: "added" };
 /**
 * Fires when the object has been removed from its parent object.
 *
+* Removing 3D objects inside a listener of this event is not supported.
+*
 * @event Object3D#removed
 * @type {Object}
 */
 const _removedEvent = { type: "removed" };
 /**
 * Fires when a new child object has been added.
+*
+* Adding 3D objects inside a listener of this event is not supported.
 *
 * @event Object3D#childadded
 * @type {Object}
@@ -6411,6 +6458,8 @@ const _childaddedEvent = {
 /**
 * Fires when a child object has been removed.
 *
+* Removing 3D objects inside a listener of this event is not supported.
+*
 * @event Object3D#childremoved
 * @type {Object}
 */
@@ -6418,6 +6467,8 @@ const _childremovedEvent = {
 	type: "childremoved",
 	child: null
 };
+let _defaultMatrixAutoUpdate = true;
+let _defaultMatrixWorldAutoUpdate = true;
 /**
 * This is the base class for most objects in three.js and provides a set of
 * properties and methods for manipulating objects in 3D space.
@@ -6582,23 +6633,19 @@ var Object3D = class Object3D extends EventDispatcher {
 		* rotation and scale every frame. If set to `false`, the app is responsible for recomputing
 		* the local matrix by calling `updateMatrix()`.
 		*
-		* The default values for all 3D objects is defined by `Object3D.DEFAULT_MATRIX_AUTO_UPDATE`.
-		*
 		* @type {boolean}
 		* @default true
 		*/
-		this.matrixAutoUpdate = Object3D.DEFAULT_MATRIX_AUTO_UPDATE;
+		this.matrixAutoUpdate = _defaultMatrixAutoUpdate;
 		/**
 		* When set to `true`, the engine automatically computes the world matrix from the current local
 		* matrix and the object's transformation hierarchy. If set to `false`, the app is responsible for
 		* recomputing the world matrix by directly updating the `matrixWorld` property.
 		*
-		* The default values for all 3D objects is defined by `Object3D.DEFAULT_MATRIX_WORLD_AUTO_UPDATE`.
-		*
 		* @type {boolean}
 		* @default true
 		*/
-		this.matrixWorldAutoUpdate = Object3D.DEFAULT_MATRIX_WORLD_AUTO_UPDATE;
+		this.matrixWorldAutoUpdate = _defaultMatrixWorldAutoUpdate;
 		/**
 		* When set to `true`, it calculates the world matrix in that frame and resets this property
 		* to `false`.
@@ -6646,7 +6693,7 @@ var Object3D = class Object3D extends EventDispatcher {
 		/**
 		* This value allows the default rendering order of scene graph objects to be
 		* overridden although opaque and transparent objects remain sorted independently.
-		* When this property is set for an instance of {@link Group},all descendants
+		* When this property is set for an instance of {@link Group}, all descendants
 		* objects will be sorted and rendered together. Sorting is from lowest to highest
 		* render order.
 		*
@@ -6662,7 +6709,7 @@ var Object3D = class Object3D extends EventDispatcher {
 		this.animations = [];
 		/**
 		* Custom depth material to be used when rendering to the depth map. Can only be used
-		* in context of meshes. When shadow-casting with a {@link DirectionalLight} or {@link SpotLight},
+		* in context of meshes, lines and points. When shadow-casting with a {@link DirectionalLight} or {@link SpotLight},
 		* if you are modifying vertex positions in the vertex shader you must specify a custom depth
 		* material for proper shadows.
 		*
@@ -6684,8 +6731,10 @@ var Object3D = class Object3D extends EventDispatcher {
 		/**
 		* Whether the 3D object is supposed to be static or not. If set to `true`, it means
 		* the 3D object is not going to be changed after the first render. This includes
-		* geometry and material settings. A static 3D object can be processed by the renderer
-		* slightly faster since certain state checks can be bypassed.
+		* world transform, geometry, and material settings. A static 3D object can be processed
+		* by the renderer slightly faster since certain state checks can be bypassed.
+		*
+		* The flag is not implicitly applied to children.
 		*
 		* Only relevant in context of {@link WebGPURenderer}.
 		*
@@ -6736,6 +6785,8 @@ var Object3D = class Object3D extends EventDispatcher {
 	onAfterShadow() {}
 	/**
 	* A callback that is executed immediately before a 3D object is rendered.
+	* Only invoked for renderable 3D objects like meshes, lines, points or sprites, and for
+	* the scene passed to `render()` (with different arguments).
 	*
 	* @param {Renderer|WebGLRenderer} renderer - The renderer.
 	* @param {Object3D} scene - The scene.
@@ -6747,6 +6798,8 @@ var Object3D = class Object3D extends EventDispatcher {
 	onBeforeRender() {}
 	/**
 	* A callback that is executed immediately after a 3D object is rendered.
+	* Only invoked for renderable 3D objects like meshes, lines, points or sprites, and for
+	* the scene passed to `render()` (with different arguments).
 	*
 	* @param {Renderer|WebGLRenderer} renderer - The renderer.
 	* @param {Object3D} scene - The scene.
@@ -6825,7 +6878,9 @@ var Object3D = class Object3D extends EventDispatcher {
 		return this;
 	}
 	/**
-	* Rotates the 3D object along an axis in world space.
+	* Rotates the 3D object along an axis in world space. The method assumes the
+	* 3D object has no rotated parent; otherwise the axis is interpreted in the
+	* parent's space.
 	*
 	* @param {Vector3} axis - The (normalized) axis vector.
 	* @param {number} angle - The angle in radians.
@@ -6904,6 +6959,7 @@ var Object3D = class Object3D extends EventDispatcher {
 	}
 	/**
 	* Converts the given vector from this 3D object's local space to world space.
+	* The vector is interpreted as a position, so the translation is applied as well.
 	*
 	* @param {Vector3} vector - The vector to convert.
 	* @return {Vector3} The converted vector.
@@ -6913,7 +6969,8 @@ var Object3D = class Object3D extends EventDispatcher {
 		return vector.applyMatrix4(this.matrixWorld);
 	}
 	/**
-	* Converts the given vector from this 3D object's world space to local space.
+	* Converts the given vector from world space to this 3D object's local space.
+	* The vector is interpreted as a position, so the translation is applied as well.
 	*
 	* @param {Vector3} vector - The vector to convert.
 	* @return {Vector3} The converted vector.
@@ -7091,7 +7148,7 @@ var Object3D = class Object3D extends EventDispatcher {
 	*
 	* @param {string} name - The name of the property.
 	* @param {any} value - The value.
-	* @param {Array<Object3D>} result - The method stores the result in this array.
+	* @param {Array<Object3D>} [result=[]] - The method stores the result in this array.
 	* @return {Array<Object3D>} The found 3D objects.
 	*/
 	getObjectsByProperty(name, value, result = []) {
@@ -7111,7 +7168,7 @@ var Object3D = class Object3D extends EventDispatcher {
 		return target.setFromMatrixPosition(this.matrixWorld);
 	}
 	/**
-	* Returns a Quaternion representing the position of the 3D object in world space.
+	* Returns a Quaternion representing the rotation of the 3D object in world space.
 	*
 	* @param {Quaternion} target - The target Quaternion the result is stored to.
 	* @return {Quaternion} The 3D object's rotation in world space.
@@ -7252,10 +7309,13 @@ var Object3D = class Object3D extends EventDispatcher {
 	* @param {boolean} [updateChildren=false] Whether descendant nodes should be updated or not.
 	* @param {boolean} [force=false] - When set to `true`, a recomputation of world matrices is forced even
 	* when {@link Object3D#matrixWorldNeedsUpdate} is `false`.
+	* @return {boolean} Whether the world matrix has changed or not.
 	*/
 	updateWorldMatrix(updateParents, updateChildren, force = false) {
 		const parent = this.parent;
-		if (updateParents === true && parent !== null) parent.updateWorldMatrix(true, false);
+		if (updateParents === true && parent !== null) {
+			if (parent.updateWorldMatrix(true, false) === true) force = true;
+		}
 		if (this.matrixAutoUpdate) this.updateMatrix();
 		if (this.matrixWorldNeedsUpdate || force) {
 			if (this.matrixWorldAutoUpdate === true) {
@@ -7269,6 +7329,7 @@ var Object3D = class Object3D extends EventDispatcher {
 			const children = this.children;
 			for (let i = 0, l = children.length; i < l; i++) children[i].updateWorldMatrix(false, true, force);
 		}
+		return force;
 	}
 	/**
 	* Serializes the 3D object into JSON.
@@ -7308,6 +7369,7 @@ var Object3D = class Object3D extends EventDispatcher {
 		object.renderOrder = this.renderOrder;
 		object.static = this.static;
 		object.matrixAutoUpdate = this.matrixAutoUpdate;
+		object.matrixWorldAutoUpdate = this.matrixWorldAutoUpdate;
 		if (Object.keys(this.userData).length > 0) object.userData = this.userData;
 		object.layers = this.layers.mask;
 		object.matrix = this.matrix.toArray();
@@ -7315,11 +7377,12 @@ var Object3D = class Object3D extends EventDispatcher {
 		if (this.pivot !== null) object.pivot = this.pivot.toArray();
 		if (this.morphTargetDictionary !== void 0) object.morphTargetDictionary = Object.assign({}, this.morphTargetDictionary);
 		if (this.morphTargetInfluences !== void 0) object.morphTargetInfluences = this.morphTargetInfluences.slice();
+		if (this.isMesh) object.count = this.count;
 		if (this.isInstancedMesh) {
 			object.type = "InstancedMesh";
-			object.count = this.count;
 			object.instanceMatrix = this.instanceMatrix.toJSON();
 			if (this.instanceColor !== null) object.instanceColor = this.instanceColor.toJSON();
+			if (this.morphTexture !== null) object.morphTexture = this.morphTexture.toJSON(meta);
 		}
 		if (this.isBatchedMesh) {
 			object.type = "BatchedMesh";
@@ -7488,6 +7551,40 @@ var Object3D = class Object3D extends EventDispatcher {
 		*/
 		this.dispatchEvent({ type: "dispose" });
 	}
+	/**
+	* The default setting for {@link Object3D#matrixAutoUpdate} for
+	* newly created 3D objects.
+	*
+	* @static
+	* @type {boolean}
+	* @default true
+	* @deprecated since r188. Set {@link Object3D#matrixAutoUpdate} per object instead.
+	*/
+	static get DEFAULT_MATRIX_AUTO_UPDATE() {
+		warnOnce("Object3D: \"DEFAULT_MATRIX_AUTO_UPDATE\" has been deprecated. Set \"matrixAutoUpdate\" per object instead.");
+		return _defaultMatrixAutoUpdate;
+	}
+	static set DEFAULT_MATRIX_AUTO_UPDATE(value) {
+		warnOnce("Object3D: \"DEFAULT_MATRIX_AUTO_UPDATE\" has been deprecated. Set \"matrixAutoUpdate\" per object instead.");
+		_defaultMatrixAutoUpdate = value;
+	}
+	/**
+	* The default setting for {@link Object3D#matrixWorldAutoUpdate} for
+	* newly created 3D objects.
+	*
+	* @static
+	* @type {boolean}
+	* @default true
+	* @deprecated since r188. Set {@link Object3D#matrixWorldAutoUpdate} per object instead.
+	*/
+	static get DEFAULT_MATRIX_WORLD_AUTO_UPDATE() {
+		warnOnce("Object3D: \"DEFAULT_MATRIX_WORLD_AUTO_UPDATE\" has been deprecated. Set \"matrixWorldAutoUpdate\" per object instead.");
+		return _defaultMatrixWorldAutoUpdate;
+	}
+	static set DEFAULT_MATRIX_WORLD_AUTO_UPDATE(value) {
+		warnOnce("Object3D: \"DEFAULT_MATRIX_WORLD_AUTO_UPDATE\" has been deprecated. Set \"matrixWorldAutoUpdate\" per object instead.");
+		_defaultMatrixWorldAutoUpdate = value;
+	}
 };
 /**
 * The default up direction for objects, also used as the default
@@ -7498,173 +7595,155 @@ var Object3D = class Object3D extends EventDispatcher {
 * @default (0,1,0)
 */
 Object3D.DEFAULT_UP = /*@__PURE__*/ new Vector3(0, 1, 0);
-/**
-* The default setting for {@link Object3D#matrixAutoUpdate} for
-* newly created 3D objects.
-*
-* @static
-* @type {boolean}
-* @default true
-*/
-Object3D.DEFAULT_MATRIX_AUTO_UPDATE = true;
-/**
-* The default setting for {@link Object3D#matrixWorldAutoUpdate} for
-* newly created 3D objects.
-*
-* @static
-* @type {boolean}
-* @default true
-*/
-Object3D.DEFAULT_MATRIX_WORLD_AUTO_UPDATE = true;
 const _colorKeywords = {
-	"aliceblue": 15792383,
-	"antiquewhite": 16444375,
+	"aliceblue": 0xf0f8ff,
+	"antiquewhite": 0xfaebd7,
 	"aqua": 65535,
 	"aquamarine": 8388564,
-	"azure": 15794175,
-	"beige": 16119260,
-	"bisque": 16770244,
+	"azure": 0xf0ffff,
+	"beige": 0xf5f5dc,
+	"bisque": 0xffe4c4,
 	"black": 0,
-	"blanchedalmond": 16772045,
+	"blanchedalmond": 0xffebcd,
 	"blue": 255,
 	"blueviolet": 9055202,
-	"brown": 10824234,
-	"burlywood": 14596231,
+	"brown": 0xa52a2a,
+	"burlywood": 0xdeb887,
 	"cadetblue": 6266528,
 	"chartreuse": 8388352,
-	"chocolate": 13789470,
-	"coral": 16744272,
+	"chocolate": 0xd2691e,
+	"coral": 0xff7f50,
 	"cornflowerblue": 6591981,
-	"cornsilk": 16775388,
-	"crimson": 14423100,
+	"cornsilk": 0xfff8dc,
+	"crimson": 0xdc143c,
 	"cyan": 65535,
 	"darkblue": 139,
 	"darkcyan": 35723,
-	"darkgoldenrod": 12092939,
-	"darkgray": 11119017,
+	"darkgoldenrod": 0xb8860b,
+	"darkgray": 0xa9a9a9,
 	"darkgreen": 25600,
-	"darkgrey": 11119017,
-	"darkkhaki": 12433259,
+	"darkgrey": 0xa9a9a9,
+	"darkkhaki": 0xbdb76b,
 	"darkmagenta": 9109643,
 	"darkolivegreen": 5597999,
-	"darkorange": 16747520,
-	"darkorchid": 10040012,
+	"darkorange": 0xff8c00,
+	"darkorchid": 0x9932cc,
 	"darkred": 9109504,
-	"darksalmon": 15308410,
+	"darksalmon": 0xe9967a,
 	"darkseagreen": 9419919,
 	"darkslateblue": 4734347,
 	"darkslategray": 3100495,
 	"darkslategrey": 3100495,
 	"darkturquoise": 52945,
 	"darkviolet": 9699539,
-	"deeppink": 16716947,
+	"deeppink": 0xff1493,
 	"deepskyblue": 49151,
 	"dimgray": 6908265,
 	"dimgrey": 6908265,
 	"dodgerblue": 2003199,
-	"firebrick": 11674146,
-	"floralwhite": 16775920,
+	"firebrick": 0xb22222,
+	"floralwhite": 0xfffaf0,
 	"forestgreen": 2263842,
-	"fuchsia": 16711935,
-	"gainsboro": 14474460,
-	"ghostwhite": 16316671,
-	"gold": 16766720,
-	"goldenrod": 14329120,
+	"fuchsia": 0xff00ff,
+	"gainsboro": 0xdcdcdc,
+	"ghostwhite": 0xf8f8ff,
+	"gold": 0xffd700,
+	"goldenrod": 0xdaa520,
 	"gray": 8421504,
 	"green": 32768,
-	"greenyellow": 11403055,
+	"greenyellow": 0xadff2f,
 	"grey": 8421504,
-	"honeydew": 15794160,
-	"hotpink": 16738740,
-	"indianred": 13458524,
+	"honeydew": 0xf0fff0,
+	"hotpink": 0xff69b4,
+	"indianred": 0xcd5c5c,
 	"indigo": 4915330,
-	"ivory": 16777200,
-	"khaki": 15787660,
-	"lavender": 15132410,
-	"lavenderblush": 16773365,
+	"ivory": 0xfffff0,
+	"khaki": 0xf0e68c,
+	"lavender": 0xe6e6fa,
+	"lavenderblush": 0xfff0f5,
 	"lawngreen": 8190976,
-	"lemonchiffon": 16775885,
-	"lightblue": 11393254,
-	"lightcoral": 15761536,
-	"lightcyan": 14745599,
-	"lightgoldenrodyellow": 16448210,
-	"lightgray": 13882323,
+	"lemonchiffon": 0xfffacd,
+	"lightblue": 0xadd8e6,
+	"lightcoral": 0xf08080,
+	"lightcyan": 0xe0ffff,
+	"lightgoldenrodyellow": 0xfafad2,
+	"lightgray": 0xd3d3d3,
 	"lightgreen": 9498256,
-	"lightgrey": 13882323,
-	"lightpink": 16758465,
-	"lightsalmon": 16752762,
+	"lightgrey": 0xd3d3d3,
+	"lightpink": 0xffb6c1,
+	"lightsalmon": 0xffa07a,
 	"lightseagreen": 2142890,
 	"lightskyblue": 8900346,
 	"lightslategray": 7833753,
 	"lightslategrey": 7833753,
-	"lightsteelblue": 11584734,
-	"lightyellow": 16777184,
+	"lightsteelblue": 0xb0c4de,
+	"lightyellow": 0xffffe0,
 	"lime": 65280,
 	"limegreen": 3329330,
-	"linen": 16445670,
-	"magenta": 16711935,
+	"linen": 0xfaf0e6,
+	"magenta": 0xff00ff,
 	"maroon": 8388608,
 	"mediumaquamarine": 6737322,
 	"mediumblue": 205,
-	"mediumorchid": 12211667,
+	"mediumorchid": 0xba55d3,
 	"mediumpurple": 9662683,
 	"mediumseagreen": 3978097,
 	"mediumslateblue": 8087790,
 	"mediumspringgreen": 64154,
 	"mediumturquoise": 4772300,
-	"mediumvioletred": 13047173,
+	"mediumvioletred": 0xc71585,
 	"midnightblue": 1644912,
-	"mintcream": 16121850,
-	"mistyrose": 16770273,
-	"moccasin": 16770229,
-	"navajowhite": 16768685,
+	"mintcream": 0xf5fffa,
+	"mistyrose": 0xffe4e1,
+	"moccasin": 0xffe4b5,
+	"navajowhite": 0xffdead,
 	"navy": 128,
-	"oldlace": 16643558,
+	"oldlace": 0xfdf5e6,
 	"olive": 8421376,
 	"olivedrab": 7048739,
-	"orange": 16753920,
-	"orangered": 16729344,
-	"orchid": 14315734,
-	"palegoldenrod": 15657130,
-	"palegreen": 10025880,
-	"paleturquoise": 11529966,
-	"palevioletred": 14381203,
-	"papayawhip": 16773077,
-	"peachpuff": 16767673,
-	"peru": 13468991,
-	"pink": 16761035,
-	"plum": 14524637,
-	"powderblue": 11591910,
+	"orange": 0xffa500,
+	"orangered": 0xff4500,
+	"orchid": 0xda70d6,
+	"palegoldenrod": 0xeee8aa,
+	"palegreen": 0x98fb98,
+	"paleturquoise": 0xafeeee,
+	"palevioletred": 0xdb7093,
+	"papayawhip": 0xffefd5,
+	"peachpuff": 0xffdab9,
+	"peru": 0xcd853f,
+	"pink": 0xffc0cb,
+	"plum": 0xdda0dd,
+	"powderblue": 0xb0e0e6,
 	"purple": 8388736,
 	"rebeccapurple": 6697881,
-	"red": 16711680,
-	"rosybrown": 12357519,
+	"red": 0xff0000,
+	"rosybrown": 0xbc8f8f,
 	"royalblue": 4286945,
 	"saddlebrown": 9127187,
-	"salmon": 16416882,
-	"sandybrown": 16032864,
+	"salmon": 0xfa8072,
+	"sandybrown": 0xf4a460,
 	"seagreen": 3050327,
-	"seashell": 16774638,
-	"sienna": 10506797,
-	"silver": 12632256,
+	"seashell": 0xfff5ee,
+	"sienna": 0xa0522d,
+	"silver": 0xc0c0c0,
 	"skyblue": 8900331,
 	"slateblue": 6970061,
 	"slategray": 7372944,
 	"slategrey": 7372944,
-	"snow": 16775930,
+	"snow": 0xfffafa,
 	"springgreen": 65407,
 	"steelblue": 4620980,
-	"tan": 13808780,
+	"tan": 0xd2b48c,
 	"teal": 32896,
-	"thistle": 14204888,
-	"tomato": 16737095,
+	"thistle": 0xd8bfd8,
+	"tomato": 0xff6347,
 	"turquoise": 4251856,
-	"violet": 15631086,
-	"wheat": 16113331,
-	"white": 16777215,
-	"whitesmoke": 16119285,
-	"yellow": 16776960,
-	"yellowgreen": 10145074
+	"violet": 0xee82ee,
+	"wheat": 0xf5deb3,
+	"white": 0xffffff,
+	"whitesmoke": 0xf5f5f5,
+	"yellow": 0xffff00,
+	"yellowgreen": 0x9acd32
 };
 const _hslA = {
 	h: 0,
@@ -7680,7 +7759,7 @@ function hue2rgb(p, q, t) {
 	if (t < 0) t += 1;
 	if (t > 1) t -= 1;
 	if (t < 1 / 6) return p + (q - p) * 6 * t;
-	if (t < 1 / 2) return q;
+	if (t < .5) return q;
 	if (t < 2 / 3) return p + (q - p) * 6 * (2 / 3 - t);
 	return p;
 }
@@ -7833,7 +7912,7 @@ var Color = class {
 		return this;
 	}
 	/**
-	* Sets this color from RGB values.
+	* Sets this color from HSL values.
 	*
 	* @param {number} h - Hue value between `0.0` and `1.0`.
 	* @param {number} s - Saturation value between `0.0` and `1.0`.
@@ -8124,6 +8203,7 @@ var Color = class {
 	}
 	/**
 	* Subtracts the RGB values of the given color from the RGB values of this color.
+	* The resulting components are clamped to a minimum of `0`.
 	*
 	* @param {Color} color - The color to subtract.
 	* @return {Color} A reference to this color.
@@ -8203,6 +8283,8 @@ var Color = class {
 	lerpHSL(color, alpha) {
 		this.getHSL(_hslA);
 		color.getHSL(_hslB);
+		if (_hslA.s === 0) _hslA.h = _hslB.h;
+		if (_hslB.s === 0) _hslB.h = _hslA.h;
 		const h = lerp(_hslA.h, _hslB.h, alpha);
 		const s = lerp(_hslA.s, _hslB.s, alpha);
 		const l = lerp(_hslA.l, _hslB.l, alpha);
@@ -8353,7 +8435,7 @@ var Interpolant = class {
 	/**
 	* Constructs a new interpolant.
 	*
-	* @param {TypedArray} parameterPositions - The parameter positions hold the interpolation factors.
+	* @param {TypedArray} parameterPositions - The ascending parameter positions of the samples, e.g. keyframe times.
 	* @param {TypedArray} sampleValues - The sample values.
 	* @param {number} sampleSize - The sample size
 	* @param {TypedArray} [resultBuffer] - The result buffer.
@@ -8388,7 +8470,7 @@ var Interpolant = class {
 		/**
 		* The value size.
 		*
-		* @type {TypedArray}
+		* @type {number}
 		*/
 		this.valueSize = sampleSize;
 		/**
@@ -8408,7 +8490,7 @@ var Interpolant = class {
 	/**
 	* Evaluate the interpolant at position `t`.
 	*
-	* @param {number} t - The interpolation factor.
+	* @param {number} t - The parameter position (e.g. time) at which to evaluate.
 	* @return {TypedArray} The result buffer.
 	*/
 	evaluate(t) {
@@ -8498,13 +8580,14 @@ var Interpolant = class {
 		return result;
 	}
 	/**
-	* Copies a sample value to the result buffer.
+	* Interpolates between the samples at `i1 - 1` and `i1` and writes the result
+	* to the result buffer.
 	*
 	* @abstract
 	* @param {number} i1 - An index into the sample value buffer.
-	* @param {number} t0 - The previous interpolation factor.
-	* @param {number} t - The current interpolation factor.
-	* @param {number} t1 - The next interpolation factor.
+	* @param {number} t0 - The previous parameter position.
+	* @param {number} t - The current parameter position.
+	* @param {number} t1 - The next parameter position.
 	* @return {TypedArray} The result buffer.
 	*/
 	interpolate_() {
@@ -8514,8 +8597,8 @@ var Interpolant = class {
 	* Optional method that is executed when the interval has changed.
 	*
 	* @param {number} i1 - An index into the sample value buffer.
-	* @param {number} t0 - The previous interpolation factor.
-	* @param {number} t1 - The next interpolation factor.
+	* @param {number} t0 - The previous parameter position.
+	* @param {number} t1 - The next parameter position.
 	*/
 	intervalChanged_() {}
 };
@@ -8532,7 +8615,7 @@ var CubicInterpolant = class extends Interpolant {
 	/**
 	* Constructs a new cubic interpolant.
 	*
-	* @param {TypedArray} parameterPositions - The parameter positions hold the interpolation factors.
+	* @param {TypedArray} parameterPositions - The ascending parameter positions of the samples, e.g. keyframe times.
 	* @param {TypedArray} sampleValues - The sample values.
 	* @param {number} sampleSize - The sample size
 	* @param {TypedArray} [resultBuffer] - The result buffer.
@@ -8602,7 +8685,7 @@ var LinearInterpolant = class extends Interpolant {
 	/**
 	* Constructs a new linear interpolant.
 	*
-	* @param {TypedArray} parameterPositions - The parameter positions hold the interpolation factors.
+	* @param {TypedArray} parameterPositions - The ascending parameter positions of the samples, e.g. keyframe times.
 	* @param {TypedArray} sampleValues - The sample values.
 	* @param {number} sampleSize - The sample size
 	* @param {TypedArray} [resultBuffer] - The result buffer.
@@ -8626,7 +8709,7 @@ var DiscreteInterpolant = class extends Interpolant {
 	/**
 	* Constructs a new discrete interpolant.
 	*
-	* @param {TypedArray} parameterPositions - The parameter positions hold the interpolation factors.
+	* @param {TypedArray} parameterPositions - The ascending parameter positions of the samples, e.g. keyframe times.
 	* @param {TypedArray} sampleValues - The sample values.
 	* @param {number} sampleSize - The sample size
 	* @param {TypedArray} [resultBuffer] - The result buffer.
@@ -9036,8 +9119,7 @@ var KeyframeTrack = class {
 	clone() {
 		const times = this.times.slice();
 		const values = this.values.slice();
-		const TypedKeyframeTrack = this.constructor;
-		const track = new TypedKeyframeTrack(this.name, times, values);
+		const track = new this.constructor(this.name, times, values);
 		track.createInterpolant = this.createInterpolant;
 		if (hasTangents(this.settings)) track.settings = {
 			inTangents: this.settings.inTangents.slice(),
@@ -9062,15 +9144,15 @@ KeyframeTrack.prototype.ValueTypeName = "";
 /**
 * The time buffer type of this keyframe track.
 *
-* @type {TypedArray|Array}
-* @default Float32Array.constructor
+* @type {(TypedArray.constructor|Array.constructor)}
+* @default Float32Array
 */
 KeyframeTrack.prototype.TimeBufferType = Float32Array;
 /**
 * The value buffer type of this keyframe track.
 *
-* @type {TypedArray|Array}
-* @default Float32Array.constructor
+* @type {(TypedArray.constructor|Array.constructor)}
+* @default Float32Array
 */
 KeyframeTrack.prototype.ValueBufferType = Float32Array;
 /**
@@ -9110,8 +9192,8 @@ BooleanKeyframeTrack.prototype.ValueTypeName = "bool";
 /**
 * The value buffer type of this keyframe track.
 *
-* @type {TypedArray|Array}
-* @default Array.constructor
+* @type {(TypedArray.constructor|Array.constructor)}
+* @default Array
 */
 BooleanKeyframeTrack.prototype.ValueBufferType = Array;
 /**
@@ -9135,7 +9217,7 @@ var ColorKeyframeTrack = class extends KeyframeTrack {
 	* @param {string} name - The keyframe track's name.
 	* @param {Array<number>} times - A list of keyframe times.
 	* @param {Array<number>} values - A list of keyframe values.
-	* @param {(InterpolateLinear|InterpolateDiscrete|InterpolateSmooth)} [interpolation] - The interpolation type.
+	* @param {(InterpolateLinear|InterpolateDiscrete|InterpolateSmooth|InterpolateBezier)} [interpolation] - The interpolation type.
 	*/
 	constructor(name, times, values, interpolation) {
 		super(name, times, values, interpolation);
@@ -9160,7 +9242,7 @@ var NumberKeyframeTrack = class extends KeyframeTrack {
 	* @param {string} name - The keyframe track's name.
 	* @param {Array<number>} times - A list of keyframe times.
 	* @param {Array<number>} values - A list of keyframe values.
-	* @param {(InterpolateLinear|InterpolateDiscrete|InterpolateSmooth)} [interpolation] - The interpolation type.
+	* @param {(InterpolateLinear|InterpolateDiscrete|InterpolateSmooth|InterpolateBezier)} [interpolation] - The interpolation type.
 	*/
 	constructor(name, times, values, interpolation) {
 		super(name, times, values, interpolation);
@@ -9182,7 +9264,7 @@ var QuaternionLinearInterpolant = class extends Interpolant {
 	/**
 	* Constructs a new SLERP interpolant.
 	*
-	* @param {TypedArray} parameterPositions - The parameter positions hold the interpolation factors.
+	* @param {TypedArray} parameterPositions - The ascending parameter positions of the samples, e.g. keyframe times.
 	* @param {TypedArray} sampleValues - The sample values.
 	* @param {number} sampleSize - The sample size
 	* @param {TypedArray} [resultBuffer] - The result buffer.
@@ -9209,7 +9291,7 @@ var QuaternionKeyframeTrack = class extends KeyframeTrack {
 	* @param {string} name - The keyframe track's name.
 	* @param {Array<number>} times - A list of keyframe times.
 	* @param {Array<number>} values - A list of keyframe values.
-	* @param {(InterpolateLinear|InterpolateDiscrete|InterpolateSmooth)} [interpolation] - The interpolation type.
+	* @param {(InterpolateLinear|InterpolateDiscrete)} [interpolation] - The interpolation type. `InterpolateSmooth` is not supported for quaternions.
 	*/
 	constructor(name, times, values, interpolation) {
 		super(name, times, values, interpolation);
@@ -9263,8 +9345,8 @@ StringKeyframeTrack.prototype.ValueTypeName = "string";
 /**
 * The value buffer type of this keyframe track.
 *
-* @type {TypedArray|Array}
-* @default Array.constructor
+* @type {(TypedArray.constructor|Array.constructor)}
+* @default Array
 */
 StringKeyframeTrack.prototype.ValueBufferType = Array;
 /**
@@ -9288,7 +9370,7 @@ var VectorKeyframeTrack = class extends KeyframeTrack {
 	* @param {string} name - The keyframe track's name.
 	* @param {Array<number>} times - A list of keyframe times.
 	* @param {Array<number>} values - A list of keyframe values.
-	* @param {(InterpolateLinear|InterpolateDiscrete|InterpolateSmooth)} [interpolation] - The interpolation type.
+	* @param {(InterpolateLinear|InterpolateDiscrete|InterpolateSmooth|InterpolateBezier)} [interpolation] - The interpolation type.
 	*/
 	constructor(name, times, values, interpolation) {
 		super(name, times, values, interpolation);
@@ -9323,8 +9405,8 @@ var LoadingManager = class {
 	* Constructs a new loading manager.
 	*
 	* @param {Function} [onLoad] - Executes when all items have been loaded.
-	* @param {Function} [onProgress] - Executes when single items have been loaded.
-	* @param {Function} [onError] - Executes when an error occurs.
+	* @param {Function} [onProgress] - Executes when single items have been loaded. Receives `( url, itemsLoaded, itemsTotal )`.
+	* @param {Function} [onError] - Executes when an error occurs. Receives the `url` of the item that failed.
 	*/
 	constructor(onLoad, onProgress, onError) {
 		const scope = this;
@@ -9334,7 +9416,8 @@ var LoadingManager = class {
 		let urlModifier = void 0;
 		const handlers = [];
 		/**
-		* Executes when an item starts loading.
+		* Executes when the first item of a new loading batch starts loading.
+		* Receives `( url, itemsLoaded, itemsTotal )`.
 		*
 		* @type {Function|undefined}
 		* @default undefined
@@ -9349,13 +9432,14 @@ var LoadingManager = class {
 		this.onLoad = onLoad;
 		/**
 		* Executes when single items have been loaded.
+		* Receives `( url, itemsLoaded, itemsTotal )`.
 		*
 		* @type {Function|undefined}
 		* @default undefined
 		*/
 		this.onProgress = onProgress;
 		/**
-		* Executes when an error occurs.
+		* Executes when an error occurs. Receives the `url` of the item that failed.
 		*
 		* @type {Function|undefined}
 		* @default undefined
@@ -9431,7 +9515,11 @@ var LoadingManager = class {
 		* const objectURLs = [];
 		* manager.setURLModifier( ( url ) => {
 		*
-		* 	url = URL.createObjectURL( blobs[ url ] );
+		* 	// resources of the glTF asset are requested relative to it, e.g. './diffuse.png'
+		* 	const blob = blobs[ url.replace( /^\.\//, '' ) ];
+		* 	if ( blob === undefined ) return url;
+		*
+		* 	url = URL.createObjectURL( blob );
 		* 	objectURLs.push( url );
 		* 	return url;
 		*
@@ -9464,7 +9552,7 @@ var LoadingManager = class {
 		* manager.addHandler( /\.tga$/i, new TGALoader() );
 		* ```
 		*
-		* @param {string} regex - A regular expression.
+		* @param {RegExp} regex - A regular expression.
 		* @param {Loader} loader - A loader that should handle matched cases.
 		* @return {LoadingManager} A reference to this loading manager.
 		*/
@@ -9475,7 +9563,7 @@ var LoadingManager = class {
 		/**
 		* Removes the loader for the given regular expression.
 		*
-		* @param {string} regex - A regular expression.
+		* @param {RegExp} regex - The same regular expression instance that was passed to {@link LoadingManager#addHandler}.
 		* @return {LoadingManager} A reference to this loading manager.
 		*/
 		this.removeHandler = function(regex) {
@@ -9500,7 +9588,8 @@ var LoadingManager = class {
 		};
 		/**
 		* Can be used to abort ongoing loading requests in loaders using this manager.
-		* The abort only works if the loaders implement {@link Loader#abort} and `AbortSignal.any()`
+		* The abort only works for loaders that observe {@link LoadingManager#abortController}
+		* (e.g. {@link FileLoader} and {@link ImageBitmapLoader}) and if `AbortSignal.any()`
 		* is supported in the browser.
 		*
 		* @return {LoadingManager} A reference to this loading manager.
@@ -9556,7 +9645,7 @@ var Loader = class {
 		*/
 		this.crossOrigin = "anonymous";
 		/**
-		* Whether the XMLHttpRequest uses credentials.
+		* Whether cross-origin `fetch()` requests include credentials.
 		*
 		* @type {boolean}
 		* @default false
@@ -9642,10 +9731,12 @@ var Loader = class {
 		return this;
 	}
 	/**
-	* Whether the XMLHttpRequest uses credentials such as cookies, authorization
-	* headers or TLS client certificates, see [XMLHttpRequest.withCredentials](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/withCredentials).
+	* Whether `fetch()` requests include credentials such as cookies, authorization
+	* headers or TLS client certificates on cross-origin requests, see [Request.credentials](https://developer.mozilla.org/en-US/docs/Web/API/Request/credentials).
 	*
 	* Note: This setting has no effect if you are loading files locally or from the same domain.
+	* Loaders using `HTMLImageElement` (e.g. {@link ImageLoader} or {@link TextureLoader}) ignore it,
+	* use {@link Loader#setCrossOrigin} with `'use-credentials'` instead.
 	*
 	* @param {boolean} value - The `withCredentials` value.
 	* @return {Loader} A reference to this instance.
@@ -9757,6 +9848,11 @@ const _supportedObjectNames = [
 	"bones",
 	"map"
 ];
+const _unsafeKeys = [
+	"__proto__",
+	"constructor",
+	"prototype"
+];
 var Composite = class {
 	constructor(targetGroup, path, optionalParsedPath) {
 		const parsedPath = optionalParsedPath || PropertyBinding.parseTrackName(path);
@@ -9854,7 +9950,7 @@ var PropertyBinding = class PropertyBinding {
 	* - uuid.objectName[objectIndex].propertyName[propertyIndex]
 	* - parentName/nodeName.property
 	* - parentName/parentName/nodeName.property[index]
-	* - .bone[Armature.DEF_cog].position
+	* - .bones[Armature.DEF_cog].position
 	* - scene:helium_balloon_model:helium_balloon_model.position
 	*
 	* @static
@@ -10001,6 +10097,10 @@ var PropertyBinding = class PropertyBinding {
 			warn("PropertyBinding: No target node found for track: " + this.path + ".");
 			return;
 		}
+		if (_unsafeKeys.includes(objectName) || _unsafeKeys.includes(parsedPath.objectIndex) || _unsafeKeys.includes(propertyName) || _unsafeKeys.includes(propertyIndex)) {
+			error("PropertyBinding: Can not bind to unsafe property for track: " + this.path + ".");
+			return;
+		}
 		if (objectName) {
 			let objectIndex = parsedPath.objectIndex;
 			switch (objectName) {
@@ -10058,8 +10158,7 @@ var PropertyBinding = class PropertyBinding {
 		}
 		const nodeProperty = targetObject[propertyName];
 		if (nodeProperty === void 0) {
-			const nodeName = parsedPath.nodeName;
-			error("PropertyBinding: Trying to update property for track: " + nodeName + "." + propertyName + " but it wasn't found.", targetObject);
+			error("PropertyBinding: Trying to update property for track: " + parsedPath.nodeName + "." + propertyName + " but it wasn't found.", targetObject);
 			return;
 		}
 		let versioning = this.Versioning.None;
@@ -10078,6 +10177,10 @@ var PropertyBinding = class PropertyBinding {
 					return;
 				}
 				if (targetObject.morphTargetDictionary[propertyIndex] !== void 0) propertyIndex = targetObject.morphTargetDictionary[propertyIndex];
+			}
+			if (nodeProperty[propertyIndex] === void 0) {
+				error("PropertyBinding: Trying to update property index for track: " + this.path + " but it wasn't found.", targetObject);
+				return;
 			}
 			bindingType = this.BindingType.ArrayElement;
 			this.resolvedProperty = nodeProperty;
@@ -10241,10 +10344,10 @@ var Matrix2 = class {
 		return this;
 	}
 };
-if (typeof __THREE_DEVTOOLS__ !== "undefined") __THREE_DEVTOOLS__.dispatchEvent(new CustomEvent("register", { detail: { revision: "187" } }));
+if (typeof __THREE_DEVTOOLS__ !== "undefined") __THREE_DEVTOOLS__.dispatchEvent(new CustomEvent("register", { detail: { revision: "188" } }));
 if (typeof window !== "undefined") {
 	if (window.__THREE__) warn("WARNING: Multiple instances of Three.js being imported.");
-	else window.__THREE__ = "187";
+	else window.__THREE__ = "188";
 }
 // kanta/k2fe/fkabe.ts
 function xaha(t) {
@@ -10252,7 +10355,7 @@ function xaha(t) {
 }
 function katmullRom(p0, p1, p2, p3, t) {
 	const t2 = t * t, t3 = t2 * t;
-	return 1 / 2 * (2 * p1 + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3);
+	return .5 * (2 * p1 + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3);
 }
 function fiksuQox2n2k(v, n) {
 	const n1 = n - 1;
@@ -10301,12 +10404,13 @@ function px01oBikuba(qox2n2k, n, vepat6ni, tsiq, raqa, kaq) {
 	return Math.max(0, bikubaPx01o(qox2n2k, n, fx, fz));
 }
 // kanta/mut6q-havop2/geles/1asa.ts
-const SKULPTAAKVANIVELO = -288 / 64;
-// skek2/p6kpu/haweh2.ts
+const SKULPTAAKVANIVELO = -4.5;
+// skek2/p6kpu/weh2ruva.ts
 const weh2Ruva = (weh2) => "#" + weh2.toString(16).padStart(6, "0");
+// skek2/p6kpu/haweh2.ts
 function veb6qaiWeh2(weh2) {
-	if (weh2 === 16777215 || weh2 === 0) return weh2;
-	return weh2 & 16316664;
+	if (weh2 === 0xffffff || weh2 === 0) return weh2;
+	return weh2 & 0xf8f8f8;
 }
 function veb6qaiWeh2Ruva(weh2) {
 	return weh2Ruva(veb6qaiWeh2(weh2));
@@ -10327,20 +10431,20 @@ function veb6qaiCss(css) {
 		const hakek = kpapa[1].split(",").map((kek) => kek.trim());
 		return `rgba(${veb6qaiWeh2Kek(Math.max(0, Math.min(255, Math.round(Number(hakek[0])))))},${veb6qaiWeh2Kek(Math.max(0, Math.min(255, Math.round(Number(hakek[1])))))},${veb6qaiWeh2Kek(Math.max(0, Math.min(255, Math.round(Number(hakek[2])))))},${hakek[3] === void 0 ? 1 : veb6qaiW2d2(Number(hakek[3]))})`;
 	}
-	const h6 = /^#([0-9a-f]{6})$/i.exec(s2banani);
-	if (h6) return veb6qaiWeh2Ruva(parseInt(h6[1], 16));
-	const h8 = /^#([0-9a-f]{6})([0-9a-f]{2})$/i.exec(s2banani);
-	if (h8) {
-		const weh2 = veb6qaiWeh2(parseInt(h8[1], 16));
-		const cento = veb6qaiW2d2(parseInt(h8[2], 16) / 255);
+	const kpapa6 = /^#([0-9a-f]{6})$/i.exec(s2banani);
+	if (kpapa6) return veb6qaiWeh2Ruva(parseInt(kpapa6[1], 16));
+	const kpapa8 = /^#([0-9a-f]{6})([0-9a-f]{2})$/i.exec(s2banani);
+	if (kpapa8) {
+		const weh2 = veb6qaiWeh2(parseInt(kpapa8[1], 16));
+		const cento = veb6qaiW2d2(parseInt(kpapa8[2], 16) / 255);
 		return `rgba(${weh2 >> 16 & 255},${weh2 >> 8 & 255},${weh2 & 255},${cento})`;
 	}
-	const h3 = /^#([0-9a-f])([0-9a-f])([0-9a-f])$/i.exec(s2banani);
-	if (h3) {
-		const r = parseInt(h3[1] + h3[1], 16);
-		const g = parseInt(h3[2] + h3[2], 16);
-		const b = parseInt(h3[3] + h3[3], 16);
-		return veb6qaiWeh2Ruva(r << 16 | g << 8 | b);
+	const kpapa3 = /^#([0-9a-f])([0-9a-f])([0-9a-f])$/i.exec(s2banani);
+	if (kpapa3) {
+		const weh2Xaqadi = parseInt(kpapa3[1] + kpapa3[1], 16);
+		const weh2Sost2 = parseInt(kpapa3[2] + kpapa3[2], 16);
+		const weh2Tlakak = parseInt(kpapa3[3] + kpapa3[3], 16);
+		return veb6qaiWeh2Ruva(weh2Xaqadi << 16 | weh2Sost2 << 8 | weh2Tlakak);
 	}
 	return css;
 }
@@ -10355,150 +10459,134 @@ function kf2Veb6qaiKs2bu() {
 	kozunuSkek.veb6qai = true;
 }
 kf2Veb6qaiKs2bu();
-function hunanuWeh2(weh2, n = 1) {
-	const havepat6ni = Math.max(0, Math.min(15, Math.round(n))) * 16;
-	const kozuni = havepat6ni > 0 && weh2 === 16777215 ? 16316664 : veb6qaiWeh2(weh2);
-	const qar6xe = (sovo) => Math.max(0, (kozuni >> sovo & 255) - havepat6ni);
+function hunanuWeh2(weh2, h6kuniKek = 1) {
+	const havepat6ni = Math.max(0, Math.min(15, Math.round(h6kuniKek))) * 16;
+	const kozui = havepat6ni > 0 && weh2 === 0xffffff ? 0xf8f8f8 : veb6qaiWeh2(weh2);
+	const qar6xe = (sovo) => Math.max(0, (kozui >> sovo & 255) - havepat6ni);
 	return qar6xe(16) << 16 | qar6xe(8) << 8 | qar6xe(0);
 }
 // skek2/p6kpu/mut6q-haweh2.ts
 function xetoh2Qox2n2k(xi, zi) {
-	let n = xi * 2683120 + zi * 2676968 | 0;
-	n = (n ^ n >>> 13) * 4759592;
-	return ((n ^ n >>> 16) >>> 0) / 4294967296;
+	let k2w2kKek = xi * 2683120 + zi * 2676968 | 0;
+	k2w2kKek = (k2w2kKek ^ k2w2kKek >>> 13) * 4759592;
+	return ((k2w2kKek ^ k2w2kKek >>> 16) >>> 0) / 4294967296;
 }
-function k2w2k(x, z) {
-	const ix = Math.floor(x), iz = Math.floor(z);
-	const fx = x - ix, fz = z - iz;
-	const a = xetoh2Qox2n2k(ix, iz), b = xetoh2Qox2n2k(ix + 1, iz);
-	const c = xetoh2Qox2n2k(ix, iz + 1), d = xetoh2Qox2n2k(ix + 1, iz + 1);
-	const u = xaha(fx);
-	const v = xaha(fz);
-	return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+function k2w2k(pukazSefini, pukazL6da) {
+	const ix = Math.floor(pukazSefini), iz = Math.floor(pukazL6da);
+	const fx = pukazSefini - ix, fz = pukazL6da - iz;
+	const k2w2kSaxe = xetoh2Qox2n2k(ix, iz), k2w2kK2fe = xetoh2Qox2n2k(ix + 1, iz);
+	const k2w2kSost2 = xetoh2Qox2n2k(ix, iz + 1), k2w2kTlakak = xetoh2Qox2n2k(ix + 1, iz + 1);
+	const fxXaha = xaha(fx);
+	const fzXaha = xaha(fz);
+	return k2w2kSaxe + (k2w2kK2fe - k2w2kSaxe) * fxXaha + (k2w2kSost2 - k2w2kSaxe) * fzXaha + (k2w2kSaxe - k2w2kK2fe - k2w2kSost2 + k2w2kTlakak) * fxXaha * fzXaha;
 }
 const T6LIMAHAWEH2 = {
-	fe1afSaxe: new Color(16424),
-	fe1afTlakak: new Color(4223064),
-	nex2caFe1af: new Color(3178600),
-	t6keq: new Color(6842464),
-	t6keqHunanu: new Color(hunanuWeh2(6842464, 3)),
-	jufu: new Color(2109496),
-	tlutsu: new Color(3168320),
-	qacacu: new Color(3172432),
-	tlutsubaz2: new Color(3702888),
-	c23u: new Color(4753528),
-	fas: new Color(10524792),
-	camutsa: new Color(3688520),
-	xana: new Color(14739696),
-	kzi3a: new Color(11059408),
-	k6h6T6lima: new Color(3688496),
-	k6h6K6k: new Color(5261368),
-	k6h6T6keq: new Color(5789784),
-	k6h6Kozunu: new Color(3160120)
+	fe1afSaxe: new Color(4749416),
+	fe1afTlakak: new Color(5802104),
+	nex2caFe1af: new Color(5802104),
+	t6keq: new Color(8943720),
+	t6keqHunanu: new Color(hunanuWeh2(8943720, 2)),
+	jufu: new Color(2111560),
+	tlutsu: new Color(4749416),
+	qacacu: new Color(5802104),
+	tlutsubaz2: new Color(4751496),
+	c23u: new Color(5804184),
+	fas: new Color(9996408),
+	camutsa: new Color(3692640),
+	xana: new Color(0xd8e0e0),
+	kzi3a: new Color(0xa8b8c0),
+	k6h6T6lima: new Color(5259328),
+	k6h6K6k: new Color(6312016),
+	k6h6T6keq: new Color(7364704),
+	k6h6Kozunu: new Color(4206640)
 };
 const TSASAVEM2 = SKULPTAAKVANIVELO;
 function hunanuKkaxte(haga) {
-	return Math.max(0, Math.min(1, (haga - 1 / 8) / (6 / 8)));
+	return Math.max(0, Math.min(1, (haga - 1 / 8) / .75));
 }
-function qacepu01(v) {
-	return v < 0 ? 0 : v > 1 ? 1 : v;
+function qacepu01(vem2Kek) {
+	return vem2Kek < 0 ? 0 : vem2Kek > 1 ? 1 : vem2Kek;
 }
-new Color(11059368), new Color(11581608), new Color(4743248), new Color(12634296), new Color(7901312), new Color(10004632);
-new Color().setRGB(36 / 64, 40 / 64, 38 / 64);
-function mut6qWeh2(natakatomasai, h, x, z, haga, vem2Fn) {
-	const P = T6LIMAHAWEH2;
-	const xet7 = 2 * k2w2k(x / 45, z / 45) - 1;
-	const xet72 = 2 * k2w2k(x / 11, z / 11) - 1;
-	const xet73 = 2 * k2w2k(x / 3, z / 3) - 1;
-	const tsasaKek = 5 / 8 + 12 / 64 * xet7 + 8 / 64 * xet72 + 3 / 64 * xet73;
-	let r = P.fe1afSaxe.r, g = P.fe1afSaxe.g, b = P.fe1afSaxe.b;
-	let f = qacepu01(tsasaKek);
-	r += (P.fe1afTlakak.r - r) * f;
-	g += (P.fe1afTlakak.g - g) * f;
-	b += (P.fe1afTlakak.b - b) * f;
-	f = qacepu01((h - 8) / 22) * 4 / 8;
-	r += (P.nex2caFe1af.r - r) * f;
-	g += (P.nex2caFe1af.g - g) * f;
-	b += (P.nex2caFe1af.b - b) * f;
+new Color(4749416), new Color(5802104), new Color(6854792), new Color(7907464), new Color(8958096), new Color(0x98b888), new Color(0xa8c088), new Color(0xb8c080), new Color(0xc8c878);
+new Color(0xd8c870);
+function mut6qWeh2(natakatomasai, h, pukazSefini, pukazL6da, haga, vem2Fn) {
+	const haweh2 = T6LIMAHAWEH2;
+	const tsasaKek = .5 + .25 * (2 * k2w2k(pukazSefini / 64, pukazL6da / 64) - 1);
+	let weh2Xaqadi = haweh2.fe1afSaxe.r, weh2Sost2 = haweh2.fe1afSaxe.g, weh2Tlakak = haweh2.fe1afSaxe.b;
+	let vem2Kek = qacepu01(tsasaKek);
+	weh2Xaqadi += (haweh2.fe1afTlakak.r - weh2Xaqadi) * vem2Kek;
+	weh2Sost2 += (haweh2.fe1afTlakak.g - weh2Sost2) * vem2Kek;
+	weh2Tlakak += (haweh2.fe1afTlakak.b - weh2Tlakak) * vem2Kek;
+	vem2Kek = qacepu01((h - 8) / 22) * 1 / 2;
+	weh2Xaqadi += (haweh2.nex2caFe1af.r - weh2Xaqadi) * vem2Kek;
+	weh2Sost2 += (haweh2.nex2caFe1af.g - weh2Sost2) * vem2Kek;
+	weh2Tlakak += (haweh2.nex2caFe1af.b - weh2Tlakak) * vem2Kek;
 	const hunanu = hunanuKkaxte(haga);
-	f = hunanu * 14 / 64;
-	r += (P.t6keqHunanu.r - r) * f;
-	g += (P.t6keqHunanu.g - g) * f;
-	b += (P.t6keqHunanu.b - b) * f;
-	f = Math.max(qacepu01((haga - 41 / 64) / (25 / 64)), qacepu01((h - 22) / 20) * 7 / 8);
-	r += (P.t6keq.r - r) * f;
-	g += (P.t6keq.g - g) * f;
-	b += (P.t6keq.b - b) * f;
-	const negoF = qacepu01((h - 36) / 12);
-	if (negoF > 0) {
-		f = negoF * (1 - qacepu01((haga - 56 / 64) / (40 / 64)));
-		r += (P.xana.r - r) * f;
-		g += (P.xana.g - g) * f;
-		b += (P.xana.b - b) * f;
-		f = negoF * hunanu * 14 / 64;
-		r += (P.kzi3a.r - r) * f;
-		g += (P.kzi3a.g - g) * f;
-		b += (P.kzi3a.b - b) * f;
+	vem2Kek = hunanu * 1 / 4;
+	weh2Xaqadi += (haweh2.t6keqHunanu.r - weh2Xaqadi) * vem2Kek;
+	weh2Sost2 += (haweh2.t6keqHunanu.g - weh2Sost2) * vem2Kek;
+	weh2Tlakak += (haweh2.t6keqHunanu.b - weh2Tlakak) * vem2Kek;
+	vem2Kek = Math.max(qacepu01((haga - .5) / .25), qacepu01((h - 22) / 20) * 3 / 4);
+	weh2Xaqadi += (haweh2.t6keq.r - weh2Xaqadi) * vem2Kek;
+	weh2Sost2 += (haweh2.t6keq.g - weh2Sost2) * vem2Kek;
+	weh2Tlakak += (haweh2.t6keq.b - weh2Tlakak) * vem2Kek;
+	const h6kuniVem2 = qacepu01((h - 36) / 12);
+	if (h6kuniVem2 > 0) {
+		vem2Kek = h6kuniVem2 * (1 - qacepu01((haga - .75) / .5));
+		weh2Xaqadi += (haweh2.xana.r - weh2Xaqadi) * vem2Kek;
+		weh2Sost2 += (haweh2.xana.g - weh2Sost2) * vem2Kek;
+		weh2Tlakak += (haweh2.xana.b - weh2Tlakak) * vem2Kek;
+		vem2Kek = h6kuniVem2 * hunanu * 1 / 4;
+		weh2Xaqadi += (haweh2.kzi3a.r - weh2Xaqadi) * vem2Kek;
+		weh2Sost2 += (haweh2.kzi3a.g - weh2Sost2) * vem2Kek;
+		weh2Tlakak += (haweh2.kzi3a.b - weh2Tlakak) * vem2Kek;
 	}
-	const pukazXetoh2 = (k2w2k(x / 8, z / 8) - 4 / 8) * 4 / 8 + (k2w2k(x / 32, z / 32) - 4 / 8) * 2 / 8;
-	const teru = h - (vem2Fn ? vem2Fn(x, z) : TSASAVEM2);
-	const qun2 = 1 - qacepu01((haga - 21 / 64) / (37 / 64));
+	const pukazXetoh2 = (k2w2k(pukazSefini / 16, pukazL6da / 16) - .5) * 1 / 4;
+	const teru = h - (vem2Fn ? vem2Fn(pukazSefini, pukazL6da) : TSASAVEM2);
+	const qun2 = 1 - qacepu01((haga - .25) / .5);
 	if (teru > 0) {
-		f = qacepu01((9 / 8 - teru + pukazXetoh2) / (9 / 8)) * qun2 * 7 / 8;
-		r += (P.fas.r - r) * f;
-		g += (P.fas.g - g) * f;
-		b += (P.fas.b - b) * f;
-		const c23uF = qacepu01((6 / 8 - teru + pukazXetoh2) / (6 / 8));
-		const baskek2 = qacepu01((k2w2k(x / 2, z / 2) - 37 / 64) * 12 / 8);
-		f = Math.min(1, c23uF * baskek2 * 14 / 8);
-		r += (P.c23u.r - r) * f;
-		g += (P.c23u.g - g) * f;
-		b += (P.c23u.b - b) * f;
-		f = qacepu01((5 / 8 - teru + pukazXetoh2) / (5 / 8)) * 3 / 8 * qun2;
-		r += (P.qacacu.r - r) * f;
-		g += (P.qacacu.g - g) * f;
-		b += (P.qacacu.b - b) * f;
-		f = qacepu01((14 / 8 - teru + pukazXetoh2) / (14 / 8)) * 21 / 64;
-		r += (P.tlutsu.r - r) * f;
-		g += (P.tlutsu.g - g) * f;
-		b += (P.tlutsu.b - b) * f;
+		vem2Kek = qacepu01((1 - teru + pukazXetoh2) / 1) * qun2 * 3 / 4;
+		weh2Xaqadi += (haweh2.fas.r - weh2Xaqadi) * vem2Kek;
+		weh2Sost2 += (haweh2.fas.g - weh2Sost2) * vem2Kek;
+		weh2Tlakak += (haweh2.fas.b - weh2Tlakak) * vem2Kek;
+		vem2Kek = qacepu01((.5 - teru + pukazXetoh2) / .5) * 1 / 4 * qun2;
+		weh2Xaqadi += (haweh2.qacacu.r - weh2Xaqadi) * vem2Kek;
+		weh2Sost2 += (haweh2.qacacu.g - weh2Sost2) * vem2Kek;
+		weh2Tlakak += (haweh2.qacacu.b - weh2Tlakak) * vem2Kek;
+		vem2Kek = qacepu01((1.5 - teru + pukazXetoh2) / 1.5) * 1 / 4;
+		weh2Xaqadi += (haweh2.tlutsu.r - weh2Xaqadi) * vem2Kek;
+		weh2Sost2 += (haweh2.tlutsu.g - weh2Sost2) * vem2Kek;
+		weh2Tlakak += (haweh2.tlutsu.b - weh2Tlakak) * vem2Kek;
 	} else {
 		const prof = Math.max(0, -teru + pukazXetoh2);
-		const hagaPukaz = qacepu01((1 - haga) / (10 / 8));
-		f = qacepu01((5 / 8 - prof) / (5 / 8)) * 5 / 8;
-		r += (P.fas.r - r) * f;
-		g += (P.fas.g - g) * f;
-		b += (P.fas.b - b) * f;
-		f = Math.min(1, prof) * (1 - hagaPukaz) * 5 / 8;
-		r += (P.camutsa.r - r) * f;
-		g += (P.camutsa.g - g) * f;
-		b += (P.camutsa.b - b) * f;
-		const profPukaz = qacepu01(prof / (10 / 8)) * hagaPukaz;
-		r += (P.tlutsubaz2.r - r) * profPukaz;
-		g += (P.tlutsubaz2.g - g) * profPukaz;
-		b += (P.tlutsubaz2.b - b) * profPukaz;
-		if (profPukaz > 0) {
-			const c23u = k2w2k(x / 4, z / 4);
-			f = profPukaz * Math.max(0, c23u - 45 / 64) * 6 / 8;
-			r += (P.c23u.r - r) * f;
-			g += (P.c23u.g - g) * f;
-			b += (P.c23u.b - b) * f;
-		}
-		f = qacepu01((prof - 1) / (14 / 8)) * hagaPukaz;
-		r += (P.camutsa.r - r) * f;
-		g += (P.camutsa.g - g) * f;
-		b += (P.camutsa.b - b) * f;
-		f = qacepu01((prof - 3) / (18 / 8));
-		r += (P.jufu.r - r) * f;
-		g += (P.jufu.g - g) * f;
-		b += (P.jufu.b - b) * f;
+		const hagaPukaz = qacepu01((1 - haga) / 1.5);
+		vem2Kek = qacepu01((.5 - prof) / .5) * 1 / 2;
+		weh2Xaqadi += (haweh2.fas.r - weh2Xaqadi) * vem2Kek;
+		weh2Sost2 += (haweh2.fas.g - weh2Sost2) * vem2Kek;
+		weh2Tlakak += (haweh2.fas.b - weh2Tlakak) * vem2Kek;
+		vem2Kek = Math.min(1, prof) * (1 - hagaPukaz) * 1 / 2;
+		weh2Xaqadi += (haweh2.camutsa.r - weh2Xaqadi) * vem2Kek;
+		weh2Sost2 += (haweh2.camutsa.g - weh2Sost2) * vem2Kek;
+		weh2Tlakak += (haweh2.camutsa.b - weh2Tlakak) * vem2Kek;
+		const profPukaz = qacepu01(prof / 1.5) * hagaPukaz;
+		weh2Xaqadi += (haweh2.tlutsubaz2.r - weh2Xaqadi) * profPukaz;
+		weh2Sost2 += (haweh2.tlutsubaz2.g - weh2Sost2) * profPukaz;
+		weh2Tlakak += (haweh2.tlutsubaz2.b - weh2Tlakak) * profPukaz;
+		vem2Kek = qacepu01((prof - 1) / 2) * hagaPukaz;
+		weh2Xaqadi += (haweh2.camutsa.r - weh2Xaqadi) * vem2Kek;
+		weh2Sost2 += (haweh2.camutsa.g - weh2Sost2) * vem2Kek;
+		weh2Tlakak += (haweh2.camutsa.b - weh2Tlakak) * vem2Kek;
+		vem2Kek = qacepu01((prof - 3) / 3);
+		weh2Xaqadi += (haweh2.jufu.r - weh2Xaqadi) * vem2Kek;
+		weh2Sost2 += (haweh2.jufu.g - weh2Sost2) * vem2Kek;
+		weh2Tlakak += (haweh2.jufu.b - weh2Tlakak) * vem2Kek;
 	}
-	natakatomasai.r = r;
-	natakatomasai.g = g;
-	natakatomasai.b = b;
+	natakatomasai.r = weh2Xaqadi;
+	natakatomasai.g = weh2Sost2;
+	natakatomasai.b = weh2Tlakak;
 	return natakatomasai;
 }
-const HEKEBAR6Q = 9192631770 / 4294967296 / 1e3;
+const HEKEBAR6Q = .0021403263718821107;
 function tbo(bar6q) {
 	return bar6q * HEKEBAR6Q;
 }
@@ -10526,7 +10614,7 @@ function k2fKmaNlakani(ksaka, kmaXobe, nlakani, kefn2k = 24) {
 }
 // caht2/vecax2l/lowak.ts
 function vecax2l(ksaka, hatom6, f) {
-	let kmaXobe = Infinity;
+	let kmaXobe = 1e400;
 	let tlunakani = 0;
 	for (let r = 0; r < 5; r++) {
 		const t0 = performance.now();
@@ -10559,7 +10647,7 @@ const weh2 = new Color();
 vecax2l("mut6qWeh2", 65536, () => {
 	let s = 0;
 	for (let i = 0; i < 65536; i++) {
-		mut6qWeh2(weh2, i % 128 - 64, i % 512 - 320, i % 511 - 256, 1 / 4);
+		mut6qWeh2(weh2, i % 128 - 64, i % 512 - 320, i % 511 - 256, .25);
 		s += weh2.r;
 	}
 	return s;

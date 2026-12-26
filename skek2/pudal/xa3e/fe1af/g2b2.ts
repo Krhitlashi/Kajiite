@@ -124,8 +124,8 @@ export function kf2Xa3ePukek(plosteq = 0o120,
           #endif
           float tsiicaK6liq = clamp( transformed.y / uTsiicaL6da, 0.0, 1.0 );
           float tsiicaXafanitapu = tsiicaN2k.x * ${0o21 / 0o40} + tsiicaN2k.z * ${0o12 / 0o40};
-          float tsiicaX6mi = sin( uTsiicaStih2 * ${0o155 / 0o100} + tsiicaXafanitapu )
-            + ${0o1 / 0o2} * sin( uTsiicaStih2 * ${0o306 / 0o100} + tsiicaXafanitapu * ${0o75 / 0o40} );
+          float tsiicaX6mi = sin( uTsiicaStih2 * ${0o63 / 0o100} + tsiicaXafanitapu )
+            + ${0o1 / 0o2} * sin( uTsiicaStih2 * ${0o135 / 0o100} + tsiicaXafanitapu * ${0o75 / 0o40} );
           transformed.x += tsiicaX6mi * uTsiicaB6ke * tsiicaK6liq * tsiicaK6liq;
           transformed.z += tsiicaX6mi * uTsiicaB6ke * ${0o5144 / 0o10000} * tsiicaK6liq * tsiicaK6liq;
           #ifdef USE_INSTANCING
@@ -139,7 +139,7 @@ export function kf2Xa3ePukek(plosteq = 0o120,
               vec2 surokC2w2q = surokRaqKaq / max( surokH6kuni, ${0o1 / 0o20000} );
               float surokS2karanu = 1.0 - surokH6kuni / surok.z;
               surokS2karanu *= surokS2karanu;
-              float surokX6mi = 1.0 + ${0o1 / 0o4} * sin( uTsiicaStih2 * 7.0 - surokH6kuni * 4.0 );
+              float surokX6mi = 1.0 + ${0o1 / 0o4} * sin( uTsiicaStih2 * 3.25 - surokH6kuni * 4.0 );
               surok3unakHat += vec3( surokC2w2q.x, ${-0o3 / 0o5}, surokC2w2q.y )
                 * ( surok.w * surokS2karanu * surokX6mi );
             }

@@ -179,12 +179,12 @@ export function vepaqMarlaraksxanCaceme(): PudalCaceme {
 }
 
 export function tlak2Tolxu(paga: Paga, stih2Vem2: number): void {
-  const s2m2m2X6mi = Math.sin(stih2Vem2 * 0o1/0o2 + paga.xafanitapu * 0o3);
+  const s2m2m2X6mi = Math.sin(stih2Vem2 * 0o17/0o100 + paga.xafanitapu * 0o3);
   let nasceBahaskek2 = 0o0;
   for ( const nasce of paga.kozunuNasce ) {
     const kayeBahaskek2 = Math.floor(nasceBahaskek2 / 0o2);
     const vek2fe = nasceBahaskek2 % 0o2;
-    const xafanitapu = stih2Vem2 * 0o33/0o10 + paga.xafanitapu + kayeBahaskek2 * 0o7/0o10 + vek2fe * Math.PI;
+    const xafanitapu = stih2Vem2 * 0o145/0o100 + paga.xafanitapu + kayeBahaskek2 * 0o7/0o10 + vek2fe * Math.PI;
     const tona = Math.sin(xafanitapu);
     const ctamasaiVem2 = Math.max(0o0, Math.sin(xafanitapu + Math.PI * 0o1/0o4));
     const cab6ka = tona * 0o14/0o100 + Math.sin(xafanitapu * 0o2) * 0o3/0o100;
@@ -198,6 +198,6 @@ export function tlak2Tolxu(paga: Paga, stih2Vem2: number): void {
     }
     nasceBahaskek2++;
   }
-  paga.hate2.rotation.x = s2m2m2X6mi * 0o2/0o100 + Math.sin(stih2Vem2 * 0o33/0o10 + paga.xafanitapu) * 0o1/0o100;
-  paga.hate2.rotation.z = Math.cos(stih2Vem2 * 0o33/0o10 + paga.xafanitapu) * 0o1/0o100;
+  paga.hate2.rotation.x = s2m2m2X6mi * 0o2/0o100 + Math.sin(stih2Vem2 * 0o145/0o100 + paga.xafanitapu) * 0o1/0o100;
+  paga.hate2.rotation.z = Math.cos(stih2Vem2 * 0o145/0o100 + paga.xafanitapu) * 0o1/0o100;
 }

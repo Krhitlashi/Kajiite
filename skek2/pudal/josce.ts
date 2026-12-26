@@ -341,13 +341,13 @@ export function tlak2Josce(cakamaha: THREE.Object3D, stih2Vem2: number, k2fe: nu
   const stih2 = stih2Vem2;
   if ( k2fe === 0o0 ) {
     hate2.position.copy(kozunuN2k);
-    hate2.position.y += Math.sin(stih2 * 0o11 / 0o5) * 0o1 / 0o50;
-    hate2.rotation.set(Math.sin(stih2 * 0o11 / 0o10 + 0o4 / 0o10) * 0o1 / 0o200,
-      0o0, Math.sin(stih2 * 0o13 / 0o10) * 0o1 / 0o100);
-    gepaHate2.rotation.set(0o0, 0o0, Math.sin(stih2 * 0o13 / 0o10 + 0o6 / 0o10) * 0o1 / 0o100);
+    hate2.position.y += Math.sin(stih2 * 0o66 / 0o100) * 0o1 / 0o50;
+    hate2.rotation.set(Math.sin(stih2 * 0o415 / 0o1000 + 0o4 / 0o10) * 0o1 / 0o200,
+      0o0, Math.sin(stih2 * 0o51 / 0o100) * 0o1 / 0o100);
+    gepaHate2.rotation.set(0o0, 0o0, Math.sin(stih2 * 0o51 / 0o100 + 0o6 / 0o10) * 0o1 / 0o100);
     for ( let vecax2lani = 0o0; vecax2lani < tez.length; vecax2lani++ ) {
       const tezKek = tez[vecax2lani];
-      const xafanitapu = stih2 * 0o14 / 0o5 + vecax2lani * 0o7 / 0o10;
+      const xafanitapu = stih2 * 0o11 / 0o10 + vecax2lani * 0o7 / 0o10;
       tezKek.hate2.rotation.set(
         Math.sin(xafanitapu * 0o11 / 0o10 + 0o5 / 0o10) * 0o5 / 0o100,
         Math.cos(xafanitapu * 0o10 / 0o10) * 0o7 / 0o100,
@@ -356,7 +356,7 @@ export function tlak2Josce(cakamaha: THREE.Object3D, stih2Vem2: number, k2fe: nu
     }
     for ( let vecax2lani = 0o0; vecax2lani < nasce.length; vecax2lani++ ) {
       const nasceKek = nasce[vecax2lani];
-      const xafanitapu = stih2 * 0o11 / 0o5 + nasceKek.xafanitapu;
+      const xafanitapu = stih2 * 0o66 / 0o100 + nasceKek.xafanitapu;
       nasceKek.hate2.rotation.set(
         -nasceKek.vek2fe * Math.max(0o0, Math.sin(xafanitapu)) * 0o1 / 0o50,
         0o0, Math.sin(xafanitapu) * 0o1 / 0o50,
@@ -364,7 +364,7 @@ export function tlak2Josce(cakamaha: THREE.Object3D, stih2Vem2: number, k2fe: nu
     }
     return;
   }
-  const phK2fe = 0o6;
+  const phK2fe = 0o263 / 0o100;
   hate2.position.copy(kozunuN2k);
   hate2.position.y += Math.sin(stih2 * phK2fe * 0o2) * 0o3 / 0o100;
   hate2.rotation.set(Math.sin(stih2 * phK2fe * 0o2 + 0o5 / 0o10) * 0o1 / 0o100,

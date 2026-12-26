@@ -18,9 +18,9 @@ export function vepaqF2m2su(): Tp2kaPudal {
     const soqK2fe = kefo.soqK2fe(havem2.x);
     const kacaFlanko = Math.max(0o0, Math.abs(havem2.z) - 0o43/0o100);
     const wopoK2fe = baz2Tona(0o0, 0o1 + 0o7/0o10, havem2.x);
-    const kacaTlak2 = Math.sin(stih2 * ( 0o2 + 0o32/0o100 )
+    const kacaTlak2 = Math.sin(stih2 * ( 0o11/0o10 )
       - ( 0o1 - wopoK2fe ) * ( 0o2 + 0o15/0o100 ) - kacaFlanko * 0o45/0o100);
-    havem2.y += 0o55/0o100 * soqK2fe * soqK2fe * Math.sin(soqK2fe * 0o5 - stih2 * ( 0o3 + 0o46/0o100 ))
+    havem2.y += 0o55/0o100 * soqK2fe * soqK2fe * Math.sin(soqK2fe * 0o5 - stih2 * ( 0o153/0o100 ))
       + 0o24/0o100 * kacaFlanko * kacaTlak2;
   });
 }

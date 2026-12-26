@@ -5,7 +5,9 @@
 
 /* ⟪ ſɭᴜ ſןɹ ｡ j͑ʃᴜ 📃 ⟫ */
 #kix2Butaroj { position: fixed; z-index: 4; top: calc(var(--អារេង) + var(--សុហ្រា)); right: calc(var(--អារេង) + var(--ព្តាមា)); inline-size: auto; block-size: auto; flex-direction: row; }
-#kuMuButaroj { position: fixed; z-index: 4; top: calc(var(--អារេង) + var(--សុហ្រា) + 3.4rem); right: calc(var(--អារេង) + var(--ព្តាមា)); inline-size: auto; block-size: auto; flex-direction: row; }
+#kuMuButaroj { position: fixed; z-index: 4; top: calc(var(--អារេង) + var(--សុហ្រា) + 12rem); right: calc(var(--អារេង) + var(--ព្តាមា)); inline-size: auto; block-size: auto; flex-direction: row; }
+#Luj2 { position: fixed; z-index: 4; top: calc(var(--អារេង) + var(--សុហ្រា)); right: calc(var(--អារេង) + var(--ព្តាមា) + 6rem); inline-size: auto; block-size: auto; max-inline-size: 60vh; margin: 0; padding: var(--អារេង); border-radius: var(--អិត្ភេមិ); pointer-events: none; }
+#Luj2:empty { display: none; }
 
 /* ⟪ ſɭᴜ ſןɹ ｡ ʃᴜ j͐ʃɹ ʌ ſɭɜ ſɭ,w 📃 ⟫ */
 #vula > [data-vula-panel="0"], #vula > [data-vula-panel="1"], #vula > [data-vula-panel="2"] { display: flex; flex-direction: column; align-items: stretch; overflow: visible; padding: 0; border: 0; border-radius: 0; background: none; backdrop-filter: none; box-shadow: none; gap: var(--អារេងមិ); }

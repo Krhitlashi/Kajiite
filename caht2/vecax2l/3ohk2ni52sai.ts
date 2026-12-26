@@ -132,7 +132,7 @@ cel2nu( tif36.catu5ek3oheni.p6zukani === 0o1, "ſɟᴜ ſȷᴜɔ˞ ʌ j͑ʃƨꞇ
 cel2nu( tif36.sakxo.p6zukani < 0o1, "ſɭw ſᶘɜ ʌ j͑ʃᴜ ı],ɔ ｡ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ ʌ ſɟᴜ ſȷᴜɔ˞ ʌ j͑ʃƨꞇʞ ɭl̀ᴜ" );
 
 const ksabaKufu = s2pebe({ ksaka: "ſɟᴜ ſȷᴜɔ˞ ʌ ſɭɜ ʃɔ j͑ʃᴜꞇ", kf2TahaqSapse1i: tbo(0o1750 / 0o170), kozunuHaf: tbo(0o6), ksabaKufu: true });
-cel2nu( ksabaKufu.catu5ek3oheni.celaTifSapse1i === HEKE / 0o30,
+cel2nu( ksabaKufu.catu5ek3oheni.celaTifSapse1i === HEKE / 0o6,
   "ſɟᴜ ſȷᴜɔ˞ ʌ ſɭɜ ʃɔ j͑ʃᴜꞇ ｡ j͑ʃ'ɔ ſɟᴜ ı],ɹͷ̗ ʌ j͑ʃƨꞇʞ ʌ ſɭэ }ʃᴜ ɭl̀ᴜ" );
 cel2nu( ksabaKufu.catu5ek3oheni.hafParto < ksabaKufu.sakxo.hafParto / 0o4,
   "ſɟᴜ ſȷᴜɔ˞ ʌ ſɭɜ ʃɔ j͑ʃᴜꞇ ｡ ſןɔ ʌ j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ j͑ʃ'ɔ ſɟᴜ ı],ɹͷ̗" );

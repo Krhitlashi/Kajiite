@@ -20,7 +20,7 @@ export function vepaqKuntoqu(): Tp2kaPudal {
   const tusSost2 = kefo.kantoDeTahaq(0o1575);
   return kefo.kf2Pudal("tp2ka kuntoqu", ( havem2, stih2, kek ) => {
     if ( kek === "tusKoto" || kek === "tusKozunu" ) {
-      const tusS2sabo = Math.pow(Math.max(0o0, Math.sin(( stih2 * TP2KAB6QAI ) / ( 0o3 + 0o4/0o10 ))), 0o10);
+      const tusS2sabo = Math.pow(Math.max(0o0, Math.sin(( stih2 * TP2KAB6QAI ) / ( 0o74/0o10 ))), 0o10);
       const tusTafkaq = ( kek === "tusKoto" ? 0o1 : -0o1 )
         * ( 0o1/0o100 + 0o1/0o10 * tusS2sabo )
         * baz2Tona(tusSost2, tusSost2 + 0o24/0o100, havem2.x);
@@ -30,6 +30,6 @@ export function vepaqKuntoqu(): Tp2kaPudal {
       havem2.y = kantoDiferenco * Math.sin(tusTafkaq) + l6daDiferenco * Math.cos(tusTafkaq);
     }
     const soqK2fe = kefo.soqK2fe(havem2.x);
-    havem2.z += ( 0o4/0o100 + 0o42/0o100 * soqK2fe * soqK2fe ) * Math.sin(soqK2fe * 0o6 - stih2 * 0o6);
+    havem2.z += ( 0o4/0o100 + 0o42/0o100 * soqK2fe * soqK2fe ) * Math.sin(soqK2fe * 0o6 - stih2 * 0o263/0o100);
   });
 }

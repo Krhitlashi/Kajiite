@@ -166,7 +166,7 @@ export function neq2qTsiqCsaRa(N2kX: number, N2kZ: number, las: number = lasVem2
   s2k61oKuMuT2f();
   hatsiq.push({ x: xahaTsiqKsoX(N2kX), z: xahaTsiqKsoZ(N2kZ), las });
   sukf2qitaTsiq = hatsiq.length - 0o1;
-  Luj2("ſᶘꞇȝ ｡ j͐ʃᴜɔ˞ " + lasVem2 + " ｡ ⬇");
+  Luj2("ſᶘꞇȝ ｡ j͐ʃᴜɔ˞ " + las + " ｡ ⬇");
   tsasaKoBeKx2();
   s2tasDesegnoCsaRa();
 }
@@ -208,7 +208,8 @@ export function kakFontanSakCsaRa(): void {
 }
 
 export function vasakaLasDeSukf2qita(): void {
-  if ( sukf2qitaTsiq >= 0o0 && sukf2qitaTsiq < hatsiq.length ) {
+  if ( sukf2qitaTsiq >= 0o0 && sukf2qitaTsiq < hatsiq.length && hatsiq[sukf2qitaTsiq].las !== lasVem2 ) {
+    s2k61oKuMuT2f();
     hatsiq[sukf2qitaTsiq].las = lasVem2;
     tsasaKoBeKx2();
   }

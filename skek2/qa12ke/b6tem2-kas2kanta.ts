@@ -413,15 +413,15 @@ export function kf2S2tani( qena: THREE.Scene,
 }
 
 export function animaciiS2tani( s2taniKek: S2tani, ce3e: number, c2h2Kaj2: boolean ): void {
-  const b6kaVem2 = Math.sin(ce3e * 0o155 / 0o100 + s2taniKek.saxeC2w2q) * 0o1 / 0o40;
+  const b6kaVem2 = Math.sin(ce3e * 0o63 / 0o100 + s2taniKek.saxeC2w2q) * 0o1 / 0o40;
   s2taniKek.group.position.set(s2taniKek.x, s2taniKek.kozunuHal6da - 0o2 / 0o10 + b6kaVem2, s2taniKek.z);
   s2taniKek.group.rotation.y = s2taniKek.c2w2q;
-  s2taniKek.group.rotation.z = Math.sin(ce3e * 0o123 / 0o100 + s2taniKek.saxeC2w2q) * 0o3 / 0o100
+  s2taniKek.group.rotation.z = Math.sin(ce3e * 0o47 / 0o100 + s2taniKek.saxeC2w2q) * 0o3 / 0o100
     + ( s2taniKek.s2loVem2 || 0o0 );
 
   const vem2K2fe = Math.hypot(s2taniKek.vx, s2taniKek.vz);
-  const s2saboVem2 = Math.sin(ce3e * 0o103 / 0o40 + s2taniKek.saxeC2w2q * 0o123 / 0o100) * 0o1 / 0o40;
-  s2taniKek.group.rotation.x = s2saboVem2 - ( c2h2Kaj2 ? Math.min(vem2K2fe, 0o6) * 0o13 / 0o1000 : 0o0 );
+  const s2saboVem2 = Math.sin(ce3e * 0o77 / 0o100 + s2taniKek.saxeC2w2q * 0o123 / 0o100) * 0o1 / 0o40;
+  s2taniKek.group.rotation.x = s2saboVem2 - ( c2h2Kaj2 ? Math.min(vem2K2fe, 0o263 / 0o100) * 0o274 / 0o10000 : 0o0 );
 }
 
 export function tlunakKfezVem2Kaj2( s2taniKek: S2tani,
@@ -433,10 +433,10 @@ export function tlunakKfezVem2Kaj2( s2taniKek: S2tani,
   kfezVem2Sefini: number,
   kfezVem2L6da: number,
 ): void {
-  s2taniKek.vx += ( c2w2qSefini * kfezVem2L6da + kantoC2w2qSefini * kfezVem2Sefini ) * 0o7 * ce3eNenllani;
-  s2taniKek.vz += ( c2w2qL6da * kfezVem2L6da + kantoC2w2qL6da * kfezVem2Sefini ) * 0o7 * ce3eNenllani;
+  s2taniKek.vx += ( c2w2qSefini * kfezVem2L6da + kantoC2w2qSefini * kfezVem2Sefini ) * 0o142 / 0o100 * ce3eNenllani;
+  s2taniKek.vz += ( c2w2qL6da * kfezVem2L6da + kantoC2w2qL6da * kfezVem2Sefini ) * 0o142 / 0o100 * ce3eNenllani;
 
-  const muqVem2 = Math.max(0o0, 0o1 - 0o14 / 0o10 * ce3eNenllani);
+  const muqVem2 = Math.max(0o0, 0o1 - 0o55 / 0o100 * ce3eNenllani);
   s2taniKek.vx *= muqVem2;
   s2taniKek.vz *= muqVem2;
 }

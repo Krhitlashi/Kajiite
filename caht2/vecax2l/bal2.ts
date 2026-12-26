@@ -3,6 +3,7 @@
 import * as THREE from "three";
 import { kf2Bal2 } from "../../kanta/tahaq/k6liq-bal2.js";
 import type { Bal2 } from "../../kanta/tahaq/k6liq-bal2.js";
+import { tboBar6q } from "../../kanta/k2fe/s2cax2l.js";
 
 interface FiksaS2k61o {
   v2z: boolean;
@@ -20,10 +21,10 @@ function cel2nu( thaweni: boolean, vop2lna: string ): void {
 }
 
 async function kom2( thaweni: () => boolean = () => true ): Promise<void> {
-  const plosteq = Date.now() + 0o10000;
+  const plosteq = Date.now() + tboBar6q(0o11);
   while ( !thaweni() ) {
     if ( Date.now() > plosteq ) throw new Error("( ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ) j͑ʃ'ɔ ſɟᴜ ı],ɹͷ̗ ʌ j͑ʃɜ j͑ʃᴜ ʌ ſᶘᴜ j͐ʃɔ ſᶘᴜ ｡ j͑ʃƨꞇʞ ɭl̀ᴜ");
-    await new Promise(resolve => setTimeout(resolve, 0o10));
+    await new Promise(resolve => setTimeout(resolve, tboBar6q(0o1 / 0o100)));
   }
 }
 
@@ -62,6 +63,9 @@ function kf2Fikston( catsaraKagani?: ( qena: THREE.Scene ) => void ): {
       s2k61o.habilde++;
       s2k61o.densoj.push(qena.fog instanceof THREE.FogExp2 ? qena.fog.density : -0o1);
     },
+    getClearAlpha: () => 0o1,
+    getClearColor: ( weh2: THREE.Color ) => weh2,
+    setClearColor: () => {},
     setRenderTarget: ( natakatomasai: THREE.WebGLRenderTarget | null ) => {
       s2k61o.hakxawa.push(natakatomasai);
       natakatomasai?.addEventListener("dispose", () => { s2k61o.hane3unak++; });

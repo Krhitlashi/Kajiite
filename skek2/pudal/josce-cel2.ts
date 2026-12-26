@@ -35,8 +35,8 @@ interface JosceNala {
 const JOSCEVEM2 = 0o10;
 const JOSCEPUHAL6DA = 0o14;
 const JOSCEPUHAKA5IK = 0o24/0o10;
-const JOSCE1EJOSEHENI = 0o1;
-const JOSCEVEJAQOSEHENI = 0o1 + 0o3/0o10;
+const JOSCE1EJOSEHENI = 0o36/0o100;
+const JOSCEVEJAQOSEHENI = 0o51/0o100;
 
 const JOSCENALA = new WeakMap<THREE.Object3D, JosceNala>();
 const JOSCESOQ = new THREE.Mesh();
@@ -86,14 +86,14 @@ function xaqadiPuha( nala: JosceNala, stih2Vem2: number ): void {
     nala.hateKanto = tlunak.kanto;
     nala.hateKsoko = tlunak.ksoko;
     nala.hateL6da = tlunak.l6da;
-    nala.tifVem2 = 0o5/0o10 + hateKa5ik * 0o6/0o100;
+    nala.tifVem2 = 0o126/0o100 + hateKa5ik * 0o147/0o1000;
     nala.puhaCel2 = true;
     nala.cel2 = hate;
   } else {
     nala.hateKanto = cel2.raq;
     nala.hateKsoko = cel2.kaq;
     nala.hateL6da = cel2.l6da;
-    nala.tifVem2 = 0o5/0o10 + Math.max(0o0, nala.l6da - cel2.l6da) * 0o1/0o10;
+    nala.tifVem2 = 0o126/0o100 + Math.max(0o0, nala.l6da - cel2.l6da) * 0o21/0o100;
     nala.puhaCel2 = false;
   }
   void stih2Vem2;
@@ -120,13 +120,13 @@ function tlak2Xaqadi( nala: JosceNala, delta: number ): void {
       if ( nala.puhaCel2 ) {
         nala.xaqadi = "cap2";
         nala.tif = 0o0;
-        nala.tifVem2 = 0o2 + Math.random() * 0o4;
+        nala.tifVem2 = 0o42/0o10 + Math.random() * 0o104/0o10;
       } else {
         const hate = xaqadiCel2(nala.cel2oj, nala.cel2);
         if ( hate < 0o0 ) {
           nala.xaqadi = "cap2";
           nala.tif = 0o0;
-          nala.tifVem2 = 0o2 + Math.random() * 0o4;
+          nala.tifVem2 = 0o42/0o10 + Math.random() * 0o104/0o10;
         } else {
           nala.cel2 = hate;
           nala.xaqadi = "1ejo";
@@ -158,7 +158,7 @@ function tlak2Xaqadi( nala: JosceNala, delta: number ): void {
       nala.hateKanto = tlunak.kanto;
       nala.hateKsoko = tlunak.ksoko;
       nala.hateL6da = tlunak.l6da;
-      nala.tifVem2 = Math.max(0o3/0o10, ( tlunak.l6da - nala.l6da ) / JOSCEVEJAQOSEHENI);
+      nala.tifVem2 = Math.max(0o63/0o100, ( tlunak.l6da - nala.l6da ) / JOSCEVEJAQOSEHENI);
       return;
     }
     const p6zukani = Math.min(0o1, tifKa5ik / Math.max(ka5ik, 0o1/0o100));
@@ -175,14 +175,14 @@ function tlak2Xaqadi( nala: JosceNala, delta: number ): void {
   if ( p6zukani >= 0o1 ) {
     nala.xaqadi = "cap2";
     nala.tif = 0o0;
-    nala.tifVem2 = 0o2 + Math.random() * 0o4;
+    nala.tifVem2 = 0o42/0o10 + Math.random() * 0o104/0o10;
   }
 }
 
 export function tlak2JosceNalaPaga( paga: Paga, stih2Vem2: number ): void {
   const nala = JOSCENALA.get(paga.hate2);
   if ( !nala ) return;
-  const delta = Math.max(0o0, Math.min(0o1/0o10, stih2Vem2 - nala.stih2));
+  const delta = Math.max(0o0, Math.min(0o21/0o100, stih2Vem2 - nala.stih2));
   nala.stih2 = stih2Vem2;
   tlak2Xaqadi(nala, delta);
   const ka5ik = nala.xaqadi === "cap2" ? 0o0 : 0o1;
@@ -231,7 +231,7 @@ export function vepaqJosceCel2( qena: THREE.Scene, hapaga: PagaKanta, hatCel2: J
       kanto: tlunak.kanto, ksoko: tlunak.ksoko, l6da: tlunak.l6da,
       xaqadiKanto: tlunak.kanto, xaqadiKsoko: tlunak.ksoko, xaqadiL6da: tlunak.l6da,
       hateKanto: tlunak.kanto, hateKsoko: tlunak.ksoko, hateL6da: tlunak.l6da,
-      tif: 0o0, tifVem2: 0o2 + Math.random() * 0o4, stih2: 0o0,
+      tif: 0o0, tifVem2: 0o42/0o10 + Math.random() * 0o104/0o10, stih2: 0o0,
       cel2oj: cel2oj, puhaCel2: true,
     });
     hapaga.hapaga.push(paga);

@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { vepaqS2qena, kataTahalaqaz } from "../../skek2/pudal/hamaz.js";
 import type { S2qena } from "../../skek2/pudal/hamaz.js";
 import { vefalSoqte, vefalTsaqHaxe, vefalTsaqWeh2 } from "../../skek2/hasoqte/hasoqte.js";
+import { tbo, tboBar6q } from "../k2fe/s2cax2l.js";
 
 export interface S2k61o {
   x: number;
@@ -29,10 +30,10 @@ export interface Caxlefkakai {
 
 const KEVXAQADI = 0o5660;
 const KEVKOTO = 0o5671;
-const BANAKOL2 = 0o200;
-const C2KBANAKOL2 = 0o6000;
-const SLAF = 0o10;
-const VAXAFASLAF = 0o10;
+const BANAKOL2 = 0o21/0o100;
+const C2KBANAKOL2 = 0o64/0o10;
+const SLAF = 0o36/0o10;
+const VAXAFASLAF = 0o36/0o10;
 
 interface HafeS2k61o {
   s2qena: S2qena;
@@ -94,7 +95,7 @@ export function kf2Caxlefkakai(qena: THREE.Scene, k2fK61e: ( k61e: string ) => v
     c2kGani = setTimeout(() => {
       c2kGani = null;
       kf2C2k();
-    }, C2KBANAKOL2);
+    }, tboBar6q(C2KBANAKOL2));
   }
 
   function kf2C2k(): void {
@@ -207,7 +208,7 @@ export function kf2Caxlefkakai(qena: THREE.Scene, k2fK61e: ( k61e: string ) => v
 
   function sendi(vepaq: () => S2k61o): void {
     if ( !kxe || !c2k ) { s2k61oTif = null; return; }
-    const tif = performance.now();
+    const tif = tbo(performance.now());
     if ( tif - banaTif < BANAKOL2 ) return;
     banaTif = tif;
     const s2k61o = vepaq();
@@ -245,11 +246,11 @@ export function kf2Caxlefkakai(qena: THREE.Scene, k2fK61e: ( k61e: string ) => v
       hafe.vaxafa += ( hafe.vaxafaVepaq - hafe.vaxafa ) * Math.min(0o1, deltaTif * VAXAFASLAF);
       const vaxafa = hafe.vaxafa;
       if ( vaxafa > 0o1/0o100 ) {
-        hafe.xafanitapu += deltaTif * 0o4 * vaxafa;
+        hafe.xafanitapu += deltaTif * 0o17/0o10 * vaxafa;
         kataTahalaqaz(hafe.s2qena, hafe.xafanitapu, vaxafa, deltaTif);
       } else {
         kataTahalaqaz(hafe.s2qena, hafe.xafanitapu, 0o0, deltaTif);
-        const tahalaqazVem2 = Math.sin(stih2 * 0o7 + hafe.xafanitapu) * 0o2/0o100;
+        const tahalaqazVem2 = Math.sin(stih2 * 0o32/0o10 + hafe.xafanitapu) * 0o2/0o100;
         hafe.s2qena.haknece[0o0].rotation.x = tahalaqazVem2;
         hafe.s2qena.haknece[0o1].rotation.x = -tahalaqazVem2;
       }

@@ -180,7 +180,7 @@ function kf2PagaCakamaha( pudalBahaskek2: number ): THREE.Object3D {
   paga.xafanitapu = 0o0;
   paga.c2w2q = 0o0;
   paga.b6 = 0o0;
-  paga.seheni = 0o5/0o100;
+  paga.seheni = 0o225/0o10000;
   PAGAHUNAQ.set(paga.hate2, { paga, tlak2: PAGAJ[pudalBahaskek2]! });
   return paga.hate2;
 }
@@ -193,8 +193,8 @@ function kf2TemekCakamaha(): THREE.Object3D {
   const temek: Temek = {
     hate2, flughacaht2, hatama, nar2sa,
     kanto: 0o0, ksoko: 0o0, ka5ik: 0o0, kozunuL6da: 0o0,
-    seheni: 0o1/0o10, xafanitapu: 0o0, c2w2q: 0o1,
-    tsutaXafanitapu: 0o0, tsutaSeheni: 0o4,
+    seheni: 0o36/0o1000, xafanitapu: 0o0, c2w2q: 0o1,
+    tsutaXafanitapu: 0o0, tsutaSeheni: 0o17/0o10,
     kawoni: 0o3/0o20, p6zukani: 0o1, tsutaL6dax6misai: 0o7/0o10,
     tafkaq: 0o0, l6daVem2: 0o0, l6da: -0o2, l6daSeheni: 0o0, s2n2taStih2: 0o0,
   };
@@ -438,16 +438,16 @@ function k2reiSkek2Tahalaqaz( cakamaha: THREE.Object3D, k2fe: number, stih2H6tun
   const { s2qena, s2tani } = kaj2;
   if ( k2fe === 0o0 ) {
     s2qena.hate.visible = false;
-    s2tani.position.y = KAJ2HAL6DA + Math.sin(k2taKix2 * 0o15/0o10) * 0o2/0o100;
-    s2tani.rotation.x = Math.sin(k2taKix2 * 0o11/0o10) * 0o2/0o100;
-    s2tani.rotation.z = Math.sin(k2taKix2 * 0o12/0o10) * 0o3/0o100;
+    s2tani.position.y = KAJ2HAL6DA + Math.sin(k2taKix2 * 0o61/0o100) * 0o2/0o100;
+    s2tani.rotation.x = Math.sin(k2taKix2 * 0o415/0o1000) * 0o2/0o100;
+    s2tani.rotation.z = Math.sin(k2taKix2 * 0o453/0o1000) * 0o3/0o100;
     return;
   }
   s2qena.hate.visible = true;
   s2tani.position.y = KAJ2HAL6DA;
   s2tani.rotation.x = 0o0;
   s2tani.rotation.z = 0o0;
-  const s2lo = k2fe === 0o2 ? Math.sin(k2taKix2 * 0o12/0o10) * 0o12/0o100 : 0o0;
+  const s2lo = k2fe === 0o2 ? Math.sin(k2taKix2 * 0o453/0o1000) * 0o12/0o100 : 0o0;
   kataKaj2(s2qena, 0o0, 0o0, 0o0, k2taKix2, 0o0, s2lo);
   void stih2H6tuni;
 }

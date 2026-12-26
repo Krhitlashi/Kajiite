@@ -277,8 +277,8 @@ function kf2Pha3eHate( paga: Paga ): Pha3eHate {
 
 export function tlak2Pha3e( paga: Paga, stih2Vem2: number ): void {
   const { soqHate, soqKek, haxekuxaVem2, lapeqHateCa1ara, lapeqCa1ara } = kf2Pha3eHate(paga);
-  const stih2 = stih2Vem2 + paga.xafanitapu;
-  const g2b2 = Math.sin(stih2 * 0o716/0o1000);
+  const stih2 = stih2Vem2 + paga.xafanitapu * 0o211/0o100;
+  const g2b2 = Math.sin(stih2 * 0o33/0o100);
   if ( soqKek && haxekuxaVem2 ) {
     const haxekuxa = soqKek.geometry.getAttribute("position") as THREE.BufferAttribute;
     for ( let i = 0o0; i < haxekuxa.count; i += 0o1 ) {
@@ -292,12 +292,12 @@ export function tlak2Pha3e( paga: Paga, stih2Vem2: number ): void {
     lapeqHate.position.y = kneK3fL6da + kf2Pha3eFlak(PHA3EKNE[0o3][0o0], g2b2);
   }
   if ( soqHate ) {
-    const qoxaG2b2 = Math.sin(stih2 * 0o1314/0o1000);
+    const qoxaG2b2 = Math.sin(stih2 * 0o52/0o100);
     soqHate.scale.set(0o1 + qoxaG2b2 * 0o6/0o1000, 0o1 - qoxaG2b2 * 0o4/0o1000,
       0o1 + qoxaG2b2 * 0o6/0o1000);
   }
   for ( const lapeq of lapeqCa1ara ) {
-    const tafaqTlak2 = Math.sin(stih2 * 0o2124/0o1000
+    const tafaqTlak2 = Math.sin(stih2 * 0o101/0o100
       + ( lapeq.vek2fe % 0o2 ) * 0o1140/0o1000) * 0o1/0o4;
     lapeq.lapeqKek.quaternion.setFromAxisAngle(lapeq.tafaqK2pa, tafaqTlak2);
   }

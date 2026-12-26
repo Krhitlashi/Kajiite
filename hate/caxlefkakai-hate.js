@@ -2,7 +2,8 @@
 import { createHash, randomBytes } from "crypto";
 
 const GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11";
-const C2KSTIH2 = 0o51400;
+const HEKEBAR6Q = 0o104373066732 / 0o40000000000 / 0o1750;
+const C2KSTIH2 = 0o55 / HEKEBAR6Q;
 const PUF2K61EVAHAKANI = 0o400000;
 
 function semaWopo(ca3aq) {

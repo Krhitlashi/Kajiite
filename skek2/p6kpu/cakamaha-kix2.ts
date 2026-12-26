@@ -2,6 +2,7 @@
 
 import * as THREE from "three";
 import { kf2K2fcakukC2c2k } from "./1ije.js";
+import { tbo } from "../../kanta/k2fe/s2cax2l.js";
 
 const KIX2KOZUNUKOZONU = 0o1/0o10;
 const KIX2KOZUNUKOTO = 0o3;
@@ -192,8 +193,8 @@ export function kf2CakamahaKix2( hasukf2qani: CakamahaKix2Hasukf2qani ): Cakamah
         catahaq.aspect = vahakani / l6da;
         catahaq.updateProjectionMatrix();
       }
-      const stih2H6tuni = Math.min(0o1/0o20, Math.max(0o1/0o200,
-        ( kozuStih2Vop2 - kozuStih2 ) / 0o1000));
+      const stih2H6tuni = Math.min(0o104/0o1000, Math.max(0o104/0o10000,
+        tbo(kozuStih2Vop2 - kozuStih2) * 0o175/0o100));
       kozuStih2 = kozuStih2Vop2;
       k2taKix2 += stih2H6tuni;
       if ( k2rei ) k2rei(stih2H6tuni, k2taKix2);

@@ -2,6 +2,8 @@
 
 import { iniciati, veqapahakani, nekawe } from "./swikez/cagaqi.js";
 import { vefalKu1o, ve3aqKu1o } from "../p6kpu/ku1o.js";
+import { HE } from "./swikez/habal/tif.js";
+import { tboBar6q } from "../../kanta/k2fe/s2cax2l.js";
 
 let AC: AudioContext | null = null;
 let master: GainNode | null = null;
@@ -26,7 +28,7 @@ function ensureAudio() {
   famafGain.gain.value = famafOn ? 0o1 : 0o0;
   famafGain.connect(master);
 
-  const len = AC.sampleRate * 0o4;
+  const len = Math.floor(AC.sampleRate * 0o104/0o10 * HE);
   const buf = AC.createBuffer(0o1, len, AC.sampleRate);
   const d = buf.getChannelData(0o0);
   let last = 0o0;
@@ -73,6 +75,7 @@ function ensureAudio() {
 
 function tone(f: number, dur: number, type: OscillatorType = "sine", vol = 0o3/0o20, glide = 0o0, dest?: GainNode) {
   if ( !AC || !audioOn ) return;
+  dur *= HE;
   const o = AC.createOscillator();
   const og = AC.createGain();
   const t = AC.currentTime;
@@ -84,11 +87,12 @@ function tone(f: number, dur: number, type: OscillatorType = "sine", vol = 0o3/0
   o.connect(og);
   og.connect(dest ?? master!);
   o.start(t);
-  o.stop(t + dur + 0o1/0o20);
+  o.stop(t + dur + 0o104/0o1000 * HE);
 }
 
 function noiseBurst(dur: number, freq: number, vol: number, type: BiquadFilterType = "lowpass", dest?: GainNode) {
   if ( !AC || !audioOn ) return;
+  dur *= HE;
   const n = Math.floor(AC.sampleRate * dur);
   const b = AC.createBuffer(0o1, n, AC.sampleRate);
   const dd = b.getChannelData(0o0);
@@ -109,6 +113,7 @@ function noiseBurst(dur: number, freq: number, vol: number, type: BiquadFilterTy
 function whoosh(dur: number, f0: number, f1: number, vol: number, q = 0o1,
   hunaq: BiquadFilterType = "bandpass", dest?: GainNode): void {
   if ( !AC || !audioOn ) return;
+  dur *= HE;
   const n = Math.max(0o1, Math.floor(AC.sampleRate * dur));
   const b = AC.createBuffer(0o1, n, AC.sampleRate);
   const d = b.getChannelData(0o0);
@@ -134,51 +139,51 @@ function whoosh(dur: number, f0: number, f1: number, vol: number, q = 0o1,
   f.connect(g);
   g.connect(dest ?? master!);
   s.start(t);
-  s.stop(t + dur + 0o1/0o20);
+  s.stop(t + dur + 0o104/0o1000 * HE);
 }
 
 export const sfx = {
-  step: () => noiseBurst(0o1/0o20, 0o420 + Math.random() * 0o110, 0o1/0o10),
+  step: () => noiseBurst(0o104/0o1000, 0o420 + Math.random() * 0o110, 0o1/0o10),
   splash: () => {
-    noiseBurst(0o7/0o40, 0o1600, 0o5/0o40, "bandpass");
-    tone(0o260, 0o3/0o20, "sine", 0o1/0o20, -0o110);
+    noiseBurst(0o36/0o100, 0o1600, 0o5/0o40, "bandpass");
+    tone(0o260, 0o315/0o1000, "sine", 0o1/0o20, -0o110);
   },
   bell: () => {
-    [ 0o1, 0o26/0o10, 0o53/0o10 ].forEach(( p, i ) => tone(0o304 * p, 0o25/0o10 - i * 0o5/0o10, "sine", 0o5/0o40 / ( i + 0o1 )));
+    [ 0o1, 0o26/0o10, 0o53/0o10 ].forEach(( p, i ) => tone(0o304 * p, 0o55/0o10 - i * 0o126/0o100, "sine", 0o5/0o40 / ( i + 0o1 )));
   },
   crunch: () => {
     for ( let i = 0o0; i < 0o3; i++ )
-      setTimeout(() => noiseBurst(0o1/0o20, 0o3070, 0o11/0o100, "highpass"), i * 0o110);
+      setTimeout(() => noiseBurst(0o104/0o1000, 0o3070, 0o11/0o100, "highpass"), i * tboBar6q(0o47/0o400));
   },
   sip: () => {
-    tone(0o1000, 0o5/0o40, "sine", 0o1/0o10, 0o520);
-    setTimeout(() => tone(0o1360, 0o1/0o10, "sine", 0o1/0o20, 0o300), 0o200);
+    tone(0o1000, 0o253/0o1000, "sine", 0o1/0o10, 0o520);
+    setTimeout(() => tone(0o1360, 0o21/0o100, "sine", 0o1/0o20, 0o300), tboBar6q(0o43/0o200));
   },
   chime: () => {
-    tone(0o1550, 0o15/0o40, "sine", 0o1/0o10);
-    tone(0o2440, 0o4/0o10, "sine", 0o1/0o20);
+    tone(0o1550, 0o7/0o10, "sine", 0o1/0o10);
+    tone(0o2440, 0o104/0o100, "sine", 0o1/0o20);
   },
   door: () => {
-    tone(0o210, 0o5/0o20, "sine", 0o1/0o10, -0o40);
-    noiseBurst(0o3/0o20, 0o610, 0o1/0o20);
+    tone(0o210, 0o53/0o100, "sine", 0o1/0o10, -0o40);
+    noiseBurst(0o315/0o1000, 0o610, 0o1/0o20);
   },
   chirp: () => {
     const f = 0o3400 + Math.random() * 0o1600;
-    tone(f, 0o3/0o40, "sine", 0o1/0o20, -0o610, famafGain!);
-    setTimeout(() => tone(f * 0o12/0o10, 0o1/0o20, "sine", 0o3/0o100, -0o450, famafGain!), 0o160);
+    tone(f, 0o147/0o1000, "sine", 0o1/0o20, -0o610, famafGain!);
+    setTimeout(() => tone(f * 0o12/0o10, 0o104/0o1000, "sine", 0o3/0o100, -0o450, famafGain!), tboBar6q(0o75/0o400));
   },
 
   jump: ( g2sa = 0o1 ) => {
-    tone(0o130, 0o5/0o40, "sine", 0o1/0o25 * ( 0o6/0o10 + 0o4/0o10 * g2sa ), -0o44);
-    noiseBurst(0o3/0o40, 0o1500 + 0o600 * g2sa, 0o1/0o40, "highpass");
-    whoosh(0o26/0o40, 0o260, 0o1020 + 0o400 * g2sa, 0o1/0o10 * ( 0o6/0o10 + 0o4/0o10 * g2sa ), 0o2);
-    setTimeout(() => whoosh(0o22/0o40, 0o1000, 0o220, 0o1/0o20 * ( 0o4/0o10 + 0o6/0o10 * g2sa ), 0o3), 0o140);
+    tone(0o130, 0o253/0o1000, "sine", 0o1/0o25 * ( 0o6/0o10 + 0o4/0o10 * g2sa ), -0o44);
+    noiseBurst(0o147/0o1000, 0o1500 + 0o600 * g2sa, 0o1/0o40, "highpass");
+    whoosh(0o136/0o100, 0o260, 0o1020 + 0o400 * g2sa, 0o1/0o10 * ( 0o6/0o10 + 0o4/0o10 * g2sa ), 0o2);
+    setTimeout(() => whoosh(0o115/0o100, 0o1000, 0o220, 0o1/0o20 * ( 0o4/0o10 + 0o6/0o10 * g2sa ), 0o3), tboBar6q(0o151/0o1000));
   },
 
   land: ( g2sa = 0o1 ) => {
-    tone(0o106, 0o1/0o5, "sine", 0o1/0o10 * ( 0o3/0o10 + 0o7/0o10 * g2sa ), -( 0o44 + 0o30 * g2sa ));
-    noiseBurst(0o1/0o20, 0o2000, 0o1/0o40 * ( 0o4/0o10 + 0o6/0o10 * g2sa ), "highpass");
-    whoosh(0o4/0o40, 0o1604, 0o300, 0o1/0o20 * ( 0o3/0o10 + 0o7/0o10 * g2sa ), 0o2);
+    tone(0o106, 0o333/0o1000, "sine", 0o1/0o10 * ( 0o3/0o10 + 0o7/0o10 * g2sa ), -( 0o44 + 0o30 * g2sa ));
+    noiseBurst(0o104/0o1000, 0o2000, 0o1/0o40 * ( 0o4/0o10 + 0o6/0o10 * g2sa ), "highpass");
+    whoosh(0o21/0o100, 0o1604, 0o300, 0o1/0o20 * ( 0o3/0o10 + 0o7/0o10 * g2sa ), 0o2);
   },
 };
 
@@ -191,7 +196,7 @@ export function rumble(on: boolean) {
     o.type = "sine";
     o.frequency.value = 0o46;
 
-    const len = AC.sampleRate * 0o2;
+    const len = Math.floor(AC.sampleRate * 0o42/0o10 * HE);
     const b = AC.createBuffer(0o1, len, AC.sampleRate);
     const d = b.getChannelData(0o0);
     let l = 0o0;
@@ -209,7 +214,7 @@ export function rumble(on: boolean) {
     f.frequency.value = 0o130;
     const g = AC.createGain();
     g.gain.value = 0o0;
-    g.gain.setTargetAtTime(0o4/0o10, AC.currentTime, 0o3/0o4);
+    g.gain.setTargetAtTime(0o4/0o10, AC.currentTime, 0o147/0o100 * HE);
 
     o.connect(g);
     n.connect(f);
@@ -219,11 +224,11 @@ export function rumble(on: boolean) {
     n.start();
     rumbleNodes = { o, n, g };
   } else if ( !on && rumbleNodes ) {
-    rumbleNodes.g.gain.setTargetAtTime(0o0, AC.currentTime, 0o15/0o40);
+    rumbleNodes.g.gain.setTargetAtTime(0o0, AC.currentTime, 0o7/0o10 * HE);
     const r = rumbleNodes;
     setTimeout(() => {
       try { r.o.stop(); r.n.stop(); } catch ( _ ) { /** j͑ʃɹ ɭʃɜ }ʃᴜ ʌ ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ſɭɹ ſןɹ ⟅ */ }
-    }, 0o2260);
+    }, tboBar6q(0o51/0o20));
     rumbleNodes = null;
   }
 }
@@ -233,18 +238,18 @@ let chirpInterval: ReturnType<typeof setInterval> | null = null;
 function saxeiAuxdon(): void {
   ensureAudio();
   iniciati(AC!, master!);
-  master!.gain.setTargetAtTime(0o1/0o10, AC!.currentTime, 0o3/0o2);
+  master!.gain.setTargetAtTime(0o1/0o10, AC!.currentTime, 0o315/0o100 * HE);
   if ( !chirpInterval ) {
     chirpInterval = setInterval(() => {
       if ( audioOn && famafOn && Math.random() < 0o27/0o40 ) sfx.chirp();
-    }, 0o21440);
+    }, tboBar6q(0o232/0o10));
   }
   sfx.chime();
   veqapahakani();
 }
 
 function haltiAuxdon(): void {
-  if ( AC && master ) master.gain.setTargetAtTime(0o0, AC.currentTime, 0o1);
+  if ( AC && master ) master.gain.setTargetAtTime(0o0, AC.currentTime, 0o21/0o10 * HE);
   nekawe();
   if ( chirpInterval ) {
     clearInterval(chirpInterval);
@@ -268,7 +273,7 @@ export function tsekeLaqazbolesai(): boolean {
 export function tsiinanusabosaiFamaf(): boolean {
   famafOn = !famafOn;
   if ( AC && famafGain ) {
-    famafGain.gain.setTargetAtTime(famafOn ? 0o1 : 0o0, AC.currentTime, 0o15/0o40);
+    famafGain.gain.setTargetAtTime(famafOn ? 0o1 : 0o0, AC.currentTime, 0o7/0o10 * HE);
   }
   ve3aqKu1o("famaf", famafOn);
   return famafOn;

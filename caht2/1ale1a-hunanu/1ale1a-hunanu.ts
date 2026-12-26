@@ -9,6 +9,7 @@ import { kf2K6xafQoxaKefoun } from "../../skek2/hapaq/hx0xfa/cat6h6kk6xafai.js";
 import { veb6qaiWeh2, veb6qaiW2d2, hunanuWeh2, weh2Ruva }
   from "../../skek2/p6kpu/haweh2.js";
 import { kfe, hakfe, kuns2bana2d } from "../cas2tas/dom.js";
+import { tboBar6q } from "../../kanta/k2fe/s2cax2l.js";
 
 ku1oPufosakanSotlakak();
 const unuhaqoxa = kf2SotlakakUnihaqoxan();
@@ -120,11 +121,13 @@ const dciPukek = new THREE.ShaderMaterial({
       float tafkaq = atan( raqa.y, raqa.x );
       float h6kuni = abs( mod( tafkaq + 0.7853982, 1.5707963 ) - 0.7853982 );
       float kanta = pow( pow( cos( h6kuni ), 0.6 ) + pow( sin( h6kuni ), 0.6 ), -1.6667 );
-      float kanaqanidoma = kanta;
-      float k6liqKanta = 1.0 - smoothstep( kanaqanidoma - 0.3, kanaqanidoma, sahakani );
-      float l2ha = 0.25 + 0.75 * ( 1.0 - smoothstep( 0.0, kanaqanidoma, sahakani ) );
-      float kufu = 1.0 - smoothstep( 0.0, 0.3, sahakani );
-      gl_FragColor = vec4( weh2, max( k6liqKanta * l2ha, kufu * 0.85 ) * k6liq * vPulsi );
+      // ⟨ ផ្កាយបីជាន់រាបស្មើ 📃 ⟩
+      float kanaqanidoma = sahakani / min( kanta, ${0o7 / 0o10} );
+      float tasa = max( fwidth( sahakani ) * 2.0, ${0o1 / 0o100} );
+      float s212 = 3.0 - smoothstep( 1.0 - tasa, 1.0, kanaqanidoma )
+        - smoothstep( ${0o5 / 0o10} - tasa, ${0o5 / 0o10} + tasa, kanaqanidoma )
+        - smoothstep( ${0o1 / 0o4} - tasa, ${0o1 / 0o4} + tasa, kanaqanidoma );
+      gl_FragColor = vec4( weh2, s212 * ${0o1 / 0o4} * k6liq * vPulsi );
     }
   `,
 });
@@ -258,8 +261,9 @@ function k2fQox2n2k(): void {
   qox2n2kK2fe.fillStyle = "#f8b058";
   qox2n2kK2fe.font = "12px monospace";
   qox2n2kK2fe.fillText( "j͑ʃ'ɔ ſןᴜ ɭʃэ -101010", tapuK2fe, 0o24 );
+  qox2n2kK2fe.textAlign = "right";
   qox2n2kK2fe.fillStyle = "#58a8f8";
-  qox2n2kK2fe.fillText( "ı],ᴜ ֭ſɭᴜ", k2feVahakani - raqaK2fe - 0o44, 0o24 );
+  qox2n2kK2fe.fillText( "ı],ᴜ ֭ſɭᴜ", k2feVahakani - raqaK2fe, 0o24 );
 }
 
 function tlak2K2feHaskek2(): void {
@@ -347,7 +351,7 @@ kfe( "bana" ).addEventListener( "click", () => {
     hazaceKfe.href = ruva;
     hazaceKfe.download = "1ale1a-hunanu.png";
     hazaceKfe.click();
-    setTimeout( () => URL.revokeObjectURL( ruva ), 0o1000 );
+    setTimeout( () => URL.revokeObjectURL( ruva ), tboBar6q( 0o106 / 0o100 ) );
   }, "image/png" );
 } );
 

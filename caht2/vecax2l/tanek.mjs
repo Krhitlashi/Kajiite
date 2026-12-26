@@ -169,8 +169,8 @@ const WebGLCoordinateSystem = 2e3;
 * This type represents mouse buttons and interaction types in context of controls.
 *
 * @typedef {Object} ConstantsMouse
-* @property {number} MIDDLE - The left mouse button.
-* @property {number} LEFT - The middle mouse button.
+* @property {number} LEFT - The left mouse button.
+* @property {number} MIDDLE - The middle mouse button.
 * @property {number} RIGHT - The right mouse button.
 * @property {number} ROTATE - A rotate interaction.
 * @property {number} DOLLY - A dolly interaction.
@@ -234,6 +234,26 @@ function arrayNeedsUint32(array) {
 	for (let i = array.length - 1; i >= 0; --i) if (array[i] >= 65535) return true;
 	return false;
 }
+/**
+* Map of typed array constructor names to their constructors.
+* This mapping enables dynamic creation of typed arrays based on string type names.
+*
+* @private
+* @constant
+* @type {Object<string, TypedArrayConstructor>}
+*/
+const TYPED_ARRAYS = {
+	Int8Array,
+	Uint8Array,
+	Uint8ClampedArray,
+	Int16Array,
+	Uint16Array,
+	Int32Array,
+	Uint32Array,
+	Float32Array,
+	Float64Array
+};
+if (typeof Float16Array !== "undefined") TYPED_ARRAYS.Float16Array = Float16Array;
 /**
 * Returns `true` if the given object is a typed array.
 *
@@ -675,10 +695,10 @@ const _lut = [
 * @return {string} The UUID.
 */
 function generateUUID() {
-	const d0 = Math.random() * 4294967295 | 0;
-	const d1 = Math.random() * 4294967295 | 0;
-	const d2 = Math.random() * 4294967295 | 0;
-	const d3 = Math.random() * 4294967295 | 0;
+	const d0 = Math.random() * 0xffffffff | 0;
+	const d1 = Math.random() * 0xffffffff | 0;
+	const d2 = Math.random() * 0xffffffff | 0;
+	const d3 = Math.random() * 0xffffffff | 0;
 	return (_lut[d0 & 255] + _lut[d0 >> 8 & 255] + _lut[d0 >> 16 & 255] + _lut[d0 >> 24 & 255] + "-" + _lut[d1 & 255] + _lut[d1 >> 8 & 255] + "-" + _lut[d1 >> 16 & 15 | 64] + _lut[d1 >> 24 & 255] + "-" + _lut[d2 & 63 | 128] + _lut[d2 >> 8 & 255] + "-" + _lut[d2 >> 16 & 255] + _lut[d2 >> 24 & 255] + _lut[d3 & 255] + _lut[d3 >> 8 & 255] + _lut[d3 >> 16 & 255] + _lut[d3 >> 24 & 255]).toLowerCase();
 }
 /**
@@ -724,11 +744,11 @@ function lerp(x, y, t) {
 */
 function getNormalizationScale(array) {
 	switch (array.constructor) {
-		case Uint32Array: return 4294967295;
+		case Uint32Array: return 0xffffffff;
 		case Uint16Array: return 65535;
 		case Uint8Array:
 		case Uint8ClampedArray: return 255;
-		case Int32Array: return 2147483647;
+		case Int32Array: return 0x7fffffff;
 		case Int16Array: return 32767;
 		case Int8Array: return 127;
 		default: return;
@@ -742,7 +762,7 @@ function getNormalizationScale(array) {
 * @return {number} The denormalized (float) value in the range `[0,1]` or `[-1,1]`
 */
 function denormalize(value, array) {
-	if (array.constructor === Float32Array) return value;
+	if (array.constructor === Float32Array || typeof Float16Array !== "undefined" && array.constructor === Float16Array) return value;
 	const scale = getNormalizationScale(array);
 	if (scale === void 0) throw new Error("THREE.MathUtils: Invalid component type.");
 	return Math.max(value / scale, -1);
@@ -755,7 +775,7 @@ function denormalize(value, array) {
 * @return {number} The normalized value.
 */
 function normalize(value, array) {
-	if (array.constructor === Float32Array) return value;
+	if (array.constructor === Float32Array || typeof Float16Array !== "undefined" && array.constructor === Float16Array) return value;
 	const scale = getNormalizationScale(array);
 	if (scale === void 0) throw new Error("THREE.MathUtils: Invalid component type.");
 	return Math.round(value * scale);
@@ -1197,7 +1217,7 @@ var Vector2 = class {
 		return this.x * v.x + this.y * v.y;
 	}
 	/**
-	* Calculates the cross product of the given vector with this instance.
+	* Calculates the cross product of this vector and the given one (in that order).
 	*
 	* @param {Vector2} v - The vector to compute the cross product with.
 	* @return {number} The result of the cross product.
@@ -2401,7 +2421,7 @@ var Vector3 = class {
 	/**
 	* Applies the given Quaternion to this vector.
 	*
-	* @param {Quaternion} q - The Quaternion.
+	* @param {Quaternion} q - The Quaternion (assumed to be normalized).
 	* @return {Vector3} A reference to this vector.
 	*/
 	applyQuaternion(q) {
@@ -2685,10 +2705,11 @@ var Vector3 = class {
 		return this;
 	}
 	/**
-	* Calculates the cross product of the given vector with this instance.
+	* Calculates the cross product of this vector and the given one (in that order)
+	* and stores the result in this instance.
 	*
 	* @param {Vector3} v - The vector to compute the cross product with.
-	* @return {Vector3} The result of the cross product.
+	* @return {Vector3} A reference to this vector.
 	*/
 	cross(v) {
 		return this.crossVectors(this, v);
@@ -2999,7 +3020,7 @@ const _quaternion$5 = /*@__PURE__*/ new Quaternion();
 * order, while internally they are stored in the {@link Matrix3#elements} array in column-major order.
 * This means that calling:
 * ```js
-* const m = new THREE.Matrix();
+* const m = new THREE.Matrix3();
 * m.set( 11, 12, 13,
 *        21, 22, 23,
 *        31, 32, 33 );
@@ -3756,6 +3777,8 @@ const _tempVec3 = /*@__PURE__*/ new Vector3();
 *
 * Note: After the initial use of a texture, its dimensions, format, and type
 * cannot be changed. Instead, call {@link Texture#dispose} on the texture and instantiate a new one.
+* Changing sampling or upload parameters like wrap modes, filters, anisotropy or `flipY`
+* after the initial use requires setting {@link Texture#needsUpdate} to `true`.
 *
 * @augments EventDispatcher
 */
@@ -3845,7 +3868,7 @@ var Texture = class Texture extends EventDispatcher {
 		*/
 		this.wrapS = wrapS;
 		/**
-		* This defines how the texture is wrapped horizontally and corresponds to
+		* This defines how the texture is wrapped vertically and corresponds to
 		* *V* in UV mapping.
 		*
 		* @type {(RepeatWrapping|ClampToEdgeWrapping|MirroredRepeatWrapping)}
@@ -3974,8 +3997,9 @@ var Texture = class Texture extends EventDispatcher {
 		* If set to `true`, the alpha channel, if present, is multiplied into the
 		* color channels when the texture is uploaded to the GPU.
 		*
-		* Note that this property has no effect when using `ImageBitmap`. You need to
-		* configure premultiply alpha on bitmap creation instead.
+		* Note that with `WebGLRenderer` and the WebGL backend of `WebGPURenderer` this property
+		* has no effect when using `ImageBitmap`. You need to configure premultiply alpha on bitmap
+		* creation instead. The WebGPU backend applies this property to `ImageBitmap` as well.
 		*
 		* @type {boolean}
 		* @default false
@@ -3985,8 +4009,9 @@ var Texture = class Texture extends EventDispatcher {
 		* If set to `true`, the texture is flipped along the vertical axis when
 		* uploaded to the GPU.
 		*
-		* Note that this property has no effect when using `ImageBitmap`. You need to
-		* configure the flip on bitmap creation instead.
+		* Note that with `WebGLRenderer` and the WebGL backend of `WebGPURenderer` this property
+		* has no effect when using `ImageBitmap`. You need to configure the flip on bitmap
+		* creation instead. The WebGPU backend applies this property to `ImageBitmap` as well.
 		*
 		* @type {boolean}
 		* @default true
@@ -4016,8 +4041,8 @@ var Texture = class Texture extends EventDispatcher {
 		*/
 		this.userData = {};
 		/**
-		* This can be used to only update a subregion or specific rows of the texture (for example, just the
-		* first 3 rows). Use the `addUpdateRange()` function to add ranges to this array.
+		* This can be used to only update parts of a data texture (for example, just a few rows).
+		* Use the `addUpdateRange()` function to add ranges to this array.
 		*
 		* @type {Array<Object>}
 		*/
@@ -4062,8 +4087,8 @@ var Texture = class Texture extends EventDispatcher {
 		*/
 		this.isArrayTexture = image && image.depth && image.depth > 1 ? true : false;
 		/**
-		* Indicates whether this texture should be processed by `PMREMGenerator` or not
-		* (only relevant for render target textures).
+		* Counts how many times {@link Texture#needsPMREMUpdate} was set to `true`. Used
+		* by the renderer to detect when the PMREM of this texture must be regenerated.
 		*
 		* @type {number}
 		* @readonly
@@ -4089,19 +4114,22 @@ var Texture = class Texture extends EventDispatcher {
 		this.normalized = false;
 	}
 	/**
-	* The width of the texture in pixels.
+	* The width of the texture in pixels. Returns `0` for cube textures (whose
+	* `image` is an array) and when no image is set.
 	*/
 	get width() {
 		return this.source.getSize(_tempVec3).x;
 	}
 	/**
-	* The height of the texture in pixels.
+	* The height of the texture in pixels. Returns `0` for cube textures (whose
+	* `image` is an array) and when no image is set.
 	*/
 	get height() {
 		return this.source.getSize(_tempVec3).y;
 	}
 	/**
-	* The depth of the texture in pixels.
+	* The depth of the texture in pixels, read from `image.depth`. Returns `0` if the
+	* image has no depth, e.g. for cube textures and image, canvas or video sources.
 	*/
 	get depth() {
 		return this.source.getSize(_tempVec3).z;
@@ -4127,8 +4155,12 @@ var Texture = class Texture extends EventDispatcher {
 	/**
 	* Adds a range of data in the data texture to be updated on the GPU.
 	*
-	* @param {number} start - Position at which to start update.
-	* @param {number} count - The number of components to update.
+	* Update ranges assume four components per texel, so they currently only work with `RGBAFormat`.
+	* Each range must stay within a single row of the texture. To update several rows, add one
+	* range per row. Update ranges are only supported in `WebGLRenderer`.
+	*
+	* @param {number} start - Index of the first array element to update.
+	* @param {number} count - The number of array elements to update.
 	*/
 	addUpdateRange(start, count) {
 		this.updateRanges.push({
@@ -4325,7 +4357,8 @@ var Texture = class Texture extends EventDispatcher {
 	}
 	/**
 	* Setting this property to `true` indicates the engine the PMREM
-	* must be regenerated.
+	* must be regenerated. Note that `WebGLRenderer` only honors this
+	* property for render target textures.
 	*
 	* @type {boolean}
 	* @default false
@@ -4747,8 +4780,9 @@ var Vector4 = class {
 	* @return {Vector4} A reference to this vector.
 	*/
 	setAxisAngleFromQuaternion(q) {
-		this.w = 2 * Math.acos(q.w);
-		const s = Math.sqrt(1 - q.w * q.w);
+		const qw = clamp(q.w, -1, 1);
+		this.w = 2 * Math.acos(qw);
+		const s = Math.sqrt(1 - qw * qw);
 		if (s < 1e-4) {
 			this.x = 1;
 			this.y = 0;
@@ -5147,9 +5181,9 @@ var Vector4 = class {
 *
 * A Note on Row-Major and Column-Major Ordering:
 *
-* The constructor and {@link Matrix3#set} method take arguments in
+* The constructor and {@link Matrix4#set} method take arguments in
 * [row-major](https://en.wikipedia.org/wiki/Row-_and_column-major_order#Column-major_order)
-* order, while internally they are stored in the {@link Matrix3#elements} array in column-major order.
+* order, while internally they are stored in the {@link Matrix4#elements} array in column-major order.
 * This means that calling:
 * ```js
 * const m = new THREE.Matrix4();
@@ -5332,7 +5366,8 @@ var Matrix4 = class Matrix4 {
 		return this;
 	}
 	/**
-	* Set the upper 3x3 elements of this matrix to the values of given 3x3 matrix.
+	* Sets the upper-left 3x3 elements of this matrix to the values of the given 3x3 matrix
+	* and the remaining elements to the identity (the translation is reset).
 	*
 	* @param {Matrix3} m - The 3x3 matrix.
 	* @return {Matrix4} A reference to this matrix.
@@ -5513,7 +5548,8 @@ var Matrix4 = class Matrix4 {
 	}
 	/**
 	* Sets the rotation component of the transformation matrix, looking from `eye` towards
-	* `target`, and oriented by the up-direction.
+	* `target`, and oriented by the up-direction. Following the camera convention, the
+	* negative z-axis of the result points towards `target`. The translation is not modified.
 	*
 	* @param {Vector3} eye - The eye vector.
 	* @param {Vector3} target - The target vector.
@@ -6194,6 +6230,11 @@ var Euler = class Euler {
 	/**
 	* A string representing the order that the rotations are applied.
 	*
+	* three.js uses intrinsic rotations, meaning each rotation is performed around
+	* the local axes of the already rotated object. For `'XYZ'`, the object is rotated
+	* around its local X axis first, then its local Y axis and finally its local Z axis,
+	* which equals the rotation matrix `Rx * Ry * Rz`.
+	*
 	* @type {string}
 	* @default 'XYZ'
 	*/
@@ -6422,7 +6463,7 @@ Euler.DEFAULT_ORDER = "XYZ";
 /**
 * A layers object assigns an 3D object to 1 or more of 32
 * layers numbered `0` to `31` - internally the layers are stored as a
-* bit mask], and by default all 3D objects are a member of layer `0`.
+* bit mask, and by default all 3D objects are a member of layer `0`.
 *
 * This can be used to control visibility - an object must share a layer with
 * a camera to be visible when that camera's view is
@@ -6523,6 +6564,8 @@ const _zAxis = /*@__PURE__*/ new Vector3(0, 0, 1);
 /**
 * Fires when the object has been added to its parent object.
 *
+* Adding 3D objects inside a listener of this event is not supported.
+*
 * @event Object3D#added
 * @type {Object}
 */
@@ -6530,12 +6573,16 @@ const _addedEvent = { type: "added" };
 /**
 * Fires when the object has been removed from its parent object.
 *
+* Removing 3D objects inside a listener of this event is not supported.
+*
 * @event Object3D#removed
 * @type {Object}
 */
 const _removedEvent = { type: "removed" };
 /**
 * Fires when a new child object has been added.
+*
+* Adding 3D objects inside a listener of this event is not supported.
 *
 * @event Object3D#childadded
 * @type {Object}
@@ -6547,6 +6594,8 @@ const _childaddedEvent = {
 /**
 * Fires when a child object has been removed.
 *
+* Removing 3D objects inside a listener of this event is not supported.
+*
 * @event Object3D#childremoved
 * @type {Object}
 */
@@ -6554,6 +6603,8 @@ const _childremovedEvent = {
 	type: "childremoved",
 	child: null
 };
+let _defaultMatrixAutoUpdate = true;
+let _defaultMatrixWorldAutoUpdate = true;
 /**
 * This is the base class for most objects in three.js and provides a set of
 * properties and methods for manipulating objects in 3D space.
@@ -6718,23 +6769,19 @@ var Object3D = class Object3D extends EventDispatcher {
 		* rotation and scale every frame. If set to `false`, the app is responsible for recomputing
 		* the local matrix by calling `updateMatrix()`.
 		*
-		* The default values for all 3D objects is defined by `Object3D.DEFAULT_MATRIX_AUTO_UPDATE`.
-		*
 		* @type {boolean}
 		* @default true
 		*/
-		this.matrixAutoUpdate = Object3D.DEFAULT_MATRIX_AUTO_UPDATE;
+		this.matrixAutoUpdate = _defaultMatrixAutoUpdate;
 		/**
 		* When set to `true`, the engine automatically computes the world matrix from the current local
 		* matrix and the object's transformation hierarchy. If set to `false`, the app is responsible for
 		* recomputing the world matrix by directly updating the `matrixWorld` property.
 		*
-		* The default values for all 3D objects is defined by `Object3D.DEFAULT_MATRIX_WORLD_AUTO_UPDATE`.
-		*
 		* @type {boolean}
 		* @default true
 		*/
-		this.matrixWorldAutoUpdate = Object3D.DEFAULT_MATRIX_WORLD_AUTO_UPDATE;
+		this.matrixWorldAutoUpdate = _defaultMatrixWorldAutoUpdate;
 		/**
 		* When set to `true`, it calculates the world matrix in that frame and resets this property
 		* to `false`.
@@ -6782,7 +6829,7 @@ var Object3D = class Object3D extends EventDispatcher {
 		/**
 		* This value allows the default rendering order of scene graph objects to be
 		* overridden although opaque and transparent objects remain sorted independently.
-		* When this property is set for an instance of {@link Group},all descendants
+		* When this property is set for an instance of {@link Group}, all descendants
 		* objects will be sorted and rendered together. Sorting is from lowest to highest
 		* render order.
 		*
@@ -6798,7 +6845,7 @@ var Object3D = class Object3D extends EventDispatcher {
 		this.animations = [];
 		/**
 		* Custom depth material to be used when rendering to the depth map. Can only be used
-		* in context of meshes. When shadow-casting with a {@link DirectionalLight} or {@link SpotLight},
+		* in context of meshes, lines and points. When shadow-casting with a {@link DirectionalLight} or {@link SpotLight},
 		* if you are modifying vertex positions in the vertex shader you must specify a custom depth
 		* material for proper shadows.
 		*
@@ -6820,8 +6867,10 @@ var Object3D = class Object3D extends EventDispatcher {
 		/**
 		* Whether the 3D object is supposed to be static or not. If set to `true`, it means
 		* the 3D object is not going to be changed after the first render. This includes
-		* geometry and material settings. A static 3D object can be processed by the renderer
-		* slightly faster since certain state checks can be bypassed.
+		* world transform, geometry, and material settings. A static 3D object can be processed
+		* by the renderer slightly faster since certain state checks can be bypassed.
+		*
+		* The flag is not implicitly applied to children.
 		*
 		* Only relevant in context of {@link WebGPURenderer}.
 		*
@@ -6872,6 +6921,8 @@ var Object3D = class Object3D extends EventDispatcher {
 	onAfterShadow() {}
 	/**
 	* A callback that is executed immediately before a 3D object is rendered.
+	* Only invoked for renderable 3D objects like meshes, lines, points or sprites, and for
+	* the scene passed to `render()` (with different arguments).
 	*
 	* @param {Renderer|WebGLRenderer} renderer - The renderer.
 	* @param {Object3D} scene - The scene.
@@ -6883,6 +6934,8 @@ var Object3D = class Object3D extends EventDispatcher {
 	onBeforeRender() {}
 	/**
 	* A callback that is executed immediately after a 3D object is rendered.
+	* Only invoked for renderable 3D objects like meshes, lines, points or sprites, and for
+	* the scene passed to `render()` (with different arguments).
 	*
 	* @param {Renderer|WebGLRenderer} renderer - The renderer.
 	* @param {Object3D} scene - The scene.
@@ -6961,7 +7014,9 @@ var Object3D = class Object3D extends EventDispatcher {
 		return this;
 	}
 	/**
-	* Rotates the 3D object along an axis in world space.
+	* Rotates the 3D object along an axis in world space. The method assumes the
+	* 3D object has no rotated parent; otherwise the axis is interpreted in the
+	* parent's space.
 	*
 	* @param {Vector3} axis - The (normalized) axis vector.
 	* @param {number} angle - The angle in radians.
@@ -7040,6 +7095,7 @@ var Object3D = class Object3D extends EventDispatcher {
 	}
 	/**
 	* Converts the given vector from this 3D object's local space to world space.
+	* The vector is interpreted as a position, so the translation is applied as well.
 	*
 	* @param {Vector3} vector - The vector to convert.
 	* @return {Vector3} The converted vector.
@@ -7049,7 +7105,8 @@ var Object3D = class Object3D extends EventDispatcher {
 		return vector.applyMatrix4(this.matrixWorld);
 	}
 	/**
-	* Converts the given vector from this 3D object's world space to local space.
+	* Converts the given vector from world space to this 3D object's local space.
+	* The vector is interpreted as a position, so the translation is applied as well.
 	*
 	* @param {Vector3} vector - The vector to convert.
 	* @return {Vector3} The converted vector.
@@ -7227,7 +7284,7 @@ var Object3D = class Object3D extends EventDispatcher {
 	*
 	* @param {string} name - The name of the property.
 	* @param {any} value - The value.
-	* @param {Array<Object3D>} result - The method stores the result in this array.
+	* @param {Array<Object3D>} [result=[]] - The method stores the result in this array.
 	* @return {Array<Object3D>} The found 3D objects.
 	*/
 	getObjectsByProperty(name, value, result = []) {
@@ -7247,7 +7304,7 @@ var Object3D = class Object3D extends EventDispatcher {
 		return target.setFromMatrixPosition(this.matrixWorld);
 	}
 	/**
-	* Returns a Quaternion representing the position of the 3D object in world space.
+	* Returns a Quaternion representing the rotation of the 3D object in world space.
 	*
 	* @param {Quaternion} target - The target Quaternion the result is stored to.
 	* @return {Quaternion} The 3D object's rotation in world space.
@@ -7388,10 +7445,13 @@ var Object3D = class Object3D extends EventDispatcher {
 	* @param {boolean} [updateChildren=false] Whether descendant nodes should be updated or not.
 	* @param {boolean} [force=false] - When set to `true`, a recomputation of world matrices is forced even
 	* when {@link Object3D#matrixWorldNeedsUpdate} is `false`.
+	* @return {boolean} Whether the world matrix has changed or not.
 	*/
 	updateWorldMatrix(updateParents, updateChildren, force = false) {
 		const parent = this.parent;
-		if (updateParents === true && parent !== null) parent.updateWorldMatrix(true, false);
+		if (updateParents === true && parent !== null) {
+			if (parent.updateWorldMatrix(true, false) === true) force = true;
+		}
 		if (this.matrixAutoUpdate) this.updateMatrix();
 		if (this.matrixWorldNeedsUpdate || force) {
 			if (this.matrixWorldAutoUpdate === true) {
@@ -7405,6 +7465,7 @@ var Object3D = class Object3D extends EventDispatcher {
 			const children = this.children;
 			for (let i = 0, l = children.length; i < l; i++) children[i].updateWorldMatrix(false, true, force);
 		}
+		return force;
 	}
 	/**
 	* Serializes the 3D object into JSON.
@@ -7444,6 +7505,7 @@ var Object3D = class Object3D extends EventDispatcher {
 		object.renderOrder = this.renderOrder;
 		object.static = this.static;
 		object.matrixAutoUpdate = this.matrixAutoUpdate;
+		object.matrixWorldAutoUpdate = this.matrixWorldAutoUpdate;
 		if (Object.keys(this.userData).length > 0) object.userData = this.userData;
 		object.layers = this.layers.mask;
 		object.matrix = this.matrix.toArray();
@@ -7451,11 +7513,12 @@ var Object3D = class Object3D extends EventDispatcher {
 		if (this.pivot !== null) object.pivot = this.pivot.toArray();
 		if (this.morphTargetDictionary !== void 0) object.morphTargetDictionary = Object.assign({}, this.morphTargetDictionary);
 		if (this.morphTargetInfluences !== void 0) object.morphTargetInfluences = this.morphTargetInfluences.slice();
+		if (this.isMesh) object.count = this.count;
 		if (this.isInstancedMesh) {
 			object.type = "InstancedMesh";
-			object.count = this.count;
 			object.instanceMatrix = this.instanceMatrix.toJSON();
 			if (this.instanceColor !== null) object.instanceColor = this.instanceColor.toJSON();
+			if (this.morphTexture !== null) object.morphTexture = this.morphTexture.toJSON(meta);
 		}
 		if (this.isBatchedMesh) {
 			object.type = "BatchedMesh";
@@ -7624,6 +7687,40 @@ var Object3D = class Object3D extends EventDispatcher {
 		*/
 		this.dispatchEvent({ type: "dispose" });
 	}
+	/**
+	* The default setting for {@link Object3D#matrixAutoUpdate} for
+	* newly created 3D objects.
+	*
+	* @static
+	* @type {boolean}
+	* @default true
+	* @deprecated since r188. Set {@link Object3D#matrixAutoUpdate} per object instead.
+	*/
+	static get DEFAULT_MATRIX_AUTO_UPDATE() {
+		warnOnce("Object3D: \"DEFAULT_MATRIX_AUTO_UPDATE\" has been deprecated. Set \"matrixAutoUpdate\" per object instead.");
+		return _defaultMatrixAutoUpdate;
+	}
+	static set DEFAULT_MATRIX_AUTO_UPDATE(value) {
+		warnOnce("Object3D: \"DEFAULT_MATRIX_AUTO_UPDATE\" has been deprecated. Set \"matrixAutoUpdate\" per object instead.");
+		_defaultMatrixAutoUpdate = value;
+	}
+	/**
+	* The default setting for {@link Object3D#matrixWorldAutoUpdate} for
+	* newly created 3D objects.
+	*
+	* @static
+	* @type {boolean}
+	* @default true
+	* @deprecated since r188. Set {@link Object3D#matrixWorldAutoUpdate} per object instead.
+	*/
+	static get DEFAULT_MATRIX_WORLD_AUTO_UPDATE() {
+		warnOnce("Object3D: \"DEFAULT_MATRIX_WORLD_AUTO_UPDATE\" has been deprecated. Set \"matrixWorldAutoUpdate\" per object instead.");
+		return _defaultMatrixWorldAutoUpdate;
+	}
+	static set DEFAULT_MATRIX_WORLD_AUTO_UPDATE(value) {
+		warnOnce("Object3D: \"DEFAULT_MATRIX_WORLD_AUTO_UPDATE\" has been deprecated. Set \"matrixWorldAutoUpdate\" per object instead.");
+		_defaultMatrixWorldAutoUpdate = value;
+	}
 };
 /**
 * The default up direction for objects, also used as the default
@@ -7634,173 +7731,155 @@ var Object3D = class Object3D extends EventDispatcher {
 * @default (0,1,0)
 */
 Object3D.DEFAULT_UP = /*@__PURE__*/ new Vector3(0, 1, 0);
-/**
-* The default setting for {@link Object3D#matrixAutoUpdate} for
-* newly created 3D objects.
-*
-* @static
-* @type {boolean}
-* @default true
-*/
-Object3D.DEFAULT_MATRIX_AUTO_UPDATE = true;
-/**
-* The default setting for {@link Object3D#matrixWorldAutoUpdate} for
-* newly created 3D objects.
-*
-* @static
-* @type {boolean}
-* @default true
-*/
-Object3D.DEFAULT_MATRIX_WORLD_AUTO_UPDATE = true;
 const _colorKeywords = {
-	"aliceblue": 15792383,
-	"antiquewhite": 16444375,
+	"aliceblue": 0xf0f8ff,
+	"antiquewhite": 0xfaebd7,
 	"aqua": 65535,
 	"aquamarine": 8388564,
-	"azure": 15794175,
-	"beige": 16119260,
-	"bisque": 16770244,
+	"azure": 0xf0ffff,
+	"beige": 0xf5f5dc,
+	"bisque": 0xffe4c4,
 	"black": 0,
-	"blanchedalmond": 16772045,
+	"blanchedalmond": 0xffebcd,
 	"blue": 255,
 	"blueviolet": 9055202,
-	"brown": 10824234,
-	"burlywood": 14596231,
+	"brown": 0xa52a2a,
+	"burlywood": 0xdeb887,
 	"cadetblue": 6266528,
 	"chartreuse": 8388352,
-	"chocolate": 13789470,
-	"coral": 16744272,
+	"chocolate": 0xd2691e,
+	"coral": 0xff7f50,
 	"cornflowerblue": 6591981,
-	"cornsilk": 16775388,
-	"crimson": 14423100,
+	"cornsilk": 0xfff8dc,
+	"crimson": 0xdc143c,
 	"cyan": 65535,
 	"darkblue": 139,
 	"darkcyan": 35723,
-	"darkgoldenrod": 12092939,
-	"darkgray": 11119017,
+	"darkgoldenrod": 0xb8860b,
+	"darkgray": 0xa9a9a9,
 	"darkgreen": 25600,
-	"darkgrey": 11119017,
-	"darkkhaki": 12433259,
+	"darkgrey": 0xa9a9a9,
+	"darkkhaki": 0xbdb76b,
 	"darkmagenta": 9109643,
 	"darkolivegreen": 5597999,
-	"darkorange": 16747520,
-	"darkorchid": 10040012,
+	"darkorange": 0xff8c00,
+	"darkorchid": 0x9932cc,
 	"darkred": 9109504,
-	"darksalmon": 15308410,
+	"darksalmon": 0xe9967a,
 	"darkseagreen": 9419919,
 	"darkslateblue": 4734347,
 	"darkslategray": 3100495,
 	"darkslategrey": 3100495,
 	"darkturquoise": 52945,
 	"darkviolet": 9699539,
-	"deeppink": 16716947,
+	"deeppink": 0xff1493,
 	"deepskyblue": 49151,
 	"dimgray": 6908265,
 	"dimgrey": 6908265,
 	"dodgerblue": 2003199,
-	"firebrick": 11674146,
-	"floralwhite": 16775920,
+	"firebrick": 0xb22222,
+	"floralwhite": 0xfffaf0,
 	"forestgreen": 2263842,
-	"fuchsia": 16711935,
-	"gainsboro": 14474460,
-	"ghostwhite": 16316671,
-	"gold": 16766720,
-	"goldenrod": 14329120,
+	"fuchsia": 0xff00ff,
+	"gainsboro": 0xdcdcdc,
+	"ghostwhite": 0xf8f8ff,
+	"gold": 0xffd700,
+	"goldenrod": 0xdaa520,
 	"gray": 8421504,
 	"green": 32768,
-	"greenyellow": 11403055,
+	"greenyellow": 0xadff2f,
 	"grey": 8421504,
-	"honeydew": 15794160,
-	"hotpink": 16738740,
-	"indianred": 13458524,
+	"honeydew": 0xf0fff0,
+	"hotpink": 0xff69b4,
+	"indianred": 0xcd5c5c,
 	"indigo": 4915330,
-	"ivory": 16777200,
-	"khaki": 15787660,
-	"lavender": 15132410,
-	"lavenderblush": 16773365,
+	"ivory": 0xfffff0,
+	"khaki": 0xf0e68c,
+	"lavender": 0xe6e6fa,
+	"lavenderblush": 0xfff0f5,
 	"lawngreen": 8190976,
-	"lemonchiffon": 16775885,
-	"lightblue": 11393254,
-	"lightcoral": 15761536,
-	"lightcyan": 14745599,
-	"lightgoldenrodyellow": 16448210,
-	"lightgray": 13882323,
+	"lemonchiffon": 0xfffacd,
+	"lightblue": 0xadd8e6,
+	"lightcoral": 0xf08080,
+	"lightcyan": 0xe0ffff,
+	"lightgoldenrodyellow": 0xfafad2,
+	"lightgray": 0xd3d3d3,
 	"lightgreen": 9498256,
-	"lightgrey": 13882323,
-	"lightpink": 16758465,
-	"lightsalmon": 16752762,
+	"lightgrey": 0xd3d3d3,
+	"lightpink": 0xffb6c1,
+	"lightsalmon": 0xffa07a,
 	"lightseagreen": 2142890,
 	"lightskyblue": 8900346,
 	"lightslategray": 7833753,
 	"lightslategrey": 7833753,
-	"lightsteelblue": 11584734,
-	"lightyellow": 16777184,
+	"lightsteelblue": 0xb0c4de,
+	"lightyellow": 0xffffe0,
 	"lime": 65280,
 	"limegreen": 3329330,
-	"linen": 16445670,
-	"magenta": 16711935,
+	"linen": 0xfaf0e6,
+	"magenta": 0xff00ff,
 	"maroon": 8388608,
 	"mediumaquamarine": 6737322,
 	"mediumblue": 205,
-	"mediumorchid": 12211667,
+	"mediumorchid": 0xba55d3,
 	"mediumpurple": 9662683,
 	"mediumseagreen": 3978097,
 	"mediumslateblue": 8087790,
 	"mediumspringgreen": 64154,
 	"mediumturquoise": 4772300,
-	"mediumvioletred": 13047173,
+	"mediumvioletred": 0xc71585,
 	"midnightblue": 1644912,
-	"mintcream": 16121850,
-	"mistyrose": 16770273,
-	"moccasin": 16770229,
-	"navajowhite": 16768685,
+	"mintcream": 0xf5fffa,
+	"mistyrose": 0xffe4e1,
+	"moccasin": 0xffe4b5,
+	"navajowhite": 0xffdead,
 	"navy": 128,
-	"oldlace": 16643558,
+	"oldlace": 0xfdf5e6,
 	"olive": 8421376,
 	"olivedrab": 7048739,
-	"orange": 16753920,
-	"orangered": 16729344,
-	"orchid": 14315734,
-	"palegoldenrod": 15657130,
-	"palegreen": 10025880,
-	"paleturquoise": 11529966,
-	"palevioletred": 14381203,
-	"papayawhip": 16773077,
-	"peachpuff": 16767673,
-	"peru": 13468991,
-	"pink": 16761035,
-	"plum": 14524637,
-	"powderblue": 11591910,
+	"orange": 0xffa500,
+	"orangered": 0xff4500,
+	"orchid": 0xda70d6,
+	"palegoldenrod": 0xeee8aa,
+	"palegreen": 0x98fb98,
+	"paleturquoise": 0xafeeee,
+	"palevioletred": 0xdb7093,
+	"papayawhip": 0xffefd5,
+	"peachpuff": 0xffdab9,
+	"peru": 0xcd853f,
+	"pink": 0xffc0cb,
+	"plum": 0xdda0dd,
+	"powderblue": 0xb0e0e6,
 	"purple": 8388736,
 	"rebeccapurple": 6697881,
-	"red": 16711680,
-	"rosybrown": 12357519,
+	"red": 0xff0000,
+	"rosybrown": 0xbc8f8f,
 	"royalblue": 4286945,
 	"saddlebrown": 9127187,
-	"salmon": 16416882,
-	"sandybrown": 16032864,
+	"salmon": 0xfa8072,
+	"sandybrown": 0xf4a460,
 	"seagreen": 3050327,
-	"seashell": 16774638,
-	"sienna": 10506797,
-	"silver": 12632256,
+	"seashell": 0xfff5ee,
+	"sienna": 0xa0522d,
+	"silver": 0xc0c0c0,
 	"skyblue": 8900331,
 	"slateblue": 6970061,
 	"slategray": 7372944,
 	"slategrey": 7372944,
-	"snow": 16775930,
+	"snow": 0xfffafa,
 	"springgreen": 65407,
 	"steelblue": 4620980,
-	"tan": 13808780,
+	"tan": 0xd2b48c,
 	"teal": 32896,
-	"thistle": 14204888,
-	"tomato": 16737095,
+	"thistle": 0xd8bfd8,
+	"tomato": 0xff6347,
 	"turquoise": 4251856,
-	"violet": 15631086,
-	"wheat": 16113331,
-	"white": 16777215,
-	"whitesmoke": 16119285,
-	"yellow": 16776960,
-	"yellowgreen": 10145074
+	"violet": 0xee82ee,
+	"wheat": 0xf5deb3,
+	"white": 0xffffff,
+	"whitesmoke": 0xf5f5f5,
+	"yellow": 0xffff00,
+	"yellowgreen": 0x9acd32
 };
 const _hslA = {
 	h: 0,
@@ -7816,7 +7895,7 @@ function hue2rgb(p, q, t) {
 	if (t < 0) t += 1;
 	if (t > 1) t -= 1;
 	if (t < 1 / 6) return p + (q - p) * 6 * t;
-	if (t < 1 / 2) return q;
+	if (t < .5) return q;
 	if (t < 2 / 3) return p + (q - p) * 6 * (2 / 3 - t);
 	return p;
 }
@@ -7969,7 +8048,7 @@ var Color = class {
 		return this;
 	}
 	/**
-	* Sets this color from RGB values.
+	* Sets this color from HSL values.
 	*
 	* @param {number} h - Hue value between `0.0` and `1.0`.
 	* @param {number} s - Saturation value between `0.0` and `1.0`.
@@ -8260,6 +8339,7 @@ var Color = class {
 	}
 	/**
 	* Subtracts the RGB values of the given color from the RGB values of this color.
+	* The resulting components are clamped to a minimum of `0`.
 	*
 	* @param {Color} color - The color to subtract.
 	* @return {Color} A reference to this color.
@@ -8339,6 +8419,8 @@ var Color = class {
 	lerpHSL(color, alpha) {
 		this.getHSL(_hslA);
 		color.getHSL(_hslB);
+		if (_hslA.s === 0) _hslA.h = _hslB.h;
+		if (_hslB.s === 0) _hslB.h = _hslA.h;
 		const h = lerp(_hslA.h, _hslB.h, alpha);
 		const s = lerp(_hslA.s, _hslB.s, alpha);
 		const l = lerp(_hslA.l, _hslB.l, alpha);
@@ -8471,16 +8553,18 @@ var Scene = class extends Object3D {
 		*
 		* - A color for defining a uniform colored background.
 		* - A texture for defining a (flat) textured background.
-		* - Cube textures or equirectangular textures for defining a skybox.
+		* - Cube textures, or equirectangular textures with `mapping` set to
+		* `EquirectangularReflectionMapping`, for defining a skybox.
 		*
 		* @type {?(Color|Texture)}
 		* @default null
 		*/
 		this.background = null;
 		/**
-		* Sets the environment map for all physical materials in the scene. However,
-		* it's not possible to overwrite an existing texture assigned to the `envMap`
-		* material property.
+		* Sets the environment map used for image-based lighting of {@link MeshStandardMaterial}
+		* and {@link MeshPhysicalMaterial} (with `WebGLRenderer` also {@link MeshLambertMaterial}
+		* and {@link MeshPhongMaterial}). However, it's not possible to overwrite an existing
+		* texture assigned to the `envMap` material property.
 		*
 		* @type {?Texture}
 		* @default null
@@ -8520,15 +8604,18 @@ var Scene = class extends Object3D {
 		this.backgroundRotation = new Euler();
 		/**
 		* Attenuates the color of the environment. Only influences environment maps
-		* assigned to {@link Scene#environment}.
+		* assigned to {@link Scene#environment}. Materials lit by the scene environment
+		* use this value instead of their own `envMapIntensity`, which only applies to
+		* a material's own `envMap`.
 		*
 		* @type {number}
 		* @default 1
 		*/
 		this.environmentIntensity = 1;
 		/**
-		* The rotation of the environment map in radians. Only influences physical materials
-		* in the scene when {@link Scene#environment} is used.
+		* The rotation of the environment map in radians. Only influences materials
+		* lit by {@link Scene#environment}, which use this value instead of their own
+		* `envMapRotation`.
 		*
 		* @type {Euler}
 		* @default (0,0,0)
@@ -8683,11 +8770,11 @@ var Triangle = class Triangle {
 	* @param {Vector3} p1 - The first corner of the triangle.
 	* @param {Vector3} p2 - The second corner of the triangle.
 	* @param {Vector3} p3 - The third corner of the triangle.
-	* @param {Vector3} v1 - Value to interpolate of first vertex.
-	* @param {Vector3} v2 - Value to interpolate of second vertex.
-	* @param {Vector3} v3 - Value to interpolate of third vertex.
-	* @param {Vector3} target - The target vector that is used to store the method's result.
-	* @return {?Vector3} The interpolated value.
+	* @param {(Vector2|Vector3|Vector4)} v1 - Value to interpolate of first vertex.
+	* @param {(Vector2|Vector3|Vector4)} v2 - Value to interpolate of second vertex.
+	* @param {(Vector2|Vector3|Vector4)} v3 - Value to interpolate of third vertex.
+	* @param {(Vector2|Vector3|Vector4)} target - The target vector that is used to store the method's result.
+	* @return {?(Vector2|Vector3|Vector4)} The interpolated value.
 	*/
 	static getInterpolation(point, p1, p2, p3, v1, v2, v3, target) {
 		if (this.getBarycoord(point, p1, p2, p3, _v3$2) === null) {
@@ -8711,8 +8798,8 @@ var Triangle = class Triangle {
 	* @param {number} i2 - Index of second vertex.
 	* @param {number} i3 - Index of third vertex.
 	* @param {Vector3} barycoord - The barycoordinate value to use to interpolate.
-	* @param {Vector3} target - The target vector that is used to store the method's result.
-	* @return {Vector3} The interpolated attribute value.
+	* @param {(Vector2|Vector3|Vector4)} target - The target vector that is used to store the method's result.
+	* @return {(Vector2|Vector3|Vector4)} The interpolated attribute value.
 	*/
 	static getInterpolatedAttribute(attr, i1, i2, i3, barycoord, target) {
 		_v40.setScalar(0);
@@ -8728,13 +8815,14 @@ var Triangle = class Triangle {
 		return target;
 	}
 	/**
-	* Returns `true` if the triangle is oriented towards the given direction.
+	* Returns `true` if the triangle is front facing when viewed along the given
+	* direction, that is, its normal points against `direction`.
 	*
 	* @param {Vector3} a - The first corner of the triangle.
 	* @param {Vector3} b - The second corner of the triangle.
 	* @param {Vector3} c - The third corner of the triangle.
 	* @param {Vector3} direction - The (normalized) direction vector.
-	* @return {boolean} Whether the triangle is oriented towards the given direction or not.
+	* @return {boolean} Whether the triangle is front facing when viewed along the given direction or not.
 	*/
 	static isFrontFacing(a, b, c, direction) {
 		_v0$2.subVectors(c, b);
@@ -8858,11 +8946,11 @@ var Triangle = class Triangle {
 	* triangle. Returns `null` if the triangle is degenerate.
 	*
 	* @param {Vector3} point - Position of interpolated point.
-	* @param {Vector3} v1 - Value to interpolate of first vertex.
-	* @param {Vector3} v2 - Value to interpolate of second vertex.
-	* @param {Vector3} v3 - Value to interpolate of third vertex.
-	* @param {Vector3} target - The target vector that is used to store the method's result.
-	* @return {?Vector3} The interpolated value.
+	* @param {(Vector2|Vector3|Vector4)} v1 - Value to interpolate of first vertex.
+	* @param {(Vector2|Vector3|Vector4)} v2 - Value to interpolate of second vertex.
+	* @param {(Vector2|Vector3|Vector4)} v3 - Value to interpolate of third vertex.
+	* @param {(Vector2|Vector3|Vector4)} target - The target vector that is used to store the method's result.
+	* @return {?(Vector2|Vector3|Vector4)} The interpolated value.
 	*/
 	getInterpolation(point, v1, v2, v3, target) {
 		return Triangle.getInterpolation(point, this.a, this.b, this.c, v1, v2, v3, target);
@@ -8879,10 +8967,11 @@ var Triangle = class Triangle {
 		return Triangle.containsPoint(point, this.a, this.b, this.c);
 	}
 	/**
-	* Returns `true` if the triangle is oriented towards the given direction.
+	* Returns `true` if the triangle is front facing when viewed along the given
+	* direction, that is, its normal points against `direction`.
 	*
 	* @param {Vector3} direction - The (normalized) direction vector.
-	* @return {boolean} Whether the triangle is oriented towards the given direction or not.
+	* @return {boolean} Whether the triangle is front facing when viewed along the given direction or not.
 	*/
 	isFrontFacing(direction) {
 		return Triangle.isFrontFacing(this.a, this.b, this.c, direction);
@@ -8961,7 +9050,7 @@ var Box3 = class {
 	* @param {Vector3} [min=(Infinity,Infinity,Infinity)] - A vector representing the lower boundary of the box.
 	* @param {Vector3} [max=(-Infinity,-Infinity,-Infinity)] - A vector representing the upper boundary of the box.
 	*/
-	constructor(min = new Vector3(Infinity, Infinity, Infinity), max = new Vector3(-Infinity, -Infinity, -Infinity)) {
+	constructor(min = new Vector3(1e400, 1e400, 1e400), max = new Vector3(-1e400, -1e400, -1e400)) {
 		/**
 		* This flag can be used for type testing.
 		*
@@ -9090,8 +9179,8 @@ var Box3 = class {
 	* @return {Box3} A reference to this bounding box.
 	*/
 	makeEmpty() {
-		this.min.x = this.min.y = this.min.z = Infinity;
-		this.max.x = this.max.y = this.max.z = -Infinity;
+		this.min.x = this.min.y = this.min.z = 1e400;
+		this.max.x = this.max.y = this.max.z = -1e400;
 		return this;
 	}
 	/**
@@ -9167,7 +9256,7 @@ var Box3 = class {
 	* necessary (unless the precise parameter is set to true).
 	*
 	* @param {Object3D} object - The 3D object that should expand the bounding box.
-	* @param {boolean} precise - If set to `true`, the method expands the bounding box
+	* @param {boolean} [precise=false] - If set to `true`, the method expands the bounding box
 	* as little as necessary at the expense of more computation.
 	* @return {Box3} A reference to this bounding box.
 	*/
@@ -9243,6 +9332,7 @@ var Box3 = class {
 	* @return {boolean} Whether the given bounding sphere intersects with this bounding box.
 	*/
 	intersectsSphere(sphere) {
+		if (sphere.isEmpty()) return false;
 		this.clampPoint(sphere.center, _vector$b);
 		return _vector$b.distanceToSquared(sphere.center) <= sphere.radius * sphere.radius;
 	}
@@ -9290,6 +9380,7 @@ var Box3 = class {
 		_v0$1.subVectors(triangle.a, _center);
 		_v1$4.subVectors(triangle.b, _center);
 		_v2$3.subVectors(triangle.c, _center);
+		if (!satForAxes(_aabbAxes, _v0$1, _v1$4, _v2$3, _extents)) return false;
 		_f0.subVectors(_v1$4, _v0$1);
 		_f1.subVectors(_v2$3, _v1$4);
 		_f2.subVectors(_v0$1, _v2$3);
@@ -9321,18 +9412,6 @@ var Box3 = class {
 			-_f2.y,
 			_f2.x,
 			0
-		];
-		if (!satForAxes(axes, _v0$1, _v1$4, _v2$3, _extents)) return false;
-		axes = [
-			1,
-			0,
-			0,
-			0,
-			1,
-			0,
-			0,
-			0,
-			1
 		];
 		if (!satForAxes(axes, _v0$1, _v1$4, _v2$3, _extents)) return false;
 		_triangleNormal.crossVectors(_f0, _f1);
@@ -9457,7 +9536,7 @@ var Box3 = class {
 		};
 	}
 	/**
-	* Returns a serialized structure of the bounding box.
+	* Sets this bounding box from the given serialized structure.
 	*
 	* @param {Object} json - The serialized json to set the box from.
 	* @return {Box3} A reference to this bounding box.
@@ -9490,6 +9569,17 @@ const _center = /*@__PURE__*/ new Vector3();
 const _extents = /*@__PURE__*/ new Vector3();
 const _triangleNormal = /*@__PURE__*/ new Vector3();
 const _testAxis = /*@__PURE__*/ new Vector3();
+const _aabbAxes = [
+	1,
+	0,
+	0,
+	0,
+	1,
+	0,
+	0,
+	0,
+	1
+];
 function satForAxes(axes, v0, v1, v2, extents) {
 	for (let i = 0, j = axes.length - 3; i <= j; i += 3) {
 		_testAxis.fromArray(axes, i);
@@ -9628,7 +9718,7 @@ var BufferAttribute = class extends EventDispatcher {
 	* Flag to indicate that this attribute has changed and should be re-sent to
 	* the GPU. Set this to `true` when you modify the value of the array.
 	*
-	* @type {number}
+	* @type {boolean}
 	* @default false
 	* @param {boolean} value
 	*/
@@ -9646,9 +9736,10 @@ var BufferAttribute = class extends EventDispatcher {
 		return this;
 	}
 	/**
-	* Adds a range of data in the data array to be updated on the GPU.
+	* Adds a range of data in the data array to be updated on the GPU. The ranges are
+	* applied with the next upload triggered via `needsUpdate` and cleared afterwards.
 	*
-	* @param {number} start - Position at which to start update.
+	* @param {number} start - The index into the array (in elements, not items) at which to start the update.
 	* @param {number} count - The number of components to update.
 	*/
 	addUpdateRange(start, count) {
@@ -10127,10 +10218,12 @@ var Sphere = class {
 		return this;
 	}
 	/**
-	* Computes the minimum bounding sphere for list of points.
+	* Computes a bounding sphere for the given list of points.
 	* If the optional center point is given, it is used as the sphere's
 	* center. Otherwise, the center of the axis-aligned bounding box
-	* encompassing the points is calculated.
+	* encompassing the points is calculated. The radius is the distance
+	* to the farthest point, so the result is not necessarily the minimal
+	* bounding sphere.
 	*
 	* @param {Array<Vector3>} points - A list of points in 3D space.
 	* @param {Vector3} [optionalCenter] - The center of the sphere.
@@ -10185,7 +10278,7 @@ var Sphere = class {
 	* @return {boolean} Whether this sphere contains the given point or not.
 	*/
 	containsPoint(point) {
-		return point.distanceToSquared(this.center) <= this.radius * this.radius;
+		return this.radius >= 0 && point.distanceToSquared(this.center) <= this.radius * this.radius;
 	}
 	/**
 	* Returns the closest distance from the boundary of the sphere to the
@@ -10205,6 +10298,7 @@ var Sphere = class {
 	* @return {boolean} Whether this sphere intersects with the given one or not.
 	*/
 	intersectsSphere(sphere) {
+		if (this.isEmpty() || sphere.isEmpty()) return false;
 		const radiusSum = this.radius + sphere.radius;
 		return sphere.center.distanceToSquared(this.center) <= radiusSum * radiusSum;
 	}
@@ -10231,7 +10325,7 @@ var Sphere = class {
 	* will clamp it to the closest point on the edge of the sphere. Points
 	* already inside the sphere will not be affected.
 	*
-	* @param {Vector3} point - The plane to clamp.
+	* @param {Vector3} point - The point to clamp.
 	* @param {Vector3} target - The target vector that is used to store the method's result.
 	* @return {Vector3} The clamped point.
 	*/
@@ -10351,7 +10445,7 @@ var Sphere = class {
 		};
 	}
 	/**
-	* Returns a serialized structure of the bounding sphere.
+	* Sets this bounding sphere from the given serialized structure.
 	*
 	* @param {Object} json - The serialized json to set the sphere from.
 	* @return {Sphere} A reference to this bounding sphere.
@@ -10369,6 +10463,8 @@ const _offset = /*@__PURE__*/ new Vector3();
 const _box$2 = /*@__PURE__*/ new Box3();
 const _boxMorphTargets = /*@__PURE__*/ new Box3();
 const _vector$9 = /*@__PURE__*/ new Vector3();
+const _min = /*@__PURE__*/ new Vector3();
+const _max = /*@__PURE__*/ new Vector3();
 /**
 * A representation of mesh, line, or point geometry. Includes vertex
 * positions, face indices, normals, colors, UVs, and custom attributes
@@ -10493,8 +10589,9 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 		*
 		* Use `addGroup()` and `clearGroups()` to edit groups, rather than modifying this array directly.
 		*
-		* Every vertex and index must belong to exactly one group — groups must not share vertices or
-		* indices, and must not leave vertices or indices unused.
+		* Groups are only used when the 3D object has an array of materials. Groups should not overlap,
+		* since overlapping ranges are rendered (and raycast) more than once. Vertices or indices that are
+		* not part of any group are not rendered.
 		*
 		* @type {Array<Object>}
 		*/
@@ -10521,7 +10618,7 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 		*/
 		this.drawRange = {
 			start: 0,
-			count: Infinity
+			count: 1e400
 		};
 		/**
 		* An object that can be used to store custom data about the geometry.
@@ -10587,7 +10684,7 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 	*
 	* @param {string} name - The attribute name.
 	* @return {BufferAttribute|InterleavedBufferAttribute|undefined} The buffer attribute.
-	* Returns `undefined` if not attribute has been found.
+	* Returns `undefined` if no attribute has been found.
 	*/
 	getAttribute(name) {
 		return this.attributes[name];
@@ -10626,7 +10723,7 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 	* Adds a group to this geometry.
 	*
 	* @param {number} start - The first element in this draw call. That is the first
-	* vertex for non-indexed geometry, otherwise the first triangle index.
+	* vertex for non-indexed geometry, otherwise the offset (in indices) into the index buffer.
 	* @param {number} count - Specifies how many vertices (or indices) are part of this group.
 	* @param {number} [materialIndex=0] - The material array index to use.
 	*/
@@ -10646,7 +10743,7 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 	/**
 	* Sets the draw range for this geometry.
 	*
-	* @param {number} start - The first vertex for non-indexed geometry, otherwise the first triangle index.
+	* @param {number} start - The first vertex for non-indexed geometry, otherwise the offset (in indices) into the index buffer.
 	* @param {number} count - For non-indexed BufferGeometry, `count` is the number of vertices to render.
 	* For indexed BufferGeometry, `count` is the number of indices to render.
 	*/
@@ -10735,7 +10832,7 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 	/**
 	* Translates the geometry. This is typically done as a one time
 	* operation, and not during a loop. Use {@link Object3D#position} for typical
-	* real-time mesh rotation.
+	* real-time mesh translation.
 	*
 	* @param {number} x - The x offset.
 	* @param {number} y - The y offset.
@@ -10750,7 +10847,7 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 	/**
 	* Scales the geometry. This is typically done as a one time
 	* operation, and not during a loop. Use {@link Object3D#scale} for typical
-	* real-time mesh rotation.
+	* real-time mesh scaling.
 	*
 	* @param {number} x - The x scale.
 	* @param {number} y - The y scale.
@@ -10829,7 +10926,7 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 		const morphAttributesPosition = this.morphAttributes.position;
 		if (position && position.isGLBufferAttribute) {
 			error("BufferGeometry.computeBoundingBox(): GLBufferAttribute requires a manual bounding box.", this);
-			this.boundingBox.set(new Vector3(-Infinity, -Infinity, -Infinity), new Vector3(Infinity, Infinity, Infinity));
+			this.boundingBox.set(new Vector3(-1e400, -1e400, -1e400), new Vector3(1e400, 1e400, 1e400));
 			return;
 		}
 		if (position !== void 0) {
@@ -10838,10 +10935,10 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 				const morphAttribute = morphAttributesPosition[i];
 				_box$2.setFromBufferAttribute(morphAttribute);
 				if (this.morphTargetsRelative) {
-					_vector$9.addVectors(this.boundingBox.min, _box$2.min);
-					this.boundingBox.expandByPoint(_vector$9);
-					_vector$9.addVectors(this.boundingBox.max, _box$2.max);
-					this.boundingBox.expandByPoint(_vector$9);
+					_min.addVectors(this.boundingBox.min, _box$2.min);
+					_max.addVectors(this.boundingBox.max, _box$2.max);
+					this.boundingBox.expandByPoint(_min);
+					this.boundingBox.expandByPoint(_max);
 				} else {
 					this.boundingBox.expandByPoint(_box$2.min);
 					this.boundingBox.expandByPoint(_box$2.max);
@@ -10861,7 +10958,7 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 		const morphAttributesPosition = this.morphAttributes.position;
 		if (position && position.isGLBufferAttribute) {
 			error("BufferGeometry.computeBoundingSphere(): GLBufferAttribute requires a manual bounding sphere.", this);
-			this.boundingSphere.set(new Vector3(), Infinity);
+			this.boundingSphere.set(new Vector3(), 1e400);
 			return;
 		}
 		if (position) {
@@ -10871,10 +10968,10 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 				const morphAttribute = morphAttributesPosition[i];
 				_boxMorphTargets.setFromBufferAttribute(morphAttribute);
 				if (this.morphTargetsRelative) {
-					_vector$9.addVectors(_box$2.min, _boxMorphTargets.min);
-					_box$2.expandByPoint(_vector$9);
-					_vector$9.addVectors(_box$2.max, _boxMorphTargets.max);
-					_box$2.expandByPoint(_vector$9);
+					_min.addVectors(_box$2.min, _boxMorphTargets.min);
+					_max.addVectors(_box$2.max, _boxMorphTargets.max);
+					_box$2.expandByPoint(_min);
+					_box$2.expandByPoint(_max);
 				} else {
 					_box$2.expandByPoint(_boxMorphTargets.min);
 					_box$2.expandByPoint(_boxMorphTargets.max);
@@ -10907,7 +11004,7 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 	*
 	* The computation is only supported for indexed geometries and if position, normal, and uv attributes
 	* are defined. When using a tangent space normal map, prefer the MikkTSpace algorithm provided by
-	* {@link BufferGeometryUtils#computeMikkTSpaceTangents} instead.
+	* {@link module:BufferGeometryUtils~computeMikkTSpaceTangents | BufferGeometryUtils.computeMikkTSpaceTangents()} instead.
 	*/
 	computeTangents() {
 		const index = this.index;
@@ -10963,7 +11060,7 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 			const group = groups[i];
 			const start = group.start;
 			const count = group.count;
-			for (let j = start, jl = start + count; j < jl; j += 3) handleTriangle(index.getX(j + 0), index.getX(j + 1), index.getX(j + 2));
+			for (let j = start, jl = Math.min(index.count, start + count); j < jl; j += 3) handleTriangle(index.getX(j + 0), index.getX(j + 1), index.getX(j + 2));
 		}
 		const tmp = new Vector3(), tmp2 = new Vector3();
 		const n = new Vector3(), n2 = new Vector3();
@@ -10973,6 +11070,11 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 			const t = tan1[v];
 			tmp.copy(t);
 			tmp.sub(n.multiplyScalar(n.dot(t))).normalize();
+			if (tmp.lengthSq() === 0) {
+				if (Math.abs(n2.x) < .9) tmp.set(1, 0, 0);
+				else tmp.set(0, 1, 0);
+				tmp.crossVectors(n2, tmp).normalize();
+			}
 			tmp2.crossVectors(n2, t);
 			const w = tmp2.dot(tan2[v]) < 0 ? -1 : 1;
 			tangentAttribute.setXYZW(v, tmp.x, tmp.y, tmp.z, w);
@@ -11047,7 +11149,7 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 	}
 	/**
 	* Return a new non-index version of this indexed geometry. If the geometry
-	* is already non-indexed, the method is a NOOP.
+	* is already non-indexed, the method is a NOOP and returns this instance.
 	*
 	* @return {BufferGeometry} The non-indexed version of this indexed geometry.
 	*/
@@ -11073,8 +11175,7 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 		const indices = this.index.array;
 		const attributes = this.attributes;
 		for (const name in attributes) {
-			const attribute = attributes[name];
-			const newAttribute = convertBufferAttribute(attribute, indices);
+			const newAttribute = convertBufferAttribute(attributes[name], indices);
 			geometry2.setAttribute(name, newAttribute);
 		}
 		const morphAttributes = this.morphAttributes;
@@ -11082,8 +11183,7 @@ var BufferGeometry = class BufferGeometry extends EventDispatcher {
 			const morphArray = [];
 			const morphAttribute = morphAttributes[name];
 			for (let i = 0, il = morphAttribute.length; i < il; i++) {
-				const attribute = morphAttribute[i];
-				const newAttribute = convertBufferAttribute(attribute, indices);
+				const newAttribute = convertBufferAttribute(morphAttribute[i], indices);
 				morphArray.push(newAttribute);
 			}
 			geometry2.morphAttributes[name] = morphArray;
@@ -11227,7 +11327,7 @@ var Plane = class {
 	* Constructs a new plane.
 	*
 	* @param {Vector3} [normal=(1,0,0)] - A unit length vector defining the normal of the plane.
-	* @param {number} [constant=0] - The signed distance from the origin to the plane.
+	* @param {number} [constant=0] - The signed distance from the plane to the origin.
 	*/
 	constructor(normal = new Vector3(1, 0, 0), constant = 0) {
 		/**
@@ -11245,7 +11345,9 @@ var Plane = class {
 		*/
 		this.normal = normal;
 		/**
-		* The signed distance from the origin to the plane.
+		* The signed distance from the plane to the origin. The plane is the set of
+		* points `p` for which `normal.dot( p ) + constant = 0`, so the point on the
+		* plane closest to the origin is `normal * - constant`.
 		*
 		* @type {number}
 		* @default 0
@@ -11340,7 +11442,8 @@ var Plane = class {
 		return this;
 	}
 	/**
-	* Returns the signed distance from the given point to this plane.
+	* Returns the signed distance from the given point to this plane. The distance is
+	* positive if the point lies on the side of the plane the normal points to.
 	*
 	* @param {Vector3} point - The point to compute the distance for.
 	* @return {number} The signed distance.
@@ -11436,7 +11539,7 @@ var Plane = class {
 	* ```
 	*
 	* @param {Matrix4} matrix - The transformation matrix.
-	* @param {Matrix4} [optionalNormalMatrix] - A pre-computed normal matrix.
+	* @param {Matrix3} [optionalNormalMatrix] - A pre-computed normal matrix.
 	* @return {Plane} A reference to this plane.
 	*/
 	applyMatrix4(matrix, optionalNormalMatrix) {
@@ -11555,6 +11658,9 @@ var Material = class extends EventDispatcher {
 		* It must be set to `CustomBlending` if custom blending properties like
 		* {@link Material#blendSrc}, {@link Material#blendDst} or {@link Material#blendEquation}
 		* should have any effect.
+		*
+		* `SubtractiveBlending` and `MultiplyBlending` require {@link Material#premultipliedAlpha}
+		* to be `true`.
 		*
 		* @type {(NoBlending|NormalBlending|AdditiveBlending|SubtractiveBlending|MultiplyBlending|CustomBlending)}
 		* @default NormalBlending
@@ -11679,7 +11785,9 @@ var Material = class extends EventDispatcher {
 		this.depthFunc = 3;
 		/**
 		* Whether to have depth test enabled when rendering this material.
-		* When the depth test is disabled, the depth write will also be implicitly disabled.
+		* With `WebGLRenderer`, disabling the depth test also implicitly disables the depth write.
+		* With the WebGPU backend of `WebGPURenderer`, depth is still written unless
+		* {@link Material#depthWrite} is set to `false`.
 		*
 		* @type {boolean}
 		* @default true
@@ -11762,13 +11870,15 @@ var Material = class extends EventDispatcher {
 		* (not rendered). This requires {@link WebGLRenderer#localClippingEnabled} to
 		* be `true`.
 		*
+		* Only supported with `WebGLRenderer`. With `WebGPURenderer`, use {@link ClippingGroup}.
+		*
 		* @type {?Array<Plane>}
 		* @default null
 		*/
 		this.clippingPlanes = null;
 		/**
 		* Changes the behavior of clipping planes so that only their intersection is
-		* clipped, rather than their union.
+		* clipped, rather than their union. Only supported with `WebGLRenderer`.
 		*
 		* @type {boolean}
 		* @default false
@@ -11776,7 +11886,7 @@ var Material = class extends EventDispatcher {
 		this.clipIntersection = false;
 		/**
 		* Defines whether to clip shadows according to the clipping planes specified
-		* on this material.
+		* on this material. Only supported with `WebGLRenderer`.
 		*
 		* @type {boolean}
 		* @default false
@@ -11790,6 +11900,8 @@ var Material = class extends EventDispatcher {
 		* - When {@link Material#side} is set to `BackSide`, the front side cast shadows.
 		* - When {@link Material#side} is set to `DoubleSide`, both sides cast shadows.
 		*
+		* With `VSMShadowMap`, the side casting shadows matches {@link Material#side} instead.
+		*
 		* @type {?(FrontSide|BackSide|DoubleSide)}
 		* @default null
 		*/
@@ -11797,7 +11909,7 @@ var Material = class extends EventDispatcher {
 		/**
 		* Whether to render the material's color.
 		*
-		* This can be used in conjunction with {@link Object3D#renderOder} to create invisible
+		* This can be used in conjunction with {@link Object3D#renderOrder} to create invisible
 		* objects that occlude other objects.
 		*
 		* @type {boolean}
@@ -11920,7 +12032,6 @@ var Material = class extends EventDispatcher {
 	* will not be rendered if the opacity is lower than this value.
 	*
 	* @type {number}
-	* @readonly
 	* @default 0
 	*/
 	get alphaTest() {
@@ -12206,7 +12317,7 @@ var Material = class extends EventDispatcher {
 		}
 		if (json.transmission !== void 0) this.transmission = json.transmission;
 		if (json.thickness !== void 0) this.thickness = json.thickness;
-		if (json.attenuationDistance !== void 0) this.attenuationDistance = json.attenuationDistance;
+		if (json.attenuationDistance !== void 0) this.attenuationDistance = json.attenuationDistance === null ? 1e400 : json.attenuationDistance;
 		if (json.attenuationColor !== void 0 && this.attenuationColor !== void 0) this.attenuationColor.setHex(json.attenuationColor);
 		if (json.anisotropy !== void 0) this.anisotropy = json.anisotropy;
 		if (json.anisotropyRotation !== void 0) this.anisotropyRotation = json.anisotropyRotation;
@@ -12631,7 +12742,7 @@ var Ray = class {
 	* does not intersect with the plane.
 	*
 	* @param {Plane} plane - The plane to compute the distance to.
-	* @return {?number} Whether this ray intersects with the given sphere or not.
+	* @return {?number} The distance from the ray's origin to the plane, or `null` if there is no intersection.
 	*/
 	distanceToPlane(plane) {
 		const denominator = plane.normal.dot(this.direction);
@@ -12895,7 +13006,7 @@ var MeshBasicMaterial = class extends Material {
 		* @type {Color}
 		* @default (1,1,1)
 		*/
-		this.color = new Color(16777215);
+		this.color = new Color(0xffffff);
 		/**
 		* The color map. May optionally include an alpha channel, typically combined
 		* with {@link Material#transparent} or {@link Material#alphaTest}. The texture map
@@ -12910,7 +13021,8 @@ var MeshBasicMaterial = class extends Material {
 		*/
 		this.map = null;
 		/**
-		* The light map. Requires a second set of UVs.
+		* The light map. Uses `uv` by default, set {@link Texture#channel} to use
+		* a different set of UVs.
 		*
 		* `lightMap` represents pre-baked illuminance data, and the texture must be assigned
 		* a {@link Texture#colorSpace}. Most `lightMap` textures set
@@ -12929,8 +13041,10 @@ var MeshBasicMaterial = class extends Material {
 		*/
 		this.lightMapIntensity = 1;
 		/**
-		* The red channel of this texture is used as the ambient occlusion map.
-		* Requires a second set of UVs.
+		* The red channel of this texture is used as the ambient occlusion map,
+		* where `0` fully occludes ambient light and `1` does not occlude it.
+		* Uses `uv` by default, set {@link Texture#channel} to use a different
+		* set of UVs.
 		*
 		* `aoMap` represents non-color data. Any texture assigned must have
 		* `texture.colorSpace = NoColorSpace` (default).
@@ -12941,15 +13055,15 @@ var MeshBasicMaterial = class extends Material {
 		this.aoMap = null;
 		/**
 		* Intensity of the ambient occlusion effect. Range is `[0,1]`, where `0`
-		* disables ambient occlusion. Where intensity is `1` and the AO map's
-		* red channel is also `1`, ambient light is fully occluded on a surface.
+		* disables ambient occlusion and `1` applies the AO map at full strength.
 		*
 		* @type {number}
 		* @default 1
 		*/
 		this.aoMapIntensity = 1;
 		/**
-		* Specular map used by the material.
+		* The red channel of this texture is used as a scalar strength that affects
+		* how much of the environment map affects the surface.
 		*
 		* `specularMap` represents color data, and the texture must be assigned a
 		* {@link Texture#colorSpace}. Most `specularMap` textures set
@@ -13096,8 +13210,14 @@ const _sphereHitAt = /*@__PURE__*/ new Vector3();
 const _vA = /*@__PURE__*/ new Vector3();
 const _vB = /*@__PURE__*/ new Vector3();
 const _vC = /*@__PURE__*/ new Vector3();
-const _tempA = /*@__PURE__*/ new Vector3();
-const _morphA = /*@__PURE__*/ new Vector3();
+const _nA = /*@__PURE__*/ new Vector3();
+const _nB = /*@__PURE__*/ new Vector3();
+const _nC = /*@__PURE__*/ new Vector3();
+const _uvA = /*@__PURE__*/ new Vector2();
+const _uvB = /*@__PURE__*/ new Vector2();
+const _uvC = /*@__PURE__*/ new Vector2();
+const _tempA = /*@__PURE__*/ new Vector4();
+const _morphA = /*@__PURE__*/ new Vector4();
 const _intersectionPoint = /*@__PURE__*/ new Vector3();
 const _intersectionPointWorld = /*@__PURE__*/ new Vector3();
 /**
@@ -13179,6 +13299,7 @@ var Mesh = class extends Object3D {
 		else this.morphTargetDictionary = void 0;
 		this.material = Array.isArray(source.material) ? source.material.slice() : source.material;
 		this.geometry = source.geometry;
+		this.count = source.count;
 		return this;
 	}
 	/**
@@ -13210,19 +13331,30 @@ var Mesh = class extends Object3D {
 	* @return {Vector3} The vertex position in local space.
 	*/
 	getVertexPosition(index, target) {
+		return this.getVertexAttribute("position", index, target);
+	}
+	/**
+	* Returns the local-space value of the given vertex attribute at the given index,
+	* taking into account the current animation state of both morph targets and skinning.
+	*
+	* @param {string} name - The attribute name.
+	* @param {number} index - The vertex index.
+	* @param {Vector2|Vector3|Vector4} target - The target object that is used to store the method's result.
+	* @return {Vector2|Vector3|Vector4} The vertex attribute value in local space.
+	*/
+	getVertexAttribute(name, index, target) {
 		const geometry = this.geometry;
-		const position = geometry.attributes.position;
-		const morphPosition = geometry.morphAttributes.position;
+		const attribute = geometry.attributes[name];
+		const morphAttribute = geometry.morphAttributes[name];
 		const morphTargetsRelative = geometry.morphTargetsRelative;
-		target.fromBufferAttribute(position, index);
+		target.fromBufferAttribute(attribute, index);
 		const morphInfluences = this.morphTargetInfluences;
-		if (morphPosition && morphInfluences) {
-			_morphA.set(0, 0, 0);
-			for (let i = 0, il = morphPosition.length; i < il; i++) {
+		if (morphAttribute && morphInfluences) {
+			_morphA.setScalar(0);
+			for (let i = 0, il = morphAttribute.length; i < il; i++) {
 				const influence = morphInfluences[i];
-				const morphAttribute = morphPosition[i];
 				if (influence === 0) continue;
-				_tempA.fromBufferAttribute(morphAttribute, index);
+				_tempA.fromBufferAttribute(morphAttribute[i], index);
 				if (morphTargetsRelative) _morphA.addScaledVector(_tempA, influence);
 				else _morphA.addScaledVector(_tempA.sub(target), influence);
 			}
@@ -13240,7 +13372,7 @@ var Mesh = class extends Object3D {
 		return frustum.intersectsObject(this);
 	}
 	/**
-	* Computes intersection points between a casted ray and this line.
+	* Computes intersection points between a casted ray and this mesh.
 	*
 	* @param {Raycaster} raycaster - The raycaster.
 	* @param {Array<Object>} intersects - The target array that holds the intersection points.
@@ -13359,17 +13491,30 @@ function checkIntersection$1(object, material, raycaster, ray, pA, pB, pC, point
 	};
 }
 function checkGeometryIntersection(object, material, raycaster, ray, uv, uv1, normal, a, b, c) {
-	object.getVertexPosition(a, _vA);
-	object.getVertexPosition(b, _vB);
-	object.getVertexPosition(c, _vC);
+	object.getVertexAttribute("position", a, _vA);
+	object.getVertexAttribute("position", b, _vB);
+	object.getVertexAttribute("position", c, _vC);
 	const intersection = checkIntersection$1(object, material, raycaster, ray, _vA, _vB, _vC, _intersectionPoint);
 	if (intersection) {
 		const barycoord = new Vector3();
 		Triangle.getBarycoord(_intersectionPoint, _vA, _vB, _vC, barycoord);
-		if (uv) intersection.uv = Triangle.getInterpolatedAttribute(uv, a, b, c, barycoord, new Vector2());
-		if (uv1) intersection.uv1 = Triangle.getInterpolatedAttribute(uv1, a, b, c, barycoord, new Vector2());
+		if (uv) {
+			object.getVertexAttribute("uv", a, _uvA);
+			object.getVertexAttribute("uv", b, _uvB);
+			object.getVertexAttribute("uv", c, _uvC);
+			intersection.uv = new Vector2().addScaledVector(_uvA, barycoord.x).addScaledVector(_uvB, barycoord.y).addScaledVector(_uvC, barycoord.z);
+		}
+		if (uv1) {
+			object.getVertexAttribute("uv1", a, _uvA);
+			object.getVertexAttribute("uv1", b, _uvB);
+			object.getVertexAttribute("uv1", c, _uvC);
+			intersection.uv1 = new Vector2().addScaledVector(_uvA, barycoord.x).addScaledVector(_uvB, barycoord.y).addScaledVector(_uvC, barycoord.z);
+		}
 		if (normal) {
-			intersection.normal = Triangle.getInterpolatedAttribute(normal, a, b, c, barycoord, new Vector3());
+			object.getVertexAttribute("normal", a, _nA);
+			object.getVertexAttribute("normal", b, _nB);
+			object.getVertexAttribute("normal", c, _nC);
+			intersection.normal = new Vector3().addScaledVector(_nA, barycoord.x).addScaledVector(_nB, barycoord.y).addScaledVector(_nC, barycoord.z);
 			if (intersection.normal.dot(ray.direction) > 0) intersection.normal.multiplyScalar(-1);
 		}
 		const face = {
@@ -13923,7 +14068,7 @@ var ArcCurve = class extends EllipseCurve {
 	*
 	* @param {number} [aX=0] - The X center of the ellipse.
 	* @param {number} [aY=0] - The Y center of the ellipse.
-	* @param {number} [aRadius=1] - The radius of the ellipse in the x direction.
+	* @param {number} [aRadius=1] - The radius of the arc.
 	* @param {number} [aStartAngle=0] - The start angle of the curve in radians starting from the positive X axis.
 	* @param {number} [aEndAngle=Math.PI*2] - The end angle of the curve in radians starting from the positive X axis.
 	* @param {boolean} [aClockwise=false] - Whether the ellipse is drawn clockwise or not.
@@ -13984,7 +14129,7 @@ const pz = /*@__PURE__*/ new CubicPoly();
 * A curve representing a Catmull-Rom spline.
 *
 * ```js
-* //Create a closed wavey loop
+* //Create a wavey curve
 * const curve = new THREE.CatmullRomCurve3( [
 * 	new THREE.Vector3( -10, 0, 10 ),
 * 	new THREE.Vector3( -5, 5, 5 ),
@@ -14011,7 +14156,7 @@ var CatmullRomCurve3 = class extends Curve {
 	* @param {Array<Vector3>} [points] - An array of 3D points defining the curve.
 	* @param {boolean} [closed=false] - Whether the curve is closed or not.
 	* @param {('centripetal'|'chordal'|'catmullrom')} [curveType='centripetal'] - The curve type.
-	* @param {number} [tension=0.5] - Tension of the curve.
+	* @param {number} [tension=0.5] - Tension of the curve. Only used when `curveType` is `'catmullrom'`.
 	*/
 	constructor(points = [], closed = false, curveType = "centripetal", tension = .5) {
 		super();
@@ -14045,7 +14190,7 @@ var CatmullRomCurve3 = class extends Curve {
 		*/
 		this.curveType = curveType;
 		/**
-		* Tension of the curve.
+		* Tension of the curve. Only used when {@link CatmullRomCurve3#curveType} is `'catmullrom'`.
 		*
 		* @type {number}
 		* @default 0.5
@@ -14518,7 +14663,7 @@ var LineCurve3 = class extends Curve {
 		/**
 		* The end point.
 		*
-		* @type {Vector2}
+		* @type {Vector3}
 		*/
 		this.v2 = v2;
 	}
@@ -14955,12 +15100,30 @@ var CurvePath = class extends Curve {
 		this.cacheLengths = lengths;
 		return lengths;
 	}
+	/**
+	* This method samples the curve path via {@link CurvePath#getPoint} and returns an array of
+	* equi-spaced points across the entire path. If {@link CurvePath#autoClose} is `true`, the
+	* first point is appended at the end.
+	*
+	* @param {number} [divisions=40] - The number of divisions.
+	* @return {Array<(Vector2|Vector3)>} An array holding the sampled curve values.
+	*/
 	getSpacedPoints(divisions = 40) {
 		const points = [];
 		for (let i = 0; i <= divisions; i++) points.push(this.getPoint(i / divisions));
 		if (this.autoClose) points.push(points[0]);
 		return points;
 	}
+	/**
+	* This method samples each curve of the path and returns an array of points representing
+	* the path shape. Consecutive duplicate points are removed. If {@link CurvePath#autoClose}
+	* is `true`, the first point is appended at the end if necessary.
+	*
+	* @param {number} [divisions=12] - The number of divisions per curve. Line curves always use
+	* one division, ellipse curves twice this value and {@link SplineCurve} instances this value times their
+	* point count. All other curves use this value.
+	* @return {Array<(Vector2|Vector3)>} An array holding the sampled curve values.
+	*/
 	getPoints(divisions = 12) {
 		const points = [];
 		let last;
@@ -15138,8 +15301,8 @@ var Path = class extends CurvePath {
 	* Adds an arc as an instance of {@link EllipseCurve} to the path, positioned relative
 	* to the current point.
 	*
-	* @param {number} [aX=0] - The x coordinate of the center of the arc offsetted from the previous curve.
-	* @param {number} [aY=0] - The y coordinate of the center of the arc offsetted from the previous curve.
+	* @param {number} aX - The x offset of the center of the arc from {@link Path#currentPoint}.
+	* @param {number} aY - The y offset of the center of the arc from {@link Path#currentPoint}.
 	* @param {number} [aRadius=1] - The radius of the arc.
 	* @param {number} [aStartAngle=0] - The start angle in radians.
 	* @param {number} [aEndAngle=Math.PI*2] - The end angle in radians.
@@ -15171,8 +15334,8 @@ var Path = class extends CurvePath {
 	* Adds an ellipse as an instance of {@link EllipseCurve} to the path, positioned relative
 	* to the current point
 	*
-	* @param {number} [aX=0] - The x coordinate of the center of the ellipse offsetted from the previous curve.
-	* @param {number} [aY=0] - The y coordinate of the center of the ellipse offsetted from the previous curve.
+	* @param {number} aX - The x offset of the center of the ellipse from {@link Path#currentPoint}.
+	* @param {number} aY - The y offset of the center of the ellipse from {@link Path#currentPoint}.
 	* @param {number} [xRadius=1] - The radius of the ellipse in the x axis.
 	* @param {number} [yRadius=1] - The radius of the ellipse in the y axis.
 	* @param {number} [aStartAngle=0] - The start angle in radians.
@@ -15512,7 +15675,7 @@ function findHoleBridge(hole, outerNode) {
 	let p = outerNode;
 	const hx = hole.x;
 	const hy = hole.y;
-	let qx = -Infinity;
+	let qx = -1e400;
 	let m;
 	if (equals(hole, p)) return p;
 	do {
@@ -15531,7 +15694,7 @@ function findHoleBridge(hole, outerNode) {
 	const stop = m;
 	const mx = m.x;
 	const my = m.y;
-	let tanMin = Infinity;
+	let tanMin = 1e400;
 	p = m;
 	do {
 		if (hx >= p.x && p.x >= mx && hx !== p.x && pointInTriangle(hy < my ? hx : qx, hy, mx, my, hy < my ? qx : hx, hy, p.x, p.y)) {
@@ -15604,14 +15767,14 @@ function sortLinked(list) {
 function zOrder(x, y, minX, minY, invSize) {
 	x = (x - minX) * invSize | 0;
 	y = (y - minY) * invSize | 0;
-	x = (x | x << 8) & 16711935;
-	x = (x | x << 4) & 252645135;
+	x = (x | x << 8) & 0xff00ff;
+	x = (x | x << 4) & 0xf0f0f0f;
 	x = (x | x << 2) & 858993459;
-	x = (x | x << 1) & 1431655765;
-	y = (y | y << 8) & 16711935;
-	y = (y | y << 4) & 252645135;
+	x = (x | x << 1) & 0x55555555;
+	y = (y | y << 8) & 0xff00ff;
+	y = (y | y << 4) & 0xf0f0f0f;
 	y = (y | y << 2) & 858993459;
-	y = (y | y << 1) & 1431655765;
+	y = (y | y << 1) & 0x55555555;
 	return x | y << 1;
 }
 function getLeftmost(start) {
@@ -15756,10 +15919,11 @@ var Earcut = class {
 */
 var ShapeUtils = class ShapeUtils {
 	/**
-	* Calculate area of a ( 2D ) contour polygon.
+	* Calculate the signed area of a ( 2D ) contour polygon. The result is
+	* negative for a clockwise winding order.
 	*
 	* @param {Array<Vector2>} contour - An array of 2D points.
-	* @return {number} The area.
+	* @return {number} The signed area.
 	*/
 	static area(contour) {
 		const n = contour.length;
@@ -15863,10 +16027,7 @@ var ExtrudeGeometry = class ExtrudeGeometry extends BufferGeometry {
 		const scope = this;
 		const verticesArray = [];
 		const uvArray = [];
-		for (let i = 0, l = shapes.length; i < l; i++) {
-			const shape = shapes[i];
-			addShape(shape);
-		}
+		for (let i = 0, l = shapes.length; i < l; i++) addShape(shapes[i]);
 		this.setAttribute("position", new Float32BufferAttribute(verticesArray, 3));
 		this.setAttribute("uv", new Float32BufferAttribute(uvArray, 2));
 		this.computeVertexNormals();
@@ -15903,12 +16064,10 @@ var ExtrudeGeometry = class ExtrudeGeometry extends BufferGeometry {
 			const shapePoints = shape.extractPoints(curveSegments);
 			let vertices = shapePoints.shape;
 			const holes = shapePoints.holes;
-			if (!ShapeUtils.isClockWise(vertices)) {
-				vertices = vertices.reverse();
-				for (let h = 0, hl = holes.length; h < hl; h++) {
-					const ahole = holes[h];
-					if (ShapeUtils.isClockWise(ahole)) holes[h] = ahole.reverse();
-				}
+			if (!ShapeUtils.isClockWise(vertices)) vertices = vertices.reverse();
+			for (let h = 0, hl = holes.length; h < hl; h++) {
+				const ahole = holes[h];
+				if (ShapeUtils.isClockWise(ahole)) holes[h] = ahole.reverse();
 			}
 			/**Merges index-adjacent points that are within a threshold distance of each other. Array is modified in-place. Threshold distance is empirical, and scaled based on the magnitude of point coordinates.
 			* @param {Array<Vector2>} points
@@ -16173,9 +16332,7 @@ var ExtrudeGeometry = class ExtrudeGeometry extends BufferGeometry {
 	}
 	toJSON() {
 		const data = super.toJSON();
-		const shapes = this.parameters.shapes;
-		const options = this.parameters.options;
-		return toJSON$1(shapes, options, data);
+		return toJSON$1(this.parameters.shapes, this.parameters.options, data);
 	}
 	/**
 	* Factory method for creating an instance of this class from the given
@@ -16310,7 +16467,7 @@ var MeshStandardMaterial = class extends Material {
 		* @type {Color}
 		* @default (1,1,1)
 		*/
-		this.color = new Color(16777215);
+		this.color = new Color(0xffffff);
 		/**
 		* How rough the material appears. `0.0` means a smooth mirror reflection, `1.0`
 		* means fully diffuse. If `roughnessMap` is also provided,
@@ -16344,7 +16501,8 @@ var MeshStandardMaterial = class extends Material {
 		*/
 		this.map = null;
 		/**
-		* The light map. Requires a second set of UVs.
+		* The light map. Uses `uv` by default, set {@link Texture#channel} to use
+		* a different set of UVs.
 		*
 		* `lightMap` represents pre-baked illuminance data, and the texture must be assigned
 		* a {@link Texture#colorSpace}. Most `lightMap` textures set
@@ -16363,8 +16521,10 @@ var MeshStandardMaterial = class extends Material {
 		*/
 		this.lightMapIntensity = 1;
 		/**
-		* The red channel of this texture is used as the ambient occlusion map.
-		* Requires a second set of UVs.
+		* The red channel of this texture is used as the ambient occlusion map,
+		* where `0` fully occludes ambient light and `1` does not occlude it.
+		* Uses `uv` by default, set {@link Texture#channel} to use a different
+		* set of UVs.
 		*
 		* `aoMap` represents non-color data. Any texture assigned must have
 		* `texture.colorSpace = NoColorSpace` (default).
@@ -16375,8 +16535,7 @@ var MeshStandardMaterial = class extends Material {
 		this.aoMap = null;
 		/**
 		* Intensity of the ambient occlusion effect. Range is `[0,1]`, where `0`
-		* disables ambient occlusion. Where intensity is `1` and the AO map's
-		* red channel is also `1`, ambient light is fully occluded on a surface.
+		* disables ambient occlusion and `1` applies the AO map at full strength.
 		*
 		* @type {number}
 		* @default 1
@@ -16454,6 +16613,7 @@ var MeshStandardMaterial = class extends Material {
 		this.normalMapType = 0;
 		/**
 		* How much the normal map affects the material. Typical value range is `[0,1]`.
+		* Only affects tangent space normal maps.
 		*
 		* @type {Vector2}
 		* @default (1,1)
@@ -16547,14 +16707,18 @@ var MeshStandardMaterial = class extends Material {
 		*/
 		this.envMap = null;
 		/**
-		* The rotation of the environment map in radians.
+		* The rotation of the environment map in radians. Only applies to
+		* {@link MeshStandardMaterial#envMap}. When the material is lit by
+		* {@link Scene#environment}, {@link Scene#environmentRotation} is used instead.
 		*
 		* @type {Euler}
 		* @default (0,0,0)
 		*/
 		this.envMapRotation = new Euler();
 		/**
-		* Scales the effect of the environment map by multiplying its color.
+		* Scales the effect of the environment map by multiplying its color. Only applies to
+		* {@link MeshStandardMaterial#envMap}. When the material is lit by
+		* {@link Scene#environment}, {@link Scene#environmentIntensity} is used instead.
 		*
 		* @type {number}
 		* @default 1
@@ -16691,7 +16855,7 @@ var Interpolant = class {
 	/**
 	* Constructs a new interpolant.
 	*
-	* @param {TypedArray} parameterPositions - The parameter positions hold the interpolation factors.
+	* @param {TypedArray} parameterPositions - The ascending parameter positions of the samples, e.g. keyframe times.
 	* @param {TypedArray} sampleValues - The sample values.
 	* @param {number} sampleSize - The sample size
 	* @param {TypedArray} [resultBuffer] - The result buffer.
@@ -16726,7 +16890,7 @@ var Interpolant = class {
 		/**
 		* The value size.
 		*
-		* @type {TypedArray}
+		* @type {number}
 		*/
 		this.valueSize = sampleSize;
 		/**
@@ -16746,7 +16910,7 @@ var Interpolant = class {
 	/**
 	* Evaluate the interpolant at position `t`.
 	*
-	* @param {number} t - The interpolation factor.
+	* @param {number} t - The parameter position (e.g. time) at which to evaluate.
 	* @return {TypedArray} The result buffer.
 	*/
 	evaluate(t) {
@@ -16836,13 +17000,14 @@ var Interpolant = class {
 		return result;
 	}
 	/**
-	* Copies a sample value to the result buffer.
+	* Interpolates between the samples at `i1 - 1` and `i1` and writes the result
+	* to the result buffer.
 	*
 	* @abstract
 	* @param {number} i1 - An index into the sample value buffer.
-	* @param {number} t0 - The previous interpolation factor.
-	* @param {number} t - The current interpolation factor.
-	* @param {number} t1 - The next interpolation factor.
+	* @param {number} t0 - The previous parameter position.
+	* @param {number} t - The current parameter position.
+	* @param {number} t1 - The next parameter position.
 	* @return {TypedArray} The result buffer.
 	*/
 	interpolate_() {
@@ -16852,8 +17017,8 @@ var Interpolant = class {
 	* Optional method that is executed when the interval has changed.
 	*
 	* @param {number} i1 - An index into the sample value buffer.
-	* @param {number} t0 - The previous interpolation factor.
-	* @param {number} t1 - The next interpolation factor.
+	* @param {number} t0 - The previous parameter position.
+	* @param {number} t1 - The next parameter position.
 	*/
 	intervalChanged_() {}
 };
@@ -16870,7 +17035,7 @@ var CubicInterpolant = class extends Interpolant {
 	/**
 	* Constructs a new cubic interpolant.
 	*
-	* @param {TypedArray} parameterPositions - The parameter positions hold the interpolation factors.
+	* @param {TypedArray} parameterPositions - The ascending parameter positions of the samples, e.g. keyframe times.
 	* @param {TypedArray} sampleValues - The sample values.
 	* @param {number} sampleSize - The sample size
 	* @param {TypedArray} [resultBuffer] - The result buffer.
@@ -16940,7 +17105,7 @@ var LinearInterpolant = class extends Interpolant {
 	/**
 	* Constructs a new linear interpolant.
 	*
-	* @param {TypedArray} parameterPositions - The parameter positions hold the interpolation factors.
+	* @param {TypedArray} parameterPositions - The ascending parameter positions of the samples, e.g. keyframe times.
 	* @param {TypedArray} sampleValues - The sample values.
 	* @param {number} sampleSize - The sample size
 	* @param {TypedArray} [resultBuffer] - The result buffer.
@@ -16964,7 +17129,7 @@ var DiscreteInterpolant = class extends Interpolant {
 	/**
 	* Constructs a new discrete interpolant.
 	*
-	* @param {TypedArray} parameterPositions - The parameter positions hold the interpolation factors.
+	* @param {TypedArray} parameterPositions - The ascending parameter positions of the samples, e.g. keyframe times.
 	* @param {TypedArray} sampleValues - The sample values.
 	* @param {number} sampleSize - The sample size
 	* @param {TypedArray} [resultBuffer] - The result buffer.
@@ -17374,8 +17539,7 @@ var KeyframeTrack = class {
 	clone() {
 		const times = this.times.slice();
 		const values = this.values.slice();
-		const TypedKeyframeTrack = this.constructor;
-		const track = new TypedKeyframeTrack(this.name, times, values);
+		const track = new this.constructor(this.name, times, values);
 		track.createInterpolant = this.createInterpolant;
 		if (hasTangents(this.settings)) track.settings = {
 			inTangents: this.settings.inTangents.slice(),
@@ -17400,15 +17564,15 @@ KeyframeTrack.prototype.ValueTypeName = "";
 /**
 * The time buffer type of this keyframe track.
 *
-* @type {TypedArray|Array}
-* @default Float32Array.constructor
+* @type {(TypedArray.constructor|Array.constructor)}
+* @default Float32Array
 */
 KeyframeTrack.prototype.TimeBufferType = Float32Array;
 /**
 * The value buffer type of this keyframe track.
 *
-* @type {TypedArray|Array}
-* @default Float32Array.constructor
+* @type {(TypedArray.constructor|Array.constructor)}
+* @default Float32Array
 */
 KeyframeTrack.prototype.ValueBufferType = Float32Array;
 /**
@@ -17448,8 +17612,8 @@ BooleanKeyframeTrack.prototype.ValueTypeName = "bool";
 /**
 * The value buffer type of this keyframe track.
 *
-* @type {TypedArray|Array}
-* @default Array.constructor
+* @type {(TypedArray.constructor|Array.constructor)}
+* @default Array
 */
 BooleanKeyframeTrack.prototype.ValueBufferType = Array;
 /**
@@ -17473,7 +17637,7 @@ var ColorKeyframeTrack = class extends KeyframeTrack {
 	* @param {string} name - The keyframe track's name.
 	* @param {Array<number>} times - A list of keyframe times.
 	* @param {Array<number>} values - A list of keyframe values.
-	* @param {(InterpolateLinear|InterpolateDiscrete|InterpolateSmooth)} [interpolation] - The interpolation type.
+	* @param {(InterpolateLinear|InterpolateDiscrete|InterpolateSmooth|InterpolateBezier)} [interpolation] - The interpolation type.
 	*/
 	constructor(name, times, values, interpolation) {
 		super(name, times, values, interpolation);
@@ -17498,7 +17662,7 @@ var NumberKeyframeTrack = class extends KeyframeTrack {
 	* @param {string} name - The keyframe track's name.
 	* @param {Array<number>} times - A list of keyframe times.
 	* @param {Array<number>} values - A list of keyframe values.
-	* @param {(InterpolateLinear|InterpolateDiscrete|InterpolateSmooth)} [interpolation] - The interpolation type.
+	* @param {(InterpolateLinear|InterpolateDiscrete|InterpolateSmooth|InterpolateBezier)} [interpolation] - The interpolation type.
 	*/
 	constructor(name, times, values, interpolation) {
 		super(name, times, values, interpolation);
@@ -17520,7 +17684,7 @@ var QuaternionLinearInterpolant = class extends Interpolant {
 	/**
 	* Constructs a new SLERP interpolant.
 	*
-	* @param {TypedArray} parameterPositions - The parameter positions hold the interpolation factors.
+	* @param {TypedArray} parameterPositions - The ascending parameter positions of the samples, e.g. keyframe times.
 	* @param {TypedArray} sampleValues - The sample values.
 	* @param {number} sampleSize - The sample size
 	* @param {TypedArray} [resultBuffer] - The result buffer.
@@ -17547,7 +17711,7 @@ var QuaternionKeyframeTrack = class extends KeyframeTrack {
 	* @param {string} name - The keyframe track's name.
 	* @param {Array<number>} times - A list of keyframe times.
 	* @param {Array<number>} values - A list of keyframe values.
-	* @param {(InterpolateLinear|InterpolateDiscrete|InterpolateSmooth)} [interpolation] - The interpolation type.
+	* @param {(InterpolateLinear|InterpolateDiscrete)} [interpolation] - The interpolation type. `InterpolateSmooth` is not supported for quaternions.
 	*/
 	constructor(name, times, values, interpolation) {
 		super(name, times, values, interpolation);
@@ -17601,8 +17765,8 @@ StringKeyframeTrack.prototype.ValueTypeName = "string";
 /**
 * The value buffer type of this keyframe track.
 *
-* @type {TypedArray|Array}
-* @default Array.constructor
+* @type {(TypedArray.constructor|Array.constructor)}
+* @default Array
 */
 StringKeyframeTrack.prototype.ValueBufferType = Array;
 /**
@@ -17626,7 +17790,7 @@ var VectorKeyframeTrack = class extends KeyframeTrack {
 	* @param {string} name - The keyframe track's name.
 	* @param {Array<number>} times - A list of keyframe times.
 	* @param {Array<number>} values - A list of keyframe values.
-	* @param {(InterpolateLinear|InterpolateDiscrete|InterpolateSmooth)} [interpolation] - The interpolation type.
+	* @param {(InterpolateLinear|InterpolateDiscrete|InterpolateSmooth|InterpolateBezier)} [interpolation] - The interpolation type.
 	*/
 	constructor(name, times, values, interpolation) {
 		super(name, times, values, interpolation);
@@ -17661,8 +17825,8 @@ var LoadingManager = class {
 	* Constructs a new loading manager.
 	*
 	* @param {Function} [onLoad] - Executes when all items have been loaded.
-	* @param {Function} [onProgress] - Executes when single items have been loaded.
-	* @param {Function} [onError] - Executes when an error occurs.
+	* @param {Function} [onProgress] - Executes when single items have been loaded. Receives `( url, itemsLoaded, itemsTotal )`.
+	* @param {Function} [onError] - Executes when an error occurs. Receives the `url` of the item that failed.
 	*/
 	constructor(onLoad, onProgress, onError) {
 		const scope = this;
@@ -17672,7 +17836,8 @@ var LoadingManager = class {
 		let urlModifier = void 0;
 		const handlers = [];
 		/**
-		* Executes when an item starts loading.
+		* Executes when the first item of a new loading batch starts loading.
+		* Receives `( url, itemsLoaded, itemsTotal )`.
 		*
 		* @type {Function|undefined}
 		* @default undefined
@@ -17687,13 +17852,14 @@ var LoadingManager = class {
 		this.onLoad = onLoad;
 		/**
 		* Executes when single items have been loaded.
+		* Receives `( url, itemsLoaded, itemsTotal )`.
 		*
 		* @type {Function|undefined}
 		* @default undefined
 		*/
 		this.onProgress = onProgress;
 		/**
-		* Executes when an error occurs.
+		* Executes when an error occurs. Receives the `url` of the item that failed.
 		*
 		* @type {Function|undefined}
 		* @default undefined
@@ -17769,7 +17935,11 @@ var LoadingManager = class {
 		* const objectURLs = [];
 		* manager.setURLModifier( ( url ) => {
 		*
-		* 	url = URL.createObjectURL( blobs[ url ] );
+		* 	// resources of the glTF asset are requested relative to it, e.g. './diffuse.png'
+		* 	const blob = blobs[ url.replace( /^\.\//, '' ) ];
+		* 	if ( blob === undefined ) return url;
+		*
+		* 	url = URL.createObjectURL( blob );
 		* 	objectURLs.push( url );
 		* 	return url;
 		*
@@ -17802,7 +17972,7 @@ var LoadingManager = class {
 		* manager.addHandler( /\.tga$/i, new TGALoader() );
 		* ```
 		*
-		* @param {string} regex - A regular expression.
+		* @param {RegExp} regex - A regular expression.
 		* @param {Loader} loader - A loader that should handle matched cases.
 		* @return {LoadingManager} A reference to this loading manager.
 		*/
@@ -17813,7 +17983,7 @@ var LoadingManager = class {
 		/**
 		* Removes the loader for the given regular expression.
 		*
-		* @param {string} regex - A regular expression.
+		* @param {RegExp} regex - The same regular expression instance that was passed to {@link LoadingManager#addHandler}.
 		* @return {LoadingManager} A reference to this loading manager.
 		*/
 		this.removeHandler = function(regex) {
@@ -17838,7 +18008,8 @@ var LoadingManager = class {
 		};
 		/**
 		* Can be used to abort ongoing loading requests in loaders using this manager.
-		* The abort only works if the loaders implement {@link Loader#abort} and `AbortSignal.any()`
+		* The abort only works for loaders that observe {@link LoadingManager#abortController}
+		* (e.g. {@link FileLoader} and {@link ImageBitmapLoader}) and if `AbortSignal.any()`
 		* is supported in the browser.
 		*
 		* @return {LoadingManager} A reference to this loading manager.
@@ -17894,7 +18065,7 @@ var Loader = class {
 		*/
 		this.crossOrigin = "anonymous";
 		/**
-		* Whether the XMLHttpRequest uses credentials.
+		* Whether cross-origin `fetch()` requests include credentials.
 		*
 		* @type {boolean}
 		* @default false
@@ -17980,10 +18151,12 @@ var Loader = class {
 		return this;
 	}
 	/**
-	* Whether the XMLHttpRequest uses credentials such as cookies, authorization
-	* headers or TLS client certificates, see [XMLHttpRequest.withCredentials](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/withCredentials).
+	* Whether `fetch()` requests include credentials such as cookies, authorization
+	* headers or TLS client certificates on cross-origin requests, see [Request.credentials](https://developer.mozilla.org/en-US/docs/Web/API/Request/credentials).
 	*
 	* Note: This setting has no effect if you are loading files locally or from the same domain.
+	* Loaders using `HTMLImageElement` (e.g. {@link ImageLoader} or {@link TextureLoader}) ignore it,
+	* use {@link Loader#setCrossOrigin} with `'use-credentials'` instead.
 	*
 	* @param {boolean} value - The `withCredentials` value.
 	* @return {Loader} A reference to this instance.
@@ -18095,6 +18268,11 @@ const _supportedObjectNames = [
 	"bones",
 	"map"
 ];
+const _unsafeKeys = [
+	"__proto__",
+	"constructor",
+	"prototype"
+];
 var Composite = class {
 	constructor(targetGroup, path, optionalParsedPath) {
 		const parsedPath = optionalParsedPath || PropertyBinding.parseTrackName(path);
@@ -18192,7 +18370,7 @@ var PropertyBinding = class PropertyBinding {
 	* - uuid.objectName[objectIndex].propertyName[propertyIndex]
 	* - parentName/nodeName.property
 	* - parentName/parentName/nodeName.property[index]
-	* - .bone[Armature.DEF_cog].position
+	* - .bones[Armature.DEF_cog].position
 	* - scene:helium_balloon_model:helium_balloon_model.position
 	*
 	* @static
@@ -18339,6 +18517,10 @@ var PropertyBinding = class PropertyBinding {
 			warn("PropertyBinding: No target node found for track: " + this.path + ".");
 			return;
 		}
+		if (_unsafeKeys.includes(objectName) || _unsafeKeys.includes(parsedPath.objectIndex) || _unsafeKeys.includes(propertyName) || _unsafeKeys.includes(propertyIndex)) {
+			error("PropertyBinding: Can not bind to unsafe property for track: " + this.path + ".");
+			return;
+		}
 		if (objectName) {
 			let objectIndex = parsedPath.objectIndex;
 			switch (objectName) {
@@ -18396,8 +18578,7 @@ var PropertyBinding = class PropertyBinding {
 		}
 		const nodeProperty = targetObject[propertyName];
 		if (nodeProperty === void 0) {
-			const nodeName = parsedPath.nodeName;
-			error("PropertyBinding: Trying to update property for track: " + nodeName + "." + propertyName + " but it wasn't found.", targetObject);
+			error("PropertyBinding: Trying to update property for track: " + parsedPath.nodeName + "." + propertyName + " but it wasn't found.", targetObject);
 			return;
 		}
 		let versioning = this.Versioning.None;
@@ -18416,6 +18597,10 @@ var PropertyBinding = class PropertyBinding {
 					return;
 				}
 				if (targetObject.morphTargetDictionary[propertyIndex] !== void 0) propertyIndex = targetObject.morphTargetDictionary[propertyIndex];
+			}
+			if (nodeProperty[propertyIndex] === void 0) {
+				error("PropertyBinding: Trying to update property index for track: " + this.path + " but it wasn't found.", targetObject);
+				return;
 			}
 			bindingType = this.BindingType.ArrayElement;
 			this.resolvedProperty = nodeProperty;
@@ -18494,7 +18679,7 @@ var Raycaster = class {
 	* @param {number} [near=0] - All results returned are further away than near. Near can't be negative.
 	* @param {number} [far=Infinity] - All results returned are closer than far. Far can't be lower than near.
 	*/
-	constructor(origin, direction, near = 0, far = Infinity) {
+	constructor(origin, direction, near = 0, far = 1e400) {
 		/**
 		* The ray used for raycasting.
 		*
@@ -18590,7 +18775,9 @@ var Raycaster = class {
 	/**
 	* Uses the given WebXR controller to compute a new origin and direction for the internal ray.
 	*
-	* @param {WebXRController} controller - The controller to copy the position and direction from.
+	* @param {Group} controller - The target ray space of the controller, as returned by {@link WebXRManager#getController}
+	* or {@link XRManager#getController}.
+	* The ray's origin and direction are copied from its world matrix.
 	* @return {Raycaster} A reference to this raycaster.
 	*/
 	setFromXRController(controller) {
@@ -18606,12 +18793,14 @@ var Raycaster = class {
 	* @property {number} distanceToRay -  Some 3D objects e.g. {@link Points} provide the distance of the
 	* intersection to the nearest point on the ray. For other objects it will be `undefined`.
 	* @property {Vector3} point - The intersection point, in world coordinates.
-	* @property {Object} face - The face that has been intersected.
+	* @property {?Object} face - The face that has been intersected. Its `normal` is defined in the local space
+	* of the intersected geometry. `null` for 3D objects without faces like points, lines or sprites.
 	* @property {number} faceIndex - The face index.
 	* @property {Object3D} object - The 3D object that has been intersected.
 	* @property {Vector2} uv - U,V coordinates at point of intersection.
 	* @property {Vector2} uv1 - Second set of U,V coordinates at point of intersection.
-	* @property {Vector3} normal - Interpolated normal vector at point of intersection.
+	* @property {Vector3} normal - Interpolated normal vector at point of intersection, in the local space of the
+	* intersected geometry (not in world space). The normal is flipped so it faces against the ray's direction.
 	* @property {number} instanceId - The index number of the instance where the ray
 	* intersects the {@link InstancedMesh}.
 	* @property {number} batchId - The index number of the instance where the ray
@@ -18774,10 +18963,10 @@ var Matrix2 = class {
 		return this;
 	}
 };
-if (typeof __THREE_DEVTOOLS__ !== "undefined") __THREE_DEVTOOLS__.dispatchEvent(new CustomEvent("register", { detail: { revision: "187" } }));
+if (typeof __THREE_DEVTOOLS__ !== "undefined") __THREE_DEVTOOLS__.dispatchEvent(new CustomEvent("register", { detail: { revision: "188" } }));
 if (typeof window !== "undefined") {
 	if (window.__THREE__) warn("WARNING: Multiple instances of Three.js being imported.");
-	else window.__THREE__ = "187";
+	else window.__THREE__ = "188";
 }
 // node_modules/three/examples/jsm/utils/BufferGeometryUtils.js
 /**
@@ -18917,8 +19106,9 @@ function mergeAttributes(attributes) {
 			console.error("THREE.BufferGeometryUtils: .mergeAttributes() failed. BufferAttribute.normalized must be consistent across matching attributes.");
 			return null;
 		}
-		if (gpuType === -1) gpuType = attribute.gpuType;
-		if (gpuType !== attribute.gpuType) {
+		const attributeGpuType = attribute.isInterleavedBufferAttribute ? FloatType : attribute.gpuType;
+		if (gpuType === -1) gpuType = attributeGpuType;
+		if (gpuType !== attributeGpuType) {
 			console.error("THREE.BufferGeometryUtils: .mergeAttributes() failed. BufferAttribute.gpuType must be consistent across matching attributes.");
 			return null;
 		}
@@ -18941,6 +19131,7 @@ function mergeAttributes(attributes) {
 	if (gpuType !== void 0) result.gpuType = gpuType;
 	return result;
 }
+new Int32Array((/* @__PURE__ */ new Float64Array(1)).buffer);
 // skek2/p6kpu/haqoxa.ts
 function sax0baPukazQan2k(qoxa) {
 	const uv = qoxa.getAttribute("uv");
@@ -18959,7 +19150,7 @@ function sax0baPukazQan2k(qoxa) {
 		ca1ara.push(i);
 	}
 	for (const ca1ara of bal2.values()) {
-		let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+		let minX = 1e400, minY = 1e400, maxX = -1e400, maxY = -1e400;
 		for (const i of ca1ara) {
 			const x = uv.getX(i), y = uv.getY(i);
 			if (x < minX) minX = x;
@@ -18974,11 +19165,12 @@ function sax0baPukazQan2k(qoxa) {
 	uv.needsUpdate = true;
 	return qoxa;
 }
-// skek2/p6kpu/haweh2.ts
+// skek2/p6kpu/weh2ruva.ts
 const weh2Ruva = (weh2) => "#" + weh2.toString(16).padStart(6, "0");
+// skek2/p6kpu/haweh2.ts
 function veb6qaiWeh2(weh2) {
-	if (weh2 === 16777215 || weh2 === 0) return weh2;
-	return weh2 & 16316664;
+	if (weh2 === 0xffffff || weh2 === 0) return weh2;
+	return weh2 & 0xf8f8f8;
 }
 function veb6qaiWeh2Ruva(weh2) {
 	return weh2Ruva(veb6qaiWeh2(weh2));
@@ -18999,20 +19191,20 @@ function veb6qaiCss(css) {
 		const hakek = kpapa[1].split(",").map((kek) => kek.trim());
 		return `rgba(${veb6qaiWeh2Kek(Math.max(0, Math.min(255, Math.round(Number(hakek[0])))))},${veb6qaiWeh2Kek(Math.max(0, Math.min(255, Math.round(Number(hakek[1])))))},${veb6qaiWeh2Kek(Math.max(0, Math.min(255, Math.round(Number(hakek[2])))))},${hakek[3] === void 0 ? 1 : veb6qaiW2d2(Number(hakek[3]))})`;
 	}
-	const h6 = /^#([0-9a-f]{6})$/i.exec(s2banani);
-	if (h6) return veb6qaiWeh2Ruva(parseInt(h6[1], 16));
-	const h8 = /^#([0-9a-f]{6})([0-9a-f]{2})$/i.exec(s2banani);
-	if (h8) {
-		const weh2 = veb6qaiWeh2(parseInt(h8[1], 16));
-		const cento = veb6qaiW2d2(parseInt(h8[2], 16) / 255);
+	const kpapa6 = /^#([0-9a-f]{6})$/i.exec(s2banani);
+	if (kpapa6) return veb6qaiWeh2Ruva(parseInt(kpapa6[1], 16));
+	const kpapa8 = /^#([0-9a-f]{6})([0-9a-f]{2})$/i.exec(s2banani);
+	if (kpapa8) {
+		const weh2 = veb6qaiWeh2(parseInt(kpapa8[1], 16));
+		const cento = veb6qaiW2d2(parseInt(kpapa8[2], 16) / 255);
 		return `rgba(${weh2 >> 16 & 255},${weh2 >> 8 & 255},${weh2 & 255},${cento})`;
 	}
-	const h3 = /^#([0-9a-f])([0-9a-f])([0-9a-f])$/i.exec(s2banani);
-	if (h3) {
-		const r = parseInt(h3[1] + h3[1], 16);
-		const g = parseInt(h3[2] + h3[2], 16);
-		const b = parseInt(h3[3] + h3[3], 16);
-		return veb6qaiWeh2Ruva(r << 16 | g << 8 | b);
+	const kpapa3 = /^#([0-9a-f])([0-9a-f])([0-9a-f])$/i.exec(s2banani);
+	if (kpapa3) {
+		const weh2Xaqadi = parseInt(kpapa3[1] + kpapa3[1], 16);
+		const weh2Sost2 = parseInt(kpapa3[2] + kpapa3[2], 16);
+		const weh2Tlakak = parseInt(kpapa3[3] + kpapa3[3], 16);
+		return veb6qaiWeh2Ruva(weh2Xaqadi << 16 | weh2Sost2 << 8 | weh2Tlakak);
 	}
 	return css;
 }
@@ -19027,10 +19219,10 @@ function kf2Veb6qaiKs2bu() {
 	kozunuSkek.veb6qai = true;
 }
 kf2Veb6qaiKs2bu();
-function hunanuWeh2(weh2, n = 1) {
-	const havepat6ni = Math.max(0, Math.min(15, Math.round(n))) * 16;
-	const kozuni = havepat6ni > 0 && weh2 === 16777215 ? 16316664 : veb6qaiWeh2(weh2);
-	const qar6xe = (sovo) => Math.max(0, (kozuni >> sovo & 255) - havepat6ni);
+function hunanuWeh2(weh2, h6kuniKek = 1) {
+	const havepat6ni = Math.max(0, Math.min(15, Math.round(h6kuniKek))) * 16;
+	const kozui = havepat6ni > 0 && weh2 === 0xffffff ? 0xf8f8f8 : veb6qaiWeh2(weh2);
+	const qar6xe = (sovo) => Math.max(0, (kozui >> sovo & 255) - havepat6ni);
 	return qar6xe(16) << 16 | qar6xe(8) << 8 | qar6xe(0);
 }
 // skek2/p6kpu/caq2q.ts
@@ -19043,13 +19235,81 @@ function kf2SakxoRuva(ruva, santaKozuni, p6zukKozuni, tlunak) {
 		return ((kox2qai ^ kox2qai >>> 12) >>> 0) / 4294967296;
 	};
 }
-function kf2Sakxo(ruva, tlunak = 1831565813) {
+function kf2Sakxo(ruva, tlunak = 0x6d2b79f5) {
 	return kf2SakxoRuva(ruva, 16, 64, tlunak);
 }
+// skek2/p6kpu/ku1o.ts
+function kf2Ku1o(ksaka) {
+	let hax2ni = null;
+	let ve3aqai = false;
+	function vefalCax2l() {
+		if (hax2ni) return hax2ni;
+		const cax2l = Object.create(null);
+		hax2ni = cax2l;
+		try {
+			const ne1anesai = localStorage.getItem(ksaka);
+			if (!ne1anesai) return cax2l;
+			const skek = JSON.parse(ne1anesai);
+			if (!skek || typeof skek !== "object" || Array.isArray(skek)) return cax2l;
+			for (const [ku1oKsaka, ku1oSkek] of Object.entries(skek)) if (typeof ku1oSkek === "boolean" || typeof ku1oSkek === "string" || typeof ku1oSkek === "number" && Number.isFinite(ku1oSkek)) cax2l[ku1oKsaka] = ku1oSkek;
+			for (const [malnova, nova] of Object.entries({
+				bruo: "famaf",
+				krepusko: "pukobestaf"
+			})) {
+				if (!(malnova in cax2l)) continue;
+				if (!(nova in cax2l)) cax2l[nova] = cax2l[malnova];
+				delete cax2l[malnova];
+			}
+		} catch {}
+		return cax2l;
+	}
+	function vefalKu1o(ku1oKsaka, taj2) {
+		const skek = vefalCax2l()[ku1oKsaka];
+		return skek === void 0 || typeof skek !== typeof taj2 ? taj2 : skek;
+	}
+	function ve3aqKu1o(ku1oKsaka, skek) {
+		const cax2l = vefalCax2l();
+		if (!Object.is(cax2l[ku1oKsaka], skek)) {
+			cax2l[ku1oKsaka] = skek;
+			ve3aqai = true;
+		}
+		if (!ve3aqai) return;
+		try {
+			localStorage.setItem(ksaka, JSON.stringify(cax2l));
+			ve3aqai = false;
+		} catch {}
+	}
+	return {
+		vefalKu1o,
+		ve3aqKu1o
+	};
+}
+const { vefalKu1o, ve3aqKu1o } = kf2Ku1o("aranis-haku1o");
+typeof location !== "undefined" && new URLSearchParams(location.search).has("bench");
+// kanta/tahaq/scena/cak2p2.ts
+const GRAFIKA = vefalKu1o("grafika", "auto");
+const SOST2PAL6 = GRAFIKA === "medium";
+const cak2p2CatamaSak = (() => {
+	if (typeof location !== "undefined" && location.search.includes("telefono")) return true;
+	const puf2Can2k = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;
+	const cak2p2Ksaka = typeof navigator !== "undefined" && /Android|iPhone|iPad|iPod|Mobile|Silk|Kindle/i.test(navigator.userAgent);
+	return puf2Can2k || cak2p2Ksaka;
+})();
+const woreXaxa = typeof navigator !== "undefined" && /Edg\//.test(navigator.userAgent);
+const malh6poXaxa = typeof location !== "undefined" && location.search.includes("malh6po");
+const cak2p2Vop2 = typeof navigator !== "undefined" ? navigator : {};
+const cak2p2Hax2ni = cak2p2Vop2.deviceMemory ?? 1e400;
+const cak2p2Lowak = cak2p2Vop2.hardwareConcurrency || 1e400;
+const ve3aqVop2$1 = cak2p2Vop2.connection?.saveData === true;
+const qun2Xaxa = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const CAK2P2KUFU3OHENI = malh6poXaxa || GRAFIKA === "low" || (cak2p2CatamaSak || woreXaxa || cak2p2Hax2ni <= 4 || cak2p2Lowak <= 4 || ve3aqVop2$1 || qun2Xaxa) && !SOST2PAL6 && GRAFIKA !== "high";
+vefalKu1o("sapse1i", "auto");
 // skek2/p6kpu/cac2sex/pukek.ts
 const siraqVepabok = /* @__PURE__ */ new Map();
 function k2fSiraqTahaq(kumukalasai, weh2Ks2bu, ruva, tapuVek2fe = 4, cepuVek2fe = 4, xe3ohk2 = false) {
-	const { width: sefini, height: l6da } = kumukalasai.canvas;
+	const { width: l2haSefini, height: l2haL6da } = kumukalasai.canvas;
+	const sefini = l2haSefini >= 512 ? l2haSefini >> 1 : l2haSefini;
+	const l6da = l2haL6da >= 512 ? l2haL6da >> 1 : l2haL6da;
 	const ca3aq = [
 		sefini,
 		l6da,
@@ -19062,8 +19322,8 @@ function k2fSiraqTahaq(kumukalasai, weh2Ks2bu, ruva, tapuVek2fe = 4, cepuVek2fe 
 	if (!vop2) {
 		const sukf2qi = kf2Sakxo(ruva);
 		const sost2N2k = Array.from({ length: tapuVek2fe * cepuVek2fe }, (_skek2, vecax2lani) => ({
-			n2kSefini: vecax2lani % tapuVek2fe + 1 / 2 + (sukf2qi() - 1 / 2) * 3 / 4,
-			n2kL6da: Math.floor(vecax2lani / tapuVek2fe) + 1 / 2 + (sukf2qi() - 1 / 2) * 3 / 4
+			n2kSefini: vecax2lani % tapuVek2fe + .5 + (sukf2qi() - .5) * 3 / 4,
+			n2kL6da: Math.floor(vecax2lani / tapuVek2fe) + .5 + (sukf2qi() - .5) * 3 / 4
 		}));
 		const n2kRuvaVop2 = new Uint16Array(sefini * l6da);
 		const hah6kuni = new Float32Array(sefini * l6da);
@@ -19071,7 +19331,7 @@ function k2fSiraqTahaq(kumukalasai, weh2Ks2bu, ruva, tapuVek2fe = 4, cepuVek2fe 
 		for (let n2kL6da = 0; n2kL6da < l6da; n2kL6da++) for (let n2kSefini = 0; n2kSefini < sefini; n2kSefini++) {
 			const tapuVem2 = n2kSefini / sefini * tapuVek2fe + Math.sin(n2kL6da / l6da * tafkaqL2ha) * 3 / 4 + Math.sin((n2kSefini / sefini + n2kL6da / l6da) * tafkaqL2ha) * 1 / 4;
 			const cepuVem2 = n2kL6da / l6da * cepuVek2fe + Math.sin(n2kSefini / sefini * tafkaqL2ha) * 3 / 4 - Math.cos((n2kSefini / sefini - n2kL6da / l6da) * tafkaqL2ha) * 1 / 4;
-			let m2m2Hah6kuni = Infinity;
+			let m2m2Hah6kuni = 1e400;
 			for (let cepuKanto = -1; cepuKanto <= 1; cepuKanto++) for (let tapuKanto = -1; tapuKanto <= 1; tapuKanto++) {
 				const tapuSost2 = Math.floor(tapuVem2) + tapuKanto, cepuSost2 = Math.floor(cepuVem2) + cepuKanto;
 				const vecax2lani = (cepuSost2 % cepuVek2fe + cepuVek2fe) % cepuVek2fe * tapuVek2fe + (tapuSost2 % tapuVek2fe + tapuVek2fe) % tapuVek2fe;
@@ -19099,22 +19359,19 @@ function k2fSiraqTahaq(kumukalasai, weh2Ks2bu, ruva, tapuVek2fe = 4, cepuVek2fe 
 			}
 		}
 		const hah6kuniTanek = new Float32Array(hah6kuni.length);
-		for (let vek2fe = 0; vek2fe < 4; vek2fe++) {
+		for (let vek2fe = 0; vek2fe < 2; vek2fe++) {
 			for (let n2kL6da = 0; n2kL6da < l6da; n2kL6da++) for (let n2kSefini = 0; n2kSefini < sefini; n2kSefini++) {
 				const vecax2lani = qumuVecax2lani(n2kSefini, n2kL6da);
+				const n2kRuva = n2kRuvaVop2[vecax2lani];
 				let tlunakani = 0;
-				for (const cepuKanto of [
-					-2,
-					0,
-					2
-				]) for (const tapuKanto of [
-					-2,
-					0,
-					2
-				]) {
-					const tsiikeVecax2lani = qumuVecax2lani(n2kSefini + tapuKanto, n2kL6da + cepuKanto);
-					const s2karanu = (tapuKanto === 0 ? 2 : 1) * (cepuKanto === 0 ? 2 : 1);
-					tlunakani += hah6kuni[tsiikeVecax2lani] * s2karanu * (n2kRuvaVop2[tsiikeVecax2lani] === n2kRuvaVop2[vecax2lani] ? 1 : -1);
+				for (let cepuKanto = -2; cepuKanto <= 2; cepuKanto += 2) {
+					const cepuS2karanu = cepuKanto === 0 ? 2 : 1;
+					const n2kL6daPukaz = (n2kL6da + cepuKanto + l6da) % l6da * sefini;
+					for (let tapuKanto = -2; tapuKanto <= 2; tapuKanto += 2) {
+						const tsiikeVecax2lani = n2kL6daPukaz + (n2kSefini + tapuKanto + sefini) % sefini;
+						const s2karanu = (tapuKanto === 0 ? 2 : 1) * cepuS2karanu;
+						tlunakani += hah6kuni[tsiikeVecax2lani] * s2karanu * (n2kRuvaVop2[tsiikeVecax2lani] === n2kRuva ? 1 : -1);
+					}
 				}
 				hah6kuniTanek[vecax2lani] = tlunakani / 16;
 			}
@@ -19142,7 +19399,14 @@ function k2fSiraqTahaq(kumukalasai, weh2Ks2bu, ruva, tapuVek2fe = 4, cepuVek2fe 
 		}
 		tahaq.data[vecax2lani * 4 + 3] = 255;
 	}
-	kumukalasai.putImageData(tahaq, 0, 0);
+	if (sefini !== l2haSefini || l6da !== l2haL6da) {
+		const qa5esc2 = document.createElement("canvas");
+		qa5esc2.width = sefini;
+		qa5esc2.height = l6da;
+		qa5esc2.getContext("2d").putImageData(tahaq, 0, 0);
+		kumukalasai.drawImage(qa5esc2, 0, 0, l2haSefini, l2haL6da);
+		qa5esc2.width = qa5esc2.height = 0;
+	} else kumukalasai.putImageData(tahaq, 0, 0);
 }
 kf2Veb6qaiKs2bu();
 function ve3aqTahaq(kf2Tahaq) {
@@ -19171,11 +19435,21 @@ function kf2P2t6zoTahaq(sefini, l6da, k2f, vek2fe = [1, 1], ku1o = {}) {
 	p2t6zo.width = sefini;
 	p2t6zo.height = l6da;
 	k2f(p2t6zo.getContext("2d"));
-	const tahaq = new CanvasTexture(p2t6zo);
+	let tahaqP2t6zo = p2t6zo;
+	if (sefini >= 512 || l6da >= 512) {
+		const maltsiikeSefini = sefini >= 512 ? sefini >> 1 : sefini;
+		const maltsiikeL6da = l6da >= 512 ? l6da >> 1 : l6da;
+		tahaqP2t6zo = document.createElement("canvas");
+		tahaqP2t6zo.width = maltsiikeSefini;
+		tahaqP2t6zo.height = maltsiikeL6da;
+		tahaqP2t6zo.getContext("2d").drawImage(p2t6zo, 0, 0, maltsiikeSefini, maltsiikeL6da);
+		p2t6zo.width = p2t6zo.height = 0;
+	}
+	const tahaq = new CanvasTexture(tahaqP2t6zo);
 	if (ku1o.sRGB !== false) tahaq.colorSpace = SRGBColorSpace;
 	tahaq.wrapS = tahaq.wrapT = ku1o.vas2flof ?? 1e3;
 	tahaq.repeat.set(vek2fe[0], vek2fe[1]);
-	if (ku1o.s2haba) tahaq.anisotropy = ku1o.s2haba;
+	if (ku1o.s2haba) tahaq.anisotropy = CAK2P2KUFU3OHENI ? 1 : Math.min(ku1o.s2haba, 2);
 	return tahaq;
 }
 // skek2/p6kpu/cac2sex/t6hna.ts
@@ -19184,7 +19458,7 @@ const kf2T6hnaCac2sex = ve3aqTahaq(() => {
 	return kf2P2t6zoTahaq(pal6, pal6, (kuns2bana) => {
 		k2fSiraqTahaq(kuns2bana, [
 			8947832,
-			10000520,
+			0x989888,
 			7895144
 		], 3307, 4, 6);
 	}, [3, 3], {
@@ -19197,9 +19471,9 @@ const kf2T6g6Cac2sex = ve3aqTahaq(() => {
 	const pal6 = 512;
 	return kf2P2t6zoTahaq(pal6, pal6, (kuns2bana) => {
 		k2fSiraqTahaq(kuns2bana, [
-			15263968,
-			14211280,
-			12105904,
+			0xe8e8e0,
+			0xd8d8d0,
+			0xb8b8b0,
 			8947840
 		], 2447, 6, 6);
 	}, [2, 2], {
@@ -19211,10 +19485,10 @@ const kf2T6g6Cac2sex = ve3aqTahaq(() => {
 const K6H6ASEFINI = 5 / 64;
 const K6H6AKMARL6DA = .09375;
 const K6H6ADIORITAP2SOMANI = 7 / 8;
-const K6H6ABORDASEFINI = 3 / 5;
+const K6H6ABORDASEFINI = .6;
 const K6H6AEKSTERAP2SOMANI = 1.475;
 const K6H6ATRUAP2SOMANI = 2.075;
-const STUPARISERO = 1 / 2;
+const STUPARISERO = .5;
 const STUPAF2KKURO = STUPARISERO * 1;
 function rampaKuro(fala) {
 	return Math.abs(fala) * 1;
@@ -19227,32 +19501,45 @@ function subGrid(l6da) {
 }
 const K6H6ABURIL6DALERANCO = 1 / 16;
 // skek2/qa12ke/hak6h6/habakawe-katoma.ts
+const K6H6C2TAK2FE = 256;
 function kf2QoxaK6h6() {
-	const haca1ara = /* @__PURE__ */ new Map();
+	const c2taHaca1ara = /* @__PURE__ */ new Map();
 	return {
-		haca1ara,
 		tlunakani(zace, pukek, qox2n2k) {
 			if (qox2n2k) zace.applyMatrix4(qox2n2k);
 			sax0baPukazQan2k(zace);
-			let ca1ara = haca1ara.get(pukek);
-			if (!ca1ara) {
-				ca1ara = [];
-				haca1ara.set(pukek, ca1ara);
+			if (!zace.boundingBox) zace.computeBoundingBox();
+			const bokso = zace.boundingBox;
+			const c2taSefini = Math.floor((bokso.min.x + bokso.max.x) * 1 / 2 / K6H6C2TAK2FE);
+			const c2taL6da = Math.floor((bokso.min.z + bokso.max.z) * 1 / 2 / K6H6C2TAK2FE);
+			const c2taCa3aq = (c2taSefini + 64) * 32768 + c2taL6da + 64;
+			let c2taMap = c2taHaca1ara.get(pukek);
+			if (!c2taMap) {
+				c2taMap = /* @__PURE__ */ new Map();
+				c2taHaca1ara.set(pukek, c2taMap);
 			}
-			ca1ara.push(zace);
+			let c2taCa1ara = c2taMap.get(c2taCa3aq);
+			if (!c2taCa1ara) {
+				c2taCa1ara = [];
+				c2taMap.set(c2taCa3aq, c2taCa1ara);
+			}
+			c2taCa1ara.push(zace);
 		},
 		veb6kek(qena, kf2Hunanu = false) {
-			for (const [pukek, ca1ara] of haca1ara) {
+			for (const [pukek, c2taMap] of c2taHaca1ara) for (const ca1ara of c2taMap.values()) {
 				if (ca1ara.length === 0) continue;
 				const veb6kekita = mergeGeometries(ca1ara, false);
 				for (const g of ca1ara) g.dispose();
 				if (!veb6kekita) continue;
+				veb6kekita.computeBoundingBox();
+				veb6kekita.computeBoundingSphere();
 				const mesh = new Mesh(veb6kekita, pukek);
+				mesh.name = "k6h6C2ta";
 				mesh.receiveShadow = true;
 				mesh.castShadow = kf2Hunanu;
 				qena.add(mesh);
 			}
-			haca1ara.clear();
+			c2taHaca1ara.clear();
 		}
 	};
 }
@@ -19264,7 +19551,7 @@ function matricoPor(dx, dz, x, y, z) {
 	qox2n2k.setPosition(x, y, z);
 	return qox2n2k;
 }
-const ANGULATSALETSALIRO = 1 / 4;
+const ANGULATSALETSALIRO = .25;
 function kf2K6h6Tanek(w, teruPukek, bordaPukek) {
 	const flankaSefini = K6H6ABORDASEFINI;
 	const flankaOfseto = w / 2 + flankaSefini / 2;
@@ -19321,7 +19608,7 @@ function kf2K6h6Hapukek(dioritaPukek, andezitaPukek, sost2F, sost2U, bordoF, bor
 	};
 }
 // skek2/qa12ke/qakaj2/c2kanu.ts
-const C2KANUKORPADIKECO = 6 / 8;
+const C2KANUKORPADIKECO = .75;
 const P2SOMANIC2Q = Math.PI;
 function hakekaf2N2k(ka5ik, saxeni, gamo, havepat6ni = 32) {
 	const rez = [];
@@ -19431,7 +19718,7 @@ function tap2Rimo(vem2, tafkaq) {
 		const xaha = t * t * (3 - 2 * t);
 		return vem2.hal6da[i] + (vem2.hal6da[j] - vem2.hal6da[i]) * xaha;
 	}
-	let plosteq = Infinity, rez = vem2.l6da;
+	let plosteq = 1e400, rez = vem2.l6da;
 	for (let i = 0; i < n; i++) {
 		const d = Math.abs(angulaDif(a, vem2.hatafkaq[i]));
 		if (d < plosteq) {
@@ -19441,7 +19728,7 @@ function tap2Rimo(vem2, tafkaq) {
 	}
 	return rez;
 }
-function tap2L6daJe(vem2, tafkaq, h6kuni = Infinity) {
+function tap2L6daJe(vem2, tafkaq, h6kuni = 1e400) {
 	const rimo = tap2Rimo(vem2, tafkaq);
 	if (!Number.isFinite(h6kuni)) return rimo;
 	const t = Math.min(1, Math.max(0, h6kuni / K6H6ATRUAP2SOMANI));
@@ -19459,8 +19746,8 @@ function tamc2kBrakHal6da(x, z, hac2w2q, hap2somani, l6daSukf2q) {
 		}
 		const ux = dx / sahakani, uz = dz / sahakani;
 		const nx = -uz, nz = ux;
-		let maks = -Infinity;
-		for (const m6na of [0, 1 / 4]) {
+		let maks = -1e400;
+		for (const m6na of [0, .25]) {
 			const r = K6H6ATRUAP2SOMANI + m6na;
 			for (const vek2fe of [
 				-1,
@@ -19635,14 +19922,14 @@ function kf2Sakp6scasaiQoxaKefo(w, l, hateru, hapsaz, ofsetoX = 0) {
 }
 // skek2/qa12ke/hak6h6/l6da.ts
 const K6H6ATERARADII = [
-	1 / 2,
+	.5,
 	1,
 	2
 ];
 (() => {
 	const csara = [];
-	for (const r of K6H6ATERARADII) for (let s2cax2l = 0; s2cax2l < 16; s2cax2l++) {
-		const tafkaq = s2cax2l * Math.PI * 2 / 16;
+	for (const r of K6H6ATERARADII) for (let s2cax2l = 0; s2cax2l < 10; s2cax2l++) {
+		const tafkaq = s2cax2l * Math.PI * 2 / 10;
 		csara.push([
 			Math.cos(tafkaq) * r,
 			Math.sin(tafkaq) * r,
@@ -19655,43 +19942,43 @@ const K6H6ATERARADII = [
 const NIVELAPASO = STUPAF2KKURO;
 const NIVELASTUPADISTO = STUPAF2KKURO;
 const HagaVek2fe = [
-	-1 / 2,
+	-.5,
 	0,
-	1 / 2
+	.5
 ];
-const NIVELAVETEM2O = 1 / 2;
+const NIVELAVEM2PLOTEQ = .5;
 const TafkaqK2pa = 8;
-const TafkaqH6kuni = [1 / 2, 1];
+const TafkaqH6kuni = [.5, 1];
 function kf2Raqa(haqaroxema, sahakani) {
-	return (s) => {
+	return (akum) => {
 		if (!(haqaroxema.length === 0 ? null : haqaroxema[0])) return {
 			x: 0,
 			z: 0,
-			latX: 0,
-			latZ: 0
+			latSefini: 0,
+			latL6da: 0
 		};
-		let k = 0;
-		while (k < haqaroxema.length - 1 && s > haqaroxema[k].pontaSaxe + haqaroxema[k].sahakani) k++;
-		const cutlu = haqaroxema[k];
-		const t = Math.max(0, Math.min(1, (Math.max(0, Math.min(sahakani, s)) - cutlu.pontaSaxe) / cutlu.sahakani));
+		let haqaroxemaKek = 0;
+		while (haqaroxemaKek < haqaroxema.length - 1 && akum > haqaroxema[haqaroxemaKek].saxeN2k + haqaroxema[haqaroxemaKek].sahakani) haqaroxemaKek++;
+		const cutlu = haqaroxema[haqaroxemaKek];
+		const qapahak = Math.max(0, Math.min(1, (Math.max(0, Math.min(sahakani, akum)) - cutlu.saxeN2k) / cutlu.sahakani));
 		const ndx = cutlu.dx / cutlu.sahakani, ndz = cutlu.dz / cutlu.sahakani;
 		return {
-			x: cutlu.ax + cutlu.dx * t,
-			z: cutlu.az + cutlu.dz * t,
-			latX: -ndz,
-			latZ: ndx
+			x: cutlu.ax + cutlu.dx * qapahak,
+			z: cutlu.az + cutlu.dz * qapahak,
+			latSefini: -ndz,
+			latL6da: ndx
 		};
 	};
 }
 function kf2XahaVek2fe(hatskek2, cah6k6) {
-	const n = hatskek2.length;
-	if (n < 3 || cah6k6 < 1) return [...hatskek2];
+	const hatskek2K2fe = hatskek2.length;
+	if (hatskek2K2fe < 3 || cah6k6 < 1) return [...hatskek2];
 	const tseuni = [];
 	const bakaweKatoma = new Float64Array(2 * cah6k6 + 1);
-	for (let i = 0; i < n; i++) {
-		const p2somani = Math.min(cah6k6, i, n - 1 - i);
+	for (let hatskek2Kek = 0; hatskek2Kek < hatskek2K2fe; hatskek2Kek++) {
+		const p2somani = Math.min(cah6k6, hatskek2Kek, hatskek2K2fe - 1 - hatskek2Kek);
 		const vem2 = 2 * p2somani + 1;
-		for (let j = 0; j < vem2; j++) bakaweKatoma[j] = hatskek2[i - p2somani + j];
+		for (let vem2Kek = 0; vem2Kek < vem2; vem2Kek++) bakaweKatoma[vem2Kek] = hatskek2[hatskek2Kek - p2somani + vem2Kek];
 		const x2pa = bakaweKatoma.subarray(0, vem2);
 		x2pa.sort();
 		tseuni.push(x2pa[vem2 >> 1]);
@@ -19701,8 +19988,8 @@ function kf2XahaVek2fe(hatskek2, cah6k6) {
 function kf2L6daSakp6scasai(hatskek2, h6kuni) {
 	const tseuni = [...hatskek2];
 	const risero = STUPARISERO * (h6kuni / NIVELASTUPADISTO);
-	for (let i = 1; i < tseuni.length; i++) tseuni[i] = Math.max(tseuni[i], tseuni[i - 1] - risero);
-	for (let i = tseuni.length - 2; i >= 0; i--) tseuni[i] = Math.max(tseuni[i], tseuni[i + 1] - risero);
+	for (let tseuniKek = 1; tseuniKek < tseuni.length; tseuniKek++) tseuni[tseuniKek] = Math.max(tseuni[tseuniKek], tseuni[tseuniKek - 1] - risero);
+	for (let tseuniKek = tseuni.length - 2; tseuniKek >= 0; tseuniKek--) tseuni[tseuniKek] = Math.max(tseuni[tseuniKek], tseuni[tseuniKek + 1] - risero);
 	return tseuni;
 }
 function kf2HakxawaL6da(hakxawa, h6kuni) {
@@ -19711,22 +19998,22 @@ function kf2HakxawaL6da(hakxawa, h6kuni) {
 	const konfirmo = Math.max(1, Math.round(8 / h6kuni));
 	const Ca1at6H6kuni = Math.max(1, Math.round(NIVELASTUPADISTO / h6kuni));
 	let vem2 = hakxawa[0];
-	let tlakakaiStupo = -Infinity;
-	for (let i = 0; i < hakxawa.length; i++) {
-		if (hakxawa[i] > vem2) {
-			if (i - tlakakaiStupo >= Ca1at6H6kuni) {
-				vem2 = Math.min(hakxawa[i], vem2 + STUPARISERO);
-				tlakakaiStupo = i;
+	let tlakakaiStupo = -1e400;
+	for (let hakxawaKek = 0; hakxawaKek < hakxawa.length; hakxawaKek++) {
+		if (hakxawa[hakxawaKek] > vem2) {
+			if (hakxawaKek - tlakakaiStupo >= Ca1at6H6kuni) {
+				vem2 = Math.min(hakxawa[hakxawaKek], vem2 + STUPARISERO);
+				tlakakaiStupo = hakxawaKek;
 			}
-		} else if (hakxawa[i] <= vem2 - .5 && i - tlakakaiStupo >= Ca1at6H6kuni) {
+		} else if (hakxawa[hakxawaKek] <= vem2 - .5 && hakxawaKek - tlakakaiStupo >= Ca1at6H6kuni) {
 			let hateru = 0, vem2 = 0;
-			for (let j = i + 1; j <= Math.min(hakxawa.length - 1, i + konfirmo); j++) {
+			for (let konfirmoKek = hakxawaKek + 1; konfirmoKek <= Math.min(hakxawa.length - 1, hakxawaKek + konfirmo); konfirmoKek++) {
 				vem2++;
-				if (hakxawa[j] > vem2 - .5) hateru++;
+				if (hakxawa[konfirmoKek] > vem2 - .5) hateru++;
 			}
 			if (hateru * 2 <= vem2) {
-				vem2 = Math.max(hakxawa[i], vem2 - STUPARISERO);
-				tlakakaiStupo = i;
+				vem2 = Math.max(hakxawa[hakxawaKek], vem2 - STUPARISERO);
+				tlakakaiStupo = hakxawaKek;
 			}
 		}
 		hal6da.push(vem2);
@@ -19737,34 +20024,34 @@ function kanaqK6h6Tlakak(hal6da, hakxawa, haxekuxa, sahakani) {
 	if (hal6da.length < 3) return;
 	const tlakak = hakxawa[hakxawa.length - 1];
 	const saxea = hakxawa[0];
-	for (let i = 0; i < hal6da.length; i++) {
-		const deStarto = Math.ceil(haxekuxa[i] / NIVELASTUPADISTO);
-		const detlakak = Math.ceil((sahakani - haxekuxa[i]) / NIVELASTUPADISTO);
+	for (let hal6daKek = 0; hal6daKek < hal6da.length; hal6daKek++) {
+		const deStarto = Math.ceil(haxekuxa[hal6daKek] / NIVELASTUPADISTO);
+		const detlakak = Math.ceil((sahakani - haxekuxa[hal6daKek]) / NIVELASTUPADISTO);
 		const plosteq = Math.min(saxea + deStarto * STUPARISERO, tlakak + detlakak * STUPARISERO);
-		if (hal6da[i] > plosteq) hal6da[i] = Math.max(hakxawa[i], plosteq);
+		if (hal6da[hal6daKek] > plosteq) hal6da[hal6daKek] = Math.max(hakxawa[hal6daKek], plosteq);
 	}
 }
 function kf2KozuHakxawa(hatskek2, cah6k6) {
-	const n = hatskek2.length;
+	const hatskek2K2fe = hatskek2.length;
 	const tseuni = [...hatskek2];
-	if (n < 3 || cah6k6 < 1) return tseuni;
-	for (let i = 0; i < n; i++) {
-		let maldnek2resai = -Infinity, dnek2resai = -Infinity;
-		for (let j = Math.max(0, i - cah6k6); j < i; j++) maldnek2resai = Math.max(maldnek2resai, hatskek2[j]);
-		for (let j = i + 1; j <= Math.min(n - 1, i + cah6k6); j++) dnek2resai = Math.max(dnek2resai, hatskek2[j]);
+	if (hatskek2K2fe < 3 || cah6k6 < 1) return tseuni;
+	for (let hatskek2Kek = 0; hatskek2Kek < hatskek2K2fe; hatskek2Kek++) {
+		let maldnek2resai = -1e400, dnek2resai = -1e400;
+		for (let hakxawaKek = Math.max(0, hatskek2Kek - cah6k6); hakxawaKek < hatskek2Kek; hakxawaKek++) maldnek2resai = Math.max(maldnek2resai, hatskek2[hakxawaKek]);
+		for (let hakxawaKek = hatskek2Kek + 1; hakxawaKek <= Math.min(hatskek2K2fe - 1, hatskek2Kek + cah6k6); hakxawaKek++) dnek2resai = Math.max(dnek2resai, hatskek2[hakxawaKek]);
 		const plosteq = Math.min(maldnek2resai, dnek2resai);
-		if (plosteq <= tseuni[i]) continue;
-		tseuni[i] = Math.min(tseuni[i] + NIVELAVETEM2O, plosteq);
+		if (plosteq <= tseuni[hatskek2Kek]) continue;
+		tseuni[hatskek2Kek] = Math.min(tseuni[hatskek2Kek] + NIVELAVEM2PLOTEQ, plosteq);
 	}
 	return tseuni;
 }
 function hakxawaDeS2qena(hakxawa, h6kuni) {
 	const cah6k6 = Math.max(1, Math.round(2 / h6kuni));
-	return kf2KozuHakxawa(hakxawa.map((l6da) => surGrid(l6da)), cah6k6);
+	return kf2KozuHakxawa(hakxawa.map((hakxawaKek) => surGrid(hakxawaKek)), cah6k6);
 }
-function tamc2kL6daJe(k, px, pz, d) {
-	if (!k.vem2 || k.vem2.hal6da.length === 0) return k.l6da;
-	return tap2L6daJe(k.vem2, Math.atan2(pz - k.z, px - k.x), d);
+function tamc2kL6daJe(veb6kekKek, px, pz, h6kuniKek) {
+	if (!veb6kekKek.vem2 || veb6kekKek.vem2.hal6da.length === 0) return veb6kekKek.l6da;
+	return tap2L6daJe(veb6kekKek.vem2, Math.atan2(pz - veb6kekKek.z, px - veb6kekKek.x), h6kuniKek);
 }
 const SPECIMENAMEMORO = /* @__PURE__ */ new WeakMap();
 function kf2K6h6L6daS2qena(n2k, p2somani, l6daSukf2q, tsasaSukf2q) {
@@ -19772,9 +20059,9 @@ function kf2K6h6L6daS2qena(n2k, p2somani, l6daSukf2q, tsasaSukf2q) {
 	if (vetlaqita && vetlaqita.p2somani === p2somani && vetlaqita.l6daSukf2q === l6daSukf2q && vetlaqita.tsasaSukf2q === tsasaSukf2q) return vetlaqita;
 	const haqaroxema = [];
 	let sahakani = 0;
-	for (let i = 0; i < n2k.length - 1; i++) {
-		const [ax, az] = n2k[i];
-		const [bx, bz] = n2k[i + 1];
+	for (let n2kKek = 0; n2kKek < n2k.length - 1; n2kKek++) {
+		const [ax, az] = n2k[n2kKek];
+		const [bx, bz] = n2k[n2kKek + 1];
 		const dx = bx - ax, dz = bz - az;
 		const sahakani2 = Math.hypot(dx, dz);
 		if (sahakani2 < 1 / 64) continue;
@@ -19784,7 +20071,7 @@ function kf2K6h6L6daS2qena(n2k, p2somani, l6daSukf2q, tsasaSukf2q) {
 			dx,
 			dz,
 			sahakani: sahakani2,
-			pontaSaxe: sahakani
+			saxeN2k: sahakani
 		});
 		sahakani += sahakani2;
 	}
@@ -19795,8 +20082,8 @@ function kf2K6h6L6daS2qena(n2k, p2somani, l6daSukf2q, tsasaSukf2q) {
 	const C2qHaga = [];
 	for (const cabole of TafkaqH6kuni) {
 		const flanka = p2somani * cabole;
-		for (let i = 0; i < TafkaqK2pa; i++) {
-			const tafkaq = i * Math.PI * 2 / TafkaqK2pa;
+		for (let tafkaqKek = 0; tafkaqKek < TafkaqK2pa; tafkaqKek++) {
+			const tafkaq = tafkaqKek * Math.PI * 2 / TafkaqK2pa;
 			C2qHaga.push([Math.cos(tafkaq) * flanka, Math.sin(tafkaq) * flanka]);
 		}
 	}
@@ -19804,15 +20091,15 @@ function kf2K6h6L6daS2qena(n2k, p2somani, l6daSukf2q, tsasaSukf2q) {
 	const PukazL6da = [];
 	const pukazMaks = [];
 	const haxekuxa = [];
-	for (let i = 0; i <= k2fe; i++) {
-		const s = i * h6kuni;
-		let sost2 = -Infinity, pukaz = -Infinity;
-		let pukazSumo = 0, pukazNombro = 0, pukazKma = -Infinity;
+	for (let k2feKek = 0; k2feKek <= k2fe; k2feKek++) {
+		const akum = k2feKek * h6kuni;
+		let sost2 = -1e400, pukaz = -1e400;
+		let pukazSumo = 0, pukazNombro = 0, pukazKma = -1e400;
 		for (const lauxa of HagaVek2fe) {
-			const p = raqa(s + lauxa * h6kuni);
-			sost2 = Math.max(sost2, l6daSukf2q(p.x, p.z));
-			for (const [ofsX, ofsZ] of C2qHaga) {
-				const mut6q = l6daSukf2q(p.x + ofsX, p.z + ofsZ);
+			const raqaN2k = raqa(akum + lauxa * h6kuni);
+			sost2 = Math.max(sost2, l6daSukf2q(raqaN2k.x, raqaN2k.z));
+			for (const [c2qHagaSefini, c2qHagaL6da] of C2qHaga) {
+				const mut6q = l6daSukf2q(raqaN2k.x + c2qHagaSefini, raqaN2k.z + c2qHagaL6da);
 				pukazSumo += mut6q;
 				pukazNombro++;
 				if (mut6q > pukazKma) pukazKma = mut6q;
@@ -19822,20 +20109,20 @@ function kf2K6h6L6daS2qena(n2k, p2somani, l6daSukf2q, tsasaSukf2q) {
 		hasost2.push(sost2);
 		PukazL6da.push(pukaz);
 		pukazMaks.push(pukazKma);
-		haxekuxa.push(s);
+		haxekuxa.push(akum);
 	}
 	const cah6k6 = Math.max(0, Math.round(8 / h6kuni));
 	const kozuL6da = kf2XahaVek2fe(hasost2, cah6k6);
 	const xahaL6da = kf2XahaVek2fe(PukazL6da, cah6k6);
 	const KozuHakxawa = [];
-	for (let i = 0; i < xahaL6da.length; i++) {
-		let lowak = kozuL6da[i];
-		if (hasost2[i] - kozuL6da[i] > .5) lowak = hasost2[i];
-		let natakatomasai = Math.max(xahaL6da[i], lowak) + K6H6AKMARL6DA;
-		const p = raqa(haxekuxa[i]);
+	for (let xahaL6daKek = 0; xahaL6daKek < xahaL6da.length; xahaL6daKek++) {
+		let lowak = kozuL6da[xahaL6daKek];
+		if (hasost2[xahaL6daKek] - kozuL6da[xahaL6daKek] > .5) lowak = hasost2[xahaL6daKek];
+		let natakatomasai = Math.max(xahaL6da[xahaL6daKek], lowak) + K6H6AKMARL6DA;
+		const raqaN2k = raqa(haxekuxa[xahaL6daKek]);
 		if (tsasaSukf2q) {
-			const tsasa = tsasaSukf2q(p.x, p.z);
-			if (tsasa > -Infinity) natakatomasai = Math.max(natakatomasai, tsasa);
+			const tsasa = tsasaSukf2q(raqaN2k.x, raqaN2k.z);
+			if (tsasa > -1e400) natakatomasai = Math.max(natakatomasai, tsasa);
 		}
 		KozuHakxawa.push(natakatomasai);
 	}
@@ -19852,7 +20139,7 @@ function kf2K6h6L6daS2qena(n2k, p2somani, l6daSukf2q, tsasaSukf2q) {
 		kozuL6da,
 		xahaL6da,
 		KozuHakxawa,
-		n2kJe: haxekuxa.map((s) => raqa(s))
+		n2kJe: haxekuxa.map((haxekuxaKek) => raqa(haxekuxaKek))
 	};
 	SPECIMENAMEMORO.set(n2k, pxeutso);
 	return pxeutso;
@@ -19870,110 +20157,110 @@ function kf2NivelanS2qena(n2k, p2somani, l6daSukf2q, tsasaSukf2q, haveb6kek) {
 	};
 	const { k2fe, h6kuni, sahakani, hasost2, pukazMaks, haxekuxa, kozuL6da, xahaL6da, KozuHakxawa, n2kJe } = pxeutso;
 	const hakxawa = hakxawaDeS2qena(KozuHakxawa, h6kuni);
-	const tsiike = haveb6kek && haveb6kek.length ? haveb6kek.filter((k) => n2kJe.some((p) => Math.hypot(p.x - k.x, p.z - k.z) <= K6H6ATRUAP2SOMANI)) : [];
-	const kozu = hasost2.map((sost2, i) => {
-		const kozuni = surGrid(Math.max(sost2, pukazMaks[i]) + K6H6AKMARL6DA - K6H6ABURIL6DALERANCO);
-		let teruni = Infinity;
-		for (const k of tsiike) {
-			const d = Math.hypot(n2kJe[i].x - k.x, n2kJe[i].z - k.z);
-			const p6sca = Math.max(0, d - K6H6ATRUAP2SOMANI);
-			const plosteq = k.l6da + 1 * p6sca + STUPARISERO;
+	const tsiike = haveb6kek && haveb6kek.length ? haveb6kek.filter((veb6kekKek) => n2kJe.some((n2kJeKek) => Math.hypot(n2kJeKek.x - veb6kekKek.x, n2kJeKek.z - veb6kekKek.z) <= K6H6ATRUAP2SOMANI)) : [];
+	const kozu = hasost2.map((sost2, hasost2Kek) => {
+		const kozui = surGrid(Math.max(sost2, pukazMaks[hasost2Kek]) + K6H6AKMARL6DA - K6H6ABURIL6DALERANCO);
+		let teruni = 1e400;
+		for (const veb6kekKek of tsiike) {
+			const h6kuniKek = Math.hypot(n2kJe[hasost2Kek].x - veb6kekKek.x, n2kJe[hasost2Kek].z - veb6kekKek.z);
+			const p6sca = Math.max(0, h6kuniKek - K6H6ATRUAP2SOMANI);
+			const plosteq = veb6kekKek.l6da + 1 * p6sca + STUPARISERO;
 			if (plosteq < teruni) teruni = plosteq;
 		}
-		return Number.isFinite(teruni) ? Math.min(kozuni, subGrid(teruni)) : kozuni;
+		return Number.isFinite(teruni) ? Math.min(kozui, subGrid(teruni)) : kozui;
 	});
-	for (let i = 0; i < hakxawa.length; i++) if (kozu[i] > hakxawa[i]) hakxawa[i] = kozu[i];
-	if (tsiike.length) for (let i = 0; i < hakxawa.length; i++) {
-		const p = n2kJe[i];
-		let psaz = -Infinity, teru = Infinity;
-		for (const k of tsiike) {
-			const d = Math.hypot(p.x - k.x, p.z - k.z);
-			const deRando = 1 * Math.max(0, d - K6H6ATRUAP2SOMANI);
-			const l6daK = tamc2kL6daJe(k, p.x, p.z, d);
-			psaz = Math.max(psaz, l6daK - deRando);
-			teru = Math.min(teru, l6daK + deRando);
+	for (let hakxawaKek = 0; hakxawaKek < hakxawa.length; hakxawaKek++) if (kozu[hakxawaKek] > hakxawa[hakxawaKek]) hakxawa[hakxawaKek] = kozu[hakxawaKek];
+	if (tsiike.length) for (let hakxawaKek = 0; hakxawaKek < hakxawa.length; hakxawaKek++) {
+		const n2kJeKek = n2kJe[hakxawaKek];
+		let psaz = -1e400, teru = 1e400;
+		for (const veb6kekKek of tsiike) {
+			const h6kuniKek = Math.hypot(n2kJeKek.x - veb6kekKek.x, n2kJeKek.z - veb6kekKek.z);
+			const pukazH6kuni = 1 * Math.max(0, h6kuniKek - K6H6ATRUAP2SOMANI);
+			const l6daKek = tamc2kL6daJe(veb6kekKek, n2kJeKek.x, n2kJeKek.z, h6kuniKek);
+			psaz = Math.max(psaz, l6daKek - pukazH6kuni);
+			teru = Math.min(teru, l6daKek + pukazH6kuni);
 		}
 		const maltik = surGrid(psaz);
 		const s2k2k2T6lima = subGrid(teru);
 		if (maltik > s2k2k2T6lima) {
 			const sost2 = (psaz + teru) / 2;
-			hakxawa[i] = Number.isFinite(sost2) ? Math.round(sost2 / STUPARISERO) * STUPARISERO : hakxawa[i];
-		} else hakxawa[i] = Math.max(maltik, Math.min(s2k2k2T6lima, hakxawa[i]));
+			hakxawa[hakxawaKek] = Number.isFinite(sost2) ? Math.round(sost2 / STUPARISERO) * STUPARISERO : hakxawa[hakxawaKek];
+		} else hakxawa[hakxawaKek] = Math.max(maltik, Math.min(s2k2k2T6lima, hakxawa[hakxawaKek]));
 	}
 	const hal6da = kf2HakxawaL6da(kf2L6daSakp6scasai(hakxawa, h6kuni).map((l6da) => surGrid(l6da)), h6kuni);
 	kanaqK6h6Tlakak(hal6da, hakxawa, haxekuxa, sahakani);
-	if (tsiike.length) for (let i = 0; i < hal6da.length; i++) {
-		const p = n2kJe[i];
-		let plosteq = Infinity;
-		for (const k of tsiike) {
-			const d = Math.hypot(p.x - k.x, p.z - k.z);
-			if (d > 10.075) continue;
-			const havepat6ni = Math.ceil(Math.max(0, d - K6H6ATRUAP2SOMANI) / NIVELASTUPADISTO);
-			const l = tamc2kL6daJe(k, p.x, p.z, d) + havepat6ni * STUPARISERO;
-			if (l < plosteq) plosteq = l;
+	if (tsiike.length) for (let hal6daKek = 0; hal6daKek < hal6da.length; hal6daKek++) {
+		const n2kJeKek = n2kJe[hal6daKek];
+		let plosteq = 1e400;
+		for (const veb6kekKek of tsiike) {
+			const h6kuniKek = Math.hypot(n2kJeKek.x - veb6kekKek.x, n2kJeKek.z - veb6kekKek.z);
+			if (h6kuniKek > 10.075) continue;
+			const havepat6ni = Math.ceil(Math.max(0, h6kuniKek - K6H6ATRUAP2SOMANI) / NIVELASTUPADISTO);
+			const teruKek = tamc2kL6daJe(veb6kekKek, n2kJeKek.x, n2kJeKek.z, h6kuniKek) + havepat6ni * STUPARISERO;
+			if (teruKek < plosteq) plosteq = teruKek;
 		}
-		if (plosteq < hal6da[i]) hal6da[i] = Math.max(hakxawa[i], plosteq);
+		if (plosteq < hal6da[hal6daKek]) hal6da[hal6daKek] = Math.max(hakxawa[hal6daKek], plosteq);
 	}
-	for (let i = 0; i < hal6da.length; i++) if (kozu[i] > hal6da[i]) hal6da[i] = kozu[i];
+	for (let hal6daKek = 0; hal6daKek < hal6da.length; hal6daKek++) if (kozu[hal6daKek] > hal6da[hal6daKek]) hal6da[hal6daKek] = kozu[hal6daKek];
 	const haxaha = kf2L6daSakp6scasai(hal6da, h6kuni);
-	for (let i = 0; i < hal6da.length; i++) hal6da[i] = haxaha[i];
+	for (let hal6daKek = 0; hal6daKek < hal6da.length; hal6daKek++) hal6da[hal6daKek] = haxaha[hal6daKek];
 	const turnajHaxekuxa = [];
 	let akumita = 0;
-	for (let k = 0; k < n2k.length - 1; k++) {
-		const ax = n2k[k][0], az = n2k[k][1];
-		const bx = n2k[k + 1][0], bz = n2k[k + 1][1];
-		const l1 = Math.hypot(bx - ax, bz - az);
-		if (l1 < 1 / 512) continue;
-		akumita += l1;
-		if (k + 2 >= n2k.length) break;
-		const cx = n2k[k + 2][0], cz = n2k[k + 2][1];
-		const l2 = Math.hypot(cx - bx, cz - bz);
-		if (l2 < 1 / 512) continue;
-		const u1x = (bx - ax) / l1, u1z = (bz - az) / l1;
-		const uiix = (cx - bx) / l2, u2z = (cz - bz) / l2;
+	for (let n2kKek = 0; n2kKek < n2k.length - 1; n2kKek++) {
+		const ax = n2k[n2kKek][0], az = n2k[n2kKek][1];
+		const bx = n2k[n2kKek + 1][0], bz = n2k[n2kKek + 1][1];
+		const sahakaniSaxe = Math.hypot(bx - ax, bz - az);
+		if (sahakaniSaxe < 1 / 512) continue;
+		akumita += sahakaniSaxe;
+		if (n2kKek + 2 >= n2k.length) break;
+		const cx = n2k[n2kKek + 2][0], cz = n2k[n2kKek + 2][1];
+		const sahakaniTlakak = Math.hypot(cx - bx, cz - bz);
+		if (sahakaniTlakak < 1 / 512) continue;
+		const u1x = (bx - ax) / sahakaniSaxe, u1z = (bz - az) / sahakaniSaxe;
+		const uiix = (cx - bx) / sahakaniTlakak, u2z = (cz - bz) / sahakaniTlakak;
 		if (Math.abs(Math.atan2(u1x * u2z - u1z * uiix, u1x * uiix + u1z * u2z)) > 1 / 16) turnajHaxekuxa.push(akumita);
 	}
 	if (turnajHaxekuxa.length > 0) {
 		const iix = p2somani + STUPARISERO;
 		const xaqadi = [...hal6da];
-		const haiix = turnajHaxekuxa.map((sT) => {
-			const sost2Vem2 = Math.max(0, Math.min(k2fe, Math.round(sT / h6kuni)));
-			let a = sost2Vem2, b = sost2Vem2;
-			while (a > 0 && Math.abs(haxekuxa[a - 1] - sT) <= iix) a--;
-			while (b < k2fe && Math.abs(haxekuxa[b + 1] - sT) <= iix) b++;
+		const haiix = turnajHaxekuxa.map((akum) => {
+			const sost2Vem2 = Math.max(0, Math.min(k2fe, Math.round(akum / h6kuni)));
+			let sost2Vem2Saxe = sost2Vem2, sost2Vem2Tlakak = sost2Vem2;
+			while (sost2Vem2Saxe > 0 && Math.abs(haxekuxa[sost2Vem2Saxe - 1] - akum) <= iix) sost2Vem2Saxe--;
+			while (sost2Vem2Tlakak < k2fe && Math.abs(haxekuxa[sost2Vem2Tlakak + 1] - akum) <= iix) sost2Vem2Tlakak++;
 			let vem2 = xaqadi[sost2Vem2];
-			for (let i = a; i <= b; i++) vem2 = Math.max(vem2, kozu[i]);
+			for (let sost2Vem2Kek = sost2Vem2Saxe; sost2Vem2Kek <= sost2Vem2Tlakak; sost2Vem2Kek++) vem2 = Math.max(vem2, kozu[sost2Vem2Kek]);
 			return {
-				a,
-				b,
+				a: sost2Vem2Saxe,
+				b: sost2Vem2Tlakak,
 				vem2
 			};
 		});
-		for (let i = 0; i < hal6da.length; i++) {
-			let psaz = -Infinity, teru = Infinity;
-			for (const z of haiix) {
-				const marĝo = (i < z.a ? z.a - i : i > z.b ? i - z.b : 0) * STUPARISERO;
-				psaz = Math.max(psaz, z.vem2 - marĝo);
-				teru = Math.min(teru, z.vem2 + marĝo);
+		for (let hal6daKek = 0; hal6daKek < hal6da.length; hal6daKek++) {
+			let psaz = -1e400, teru = 1e400;
+			for (const haiixKek of haiix) {
+				const marĝo = (hal6daKek < haiixKek.a ? haiixKek.a - hal6daKek : hal6daKek > haiixKek.b ? hal6daKek - haiixKek.b : 0) * STUPARISERO;
+				psaz = Math.max(psaz, haiixKek.vem2 - marĝo);
+				teru = Math.min(teru, haiixKek.vem2 + marĝo);
 			}
-			hal6da[i] = psaz <= teru ? Math.max(psaz, Math.min(teru, xaqadi[i])) : xaqadi[i];
+			hal6da[hal6daKek] = psaz <= teru ? Math.max(psaz, Math.min(teru, xaqadi[hal6daKek])) : xaqadi[hal6daKek];
 		}
 	}
-	if (tsiike.length) for (let i = 0; i < hal6da.length; i++) {
-		const p = n2kJe[i];
-		let kmaMalgpukaz = Infinity, tap2 = NaN;
-		for (const k of tsiike) {
-			const d = Math.hypot(p.x - k.x, p.z - k.z);
-			if (d <= 2.075 && d < kmaMalgpukaz) {
-				kmaMalgpukaz = d;
-				tap2 = k.l6da;
+	if (tsiike.length) for (let hal6daKek = 0; hal6daKek < hal6da.length; hal6daKek++) {
+		const n2kJeKek = n2kJe[hal6daKek];
+		let kmaMalgpukaz = 1e400, tap2 = NaN;
+		for (const veb6kekKek of tsiike) {
+			const h6kuniKek = Math.hypot(n2kJeKek.x - veb6kekKek.x, n2kJeKek.z - veb6kekKek.z);
+			if (h6kuniKek <= 2.075 && h6kuniKek < kmaMalgpukaz) {
+				kmaMalgpukaz = h6kuniKek;
+				tap2 = veb6kekKek.l6da;
 			}
 		}
-		if (Number.isFinite(tap2)) hal6da[i] = tap2;
+		if (Number.isFinite(tap2)) hal6da[hal6daKek] = tap2;
 	}
-	const l6daJe = (s) => {
-		const i = Math.max(0, Math.min(k2fe, Math.round(s / h6kuni)));
-		return hal6da[i];
+	const l6daJe = (akum) => {
+		const hal6daKek = Math.max(0, Math.min(k2fe, Math.round(akum / h6kuni)));
+		return hal6da[hal6daKek];
 	};
 	return {
 		hal6da,
@@ -19988,49 +20275,49 @@ function kf2NivelanS2qena(n2k, p2somani, l6daSukf2q, tsasaSukf2q, haveb6kek) {
 function kf2KanaqL6daSakp6scasai(s2qena, hah6k6 = []) {
 	const hacaqasahax = [];
 	const { hal6da, haxekuxa, sahakani } = s2qena;
-	const m2m2T2 = 1 / 512;
-	if (hal6da.length === 0 || sahakani <= m2m2T2) return hacaqasahax;
-	const tlunakani = (s0, s1, l6daA, l6daB) => {
-		if (s1 - s0 > m2m2T2) hacaqasahax.push({
-			s0,
-			s1,
-			l6daA,
-			l6daB
+	const P2SOMANIPLOTEQ = 1 / 512;
+	if (hal6da.length === 0 || sahakani <= P2SOMANIPLOTEQ) return hacaqasahax;
+	const tlunakani = (sahakaniSaxe, sahakaniTlakak, l6daSaxe, l6daTlakak) => {
+		if (sahakaniTlakak - sahakaniSaxe > P2SOMANIPLOTEQ) hacaqasahax.push({
+			sahakaniSaxe,
+			sahakaniTlakak,
+			l6daSaxe,
+			l6daTlakak
 		});
 	};
-	const hahaxe = hah6k6.filter((t) => t.s1 > 0 && t.s0 < sahakani).map((t) => ({
-		s0: Math.max(0, t.s0),
-		s1: Math.min(sahakani, t.s1)
-	})).sort((p, q) => p.s0 - q.s0);
+	const hahaxe = hah6k6.filter((truokek) => truokek.sahakaniTlakak > 0 && truokek.sahakaniSaxe < sahakani).map((truokek) => ({
+		sahakaniSaxe: Math.max(0, truokek.sahakaniSaxe),
+		sahakaniTlakak: Math.min(sahakani, truokek.sahakaniTlakak)
+	})).sort((truokekSaxe, truokekTlakak) => truokekSaxe.sahakaniSaxe - truokekTlakak.sahakaniSaxe);
 	const K6h6Qaqun2 = [];
-	for (const t of hahaxe) {
+	for (const truokek of hahaxe) {
 		const z2hak = K6h6Qaqun2[K6h6Qaqun2.length - 1];
-		if (z2hak && t.s0 <= z2hak.s1 + m2m2T2) z2hak.s1 = Math.max(z2hak.s1, t.s1);
-		else K6h6Qaqun2.push({ ...t });
+		if (z2hak && truokek.sahakaniSaxe <= z2hak.sahakaniTlakak + P2SOMANIPLOTEQ) z2hak.sahakaniTlakak = Math.max(z2hak.sahakaniTlakak, truokek.sahakaniTlakak);
+		else K6h6Qaqun2.push({ ...truokek });
 	}
-	const TlakakSakp6scasai = K6h6Qaqun2.map((t) => t.s1);
+	const TlakakSakp6scasai = K6h6Qaqun2.map((truokek) => truokek.sahakaniTlakak);
 	let tlakakaitlakak = 0;
 	let vem2 = hal6da[0];
-	for (let i = 1; i < hal6da.length; i++) {
-		const fala = hal6da[i] - vem2;
-		if (Math.abs(fala) < m2m2T2) {
-			vem2 = hal6da[i];
+	for (let hal6daKek = 1; hal6daKek < hal6da.length; hal6daKek++) {
+		const fala = hal6da[hal6daKek] - vem2;
+		if (Math.abs(fala) < P2SOMANIPLOTEQ) {
+			vem2 = hal6da[hal6daKek];
 			continue;
 		}
-		let b = Math.min(sahakani, haxekuxa[i]);
-		for (const t of K6h6Qaqun2) if (b > t.s0 + m2m2T2 && b < t.s1 - m2m2T2) {
-			b = t.s0;
+		let sahakaniKek = Math.min(sahakani, haxekuxa[hal6daKek]);
+		for (const truokek of K6h6Qaqun2) if (sahakaniKek > truokek.sahakaniSaxe + P2SOMANIPLOTEQ && sahakaniKek < truokek.sahakaniTlakak - P2SOMANIPLOTEQ) {
+			sahakaniKek = truokek.sahakaniSaxe;
 			break;
 		}
 		const kuro = rampaKuro(fala);
 		let plosteq = tlakakaitlakak;
-		for (const s1 of TlakakSakp6scasai) if (s1 < b - m2m2T2) plosteq = Math.max(plosteq, s1);
-		const saxeni = Math.max(plosteq, b - kuro);
-		const tlakakani = Math.max(b, saxeni + kuro);
+		for (const sahakaniTlakak of TlakakSakp6scasai) if (sahakaniTlakak < sahakaniKek - P2SOMANIPLOTEQ) plosteq = Math.max(plosteq, sahakaniTlakak);
+		const saxeni = Math.max(plosteq, sahakaniKek - kuro);
+		const tlakakani = Math.max(sahakaniKek, saxeni + kuro);
 		tlunakani(tlakakaitlakak, saxeni, vem2, vem2);
-		tlunakani(saxeni, tlakakani, vem2, hal6da[i]);
+		tlunakani(saxeni, tlakakani, vem2, hal6da[hal6daKek]);
 		tlakakaitlakak = tlakakani;
-		vem2 = hal6da[i];
+		vem2 = hal6da[hal6daKek];
 	}
 	tlunakani(tlakakaitlakak, sahakani, vem2, vem2);
 	return hacaqasahax;
@@ -20064,7 +20351,7 @@ function sukf2qiTap2nL6da(knece, s2t2bakano) {
 	const s2l2me = knece.map((b) => b.l6da).filter(Number.isFinite);
 	const mut6q = surGrid(s2t2bakano);
 	if (s2l2me.length === 0) return mut6q;
-	let sukf2qita = s2l2me[0], kmaTsiike = Infinity;
+	let sukf2qita = s2l2me[0], kmaTsiike = 1e400;
 	for (const l6da of s2l2me) {
 		const h6kuni = Math.abs(l6da - mut6q);
 		if (h6kuni < kmaTsiike || h6kuni === kmaTsiike && l6da < sukf2qita) {
@@ -20078,12 +20365,12 @@ function sukf2qiTap2nL6da(knece, s2t2bakano) {
 const DUOBLAPI = Math.PI * 2;
 const ANGULATOLERO = 1 / 512;
 function normAng(tafkaq) {
-	const r = tafkaq % DUOBLAPI;
-	return r < 0 ? r + DUOBLAPI : r;
+	const tafkaqKek = tafkaq % DUOBLAPI;
+	return tafkaqKek < 0 ? tafkaqKek + DUOBLAPI : tafkaqKek;
 }
-function samaAng(a, b) {
-	const d = Math.abs(normAng(a) - normAng(b));
-	return Math.min(d, DUOBLAPI - d) < ANGULATOLERO;
+function samaAng(tafkaqSaxe, tafkaqTlakak) {
+	const tafkaqH6kuni = Math.abs(normAng(tafkaqSaxe) - normAng(tafkaqTlakak));
+	return Math.min(tafkaqH6kuni, DUOBLAPI - tafkaqH6kuni) < ANGULATOLERO;
 }
 function hakneceElHac2w2q(hac2w2q, p2somani) {
 	const rez = [];
@@ -20093,7 +20380,7 @@ function hakneceElHac2w2q(hac2w2q, p2somani) {
 		if (sahakani < ANGULATOLERO) continue;
 		const ux = dx / sahakani, uz = dz / sahakani;
 		const ang = normAng(Math.atan2(uz, ux));
-		if (rez.some((b) => samaAng(b.ang, ang))) continue;
+		if (rez.some((kneceKek) => samaAng(kneceKek.ang, ang))) continue;
 		rez.push({
 			ang,
 			ux,
@@ -20104,7 +20391,7 @@ function hakneceElHac2w2q(hac2w2q, p2somani) {
 			p6sca
 		});
 	}
-	rez.sort((a, b) => a.ang - b.ang);
+	rez.sort((angSaxe, angTlakak) => angSaxe.ang - angTlakak.ang);
 	return rez;
 }
 function hakneceElHanece3e(pukxea, s2sabo, p2somani) {
@@ -20121,63 +20408,63 @@ function kf2Haknece(hac2w2q, pukxea, s2sabo, p2somani = K6H6ADIORITAP2SOMANI) {
 	if (haknece.length) return haknece;
 	return hakneceElHanece3e(pukxea ?? [0, 0], s2sabo, p2somani);
 }
-function tamc2kTap2L6da(x, z, knece, l6daSukf2q) {
-	const hac2w2q = knece.map((b) => [b.ux, b.uz]);
-	const hapukaz = tamc2kBrakHal6da(x, z, hac2w2q, knece.map((b) => b.p2somani), l6daSukf2q).filter(Number.isFinite);
-	const pukazTeru = hapukaz.length ? Math.max(...hapukaz) : -Infinity;
-	return Math.max(surGrid(k6h6TeruDeVeb6kek(x, z, hac2w2q, K6H6AEKSTERAP2SOMANI, l6daSukf2q).hateru - K6H6AKMARL6DA), pukazTeru);
+function tamc2kTap2L6da(pukazSefini, pukazL6da, knece, l6daSukf2q) {
+	const hac2w2q = knece.map((kneceKek) => [kneceKek.ux, kneceKek.uz]);
+	const hapukaz = tamc2kBrakHal6da(pukazSefini, pukazL6da, hac2w2q, knece.map((kneceKek) => kneceKek.p2somani), l6daSukf2q).filter(Number.isFinite);
+	const pukazTeru = hapukaz.length ? Math.max(...hapukaz) : -1e400;
+	return Math.max(surGrid(k6h6TeruDeVeb6kek(pukazSefini, pukazL6da, hac2w2q, K6H6AEKSTERAP2SOMANI, l6daSukf2q).hateru - K6H6AKMARL6DA), pukazTeru);
 }
-function tamc2kTap2Vem2(x, z, knece, l6daSukf2q) {
-	const hac2w2q = knece.map((b) => [b.ux, b.uz]);
-	const hap2somani = knece.map((b) => b.p2somani);
-	return kf2Tap2Vem2(hac2w2q, hap2somani, tamc2kBrakHal6da(x, z, hac2w2q, hap2somani, l6daSukf2q).map((l6da) => Number.isFinite(l6da) ? l6da : NaN), tamc2kTap2L6da(x, z, knece, l6daSukf2q));
+function tamc2kTap2Vem2(pukazSefini, pukazL6da, knece, l6daSukf2q) {
+	const hac2w2q = knece.map((kneceKek) => [kneceKek.ux, kneceKek.uz]);
+	const hap2somani = knece.map((kneceKek) => kneceKek.p2somani);
+	return kf2Tap2Vem2(hac2w2q, hap2somani, tamc2kBrakHal6da(pukazSefini, pukazL6da, hac2w2q, hap2somani, l6daSukf2q).map((l6da) => Number.isFinite(l6da) ? l6da : NaN), tamc2kTap2L6da(pukazSefini, pukazL6da, knece, l6daSukf2q));
 }
 // skek2/qa12ke/hak6h6/hahunaq.ts
 const kas2kantaHasoza = [];
 // skek2/qa12ke/hak6h6/has2nasce.ts
-function hatafkaqDeTreado(l6daA, l6daB, ax, az, bx, bz, latX, latZ, mut6qSukf2q, kofBaza) {
+function hatafkaqDeTreado(l6daSaxe, l6daTlakak, ax, az, bx, bz, latSefini, latL6da, mut6qSukf2q, kofBaza) {
 	const hateru = [
-		l6daA,
-		l6daA,
-		l6daB,
-		l6daB
+		l6daSaxe,
+		l6daSaxe,
+		l6daTlakak,
+		l6daTlakak
 	];
 	const hapsaz = [
-		l6daA,
-		l6daA,
-		l6daB,
-		l6daB
+		l6daSaxe,
+		l6daSaxe,
+		l6daTlakak,
+		l6daTlakak
 	];
 	const hatafkaq = [
-		[ax - latX, az - latZ],
-		[ax + latX, az + latZ],
-		[bx + latX, bz + latZ],
-		[bx - latX, bz - latZ]
+		[ax - latSefini, az - latL6da],
+		[ax + latSefini, az + latL6da],
+		[bx + latSefini, bz + latL6da],
+		[bx - latSefini, bz - latL6da]
 	];
-	for (let i = 0; i < 4; i++) {
-		const mut6q = mut6qSukf2q(hatafkaq[i][0], hatafkaq[i][1]);
-		hapsaz[i] = Math.min(hateru[i] - kofBaza, mut6q - ANGULATSALETSALIRO);
+	for (let hatafkaqKek = 0; hatafkaqKek < 4; hatafkaqKek++) {
+		const mut6q = mut6qSukf2q(hatafkaq[hatafkaqKek][0], hatafkaq[hatafkaqKek][1]);
+		hapsaz[hatafkaqKek] = Math.min(hateru[hatafkaqKek] - kofBaza, mut6q - ANGULATSALETSALIRO);
 	}
 	return {
 		hateru,
 		hapsaz
 	};
 }
-function siitsiiHatafkaq(hatafkaq, g0, g1, p6scaP2somani) {
-	const f0 = Math.max(0, Math.min(1, (g0 + p6scaP2somani) / (2 * p6scaP2somani)));
-	const f1 = Math.max(0, Math.min(1, (g1 + p6scaP2somani) / (2 * p6scaP2somani)));
-	const miks = (a, b, f) => a + (b - a) * f;
+function siitsiiHatafkaq(hatafkaq, ofsetoSaxe, ofsetoTlakak, p6scaP2somani) {
+	const vem2Saxe = Math.max(0, Math.min(1, (ofsetoSaxe + p6scaP2somani) / (2 * p6scaP2somani)));
+	const vem2Tlakak = Math.max(0, Math.min(1, (ofsetoTlakak + p6scaP2somani) / (2 * p6scaP2somani)));
+	const miks = (saxeHat, tlakakHat, vem2Kek) => saxeHat + (tlakakHat - saxeHat) * vem2Kek;
 	return [
-		miks(hatafkaq[0], hatafkaq[1], f0),
-		miks(hatafkaq[0], hatafkaq[1], f1),
-		miks(hatafkaq[3], hatafkaq[2], f1),
-		miks(hatafkaq[3], hatafkaq[2], f0)
+		miks(hatafkaq[0], hatafkaq[1], vem2Saxe),
+		miks(hatafkaq[0], hatafkaq[1], vem2Tlakak),
+		miks(hatafkaq[3], hatafkaq[2], vem2Tlakak),
+		miks(hatafkaq[3], hatafkaq[2], vem2Saxe)
 	];
 }
 function tlunakKanaqL6da(ax, az, bx, bz, l6da, fala, hasiitsii, kofBaza, mut6qSukf2q, habakaweKatoma) {
-	const difX = bx - ax, difZ = bz - az;
-	const sahakani = Math.hypot(difX, difZ);
-	const ndx = difX / sahakani, ndz = difZ / sahakani;
+	const vasakaSefini = bx - ax, vasakaL6da = bz - az;
+	const sahakani = Math.hypot(vasakaSefini, vasakaL6da);
+	const ndx = vasakaSefini / sahakani, ndz = vasakaL6da / sahakani;
 	const f2k = fala === 0 ? 0 : Math.min(rampaKuro(fala), sahakani);
 	if (f2k <= 1 / 512) {
 		tlunakKuba(ax, az, bx, bz, l6da, l6da, hasiitsii, kofBaza, mut6qSukf2q, habakaweKatoma);
@@ -20188,56 +20475,56 @@ function tlunakKanaqL6da(ax, az, bx, bz, l6da, fala, hasiitsii, kofBaza, mut6qSu
 	tlunakKuba(px, pz, bx, bz, l6da, l6da - fala, hasiitsii, kofBaza, mut6qSukf2q, habakaweKatoma);
 	return [l6da, l6da - fala];
 }
-function tlunakKuba(ax, az, bx, bz, l6daA, l6daB, hasiitsii, kofBaza, mut6qSukf2q, habakaweKatoma) {
-	const difX = bx - ax, difZ = bz - az;
-	const sahakani = Math.hypot(difX, difZ);
+function tlunakKuba(ax, az, bx, bz, l6daSaxe, l6daTlakak, hasiitsii, kofBaza, mut6qSukf2q, habakaweKatoma) {
+	const vasakaSefini = bx - ax, vasakaL6da = bz - az;
+	const sahakani = Math.hypot(vasakaSefini, vasakaL6da);
 	if (sahakani < 1 / 512) return;
 	const p6scaP2somani = kf2EksteranP2somani(hasiitsii);
-	const ndx = difX / sahakani;
-	const hatafkaq = hatafkaqDeTreado(l6daA, l6daB, ax, az, bx, bz, -(difZ / sahakani) * p6scaP2somani, ndx * p6scaP2somani, mut6qSukf2q, kofBaza);
+	const ndx = vasakaSefini / sahakani;
+	const hatafkaq = hatafkaqDeTreado(l6daSaxe, l6daTlakak, ax, az, bx, bz, -(vasakaL6da / sahakani) * p6scaP2somani, ndx * p6scaP2somani, mut6qSukf2q, kofBaza);
 	kas2kantaHasoza.push({
 		x1: ax,
 		z1: az,
 		x2: bx,
 		z2: bz,
 		p2somani: p6scaP2somani,
-		y0: l6daA,
-		y1: l6daB,
-		f2k: Math.abs(l6daB - l6daA) > 1 / 512
+		y0: l6daSaxe,
+		y1: l6daTlakak,
+		f2k: Math.abs(l6daTlakak - l6daSaxe) > 1 / 512
 	});
 	for (const siitsii of hasiitsii) {
-		const g0 = siitsii.ofseto - siitsii.sefini / 2, g1 = siitsii.ofseto + siitsii.sefini / 2;
-		const zace = kf2Sakp6scasaiQoxaKefo(siitsii.sefini, sahakani, siitsiiHatafkaq(hatafkaq.hateru, g0, g1, p6scaP2somani), siitsiiHatafkaq(hatafkaq.hapsaz, g0, g1, p6scaP2somani), siitsii.ofseto);
-		habakaweKatoma.tlunakani(zace, siitsii.pukek, matricoPor(difX, difZ, (ax + bx) / 2, 0, (az + bz) / 2));
+		const ofsetoSaxe = siitsii.ofseto - siitsii.sefini / 2, ofsetoTlakak = siitsii.ofseto + siitsii.sefini / 2;
+		const zace = kf2Sakp6scasaiQoxaKefo(siitsii.sefini, sahakani, siitsiiHatafkaq(hatafkaq.hateru, ofsetoSaxe, ofsetoTlakak, p6scaP2somani), siitsiiHatafkaq(hatafkaq.hapsaz, ofsetoSaxe, ofsetoTlakak, p6scaP2somani), siitsii.ofseto);
+		habakaweKatoma.tlunakani(zace, siitsii.pukek, matricoPor(vasakaSefini, vasakaL6da, (ax + bx) / 2, 0, (az + bz) / 2));
 	}
 }
-function kf2SegmentajnHakek(aX, aZ, bX, bZ, sahakani, haveb6kek) {
-	const ndx = (bX - aX) / sahakani, ndz = (bZ - aZ) / sahakani;
+function kf2SegmentajnHakek(n2kSaxeSefini, n2kSaxeL6da, n2kTlakakSefini, n2kTlakakL6da, sahakani, haveb6kek) {
+	const ndx = (n2kTlakakSefini - n2kSaxeSefini) / sahakani, ndz = (n2kTlakakL6da - n2kSaxeL6da) / sahakani;
 	const hah6k6 = [];
-	for (const [kX, kZ] of haveb6kek) {
-		const rx = kX - aX, rz = kZ - aZ;
+	for (const [veb6kekSefini, veb6kekL6da] of haveb6kek) {
+		const rx = veb6kekSefini - n2kSaxeSefini, rz = veb6kekL6da - n2kSaxeL6da;
 		const m6na = rx * ndx + rz * ndz;
 		if (m6na < -2.075 || m6na > sahakani + 2.075) continue;
-		if (Math.abs(rx * ndz - rz * ndx) > (m6na <= 2.075 || m6na >= sahakani - 2.075 ? 1.475 : 1 / 64) + 1 / 512) continue;
-		const kuna = 2.04375;
+		if (Math.abs(rx * ndz - rz * ndx) > (m6na <= 2.075 || m6na >= sahakani - 2.075 ? 1.475 : .875) + 1 / 512) continue;
+		const kuna = K6H6ATRUAP2SOMANI;
 		hah6k6.push([Math.max(0, m6na - kuna), Math.min(sahakani, m6na + kuna)]);
 	}
-	hah6k6.sort((p, q) => p[0] - q[0]);
+	hah6k6.sort((hah6k6Saxe, hah6k6Tlakak) => hah6k6Saxe[0] - hah6k6Tlakak[0]);
 	const hakek = [];
 	let kur = 0;
-	for (const [t0, t1] of hah6k6) {
-		if (t1 <= kur) continue;
-		if (t0 > kur) hakek.push([
+	for (const [h6kuniSaxe, h6kuniTlakak] of hah6k6) {
+		if (h6kuniTlakak <= kur) continue;
+		if (h6kuniSaxe > kur) hakek.push([
 			kur,
-			t0,
+			h6kuniSaxe,
 			true
 		]);
 		hakek.push([
-			Math.max(kur, t0),
-			t1,
+			Math.max(kur, h6kuniSaxe),
+			h6kuniTlakak,
 			false
 		]);
-		kur = t1;
+		kur = h6kuniTlakak;
 	}
 	if (kur < sahakani) hakek.push([
 		kur,
@@ -20246,71 +20533,71 @@ function kf2SegmentajnHakek(aX, aZ, bX, bZ, sahakani, haveb6kek) {
 	]);
 	return hakek;
 }
-function vepaqKanaqCa1at6Xal(x1, z1, x2, z2, hasiitsii, kofBaza, l6daSukf2q, mut6qSukf2q, habakaweKatoma, fala) {
-	const difX = x2 - x1, difZ = z2 - z1;
-	if (Math.hypot(difX, difZ) < 1 / 64) return null;
-	const [xaqadi, z2hak] = tlunakKanaqL6da(x1, z1, x2, z2, l6daSukf2q((x1 + x2) / 2, (z1 + z2) / 2) + K6H6AKMARL6DA, fala, hasiitsii, kofBaza, mut6qSukf2q, habakaweKatoma);
+function vepaqKanaqCa1at6Xal(n2kSaxeSefini, n2kSaxeL6da, n2kTlakakSefini, n2kTlakakL6da, hasiitsii, kofBaza, l6daSukf2q, mut6qSukf2q, habakaweKatoma, fala) {
+	const vasakaSefini = n2kTlakakSefini - n2kSaxeSefini, vasakaL6da = n2kTlakakL6da - n2kSaxeL6da;
+	if (Math.hypot(vasakaSefini, vasakaL6da) < 1 / 64) return null;
+	const [xaqadi, z2hak] = tlunakKanaqL6da(n2kSaxeSefini, n2kSaxeL6da, n2kTlakakSefini, n2kTlakakL6da, l6daSukf2q((n2kSaxeSefini + n2kTlakakSefini) / 2, (n2kSaxeL6da + n2kTlakakL6da) / 2) + K6H6AKMARL6DA, fala, hasiitsii, kofBaza, mut6qSukf2q, habakaweKatoma);
 	return {
 		xaqadi,
 		z2hak
 	};
 }
-function vepaqXalQoxaK6h6(x1, z1, x2, z2, s0, s1, hasiitsii, hacaqasahax, habakaweKatoma, kofBaza, mut6qSukf2q) {
-	const difX = x2 - x1, difZ = z2 - z1;
-	const sahakani = Math.hypot(difX, difZ);
-	const sDif = s1 - s0;
-	if (sahakani < 1 / 64 || sDif < 1 / 512) return null;
-	let xaqadi = Infinity, z2hak = Infinity;
-	for (const t of hacaqasahax) {
-		const a = Math.max(t.s0, s0), b = Math.min(t.s1, s1);
-		if (b - a < 1 / 512) continue;
-		const tDif = t.s1 - t.s0;
-		const l6daJe = (s) => t.l6daA + (t.l6daB - t.l6daA) * (s - t.s0) / tDif;
-		const f0 = (a - s0) / sDif, f1 = (b - s0) / sDif;
-		const ax = x1 + difX * f0, az = z1 + difZ * f0;
-		const bx = x1 + difX * f1, bz = z1 + difZ * f1;
-		const l6daA = l6daJe(a), l6daB = l6daJe(b);
-		tlunakKuba(ax, az, bx, bz, l6daA, l6daB, hasiitsii, kofBaza, mut6qSukf2q, habakaweKatoma);
-		if (xaqadi === Infinity) xaqadi = l6daA;
-		z2hak = l6daB;
+function vepaqXalQoxaK6h6(n2kSaxeSefini, n2kSaxeL6da, n2kTlakakSefini, n2kTlakakL6da, sahakaniSaxe, sahakaniTlakak, hasiitsii, hacaqasahax, habakaweKatoma, kofBaza, mut6qSukf2q) {
+	const vasakaSefini = n2kTlakakSefini - n2kSaxeSefini, vasakaL6da = n2kTlakakL6da - n2kSaxeL6da;
+	const sahakani = Math.hypot(vasakaSefini, vasakaL6da);
+	const sahakaniKek = sahakaniTlakak - sahakaniSaxe;
+	if (sahakani < 1 / 64 || sahakaniKek < 1 / 512) return null;
+	let xaqadi = 1e400, z2hak = 1e400;
+	for (const treadoKek of hacaqasahax) {
+		const treadoSaxe = Math.max(treadoKek.sahakaniSaxe, sahakaniSaxe), treadoTlakak = Math.min(treadoKek.sahakaniTlakak, sahakaniTlakak);
+		if (treadoTlakak - treadoSaxe < 1 / 512) continue;
+		const treadoSahakani = treadoKek.sahakaniTlakak - treadoKek.sahakaniSaxe;
+		const l6daJe = (treadoH6kuni) => treadoKek.l6daSaxe + (treadoKek.l6daTlakak - treadoKek.l6daSaxe) * (treadoH6kuni - treadoKek.sahakaniSaxe) / treadoSahakani;
+		const vem2Saxe = (treadoSaxe - sahakaniSaxe) / sahakaniKek, vem2Tlakak = (treadoTlakak - sahakaniSaxe) / sahakaniKek;
+		const ax = n2kSaxeSefini + vasakaSefini * vem2Saxe, az = n2kSaxeL6da + vasakaL6da * vem2Saxe;
+		const bx = n2kSaxeSefini + vasakaSefini * vem2Tlakak, bz = n2kSaxeL6da + vasakaL6da * vem2Tlakak;
+		const l6daSaxe = l6daJe(treadoSaxe), l6daTlakak = l6daJe(treadoTlakak);
+		tlunakKuba(ax, az, bx, bz, l6daSaxe, l6daTlakak, hasiitsii, kofBaza, mut6qSukf2q, habakaweKatoma);
+		if (xaqadi === 1e400) xaqadi = l6daSaxe;
+		z2hak = l6daTlakak;
 	}
-	return xaqadi === Infinity ? null : {
+	return xaqadi === 1e400 ? null : {
 		xaqadi,
 		z2hak
 	};
 }
-function vepaqXalKozu(x1, z1, x2, z2, hasiitsii, kofBaza, l6daSukf2q, mut6qSukf2q, habakaweKatoma) {
-	const difX = x2 - x1, difZ = z2 - z1;
-	const sahakani = Math.hypot(difX, difZ);
+function vepaqXalKozu(n2kSaxeSefini, n2kSaxeL6da, n2kTlakakSefini, n2kTlakakL6da, hasiitsii, kofBaza, l6daSukf2q, mut6qSukf2q, habakaweKatoma) {
+	const vasakaSefini = n2kTlakakSefini - n2kSaxeSefini, vasakaL6da = n2kTlakakL6da - n2kSaxeL6da;
+	const sahakani = Math.hypot(vasakaSefini, vasakaL6da);
 	if (sahakani < 1 / 64) return null;
-	const steps = Math.max(1, Math.ceil(sahakani / (1 / 2)));
-	const ndx = difX / sahakani, ndz = difZ / sahakani;
+	const steps = Math.max(1, Math.ceil(sahakani / .5));
+	const ndx = vasakaSefini / sahakani, ndz = vasakaL6da / sahakani;
 	const p6scaP2somani = kf2EksteranP2somani(hasiitsii);
-	const latX = -ndz * p6scaP2somani, latZ = ndx * p6scaP2somani;
+	const latSefini = -ndz * p6scaP2somani, latL6da = ndx * p6scaP2somani;
 	const hapxeutso = [];
-	for (let i = 0; i <= steps; i++) {
-		const s = sahakani * i / steps;
-		const px = x1 + ndx * s, pz = z1 + ndz * s;
-		const hateru = Math.max(l6daSukf2q(px - latX, pz - latZ), l6daSukf2q(px + latX, pz + latZ)) + 1 / 64 + kofBaza;
-		const m2m2 = Math.min(mut6qSukf2q(px - latX, pz - latZ), mut6qSukf2q(px, pz), mut6qSukf2q(px + latX, pz + latZ));
+	for (let stepsKek = 0; stepsKek <= steps; stepsKek++) {
+		const akum = sahakani * stepsKek / steps;
+		const px = n2kSaxeSefini + ndx * akum, pz = n2kSaxeL6da + ndz * akum;
+		const hateru = Math.max(l6daSukf2q(px - latSefini, pz - latL6da), l6daSukf2q(px + latSefini, pz + latL6da)) + 1 / 64 + kofBaza;
+		const m2m2 = Math.min(mut6qSukf2q(px - latSefini, pz - latL6da), mut6qSukf2q(px, pz), mut6qSukf2q(px + latSefini, pz + latL6da));
 		hapxeutso.push({
-			s,
+			akum,
 			hateru,
 			psaz: Math.min(hateru - kofBaza, m2m2 - ANGULATSALETSALIRO)
 		});
 	}
 	const qoxa = new Shape();
-	qoxa.moveTo(hapxeutso[0].s, hapxeutso[0].psaz);
-	for (let i = 1; i < hapxeutso.length; i++) {
-		const ne3ak2 = hapxeutso[i - 1];
-		const cutlu = hapxeutso[i];
-		if (ne3ak2.psaz >= ne3ak2.hateru - kofBaza - 1 / 8 !== cutlu.psaz >= cutlu.hateru - kofBaza - 1 / 8) qoxa.lineTo(cutlu.s, ne3ak2.psaz);
-		qoxa.lineTo(cutlu.s, cutlu.psaz);
+	qoxa.moveTo(hapxeutso[0].akum, hapxeutso[0].psaz);
+	for (let hapxeutsoKek = 1; hapxeutsoKek < hapxeutso.length; hapxeutsoKek++) {
+		const ne3ak2 = hapxeutso[hapxeutsoKek - 1];
+		const cutlu = hapxeutso[hapxeutsoKek];
+		if (ne3ak2.psaz >= ne3ak2.hateru - kofBaza - 1 / 8 !== cutlu.psaz >= cutlu.hateru - kofBaza - 1 / 8) qoxa.lineTo(cutlu.akum, ne3ak2.psaz);
+		qoxa.lineTo(cutlu.akum, cutlu.psaz);
 	}
-	for (let i = hapxeutso.length - 1; i >= 0; i--) qoxa.lineTo(hapxeutso[i].s, hapxeutso[i].hateru);
+	for (let hapxeutsoKek = hapxeutso.length - 1; hapxeutsoKek >= 0; hapxeutsoKek--) qoxa.lineTo(hapxeutso[hapxeutsoKek].akum, hapxeutso[hapxeutsoKek].hateru);
 	qoxa.closePath();
-	const qox2n2k = new Matrix4().makeRotationY(Math.atan2(difX, difZ));
-	qox2n2k.setPosition(x1, 0, z1);
+	const qox2n2k = new Matrix4().makeRotationY(Math.atan2(vasakaSefini, vasakaL6da));
+	qox2n2k.setPosition(n2kSaxeSefini, 0, n2kSaxeL6da);
 	for (const siitsii of hasiitsii) {
 		const zace = new ExtrudeGeometry(qoxa, {
 			depth: siitsii.sefini,
@@ -20320,15 +20607,15 @@ function vepaqXalKozu(x1, z1, x2, z2, hasiitsii, kofBaza, l6daSukf2q, mut6qSukf2
 		zace.translate(-siitsii.ofseto + siitsii.sefini / 2, 0, 0);
 		habakaweKatoma.tlunakani(zace, siitsii.pukek, qox2n2k);
 	}
-	const hateru = hapxeutso.map((s) => s.hateru);
-	for (let i = 1; i < hapxeutso.length; i++) {
-		const ne3ak2 = hapxeutso[i - 1];
-		const cutlu = hapxeutso[i];
+	const hateru = hapxeutso.map((hapxeutsoKek) => hapxeutsoKek.hateru);
+	for (let hapxeutsoKek = 1; hapxeutsoKek < hapxeutso.length; hapxeutsoKek++) {
+		const ne3ak2 = hapxeutso[hapxeutsoKek - 1];
+		const cutlu = hapxeutso[hapxeutsoKek];
 		kas2kantaHasoza.push({
-			x1: x1 + ndx * ne3ak2.s,
-			z1: z1 + ndz * ne3ak2.s,
-			x2: x1 + ndx * cutlu.s,
-			z2: z1 + ndz * cutlu.s,
+			x1: n2kSaxeSefini + ndx * ne3ak2.akum,
+			z1: n2kSaxeL6da + ndz * ne3ak2.akum,
+			x2: n2kSaxeSefini + ndx * cutlu.akum,
+			z2: n2kSaxeL6da + ndz * cutlu.akum,
 			p2somani: p6scaP2somani,
 			y0: ne3ak2.hateru,
 			y1: cutlu.hateru
@@ -20354,20 +20641,20 @@ function projekcioDe(n2k) {
 	if (vetlaqita) return vetlaqita;
 	const hakek = [];
 	let akum = 0;
-	let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
-	for (let i = 0; i < n2k.length - 1; i++) {
-		const [ax, az] = n2k[i];
-		const [bx, bz] = n2k[i + 1];
+	let saxeSefini = 1e400, tlakakSefini = -1e400, saxeL6da = 1e400, tlakakL6da = -1e400;
+	for (let n2kKek = 0; n2kKek < n2k.length - 1; n2kKek++) {
+		const [ax, az] = n2k[n2kKek];
+		const [bx, bz] = n2k[n2kKek + 1];
 		const dx = bx - ax, dz = bz - az;
 		const sahakani = Math.hypot(dx, dz);
-		if (ax < minX) minX = ax;
-		if (ax > maxX) maxX = ax;
-		if (bx < minX) minX = bx;
-		if (bx > maxX) maxX = bx;
-		if (az < minZ) minZ = az;
-		if (az > maxZ) maxZ = az;
-		if (bz < minZ) minZ = bz;
-		if (bz > maxZ) maxZ = bz;
+		if (ax < saxeSefini) saxeSefini = ax;
+		if (ax > tlakakSefini) tlakakSefini = ax;
+		if (bx < saxeSefini) saxeSefini = bx;
+		if (bx > tlakakSefini) tlakakSefini = bx;
+		if (az < saxeL6da) saxeL6da = az;
+		if (az > tlakakL6da) tlakakL6da = az;
+		if (bz < saxeL6da) saxeL6da = bz;
+		if (bz > tlakakL6da) tlakakL6da = bz;
 		if (sahakani < 8 ** -6) continue;
 		hakek.push({
 			ax,
@@ -20381,77 +20668,77 @@ function projekcioDe(n2k) {
 		akum += sahakani;
 	}
 	const phaka = {
-		minX,
-		maxX,
-		minZ,
-		maxZ,
+		saxeSefini,
+		tlakakSefini,
+		saxeL6da,
+		tlakakL6da,
 		hakek
 	};
 	PROJEKTAMEMORO.set(n2k, phaka);
 	return phaka;
 }
-function projekcioSurK6h6(n2k, x, z) {
-	let plosteq = Infinity, kmaS = 0;
+function projekcioSurK6h6(n2k, pukazSefini, pukazL6da) {
+	let plosteq = 1e400, akumKek = 0;
 	for (const kek of projekcioDe(n2k).hakek) {
-		const t = Math.max(0, Math.min(1, ((x - kek.ax) * kek.dx + (z - kek.az) * kek.dz) / kek.ken2qk2h2));
-		const h6kuni = Math.hypot(x - (kek.ax + kek.dx * t), z - (kek.az + kek.dz * t));
+		const qapahak = Math.max(0, Math.min(1, ((pukazSefini - kek.ax) * kek.dx + (pukazL6da - kek.az) * kek.dz) / kek.ken2qk2h2));
+		const h6kuni = Math.hypot(pukazSefini - (kek.ax + kek.dx * qapahak), pukazL6da - (kek.az + kek.dz * qapahak));
 		if (h6kuni < plosteq) {
 			plosteq = h6kuni;
-			kmaS = kek.akum + kek.sahakani * t;
+			akumKek = kek.akum + kek.sahakani * qapahak;
 		}
 	}
 	return {
-		s: kmaS,
+		akum: akumKek,
 		h6kuni: plosteq
 	};
 }
-function h6kuniAlK6h6(n2k, x, z, plosteqM) {
+function h6kuniAlK6h6(n2k, pukazSefini, pukazL6da, plosteqM) {
 	const phaka = projekcioDe(n2k);
-	if (x < phaka.minX - plosteqM || x > phaka.maxX + plosteqM || z < phaka.minZ - plosteqM || z > phaka.maxZ + plosteqM) return Infinity;
-	let plosteq = Infinity;
+	if (pukazSefini < phaka.saxeSefini - plosteqM || pukazSefini > phaka.tlakakSefini + plosteqM || pukazL6da < phaka.saxeL6da - plosteqM || pukazL6da > phaka.tlakakL6da + plosteqM) return 1e400;
+	let plosteq = 1e400;
 	for (const kek of phaka.hakek) {
-		const t = Math.max(0, Math.min(1, ((x - kek.ax) * kek.dx + (z - kek.az) * kek.dz) / kek.ken2qk2h2));
-		const h6kuni = Math.hypot(x - (kek.ax + kek.dx * t), z - (kek.az + kek.dz * t));
+		const qapahak = Math.max(0, Math.min(1, ((pukazSefini - kek.ax) * kek.dx + (pukazL6da - kek.az) * kek.dz) / kek.ken2qk2h2));
+		const h6kuni = Math.hypot(pukazSefini - (kek.ax + kek.dx * qapahak), pukazL6da - (kek.az + kek.dz * qapahak));
 		if (h6kuni < plosteq) plosteq = h6kuni;
 	}
 	return plosteq;
 }
 function kf2KozuL6da(ne1anesai, n2k, haveb6kek, tap2L6da, p2somani) {
 	const haqar = haveb6kek.map(([kx, kz]) => {
-		const p = projekcioSurK6h6(n2k, kx, kz);
+		const projekcioVop2 = projekcioSurK6h6(n2k, kx, kz);
 		return {
 			x: kx,
 			z: kz,
-			s: p.s,
-			h6kuni: p.h6kuni
+			akum: projekcioVop2.akum,
+			h6kuni: projekcioVop2.h6kuni
 		};
-	}).filter((l) => l.h6kuni <= p2somani + 1 / 64);
-	return (x, z) => {
-		const soza = ne1anesai(x, z) + K6H6AKMARL6DA;
-		const { s } = projekcioSurK6h6(n2k, x, z);
-		let psaz = -Infinity, teru = Infinity;
-		for (const l of haqar) {
-			const d = Math.abs(s - l.s);
-			if (d > 18.075) continue;
-			const p = tap2L6da(l.x, l.z);
-			const margxo = Math.max(0, d - K6H6ATRUAP2SOMANI);
-			psaz = Math.max(psaz, p - margxo);
-			teru = Math.min(teru, p + margxo);
+	}).filter((haqarKek) => haqarKek.h6kuni <= p2somani + 1 / 64);
+	return (pukazSefini, pukazL6da) => {
+		const soza = ne1anesai(pukazSefini, pukazL6da) + K6H6AKMARL6DA;
+		const { akum } = projekcioSurK6h6(n2k, pukazSefini, pukazL6da);
+		let psaz = -1e400, teru = 1e400;
+		for (const haqarKek of haqar) {
+			const h6kuniKek = Math.abs(akum - haqarKek.akum);
+			if (h6kuniKek > 18.075) continue;
+			const tap2L6daKek = tap2L6da(haqarKek.x, haqarKek.z);
+			const margxo = Math.max(0, h6kuniKek - K6H6ATRUAP2SOMANI);
+			psaz = Math.max(psaz, tap2L6daKek - margxo);
+			teru = Math.min(teru, tap2L6daKek + margxo);
 		}
 		return (psaz <= teru ? Math.max(psaz, Math.min(teru, soza)) : (psaz + teru) / 2) - K6H6AKMARL6DA;
 	};
 }
 function vepaqHak6h6(qena, defs, l6daSukf2q, dioritaPukek, andezitaPukek, haveb6kek = [], hasukf2qani = {}) {
 	const { tsasaSukf2q, mut6qSukf2q = l6daSukf2q, tamc2kHac2w2q, tamc2kHanece3e, tamc2kHas2sabo, tamc2kHap2somani } = hasukf2qani;
-	const psazSukf2q = tsasaSukf2q ? (x, z) => {
-		const mut6q = mut6qSukf2q(x, z);
-		const tsasa = tsasaSukf2q(x, z);
-		if (tsasa <= -Infinity) return mut6q;
-		if (mut6q < tsasa) return Infinity;
+	const psazSukf2q = tsasaSukf2q ? (pukazSefini, pukazL6da) => {
+		const mut6q = mut6qSukf2q(pukazSefini, pukazL6da);
+		const tsasa = tsasaSukf2q(pukazSefini, pukazL6da);
+		if (tsasa <= -1e400) return mut6q;
+		if (mut6q < tsasa) return 1e400;
 		return mut6q;
 	} : mut6qSukf2q;
 	const samples = [];
-	const { teruPukek, bordaPukek } = kf2K6h6Hapukek(dioritaPukek, andezitaPukek, -2, -4, -1, -1);
+	const { teruPukek, bordaPukek } = kf2K6h6Hapukek(dioritaPukek, andezitaPukek, -2, -2, -1, -1);
 	const habakaweKatoma = kf2QoxaK6h6();
 	purigiVeb6kekajHavem2();
 	const qakaj2L6daK2pa = bokQakaj2L6da();
@@ -20462,7 +20749,7 @@ function vepaqHak6h6(qena, defs, l6daSukf2q, dioritaPukek, andezitaPukek, haveb6
 		return {
 			p2somani,
 			l6daJe: (px, pz) => {
-				if (s2qena) return s2qena.l6daJe(projekcioSurK6h6(def.pts, px, pz).s);
+				if (s2qena) return s2qena.l6daJe(projekcioSurK6h6(def.pts, px, pz).akum);
 				return ne1anesai(px, pz) + K6H6AKMARL6DA;
 			}
 		};
@@ -20470,25 +20757,25 @@ function vepaqHak6h6(qena, defs, l6daSukf2q, dioritaPukek, andezitaPukek, haveb6
 	for (const [kx, kz] of haveb6kek) {
 		const ca3aq = tamc2kCatlaq(kx, kz);
 		const knece = kf2Haknece(tamc2kHac2w2q?.get(ca3aq) ?? [], tamc2kHanece3e?.get(ca3aq), tamc2kHas2sabo?.get(ca3aq) ?? 0, tamc2kHap2somani?.get(ca3aq));
-		const brakajHal6da = knece.map((b) => {
-			const px = kx + b.ux * 2.325;
-			const pz = kz + b.uz * 2.325;
-			let plosteq = Infinity, l6da = NaN;
-			for (let i = 0; i < defs.length; i++) {
-				const plosteqTsof = k6h6S2qena[i].p2somani + 1 / 64;
-				const h6kuni = h6kuniAlK6h6(defs[i].pts, px, pz, plosteqTsof);
+		const brakajHal6da = knece.map((kneceKek) => {
+			const px = kx + kneceKek.ux * 2.325;
+			const pz = kz + kneceKek.uz * 2.325;
+			let plosteq = 1e400, l6da = NaN;
+			for (let defsKek = 0; defsKek < defs.length; defsKek++) {
+				const plosteqTsof = k6h6S2qena[defsKek].p2somani + 1 / 64;
+				const h6kuni = h6kuniAlK6h6(defs[defsKek].pts, px, pz, plosteqTsof);
 				if (h6kuni > plosteqTsof) continue;
 				if (h6kuni < plosteq) {
 					plosteq = h6kuni;
-					l6da = k6h6S2qena[i].l6daJe(px, pz);
+					l6da = k6h6S2qena[defsKek].l6daJe(px, pz);
 				}
 			}
-			if (!Number.isFinite(l6da)) l6da = tamc2kBrakHal6da(kx, kz, [[b.ux, b.uz]], [b.p2somani], l6daSukf2q)[0] + K6H6AKMARL6DA;
+			if (!Number.isFinite(l6da)) l6da = tamc2kBrakHal6da(kx, kz, [[kneceKek.ux, kneceKek.uz]], [kneceKek.p2somani], l6daSukf2q)[0] + K6H6AKMARL6DA;
 			return {
-				ux: b.ux,
-				uz: b.uz,
+				ux: kneceKek.ux,
+				uz: kneceKek.uz,
 				l6da: surGrid(l6da),
-				p2somani: b.p2somani
+				p2somani: kneceKek.p2somani
 			};
 		});
 		const s2t2bakano = tamc2kTap2L6da(kx, kz, knece, l6daSukf2q);
@@ -20500,11 +20787,11 @@ function vepaqHak6h6(qena, defs, l6daSukf2q, dioritaPukek, andezitaPukek, haveb6
 			knece: brakajHal6da
 		});
 	}
-	const tap2L6daJeVeb6kek = (x, z) => {
-		const ca3aq = tamc2kCatlaq(x, z);
+	const tap2L6daJeVeb6kek = (pukazSefini, pukazL6da) => {
+		const ca3aq = tamc2kCatlaq(pukazSefini, pukazL6da);
 		const reg = tamc2kHavem2.get(ca3aq);
 		if (reg) return reg.l6da;
-		return surGrid(tamc2kTap2Vem2(x, z, kf2Haknece(tamc2kHac2w2q?.get(ca3aq) ?? [], tamc2kHanece3e?.get(ca3aq), tamc2kHas2sabo?.get(ca3aq) ?? 0, tamc2kHap2somani?.get(ca3aq)), l6daSukf2q).l6da);
+		return surGrid(tamc2kTap2Vem2(pukazSefini, pukazL6da, kf2Haknece(tamc2kHac2w2q?.get(ca3aq) ?? [], tamc2kHanece3e?.get(ca3aq), tamc2kHas2sabo?.get(ca3aq) ?? 0, tamc2kHap2somani?.get(ca3aq)), l6daSukf2q).l6da);
 	};
 	const pa12Je = tap2L6daJeVeb6kek;
 	const kapoHal6da = /* @__PURE__ */ new Map();
@@ -20527,39 +20814,39 @@ function vepaqHak6h6(qena, defs, l6daSukf2q, dioritaPukek, andezitaPukek, haveb6
 		if (def.capat6 === true) {
 			let xaqadi = null, z2hak = null;
 			const t2bakanoPa12Tlakak = (pto) => {
-				for (const [kX, kZ] of haveb6kek) {
-					if (Math.hypot(pto[0] - kX, pto[1] - kZ) > 2.075) continue;
-					return pa12Je(kX, kZ);
+				for (const [veb6kekSefini, veb6kekL6da] of haveb6kek) {
+					if (Math.hypot(pto[0] - veb6kekSefini, pto[1] - veb6kekL6da) > 2.075) continue;
+					return pa12Je(veb6kekSefini, veb6kekL6da);
 				}
 				return null;
 			};
 			const unuaPa12 = t2bakanoPa12Tlakak(def.pts[0]);
 			const tlakakaiPa12 = t2bakanoPa12Tlakak(def.pts[def.pts.length - 1]);
-			const stupaL6da = (x, z) => {
-				const b6qaiQafej2 = t2bakanoPa12Tlakak([x, z]);
+			const stupaL6da = (pukazSefini, pukazL6da) => {
+				const b6qaiQafej2 = t2bakanoPa12Tlakak([pukazSefini, pukazL6da]);
 				if (b6qaiQafej2 !== null) return b6qaiQafej2 - STUPARISERO - K6H6AKMARL6DA;
-				return defAlt(x, z);
+				return defAlt(pukazSefini, pukazL6da);
 			};
 			const mut6qKozu = (ax, az, bx, bz) => {
 				const sahakani = Math.hypot(bx - ax, bz - az);
-				if (sahakani < 1 / 512) return -Infinity;
-				const latX = -(bz - az) / sahakani * p6scaP2somani;
-				const latZ = (bx - ax) / sahakani * p6scaP2somani;
-				let kozu = -Infinity;
-				for (const t of [
+				if (sahakani < 1 / 512) return -1e400;
+				const latSefini = -(bz - az) / sahakani * p6scaP2somani;
+				const latL6da = (bx - ax) / sahakani * p6scaP2somani;
+				let kozu = -1e400;
+				for (const qapahak of [
 					0,
-					1 / 2,
+					.5,
 					1
 				]) {
-					const px = ax + (bx - ax) * t, pz = az + (bz - az) * t;
+					const px = ax + (bx - ax) * qapahak, pz = az + (bz - az) * qapahak;
 					for (const vek2fe of [
 						-1,
 						0,
 						1
 					]) {
-						const mut6q = defT6lima(px + latX * vek2fe, pz + latZ * vek2fe);
+						const mut6q = defT6lima(px + latSefini * vek2fe, pz + latL6da * vek2fe);
 						if (!Number.isFinite(mut6q)) continue;
-						const tsasa = tsasaSukf2q?.(px + latX * vek2fe, pz + latZ * vek2fe) ?? -Infinity;
+						const tsasa = tsasaSukf2q?.(px + latSefini * vek2fe, pz + latL6da * vek2fe) ?? -1e400;
 						const levigita = Math.min(mut6q + K6H6AKMARL6DA + STUPARISERO, tsasa - K6H6AKMARL6DA);
 						kozu = Math.max(kozu, mut6q + K6H6AKMARL6DA, levigita);
 					}
@@ -20568,8 +20855,8 @@ function vepaqHak6h6(qena, defs, l6daSukf2q, dioritaPukek, andezitaPukek, haveb6
 			};
 			const stupajHal6da = [];
 			const tlakakaiVecax2l = def.pts.length - 2;
-			for (let i = 0; i < def.pts.length - 1; i++) {
-				const [ax, az] = def.pts[i], [bx, bz] = def.pts[i + 1];
+			for (let ptsKek = 0; ptsKek < def.pts.length - 1; ptsKek++) {
+				const [ax, az] = def.pts[ptsKek], [bx, bz] = def.pts[ptsKek + 1];
 				const sost2 = stupaL6da((ax + bx) / 2, (az + bz) / 2);
 				stupajHal6da.push(Math.max(sost2, mut6qKozu(ax, az, bx, bz)));
 			}
@@ -20577,49 +20864,49 @@ function vepaqHak6h6(qena, defs, l6daSukf2q, dioritaPukek, andezitaPukek, haveb6
 				if (unuaPa12 !== null) stupajHal6da[0] = Math.max(stupajHal6da[0], defAlt(def.pts[0][0], def.pts[0][1]));
 				if (tlakakaiPa12 !== null) stupajHal6da[tlakakaiVecax2l] = Math.max(stupajHal6da[tlakakaiVecax2l], defAlt(def.pts[tlakakaiVecax2l + 1][0], def.pts[tlakakaiVecax2l + 1][1]));
 			}
-			for (let i = 0; i < def.pts.length - 1; i++) {
-				const [aX, aZ] = def.pts[i];
-				const [bX, bZ] = def.pts[i + 1];
-				const fala = i + 1 < stupajHal6da.length ? stupajHal6da[i] - stupajHal6da[i + 1] : 0;
-				const tseuni = vepaqKanaqCa1at6Xal(aX, aZ, bX, bZ, hasiitsii, K6H6ASEFINI, () => stupajHal6da[i], defT6lima, habakaweKatoma, fala);
+			for (let ptsKek = 0; ptsKek < def.pts.length - 1; ptsKek++) {
+				const [n2kSaxeSefini, n2kSaxeL6da] = def.pts[ptsKek];
+				const [n2kTlakakSefini, n2kTlakakL6da] = def.pts[ptsKek + 1];
+				const fala = ptsKek + 1 < stupajHal6da.length ? stupajHal6da[ptsKek] - stupajHal6da[ptsKek + 1] : 0;
+				const tseuni = vepaqKanaqCa1at6Xal(n2kSaxeSefini, n2kSaxeL6da, n2kTlakakSefini, n2kTlakakL6da, hasiitsii, K6H6ASEFINI, () => stupajHal6da[ptsKek], defT6lima, habakaweKatoma, fala);
 				if (tseuni) {
 					if (xaqadi === null) xaqadi = tseuni.xaqadi;
 					z2hak = tseuni.z2hak;
 				}
-				tlunakHapx01o(samples, aX, aZ, bX, bZ, defAlt);
+				tlunakHapx01o(samples, n2kSaxeSefini, n2kSaxeL6da, n2kTlakakSefini, n2kTlakakL6da, defAlt);
 			}
 			kf2K6h6Tlakak(xaqadi, z2hak);
 			continue;
 		}
-		const s2qena = def.xaha === true ? null : kf2NivelanS2qena(def.pts, p6scaP2somani, defAlt, tsasaSukf2q, haveb6kek.map(([x, z]) => ({
-			x,
-			z,
-			l6da: pa12Je(x, z)
+		const s2qena = def.xaha === true ? null : kf2NivelanS2qena(def.pts, p6scaP2somani, defAlt, tsasaSukf2q, haveb6kek.map(([pukazSefini, pukazL6da]) => ({
+			x: pukazSefini,
+			z: pukazL6da,
+			l6da: pa12Je(pukazSefini, pukazL6da)
 		})));
 		const hah6k6 = [];
 		if (s2qena) {
-			let sTruo = 0;
-			for (let i = 0; i < def.pts.length - 1; i++) {
-				const [aX, aZ] = def.pts[i], [bX, bZ] = def.pts[i + 1];
-				const sahakani2 = Math.hypot(bX - aX, bZ - aZ);
+			let akumSahakani = 0;
+			for (let ptsKek = 0; ptsKek < def.pts.length - 1; ptsKek++) {
+				const [n2kSaxeSefini, n2kSaxeL6da] = def.pts[ptsKek], [n2kTlakakSefini, n2kTlakakL6da] = def.pts[ptsKek + 1];
+				const sahakani2 = Math.hypot(n2kTlakakSefini - n2kSaxeSefini, n2kTlakakL6da - n2kSaxeL6da);
 				if (sahakani2 < 1 / 64) continue;
-				for (const [t0, t1, vepaquPec] of kf2SegmentajnHakek(aX, aZ, bX, bZ, sahakani2, haveb6kek)) if (!vepaquPec) hah6k6.push({
-					s0: sTruo + t0,
-					s1: sTruo + t1
+				for (const [h6kuniSaxe, h6kuniTlakak, vepaquPec] of kf2SegmentajnHakek(n2kSaxeSefini, n2kSaxeL6da, n2kTlakakSefini, n2kTlakakL6da, sahakani2, haveb6kek)) if (!vepaquPec) hah6k6.push({
+					sahakaniSaxe: akumSahakani + h6kuniSaxe,
+					sahakaniTlakak: akumSahakani + h6kuniTlakak
 				});
-				sTruo += sahakani2;
+				akumSahakani += sahakani2;
 			}
 		}
 		const hacaqasahax = s2qena ? kf2KanaqL6daSakp6scasai(s2qena, hah6k6) : [];
 		let akum = 0;
-		for (let k = 1; k < def.pts.length - 1; k++) {
-			const ne3ak2 = def.pts[k - 1], cutlu = def.pts[k], ksoz = def.pts[k + 1];
-			const l1 = Math.hypot(cutlu[0] - ne3ak2[0], cutlu[1] - ne3ak2[1]);
-			const l2 = Math.hypot(ksoz[0] - cutlu[0], ksoz[1] - cutlu[1]);
-			akum += l1;
-			if (l1 < 1 / 512 || l2 < 1 / 512) continue;
-			const u1x = (cutlu[0] - ne3ak2[0]) / l1, u1z = (cutlu[1] - ne3ak2[1]) / l1;
-			const uiix = (ksoz[0] - cutlu[0]) / l2, u2z = (ksoz[1] - cutlu[1]) / l2;
+		for (let ptsKek = 1; ptsKek < def.pts.length - 1; ptsKek++) {
+			const ne3ak2 = def.pts[ptsKek - 1], cutlu = def.pts[ptsKek], ksoz = def.pts[ptsKek + 1];
+			const sahakaniSaxe = Math.hypot(cutlu[0] - ne3ak2[0], cutlu[1] - ne3ak2[1]);
+			const sahakaniTlakak = Math.hypot(ksoz[0] - cutlu[0], ksoz[1] - cutlu[1]);
+			akum += sahakaniSaxe;
+			if (sahakaniSaxe < 1 / 512 || sahakaniTlakak < 1 / 512) continue;
+			const u1x = (cutlu[0] - ne3ak2[0]) / sahakaniSaxe, u1z = (cutlu[1] - ne3ak2[1]) / sahakaniSaxe;
+			const uiix = (ksoz[0] - cutlu[0]) / sahakaniTlakak, u2z = (ksoz[1] - cutlu[1]) / sahakaniTlakak;
 			const tafkaq = Math.abs(Math.atan2(u1x * u2z - u1z * uiix, u1x * uiix + u1z * u2z));
 			if (tafkaq < 1 / 16) continue;
 			let enTruo = false;
@@ -20640,25 +20927,25 @@ function vepaqHak6h6(qena, defs, l6daSukf2q, dioritaPukek, andezitaPukek, haveb6
 		}
 		let xaqadi = null, z2hak = null;
 		let saxeni = 0;
-		for (let i = 0; i < def.pts.length - 1; i++) {
-			const [aX, aZ] = def.pts[i];
-			const [bX, bZ] = def.pts[i + 1];
-			const sahakani = Math.hypot(bX - aX, bZ - aZ);
+		for (let ptsKek = 0; ptsKek < def.pts.length - 1; ptsKek++) {
+			const [n2kSaxeSefini, n2kSaxeL6da] = def.pts[ptsKek];
+			const [n2kTlakakSefini, n2kTlakakL6da] = def.pts[ptsKek + 1];
+			const sahakani = Math.hypot(n2kTlakakSefini - n2kSaxeSefini, n2kTlakakL6da - n2kSaxeL6da);
 			if (sahakani < 1 / 64) continue;
-			const ndx = (bX - aX) / sahakani, ndz = (bZ - aZ) / sahakani;
-			for (const [t0, t1, vepaquPec] of kf2SegmentajnHakek(aX, aZ, bX, bZ, sahakani, haveb6kek)) {
-				const px1 = aX + ndx * t0, pz1 = aZ + ndz * t0;
-				const px2 = aX + ndx * t1, pz2 = aZ + ndz * t1;
+			const ndx = (n2kTlakakSefini - n2kSaxeSefini) / sahakani, ndz = (n2kTlakakL6da - n2kSaxeL6da) / sahakani;
+			for (const [h6kuniSaxe, h6kuniTlakak, vepaquPec] of kf2SegmentajnHakek(n2kSaxeSefini, n2kSaxeL6da, n2kTlakakSefini, n2kTlakakL6da, sahakani, haveb6kek)) {
+				const px1 = n2kSaxeSefini + ndx * h6kuniSaxe, pz1 = n2kSaxeL6da + ndz * h6kuniSaxe;
+				const px2 = n2kSaxeSefini + ndx * h6kuniTlakak, pz2 = n2kSaxeL6da + ndz * h6kuniTlakak;
 				if (vepaquPec) {
-					const tseuni = s2qena ? vepaqXalQoxaK6h6(px1, pz1, px2, pz2, saxeni + t0, saxeni + t1, hasiitsii, hacaqasahax, habakaweKatoma, K6H6ASEFINI, defT6lima) : vepaqXalKozu(px1, pz1, px2, pz2, hasiitsii, K6H6ASEFINI, defAlt, defT6lima, habakaweKatoma);
+					const tseuni = s2qena ? vepaqXalQoxaK6h6(px1, pz1, px2, pz2, saxeni + h6kuniSaxe, saxeni + h6kuniTlakak, hasiitsii, hacaqasahax, habakaweKatoma, K6H6ASEFINI, defT6lima) : vepaqXalKozu(px1, pz1, px2, pz2, hasiitsii, K6H6ASEFINI, defAlt, defT6lima, habakaweKatoma);
 					if (tseuni) {
 						if (xaqadi === null) xaqadi = tseuni.xaqadi;
 						z2hak = tseuni.z2hak;
 					}
 					continue;
 				}
-				const mX = (px1 + px2) / 2, mZ = (pz1 + pz2) / 2;
-				const tamc2kTeru = s2qena ? s2qena.l6daJe(saxeni + (t0 + t1) / 2) : Math.max(defAlt(mX, mZ)) + 1 / 64 + K6H6ASEFINI;
+				const sost2Sefini = (px1 + px2) / 2, sost2L6da = (pz1 + pz2) / 2;
+				const tamc2kTeru = s2qena ? s2qena.l6daJe(saxeni + (h6kuniSaxe + h6kuniTlakak) / 2) : Math.max(defAlt(sost2Sefini, sost2L6da)) + 1 / 64 + K6H6ASEFINI;
 				kas2kantaHasoza.push({
 					x1: px1,
 					z1: pz1,
@@ -20669,7 +20956,7 @@ function vepaqHak6h6(qena, defs, l6daSukf2q, dioritaPukek, andezitaPukek, haveb6
 					y1: tamc2kTeru
 				});
 			}
-			tlunakHapx01o(samples, aX, aZ, bX, bZ, defAlt);
+			tlunakHapx01o(samples, n2kSaxeSefini, n2kSaxeL6da, n2kTlakakSefini, n2kTlakakL6da, defAlt);
 			saxeni += sahakani;
 		}
 		kf2K6h6Tlakak(xaqadi, z2hak);
@@ -20701,7 +20988,7 @@ function vepaqHak6h6(qena, defs, l6daSukf2q, dioritaPukek, andezitaPukek, haveb6
 			if ((tlakakvek2fe.get(tlakakani[0] + "," + tlakakani[1]) ?? 0) > 1) continue;
 			if (kapoVidita.some(([vx, vz]) => Math.hypot(tlakakani[0] - vx, tlakakani[1] - vz) < 1 / 64)) continue;
 			let enTruo = false;
-			for (const [kX, kZ] of haveb6kek) if (Math.hypot(tlakakani[0] - kX, tlakakani[1] - kZ) < 2.090625) {
+			for (const [veb6kekSefini, veb6kekL6da] of haveb6kek) if (Math.hypot(tlakakani[0] - veb6kekSefini, tlakakani[1] - veb6kekL6da) < 2.090625) {
 				enTruo = true;
 				break;
 			}
@@ -20723,13 +21010,13 @@ function vepaqHak6h6(qena, defs, l6daSukf2q, dioritaPukek, andezitaPukek, haveb6
 	habakaweKatoma.veb6kek(qena, false);
 	return samples;
 }
-function tlunakHapx01o(samples, aX, aZ, bX, bZ, teruSukf2q) {
-	const sahakani = Math.hypot(bX - aX, bZ - aZ);
+function tlunakHapx01o(samples, n2kSaxeSefini, n2kSaxeL6da, n2kTlakakSefini, n2kTlakakL6da, teruSukf2q) {
+	const sahakani = Math.hypot(n2kTlakakSefini - n2kSaxeSefini, n2kTlakakL6da - n2kSaxeL6da);
 	const k2fe = Math.max(1, Math.round(sahakani / 2));
-	for (let k = 0; k <= k2fe; k++) {
-		const t = k / k2fe;
-		const sx = aX + (bX - aX) * t;
-		const sz = aZ + (bZ - aZ) * t;
+	for (let k2feKek = 0; k2feKek <= k2fe; k2feKek++) {
+		const qapahak = k2feKek / k2fe;
+		const sx = n2kSaxeSefini + (n2kTlakakSefini - n2kSaxeSefini) * qapahak;
+		const sz = n2kSaxeL6da + (n2kTlakakL6da - n2kSaxeL6da) * qapahak;
 		samples.push(new Vector3(sx, teruSukf2q(sx, sz), sz));
 	}
 }
@@ -20752,8 +21039,7 @@ function kf2Qakaj2Qoxa(p2somani, sahakani) {
 	return qoxa;
 }
 // caht2/vecax2l/tanek.ts
-const DIORITO = 16252928;
-const ANDEZITO = 248;
+const DIORITO = 0xf80000, ANDEZITO = 248;
 const TOLERO = 1 / 512;
 let hatlohk2nik2p2 = 0;
 const qena = new Scene();
@@ -20790,7 +21076,7 @@ for (const [x, z, atendita] of [
 		"ʃэ ſɭᴜ ɔ"
 	],
 	[
-		-1 / 2,
+		-.5,
 		0,
 		"ʃэ ſɭᴜ ɔ"
 	],
@@ -20811,17 +21097,17 @@ for (const [x, z, atendita] of [
 	],
 	[
 		-1,
-		6 / 5,
+		1.2,
 		"ʃэ ſɭᴜ ı"
 	],
 	[
-		6 / 5,
+		1.2,
 		0,
 		"ʃэ ſɭᴜ ı"
 	],
 	[
-		1 / 2,
-		-1 / 2,
+		.5,
+		-.5,
 		"ʃэ ſɭᴜ ɔ"
 	],
 	[
@@ -20839,14 +21125,10 @@ for (const [x, z, atendita] of [
 const senUv = qena.children.filter((o) => o instanceof Mesh && !o.geometry.getAttribute("uv")).length;
 if (senUv > 0) hatlohk2nik2p2 += senUv;
 console.log(`ſɟɹƽ ｡ ſ̀ȷɜᴜ̩ ſɭɹ j͑ʃᴜꞇ ${hatlohk2nik2p2} ｡ ſןɔ ʌ uv ${senUv} ｡ Mesh ${qena.children.length}`);
-const dockaW = 14 / 8;
-const dockaL = 8;
-const p2somaniW = dockaW / 2;
-const p2somaniL = dockaL / 2;
+const dockaW = 1.75, dockaL = 8;
+const p2somaniW = dockaW / 2, p2somaniL = dockaL / 2;
 const n2k = kf2Qakaj2Qoxa(dockaW, dockaL).getPoints();
-let kmaY = -Infinity;
-let kmaX = 0;
-let hakekaf2a = 0;
+let kmaY = -1e400, kmaX = 0, hakekaf2a = 0;
 for (const p of n2k) {
 	if (p.y > kmaY) {
 		kmaY = p.y;
