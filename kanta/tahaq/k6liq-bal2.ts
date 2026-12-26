@@ -7,10 +7,9 @@ import { ts2na } from "../s2cel2f/12na.js";
 import { kobeKol2, kobeSaxe } from "./kobe.js";
 import { CAK2P2KUFU3OHENI } from "./scena/cak2p2.js";
 import { mut6qWeh2, k2w2k } from "../../skek2/p6kpu/mut6q-haweh2.js";
-import { baz2Tona } from "../k2fe/fkabe.js";
 import { tbo } from "../k2fe/s2cax2l.js";
 import { KOZUNUQOXA } from "./scena.js";
-import { QOXASUKF2QJ, h6kuniQoxa, qoxaPukazN2k, type QoxaSukf2q, type Bal2Qoxa } from "../../skek2/p6kpu/mapqoxa.js";
+import { QOXASUKF2QJ, qoxaPukazN2k, type QoxaSukf2q, type Bal2Qoxa } from "../../skek2/p6kpu/mapqoxa.js";
 import { kf2GeneritaT6lima, kf2GeneritaSetlejo } from "../mut6q-havop2/3ohk2ni52sai.js";
 import { SKULPTA, SKULPTAORIGINO, SKULPTAPASO, SKULPTAAKVANIVELO } from "../mut6q-havop2/kxe.js";
 import type { PlanedaKrado } from "../nala/csararuvasai.js";
@@ -354,11 +353,6 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
 
   const MAHATSIE = "#f0f0f0";
   const MAHAHUNA = "#102020";
-  const MAHAKV = CAK2P2KUFU3OHENI ? 0o1000 : 0o2000;
-  const MAHARADIO = bal2Pal6 + 0o120;
-  const MAHAGRADO = 0o200;
-  let mahaKanvaso: HTMLCanvasElement | null = null;
-  let mahaKlosilo = "";
 
   const cac2w2qP2t6zo = document.getElementById("kubapuc2qx2t2Cac2w2qP2t6zo") as HTMLCanvasElement | null;
   const cac2w2qKuns2bana = cac2w2qP2t6zo?.getContext("2d") ?? null;
@@ -368,7 +362,6 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
   function s2kantaPuf2Bal2(): void { tlakakaiPuf2Bal2Tif = -Infinity; }
   tom6nuLumo.addEventListener("change", ( kekCal ) => {
     tom6nuTsije = kekCal.matches;
-    mahaKlosilo = "";
     s2kantaPuf2Bal2();
   });
   function planedaZomoMaks(): number { return planedaModo === "globo" ? 0o4 : 0o6; }
@@ -530,7 +523,7 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
         kf23ak2Xa3e();
       }
       const haxekuxaKuba = new Uint8Array(xokafQoxa * xokafQoxa * 0o4);
-      // The async read lets the page run while the GPU finishes the picture.
+      // ſɭɜ ŋᷠɹ ʌ ɭʃᴜ ֭ſɭᴜȝ ⟅
       if ( typeof k2fcakuk.readRenderTargetPixelsAsync === "function" )
         await k2fcakuk.readRenderTargetPixelsAsync(rt, 0o0, 0o0, xokafQoxa, xokafQoxa, haxekuxaKuba);
       else k2fcakuk.readRenderTargetPixels(rt, 0o0, 0o0, xokafQoxa, xokafQoxa, haxekuxaKuba);
@@ -1254,76 +1247,6 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
     }
   }
 
-  function kf2MahaKanvaso(): HTMLCanvasElement {
-    const klosilo = bal2Qoxa + "|" + bal2Pal6 + "|" + ( tom6nuTsije ? "tsije" : "huna" );
-    if ( mahaKanvaso && mahaKlosilo === klosilo ) return mahaKanvaso;
-    const p2t6zo = document.createElement("canvas");
-    p2t6zo.width = MAHAKV;
-    p2t6zo.height = MAHAKV;
-    const k2f2 = p2t6zo.getContext("2d")!;
-    const tahaq = k2f2.createImageData(MAHAKV, MAHAKV);
-    const dat = tahaq.data;
-    const kradoPaso = MAHAGRADO + 0o1;
-    const h6kuniKrado = new Float32Array(kradoPaso * kradoPaso);
-    for ( let l6daGrado = 0o0; l6daGrado <= MAHAGRADO; l6daGrado++ ) {
-      const pukazL6da = MAHARADIO - ( l6daGrado / MAHAGRADO ) * 0o2 * MAHARADIO;
-      for ( let sefiniGrado = 0o0; sefiniGrado <= MAHAGRADO; sefiniGrado++ ) {
-        const pukazSefini = MAHARADIO - ( sefiniGrado / MAHAGRADO ) * 0o2 * MAHARADIO;
-        h6kuniKrado[l6daGrado * kradoPaso + sefiniGrado] = h6kuniQoxa(bal2Qoxa, bal2Pal6, pukazSefini, pukazL6da);
-      }
-    }
-    const bazo = tom6nuTsije ? [ 0xf0, 0xf0, 0xf0 ] : [ 0x10, 0x20, 0x20 ];
-    const haxekuxaKoloro = tom6nuTsije ? [ 0xc8, 0xc8, 0xc8 ] : [ 0x08, 0x10, 0x18 ];
-    const lumoKoloro = tom6nuTsije ? [ 0xff, 0xff, 0xff ] : [ 0x58, 0x70, 0x78 ];
-    for ( let py = 0o0; py < MAHAKV; py++ ) {
-      const fz = ( py + 0o1/0o2 ) / MAHAKV;
-      const pukazL6da = MAHARADIO - fz * 0o2 * MAHARADIO;
-      const gradZ = fz * MAHAGRADO;
-      const z0 = Math.min(MAHAGRADO - 0o1, Math.floor(gradZ));
-      const fzv = gradZ - z0;
-      for ( let px = 0o0; px < MAHAKV; px++ ) {
-        const fx = ( px + 0o1/0o2 ) / MAHAKV;
-        const pukazSefini = MAHARADIO - fx * 0o2 * MAHARADIO;
-        const gradX = fx * MAHAGRADO;
-        const x0 = Math.min(MAHAGRADO - 0o1, Math.floor(gradX));
-        const fxv = gradX - x0;
-        const d00 = h6kuniKrado[z0 * kradoPaso + x0];
-        const d10 = h6kuniKrado[z0 * kradoPaso + x0 + 0o1];
-        const d01 = h6kuniKrado[( z0 + 0o1 ) * kradoPaso + x0];
-        const d11 = h6kuniKrado[( z0 + 0o1 ) * kradoPaso + x0 + 0o1];
-        const dist = ( d00 * ( 0o1 - fxv ) + d10 * fxv ) * ( 0o1 - fzv )
-          + ( d01 * ( 0o1 - fxv ) + d11 * fxv ) * fzv;
-        const mahaGranda = mahaF2m2(pukazSefini / 0o100 + 0o13, pukazL6da / 0o100 + 0o27);
-        const mahaFina = mahaF2m2(pukazSefini / 0o24 + 0o51, pukazL6da / 0o24 + 0o7);
-        const mahaForto = baz2Tona(0o1/0o4, 0o3/0o4, mahaGranda * 0o55/0o100 + mahaFina * 0o23/0o100);
-        const mahaOndo = ( mahaGranda - 0o1/0o2 ) * 0o54 + ( mahaFina - 0o1/0o2 ) * 0o30;
-        const alfo = baz2Tona(-0o30, 0o34, dist + mahaOndo);
-        const rando = Math.max(Math.abs(fx * 0o2 - 0o1), Math.abs(fz * 0o2 - 0o1));
-        const randLimo = baz2Tona(0o61/0o100, 0o76/0o100, rando);
-        const haxekuxaMikso = ( 0o1 - mahaForto ) * 0o1/0o2 * ( 0o1 - randLimo );
-        const lumoMikso = mahaForto * 0o56/0o100 * ( 0o1 - randLimo );
-        const saxeHaxekuxa = bazo[0] + ( haxekuxaKoloro[0] - bazo[0] ) * haxekuxaMikso;
-        const sost2Haxekuxa = bazo[1] + ( haxekuxaKoloro[1] - bazo[1] ) * haxekuxaMikso;
-        const tlakakHaxekuxa = bazo[2] + ( haxekuxaKoloro[2] - bazo[2] ) * haxekuxaMikso;
-        const saxeLumo = saxeHaxekuxa + ( lumoKoloro[0] - saxeHaxekuxa ) * lumoMikso;
-        const sost2Lumo = sost2Haxekuxa + ( lumoKoloro[1] - sost2Haxekuxa ) * lumoMikso;
-        const tlakakLumo = tlakakHaxekuxa + ( lumoKoloro[2] - tlakakHaxekuxa ) * lumoMikso;
-        const saxeFina = saxeLumo + ( bazo[0] - saxeLumo ) * randLimo;
-        const sost2Fina = sost2Lumo + ( bazo[1] - sost2Lumo ) * randLimo;
-        const tlakakFina = tlakakLumo + ( bazo[2] - tlakakLumo ) * randLimo;
-        const indekso = ( py * MAHAKV + px ) * 0o4;
-        dat[indekso] = Math.round(saxeFina);
-        dat[indekso + 0o1] = Math.round(sost2Fina);
-        dat[indekso + 0o2] = Math.round(tlakakFina);
-        dat[indekso + 0o3] = Math.round(alfo * 0o377);
-      }
-    }
-    k2f2.putImageData(tahaq, 0o0, 0o0);
-    mahaKanvaso = p2t6zo;
-    mahaKlosilo = klosilo;
-    return p2t6zo;
-  }
-
   function k2fPuf2Bal2(): void {
     if ( !puf2Bal2P2t6zo || !puf2Bal2Kuns2bana || ( !xokafitaBal2 && !planedaKrado ) ) return;
     const tif = tbo(performance.now());
@@ -1380,11 +1303,6 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
       }
       k2f2.stroke();
       k2f2.restore();
-      const maha = kf2MahaKanvaso();
-      const [ mahaX, mahaY ] = nalaBal2(MAHARADIO, MAHARADIO, cx, cz, hw, hh, sefini, l6da);
-      const mahaLargho = ( 0o2 * MAHARADIO ) / ( 0o2 * hw ) * sefini;
-      const mahaAlto = ( 0o2 * MAHARADIO ) / ( 0o2 * hh ) * l6da;
-      k2f2.drawImage(maha, mahaX, mahaY, mahaLargho, mahaAlto);
       k2fSakHan2k(k2f2, sefini, l6da, cx, cz, hw, hh);
       k2fCan2k(k2f2, sefini, l6da, cx, cz, hw, hh);
       k2fCac2w2q(skakef("cac2w2qNordo"));

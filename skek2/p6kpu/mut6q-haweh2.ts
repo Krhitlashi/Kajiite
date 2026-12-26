@@ -145,7 +145,7 @@ export function mut6qK6h6Weh2En(natakatomasai: THREE.Color, hal6daKek: number, s
 }
 
 export function mut6qWeh2(natakatomasai: THREE.Color, h: number, pukazSefini: number, pukazL6da: number,
-  haga: number, vem2Fn?: ( pukazSefini: number, pukazL6da: number ) => number ): THREE.Color {
+  haga: number, vem2Fn?: ( pukazSefini: number, pukazL6da: number ) => number, fasVem2 = 0o3/0o4 ): THREE.Color {
 
   const haweh2 = T6LIMAHAWEH2;
 
@@ -184,7 +184,7 @@ export function mut6qWeh2(natakatomasai: THREE.Color, h: number, pukazSefini: nu
   if ( teru > 0o0 ) {
 
     const fasKek = qacepu01(( 0o10/0o10 - teru + pukazXetoh2 ) / ( 0o10/0o10 )) * qun2;
-    vem2Kek = fasKek * 0o3/0o4;
+    vem2Kek = fasKek * fasVem2;
     weh2Xaqadi += ( haweh2.fas.r - weh2Xaqadi ) * vem2Kek; weh2Sost2 += ( haweh2.fas.g - weh2Sost2 ) * vem2Kek; weh2Tlakak += ( haweh2.fas.b - weh2Tlakak ) * vem2Kek;
 
     vem2Kek = qacepu01(( 0o1/0o2 - teru + pukazXetoh2 ) / ( 0o1/0o2 )) * 0o1/0o4 * qun2;

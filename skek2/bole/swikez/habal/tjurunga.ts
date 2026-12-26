@@ -1,132 +1,64 @@
-// ≺⧼ j͑ʃп́ꞇ ſɭɔƴ ʌ ɭʃᴎw ɽ͑ʃ'w }ʃɴᴜ 🎵 ⧽≻
+// ≺⧼ j͑ʃп́ꞇ ſɭɔƴ ʌ ɭʃᴎw ɽ͑ʃ'w }ʃɴᴜ 🎵 ⧽≻
 
-import { noiseSrc } from "./xetoh2.js";
 import { vap6zukani } from "./hakfe-kx2keve.js";
+import { C2Q, M2BOLEVEK2FE, Tu5ekomani, g2satanek, kf2Ca3aq, kf2Muqsakxo, sakxobole, vaj6finiBole, vesax2zBole } from "./kf2-bole.js";
 
-const ETA = 0o1/0o20000;
+const J6FINI = 0o14/0o100;
+const J2WANIRAQA = 0o31/0o100;
+const TANEKVEK2FE = 0o20;
+const HAX6MI = [ 0o1, 0o7/0o10, 0o3/0o10, 0o1/0o4, 0o1/0o10, 0o3/0o40, 0o1/0o30, 0o1/0o40 ];
 
-const PARTALOJ = [
-  [ 0o1, 0o55/0o100 ],
-  [ 0o2, 0o4/0o10 ],
-  [ 0o3, 0o5/0o100 ],
-  [ 0o4, 0o1/0o100 ],
-];
+function kf2Vop2(sahakani: number, j2wani: number, g2sa: number): Float32Array {
+  const vop2 = new Float32Array(Math.ceil(sahakani * M2BOLEVEK2FE));
+  const muqni = kf2Muqsakxo(0o4, M2BOLEVEK2FE / TANEKVEK2FE), k2w2kni = kf2Muqsakxo(0o30, M2BOLEVEK2FE / TANEKVEK2FE);
+  const g2b2tu5ekomani = new Tu5ekomani(j2wani * 0o6, j2wani * 0o4, M2BOLEVEK2FE);
+  const x6micatanek = 0o4000;
+  const x6mica = new Float32Array(x6micatanek + 0o1);
+  HAX6MI.forEach(( vem2, x6miraqa ) => {
+    const c2qraqa = Math.random() * C2Q;
+    for ( let raqa = 0o0; raqa <= x6micatanek; raqa++ ) x6mica[raqa] += vem2 * Math.sin(C2Q * ( x6miraqa + 0o1 ) * raqa / x6micatanek + c2qraqa);
+  });
 
-export function tjurunga(ctx: AudioContext, out: AudioNode, t: number, dur: number, f: number, seheni = 0o1) {
-  const p = f * 0o31/0o100 * vap6zukani(0o1/0o200);
-  const g = ctx.createGain(), pk = 0o16/0o100 * seheni;
-  const atk = Math.min(0o1/0o40, dur * 0o1/0o4);
-  const rel = Math.min(0o1/0o10, dur * 0o1/0o4);
-  g.gain.setValueAtTime(ETA, t);
-  g.gain.exponentialRampToValueAtTime(pk, t + atk);
-  g.gain.setValueAtTime(pk, t + Math.max(atk, dur - rel));
-  g.gain.exponentialRampToValueAtTime(ETA, t + dur);
-  g.gain.setValueAtTime(0o0/0o10, t + dur);
-  g.connect(out);
-
-  const am = ctx.createGain();
-  am.gain.value = 0o55/0o100;
-  const who = ctx.createOscillator();
-
-  who.setPeriodicWave(ctx.createPeriodicWave(
-    new Float32Array([ 0o0, 0o1 ]),
-    new Float32Array([ 0o0, 0o0 ])
-  ));
-  who.frequency.value = 0o15/0o10 * vap6zukani(0o15/0o100);
-  const wg = ctx.createGain();
-  wg.gain.value = 0o42/0o100;
-  who.connect(wg);
-  wg.connect(am.gain);
-
-  const fine = ctx.createOscillator();
-  fine.frequency.value = 0o10 * vap6zukani(0o15/0o100);
-  const fg = ctx.createGain();
-  fg.gain.value = 0o13/0o100;
-  fine.connect(fg);
-  fg.connect(am.gain);
-
-  const vag1 = ctx.createOscillator();
-  vag1.frequency.value = 0o4/0o10 * vap6zukani(0o3/0o10);
-  const vag2 = ctx.createOscillator();
-  vag2.frequency.value = 0o11/0o10 * vap6zukani(0o3/0o10);
-  const vg1 = ctx.createGain();
-  vg1.gain.value = p * 0o2/0o100;
-  const vg2 = ctx.createGain();
-  vg2.gain.value = p * 0o1/0o100;
-  vag1.connect(vg1);
-  vag2.connect(vg2);
-
-  const vg3 = ctx.createGain();
-  vg3.gain.value = p * 0o2/0o100;
-  who.connect(vg3);
-
-  const h2v = ctx.createOscillator();
-  h2v.frequency.value = 0o2/0o10 * vap6zukani(0o3/0o10);
-  const h2g = ctx.createGain();
-  h2g.gain.value = 0o3/0o10;
-  h2v.connect(h2g);
-
-  const sources: Array<AudioScheduledSourceNode> = [ who, fine, vag1, vag2, h2v ];
-
-  for ( const [ mul, amp ] of PARTALOJ ) {
-    const o = ctx.createOscillator();
-    o.type = "sine";
-    o.frequency.setValueAtTime(p * mul * 0o103/0o100 * vap6zukani(0o1/0o100), t);
-    o.frequency.exponentialRampToValueAtTime(p * mul, t + dur * 0o27/0o100);
-    const d1 = ctx.createGain();
-    d1.gain.value = mul;
-    vg1.connect(d1);
-    d1.connect(o.frequency);
-    const d2 = ctx.createGain();
-    d2.gain.value = mul;
-    vg2.connect(d2);
-    d2.connect(o.frequency);
-    const d3 = ctx.createGain();
-    d3.gain.value = mul;
-    vg3.connect(d3);
-    d3.connect(o.frequency);
-    const og = ctx.createGain();
-    og.gain.value = amp * vap6zukani(0o15/0o100);
-    if ( mul === 0o2 ) h2g.connect(og.gain);
-    o.connect(og);
-    og.connect(am);
-    sources.push(o);
+  // ⟨ j͑ʃᴜ ʃɜ 🌀 ⟩
+  const saboksahakani = Math.min(0o5/0o10, sahakani / 0o4);
+  const sabovek2fe = 0o16/0o10 * vap6zukani(0o1/0o10);
+  const g2b2raqa = Math.random();
+  let saboraqa = Math.random(), x6miraqa = 0o0, x6misakani = 0o0, saca = 0o0, sacasakani = 0o0, g2b2saca = 0o0;
+  for ( let raqa = 0o0; raqa < vop2.length; raqa++ ) {
+    if ( raqa % TANEKVEK2FE === 0o0 ) {
+      const stih2 = raqa / M2BOLEVEK2FE;
+      const sabokni = Math.min(0o1, stih2 / saboksahakani), kufu = Math.min(0o1, ( sahakani - stih2 ) / saboksahakani);
+      const seheni = Math.sin(sabokni * Math.PI / 0o2) * ( 0o3/0o4 + kufu / 0o4 );
+      saboraqa += sabovek2fe * ( 0o1/0o2 + seheni / 0o2 ) * TANEKVEK2FE / M2BOLEVEK2FE;
+      const sabox6mi = Math.sin(C2Q * saboraqa), p2sabox6mi = Math.cos(C2Q * saboraqa);
+      const jufuni = Math.sin(C2Q * ( stih2 * 0o3/0o20 + g2b2raqa ));
+      const sakaj2wa = ( 0o5/0o10 + seheni * 0o3/0o10 ) * ( 0o1 + sabox6mi * 0o1/0o40 + p2sabox6mi * 0o1/0o100 + jufuni * 0o1/0o54 + muqni() * 0o1/0o200 );
+      const sakasaca = seheni * seheni * ( 0o11/0o20 + p2sabox6mi * 0o7/0o20 ) * ( 0o1 + k2w2kni() * 0o1/0o14 ) * Math.min(0o1, kufu * 0o2);
+      x6misakani = j2wani * sakaj2wa / M2BOLEVEK2FE;
+      sacasakani = ( sakasaca - saca ) / TANEKVEK2FE;
+      g2b2saca = 0o1/0o4 * seheni * ( 0o3/0o4 + g2sa / 0o4 );
+      g2b2tu5ekomani.saka(j2wani * 0o6 * sakaj2wa * ( 0o1 + p2sabox6mi / 0o4 ), j2wani * 0o4);
+    }
+    saca += sacasakani;
+    x6miraqa += x6misakani;
+    if ( x6miraqa >= 0o1 ) x6miraqa -= 0o1;
+    const x6micaraqa = x6miraqa * x6micatanek;
+    const l2hani = x6micaraqa | 0o0;
+    const x6mini = x6mica[l2hani] + ( x6mica[l2hani + 0o1] - x6mica[l2hani] ) * ( x6micaraqa - l2hani );
+    const g2b2ni = g2b2tu5ekomani.tu5ek(sakxobole());
+    vop2[raqa] = saca * ( x6mini + g2b2ni * g2b2saca * ( 0o4 + x6mini ) );
   }
+  return vaj6finiBole(vop2, J6FINI, 0o1/0o10, M2BOLEVEK2FE);
+}
 
-  const n = noiseSrc(ctx);
-  const bp = ctx.createBiquadFilter();
-  bp.type = "bandpass";
-  bp.frequency.value = p * 0o5 * vap6zukani(0o2/0o10);
-  bp.Q.value = 0o6/0o10;
-  const vg4 = ctx.createGain();
-  vg4.gain.value = p * 0o3;
-  who.connect(vg4);
-  vg4.connect(bp.frequency);
-  const ng = ctx.createGain();
-  ng.gain.value = 0o2/0o10;
-  n.connect(bp);
-  bp.connect(ng);
-  ng.connect(am);
-  sources.push(n);
-
-  const hn = noiseSrc(ctx);
-  const hhp = ctx.createBiquadFilter();
-  hhp.type = "highpass";
-  hhp.frequency.value = 0o3000;
-  const hlp = ctx.createBiquadFilter();
-  hlp.type = "lowpass";
-  hlp.frequency.value = 0o5000;
-  const hg = ctx.createGain();
-  hg.gain.value = 0o4/0o1000 * vap6zukani(0o25/0o100);
-  hn.connect(hhp);
-  hhp.connect(hlp);
-  hlp.connect(hg);
-  hg.connect(am);
-  sources.push(hn);
-
-  am.connect(g);
-  for ( const src of sources ) {
-    src.start(t);
-    src.stop(t + dur + 0o5/0o40);
-  }
+export function tjurunga(qa12ke: BaseAudioContext, qa3akak: AudioNode, stih2: number, sahakani: number, j2wani: number, g2sa = 0o1) {
+  const tif = Math.max(0o1/0o4, sahakani);
+  const tanek = g2satanek(g2sa);
+  vesax2zBole(qa12ke, qa3akak, stih2, {
+    ca3aq: kf2Ca3aq("tjurunga", tif, j2wani, tanek),
+    hunaqvek2fe: 0o2,
+    g2sa,
+    vek2fe: M2BOLEVEK2FE,
+    kf2Vop2: () => kf2Vop2(tif, j2wani * J2WANIRAQA, tanek),
+  });
 }

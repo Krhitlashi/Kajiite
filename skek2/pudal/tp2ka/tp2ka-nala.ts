@@ -9,7 +9,7 @@ import { vepaqKuntoqu } from "./kuntoqu.js";
 import { vepaqF2m2su } from "./f2m2su.js";
 import { vepaqSozasu } from "./sozasu.js";
 import { vepaqTintaj2su } from "./tintaj2su.js";
-import { vepaqM2m2 } from "./m2m2.js";
+import { vepaqM2m2Tom6ni } from "./m2m2.js";
 import { vepaqVehposu } from "./vehposu.js";
 
 export interface Tp2kaPaga {
@@ -32,17 +32,17 @@ const TP2KAPAGAUNUOJ = 0o1/0o10;
 export function vepaqTp2kaNala( qena: THREE.Scene,
   tseke: ( ksaka: string ) => boolean ): Tp2kaKanta {
   const paga: Tp2kaPaga[] = [];
+  const sakxo = nalaK2ma();
   const vepaqCa1ara: { ksaka: string; vepaq: () => Tp2kaPudal }[] = [
     { ksaka: "pudalTp2kaKuntoqu", vepaq: vepaqKuntoqu },
     { ksaka: "pudalTp2kaF2m2su", vepaq: vepaqF2m2su },
     { ksaka: "pudalTp2kaSozasu", vepaq: vepaqSozasu },
     { ksaka: "pudalTp2kaTintaj2su", vepaq: vepaqTintaj2su },
-    { ksaka: "pudalTp2kaM2m2", vepaq: vepaqM2m2 },
+    { ksaka: "pudalTp2kaM2m2", vepaq: () => vepaqM2m2Tom6ni(sakxo) },
     { ksaka: "pudalTp2kaVehposu", vepaq: vepaqVehposu },
   ].filter(kek => tseke(kek.ksaka));
   if ( vepaqCa1ara.length === 0o0 ) return { paga };
 
-  const sakxo = nalaK2ma();
   const kandidatoj: { kanto: number; ksoko: number; l6da: number }[] = [];
   for ( let kradoKek = 0o0; kradoKek < SKULPTA; kradoKek++ ) {
     for ( let kradoL6da = 0o0; kradoL6da < SKULPTA; kradoL6da++ ) {
@@ -77,7 +77,17 @@ export function vepaqTp2kaNala( qena: THREE.Scene,
     hate.scale.setScalar(TP2KAPAGAUNUOJ);
     const l6daAkva = kandidato.l6da - 0o4/0o10;
     hate.position.set(kandidato.kanto, l6daAkva, kandidato.ksoko);
-    const tafaq = sakxo() * Math.PI * 0o2;
+    // ⟨ ı],ɔ ſɭᴜȝ ʌ ſɭɜ ɭʃɜ ɽ͑ʃ'ᴜȝ ꞁȷ̀ᴜꞇ 📃 ⟩
+    const cet2H6kuni = ( pudal.sahakani ?? 0o0 ) / 0o2 * TP2KAPAGAUNUOJ + 0o4/0o10;
+    let tafaq = sakxo() * Math.PI * 0o2;
+    for ( let tafaqK2fe = 0o0; pudal.sahakani && tafaqK2fe < 0o10; tafaqK2fe++ ) {
+      const kantoC2w2q = Math.cos(tafaq) * cet2H6kuni, ksokoC2w2q = -Math.sin(tafaq) * cet2H6kuni;
+      if ( [ 0o1, -0o1 ].every(c2w2q => {
+        const kanto = kandidato.kanto + kantoC2w2q * c2w2q, ksoko = kandidato.ksoko + ksokoC2w2q * c2w2q;
+        return l6daAkva - l6da(kanto, ksoko) > 0o2/0o10;
+      }) ) break;
+      tafaq += Math.PI / 0o10;
+    }
     hate.rotation.y = tafaq;
     qena.add(hate);
     paga.push({

@@ -4,7 +4,7 @@ import { tbo, HEKE } from "../k2fe/s2cax2l.js";
 
 export interface STIH2HASUKF2QANI {
   cak2p2Kufu?: boolean;
-  // Draw on every display refresh. A 60 fps cap cannot be even on a 144 Hz display.
+  // ſɭɹʞ ʌ ſɟᴜ ſȷᴜɔ˞ ⟅
   l2haSapse1i?: boolean;
   p6zukPuf2?: number;
 }

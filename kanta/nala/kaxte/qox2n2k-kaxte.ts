@@ -156,8 +156,7 @@ export function vepaqQox2n2kNalaKanta(
   vepaqPudal.forEach(kak => vepaqHahate.push(vepaqPaq(kak, qena, knasukf2qdalai, l6da)));
 
   const vetlaqotaj = new Set<THREE.Object3D>(knasukf2qdalai);
-  // Walls are drawn together too. The originals leave the scene but stay in knasukf2qdalai, where
-  // clicks are tested against them.
+  // ſɭɜ ı],ɹȝ ʌ ſɭᴜc̗ ɭʃɜ ſןᴜȝ ꞁȷ̀ᴜꞇ ⟅
   vakox2qNalaKox2qCakamaha(qena, qena.children.filter(zace => !ne3ak2Gefhacaht2.has(zace)), {
     natakatomasai: 0o100, sakKek: true, kobeNe: true,
     ve3aq: ( mesh ) => !vetlaqotaj.has(mesh),

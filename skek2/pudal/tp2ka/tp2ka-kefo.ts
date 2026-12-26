@@ -11,12 +11,15 @@ export interface Tp2kaQoxa {
   enQoxa: number[][];
   t2banuCa1ara: number[][];
   tafkaq?: number;
+  w6qaQoxa?: number[][];
+  fkabeVepabok?: Record<string, Tp2kaN2k[]>;
   kekVepabok: Record<string, Tp2kaN2k[]>;
 }
 
 export interface Tp2kaPudal {
   hate: THREE.Group;
   tlak2: ( stih2: number ) => void;
+  sahakani?: number;
 }
 
 export type Tp2kaTlak2 = ( havem2: THREE.Vector3, stih2: number, kek: string ) => void;
@@ -69,6 +72,13 @@ function kf2QoxaCac2sex( qoxa: Tp2kaQoxa ): THREE.CanvasTexture {
       k2fcakuk.closePath();
     }
     k2fcakuk.fill("evenodd");
+  });
+  ( qoxa.w6qaQoxa ?? [] ).forEach(( [ w6qaKanto, w6qaL6da, kantoKa5ik, l6daKa5ik ], tanekK2fe ) => {
+    k2fcakuk.fillStyle = kf2Weh2S2bana(qoxa.weh2Ca1ara[0o0] - ( tanekK2fe + 0o1 ) * 0x101010);
+    k2fcakuk.beginPath();
+    k2fcakuk.ellipse(( w6qaKanto - kadroKantoMin ) * kof, ( w6qaL6da - kadroL6daMin ) * kof,
+      kantoKa5ik * kof, l6daKa5ik * kof, 0o0, 0o0, TP2KAB6QAI);
+    k2fcakuk.fill();
   });
   const cac2sex = new THREE.CanvasTexture(qa5esc2);
   cac2sex.colorSpace = THREE.SRGBColorSpace;
@@ -149,6 +159,47 @@ export class Tp2kaVepaqCagaqi {
       this.ceq, -0o1, soqKek, soqJufuKek, flankoKof);
     this.kf2QoxaKekFlanko(catlaq, catlaq + ":ptamasai", kacaJufuKek, takakK2fe,
       this.ceq, 0o1, soqKek, soqJufuKek, flankoKof);
+  }
+
+  // ⟨ ſȷƽᴜ ʃɔ ʌ ſɭɔƽ 📃 ⟩
+  kf2FkabeKek( catlaq: string, jufuKek: Tp2kaJufuKek, tanekVek2fe = 0o50, takakVek2fe = 0o20 ): void {
+    const [ kadroKantoMin, kadroL6daMin, kadroKantoMaks, kadroL6daMaks ] = this.qoxa.kadro;
+    const fkabe = new THREE.CatmullRomCurve3(this.qoxa.fkabeVepabok![catlaq].map(n2k => new THREE.Vector3(...n2k)));
+    const cet2Vek2fe = 0o6;
+    const haxekuxa: number[] = [], qan2k: number[] = [], havecax2lani: number[] = [];
+    const tanekPuf2 = tanekVek2fe + cet2Vek2fe * 0o2;
+    for ( let tanekK2fe = 0o0; tanekK2fe <= tanekPuf2; tanekK2fe++ ) {
+      const p6zukani = Math.max(0o0, Math.min(0o1, ( tanekK2fe - cet2Vek2fe ) / tanekVek2fe));
+      const cet2Vem2 = tanekK2fe < cet2Vek2fe ? tanekK2fe / cet2Vek2fe - 0o1
+        : Math.max(0o0, ( tanekK2fe - cet2Vek2fe - tanekVek2fe ) / cet2Vek2fe);
+      const cet2Sefini = Math.cos(cet2Vem2 * Math.PI / 0o2), cet2Hafe = Math.sin(cet2Vem2 * Math.PI / 0o2);
+      const sost2 = fkabe.getPoint(p6zukani), c2w2q = fkabe.getTangent(p6zukani);
+      const c2w2qSahakani = Math.hypot(c2w2q.x, c2w2q.y) || 0o1;
+      const kantoC2w2q = c2w2q.x / c2w2qSahakani, l6daC2w2q = c2w2q.y / c2w2qSahakani;
+      const jufu = jufuKek(sost2.x, sost2.y, sost2.z);
+      for ( let takakKek = 0o0; takakKek < takakVek2fe; takakKek++ ) {
+        const tafkaq = takakKek / takakVek2fe * TP2KAB6QAI;
+        const tapu = Math.cos(tafkaq) * sost2.z * cet2Sefini;
+        const kanto = sost2.x + kantoC2w2q * cet2Hafe * sost2.z - l6daC2w2q * tapu;
+        const l6da = sost2.y + l6daC2w2q * cet2Hafe * sost2.z + kantoC2w2q * tapu;
+        haxekuxa.push(...this.kf2N2k(kanto, l6da, Math.sin(tafkaq) * jufu * cet2Sefini));
+        qan2k.push(( kanto - kadroKantoMin ) / ( kadroKantoMaks - kadroKantoMin ),
+          0o1 - ( l6da - kadroL6daMin ) / ( kadroL6daMaks - kadroL6daMin ));
+      }
+      if ( tanekK2fe === tanekPuf2 ) break;
+      for ( let takakKek = 0o0; takakKek < takakVek2fe; takakKek++ ) {
+        const takakXaqadi = tanekK2fe * takakVek2fe + takakKek;
+        const takakP2sadi = tanekK2fe * takakVek2fe + ( takakKek + 0o1 ) % takakVek2fe;
+        havecax2lani.push(takakXaqadi, takakP2sadi, takakXaqadi + takakVek2fe,
+          takakP2sadi, takakP2sadi + takakVek2fe, takakXaqadi + takakVek2fe);
+      }
+    }
+    if ( ( this.sukf2q.vula === "kanto" ) !== ( this.sukf2q.ctamasai === true ) ) havecax2lani.reverse();
+    const qoxa = new THREE.BufferGeometry();
+    qoxa.setAttribute("position", new THREE.Float32BufferAttribute(haxekuxa, 0o3));
+    qoxa.setAttribute("uv", new THREE.Float32BufferAttribute(qan2k, 0o2));
+    qoxa.setIndex(havecax2lani);
+    this.vepaqKek(catlaq, qoxa, this.ceq);
   }
 
   private kf2QoxaKekFlanko( catlaqKefo: string, catlaq: string, jufuKek: Tp2kaJufuKek,

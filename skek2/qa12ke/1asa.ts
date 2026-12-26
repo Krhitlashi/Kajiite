@@ -153,7 +153,7 @@ export function vepaqK6liqHamas(n2kCatsara: THREE.Vector3[],
 
 export function vepaqKnat6keqanuitanTsasa(qena: THREE.Scene,
   n2kSaxeSefini: number, n2kSaxeL6da: number, n2kTlakakSefini: number, n2kTlakakL6da: number, vepat6ni: number,
-  k6liqSukf2q: ( pukazSefini: number, pukazL6da: number ) => boolean,
+  l6da1asaSukf2q: ( pukazSefini: number, pukazL6da: number ) => number,
   kafaniSukf2q: ( pukazSefini: number, pukazL6da: number ) => number,
   l6daSukf2q: ( pukazSefini: number, pukazL6da: number ) => number
 ): Vop21asa {
@@ -164,7 +164,6 @@ export function vepaqKnat6keqanuitanTsasa(qena: THREE.Scene,
   const vek2feL6da = Math.max(0o2, Math.round(( n2kTlakakL6da - n2kSaxeL6da ) / vepat6niKek));
   const haxekuxa: number[] = [];
   const qan2k: number[] = [];
-  const k6liqHac: number[] = [];
   const havecax2lani: number[] = [];
   const videblajCax2l: number[] = [];
   for ( let tsiikeS2cax2l = 0o0; tsiikeS2cax2l <= vek2feL6da; tsiikeS2cax2l++ ) {
@@ -176,9 +175,8 @@ export function vepaqKnat6keqanuitanTsasa(qena: THREE.Scene,
       const jufu = kafani - mut6q;
 
       haxekuxa.push(pukazSefini, kafani + 0o1/0o20, pukazL6da);
-      qan2k.push(0o1/0o2, Math.max(0o0, jufu));
-
-      k6liqHac.push(k6liqSukf2q(pukazSefini, pukazL6da) ? 0o1 : 0o0);
+      // ⟨ ſᶘᴜ j͑ʃᴜ j͑ʃᴜꞇ ʌ ſןw ſɭᴜƴ 📃 ⟩
+      qan2k.push(0o1/0o2, jufu);
     }
   }
   for ( let tsiikeS2cax2l = 0o0; tsiikeS2cax2l < vek2feL6da; tsiikeS2cax2l++ ) {
@@ -187,10 +185,8 @@ export function vepaqKnat6keqanuitanTsasa(qena: THREE.Scene,
       const n2kSost2 = n2kSaxe + vek2feSefini + 0o1, n2kTlakak = n2kSost2 + 0o1;
       havecax2lani.push(n2kSaxe, n2kK2fe, n2kTlakak, n2kSaxe, n2kTlakak, n2kSost2);
 
-      const videble = ( k6liqHac[n2kSaxe] === 0o1 && qan2k[n2kSaxe * 0o2 + 0o1] > 0o0 )
-        || ( k6liqHac[n2kK2fe] === 0o1 && qan2k[n2kK2fe * 0o2 + 0o1] > 0o0 )
-        || ( k6liqHac[n2kSost2] === 0o1 && qan2k[n2kSost2 * 0o2 + 0o1] > 0o0 )
-        || ( k6liqHac[n2kTlakak] === 0o1 && qan2k[n2kTlakak * 0o2 + 0o1] > 0o0 );
+      const videble = Math.max(qan2k[n2kSaxe * 0o2 + 0o1], qan2k[n2kK2fe * 0o2 + 0o1],
+        qan2k[n2kSost2 * 0o2 + 0o1], qan2k[n2kTlakak * 0o2 + 0o1]) > -0o1/0o4;
       if ( videble ) videblajCax2l.push(n2kSaxe, n2kK2fe, n2kTlakak, n2kSaxe, n2kTlakak, n2kSost2);
     }
   }
@@ -198,7 +194,6 @@ export function vepaqKnat6keqanuitanTsasa(qena: THREE.Scene,
   zace.setAttribute("position", new THREE.Float32BufferAttribute(haxekuxa, 0o3));
   zace.setAttribute("uv", new THREE.Float32BufferAttribute(qan2k, 0o2));
   zace.setAttribute("aM2m2Jufu", new THREE.BufferAttribute(kf2M2m2Jufu(qan2k, vek2feSefini + 0o1, vek2feL6da + 0o1, vepat6niKek), 0o3));
-  zace.setAttribute("aK6liq", new THREE.BufferAttribute(new Float32Array(k6liqHac), 0o1));
   zace.setIndex(havecax2lani);
 
   zace.computeVertexNormals();
@@ -207,12 +202,12 @@ export function vepaqKnat6keqanuitanTsasa(qena: THREE.Scene,
   const caxlefkakai = new THREE.Mesh(zace, pukek);
   caxlefkakai.renderOrder = 0o0;
   qena.add(caxlefkakai);
-  return { caxlefkakai, l6da1asaSukf2q: kafaniSukf2q };
+  return { caxlefkakai, l6da1asaSukf2q };
 }
 
-// ⟨ ធ្វើឱ្យជម្រៅរលោង ហើយរកជម្រាល ដើម្បីឱ្យរលកគ្មានជ្រុង 📃 ⟩
+// ⟨ ı],ᴜ ֭ſɭᴜ j͐ʃ ʌ ſᶘᴜ j͑ʃᴜ j͑ʃᴜꞇ ʌ ֭ſɭᴜ ſ͔ɭᴜ 📃 ⟩
 function kf2M2m2Jufu(qan2k: number[], sefini: number, l6da: number, vepat6niKek: number): Float32Array {
-  let jufuHac = Float32Array.from({ length: sefini * l6da }, ( _, s2cax2l ) => qan2k[s2cax2l * 0o2 + 0o1]);
+  let jufuHac = Float32Array.from({ length: sefini * l6da }, ( _, s2cax2l ) => Math.max(0o0, qan2k[s2cax2l * 0o2 + 0o1]));
   const ka5ik = Math.max(0o1, Math.round(0o3 / vepat6niKek));
   for ( let sak = 0o0; sak < 0o6; sak++ ) {
     const lauL6da = sak % 0o2 === 0o1;
@@ -245,11 +240,10 @@ function kf2M2m2Jufu(qan2k: number[], sefini: number, l6da: number, vepat6niKek:
 function kf2Pukek1asa(qena: THREE.Scene, k6liqita = false): THREE.ShaderMaterial {
 
   const cana = qena.userData.canaajUnihaqoxa as CanaUnihaqoxa | undefined;
-  const k6liqHaxekuxa = k6liqita ? "attribute float aK6liq;\nattribute vec3 aM2m2Jufu;\nvarying float vK6liq;\nvarying vec3 vM2m2Jufu;\n" : "";
-  const k6liqHaxekuxaS2kanta = k6liqita ? "vK6liq = aK6liq;\nvM2m2Jufu = aM2m2Jufu;\n" : "";
-  const k6liqFragmento = k6liqita ? "varying float vK6liq;\nvarying vec3 vM2m2Jufu;\n" : "";
-  const k6liqS2kanta = k6liqita ? "if ( vK6liq < 0.5 ) discard;\n" : "";
-  const jufuS2kanta = k6liqita ? "if ( jufu <= 0.0 ) discard;\n" : "";
+  const k6liqHaxekuxa = k6liqita ? "attribute vec3 aM2m2Jufu;\nvarying vec3 vM2m2Jufu;\n" : "";
+  const k6liqHaxekuxaS2kanta = k6liqita ? "vM2m2Jufu = aM2m2Jufu;\n" : "";
+  const k6liqFragmento = k6liqita ? "varying vec3 vM2m2Jufu;\n" : "";
+  const jufuS2kanta = k6liqita ? "if ( vQan2k.y < -0.25 ) discard;\n" : "";
   const m2m2JufuS2kanta = k6liqita
     ? `w2d2Kof *= pukazHaga( jufu, ${0o1 / 0o20} );\n`
     : "";
@@ -315,7 +309,6 @@ function kf2Pukek1asa(qena: THREE.Scene, k6liqita = false): THREE.ShaderMaterial
       varying vec3 vSozaHaxekuxa;
 
       void main() {
-        ${k6liqS2kanta}
         float jufu = max(0.0, vQan2k.y);
         ${jufuS2kanta}
 
@@ -329,7 +322,7 @@ function kf2Pukek1asa(qena: THREE.Scene, k6liqita = false): THREE.ShaderMaterial
         vec3 m2m2Jufu = ${k6liqita ? "vM2m2Jufu" : "vec3( jufu, 0.09375, 0.0 )"};
         float dEho = max( 0.0, m2m2Jufu.x + kurb * smoothstep( 0.0, 0.875, m2m2Jufu.x ) );
 
-        // ⟨ ជម្រៅទឹក កាន់តែជ្រៅ កាន់តែងងឹត 📃 ⟩
+        // ⟨ ɭl̀w ſȷw ʌ ſᶘᴜ j͑ʃᴜ 📃 ⟩
         float profondo = 1.0 - exp( -dEho * 0.28125 );
         float ehoDamp = exp( -dEho * 0.140625 ) * smoothstep( 0.0625, 0.375, jufu );
         float bordaMenisko = 1.0 - smoothstep( 0.03125, 0.4375, dEho );
@@ -337,8 +330,8 @@ function kf2Pukek1asa(qena: THREE.Scene, k6liqita = false): THREE.ShaderMaterial
         vec3 n1asa = normalize( vec3( kurbA * 0.03125 + kurbE * 0.0625, 1.0, kurbB * 0.03125 + kurbD * 0.0625 ) );
         float fresnel = 0.04 + 0.88 * pow( 1.0 - max( dot( vidoC2w2q, n1asa ), 0.0 ), 4.0 );
 
-        // ⟨ ពន្លឺលឿង និងខៀវស្រាលនៅជាប់គ្នា ដូចពន្លឺបំបែកក្នុងទឹក 📃 ⟩
-        // ⟨ ខ្សែរលកតាមជម្រៅ ធ្វើដំណើរពីច្រាំងទៅទីជ្រៅ រាងបន្តគ្នាបំពេញទឹកទទេ 📃 ⟩
+        // ⟨ ſɟɔ ɭl̀ɔ j͐ʃ ʌ ſɟɹ j͑ʃɹƽ ʌ ſᶘꞇ ɭl̀ɔ 📃 ⟩
+        // ⟨ ı],э ŋᷠꞇ j͑ʃᴜꞇ ʌ j͑ʃᴜƽ 📃 ⟩
         float kobeSaxe = xz.x * 0.09375 + 1.25 * sin( xz.y * 0.046875 + uStih2 * 0.029296875 );
         float kobeK2fe = xz.y * 0.0859375 - 1.25 * sin( xz.x * 0.0390625 - uStih2 * 0.0234375 );
         float kobeVem2 = 0.4375 * smoothstep( 0.0, 1.5, m2m2Jufu.x );
@@ -354,25 +347,25 @@ function kf2Pukek1asa(qena: THREE.Scene, k6liqita = false): THREE.ShaderMaterial
           + ( hagaA * 0.42 + hagaB * 0.33 + hagaC * 0.25 ) * 0.5625 * smoothstep( 0.0, 0.875, m2m2Jufu.x );
         float fazoHaga = length( 4.5 / ( 1.0 + dEho * 1.5 ) * hagaC2w2q + kobeHaga );
         float dciTasa = clamp( fwidth( dciFazo ), 1.0e-6, 0.25 );
-        // ⟨ ទទឹងគិតតាមវដ្តរលក ដើម្បីឱ្យខ្សែមិនដាច់ពេលជួបគ្នា 📃 ⟩
+        // ⟨ ı],э ŋᷠꞇ j͑ʃᴜꞇ ʌ ֭ſɭэ ſɭw }ʃꞇ 📃 ⟩
         float fazoH6kuni = fract( dciFazo + 0.5 ) - 0.5;
         float dciP2somani = clamp( fazoHaga * 1.5, 0.0625, 0.125 );
         float dciKaq = 1.0 - smoothstep( 0.0625, 0.1875, dciTasa );
-        // ⟨ ខ្សែពន្លឺរលាយបន្តិចម្តងៗ ទៅកណ្តាលទឹកជ្រៅ 📃 ⟩
+        // ⟨ ı],ᴜ ֭ſɭᴜ j͐ʃ ʌ ſᶘꞇ ɭl̀ɔ j͑ʃᴜꞇ ʌ j͑ʃᴜƽ 📃 ⟩
         float dciSost2 = sqrt( ehoDamp );
         float bex1ije = ( 1.0 - smoothstep( -dciTasa, dciTasa, abs( fazoH6kuni - dciP2somani * 0.5 ) - dciP2somani * 1.5 ) ) * dciKaq * dciSost2;
-        // ⟨ បួនថ្នាក់ពីគែមទៅកណ្តាលខ្សែ កាន់តែភ្លឺ 📃 ⟩
+        // ⟨ ſᶘꞇ ɭl̀ɔ j͑ʃᴜꞇ ʌ ɭʃᴜ }ʃɔƽ 📃 ⟩
         vec4 dciKek = vec4( 1.0 ) - smoothstep( vec4( -dciTasa ), vec4( dciTasa ),
           vec4( abs( fazoH6kuni ) ) - dciP2somani * vec4( 1.0, 0.84375, 0.6875, 0.375 ) );
         float dci1ije = dot( dciKek, vec4( 0.4375, 0.25, 0.1875, 0.125 ) ) * dciKaq * dciSost2;
 
-        // ⟨ រាងស្រាលពីរថ្នាក់ បំពេញចន្លោះរវាងខ្សែពន្លឺ 📃 ⟩
+        // ⟨ ŋᷠɹ ŋᷠɹ j͐ʃ ʌ ſᶘꞇ ɭl̀ɔ j͑ʃᴜꞇ ʌ ſ͕ɭɜ ı],ᴜ 📃 ⟩
         float sost2H6kuni = 0.5 - abs( fazoH6kuni );
         float sost2Pal6 = 0.140625 + 0.109375 * sin( kobeSaxe * 1.5 + kurbC ) * sin( kobeK2fe * 1.25 - kurbA );
         vec2 sost2Vem2 = vec2( pukazHaga( sost2Pal6 - sost2H6kuni, 0.0 ), pukazHaga( sost2Pal6 * 0.75 - sost2H6kuni, 0.0625 ) * smoothstep( 0.125, 0.1875, sost2Pal6 ) )
           * smoothstep( 0.125, 0.5, jufu ) * dciKaq;
 
-        // ⟨ ពន្លឺព្រះអាទិត្យ 📃 ⟩
+        // ⟨ j͑ʃɜ ſᶘɹ j͑ʃᴜꞇ ʌ ſᶘꞇ ɭl̀ɔ 📃 ⟩
         vec3 duonVek = normalize( normalize( uSunaC2w2q ) + vidoC2w2q );
         vec2 sunaAks = normalize( uSunaC2w2q.xz + vec2( 1.0e-4 ) );
         vec2 sunaAksK2fe = vec2( -sunaAks.y, sunaAks.x );
@@ -386,10 +379,10 @@ function kf2Pukek1asa(qena: THREE.Scene, k6liqita = false): THREE.ShaderMaterial
         sunGlint -= 0.0234375 * ( 1.0 - smoothstep( 4.0, 28.0, distance( cameraPosition, vSozaHaxekuxa ) ) );
         bex1ije = max( bex1ije, pukazHaga( sunGlint, 0.984375 ) );
         dci1ije = max( dci1ije, pukazHaga( sunGlint, 0.99609375 ) );
-        // ⟨ គែមទឹកនៅជាប់ច្រាំង 📃 ⟩
+        // ⟨ ı],ᴜͷ̗ ꞁȷ̀ᴜꞇ ʌ ſᶘᴜ j͑ʃᴜ 📃 ⟩
         bex1ije = max( bex1ije, 1.0 - pukazHaga( jufu + kurbE * 0.015625, ${0o5 / 0o100} ) );
 
-        // ⟨ ពណ៌ទឹកដើម ជាថ្នាក់តាមជម្រៅ ដែលរត់ស្របនឹងខ្សែពន្លឺ 📃 ⟩
+        // ⟨ ſᶘᴜ j͑ʃᴜ j͑ʃᴜꞇ j͐ʃ ʌ ᶅſɔ ֭ſɭɹ j͑ʃᴜꞇ ʌ ɭʃᴜ }ʃɔƽ 📃 ⟩
         float dciL2ha = 1.0 - uHunastaf * ${0o1 / 0o4};
         vec3 baza1asa = mix( uWeh2Boponi, uWeh2Soza, smoothstep( 0.3125, 0.875, profondo ) * 0.75 );
         baza1asa = mix( baza1asa, vec3( 0.347, 0.347, 0.686 ), smoothstep( 0.03125, 0.25, dEho ) * ( 1.0 - smoothstep( 0.25, 1.0, dEho ) ) * 0.25 );
@@ -400,7 +393,7 @@ function kf2Pukek1asa(qena: THREE.Scene, k6liqita = false): THREE.ShaderMaterial
         havem210niWeh2 = mix( havem210niWeh2, pukazSrgb( uWeh2Dci ) - vec3( hunanuVem2 * PUKAZTONA ),
           dci1ije * dciL2ha );
         havem210niWeh2 = pukazQox2n2k( clamp( havem210niWeh2, vec3( 0.0 ), vec3( 1.0 ) ) );
-        // ⟨ ចំណាំងមេឃរលោង គ្មានថ្នាក់ ដើម្បីកុំឱ្យថ្នាក់រំកិលតាមអ្នកមើល 📃 ⟩
+        // ⟨ ı],ᴜ ֭ſɭᴜ j͐ʃ ʌ ſɟᴜ }ʃᴜ j͑ʃᴜꞇ ʌ ſᶘꞇ ɭl̀ɔ 📃 ⟩
         havem210niWeh2 = mix( havem210niWeh2, pukazSrgb( uSost2 ), fresnel * ${0o3 / 0o10} );
         float w2d2Kof = 0.09375 + 0.5 * ( 1.0 - exp( -jufu * 0.21875 ) );
         w2d2Kof = mix( w2d2Kof, 0.71875, fresnel ) + bordaMenisko * 0.125;

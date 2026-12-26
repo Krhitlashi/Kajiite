@@ -2,64 +2,38 @@
 
 import * as THREE from "three";
 import { hunanu } from "../haweh2.js";
-import { kf2Sakxo } from "../caq2q.js";
 import { k2fSiraq, kf2P2t6zoTahaq, ve3aqTahaq } from "./pukek.js";
+import { k2fF2maXet7 } from "./slaf-f2ma.js";
 
-function trunketaK6h6(x: number, kozui: number, l6da: number, kkaxte: number, kof: number): Path2D {
-  const k6h6 = new Path2D();
-  const cet2X = x + kkaxte, cet2Y = kozui - l6da;
-  const cet2R = kof * 0o3/0o10;
-  k6h6.moveTo(x - kof / 0o2, kozui);
-  k6h6.quadraticCurveTo(cet2X - cet2R, kozui - l6da * 0o5/0o10, cet2X - cet2R, cet2Y);
-  k6h6.arc(cet2X, cet2Y, cet2R, Math.PI, Math.PI * 0o2);
-  k6h6.quadraticCurveTo(cet2X + cet2R, kozui - l6da * 0o5/0o10, x + kof / 0o2, kozui);
-  k6h6.closePath();
-  return k6h6;
-}
-
-function tasoK6h6(tx: number, ty: number, rad: number): Path2D {
-  const k6h6 = new Path2D();
-  k6h6.ellipse(tx, ty, rad, rad * 0o6/0o10, 0o0, 0o0, Math.PI * 0o2);
-  return k6h6;
+// ⟨ ſȷɹ ŋᷠᴜ j͑ʃᴜꞇ ʌ ſɟɔȝ 📃 ⟩
+function k2fTokCeq(kuns2bana: CanvasRenderingContext2D, sefini: number, l6da: number, weh2: number): void {
+  const tapuVek2fe = 0o2, cepuVek2fe = 0o4;
+  const kekSefini = sefini / tapuVek2fe, kekL6da = l6da / cepuVek2fe, xal = sefini / 0o40;
+  kuns2bana.fillStyle = hunanu(weh2, 0o4);
+  kuns2bana.fillRect(0o0, 0o0, sefini, l6da);
+  for ( let cepuK2fe = -0o1; cepuK2fe <= cepuVek2fe; cepuK2fe++ ) {
+    for ( let tapuK2fe = 0o0; tapuK2fe < tapuVek2fe; tapuK2fe++ ) {
+      const ceq = new Path2D();
+      ceq.roundRect(tapuK2fe * kekSefini + xal, ( cepuK2fe + tapuK2fe / 0o2 ) * kekL6da + xal,
+        kekSefini - xal * 0o2, kekL6da - xal * 0o2, kekSefini * 0o3/0o10);
+      k2fSiraq(kuns2bana, ceq, weh2, sefini / 0o40, sefini / 0o200);
+    }
+  }
 }
 
 export const kf2TokF2maCac2sex = ve3aqTahaq((): THREE.CanvasTexture => {
-  const s = 0o200;
-  return kf2P2t6zoTahaq(s, s, ( kuns2bana ) => {
-    kuns2bana.clearRect(0o0, 0o0, s, s);
-    const sakxo = kf2Sakxo(0o5234);
-    const kozui = s * 0o17/0o20;
-    const hakozonu = [ 0xb0c0a0, 0xc8d0b8, 0xa8b898, 0xc0c8a8 ];
-    const kuseno = new Path2D();
-    kuseno.ellipse(s / 0o2, kozui, s * 0o2/0o10, s * 0o4/0o100, 0o0, 0o0, Math.PI * 0o2);
-    k2fSiraq(kuns2bana, kuseno, 0x889878, s * 0o1/0o60, s * 0o1/0o140);
-    const k2fXet7 = ( tx: number, ty: number, rad: number ): void => {
-      k2fSiraq(kuns2bana, tasoK6h6(tx, ty, rad), 0xb8a080, s * 0o1/0o140, s * 0o1/0o400);
-      kuns2bana.fillStyle = hunanu(0xb8a080, 0o3);
-      kuns2bana.beginPath();
-      kuns2bana.ellipse(tx, ty, rad * 0o4/0o10, rad * 0o2/0o10, 0o0, 0o0, Math.PI * 0o2);
-      kuns2bana.fill();
-    };
-    const sost2cel2sai = 0o7;
-    for ( let i = 0o0; i < sost2cel2sai; i++ ) {
-      const x = s * ( 0o2/0o10 + sakxo() * 0o5/0o10 );
-      const l6da = s * ( 0o3/0o10 + sakxo() * 0o2/0o10 );
-      const kkaxte = ( sakxo() - 0o5/0o10 ) * s * 0o1/0o10;
-      const kof = s * ( 0o2/0o100 + sakxo() * 0o1/0o100 );
-      k2fSiraq(kuns2bana, trunketaK6h6(x, kozui, l6da, kkaxte, kof),
-        hakozonu[i % hakozonu.length], s * 0o1/0o140, s * 0o1/0o400);
-      const tok = 0o1 + ( ( sakxo() * 0o2 ) | 0o0 );
-      for ( let b = 0o0; b < tok; b++ ) {
-        const t = 0o3/0o10 + b * 0o2/0o10 + sakxo() * 0o1/0o10;
-        const bx = x + kkaxte * t, by = kozui - l6da * t;
-        const bl6da = l6da * ( 0o2/0o10 + sakxo() * 0o2/0o10 );
-        const bk = ( b % 0o2 ? 0o1 : -0o1 ) * s * ( 0o3/0o100 + sakxo() * 0o3/0o100 );
-        const bd = kof * 0o6/0o10;
-        k2fSiraq(kuns2bana, trunketaK6h6(bx, by, bl6da, bk, bd),
-          hakozonu[( i + 0o1 ) % hakozonu.length], s * 0o1/0o200, s * 0o1/0o400);
-        k2fXet7(bx + bk, by - bl6da, bd * ( 0o1 + sakxo() * 0o4/0o10 ));
-      }
-      k2fXet7(x + kkaxte, kozui - l6da, kof * ( 0o1 + sakxo() * 0o4/0o10 ));
-    }
+  const pal6 = 0o400;
+  return kf2P2t6zoTahaq(pal6, pal6, ( kuns2bana ) => {
+    const kekPal6 = pal6 / 0o2, tokWeh2 = 0xd0d8c0;
+    kuns2bana.fillStyle = hunanu(tokWeh2, 0o4);
+    kuns2bana.fillRect(0o0, 0o0, pal6, pal6);
+    k2fF2maXet7(kuns2bana, kekPal6 * 0o3/0o2, kekPal6 / 0o2, kekPal6 / 0o2, 0xc06848, 0xb05840);
+    k2fF2maXet7(kuns2bana, kekPal6 * 0o3/0o2, kekPal6 * 0o3/0o2, kekPal6 / 0o2, 0xa8b898, tokWeh2);
+    kuns2bana.save();
+    kuns2bana.beginPath();
+    kuns2bana.rect(0o0, 0o0, kekPal6, pal6);
+    kuns2bana.clip();
+    k2fTokCeq(kuns2bana, kekPal6, pal6, tokWeh2);
+    kuns2bana.restore();
   }, [ 0o1, 0o1 ], { vas2flof: THREE.ClampToEdgeWrapping });
 });

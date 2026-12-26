@@ -137,7 +137,9 @@ export function kf2CakamahaKix2( hasukf2qani: CakamahaKix2Hasukf2qani ): Cakamah
     const jufuK6h6 = cal.clientY - kozuCalJufu;
     kozuCalSefi = cal.clientX;
     kozuCalJufu = cal.clientY;
-    if ( b6teqKix2Hunaq === "k2rei" ) {
+    if ( b6teqKix2Hunaq === "k2rei" && cal.pointerType === "touch" && kafas.closest("[data-hasoqteKix2]") ) {
+      kozuTafkaq -= ( getComputedStyle(kafas).writingMode === "horizontal-tb" ? sefiK6h6 : jufuK6h6 ) * 0o1/0o100;
+    } else if ( b6teqKix2Hunaq === "k2rei" ) {
       kozuTafkaq -= sefiK6h6 * 0o1/0o100;
       kozuHaga -= jufuK6h6 * 0o1/0o100;
     } else k2reiKix2H6tuni(sefiK6h6, jufuK6h6);
@@ -156,6 +158,7 @@ export function kf2CakamahaKix2( hasukf2qani: CakamahaKix2Hasukf2qani ): Cakamah
   kafas.addEventListener("pointerup", kobeB6teq);
   kafas.addEventListener("pointercancel", kobeB6teq);
   kafas.addEventListener("wheel", ( cal ) => {
+    if ( !cal.ctrlKey && kafas.closest("[data-hasoqteKix2]") ) return;
     cal.preventDefault();
     cal.stopPropagation();
     const kozuKozunu = kix2Kozunu;

@@ -1,7 +1,6 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ſ͕ɭɜ ı],ᴜ 📃 ⧽≻
 
 import * as THREE from "three";
-import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { HKOQOXAPUKEK } from "./hko-weh2.js";
 
 export const QOXAPAL6 = 0o1/0o100;
@@ -20,8 +19,6 @@ export interface QoxaSost2 {
   fkabe: number;
   jufu: number;
 }
-
-export type HkoN2k = [ number, number, number, number? ];
 
 export function kf2QoxaN2k( kantoK2pa: number, l6daK2pa: number ) {
   return ( kanto: number, l6da: number, ksoko: number = 0o0 ) =>
@@ -167,38 +164,117 @@ export function kf2QoxaOvalo(
   });
 }
 
-function kf2HkoKneceKa5ik( ka5ikCa1ara: number[], p6zukani: number ): number {
-  const n2k = p6zukani * ( ka5ikCa1ara.length - 0o1 );
-  const saxe = Math.min(Math.floor(n2k), ka5ikCa1ara.length - 0o2);
-  return ( ka5ikCa1ara[saxe] + ( ka5ikCa1ara[saxe + 0o1] - ka5ikCa1ara[saxe] ) * ( n2k - saxe ) ) * QOXAPAL6;
+export const HKOVESEFESTAF = { homa: 0o0, sfasa: 0o1, lha: 0o2, huk: 0o3 } as const;
+export type HkoTanekRuva = ( kekK2fe: number ) => number;
+
+// ⟨ ɭʃᴜ }ʃɔƽ ʌ ֭ſɭэ ſɭw }ʃꞇ 📃 ⟩
+export function kf2HkoTanek( ...haruva: number[] ): number {
+  return haruva.reduce(( tanekVem2, ruva, ruvaK2fe ) => Math.max(tanekVem2,
+    THREE.MathUtils.clamp(ruvaK2fe + 0o1 + ruva, 0o0, ruvaK2fe + 0o1 + 0o7/0o10)), 0o0);
 }
 
-export function kf2HkoKnece(
-  kf2N2k: ( kanto: number, l6da: number, ksoko?: number ) => THREE.Vector3,
-  n2kCa1ara: HkoN2k[],
-  s2q2: number = 0o14,
-): THREE.BufferGeometry {
-  const n2kPun2k = n2kCa1ara.map(( [ kanto, l6da, _, ksoko ] ) => kf2N2k(kanto, l6da, ksoko ?? 0o0));
-  const fkabe = new THREE.CatmullRomCurve3(n2kPun2k);
-  const ka5ikCa1ara = n2kCa1ara.map(n2k => n2k[0o2]);
-  const qoxa = new THREE.TubeGeometry(fkabe, s2q2, 0o1, 0o10);
-  const haxekuxa = qoxa.getAttribute("position") as THREE.BufferAttribute;
-  for ( let i = 0o0; i <= s2q2; i++ ) {
-    const sost2 = fkabe.getPointAt(i / s2q2);
-    const ka5ik = kf2HkoKneceKa5ik(ka5ikCa1ara, i / s2q2);
-    for ( let j = 0o0; j <= 0o10; j++ ) {
-      const k = i * 0o11 + j;
-      const x = haxekuxa.getX(k), y = haxekuxa.getY(k), z = haxekuxa.getZ(k);
-      haxekuxa.setXYZ(k, sost2.x + ( x - sost2.x ) * ka5ik, sost2.y + ( y - sost2.y ) * ka5ik,
-        sost2.z + ( z - sost2.z ) * ka5ik);
+export function vepaqHkoPukaz( qoxa: THREE.BufferGeometry ): THREE.BufferGeometry {
+  const pukazVem2 = new Float32Array(qoxa.getAttribute("position").count).fill(-0o1);
+  return qoxa.setAttribute("aPukazK6liq", new THREE.BufferAttribute(pukazVem2, 0o1));
+}
+
+export function kf2HkoTanekQan2k( qoxa: THREE.BufferGeometry, vesefestaf: number,
+  tanekRuva: HkoTanekRuva ): THREE.BufferGeometry {
+  const vem2 = qoxa.getAttribute("position").count;
+  const qan2k = new Float32Array(vem2 * 0o2);
+  for ( let kekK2fe = 0o0; kekK2fe < vem2; kekK2fe++ ) {
+    qan2k[kekK2fe * 0o2] = Math.min(tanekRuva(kekK2fe), 0o37/0o10) / 0o4;
+    qan2k[kekK2fe * 0o2 + 0o1] = ( vesefestaf + 0o1/0o2 ) / 0o4;
+  }
+  qoxa.setAttribute("uv", new THREE.BufferAttribute(qan2k, 0o2));
+  return vepaqHkoPukaz(qoxa);
+}
+
+// ⟨ ɭʃɜƽ ꞁȷ̀ᴜꞇ ʌ ſ͕ɭɜ ı],ᴜ 📃 ⟩
+export function kf2HkoTok( n2kCa1ara: readonly THREE.Vector4[], tanekVek2fe: number, takakVek2fe: number,
+  vesefestaf: number, tanekRuva: ( tafkaq: number, p6zukani: number ) => number ): THREE.BufferGeometry {
+  const cet2Vek2fe = 0o3;
+  const kf2N2kKef = ( p6zukani: number ): THREE.Vector4 => {
+    const n2kP6zukani = p6zukani * ( n2kCa1ara.length - 0o1 );
+    const xaqadi = Math.min(Math.floor(n2kP6zukani), n2kCa1ara.length - 0o2), kufu = n2kP6zukani - xaqadi;
+    const kf2Xaqadi = ( kekK2fe: number ): THREE.Vector4 =>
+      n2kCa1ara[THREE.MathUtils.clamp(xaqadi + kekK2fe, 0o0, n2kCa1ara.length - 0o1)];
+    const kefoKek = [ -0o1, 0o0, 0o1, 0o2 ].map(kekK2fe => kf2Xaqadi(kekK2fe).toArray());
+    const kof = new THREE.Vector4();
+    for ( let kekK2fe = 0o0; kekK2fe < 0o4; kekK2fe++ ) {
+      const [ kozii, xaqadiN2k, p2sadiN2k, tawadiN2k ] = kefoKek.map(kek => kek[kekK2fe]);
+      kof.setComponent(kekK2fe, xaqadiN2k + 0o1/0o2 * kufu * ( p2sadiN2k - kozii
+        + kufu * ( 0o2 * kozii - 0o5 * xaqadiN2k + 0o4 * p2sadiN2k - tawadiN2k
+        + kufu * ( 0o3 * ( xaqadiN2k - p2sadiN2k ) + tawadiN2k - kozii ) ) ));
+    }
+    return kof;
+  };
+  const hasost2 = Array.from({ length: tanekVek2fe + 0o1 }, ( _, tanekK2fe ) => kf2N2kKef(tanekK2fe / tanekVek2fe));
+  const hah6kuni = hasost2.map(() => 0o0);
+  for ( let tanekK2fe = 0o1; tanekK2fe <= tanekVek2fe; tanekK2fe++ ) {
+    const kozii = hasost2[tanekK2fe - 0o1], sost2 = hasost2[tanekK2fe];
+    hah6kuni[tanekK2fe] = hah6kuni[tanekK2fe - 0o1]
+      + Math.hypot(sost2.x - kozii.x, sost2.y - kozii.y, sost2.z - kozii.z);
+  }
+  const xaqadiKa5ik = hasost2[0o0].w, cet2Ka5ik = hasost2[tanekVek2fe].w;
+  const puf2H6kuni = xaqadiKa5ik + hah6kuni[tanekVek2fe] + cet2Ka5ik;
+  const haxekuxa: number[] = [], qan2k: number[] = [], havecax2lani: number[] = [];
+  const tapu = new THREE.Vector3(0o0, 0o0, 0o1), c2w2q = new THREE.Vector3(), cepu = new THREE.Vector3();
+  const tanekPuf2 = tanekVek2fe + cet2Vek2fe * 0o2;
+  for ( let tanekK2fe = 0o0; tanekK2fe <= tanekPuf2; tanekK2fe++ ) {
+    const sost2K2fe = THREE.MathUtils.clamp(tanekK2fe - cet2Vek2fe, 0o0, tanekVek2fe);
+    const cet2Tafkaq = ( tanekK2fe - cet2Vek2fe - sost2K2fe ) / cet2Vek2fe * Math.PI / 0o2;
+    const sost2 = hasost2[sost2K2fe];
+    const kozii = hasost2[Math.max(0o0, sost2K2fe - 0o1)], p2sadi = hasost2[Math.min(tanekVek2fe, sost2K2fe + 0o1)];
+    c2w2q.set(p2sadi.x - kozii.x, p2sadi.y - kozii.y, p2sadi.z - kozii.z).normalize();
+    tapu.addScaledVector(c2w2q, -tapu.dot(c2w2q)).normalize();
+    cepu.crossVectors(c2w2q, tapu);
+    const cet2Hafe = Math.sin(cet2Tafkaq) * sost2.w, ka5ik = Math.max(Math.cos(cet2Tafkaq), 0o1/0o1000) * sost2.w;
+    const p6zukani = ( xaqadiKa5ik + hah6kuni[sost2K2fe] + cet2Hafe ) / puf2H6kuni;
+    for ( let takakKek = 0o0; takakKek < takakVek2fe; takakKek++ ) {
+      const tafkaq = takakKek / takakVek2fe * Math.PI * 0o2;
+      const tapuVem2 = Math.cos(tafkaq) * ka5ik, cepuVem2 = Math.sin(tafkaq) * ka5ik;
+      haxekuxa.push(sost2.x + c2w2q.x * cet2Hafe + tapu.x * tapuVem2 + cepu.x * cepuVem2,
+        sost2.y + c2w2q.y * cet2Hafe + tapu.y * tapuVem2 + cepu.y * cepuVem2,
+        sost2.z + c2w2q.z * cet2Hafe + tapu.z * tapuVem2 + cepu.z * cepuVem2);
+      qan2k.push(Math.min(tanekRuva(tafkaq, p6zukani), 0o37/0o10) / 0o4, ( vesefestaf + 0o1/0o2 ) / 0o4);
+    }
+    if ( tanekK2fe === tanekPuf2 ) break;
+    for ( let takakKek = 0o0; takakKek < takakVek2fe; takakKek++ ) {
+      const takakXaqadi = tanekK2fe * takakVek2fe + takakKek;
+      const takakP2sadi = tanekK2fe * takakVek2fe + ( takakKek + 0o1 ) % takakVek2fe;
+      havecax2lani.push(takakXaqadi, takakP2sadi, takakXaqadi + takakVek2fe,
+        takakP2sadi, takakP2sadi + takakVek2fe, takakXaqadi + takakVek2fe);
     }
   }
+  const qoxa = new THREE.BufferGeometry();
+  qoxa.setAttribute("position", new THREE.Float32BufferAttribute(haxekuxa, 0o3));
+  qoxa.setAttribute("uv", new THREE.Float32BufferAttribute(qan2k, 0o2));
+  qoxa.setIndex(havecax2lani);
   qoxa.computeVertexNormals();
-  const k2paKa5ik = ka5ikCa1ara[0o0] * QOXAPAL6, k3fKa5ik = ka5ikCa1ara[ka5ikCa1ara.length - 0o1] * QOXAPAL6;
-  const k2pa = new THREE.SphereGeometry(k2paKa5ik, 0o10, 0o6)
-    .translate(n2kPun2k[0o0].x, n2kPun2k[0o0].y, n2kPun2k[0o0].z);
-  const k3f = new THREE.SphereGeometry(k3fKa5ik, 0o10, 0o6)
-    .translate(n2kPun2k[n2kPun2k.length - 0o1].x, n2kPun2k[n2kPun2k.length - 0o1].y,
-      n2kPun2k[n2kPun2k.length - 0o1].z);
-  return mergeGeometries([ qoxa, k2pa, k3f ])!;
+  return qoxa;
+}
+
+function kf2TafkaqH6kuni( tafkaq: number, tafkaqVem2: number ): number {
+  const tafkaqKef = Math.PI * 0o2 / tafkaqVem2;
+  return Math.abs(tafkaq - Math.round(tafkaq / tafkaqKef) * tafkaqKef) / tafkaqKef * 0o2;
+}
+
+// ⟨ j͑ʃʞᴜ j͑ʃᴜ j͑ʃᴜꞇ ʌ ɭʃᴜ }ʃɔƽ 📃 ⟩
+export function sfasaTanek( tafkaq: number, p6zukani: number ): number {
+  const tapu = kf2TafkaqH6kuni(tafkaq, 0o3);
+  const kf2Ruva = ( sefini: number, sost2: number, sahakani: number ): number =>
+    0o1 - ( tapu / sefini ) ** 0o2 - ( ( p6zukani - sost2 ) / sahakani ) ** 0o2;
+  return kf2HkoTanek(kf2Ruva(0o64/0o100, 0o43/0o100, 0o32/0o100), kf2Ruva(0o44/0o100, 0o50/0o100, 0o20/0o100),
+    kf2Ruva(0o24/0o100, 0o54/0o100, 0o7/0o100));
+}
+
+// ⟨ ɭʃɜƽ ꞁȷ̀ᴜꞇ ʌ ɭʃᴜ }ʃɔƽ 📃 ⟩
+export function kf2TokTanek( vek2feVem2: number ): ( tafkaq: number, p6zukani: number ) => number {
+  return ( tafkaq, p6zukani ) => {
+    const tapuRuva = Math.cos(tafkaq * 0o2);
+    const cet2Ruva = Math.min(p6zukani, 0o1 - p6zukani) * vek2feVem2 * 0o4 - 0o1;
+    const kekRuva = 0o3/0o10 - Math.cos(p6zukani * vek2feVem2 * Math.PI * 0o2);
+    return kf2HkoTanek(Math.min(tapuRuva - 0o1/0o10, cet2Ruva), Math.min(tapuRuva * 0o2 - 0o14/0o10, kekRuva));
+  };
 }

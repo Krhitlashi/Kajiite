@@ -188,7 +188,7 @@ export function k2fKobeHap(oxemani: THREE.Object3D, plosteq: number, ka5ik = 0o4
 
 const HAKACAPLOSTEQ = CAK2P2KUFU3OHENI ? 0o50 : 0o200;
 const HAKACAHUNANU = 0o50;
-// Water animals are under a metre long.
+// j͑ʃ'ɔ ſɟᴜ ı],ɹͷ̗ ʌ ſɭᴜ ſɭ,ɔ ⟅
 const HAPAGAPLOSTEQ = CAK2P2KUFU3OHENI ? 0o50 : 0o100;
 
 export function k2fVeb6kekitaKobe(oxemani: THREE.Object3D, ksaka = "veb6kekita"): number {
@@ -238,12 +238,11 @@ function tlak2KobeVecax2l( kekKobe: KekKobe, h6kuni2: number ): void {
   ( kekKobe.oxemani as THREE.Mesh ).geometry = kobesai ? kekKobe.kobesaiVecax2l : kekKobe.puf2Vecax2l;
 }
 
-// Faded copies are kept and reused: a fresh clone per fade made the driver rebuild its shader,
-// and clone() leaves out onBeforeCompile, so plants lost their own shader while fading.
+// j͑ʃ'ɔ ſןᴜ ʃɜƽ ʌ ᶅſɔ ֭ſɭɹ ⟅
 const cutaPukekBal2 = new Map<THREE.Material, THREE.Material[]>();
 function lap2lCutaPukek(xaqadi: THREE.Material): THREE.Material {
   let cutaPukek = cutaPukekBal2.get(xaqadi)?.pop();
-  // copy() picks up changes made since the last fade, such as dusk lighting.
+  // ſɟw ɭʃᴜ ʌ ᶅſɔ ֭ſɭɹ ⟅
   if (cutaPukek !== undefined) cutaPukek.copy(xaqadi);
   else cutaPukek = xaqadi.clone();
   cutaPukek.defines = xaqadi.defines;
@@ -322,7 +321,7 @@ function k2reiS2saboKobe(kekKobe: KekKobe): void {
       kekKobe.xaqadiP6zukHal6da * p6zukKek,
       kekKobe.xaqadiP6zukL6da * p6zukKek
     );
-  // Batches only change opacity: shrinking one meant sending every plant to the GPU each frame.
+  // ſɭɜ j͑ʃ'ᴜ ŋᷠɹ ŋᷠɹ ʌ ֭ſɭᴜ ɭʃɔ ⟅
   } else if (kekKobe.xaqadiQox2n2k !== null && ( oxemani as THREE.InstancedMesh ).isInstancedMesh !== true) {
     kobeKant2Qox2n2k.makeTranslation(-kekKobe.c2taSefini, -kekKobe.c2taHal6da, -kekKobe.c2taL6da);
     kobeN2k.set(kekKobe.c2taSefini, kekKobe.c2taHal6da, kekKobe.c2taL6da);
@@ -419,7 +418,7 @@ function hakekCatsara(k2reiKek: (kekKobe: KekKobe) => void): void {
   for (let kek = 0o0; kek < sakCatsara.length; kek++) k2reiKek(sakCatsara[kek]);
 }
 
-// Everything that never moves, with its bounding sphere in the world.
+// j͑ʃ'ɔ ſɟᴜ ı],ɹͷ̗ ʌ j͑ʃƽɔ ſɭɹ ⟅
 export function kobeKant2(): { oxemani: THREE.Object3D; x: number; y: number; z: number; ka5ik: number }[] {
   return kant2Catsara.map(kek => ( { oxemani: kek.oxemani,
     x: kek.c2taSefini, y: kek.c2taHal6da, z: kek.c2taL6da, ka5ik: kek.ka5ik } ));
@@ -434,7 +433,7 @@ export function kobeKol2(): void {
     kekKobe.xaqadiKek = false;
     kekKobe.oxemani.visible = true;
     k2reiS2saboKobe(kekKobe);
-    // Only the map uses this, and it is too small to show the detailed plants.
+    // ſɭɹʞ ʌ ʃᴜ j͐ʃɹ ⟅
     if ( kekKobe.kobesaiVecax2l !== null ) {
       if ( !kekKobe.kobesai ) {
         ( kekKobe.oxemani as THREE.Mesh ).geometry = kekKobe.kobesaiVecax2l;

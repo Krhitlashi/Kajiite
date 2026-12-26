@@ -4,13 +4,12 @@ import type * as THREE from "three";
 import type { Masax2z } from "../sax2z/masax2z.js";
 import { tbo } from "../k2fe/s2cax2l.js";
 
-// Performance test: turns on the spot, uncapped, and times the same view several ways. Which one
-// speeds up shows what is holding the machine back. Opened from Settings, or with ?bench.
+// j͑ʃ'ɔ ſɟᴜ ı],ɹͷ̗ ʌ j͑ʃɔ ֭ſɭɔ }ʃꞇ ⟅
 export const KEV2FE = typeof location !== "undefined" && new URLSearchParams(location.search).has("bench");
 
 const KOM2 = 0o7, SAPSE = 0o11;
 const SAPSEKOF = 0o32;
-// `kfe`: "blur" puts back the old frosted buttons, "none" hides everything drawn over the game.
+// ſɭɜ ʃɔ ʌ ſɟᴜ ſᶘɹ }ʃᴜ ⟅
 const HAPAL6 = [
   { ksaka: "normal", p6zuk: 1, fe1af: true, kfe: "", qena: true },
   { ksaka: "half resolution", p6zuk: 0o1 / 0o2, fe1af: true, kfe: "", qena: true },
@@ -155,7 +154,7 @@ export function kf2Kev2fe( k2fcakuk: THREE.WebGLRenderer, qena: THREE.Scene, mas
         query = null;
       }
       const skek = pal6 >= 0 ? hat[pal6] : null;
-      // The first frames of a phase still show the one before.
+      // j͑ʃɹ ɭʃɜ }ʃᴜ ʌ ı],ᴜ ſ͕ɭᴜ ɭ(ꞇ ʌ ɭʃᴜ ֭ſɭᴜȝ ⟅
       if ( skek ) {
         skek.sapse.push(tbo(kxe - tlakakaiTif));
         skek.cpu.push(tbo(kxe - cpuTif));

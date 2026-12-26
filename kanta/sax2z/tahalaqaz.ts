@@ -278,7 +278,7 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
     for ( const hat6keq of hanpco ) {
       if ( !hat6keq.hate.visible ) continue;
       const raqa = hat6keq.hate.position;
-      // Near people stay posed even off screen, for their shadows.
+      // ſɭɹʞ ʌ ֭ſɭw }ʃᴜ }ʃw ⟅
       const laqazi = ( raqa.distanceToSquared(catahaq.position) < LAQAZITSIIKE2
         || LAQAZIKUBA.intersectsSphere(LAQAZIKUQA.set(raqa, 0o4)) )
         && ( hat6keq.hate.userData.paqkobe !== true || raqa.distanceToSquared(catahaq.position) < LAQAZITSIIKE2 );

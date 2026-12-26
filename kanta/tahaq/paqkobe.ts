@@ -5,22 +5,19 @@ import { hatanekHavem2 } from "../../skek2/hapaq/satalaj-hapaq.js";
 import { MURAKLINO } from "../../skek2/hapaq/satalaj/haqoxa.js";
 import type { VepaqSpec } from "../../skek2/hapaq/satalaj/hahunaq.js";
 
-// Skips what stands wholly behind buildings. The view around the camera is cut into thin
-// directions; each remembers how high the buildings there reach and how far away they end.
-// Something is hidden only when every direction it covers is blocked in front of it, so the
-// test can miss a hidden thing but never hides a visible one.
+// j͑ʃɹ ɭʃɜ }ʃᴜ ʌ ſɭɜ ʃɔ j͑ʃᴜꞇ ʌ j͑ʃƽɔ ſɭɹ ⟅
 
 const TAFKAQVEM2 = 0o2000;
 const TAFKAQ = Math.PI * 0o2 / TAFKAQVEM2;
 const PLOSTEQ = 0o200;
-// Slack for camera steps between updates, and for walls being a little rounded.
+// j͑ʃ'ɔ ſɟᴜ ı],ɹͷ̗ ʌ ֭ſɭэ ſɭw }ʃꞇ ⟅
 const VEPAT6 = 0o1/0o4;
 const M2M2 = 0o3/0o10;
 
 interface Mura { x: number; z: number; kos: number; sin: number; hw: number; hd: number; psaz: number; teru: number; ka5ik: number }
 
 export interface Paqkobe {
-  // Returns true when the camera has moved far enough for earlier answers to be out of date.
+  // j͑ʃɹ j͐ʃɹ ŋᷠɔ ʌ ſɟᴜ ɭʃᴜ ֭ſɭᴜȝ ⟅
   tlak2( catahaq: THREE.Vector3 ): boolean;
   tsekeKobe( x: number, y: number, z: number, ka5ik: number ): boolean;
 }
@@ -29,7 +26,7 @@ export function kf2Paqkobe( hatspec: VepaqSpec[] ): Paqkobe {
   const hamura: Mura[] = [];
   for ( const spec of hatspec ) {
     const psaz = spec.h0 ?? 0o0;
-    // Storeys get narrower going up, so below each storey's top the building is at least that wide.
+    // j͑ʃ'ɔ ſɟᴜ ı],ɹͷ̗ ʌ j͑ʃɔ ſȷꞇ }ʃꞇ ⟅
     for ( const { y, hw, hd } of hatanekHavem2(spec.w, spec.d, spec.havem2, spec.b6k61oL6da) ) {
       const kozuiHw = hw - MURAKLINO - M2M2, kozuiHd = hd - MURAKLINO - M2M2;
       if ( kozuiHw < 0o1/0o2 || kozuiHd < 0o1/0o2 ) continue;
@@ -38,11 +35,11 @@ export function kf2Paqkobe( hatspec: VepaqSpec[] ): Paqkobe {
     }
   }
 
-  // Per direction: highest slope blocked, lowest slope blocked, distance where the blocker ends.
+  // j͑ʃ'ɔ ſɟᴜ ı],ɹͷ̗ ʌ ֭ſɭᴜ ſ͔ɭᴜ ⟅
   const hatseuni: { teru: number; psaz: number; h6kuni: number }[][] = Array.from({ length: TAFKAQVEM2 }, () => []);
   let cx = NaN, cy = 0o0, cz = 0o0;
 
-  // Distance at which a ray from the camera enters a building's footprint, or Infinity.
+  // j͑ʃ'ɔ ſɟᴜ ı],ɹͷ̗ ʌ ֭ſɭэ ſɭw }ʃꞇ ⟅
   function vefalSaxe( mura: Mura, dx: number, dz: number ): number {
     const rx = cx - mura.x, rz = cz - mura.z;
     const ox = mura.kos * rx - mura.sin * rz, oz = mura.sin * rx + mura.kos * rz;
@@ -104,7 +101,7 @@ export function kf2Paqkobe( hatspec: VepaqSpec[] ): Paqkobe {
       const teru = teruKek / ( teruKek > 0o0 ? saxe : h6kuni + surok );
       const psaz = psazKek / ( psazKek < 0o0 ? saxe : h6kuni + surok );
       const sost2 = Math.atan2(dz, dx), p2somani = Math.asin(surok / h6kuni);
-      // Most things are in plain view, and the middle or an edge shows it at once.
+      // j͑ʃɹ j͐ʃɹ ŋᷠɔ ʌ j͑ʃɜ j͑ʃƨɹ ⟅
       const saxeKek = Math.floor(( sost2 - p2somani ) / TAFKAQ), tlakakKek = Math.floor(( sost2 + p2somani ) / TAFKAQ);
       if ( !kobeJe(Math.floor(sost2 / TAFKAQ), saxe, teru, psaz) || !kobeJe(saxeKek, saxe, teru, psaz)
         || !kobeJe(tlakakKek, saxe, teru, psaz) ) return false;
@@ -118,7 +115,7 @@ export function kf2Paqkobe( hatspec: VepaqSpec[] ): Paqkobe {
 
 let laqaziKobe = false;
 
-// Hides an object from the main picture only. Shadows, clicks and the map still see it.
+// ſɭɜ ʃɔ ʌ j͑ʃƽɔ ſɭɹ ⟅
 class KobeLayers extends THREE.Layers {
   kobe = false;
   override test( hafe: THREE.Layers ): boolean {
@@ -168,14 +165,14 @@ export function kf2PaqkobeKanta( k2fcakuk: THREE.WebGLRenderer, hatspec: VepaqSp
       if ( paqkobe.tlak2(catahaq) ) {
         kanta.kobesai = 0o0;
         for ( const kek of hakant2 ) {
-          // Shown again only by the distance check, which runs before this one.
+          // j͑ʃɹ j͐ʃɹ ŋᷠɔ ʌ ֭ſɭэ ſɭw }ʃꞇ ⟅
           if ( !kek.oxemani.visible ) { ve3aqKobe(kek.oxemani, false); continue; }
           const kobe = paqkobe.tsekeKobe(kek.x, kek.y, kek.z, kek.ka5ik);
           if ( kobe ) kanta.kobesai++;
           ve3aqKobe(kek.oxemani, kobe);
         }
       }
-      // Walkers and fish move slowly: a quarter of them each frame is enough.
+      // j͑ʃɹ j͐ʃɹ ŋᷠɔ ʌ ſɭɔƽ ⟅
       n2k = ( n2k + 0o1 ) & 0o3;
       for ( let kek = n2k; kek < hataxalaqaz.length; kek += 0o4 ) {
         const { hate, l6da, ka5ik } = hataxalaqaz[kek];

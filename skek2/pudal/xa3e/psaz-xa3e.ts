@@ -15,7 +15,7 @@ import { baz2Tona as s2qenaTona } from "../../../kanta/k2fe/fkabe.js";
 import { PSAZSOST2CEL2SAIKA5IK, HASOZAQAQUN2, hasozaKa5ikLam2v } from "./hasoza.js";
 import { kf2Xa3eSakxo } from "./sakxo-xa3e.js";
 import { N2kKp6taf, n2kKfekoc2kai, jaqoHaga, sefiniP2somani, type Cel2Raqa } from "./raqa.js";
-import { vepaqF2maSoqQoxa, vepaqFe1afSoqQoxa, vepaqXcabeSoqQoxa } from "./haf2ma.js";
+import { vepaqF2maSoqQoxa, vepaqFe1afSoqQoxa, vepaqXcabeSoqQoxa, kf2F2maPukek } from "./haf2ma.js";
 import { vepaqXabeKek, vepaqAsfaKek, vepaqTanekFc2qHasoza } from "./fhac2q.js";
 import { vepaqXa3eQoxaKefou } from "./fe1af/fe1af-kek.js";
 import { kf2Xa3ePukek } from "./fe1af/g2b2.js";
@@ -62,14 +62,11 @@ function neq2qM2m2Xa3e(qena: THREE.Scene,
     new THREE.MeshStandardMaterial({ map: qumuAsfaSost2cel2saiCac2sex(false), alphaTest: 0o4/0o10, side: THREE.DoubleSide, roughness: 0o1 }), vem2);
 
   const haf2maFe1af = new THREE.InstancedMesh(vepaqFe1afSoqQoxa(),
-    new THREE.MeshStandardMaterial({ map: kf2TokF2maCac2sex(), alphaTest: 0o15/0o40, side: THREE.DoubleSide,
-      transparent: true, depthWrite: false, roughness: 0o1 }), vem2);
+    kf2F2maPukek(kf2TokF2maCac2sex()), vem2);
   const haf2maSlaf = new THREE.InstancedMesh(vepaqF2maSoqQoxa(),
-    new THREE.MeshStandardMaterial({ map: kf2FolisanLikenanCac2sex(), alphaTest: 0o15/0o40, side: THREE.DoubleSide,
-      transparent: true, depthWrite: false, roughness: 0o1 }), vem2);
+    kf2F2maPukek(kf2FolisanLikenanCac2sex()), vem2);
   const haf2maXcabe = new THREE.InstancedMesh(vepaqXcabeSoqQoxa(),
-    new THREE.MeshStandardMaterial({ map: kf2XcabenLikenanCac2sex(), alphaTest: 0o15/0o40, side: THREE.DoubleSide,
-      transparent: true, depthWrite: false, roughness: 0o1 }), vem2);
+    kf2F2maPukek(kf2XcabenLikenanCac2sex()), vem2);
 
   const raqaQoxa = new THREE.Matrix4();
   const tafkaqS2sabo = new THREE.Quaternion();

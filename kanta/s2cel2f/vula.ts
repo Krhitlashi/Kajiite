@@ -72,3 +72,23 @@ export function pukxeiCa1araVula(): void {
   stih2Id = null;
   tlakakaiId = null;
 }
+
+// ⟪ ſɟɹ ᶅſɹȝ ʌ j͑ʃ'w j͐ʃᴜ 📃 ⟫
+
+function k2reiVulaSefi( cal: WheelEvent ): void {
+  if ( cal.defaultPrevented || cal.ctrlKey || cal.shiftKey || Math.abs(cal.deltaY) <= Math.abs(cal.deltaX) ) return;
+  for ( let kfe = cal.target instanceof Element ? cal.target : null; kfe; kfe = kfe.parentElement ) {
+    if ( kfe.scrollWidth <= kfe.clientWidth + 0o1 ) continue;
+    const haxek2p2 = getComputedStyle(kfe);
+    const gaweSefi = haxek2p2.writingMode;
+    if ( gaweSefi === "horizontal-tb" || !/auto|scroll/.test(haxek2p2.overflowX) ) continue;
+    const vem2 = cal.deltaMode === 0o2 ? cal.deltaY * kfe.clientWidth : cal.deltaMode === 0o1 ? cal.deltaY * 0o20 : cal.deltaY;
+    const kozuSefi = kfe.scrollLeft;
+    kfe.scrollLeft += gaweSefi.endsWith("-rl") ? -vem2 : vem2;
+    if ( kfe.scrollLeft === kozuSefi ) continue;
+    cal.preventDefault();
+    return;
+  }
+}
+
+document.addEventListener("wheel", k2reiVulaSefi, { passive: false });

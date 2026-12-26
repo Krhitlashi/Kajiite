@@ -88,6 +88,8 @@ div.sozanu > thala > * { flex: 0 0 auto; }
 thala.sozanu:has(> div) { overflow: hidden; }
 thala.sozanu:has(> div) > div:first-of-type { flex: 0 0 auto; }
 thala.sozanu:has(> div) [data-qaroxema] { flex: 1 1 auto; min-block-size: 0; overflow: auto; overscroll-behavior: contain; }
+thala.sozanu:has(> [data-hasoqteUjo]) { overflow: auto; overscroll-behavior: contain; }
+thala.sozanu:has(> [data-hasoqteUjo]) [data-qaroxema] { flex: 0 0 auto; overflow: visible; }
 thala.sozanu > maxema { display: grid; grid-template-columns: 1fr; align-content: stretch; }
 thala.sozanu > sabosuc2w2q > button, body > section > sabosuc2w2q > button { align-self: stretch; flex: 1 1 0; }
 thala.sozanu > sabosuc2w2q, body > section > sabosuc2w2q { align-self: center; flex: 0 0 auto; inline-size: 100%; block-size: auto; min-inline-size: 0; min-block-size: 0; }
@@ -194,7 +196,7 @@ maxema.sukf2qhate { display: grid; grid-template-columns: repeat(auto-fill, minm
 .weh2kfe { inline-size: 24px; block-size: 24px; border-radius: var(--អិត្ភេមិ); border: var(--សាកព៏); align-self: center; }
 [data-qaroxema] { inline-size: 100%; box-sizing: border-box; }
 .haxecsara { display: flex; flex-direction: column; gap: var(--អារេង); }
-.hasoqteca12na { align-self: center; flex: 0 0 auto; inline-size: 100%; block-size: auto; min-inline-size: 0; min-block-size: 0; }
+.hasoqteca12na { box-sizing: border-box; align-self: center; flex: 0 0 auto; inline-size: 100%; block-size: auto; min-inline-size: 0; min-block-size: 0; }
 .hasoqteca12na > button { align-self: stretch; flex: 1 1 0; }
 
 /* ⟪ ſןэ ſɭɘw ʌ ſɭꞇ ı],ɹ 📃 ⟫ */
@@ -203,6 +205,8 @@ thala.sozanu [data-hasoqteKix2] { block-size: min(180px, 24vh); }
 [data-hasoqteKix2] > div { inline-size: 100%; block-size: 100%; }
 [data-hasoqteKix2] > div > canvas, section > h1.saxesukef + div > canvas { display: block; inline-size: 100%; block-size: 100%; border: none; border-radius: 0; touch-action: none; cursor: grab; }
 [data-hasoqteKix2] > div > canvas:active, section > h1.saxesukef + div > canvas:active { cursor: grabbing; }
+:is(html[lang="aih"], html[lang="ja"]) [data-hasoqteKix2] > div > canvas { touch-action: pan-x; }
+:is(html[lang="eo"], html[lang="en"], html[lang="km"]) [data-hasoqteKix2] > div > canvas { touch-action: pan-y; }
 html[lang="ja"] [data-hasoqteKix2], html[lang="ja"] section > h1.saxesukef + div { align-self: center; inline-size: min(300px, 44vh); block-size: min(220px, 28vh); }
 html[lang="ja"] thala.sozanu [data-hasoqteKix2] { inline-size: min(220px, 30vh); block-size: min(160px, 20vh); }
 html[lang="aih"] [data-hasoqteKix2], html[lang="aih"] section > h1.saxesukef + div { align-self: center; inline-size: min(440px, 60vh); block-size: min(320px, 60vw); }

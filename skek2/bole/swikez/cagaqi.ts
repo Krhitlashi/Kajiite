@@ -58,12 +58,12 @@ function notSahakani( e: BoleEg2b2 ): number {
   switch ( e.i ) {
     case "slenthem": return 0o117/0o10 * HE;
     case "mbira":    return 0o35/0o10 * HE;
-    case "inanga":   return d * 0o15/0o10;
-    case "siku":     return d * 0o3;
-    case "ocarina":  return d + 0o51/0o100 * HE;
+    case "inanga":   return Math.min(d, 0o3) * 0o15/0o10;
+    case "siku":
+    case "ocarina":
+    case "hiwe":     return d + 0o17/0o100 * HE;
     case "kiiqflak": return d + 0o21/0o100 * HE;
-    case "guiro":    return d + 0o63/0o1000 * HE;
-    case "hiwe":     return d + 0o17/0o10 * HE;
+    case "guiro":    return d + 0o1/0o10 * HE;
     default:         return d;
   }
 }

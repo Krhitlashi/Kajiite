@@ -121,7 +121,7 @@ const dciPukek = new THREE.ShaderMaterial({
       float tafkaq = atan( raqa.y, raqa.x );
       float h6kuni = abs( mod( tafkaq + 0.7853982, 1.5707963 ) - 0.7853982 );
       float kanta = pow( pow( cos( h6kuni ), 0.6 ) + pow( sin( h6kuni ), 0.6 ), -1.6667 );
-      // ⟨ ផ្កាយបីជាន់រាបស្មើ 📃 ⟩
+      // ⟨ ɭʃᴜ ſןɹ j͑ʃᴜꞇ ʌ j͑ʃɔ ı],ꞇ 📃 ⟩
       float kanaqanidoma = sahakani / min( kanta, ${0o7 / 0o10} );
       float tasa = max( fwidth( sahakani ) * 2.0, ${0o1 / 0o100} );
       float s212 = 3.0 - smoothstep( 1.0 - tasa, 1.0, kanaqanidoma )

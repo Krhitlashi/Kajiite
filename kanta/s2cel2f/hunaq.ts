@@ -47,7 +47,7 @@ import { vepaqLarika } from "../../skek2/pudal/xa3e/hataksal.js";
 import { vepaqTlexlefhxakai } from "../../skek2/pudal/xa3e/3exlefhxakai.js";
 import { vepaqTlexlefP2sa } from "../../skek2/pudal/xa3e/3exlefp2sai.js";
 import { vepaqNeq2qXabe } from "../../skek2/pudal/xa3e/haxabe.js";
-import { vepaqF2maSoqQoxa, vepaqFe1afSoqQoxa, vepaqXcabeSoqQoxa } from "../../skek2/pudal/xa3e/haf2ma.js";
+import { vepaqF2maSoqQoxa, vepaqFe1afSoqQoxa, vepaqXcabeSoqQoxa, kf2F2maPukek } from "../../skek2/pudal/xa3e/haf2ma.js";
 import { vepaqHac6xS2ks7Qoxa } from "../../skek2/pudal/xa3e/hac6x.js";
 import { vepaqCetkuQoxaKefou, vepaqCakeQoxaKefou } from "../../skek2/pudal/xa3e/ha1ake.js";
 import { vepaqXa3eQoxaKefou } from "../../skek2/pudal/xa3e/fe1af/fe1af-kek.js";
@@ -310,27 +310,15 @@ const PUDALCAKAMAHA: Record<string, () => THREE.Object3D> = {
       [ vepaqXcabeSoqQoxa(), kf2XcabenLikenanCac2sex(), 0o12/0o10 ],
     ];
     for ( const [ qoxaKefou, cac2sex, raq ] of hatQoxa ) {
-      const cakamaha = new THREE.Mesh(qoxaKefou, new THREE.MeshStandardMaterial({
-        map: cac2sex, alphaTest: 0o15/0o40, side: THREE.DoubleSide,
-        transparent: true, depthWrite: false, roughness: 0o1,
-      }));
+      const cakamaha = new THREE.Mesh(qoxaKefou, kf2F2maPukek(cac2sex));
       cakamaha.position.x = raq;
       hate.add(cakamaha);
     }
     return hate;
   },
-  pudalF2mafe1afai: () => new THREE.Mesh(vepaqFe1afSoqQoxa(), new THREE.MeshStandardMaterial({
-    map: kf2TokF2maCac2sex(), alphaTest: 0o15/0o40, side: THREE.DoubleSide,
-    transparent: true, depthWrite: false, roughness: 0o1,
-  })),
-  "pudalF2manl'asai": () => new THREE.Mesh(vepaqF2maSoqQoxa(), new THREE.MeshStandardMaterial({
-    map: kf2Kox2qSlafCac2sex(), alphaTest: 0o15/0o40, side: THREE.DoubleSide,
-    transparent: true, depthWrite: false, roughness: 0o1,
-  })),
-  pudalF2mac6xai: () => new THREE.Mesh(vepaqXcabeSoqQoxa(), new THREE.MeshStandardMaterial({
-    map: kf2XcabenLikenanCac2sex(), alphaTest: 0o15/0o40, side: THREE.DoubleSide,
-    transparent: true, depthWrite: false, roughness: 0o1,
-  })),
+  pudalF2mafe1afai: () => new THREE.Mesh(vepaqFe1afSoqQoxa(), kf2F2maPukek(kf2TokF2maCac2sex())),
+  "pudalF2manl'asai": () => new THREE.Mesh(vepaqF2maSoqQoxa(), kf2F2maPukek(kf2Kox2qSlafCac2sex())),
+  pudalF2mac6xai: () => new THREE.Mesh(vepaqXcabeSoqQoxa(), kf2F2maPukek(kf2XcabenLikenanCac2sex())),
   pudalFe1af: () => new THREE.Mesh(vepaqXa3eQoxaKefou(), kf2Xa3ePukek()),
   pudalC6x: () => new THREE.Mesh(vepaqHac6xS2ks7Qoxa(), new THREE.MeshStandardMaterial({
     map: kf2MuskanCac2sex(), color: 0xffffff, roughness: 0o1,

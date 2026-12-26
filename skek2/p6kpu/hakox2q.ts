@@ -137,9 +137,9 @@ export function vakox2qB6Vecax2l(vecax2l: THREE.BufferGeometry[]): THREE.BufferG
 export interface Vakox2qHasukf2qani {
   natakatomasai?: number;
   ve3aq?: ( m: THREE.Mesh ) => boolean;
-  // Batch parts that have no twin in their tile too, so they are culled by distance like the rest.
+  // ſɭɜ ı],ɹȝ ʌ ſɭɔƽ ⟅
   sakKek?: boolean;
-  // Never culled by distance: buildings are the skyline.
+  // j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ſɭᴜ ſןɹ ⟅
   kobeNe?: boolean;
 }
 
@@ -320,7 +320,7 @@ export function vakox2qNalaKox2qCakamaha(mavaluj2: THREE.Object3D, hazace: THREE
     for ( const a of ca1ara ) a.cakamaha.removeFromParent();
     kvoz++;
   }
-  // Everything handed in is static ( its world matrix was just baked ), so stop rebuilding it.
+  // ſɭɜ j͑ʃ'ᴜ ı],ᴜ ſȷᴜ ʌ j͑ʃƽɔ ſɭɹ ⟅
   for ( const zace of hazace ) zace.traverse(o => { o.matrixAutoUpdate = false; });
   vakox2qHatseuni.ne3ak2 += ne3ak2;
   vakox2qHatseuni.kvoz += kvoz;

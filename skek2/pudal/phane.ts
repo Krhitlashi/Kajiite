@@ -2,13 +2,13 @@
 
 import * as THREE from "three";
 import type { Paga, PudalCaceme } from "./pudal-hahunaq.js";
-import { HKOWEH2, HKOQOXAPUKEK, kf2HkoPukek } from "./hko-weh2.js";
+import { HKOWEH2, kf2HkoPukek, kf2HkoTanekPukek } from "./hko-weh2.js";
 import {
-  QOXAPAL6, kf2QoxaC2k, kf2QoxaCibe, kf2QoxaSost2, kf2QoxaWeh2Kek,
+  QOXAPAL6, HKOVESEFESTAF, kf2HkoTanek, kf2HkoTanekQan2k, kf2QoxaC2k, kf2QoxaCibe, kf2QoxaSost2,
 } from "./qoxa-caceme.js";
 
 const KANTOK2PA = 0o600, L6DAK2PA = 0o2551;
-const KA5ARAVEM2 = 0o120;
+const KA5ARAVEM2 = 0o140;
 
 const SLAF: [ number, number ][] = [
   [ 0o1034, 0o350 ], [ 0o1051, 0o342 ], [ 0o1130, 0o324 ], [ 0o1224, 0o260 ], [ 0o1332, 0o226 ], [ 0o1464, 0o216 ], [ 0o1630, 0o242 ],
@@ -41,9 +41,20 @@ const kf2SoqCeq = ( tafkaq: number, l6daKek: number, k2rei: number = 0o0 ):
     ( jufu - k2rei ) * Math.sin(tafkaq) ];
 };
 
+// ⟨ ɭʃᴜ }ʃɔƽ ʌ j͑ʃɜȝ 📃 ⟩
+function kf2SoqTanek( tafkaq: number, p6zukani: number ): number {
+  const wopoKek = Math.abs(Math.cos(tafkaq)) < 0o64/0o100;
+  const tapu = wopoKek ? Math.abs(Math.cos(tafkaq)) / 0o64 * 0o100 : Math.abs(Math.sin(tafkaq)) / 0o45 * 0o100;
+  const kf2Ruva = ( sefini: number, sost2: number, sahakani: number ): number =>
+    ( 0o1 - ( tapu / sefini ) ** 0o3 - Math.abs(( p6zukani - sost2 ) / sahakani) ** 0o3 ) * 0o3/0o2;
+  return wopoKek
+    ? kf2HkoTanek(kf2Ruva(0o70/0o100, 0o43/0o100, 0o33/0o100), kf2Ruva(0o44/0o100, 0o34/0o100, 0o20/0o100),
+      kf2Ruva(0o20/0o100, 0o37/0o100, 0o10/0o100))
+    : kf2HkoTanek(kf2Ruva(0o60/0o100, 0o51/0o100, 0o31/0o100), kf2Ruva(0o30/0o100, 0o53/0o100, 0o17/0o100));
+}
+
 export function vepaqCaceme(): PudalCaceme {
-  const weh2 = HKOWEH2.lha;
-  const [ tafaqWeh2, sost2Weh2 ] = weh2;
+  const sost2Weh2 = HKOWEH2.lha[0o1];
   const hate2 = new THREE.Group();
   hate2.name = "phane";
   const k3f = SLAF[SLAF.length - 0o1][0o0];
@@ -54,9 +65,11 @@ export function vepaqCaceme(): PudalCaceme {
     tafaq.push(kf2Ka5ara(tafkaq =>
       kf2SoqCeq(tafkaq, THREE.MathUtils.lerp(k3f, kf2W6QaL6da(tafkaq), i / vek2fe))));
   }
-  const tafaqQoxa = kf2QoxaC2k(tafaq);
-  kf2QoxaWeh2Kek(tafaqQoxa, weh2, [ 0o51/0o100, 0o675/0o1000 ]);
-  const soq = new THREE.Mesh(tafaqQoxa, HKOQOXAPUKEK);
+  const kf2KekTafkaq = ( kekK2fe: number ): number => ( kekK2fe % KA5ARAVEM2 ) / KA5ARAVEM2 * Math.PI * 0o2;
+  const kf2KekVesefestaf = ( kekK2fe: number ): number => Math.floor(kekK2fe / KA5ARAVEM2);
+  const tafaqQoxa = kf2HkoTanekQan2k(kf2QoxaC2k(tafaq), HKOVESEFESTAF.lha, kekK2fe =>
+    kf2SoqTanek(kf2KekTafkaq(kekK2fe), Math.max(0o0, kf2KekVesefestaf(kekK2fe) - 0o1) / vek2fe));
+  const soq = new THREE.Mesh(tafaqQoxa, kf2HkoTanekPukek());
   soq.name = "soq";
   hate2.add(soq);
 
@@ -79,16 +92,20 @@ export function vepaqCaceme(): PudalCaceme {
     p[0o1] += 0o7 * Math.sin(Math.PI * s);
     return p;
   }));
-  hate2.add(new THREE.Mesh(kf2QoxaC2k(toh6), kf2HkoPukek(tafaqWeh2)));
+  hate2.add(new THREE.Mesh(kf2HkoTanekQan2k(kf2QoxaC2k(toh6), HKOVESEFESTAF.lha, kekK2fe => {
+    const tapu = Math.cos(kf2KekTafkaq(kekK2fe) * 0o14), p6zukani = kf2KekVesefestaf(kekK2fe) / 0o14;
+    const cet2Ruva = 0o1 - ( ( p6zukani - 0o1/0o2 ) / 0o31 * 0o100 ) ** 0o2;
+    return kf2HkoTanek(Math.min(tapu + 0o2/0o10, cet2Ruva), Math.min(tapu - 0o4/0o10, cet2Ruva - 0o3/0o10));
+  }), kf2HkoTanekPukek()));
 
   const q6h6 = ( k2reiL6da: number, pal6: number ) => kf2Ka5ara(tafkaq => {
     const [ kanto, l6da, ksoko ] = w6qaN2k(tafkaq);
     return [ KANTOK2PA + ( kanto - KANTOK2PA ) * pal6, l6da + k2reiL6da, ksoko * pal6 ];
   });
   hate2.add(new THREE.Mesh(
-    kf2QoxaC2k([ q6h6(0o0, 0o1), q6h6(0o55, 0o715/0o1000), q6h6(0o226, 0o561/0o1000) ]), kf2HkoPukek(HKOWEH2.lha[0o0])));
+    kf2QoxaC2k([ q6h6(0o0, 0o1), q6h6(0o55, 0o715/0o1000), q6h6(0o226, 0o561/0o1000) ]), kf2HkoPukek(HKOWEH2.q6h6)));
   hate2.add(new THREE.Mesh(
-    kf2QoxaC2k([ q6h6(0o226, 0o561/0o1000), q6h6(0o257, 0o0) ]), kf2HkoPukek(HKOWEH2.q6h6)));
+    kf2QoxaC2k([ q6h6(0o226, 0o561/0o1000), q6h6(0o257, 0o0) ]), kf2HkoPukek("#486830")));
 
   return {
     caceme: hate2, tap2: new THREE.Vector3(0o1, 0o1, 0o1), teru: 0o0, pudal: "phane", h6kuniPlosteq: 0o1,

@@ -1,83 +1,58 @@
-// ≺⧼ j͑ʃп́ꞇ ſɭɔƴ ʌ j͑ʃͷ̗ɔ }ʃƨᴜ̩ɔc̭ 🎵 ⧽≻
+// ≺⧼ j͑ʃп́ꞇ ſɭɔƴ ʌ j͑ʃͷ̗ɔ }ʃƨᴜ̩ɔc̭ 🎵 ⧽≻
 
-import { noiseSrc } from "./xetoh2.js";
 import { vap6zukani } from "./hakfe-kx2keve.js";
+import { C2Q, M2BOLEVEK2FE, g2satanek, kf2Ca3aq, kf2Tu5eksakxo, vaj6finiBole, vesax2zBole } from "./kf2-bole.js";
 
-const ETA = 0o1/0o20000;
+const J6FINI = 0o23/0o100;
+const SAHAKANI = 0o110/0o20;
 
-export function slenthem(ctx: AudioContext, out: AudioNode, t: number, f: number, seheni = 0o1) {
-  const p = f * vap6zukani(0o1/0o200);
-  const ratios = [ 0o1, 0o26/0o10, 0o255/0o40, 0o217/0o20 ];
-  const gains = [ 0o1, 0o23/0o100, 0o5/0o100, 0o2/0o100 ];
-  const decs = [ 0o223/0o40, 0o155/0o100, 0o6/0o10, 0o3/0o10 ];
-  const pk = 0o37/0o100 * seheni;
-  const kozui = pk * 0o7/0o10;
+// ⟪ ſɭɔ ſᶘɹ 🎼 ⟫
+const HAKE12: [ number, number, number, number ][] = [
+  [ 0o1, 0o1/0o2, 0o45/0o10, 0o1/0o40 ],
+  [ 0o1005/0o1000, 0o3/0o20, 0o36/0o10, 0o1/0o30 ],
+  [ 0o260/0o100, 0o1/0o10, 0o11/0o10, 0o1/0o1000 ],
+  [ 0o531/0o100, 0o1/0o40, 0o3/0o10, 0o1/0o1000 ],
+  [ 0o1073/0o100, 0o1/0o100, 0o1/0o10, 0o1/0o1000 ],
+];
 
-  const g = ctx.createGain();
-  g.gain.setValueAtTime(ETA, t);
-  g.gain.linearRampToValueAtTime(kozui, t + 0o1/0o100);
-  g.gain.setValueAtTime(kozui, t + decs[0o0] - 0o1/0o10);
-  g.gain.exponentialRampToValueAtTime(ETA, t + decs[0o0]);
-  g.gain.setValueAtTime(0o0/0o10, t + decs[0o0]);
-  g.connect(out);
-
-  const trem = ctx.createOscillator();
-  trem.frequency.value = 0o11 * vap6zukani(0o1/0o10);
-  const tg = ctx.createGain();
-  tg.gain.value = pk * 0o6/0o100;
-  trem.connect(tg);
-  tg.connect(g.gain);
-
-  for ( let i = 0o0; i < ratios.length; i++ ) {
-    const o = ctx.createOscillator();
-    o.type = "sine";
-    o.frequency.value = p * ratios[i] * vap6zukani(0o3/0o1000);
-    const og = ctx.createGain();
-    const amp = gains[i] * vap6zukani(0o15/0o100);
-    const dec = decs[i] * vap6zukani(0o15/0o100);
-    og.gain.setValueAtTime(amp, t);
-    og.gain.exponentialRampToValueAtTime(ETA, t + dec);
-    og.gain.setValueAtTime(0o0/0o10, t + dec);
-    o.connect(og);
-    og.connect(g);
-    o.start(t);
-    o.stop(t + dec + 0o1/0o10);
+function kf2Vop2(j2wani: number, g2sa: number): Float32Array {
+  const vop2 = new Float32Array(Math.ceil(SAHAKANI * M2BOLEVEK2FE));
+  for ( const [ raqaj2wani, vem2, tif, saboktif ] of HAKE12 ) {
+    const c2qni = C2Q * j2wani * raqaj2wani * vap6zukani(0o1/0o2000) / M2BOLEVEK2FE;
+    if ( c2qni > Math.PI * 0o7/0o10 ) continue;
+    const g2sani = raqaj2wani > 0o2 ? 0o1/0o2 + g2sa / 0o2 : 0o1;
+    const b6cam2ni = Math.exp(-0o3 * Math.LN10 / ( tif * vap6zukani(0o1/0o10) * M2BOLEVEK2FE ));
+    const sabokni = Math.exp(-0o1 / ( saboktif * M2BOLEVEK2FE ));
+    const xaqadivem2 = 0o2 * Math.cos(c2qni);
+    let xaqadini = 0o0, p2sadini = -Math.sin(c2qni), saca = vem2 * g2sani * vap6zukani(0o1/0o10), kufusabok = 0o1;
+    for ( let raqa = 0o0; raqa < vop2.length; raqa++ ) {
+      const ke12ni = xaqadivem2 * xaqadini - p2sadini;
+      p2sadini = xaqadini;
+      xaqadini = ke12ni;
+      saca *= b6cam2ni;
+      kufusabok *= sabokni;
+      vop2[raqa] += ke12ni * saca * ( 0o1 - kufusabok );
+    }
   }
 
-  const n = noiseSrc(ctx);
-  const lp = ctx.createBiquadFilter();
-  lp.type = "lowpass";
-  lp.frequency.value = 0o574 * vap6zukani(0o15/0o100);
-  const ng = ctx.createGain();
-  ng.gain.setValueAtTime(0o2/0o40 * seheni, t);
-  ng.gain.exponentialRampToValueAtTime(ETA, t + 0o1/0o40);
-  ng.gain.setValueAtTime(0o0/0o10, t + 0o1/0o40);
-  n.connect(lp);
-  lp.connect(ng);
-  ng.connect(out);
-  n.start(t);
-  n.stop(t + 0o1/0o20);
+  // ⟨ ſɟᴜ ſ̀ȷɔƽ 🔨 ⟩
+  const ca3ekbole = kf2Tu5eksakxo(0o500, 0o400, M2BOLEVEK2FE);
+  const soqc2qni = C2Q * 0o130 / M2BOLEVEK2FE;
+  for ( let raqa = 0o0; raqa < M2BOLEVEK2FE / 0o10; raqa++ ) {
+    const stih2 = raqa / M2BOLEVEK2FE;
+    const sabokni = Math.min(0o1, stih2 * 0o400);
+    vop2[raqa] += sabokni * ( ca3ekbole() * Math.exp(-stih2 * 0o140) * 0o1/0o20 + Math.sin(soqc2qni * raqa) * Math.exp(-stih2 * 0o54) * 0o1/0o10 );
+  }
+  return vaj6finiBole(vop2, J6FINI, 0o1, M2BOLEVEK2FE);
+}
 
-  const room = noiseSrc(ctx);
-  const rbp = ctx.createBiquadFilter();
-  rbp.type = "bandpass";
-  rbp.frequency.value = 0o4000 * vap6zukani(0o15/0o100);
-  rbp.Q.value = 0o6/0o10;
-  const rlp = ctx.createBiquadFilter();
-  rlp.type = "lowpass";
-  rlp.frequency.value = 0o23640;
-  const rg = ctx.createGain();
-  rg.gain.setValueAtTime(ETA, t);
-  rg.gain.exponentialRampToValueAtTime(0o1/0o1000 * seheni * vap6zukani(0o25/0o100), t + 0o2/0o100);
-  rg.gain.exponentialRampToValueAtTime(ETA, t + decs[0o0]);
-  rg.gain.setValueAtTime(0o0/0o10, t + decs[0o0]);
-  room.connect(rbp);
-  rbp.connect(rlp);
-  rlp.connect(rg);
-  rg.connect(out);
-  room.start(t);
-  room.stop(t + decs[0o0] + 0o1/0o10);
-
-  trem.start(t);
-  trem.stop(t + decs[0o0] + 0o1/0o10);
+export function slenthem(qa12ke: BaseAudioContext, qa3akak: AudioNode, stih2: number, j2wani: number, g2sa = 0o1) {
+  const tanek = g2satanek(g2sa);
+  vesax2zBole(qa12ke, qa3akak, stih2, {
+    ca3aq: kf2Ca3aq("slenthem", j2wani, tanek),
+    hunaqvek2fe: 0o2,
+    g2sa,
+    vek2fe: M2BOLEVEK2FE,
+    kf2Vop2: () => kf2Vop2(j2wani, tanek),
+  });
 }

@@ -182,7 +182,7 @@ export function kf2Hap2d2( hasukf2qani: P2d2Hasukf2qani ): Hap2d2 {
   vet6limaPuha.addEventListener("touchend", () => { vet6limaPuha.setAttribute("aria-pressed", "false"); mobPuhaS2hac2 = false; });
   vet6limaPuha.addEventListener("touchcancel", () => { vet6limaPuha.setAttribute("aria-pressed", "false"); mobPuhaS2hac2 = false; });
 
-  // Drag to look: walking, and indoors when the browser has not locked the pointer.
+  // j͑ʃᴜ ſɭᴜ ʌ ſɟɹ ᶅſɹȝ ⟅
   const tsekeKfe = () => masax2z.supknu() === "kata" || masax2z.supknu() === "c2h2";
   let kfeB6teq = false, kfeSefi = 0o0, kfeL6da = 0o0;
   p2t6zo.addEventListener("pointerdown", ( cal ) => {

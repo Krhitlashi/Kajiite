@@ -27,7 +27,7 @@ export const XA3EPAL6 = 0o2;
 export const XA3ETANEKSAK = "tsiicaTanek";
 const XA3ECECAX2L = 0o20;
 
-const XA3EPLOSTEQ = CAK2P2KUFU3OHENI ? 0o50 : SOST2PAL6 ? 0o74 : 0o120;
+const XA3EPLOSTEQ = CAK2P2KUFU3OHENI ? 0o100 : SOST2PAL6 ? 0o140 : 0o200;
 
 export const XA3EKXASAHAKANI = 0o4;
 export const XA3ETANEKKA5IK = 0o17/0o10;
@@ -44,11 +44,11 @@ const XA3ECECAX2LKOL2 = 0o20;
 const XA3EMALTSIIKEH6KUNI = CAK2P2KUFU3OHENI || SOST2PAL6 ? 0o4 : 0o12;
 const XA3EMALTSIIKETANEKVEM2 = 0o1;
 
-// Distances where grass keeps one blade in 2, then one in 4. Kept blades stand where they
-// stood up close and widen to hold the ground covered.
+// j͑ʃ'ɔ ſɟᴜ ı],ɹͷ̗ ʌ ֭ſɭэ ſɭw }ʃꞇ ⟅
 const XA3EKOBESAIH6KUNI = CAK2P2KUFU3OHENI || SOST2PAL6 ? 0o14 : 0o26;
 const XA3EKOBESAIH6KUNI2 = CAK2P2KUFU3OHENI || SOST2PAL6 ? 0o24 : 0o46;
-const XA3EKOBESAI = [ { vepat6: 0o2, sefini: 0o13/0o10 }, { vepat6: 0o4, sefini: 0o2 } ] as const;
+const XA3EKOBESAIH6KUNI3 = CAK2P2KUFU3OHENI ? 0o50 : SOST2PAL6 ? 0o74 : 0o120;
+const XA3EKOBESAI = [ { vepat6: 0o2, sefini: 0o13/0o10 }, { vepat6: 0o4, sefini: 0o2 }, { vepat6: 0o10, sefini: 0o7/0o2 } ] as const;
 
 // ⟨ ſȷɔ ſᶘᴜʞ ⟅ 📃 ⟩
 const XA3EWUK2VEK2FE = CAK2P2KUFU3OHENI ? 0o23 : 0o32;
@@ -88,7 +88,7 @@ export function kf2Xa3eTanekPucuta(xaqadiCecax2l: THREE.BufferGeometry, vem2: nu
   }
   const vecax2lani = xaqadiCecax2l.getIndex();
   if ( vecax2lani ) cecax2l.setIndex(vecax2lani);
-  // Every chunk shares the same vertices: measure them once, not once per chunk.
+  // j͑ʃ'ɔ ſɟᴜ ı],ɹͷ̗ ʌ ſȷɔ ſᶘᴜʞ ⟅
   if ( xaqadiCecax2l.boundingSphere === null ) xaqadiCecax2l.computeBoundingSphere();
   cecax2l.boundingSphere = xaqadiCecax2l.boundingSphere;
 
@@ -194,7 +194,7 @@ export function tsiicaXa3eWeh2(weh2Kek: THREE.Color, mut6qQa3akak: THREE.Color,
   vem2Raqa?: ( raq: number, kaq: number ) => number): THREE.Color {
   // ⟨ ſɭɜ ſɭ,w 📃 ⟩
   mut6qWeh2(mut6qQa3akak, xa3e.l6da, xa3e.raq, xa3e.kaq,
-    xa3e.haga, vem2Raqa ?? tsasaVem2Tsiike);
+    xa3e.haga, vem2Raqa ?? tsasaVem2Tsiike, 0o0);
   weh2Kek.copy(mut6qQa3akak);
   // ⟨ ſȷɔ ſᶘᴜʞ ⟅ 📃 ⟩
   return weh2Kek;
@@ -206,7 +206,7 @@ export function kf2Xa3eTanekPukek(plosteq = XA3EPLOSTEQ): THREE.MeshStandardMate
     { slafCax2l: true, kozuBando: true, l6da: XA3EKXAL6DA, b6ke: 0o2/0o100, surok: 0o1/0o10 });
 }
 
-// Chunks live in one group so the scene root stays short. tlak2Fe1af detaches the far ones.
+// ſɭɜ ı],ɹȝ ʌ ſȷɔ ſᶘᴜʞ ⟅
 function kf2TanekHate(qena: THREE.Scene): THREE.Group {
   const hate = new THREE.Group();
   hate.name = XA3ETANEKSAK;
@@ -238,7 +238,7 @@ export async function vepaqXa3eTanek(
 ): Promise<void> {
   const pukek = kf2Xa3eTanekPukek();
   const tanekHate = kf2TanekHate(qena);
-  // Each detail level holds the tufts and the undergrowth between them, so a chunk is one draw.
+  // ſɭɜ ı],ɹȝ ʌ ſȷɔ ſᶘᴜʞ ⟅
   const hatanekQoxa: THREE.BufferGeometry[][] = [];
   for ( let hunaqK2fe = 0o0; hunaqK2fe < XA3EWEH2VEM2; hunaqK2fe++ ) {
     const cuk = XA3ECUK + hunaqK2fe * XA3ECUKH6KUNI;
@@ -285,7 +285,7 @@ export async function vepaqXa3eTanek(
         }
       }
       if ( hatXa3e.length > 0o0 ) {
-        // One tuft shape per chunk; every tuft still has its own turn, size and colour.
+        // j͑ʃw ſɭʞɹȝ ʌ ſȷɔ ſᶘᴜʞ ⟅
         const hatanekKek = hatanekQoxa[( raqCecax2l * 0o7 + kaqCecax2l * 0o13 ) % XA3EWEH2VEM2];
         const cecax2l = kf2Xa3eTanekPucuta(hatanekKek[0o0], hatXa3e.length);
         const slafCax2l = cecax2l.getAttribute("tsiicaSlafCax2l") as THREE.InstancedBufferAttribute;
@@ -310,7 +310,7 @@ export async function vepaqXa3eTanek(
           kaqKxa: ( xaqadiKaq + k2fePoCecax2l * 0o1/0o2 ) * XA3EPAL6,
           hatanek: [ cecax2l, ...hatanekKek.slice(0o1).map(kek =>
             kf2Xa3eTanekPucuta(kek, hatXa3e.length, slafCax2l)) ],
-          hatanekH6kuni: [ XA3EMALTSIIKEH6KUNI, XA3EKOBESAIH6KUNI, XA3EKOBESAIH6KUNI2 ],
+          hatanekH6kuni: [ XA3EMALTSIIKEH6KUNI, XA3EKOBESAIH6KUNI, XA3EKOBESAIH6KUNI2, XA3EKOBESAIH6KUNI3 ],
         });
         kf23ak2Xa3e();
       }
@@ -698,7 +698,7 @@ export async function vepaqK6h6Xa3e(
         p6zukani.set(xa3e.p6zukRaq, xa3e.p6zukL6da, xa3e.p6zukKaq));
       cakamaha.setMatrixAt(tom6K2fe, raqaQoxa);
       slafCax2l.setXY(tom6K2fe, xa3e.hagaRaq, xa3e.hagaKaq);
-      mut6qWeh2(weh2Kek, xa3e.l6da, xa3e.raq, xa3e.kaq, xa3e.haga, tsasaVem2Tsiike);
+      mut6qWeh2(weh2Kek, xa3e.l6da, xa3e.raq, xa3e.kaq, xa3e.haga, tsasaVem2Tsiike, 0o0);
       cakamaha.setColorAt(tom6K2fe, weh2.copy(weh2Kek));
     }
     slafCax2l.needsUpdate = true;
@@ -713,7 +713,7 @@ export async function vepaqK6h6Xa3e(
       kaqKxa: xaqadiKaqK2fe + ( ca3aq % 0o100 + 0o1/0o2 ) * XA3ECECAX2L,
       hatanek: [ cecax2l, ...kobesaiQoxaHat[hunaqKek].map(kobesaiKek =>
         kf2Xa3eTanekPucuta(kobesaiKek, hatXa3e.length, slafCax2l)) ],
-      hatanekH6kuni: [ XA3EKOBESAIH6KUNI, XA3EKOBESAIH6KUNI2 ],
+      hatanekH6kuni: [ XA3EKOBESAIH6KUNI, XA3EKOBESAIH6KUNI2, XA3EKOBESAIH6KUNI3 ],
     });
     kf23ak2Xa3e();
     if ( ++neq2qVem2 % XA3ECECAX2LKOL2 === 0o0 ) await kol2();

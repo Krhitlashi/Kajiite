@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { kozonuL6da } from "../../../kanta/nala/mut6q-soza.js";
 import { katmullRom } from "../../../kanta/k2fe/fkabe.js";
 import { T6LIMAHAWEH2, mut6qQoxaWeh2, mut6qWeh2 } from "../../../skek2/p6kpu/mut6q-haweh2.js";
-import { JeL6, JeP2s, CalK2 } from "./havecax2l.js";
+import { JeL6, JeP2s, CalK2, tsekeSexiQoxa } from "./havecax2l.js";
 import { tsekeTsasaSoza } from "./1asa.js";
 import { kuns2bana2d } from "../../cas2tas/dom.js";
 import { kradaN2kX, kradaN2kZ } from "./krado.js";
@@ -63,6 +63,7 @@ export function pentriAntauKozunu(): void {
     const N2kZ = JeP2s - ( CalN2kY + 0o1/0o2 ) * JeL6 / CalK2;
     for ( let CalN2kX = 0o0; CalN2kX < CalK2; CalN2kX++ ) {
       const N2kX = JeP2s - ( CalN2kX + 0o1/0o2 ) * JeL6 / CalK2;
+      if ( !tsekeSexiQoxa(N2kX, N2kZ) ) continue;
       const BaHaSkeK2 = CalN2kY * CalK2 + CalN2kX;
       hakozonu[BaHaSkeK2] = kozonuL6da(kradaN2kX(N2kX), kradaN2kZ(N2kZ));
     }
@@ -231,7 +232,9 @@ export function kx2K2feDeklik6h6CsaRa(N2kX0: number, N2kY0: number, N2kX1: numbe
     const N2kZ = JeP2s - ( CalN2kY + 0o1/0o2 ) * JeL6 / CalK2;
     const kz = kradaN2kZ(N2kZ);
     for ( let CalN2kX = minPx; CalN2kX <= maxPx; CalN2kX++ ) {
-      const kx = kradaN2kX(JeP2s - ( CalN2kX + 0o1/0o2 ) * JeL6 / CalK2);
+      const N2kX = JeP2s - ( CalN2kX + 0o1/0o2 ) * JeL6 / CalK2;
+      if ( !tsekeSexiQoxa(N2kX, N2kZ) ) continue;
+      const kx = kradaN2kX(N2kX);
       const BaHaSkeK2 = CalN2kY * CalK2 + CalN2kX;
       const hagaVop2 = l6daKunKx2CsaRa(kx, kz, bakaweHaga);
       const DeklN2kX = hagaVop2[0o1], DeklN2kZ = hagaVop2[0o2];
@@ -267,6 +270,7 @@ export function kx2weh2(N2kX0: number, N2kY0: number, N2kX1: number, N2kY1: numb
     const N2kZ = JeP2s - ( CalN2kY + 0o1/0o2 ) * JeL6 / CalK2;
     for ( let CalN2kX = CalN2kX0; CalN2kX <= CalN2kX1; CalN2kX++ ) {
       const N2kX = JeP2s - ( CalN2kX + 0o1/0o2 ) * JeL6 / CalK2;
+      if ( !tsekeSexiQoxa(N2kX, N2kZ) ) continue;
       const BaHaSkeK2 = CalN2kY * CalK2 + CalN2kX;
       const kx = kradaN2kX(N2kX), kz = kradaN2kZ(N2kZ);
       const kozui = hakozonu[BaHaSkeK2];

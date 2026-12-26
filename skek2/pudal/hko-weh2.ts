@@ -3,12 +3,12 @@
 import * as THREE from "three";
 
 export const HKOWEH2 = {
-  homa: [ "#184848", "#286870", "#388888" ],
-  sfasa: [ "#382048", "#583870", "#785090" ],
-  lha: [ "#384820", "#586830", "#788848" ],
-  huk: [ "#303840", "#505860", "#707880" ],
-  w6qa: "#123a34",
-  q6h6: "#465e33",
+  homa: [ "#005848", "#106858", "#207868", "#308878" ],
+  sfasa: [ "#481898", "#5828a8", "#6838b8", "#7848c8" ],
+  lha: [ "#688850", "#789860", "#88a870", "#98b880" ],
+  huk: [ "#384040", "#485050", "#586060", "#687070" ],
+  w6qa: "#004838",
+  q6h6: "#587840",
 } as const;
 
 const hkoPukekVepabok = new Map<string, THREE.MeshStandardMaterial>();
@@ -28,15 +28,40 @@ export const HKOQOXAPUKEK = new THREE.MeshStandardMaterial({
   vertexColors: true, roughness: 0o1, metalness: 0o0, side: THREE.DoubleSide,
 });
 
+// ⟨ ɭʃᴜ }ʃɔƽ ꞁȷ̀ᴜꞇ ʌ ɭ(ᴜͷ̗ 📃 ⟩
+let hkoTanekTahaqVop2: THREE.DataTexture | undefined;
+function kf2HkoTanekTahaq(): THREE.DataTexture {
+  if ( !hkoTanekTahaqVop2 ) {
+    const havesefestaf = [ HKOWEH2.homa, HKOWEH2.sfasa, HKOWEH2.lha, HKOWEH2.huk ];
+    const vop2 = new Uint8Array(havesefestaf.flatMap(vesefestaf => vesefestaf.flatMap(weh2 => {
+      const weh2Vem2 = parseInt(weh2.slice(0o1), 0o20);
+      return [ weh2Vem2 >> 0o20, ( weh2Vem2 >> 0o10 ) & 0xff, weh2Vem2 & 0xff, 0xff ];
+    })));
+    hkoTanekTahaqVop2 = new THREE.DataTexture(vop2, 0o4, 0o4, THREE.RGBAFormat);
+    hkoTanekTahaqVop2.colorSpace = THREE.SRGBColorSpace;
+    hkoTanekTahaqVop2.needsUpdate = true;
+  }
+  return hkoTanekTahaqVop2;
+}
+
+let hkoTanekPukekVop2: THREE.MeshStandardMaterial | undefined;
+export function kf2HkoTanekPukek(): THREE.MeshStandardMaterial {
+  hkoTanekPukekVop2 ??= new THREE.MeshStandardMaterial({
+    map: kf2HkoTanekTahaq(), roughness: 0o1, metalness: 0o0, side: THREE.DoubleSide,
+  });
+  return hkoTanekPukekVop2;
+}
+
 export interface HkoG2b2Pukek {
   pukek: THREE.MeshStandardMaterial;
   g2b2Tlak2: { value: number };
 }
 
-export function kf2HkoG2b2Pukek(): HkoG2b2Pukek {
+export function kf2HkoG2b2Pukek( tanekTahaq = false ): HkoG2b2Pukek {
   const g2b2Tlak2 = { value: 0o0 };
   const pukek = new THREE.MeshStandardMaterial({
-    vertexColors: true, roughness: 0o1, metalness: 0o0, side: THREE.DoubleSide,
+    vertexColors: !tanekTahaq, map: tanekTahaq ? kf2HkoTanekTahaq() : null,
+    roughness: 0o1, metalness: 0o0, side: THREE.DoubleSide,
   });
   pukek.onBeforeCompile = (hakek) => {
     hakek.uniforms.tlak2Vem2 = g2b2Tlak2;

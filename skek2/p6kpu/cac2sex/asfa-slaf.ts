@@ -3,58 +3,71 @@ import * as THREE from "three";
 import { hunanu } from "../haweh2.js";
 import { k2fSiraq, kf2P2t6zoTahaq, ve3aqTahaq } from "./pukek.js";
 
-function kf2Kxa(): Path2D {
+const SLAFSOST2L6DA = 0o3/0o10;
+
+// ⟨ j͑ʃͷ̗ᴜʞ ꞁȷ̀ᴜꞇ ʌ j͑ʃɔ ſȷꞇ }ʃꞇ 📃 ⟩
+export function slafSefiniP6zukani(l6daP6zukani: number): number {
+  const kozuVem2 = Math.min(0o1, l6daP6zukani / SLAFSOST2L6DA);
+  const cet2Vem2 = Math.min(0o1, Math.max(0o0, ( l6daP6zukani - SLAFSOST2L6DA ) / ( 0o1 - SLAFSOST2L6DA )));
+  return ( 0o3/0o10 + 0o5/0o10 * kozuVem2 * kozuVem2 * ( 0o3 - 0o2 * kozuVem2 ) )
+    * Math.pow(0o1 - cet2Vem2 * cet2Vem2, 0o3/0o4);
+}
+
+function kf2Kxa(sefini: number, l6da: number): Path2D {
   const kxa = new Path2D();
-  kxa.moveTo(0o400, 0o60);
-  kxa.bezierCurveTo(0o600, 0o140, 0o740, 0o400, 0o740, 0o1000);
-  kxa.bezierCurveTo(0o740, 0o1400, 0o600, 0o1700, 0o400, 0o1700);
-  kxa.bezierCurveTo(0o200, 0o1700, 0o40, 0o1400, 0o40, 0o1000);
-  kxa.bezierCurveTo(0o40, 0o400, 0o200, 0o140, 0o400, 0o60);
+  for ( const vek2fe of [ -0o1, 0o1 ] ) {
+    for ( let l6daK2fe = 0o0; l6daK2fe <= 0o100; l6daK2fe++ ) {
+      const l6daP6zukani = ( vek2fe < 0o0 ? l6daK2fe : 0o100 - l6daK2fe ) / 0o100;
+      const raq = sefini / 0o2 * ( 0o1 + vek2fe * slafSefiniP6zukani(l6daP6zukani) );
+      if ( vek2fe < 0o0 && l6daK2fe === 0o0 ) kxa.moveTo(raq, l6da);
+      else kxa.lineTo(raq, l6da * ( 0o1 - l6daP6zukani ));
+    }
+  }
   kxa.closePath();
   return kxa;
 }
 
-function kf2Slaf(saxeni: number, pal6: number, vek2fe: number): Path2D {
-  const l6ksabosai = new Path2D();
-  const vem2 = ( h6kuni: number ): number => 0o400 + vek2fe * h6kuni;
-  l6ksabosai.moveTo(vem2(0o30), saxeni);
-  l6ksabosai.bezierCurveTo(vem2(pal6 / 0o2), saxeni,
-    vem2(pal6), saxeni - 0o100, vem2(pal6), saxeni - 0o200);
-  l6ksabosai.bezierCurveTo(vem2(pal6), saxeni - 0o260,
-    vem2(pal6 * 0o3 / 0o4), saxeni - 0o300, vem2(pal6 / 0o2), saxeni - 0o260);
-  l6ksabosai.bezierCurveTo(vem2(pal6 / 0o4), saxeni - 0o240,
-    vem2(0o30), saxeni - 0o140, vem2(0o30), saxeni - 0o60);
-  l6ksabosai.bezierCurveTo(vem2(0o30), saxeni - 0o30,
-    vem2(0o20), saxeni, vem2(0o30), saxeni);
-  l6ksabosai.closePath();
-  return l6ksabosai;
+// ⟨ j͑ʃͷ̗ᴜʞ ꞁȷ̀ᴜꞇ ʌ ſ͕ɭᴜ ſȷɔ ɭl̀ɹ 📃 ⟩
+export function kf2Qafej2(xaqadi: readonly [ number, number ], cet2: readonly [ number, number ],
+  xaqadiKa5ik: number, cet2Ka5ik: number, fkabe = 0o0): Path2D {
+  const tafkaq = Math.atan2(cet2[0o1] - xaqadi[0o1], cet2[0o0] - xaqadi[0o0]);
+  const raqC2w2q = -Math.sin(tafkaq), l6daC2w2q = Math.cos(tafkaq);
+  const sost2Raq = ( xaqadi[0o0] + cet2[0o0] ) / 0o2 + raqC2w2q * fkabe;
+  const sost2L6da = ( xaqadi[0o1] + cet2[0o1] ) / 0o2 + l6daC2w2q * fkabe;
+  const sost2Ka5ik = ( xaqadiKa5ik + cet2Ka5ik * 0o2 ) / 0o3;
+  const qafej2 = new Path2D();
+  qafej2.moveTo(xaqadi[0o0] + raqC2w2q * xaqadiKa5ik, xaqadi[0o1] + l6daC2w2q * xaqadiKa5ik);
+  qafej2.quadraticCurveTo(sost2Raq + raqC2w2q * sost2Ka5ik, sost2L6da + l6daC2w2q * sost2Ka5ik,
+    cet2[0o0] + raqC2w2q * cet2Ka5ik, cet2[0o1] + l6daC2w2q * cet2Ka5ik);
+  qafej2.arc(cet2[0o0], cet2[0o1], cet2Ka5ik, tafkaq + Math.PI / 0o2, tafkaq - Math.PI / 0o2, true);
+  qafej2.quadraticCurveTo(sost2Raq - raqC2w2q * sost2Ka5ik, sost2L6da - l6daC2w2q * sost2Ka5ik,
+    xaqadi[0o0] - raqC2w2q * xaqadiKa5ik, xaqadi[0o1] - l6daC2w2q * xaqadiKa5ik);
+  qafej2.arc(xaqadi[0o0], xaqadi[0o1], xaqadiKa5ik, tafkaq - Math.PI / 0o2, tafkaq + Math.PI / 0o2, true);
+  qafej2.closePath();
+  return qafej2;
 }
 
-function k2fKsik(kuns2bana: CanvasRenderingContext2D, weh2: number): void {
-  for ( const vek2fe of [ -0o1, 0o1 ] ) {
-    for ( const [ saxeni, pal6 ] of [ [ 0o700, 0o200 ], [ 0o1200, 0o260 ], [ 0o1500, 0o220 ] ] ) {
-      k2fSiraq(kuns2bana, kf2Slaf(saxeni, pal6, vek2fe), weh2, 0o14, 0o4);
+function k2fHaqafej2(kuns2bana: CanvasRenderingContext2D, sefini: number, l6da: number, weh2: number): void {
+  const sost2 = sefini / 0o2, tapuXal = 0o130;
+  for ( const [ kozuL6da, cet2L6da, ka5ik ] of [
+    [ 0o4/0o100, 0o20/0o100, 0o44 ], [ 0o20/0o100, 0o36/0o100, 0o64 ], [ 0o36/0o100, 0o53/0o100, 0o52 ],
+  ] ) {
+    const cet2Raq = sost2 * slafSefiniP6zukani(cet2L6da) - tapuXal - ka5ik;
+    for ( const vek2fe of [ -0o1, 0o1 ] ) {
+      k2fSiraq(kuns2bana, kf2Qafej2([ sost2 + vek2fe * 0o50, l6da * ( 0o1 - kozuL6da ) ],
+        [ sost2 + vek2fe * Math.max(0o50, cet2Raq), l6da * ( 0o1 - cet2L6da ) ], 0o14, ka5ik, vek2fe * 0o30), weh2, 0o14, 0o2);
     }
   }
-  kuns2bana.beginPath();
-  kuns2bana.moveTo(0o400, 0o1700);
-  kuns2bana.bezierCurveTo(0o410, 0o1300, 0o370, 0o500, 0o400, 0o100);
-  kuns2bana.strokeStyle = hunanu(weh2, 0o4);
-  kuns2bana.lineWidth = 0o4;
-  kuns2bana.lineCap = "round";
-  kuns2bana.stroke();
+  k2fSiraq(kuns2bana, kf2Qafej2([ sost2, l6da * 0o77/0o100 ], [ sost2, l6da * 0o11/0o100 ], 0o20, 0o6), weh2, 0o4, 0o2);
 }
 
 export const kf2AsfanSlafCac2sex = ve3aqTahaq((): THREE.CanvasTexture => {
-  const kozui = 0xb868d0;
+  const kozui = 0xa058c0;
   const sefini = 0o1000, l6da = 0o2000;
   return kf2P2t6zoTahaq(sefini, l6da, ( kuns2bana ) => {
-    kuns2bana.clearRect(0o0, 0o0, sefini, l6da);
-    const kxa = kf2Kxa();
-    k2fSiraq(kuns2bana, kxa, kozui, 0o30, 0o4);
-    kuns2bana.save();
-    kuns2bana.clip(kxa);
-    k2fKsik(kuns2bana, kozui);
-    kuns2bana.restore();
+    kuns2bana.fillStyle = hunanu(kozui, 0o4);
+    kuns2bana.fillRect(0o0, 0o0, sefini, l6da);
+    k2fSiraq(kuns2bana, kf2Kxa(sefini, l6da), kozui, 0o24, 0o4);
+    k2fHaqafej2(kuns2bana, sefini, l6da, kozui + 0x101010);
   }, [ 0o1, 0o1 ], { vas2flof: THREE.ClampToEdgeWrapping });
 });

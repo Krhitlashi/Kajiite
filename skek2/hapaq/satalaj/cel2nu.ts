@@ -44,7 +44,7 @@ export function kf2DiamantanSvingon(
   const vertoj: number[] = [];
   const qan2k: number[] = [];
   const poFaco = sl6daSomani / 0o4;
-  // The shaft before talonoS0 is straight: rings inside it add triangles but no shape.
+  // j͑ʃɹ ɭʃɜ }ʃᴜ ʌ ſɟɹȝ ⟅
   let c2qVek2fe = 0o0;
   for ( let i = 0o0; i < c2q; i++ ) {
     if ( i > 0o0 && ( i + 0o1 ) / has2nasce <= talonoS0 ) continue;

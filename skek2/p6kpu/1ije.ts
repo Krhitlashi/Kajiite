@@ -104,7 +104,7 @@ float pukazWere( vec3 p6kpu, vec2 uv, vec3 raqa, vec3 teruC2w2q, vec3 tsije,
     ${0o0}.0, ${0o1}.0 );
   float pukazVem2 = clamp( dot( p6kpuN, catahaqC2w2q ), ${0o0}.0, ${0o1}.0 );
   float pukazP6scaVem2 = ${0o1}.0 - pukazVem2;
-  // ⟨ ផ្ទៃរាបប្រើតម្លៃថេរ ដើម្បីកុំឱ្យថ្នាក់ពណ៌រំកិលតាមអ្នកមើល 📃 ⟩
+  // ⟨ ɭʃᴜ ſןɹ j͑ʃᴜꞇ ʌ ᶅſɔ ֭ſɭɹ 📃 ⟩
   float uvT6f = step( ${0o1 / 0o20000}, length( uv ) );
   pukazP6scaVem2 = mix( pukazP6scaVem2, ${0o3 / 0o10}, uvT6f );
   float hunanuteruTanek = pukazP6scaVem2 * pukazP6scaVem2 * ${0o5 / 0o2}
@@ -269,7 +269,7 @@ vec3 pukazWeh2( vec3 kozunuLin, float vem2 ) {
   return max( vec3( ${0o0}.0 ),
     pukazKozunu( kozunuLin ) - vec3( pukazS212( vem2 ) * PUKAZTONA ) );
 }
-// ⟨ ស្រមោលរាងកាយ កណ្តាលភ្លឺ គែមងងឹត 📃 ⟩
+// ⟨ ֭ſɭw }ʃᴜ ʌ ſןw ſɭᴜƴ 📃 ⟩
 vec3 pukazWeh2Tanek( vec3 kozunuLin, float wereVem2, float hunanuVem2 ) {
   float tanekVem2 = min( wereVem2, ${0o3}.0 ) - ${0o1}.0;
   return clamp( pukazKozunu( kozunuLin )
@@ -320,13 +320,13 @@ float sexiQoxa( vec2 p, float tasa ) {
   float ka5ikR = pow( pow( cos( tafkaqKozunu ), ${0o3 / 0o5} ) + pow( sin( tafkaqKozunu ), ${0o3 / 0o5} ), ${-0o5 / 0o3} );
   return ${0o1}.0 - smoothstep( max( ${0o0}.0, ka5ikR - tasa ), ka5ikR, ka5ik );
 }
-// ⟨ ពណ៌មេឃជាថ្នាក់រាបស្មើ 📃 ⟩
+// ⟨ ſɟᴜ }ʃᴜ j͑ʃᴜꞇ ʌ ᶅſɔ ֭ſɭɹ 📃 ⟩
 vec3 canaKozunu( float vem2 ) {
   return vem2 < ${0o3 / 0o10}
     ? mix( pukazSrgb( uPsaz ), pukazSrgb( uSost2 ), vem2 * ${0o10 / 0o3} )
     : mix( pukazSrgb( uSost2 ), pukazSrgb( uTeru ), ( vem2 - ${0o3 / 0o10} ) * ${0o10 / 0o5} );
 }
-// ⟨ ជ្រើសពណ៌ក្នុងថ្នាក់នីមួយៗ ដែលសមនឹងក្រឡាពណ៌ ដើម្បីកុំឱ្យស្រមោលប្រែ 📃 ⟩
+// ⟨ ſɟᴜ }ʃᴜ j͑ʃᴜꞇ j͐ʃ ʌ ᶅſɔ ֭ſɭɹ j͑ʃᴜꞇ ʌ ɭʃᴜ }ʃɔƽ 📃 ⟩
 vec3 canaS212Kek( float kek ) {
   vec3 kozunu = vec3( ${0o0}.0 );
   float tu5ekani = ${0o10}.0;
@@ -344,7 +344,7 @@ vec3 canaS212Kek( float kek ) {
 float canaVem2( float l6da ) {
   return ( ${0o1}.0 - exp( -max( l6da, ${0o0}.0 ) * ${0o5 / 0o2} ) ) * ${0o10}.0;
 }
-// ⟨ ថ្នាក់មេឃបត់ជុំវិញវត្ថុ ដោយទុកវត្ថុនៅកណ្តាលថ្នាក់មួយ 📃 ⟩
+// ⟨ ſɟꞇ ʃɔ j͐ʃ ʌ ſɟᴜ }ʃᴜ j͑ʃᴜꞇ ʌ ɭʃᴜ }ʃɔƽ 📃 ⟩
 float canaKobe( float vem2, float l6da, float w2d2 ) {
   float raqaVem2 = canaVem2( l6da );
   return mix( vem2, floor( raqaVem2 ) + smoothstep( ${0o7 / 0o10}, ${0o1}.0, fract( raqaVem2 ) ) + ${0o1 / 0o2}, w2d2 );
@@ -355,14 +355,14 @@ vec3 canaS212Weh2( float vem2 ) {
   return mix( canaS212Kek( min( kek, ${0o7}.0 ) ), canaS212Kek( min( kek + ${0o1}.0, ${0o7}.0 ) ),
     smoothstep( ${0o1}.0 - tasa * ${0o2}.0, ${0o1}.0, vem2 - kek ) );
 }
-// ⟨ របារពពកមូលចុង ស្រួចបន្តិចម្ខាង 📃 ⟩
+// ⟨ ſɟꞇ ʃɔ j͐ʃ ʌ ſȷɹ ŋᷠɹ j͑ʃᴜꞇ ʌ ſ͕ɭɜ ı],ᴜ 📃 ⟩
 float canaF2m2( vec2 raqa, float pal6, float ka5ik, float kobe ) {
   float vem2 = clamp( raqa.x / pal6, ${-0o1}.0, ${0o1}.0 );
   float p2somani = ka5ik * ( ${0o7 / 0o10} - vem2 * ${0o1 / 0o4} );
   return length( vec2( max( abs( raqa.x ) - pal6 + p2somani, ${0o0}.0 ),
     raqa.y - kobe * ( ${0o1 / 0o2} - vem2 * vem2 - vem2 * ${0o1 / 0o2} ) ) ) - p2somani;
 }
-// ⟨ ពពកពីររបារ តភ្ជាប់ដោយករលោង 📃 ⟩
+// ⟨ ſןɹ j͑ʃᴜ j͑ʃᴜꞇ j͐ʃ ʌ ſȷɹ ŋᷠɹ j͑ʃᴜꞇ ʌ ſɭɔƽ 📃 ⟩
 float canaF2m2Kek( vec2 raqa, vec2 sakxo ) {
   float sakxoSaxe = sexiSakxo( sakxo + ${0o31}.0 );
   float sakxoK2fe = sexiSakxo( sakxo + ${0o43}.0 );
@@ -393,7 +393,7 @@ void main() {
     + cos( tafkaq52 * ${0o5}.0 ) * ${0o1 / 0o200} ) * ( ${0o1}.0 - abs( d.y ) );
   float l6da52 = asin( clamp( d.y, ${-0o1}.0, ${0o1}.0 ) );
   float canaS212Vem2 = canaVem2( d.y + hagaL6da );
-  // ⟨ ថ្នាក់មេឃបត់ជុំវិញផ្កាយព្រះអាទិត្យ 📃 ⟩
+  // ⟨ j͑ʃɜ ſᶘɹ j͑ʃᴜꞇ j͐ʃ ʌ ſɟᴜ }ʃᴜ j͑ʃᴜꞇ ʌ ɭʃᴜ }ʃɔƽ 📃 ⟩
   vec3 sunaTeruC2w2q = abs( sunaC2w2q.y ) < ${0o7 / 0o10}
     ? vec3( ${0o0}.0, ${0o1}.0, ${0o0}.0 ) : vec3( ${0o1}.0, ${0o0}.0, ${0o0}.0 );
   vec3 sunaSef1elu = normalize( cross( sunaTeruC2w2q, sunaC2w2q ) );
@@ -402,7 +402,7 @@ void main() {
   vec2 sunaKobe = pow( sunaRaqa * sunaRaqa + vec2( ${0o1 / 0o1000} ), vec2( ${0o3 / 0o10} ) );
   canaS212Vem2 = canaKobe( canaS212Vem2, sunaC2w2q.y, step( ${0o0}.0, suna52 )
     * ( ${0o1}.0 - smoothstep( ${0o3 / 0o20}, ${0o3 / 0o4}, pow( sunaKobe.x + sunaKobe.y, ${0o4 / 0o3} ) ) ) );
-  // ⟨ ពពកបីជួរ ពីឆ្ងាយទៅជិត 📃 ⟩
+  // ⟨ ſןɹ j͑ʃᴜ j͑ʃᴜꞇ j͐ʃ ʌ ſȷɹ ŋᷠɹ j͑ʃᴜꞇ ʌ ɭʃᴜ }ʃɔƽ 📃 ⟩
   float f2m2Stih2 = uStih2 * ${0o1 / 0o2000};
   float g2zHunastaf = smoothstep( ${0o22 / 0o100}, ${0o56 / 0o100}, uHunastaf ) * uG2z;
   vec3 f2m2H6kuni[ 3 ];
@@ -435,7 +435,7 @@ void main() {
       * ( ${0o1}.0 - smoothstep( ${0o0}.0, ${0o5 / 0o10}, f2m2H6kuni[ f2m2Sak ].x ) )
       * ( ${0o1}.0 - smoothstep( ${0o5 / 0o10}, ${0o1}.0, abs( f2m2Sost2 ) ) ) );
   }
-  // ⟨ វាំងននពន្លឺខាងជើង ជើងកោងរលោង កាំរស្មីមូលចុង 📃 ⟩
+  // ⟨ ſ͔ɭɹ ſɭ,ɹ j͑ʃᴜꞇ ʌ ſᶘꞇ ɭl̀ɔ 📃 ⟩
   vec4 g2zVem2[ 3 ];
   if ( g2zHunastaf > ${0o1 / 0o1000} ) {
     float g2zStih2 = uStih2 * ${0o132 / 0o10000};
@@ -445,7 +445,7 @@ void main() {
       float g2zPal6 = g2zSak == 0 ? ${0o5 / 0o4} : g2zSak == 1 ? ${0o1}.0 : ${0o5 / 0o10};
       float g2zPsaz = g2zSak == 0 ? ${0o50 / 0o100} : g2zSak == 1 ? ${0o44 / 0o100} : ${0o53 / 0o100};
       float g2zRaqa = mod( tafkaq52 - g2zSost2 + ${Math.PI}, ${Math.PI * 0o2} ) - ${Math.PI};
-      // ⟨ កាំរស្មីទ្រេតបន្តិច តាមកម្ពស់ 📃 ⟩
+      // ⟨ ſ͔ɭɹ ſɭ,ɹ j͑ʃᴜꞇ ʌ ı],ᴜȝ 📃 ⟩
       float g2zKobe = g2zRaqa + ( l6da52 - g2zPsaz ) * ( ${0o1 / 0o4} + ${0o1 / 0o4} * sin( g2zRaqa * ${0o2}.0 + g2zTsiike ) );
       float g2zVem2Raqa = g2zKobe / g2zPal6;
       float g2zK6h6 = g2zPsaz + ${0o1 / 0o10} * sin( g2zKobe * ${0o5 / 0o2} + g2zTsiike * ${0o2}.0 + g2zStih2 * ${0o1 / 0o4} )
@@ -454,7 +454,7 @@ void main() {
       float g2zL6da = ${0o3 / 0o4} + ${0o1 / 0o4} * sin( g2zKobe * ${0o5}.0 - g2zStih2 * ${0o1 / 0o4} + g2zTsiike * ${0o3}.0 );
       float g2zTeruVem2 = smoothstep( ${-0o11 / 0o10}, ${0o11 / 0o10}, sin( g2zFazo ) ) * ( ${0o3 / 0o4} + ${0o1 / 0o4} * sin( g2zFazo * ${0o3 / 0o10} + g2zStih2 ) );
       float g2zSefini = l6da52 - g2zK6h6;
-      // ⟨ បួនថ្នាក់ត្រួតគ្នាខាងក្នុង មិនដែលកាត់គ្នា 📃 ⟩
+      // ⟨ ſ͔ɭɹ ſɭ,ɹ j͑ʃᴜꞇ ʌ ɭʃᴜ }ʃɔƽ 📃 ⟩
       vec4 g2zKek = vec4( ${0o1}.0, ${0o5 / 0o10}, ${0o3 / 0o10}, ${0o5 / 0o40} );
       vec4 g2zPal6Kek = vec4( g2zVem2Raqa ) / ( ${0o5 / 0o10} + ${0o3 / 0o10} * sqrt( g2zKek ) );
       vec4 g2zPukaz = sqrt( max( vec4( ${0o0}.0 ), vec4( ${0o1}.0 ) - g2zPal6Kek * g2zPal6Kek ) );
@@ -706,8 +706,7 @@ export function kf2K2fcakukC2c2k( k2fcakuk: THREE.WebGLRenderer, ku1o: K2fcakukC
             #pragma unroll_loop_end
           #endif
           #ifdef XA3ESLAFCAX2L
-            // Grass covers the screen many layers deep and keeps an eighth of this outline, so it
-            // takes the smooth term without the edge search.
+            // ſɭɹʞ ʌ ſȷɔ ſᶘᴜʞ ⟅
             float kWereP6sca = ${0o1}.0 - clamp( dot( pukazC2w2q, pukazCatahaqKox2q ), ${0o0}.0, ${0o1}.0 );
             float kWereVem2 = kWereP6sca * kWereP6sca * ${0o5 / 0o2}
               + clamp( ${0o1 / 0o2} - dot( pukazC2w2q, pukaz1ijeC2w2q ) * ${0o1 / 0o2}, ${0o0}.0, ${0o1}.0 ) * ${0o5 / 0o10};
@@ -721,14 +720,14 @@ export function kf2K2fcakukC2c2k( k2fcakuk: THREE.WebGLRenderer, ku1o: K2fcakukC
             float kPsaz1asa = clamp( -vKozuRaqa.y / ${0o6}.0, ${0o0}.0, ${0o1}.0 );
             float kMut6qL6da = clamp( vKozuRaqa.y / ${0o44}.0, ${0o0}.0, ${0o1}.0 );
             float kPuf2Hunanu = kHagaMut6q * ${0o1 / 0o4}
-              + clamp( vKozuHunanu, ${0o0}.0, ${0o1}.0 ) * ${0o3 / 0o2}
+              + clamp( vKozuHunanu, ${0o0}.0, ${0o1}.0 ) * ${0o5 / 0o10}
               + kPsaz1asa * ${0o3 / 0o2}
               - kMut6qL6da * ${0o1 / 0o2}
               + kKozuS212
               + uKozuHunastaf * ${0o1 / 0o2};
             gl_FragColor.rgb = pukazTsije( diffuseColor.rgb, pukazC2w2q, pukazTeruKox2q,
               pukazCatahaqKox2q, pukaz1ijeC2w2q, kSotsiiWeh2, kCanaWeh2, kKozuWeh2,
-              // ⟨ ថ្នាក់ពណ៌ដី នៅជាប់នឹងដី មិនរំកិលតាមអ្នកមើល 📃 ⟩
+              // ⟨ ſɭɜ ſɭ,w j͑ʃᴜꞇ j͐ʃ ʌ ᶅſɔ ֭ſɭɹ j͑ʃᴜꞇ ʌ ɭʃᴜ }ʃɔƽ 📃 ⟩
               kHunanuVem2, ${0o0}.0, ( ${0o1}.0 - dot( pukazC2w2q, pukaz1ijeC2w2q ) ) * ${0o1 / 0o20}, kPuf2Hunanu,
               kN2kTsije, totalEmissiveRadiance );
           #else

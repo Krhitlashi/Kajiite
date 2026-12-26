@@ -99,8 +99,7 @@ export function vepaqNeq2qnHatoxemani(
   for ( const p of hatemek.hatemek ) hamov.add(p.hate2);
   for ( const xipo of hat6keqSak ) hamov.add(xipo.group);
   for ( const raqa of hatsaaf6k6k ) hamov.add(raqa.group);
-  // Walls are drawn together too. The originals leave the scene but stay in knasukf2qdalai, where
-  // clicks are tested against them.
+  // ſɭɜ ı],ɹȝ ʌ ſɭᴜc̗ ɭʃɜ ſןᴜȝ ꞁȷ̀ᴜꞇ ⟅
   vakox2qNalaKox2qCakamaha(qena, qena.children.filter(zace => !ne3ak2Gefhacaht2.has(zace) && !hamov.has(zace)), {
     natakatomasai: 0o100, sakKek: true, kobeNe: true,
     ve3aq: ( mesh ) => !vetlaqotaj.has(mesh),

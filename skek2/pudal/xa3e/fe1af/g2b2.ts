@@ -29,7 +29,7 @@ export interface TsiicaTanek {
   plosteq: number;
   ka5ik: number;
 
-  // Detail levels, nearest first; hatanekH6kuni[ n ] is where level n + 1 starts.
+  // j͑ʃ'ɔ ſɟᴜ ı],ɹͷ̗ ʌ ֭ſɭэ ſɭw }ʃꞇ ⟅
   hatanek: readonly THREE.BufferGeometry[];
   hatanekH6kuni: readonly number[];
   tanekKxe: number;
@@ -37,7 +37,7 @@ export interface TsiicaTanek {
 export const hatTsiicaTanek: TsiicaTanek[] = [];
 
 const XA3ETANEKP2SA = 0o3;
-// Chunks are sorted again once the camera has moved this far.
+// j͑ʃ'ᴜ ı],ᴜ ſȷᴜ ʌ ſɟᴜ ɭʃᴜ ֭ſɭᴜȝ ⟅
 const XA3ETANEKVEPAT6 = 0o1;
 
 let tlakakaiTsiicaRaq = Infinity, tlakakaiTsiicaKaq = Infinity;
@@ -86,7 +86,10 @@ export function kf2Xa3ePukek(plosteq = 0o120,
     s2k2p2ni.uniforms.uTsiicaB6ke = uB6ke;
     s2k2p2ni.uniforms.uTsiicaSurok = uSurok;
     s2k2p2ni.uniforms.uTsiicaHamasurok = uHamasurok;
-    if ( kozuBando ) s2k2p2ni.uniforms.uKozuHunastaf = kozuHunastafUnihaqoxa.hunastaf;
+    if ( kozuBando ) {
+      s2k2p2ni.uniforms.uKozuHunastaf = kozuHunastafUnihaqoxa.hunastaf;
+      s2k2p2ni.uniforms.uKozuXal = kozuHunastafUnihaqoxa.xal;
+    }
     s2k2p2ni.vertexShader = s2k2p2ni.vertexShader.replace(
       "#include <common>",
       `#include <common>
@@ -178,7 +181,7 @@ export function kf2Xa3ePukek(plosteq = 0o120,
       ).replace(
         "#include <map_fragment>",
         `#include <map_fragment>
-        kKozuS212 = kozuS212( vKozuRaqa, vec3( 0.0, 1.0, 0.0 ), length( vViewPosition ) );`
+        kKozuS212 = kozuS212( vKozuRaqa );`
       );
     }
   };
@@ -212,7 +215,7 @@ export function tlak2Fe1af(stih2: number, raq: number, kaq: number,
     const tanek = hatTsiicaTanek[tom6K2fe];
     const raqH6kuni = tanek.raqKozunu - raq, kaqH6kuni = tanek.kaqKxa - kaq;
     const h6kuniKcakca = raqH6kuni * raqH6kuni + kaqH6kuni * kaqH6kuni;
-    // The shader shrinks grass to nothing at plosteq, so a chunk wholly past it draws nothing.
+    // j͑ʃɹ ɭʃɜ }ʃᴜ ʌ ſȷɔ ſᶘᴜʞ ⟅
     const plosteq = tanek.plosteq + tanek.ka5ik + 0o2 * XA3ETANEKVEPAT6;
     if ( h6kuniKcakca > plosteq * plosteq ) {
       if ( tanek.cakamaha.parent !== null ) hatKobe.add(tanek.cakamaha);
@@ -231,7 +234,7 @@ export function tlak2Fe1af(stih2: number, raq: number, kaq: number,
       tanek.cakamaha.geometry = tanek.hatanek[tanekKxe];
     }
   }
-  // Detached in one pass: Object3D.remove() searches the child list on every call.
+  // ſɭɜ ʃɔ ʌ ſȷɔ ſᶘᴜʞ ⟅
   if ( hatKobe.size === 0o0 ) return;
   for ( const hate of new Set(hatTsiicaTanek.map(tanek => tanek.hate)) ) {
     hate.children = hate.children.filter(kek => !hatKobe.has(kek));

@@ -172,7 +172,7 @@ export { SKULPTAAKVANIVELO } from "../mut6q-havop2/kxe.js";
 export { SKULPTA, SKULPTAORIGINO } from "../mut6q-havop2/kxe.js";
 
 let akvaVop2: { s2bana: string; akva: LasKek2 | null } | null = null;
-function kf2Akva(): LasKek2 | null {
+export function kf2Akva(): LasKek2 | null {
   const s2bana = generitaS2bana();
   if ( akvaVop2 && akvaVop2.s2bana === s2bana ) return akvaVop2.akva;
   let akva: LasKek2 | null = null;

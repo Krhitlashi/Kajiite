@@ -1,16 +1,19 @@
 // ≺⧼ ɭʃɘɹ ſɭᴜ v j͑ʃɜ ſɭ,ᴜ j͑ʃᴜꞇ 📃 ⧽≻
 
-import type { Tp2kaPudal } from "./tp2ka-kefo.js";
+import type { Tp2kaJufuKek, Tp2kaPudal } from "./tp2ka-kefo.js";
 import { Tp2kaVepaqCagaqi, kf2JufuB6qai } from "./tp2ka-kefo.js";
+import { baz2Tona } from "../../../kanta/k2fe/fkabe.js";
 import { qoxa } from "./sozasu-qoxa.js";
 
 export function vepaqSozasu(): Tp2kaPudal {
   const kefo = new Tp2kaVepaqCagaqi(qoxa, { vula: "kanto", sost2L6da: 0o1556, ctamasai: true });
-  const soqJufu = kf2JufuB6qai(0o56/0o100, 0o60);
+  const kefoJufu = kf2JufuB6qai(0o56/0o100, 0o60);
+  const soqJufu: Tp2kaJufuKek = ( kanto, l6da, ka5ik ) => kefoJufu(kanto, l6da, ka5ik)
+    * ( 0o1 - 0o5/0o10 * baz2Tona(0o1770, 0o2150, kanto) );
   const kacaJufu = kf2JufuB6qai(0o4/0o10, 0o11);
   kefo.kf2QoxaKek("soq", soqJufu, 0o40);
-  kefo.kf2QoxaKek("nar2saKoto", kacaJufu, 0o24);
-  kefo.kf2QoxaKek("nar2saKozunu", kacaJufu, 0o24);
+  kefo.kf2FkabeKek("nar2sa", kf2JufuB6qai(0o3/0o10, 0o11));
+  kefo.kf2FkabeKek("nar2saKozunu", kacaJufu, 0o20);
   kefo.kf2QoxaKek("kacaWopoKoto", kacaJufu, 0o24);
   kefo.vepaqParoKaca("kacaWopoKozunu", "soq", soqJufu, kacaJufu, 0o7/0o10);
   const [ wopoT2banu, kantoT2banu ] = qoxa.t2banuCa1ara;

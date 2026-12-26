@@ -4,13 +4,11 @@ import * as THREE from "three";
 import { vakox2qCaxoniVecax2l } from "../../p6kpu/hakox2q.js";
 import type { S2qena } from "../hamaz.js";
 
-// Batches a finished walker: one skinned mesh per material, with its joints as bones.
-// Only for walkers whose clothes and hair never change; the player keeps separate parts.
+// ſɭɜ ı],ɹȝ ʌ ŋᷠᴜƴ ⟅
 
 const vecax2lBal2 = new Map<string, THREE.BufferGeometry | null>();
 
-// Gives every part the same attributes. Missing ones get ( 0, 0, 0, 1 ), which is what WebGL
-// feeds a shader for an attribute that is not there, so nothing changes on screen.
+// j͑ʃᴜ ſɭᴜ ʌ ſɭɔƽ ⟅
 function tapuHave( hazace: THREE.BufferGeometry[] ): THREE.BufferGeometry[] {
   const hahave = new Map<string, number>();
   for ( const zace of hazace )
@@ -43,7 +41,7 @@ export function vakox2qS2qena( s2qena: S2qena ): void {
   const { hate } = s2qena;
   hate.updateWorldMatrix(true, true);
 
-  // Parts that are both drawn and animated hand their motion to an empty joint.
+  // j͑ʃ'ᴜ ı],ᴜ ſȷᴜ ʌ ɭʃᴜc̭ ſɟɹƽ ⟅
   const proksiBal2 = new Map<THREE.Object3D, THREE.Object3D>();
   const lap2lProksi = ( cakamaha: THREE.Object3D ): THREE.Object3D => {
     const proksi = kf2Proksi(cakamaha);
@@ -51,7 +49,7 @@ export function vakox2qS2qena( s2qena: S2qena ): void {
     return proksi;
   };
   s2qena.tamasoqtesaiCtaHakek = s2qena.tamasoqtesaiCtaHakek.map(lap2lProksi);
-  // So do parts that carry other joints: the fingers hang off the hands.
+  // ſɟɹƽ ʌ ɭʃᴜ ŋᷠᴜ ⟅
   const kozunuHakek: THREE.Object3D[] = [];
   hate.traverse(kek => {
     if ( ( kek as THREE.Mesh ).isMesh === true && !proksiBal2.has(kek)
@@ -73,8 +71,7 @@ export function vakox2qS2qena( s2qena: S2qena ): void {
   const kobe: THREE.Object3D[] = [];
   hate.traverse(kek => {
     const cakamaha = kek as THREE.Mesh;
-    // Eyelids blink through their visible flag, and swaying hair and bodies rewrite their own
-    // vertices ( userData.kof ), so those stay on their own.
+    // j͑ʃɹ ɭʃɜ }ʃᴜ ʌ ſᶘᴜȝ ⟅
     if ( cakamaha.isMesh !== true || cakamaha === s2qena.tu5ekanit2banusaiSak
       || cakamaha === s2qena.hatu5ekanit2banusai ) return;
     if ( !cakamaha.visible ) { kobe.push(cakamaha); return; }
@@ -116,13 +113,13 @@ export function vakox2qS2qena( s2qena: S2qena ): void {
     sef4.castShadow = xaqadi.castShadow;
     sef4.receiveShadow = xaqadi.receiveShadow;
     sef4.bind(skeleton, new THREE.Matrix4());
-    // Roomy enough for any stride, and spares three.js from posing every vertex to find it.
+    // j͑ʃ'ɔ ſɟᴜ ı],ɹͷ̗ ʌ ŋᷠᴜƴ ⟅
     sef4.boundingSphere = new THREE.Sphere(new THREE.Vector3(0o0, 0o1, 0o0), 0o14/0o10);
     hasef4.push(sef4);
     for ( const { cakamaha } of hakek ) kobe.push(cakamaha);
   }
   for ( const kek of kobe ) {
-    // Keep any child that was not merged, on the joint that took this part's place.
+    // j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ſɭɔƽ ⟅
     for ( const kek2 of [ ...kek.children ] )
       if ( !kobe.includes(kek2) ) ( proksiBal2.get(kek) ?? kek.parent )?.attach(kek2);
     kek.removeFromParent();

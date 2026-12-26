@@ -14,7 +14,7 @@ const FLAMATMP = new THREE.Vector3();
 const HX0XFAKOL2 = CAK2P2KUFU3OHENI ? 0o155 / 0o1000 : 0o55 / 0o1000;
 let tlakakaiStih2 = -Infinity;
 
-// Flames past plosteq are lost in the mist: they are left out of the batch.
+// j͑ʃɹ ɭʃɜ }ʃᴜ ʌ ſɭэ ı],ᴜʞ ⟅
 export function tahalaqazHxeuxfa(kanta: HxeuxfaKanta, stih2: number,
   n2kX = 0o0, n2kZ = 0o0, plosteq = Infinity): void {
   kanta.t6fPukek.uniforms.uTime.value = stih2;

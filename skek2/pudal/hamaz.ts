@@ -715,7 +715,7 @@ export function kataTahalaqaz(
     }
   }
 
-  // Far away the sway is too small to see, and it rewrites every vertex.
+  // j͑ʃɹ j͐ʃɹ ŋᷠɔ ʌ ֭ſɭэ ſɭw }ʃꞇ ⟅
   if ( !s2xuru ) { s2qena.vaxafaKozunu.x = Number.NaN; return; }
   const s2xuruTif = Math.min(0o104/0o1000, Math.max(0o104/0o10000, stih2H6tuni));
   const s2xuruKozunu = s2qena.hate.position;
@@ -855,7 +855,7 @@ export function kataMah2ksaba(s2qena: S2qena, stih2H6tuni: number, stih2: number
     s2qena.hate.rotation.y = Math.atan2(sefiH6tuni, jufuH6tuni);
   }
   s2qena.hate.position.y = s2qena.kozuL6da;
-  // Out of view: keep walking, skip the limbs and their matrices.
+  // j͑ʃɹ ɭʃɜ }ʃᴜ ʌ ɭʃᴜc̭ ſɟɔ ⟅
   s2qena.hate.userData.kol2 = !laqazi;
   if ( !laqazi ) return;
   s2qena.hate.rotation.z = Math.sin(stih2 * 0o44/0o100 + s2qena.kap2.x) * 0o1/0o100 * ( 0o1 - kataVap6zukani );

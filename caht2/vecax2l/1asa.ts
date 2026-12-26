@@ -57,7 +57,7 @@ console.log(`( ɭʃɹ ʃᴜ ſɭɹ ſןɹ ) ſᶘᴜ j͑ʃᴜ ｡ ſɭˬɹ }ʃ�
 
 const qena = new THREE.Scene();
 const tsasaCakamaha = vepaqKnat6keqanuitanTsasa(qena, 0o0, 0o0, 0o2, 0o2, 0o2,
-  ( x, z ) => x >= 0o1 && z >= 0o1, () => 0o1,
+  () => 0o1, () => 0o1,
   ( x, z ) => x >= 0o1 && z >= 0o1 ? 0o0 : 0o2);
 const tsasaHavecax2l = tsasaCakamaha.caxlefkakai.geometry.getIndex()!;
 if ( tsasaHavecax2l.count !== 0o30 ) {

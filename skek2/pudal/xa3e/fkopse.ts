@@ -26,6 +26,15 @@ function kf2FkopseVop2Cibe( vop2: K2fVop2 ): K2fVop2 {
   };
 }
 
+// ⟨ j͑ʃɜ ſɭ,ᴜ j͑ʃᴜꞇ ʌ ɭʃᴜ }ʃɔƽ 📃 ⟩
+function kf2SakCet2( sak: QoxaSak[] ): QoxaSak[] {
+  const l6daSost2 = ( sak[0o0][0o0] + sak[sak.length - 0o1][0o0] ) / 0o2;
+  return sak.map(( [ l6da, tafaqKanto, p2sadiKanto ] ) => {
+    const sost2 = ( tafaqKanto + p2sadiKanto ) / 0o2, sefini = ( p2sadiKanto - tafaqKanto ) * 0o14/0o100;
+    return [ l6daSost2 + ( l6da - l6daSost2 ) * 0o5/0o10, sost2 - sefini, sost2 + sefini ];
+  });
+}
+
 function kf2FkopseQoxaKek( vop2: K2fVop2, weh2Ca1ara: readonly string[] ):
   THREE.BufferGeometry[] {
   const qoxa = { kantoK2pa: KANTOK2PA, l6daK2pa: L6DAK2PA, sak: vop2.sak, jufu: 0o1 };
@@ -40,6 +49,8 @@ function kf2FkopseQoxaKek( vop2: K2fVop2, weh2Ca1ara: readonly string[] ):
     for ( const sakCa1ara of vop2.cox ) {
       const tanekKek = kf2QoxaK2rei(qoxa, sakCa1ara, weh2Ca1ara[0o2], 0o2, kaye, 0o14);
       qoxaCa1ara.push(tanekKek.geometry);
+      const cet2Kek = kf2QoxaK2rei(qoxa, kf2SakCet2(sakCa1ara), weh2Ca1ara[0o3], 0o3, kaye, 0o10);
+      qoxaCa1ara.push(cet2Kek.geometry);
     }
   }
   return qoxaCa1ara;

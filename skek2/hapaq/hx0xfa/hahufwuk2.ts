@@ -23,12 +23,12 @@ export function vepaqHxeuxfoHatoxemani(qena: THREE.Scene,
   const hxeuxfaPukek = t6g6Pukek.clone();
 
   const hxeuxfaBacac2sex = ( t6g6Pukek.map ?? kf2T6g6Cac2sex() ).clone();
-  hxeuxfaBacac2sex.repeat.set(0o4, 0o4);
+  hxeuxfaBacac2sex.repeat.set(0o1, 0o1);
   hxeuxfaPukek.map = hxeuxfaBacac2sex;
   if ( t6g6Pukek.bumpMap ) {
 
     const hxeuxfaK2w2k = t6g6Pukek.bumpMap.clone();
-    hxeuxfaK2w2k.repeat.set(0o4, 0o4);
+    hxeuxfaK2w2k.repeat.set(0o1, 0o1);
     hxeuxfaPukek.bumpMap = hxeuxfaK2w2k;
   }
 
@@ -177,7 +177,7 @@ export function vepaqHxeuxfoHatoxemani(qena: THREE.Scene,
         // ⟪ ſᶘꞇ ɭl̀ɔ ʌ }ʃɹƽ 📃 ⟫
         float nenllani = abs( mod( tafkaq + 0.7853982, 1.5707963 ) - 0.7853982 );
         float qoxaKa5ik = pow( pow( cos( nenllani ), 0.6 ) + pow( sin( nenllani ), 0.6 ), -1.6667 );
-        // ⟨ ផ្កាយបីជាន់រាបស្មើ 📃 ⟩
+        // ⟨ ɭʃᴜ ſןɹ j͑ʃᴜꞇ ʌ j͑ʃɔ ı],ꞇ 📃 ⟩
         float tu5ekani = ka5ik / min( qoxaKa5ik, ${0o7 / 0o10} );
         float tasa = max( fwidth( ka5ik ) * 2.0, ${0o1 / 0o100} );
         float s212 = 3.0 - smoothstep( 1.0 - tasa, 1.0, tu5ekani )

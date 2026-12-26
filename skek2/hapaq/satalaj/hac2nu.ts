@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { kf2CibeKen2qQoxa } from "../../p6kpu/haqoxa.js";
 import { paqPukek, type VepaqSpec } from "./hahunaq.js";
 
-// One geometry per width, so the city batching can draw the rings together.
+// j͑ʃ'ɔ ſןᴜ ʃɜƽ ʌ ſɟɹȝ ⟅
 const c2qGeoBal2 = new Map<number, THREE.RingGeometry>();
 
 export function tlunakT6hk2Peqeni(qena: THREE.Scene, spec: VepaqSpec, w: number): void {
@@ -22,7 +22,7 @@ export function tlunakT6hk2Peqeni(qena: THREE.Scene, spec: VepaqSpec, w: number)
 }
 
 const RANDOLARGHO = 0o1/0o10;
-// Segments per rounded rim corner ( radius under 0o2/0o10 m ).
+// j͑ʃ'ɔ ſɟᴜ ı],ɹͷ̗ ʌ ſᶘɹ ɭʃᴜ }ʃꞇ ⟅
 const RANDOVEK2FE = 0o6;
 export const RANDOL6DA = 0o1/0o40;
 

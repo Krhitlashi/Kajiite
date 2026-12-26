@@ -1,6 +1,7 @@
 // ≺⧼ ʃᴜ j͐ʃɹ ʌ ſɭᴜ ı],ƨɔ 🗺️ ⧽≻
 
 import * as THREE from "three";
+import { l6daQoxa, tsasaVem2Qoxa } from "./l6da-qoxa.js";
 import { vepaqQox2n2kNalaKanta } from "./kaxte/qox2n2k-kaxte.js";
 import { vepaqNeq2qnHatoxemani } from "./kaxte/neq2q.js";
 import type { TsijeQar } from "./kaxte/hahufwuk2.js";
@@ -18,7 +19,7 @@ import { S2tani } from "../../skek2/qa12ke/b6tem2-kas2kanta.js";
 import type { S2qena, Soqte } from "../../skek2/pudal/hamaz.js";
 import type { C2h2Kanta } from "../../skek2/hapaq/hac2h2/hahunaq.js";
 import { tsasa, l6da, k6siZ, K6SIP2SSEFINI, LAGOX, LAGORZ, K6SIW6QAX, k6siAkvaVem2, s2xuruZ, s2xuruVem2, s2xuruCabole,
-  tsasaVem2, k6siLaqRaqX, k6siLaqRaqVem2, K6SILAQRAQ1IQZ, K6SILAQRAQP2SSEFINI, K6SILAQRAQW6QAZ, skulptitaTsasa, knat6keqanuAkvaHaplosteq, tsasaMeshVem2, SKULPTAPASO, SKULPTAAKTIVA } from "./mut6q-soza.js";
+  tsasaVem2, k6siLaqRaqX, k6siLaqRaqVem2, K6SILAQRAQ1IQZ, K6SILAQRAQP2SSEFINI, K6SILAQRAQW6QAZ, knat6keqanuAkvaHaplosteq, tsasaMeshVem2, SKULPTAPASO, SKULPTAAKTIVA } from "./mut6q-soza.js";
 import { SKULPTA, SKULPTAORIGINO } from "../mut6q-havop2/kxe.js";
 import { vepaqTlexlefhxakai } from "../../skek2/pudal/xa3e/3exlefhxakai.js";
 import { vepaqTlexlefP2sa } from "../../skek2/pudal/xa3e/3exlefp2sai.js";
@@ -47,6 +48,7 @@ import { vepaqFe1af,
   vepaqFe1afS2xuru } from "../../skek2/pudal/xa3e/fe1af/fe1af-kek.js";
 import { vepaqFkohne } from "../../skek2/pudal/xa3e/fkohne.js";
 import { vepaqFkopse } from "../../skek2/pudal/xa3e/fkopse.js";
+import { fasS2tona } from "../../skek2/p6kpu/kozu-s212.js";
 import { vepaqXa3eTanek, vepaqK6h6Xa3e, XA3EKAKOVEM2 } from "../../skek2/pudal/xa3e/fe1af/fe1af.js";
 import { k6h6Teru, k6h6TeruDeVeb6kek } from "../../skek2/qa12ke/hak6h6/haqoxa.js";
 import { KEUXFHXESOKA5IK } from "../../skek2/w2ta/kubes.js";
@@ -171,8 +173,8 @@ export async function vepaqNalaKanta(
   const knat6keqanuRaqa = knat6keqanuAkvaHaplosteq();
   const knat6keqanuTsasa: Vop21asa | null = knat6keqanuRaqa
     ? vepaqKnat6keqanuitanTsasa(qena, knat6keqanuRaqa.x0, knat6keqanuRaqa.z0,
-        knat6keqanuRaqa.x1, knat6keqanuRaqa.z1, SKULPTAPASO, skulptitaTsasa,
-        tsasaMeshVem2, l6da)
+        knat6keqanuRaqa.x1, knat6keqanuRaqa.z1, SKULPTAPASO, tsasaMeshVem2,
+        tsasaVem2Qoxa, l6daQoxa)
     : null;
 
   const kozunuK6h6L6da = kf2KozuK6h6L6da(l6da);
@@ -663,14 +665,15 @@ export async function vepaqNalaKanta(
   const veb6kekSaknekalani = kf2Veb6kekSaknekalani([ ...k21eHavop2ni, ...pontaHavop2ni ]);
 
   kf2Xa3eK6liqKp6taf();
-  await vepaqXa3eTanek(qena, jesi, l6da, tsasaS2tona, k6h6Xa3eTsiike,
+  const xa3eS2tona = ( raqa: number, kaq: number ): boolean => tsasaS2tona(raqa, kaq) || fasS2tona(raqa, kaq);
+  await vepaqXa3eTanek(qena, jesi, l6da, xa3eS2tona, k6h6Xa3eTsiike,
     paqTsiike, undefined,
     XA3EKAKOVEM2, k6h6W2d2, kekufxesoW2d2,
     ( raqa, kaq ) => veb6kekSaknekalani.veb6kek(raqa, kaq), paqW2d2);
 
   const k6h6BordaVeb6kek = kf2Veb6kekSaknekalani([ ...k21eHavop2ni, ...pontaHavop2ni ],
     K6H6ABORDASEFINI + 0o1/0o4);
-  await vepaqK6h6Xa3e(qena, jesi, l6da, tsasaS2tona, paqTsiike,
+  await vepaqK6h6Xa3e(qena, jesi, l6da, xa3eS2tona, paqTsiike,
     [ ...k21eHavop2ni, ...pontaHavop2ni ],
     ( raqa, kaq ) => k6h6BordaVeb6kek.veb6kek(raqa, kaq),
     undefined, paqBordo, kekufxesoHaqar, kf2Xa3eK6liqC2qHat(), paqW2d2);
