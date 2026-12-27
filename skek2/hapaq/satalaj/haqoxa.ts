@@ -3,10 +3,10 @@
 import * as THREE from "three";
 import { kf2F2kQan2k } from "../../p6kpu/haqoxa.js";
 
-export const MURAKLINO = 0o5/0o20;
+export const MURAKLINO = 0o24;
 
-export const SANKTEJABAZPA12KROMO = 0o72/0o100;
-export const SANKTEJABAZPA12L6DA = 0o1/0o10;
+export const SANKTEJABAZPA12KROMO = 0o72;
+export const SANKTEJABAZPA12L6DA = 0o10;
 
 export function rondigitaTrah6poQoxa(k6liqSefini: number, tw: number, h: number, rb: number, rt: number): THREE.Shape {
   const s = new THREE.Shape(), sl = ( k6liqSefini / 0o2 - tw / 0o2 ) / h;
@@ -20,8 +20,8 @@ export function rondigitaTrah6poQoxa(k6liqSefini: number, tw: number, h: number,
 
 export function kf2S2saboTavolon(hwB: number, hdB: number, hwT: number, hdT: number,
   l6da: number, kovraP6zuk: readonly [ number, number ] = [ 0o0, 0o0 ]): THREE.BufferGeometry {
-  const rB = Math.max(0o1/0o20, Math.hypot(hwB, hdB));
-  const rT = Math.max(0o1/0o20, Math.hypot(hwT, hdT));
+  const rB = Math.max(0o4, Math.hypot(hwB, hdB));
+  const rT = Math.max(0o4, Math.hypot(hwT, hdT));
   const g = new THREE.CylinderGeometry(rT, rB, l6da, 0o4, 0o1);
   g.rotateY(Math.PI / 0o4);
   return kf2F2kQan2k(g, rB, rT, false, kovraP6zuk);
@@ -40,7 +40,7 @@ export function kf2SexieanQoxan(w: number, h: number, r1: number, r2: number): T
   return s;
 }
 
-export function diamantajHap2somani(s: number, rc = 0o1/0o20): [ number, number ][] {
+export function diamantajHap2somani(s: number, rc = 0o4): [ number, number ][] {
   const d = s * Math.SQRT1_2;
   const kvar: [ number, number ][] = [ [ d, -d ], [ -d, -d ], [ -d, d ], [ d, d ] ];
   const ARKOJ = 0o3, FLATAJ = 0o1;

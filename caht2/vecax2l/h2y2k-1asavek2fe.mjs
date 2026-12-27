@@ -14,15 +14,15 @@ const SIRAQPAL6 = [
 	[0, 1],
 	[1, 1]
 ];
-const M2M2 = 1 / 16;
+const M2M2 = 4;
 const QOXUPUF2 = 24;
 function vek2feTsasa(n, vepat6ni, tsiq, l6da, enQoxa, hatsiq, hatk2ni, haku1o) {
 	const N = n * n;
 	const x0 = tsiq[0], z0 = tsiq[1];
 	const vem2 = haku1o.vem2;
-	const jufuPuf2 = haku1o.jufuPuf2 ?? .75;
+	const jufuPuf2 = haku1o.jufuPuf2 ?? 48;
 	const lasP6zuk = haku1o.lasP6zuk ?? 8;
-	const m2m2Jufu = haku1o.m2m2Jufu ?? 1 / 32;
+	const m2m2Jufu = haku1o.m2m2Jufu ?? 2;
 	const H = new Float32Array(N);
 	const c2h2Nala = new Uint8Array(N);
 	const pukaz = new Uint8Array(N);
@@ -187,7 +187,7 @@ function vek2feTsasa(n, vepat6ni, tsiq, l6da, enQoxa, hatsiq, hatk2ni, haku1o) {
 	}
 	for (const id of tsiqjHak2pa) if (H[id] < vem2) s2tasQoxun(H, k6liqani, havem2, c2h2Nala, n, id, vem2);
 	if (tsofLas) {
-		for (let id = 0; id < N; id++) if (!k6liqani[id]) havem2[id] = H[id] - .25;
+		for (let id = 0; id < N; id++) if (!k6liqani[id]) havem2[id] = H[id] - 16;
 	}
 	let hatsasa = 0, haqar6xe = 0;
 	for (let id = 0; id < N; id++) if (k6liqani[id]) {
@@ -253,7 +253,7 @@ function s2tasQoxunM2M2(H, k6liqani, havem2, c2h2Nala, n, saxeni, vem2) {
 	return true;
 }
 function s2tasTernon(H, k6liqani, havem2, c2h2Nala, n, saxeni, vem2) {
-	const soza = Math.max(H[saxeni] + 1 / 8, vem2);
+	const soza = Math.max(H[saxeni] + 8, vem2);
 	const i0 = saxeni % n, j0 = (saxeni - i0) / n;
 	for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
 		const ni = i0 + di, nj = j0 + dj;

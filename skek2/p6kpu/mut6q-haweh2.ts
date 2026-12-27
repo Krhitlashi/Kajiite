@@ -134,13 +134,13 @@ export function nex2caFe1afKekWeh2(natakatomasai: THREE.Color, sakxo: () => numb
 export function mut6qK6h6Weh2En(natakatomasai: THREE.Color, hal6daKek: number, sozaHal6da: number): THREE.Color {
   const haweh2 = T6LIMAHAWEH2;
   const prof = Math.max(0o0, sozaHal6da - hal6daKek);
-  const x6mi = ( k2w2k(prof / 0o6, 0o5) - 0o5/0o10 ) * 0o2/0o10
-    + ( k2w2k(prof / 0o20, 0o25) - 0o5/0o10 ) * 0o3/0o10;
+  const x6mi = ( k2w2k(prof / 0o600, 0o5) - 0o5/0o10 ) * 0o20
+    + ( k2w2k(prof / 0o2000, 0o25) - 0o5/0o10 ) * 0o30;
   const profVem2 = prof + x6mi;
   natakatomasai.copy(haweh2.k6h6T6lima);
-  natakatomasai.lerp(haweh2.k6h6K6k, Math.max(0o0, Math.min(0o1, ( profVem2 - 0o2 ) / 0o3)));
-  natakatomasai.lerp(haweh2.k6h6T6keq, Math.max(0o0, Math.min(0o1, ( profVem2 - 0o6 ) / 0o6)));
-  natakatomasai.lerp(haweh2.k6h6Kozunu, Math.max(0o0, Math.min(0o1, ( profVem2 - 0o16 ) / 0o14)));
+  natakatomasai.lerp(haweh2.k6h6K6k, Math.max(0o0, Math.min(0o1, ( profVem2 - 0o200 ) / 0o300)));
+  natakatomasai.lerp(haweh2.k6h6T6keq, Math.max(0o0, Math.min(0o1, ( profVem2 - 0o600 ) / 0o600)));
+  natakatomasai.lerp(haweh2.k6h6Kozunu, Math.max(0o0, Math.min(0o1, ( profVem2 - 0o1600 ) / 0o1400)));
   return natakatomasai;
 }
 
@@ -149,14 +149,14 @@ export function mut6qWeh2(natakatomasai: THREE.Color, h: number, pukazSefini: nu
 
   const haweh2 = T6LIMAHAWEH2;
 
-  const xet7 = 0o2 * k2w2k(pukazSefini / 0o100, pukazL6da / 0o100) - 0o1;
+  const xet7 = 0o2 * k2w2k(pukazSefini / 0o10000, pukazL6da / 0o10000) - 0o1;
   const tsasaKek = 0o1/0o2 + ( 0o1/0o4 ) * xet7;
 
   let weh2Xaqadi = haweh2.fe1afSaxe.r, weh2Sost2 = haweh2.fe1afSaxe.g, weh2Tlakak = haweh2.fe1afSaxe.b;
   let vem2Kek = qacepu01(tsasaKek);
   weh2Xaqadi += ( haweh2.fe1afTlakak.r - weh2Xaqadi ) * vem2Kek; weh2Sost2 += ( haweh2.fe1afTlakak.g - weh2Sost2 ) * vem2Kek; weh2Tlakak += ( haweh2.fe1afTlakak.b - weh2Tlakak ) * vem2Kek;
 
-  vem2Kek = qacepu01(( h - 0o10 ) / 0o26) * 0o1/0o2;
+  vem2Kek = qacepu01(( h - 0o1000 ) / 0o2600) * 0o1/0o2;
   weh2Xaqadi += ( haweh2.nex2caFe1af.r - weh2Xaqadi ) * vem2Kek; weh2Sost2 += ( haweh2.nex2caFe1af.g - weh2Sost2 ) * vem2Kek; weh2Tlakak += ( haweh2.nex2caFe1af.b - weh2Tlakak ) * vem2Kek;
 
   const hunanu = hunanuKkaxte(haga);
@@ -165,10 +165,10 @@ export function mut6qWeh2(natakatomasai: THREE.Color, h: number, pukazSefini: nu
 
   vem2Kek = Math.max(
     qacepu01(( haga - 0o1/0o2 ) / ( 0o1/0o4 )),
-    qacepu01(( h - 0o26 ) / 0o24) * 0o3/0o4 );
+    qacepu01(( h - 0o2600 ) / 0o2400) * 0o3/0o4 );
   weh2Xaqadi += ( haweh2.t6keq.r - weh2Xaqadi ) * vem2Kek; weh2Sost2 += ( haweh2.t6keq.g - weh2Sost2 ) * vem2Kek; weh2Tlakak += ( haweh2.t6keq.b - weh2Tlakak ) * vem2Kek;
 
-  const h6kuniVem2 = qacepu01(( h - 0o44 ) / 0o14);
+  const h6kuniVem2 = qacepu01(( h - 0o4400 ) / 0o1400);
   if ( h6kuniVem2 > 0o0 ) {
     vem2Kek = h6kuniVem2 * ( 0o1 - qacepu01(( haga - 0o3/0o4 ) / ( 0o1/0o2 )));
     weh2Xaqadi += ( haweh2.xana.r - weh2Xaqadi ) * vem2Kek; weh2Sost2 += ( haweh2.xana.g - weh2Sost2 ) * vem2Kek; weh2Tlakak += ( haweh2.xana.b - weh2Tlakak ) * vem2Kek;
@@ -177,34 +177,34 @@ export function mut6qWeh2(natakatomasai: THREE.Color, h: number, pukazSefini: nu
     weh2Xaqadi += ( haweh2.kzi3a.r - weh2Xaqadi ) * vem2Kek; weh2Sost2 += ( haweh2.kzi3a.g - weh2Sost2 ) * vem2Kek; weh2Tlakak += ( haweh2.kzi3a.b - weh2Tlakak ) * vem2Kek;
   }
 
-  const pukazXetoh2 = ( k2w2k(pukazSefini / 0o20, pukazL6da / 0o20) - 0o1/0o2 ) * 0o1/0o4;
+  const pukazXetoh2 = ( k2w2k(pukazSefini / 0o2000, pukazL6da / 0o2000) - 0o1/0o2 ) * 0o20;
   const teru = h - ( vem2Fn ? vem2Fn(pukazSefini, pukazL6da) : TSASAVEM2 );
 
   const qun2 = 0o1 - qacepu01(( haga - 0o1/0o4 ) / ( 0o1/0o2 ));
   if ( teru > 0o0 ) {
 
-    const fasKek = qacepu01(( 0o10/0o10 - teru + pukazXetoh2 ) / ( 0o10/0o10 )) * qun2;
+    const fasKek = qacepu01(( 0o100 - teru + pukazXetoh2 ) / 0o100) * qun2;
     vem2Kek = fasKek * fasVem2;
     weh2Xaqadi += ( haweh2.fas.r - weh2Xaqadi ) * vem2Kek; weh2Sost2 += ( haweh2.fas.g - weh2Sost2 ) * vem2Kek; weh2Tlakak += ( haweh2.fas.b - weh2Tlakak ) * vem2Kek;
 
-    vem2Kek = qacepu01(( 0o1/0o2 - teru + pukazXetoh2 ) / ( 0o1/0o2 )) * 0o1/0o4 * qun2;
+    vem2Kek = qacepu01(( 0o40 - teru + pukazXetoh2 ) / 0o40) * 0o1/0o4 * qun2;
     weh2Xaqadi += ( haweh2.qacacu.r - weh2Xaqadi ) * vem2Kek; weh2Sost2 += ( haweh2.qacacu.g - weh2Sost2 ) * vem2Kek; weh2Tlakak += ( haweh2.qacacu.b - weh2Tlakak ) * vem2Kek;
-    vem2Kek = qacepu01(( 0o3/0o2 - teru + pukazXetoh2 ) / ( 0o3/0o2 )) * 0o1/0o4;
+    vem2Kek = qacepu01(( 0o140 - teru + pukazXetoh2 ) / 0o140) * 0o1/0o4;
     weh2Xaqadi += ( haweh2.tlutsu.r - weh2Xaqadi ) * vem2Kek; weh2Sost2 += ( haweh2.tlutsu.g - weh2Sost2 ) * vem2Kek; weh2Tlakak += ( haweh2.tlutsu.b - weh2Tlakak ) * vem2Kek;
   } else {
 
     const prof = Math.max(0o0, -teru + pukazXetoh2);
     const hagaPukaz = qacepu01(( 0o1 - haga ) / ( 0o3/0o2 ));
 
-    vem2Kek = qacepu01(( 0o1/0o2 - prof ) / ( 0o1/0o2 )) * 0o1/0o2;
+    vem2Kek = qacepu01(( 0o40 - prof ) / 0o40) * 0o1/0o2;
     weh2Xaqadi += ( haweh2.fas.r - weh2Xaqadi ) * vem2Kek; weh2Sost2 += ( haweh2.fas.g - weh2Sost2 ) * vem2Kek; weh2Tlakak += ( haweh2.fas.b - weh2Tlakak ) * vem2Kek;
-    vem2Kek = Math.min(0o1, prof) * ( 0o1 - hagaPukaz ) * 0o1/0o2;
+    vem2Kek = Math.min(0o100, prof) * ( 0o1 - hagaPukaz ) / 0o200;
     weh2Xaqadi += ( haweh2.camutsa.r - weh2Xaqadi ) * vem2Kek; weh2Sost2 += ( haweh2.camutsa.g - weh2Sost2 ) * vem2Kek; weh2Tlakak += ( haweh2.camutsa.b - weh2Tlakak ) * vem2Kek;
-    const profPukaz = qacepu01(prof / ( 0o3/0o2 )) * hagaPukaz;
+    const profPukaz = qacepu01(prof / 0o140) * hagaPukaz;
     weh2Xaqadi += ( haweh2.tlutsubaz2.r - weh2Xaqadi ) * profPukaz; weh2Sost2 += ( haweh2.tlutsubaz2.g - weh2Sost2 ) * profPukaz; weh2Tlakak += ( haweh2.tlutsubaz2.b - weh2Tlakak ) * profPukaz;
-    vem2Kek = qacepu01(( prof - 0o1 ) / ( 0o2 )) * hagaPukaz;
+    vem2Kek = qacepu01(( prof - 0o100 ) / 0o200) * hagaPukaz;
     weh2Xaqadi += ( haweh2.camutsa.r - weh2Xaqadi ) * vem2Kek; weh2Sost2 += ( haweh2.camutsa.g - weh2Sost2 ) * vem2Kek; weh2Tlakak += ( haweh2.camutsa.b - weh2Tlakak ) * vem2Kek;
-    vem2Kek = qacepu01(( prof - 0o3 ) / ( 0o3 ));
+    vem2Kek = qacepu01(( prof - 0o300 ) / 0o300);
     weh2Xaqadi += ( haweh2.jufu.r - weh2Xaqadi ) * vem2Kek; weh2Sost2 += ( haweh2.jufu.g - weh2Sost2 ) * vem2Kek; weh2Tlakak += ( haweh2.jufu.b - weh2Tlakak ) * vem2Kek;
   }
   natakatomasai.r = weh2Xaqadi; natakatomasai.g = weh2Sost2; natakatomasai.b = weh2Tlakak;
@@ -219,12 +219,12 @@ export function mut6qQoxaWeh2( natakatomasai: THREE.Color, h: number, pukazSefin
   const ktuhaKek = ( -dx * 0o5/0o10 + 0o7/0o10 - dz * 0o5/0o10 ) * h6kuniKek;
   const hunanuK2fe = 0o3/0o4 + Math.max(0o0, Math.min(0o1, ktuhaKek)) * 0o3/0o10;
   let hunanuKek = hunanuK2fe;
-  if ( h > 0o1/0o4 ) {
-    const l6daSakXaqadi = ( ( h % 0o4 ) + 0o4 ) % 0o4;
-    const l6daSakK2fe = ( ( h % 0o20 ) + 0o20 ) % 0o20;
-    if ( l6daSakK2fe < 0o3/0o10 ) hunanuKek *= 0o15/0o20;
-    else if ( l6daSakXaqadi < 0o2/0o10 ) hunanuKek *= 0o17/0o20;
-  } else if ( Math.abs(h) < 0o3/0o10 ) {
+  if ( h > 0o20 ) {
+    const l6daSakXaqadi = ( ( h % 0o400 ) + 0o400 ) % 0o400;
+    const l6daSakK2fe = ( ( h % 0o2000 ) + 0o2000 ) % 0o2000;
+    if ( l6daSakK2fe < 0o30 ) hunanuKek *= 0o15/0o20;
+    else if ( l6daSakXaqadi < 0o20 ) hunanuKek *= 0o17/0o20;
+  } else if ( Math.abs(h) < 0o30 ) {
     hunanuKek *= 0o13/0o20;
   }
   natakatomasai.r = Math.min(0o1, natakatomasai.r * hunanuKek);

@@ -39,7 +39,7 @@ const hat6lima = HAQAKAJ2.map( d => {
 function phaka( x: number, z: number, a: readonly [ number, number ], b: readonly [ number, number ] ) {
   const dx = b[0o0] - a[0o0], dz = b[0o1] - a[0o1];
   const l2 = dx * dx + dz * dz;
-  if ( l2 < 0o10 ** -0o12 ) return null;
+  if ( l2 < 0o10 ** -0o6 ) return null;
   const t = Math.max(0o0, Math.min(0o1, ( ( x - a[0o0] ) * dx + ( z - a[0o1] ) * dz ) / l2));
   const px = a[0o0] + dx * t, pz = a[0o1] + dz * t;
   return { d: Math.hypot(px - x, pz - z), x: px, z: pz };
@@ -66,13 +66,13 @@ for ( let vi = 0o0; vi < k21e.length; vi++ ) {
   const has2tonome = [ ...qox2n2kHak6h6, ...k21e.map( v => v.n2k ) ];
   for ( const [ tlakak, i ] of [ [ true, xaqadi.length - 0o1 ], [ false, 0o0 ] ] as const ) {
     const e = xaqadi[i];
-    if ( hat6lima.some( l => Math.hypot(l.x - e[0o0], l.z - e[0o1]) < 0o1 ) ) continue;
+    if ( hat6lima.some( l => Math.hypot(l.x - e[0o0], l.z - e[0o1]) < 0o100 ) ) continue;
     const f = c2c2k(e, qox2n2kHak6h6.length + vi, has2tonome);
-    if ( f > 0o1/0o10 && f < 0o4 ) {
+    if ( f > 0o10 && f < 0o400 ) {
       ne3ak2++;
       const g = hascac6[i];
       const postF = c2c2k(g, qox2n2kHak6h6.length + vi, has2tonome);
-      if ( postF > 0o1/0o10 && postF < 0o4 ) kvoz++;
+      if ( postF > 0o10 && postF < 0o400 ) kvoz++;
       console.log( `ſɭˬɹ ${f.toFixed(0o2)} → ſɭɔ˞ɜƴ ${postF.toFixed(0o2)} ⟅ ${( k21e[vi].ksaka ?? "k6h6" )} ` +
         `( ${e[0o0].toFixed(0o1)}, ${e[0o1].toFixed(0o1)} )` );
     }

@@ -12,12 +12,12 @@ import { kf2Vecax2lanNala } from "./p6kpu.js";
 const nala = kf2Vecax2lanNala(false);
 const kozunu = kf2KozuK6h6L6da(l6da);
 
-const hakxawa: [ number, number ][] = [ [ 0o24, -0o100 ], [ 0o65, -0o44 ], [ 0o70, -0o44 ], [ 0o134, -0o74 ] ];
+const hakxawa: [ number, number ][] = [ [ 0o2400, -0o10000 ], [ 0o6500, -0o4400 ], [ 0o7000, -0o4400 ], [ 0o13400, -0o7400 ] ];
 for ( const [ qx, qz ] of hakxawa ) {
   console.log(`\n}ʃɹƽ ${qx},${qz} ｡ ſɭɜ ſɭ,w ${l6da(qx, qz).toFixed(0o2)}`);
   for ( const veb6kek of nala.haveb6kek ) {
     const h6kuni = Math.hypot(veb6kek.x - qx, veb6kek.z - qz);
-    if ( h6kuni > 0o12 ) continue;
+    if ( h6kuni > 0o1200 ) continue;
     const knece = kf2Haknece(nala.bal2.hac2w2q.get(veb6kek.x + "," + veb6kek.z) ?? [],
       nala.bal2.hapukxe.get(veb6kek.x + "," + veb6kek.z),
       nala.bal2.s2sabo.get(veb6kek.x + "," + veb6kek.z) ?? 0o0,
@@ -32,9 +32,9 @@ for ( const [ qx, qz ] of hakxawa ) {
       ` | j͑ʃɜ j͑ʃƨɹ ${vem2.l6da.toFixed(0o2)}`);
     console.log(`    ｡ ſɟɹ ᶅſɹȝ ${knece.map(kanta => `${kanta.ux.toFixed(0o2)}/${kanta.uz.toFixed(0o2)}`).join(" ")}`);
   }
-  for ( const ox of [ -0o6, -0o3, 0o0, 0o3, 0o6 ] ) {
+  for ( const ox of [ -0o600, -0o300, 0o0, 0o300, 0o600 ] ) {
     const x2pa: string[] = [];
-    for ( const oz of [ -0o6, -0o3, 0o0, 0o3, 0o6 ] ) {
+    for ( const oz of [ -0o600, -0o300, 0o0, 0o300, 0o600 ] ) {
       const px = qx + ox, pz = qz + oz;
       x2pa.push(`(${px},${pz}) ${nala.k6h6L6da(px, pz).toFixed(0o1)}/${l6da(px, pz).toFixed(0o1)}`);
     }

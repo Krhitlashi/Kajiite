@@ -76,7 +76,7 @@ const kf2SoqCac2sex = ( vem2Qan2kZ: ( qan2kZ: number ) => number ): THREE.Canvas
         k.stroke();
       }
     }
-    const QAN2KZ1 = 0o5/0o20, QAN2KZ2 = 0o27/0o100;
+    const QAN2KZ1 = 0o24, QAN2KZ2 = 0o27;
     for ( const qan2kX of [ 0o11/0o100, 0o67/0o100 ] ) {
       const qan2kZCet2 = vem2Qan2kZ(QAN2KZ1), qan2kZMaltsiike = vem2Qan2kZ(QAN2KZ2);
       const qan2kYCet2 = ( 0o1 - qan2kZCet2 ) * SOQPAL6, qan2kYMaltsiike = ( 0o1 - qan2kZMaltsiike ) * SOQPAL6;
@@ -119,7 +119,7 @@ const kf2SoqK2w2kCac2sex = ( vem2Qan2kZ: ( qan2kZ: number ) => number ): THREE.C
         k.stroke();
       }
     }
-    const QAN2KZ1 = 0o5/0o20, QAN2KZ2 = 0o27/0o100;
+    const QAN2KZ1 = 0o24, QAN2KZ2 = 0o27;
     for ( const qan2kX of [ 0o11/0o100, 0o67/0o100 ] ) {
       const qan2kZCet2 = vem2Qan2kZ(QAN2KZ1), qan2kZMaltsiike = vem2Qan2kZ(QAN2KZ2);
       const qan2kYCet2 = ( 0o1 - qan2kZCet2 ) * SOQPAL6, qan2kYMaltsiike = ( 0o1 - qan2kZMaltsiike ) * SOQPAL6;

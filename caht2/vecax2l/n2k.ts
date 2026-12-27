@@ -14,12 +14,12 @@ import { s2l2me1asaSakp6scasai, kf2C2kanu1asaS2l2me,
 import { tsasatlakak, tsekeVeraTsasa, k6h6Teru, n2kJe as n2kJeBaza } from "./p6kpu.js";
 import type { K6h6N2k } from "../../skek2/qa12ke/k6h6-caxlefkakai/hahunaq.js";
 
-const DIPDISTO = 0o10;
+const DIPDISTO = 0o1000;
 
-const DIPLIMO = 0o1/0o4;
+const DIPLIMO = 0o20;
 
-const PROKSIMA = 0o20;
-const PAŜO = 0o1/0o4;
+const PROKSIMA = 0o2000;
+const PAŜO = 0o20;
 
 const HAKAS2KANTA = tikHak6h6().filter(v => v.n2k.length >= 0o2);
 const HAQAKAJ2 = tikHaqakaj2();
@@ -100,7 +100,7 @@ function h6kuniDe( n2k: readonly K6h6N2k[], x: number, z: number ): number {
     const dx = b[0o0] - a[0o0], dz = b[0o1] - a[0o1];
     const l2 = dx * dx + dz * dz;
     const sahakani = Math.sqrt(l2);
-    if ( sahakani < 0o10 ** -0o6 ) continue;
+    if ( sahakani < 0o10 ** -0o4 ) continue;
     const t = Math.max(0o0, Math.min(0o1, ( ( x - a[0o0] ) * dx + ( z - a[0o1] ) * dz ) / l2));
     const d = Math.hypot(a[0o0] + dx * t - x, a[0o1] + dz * t - z);
     if ( d < kmaXobe ) { kmaXobe = d; kmaS = kur + sahakani * t; }
@@ -110,7 +110,7 @@ function h6kuniDe( n2k: readonly K6h6N2k[], x: number, z: number ): number {
 }
 
 const n2kJe = ( n2k: readonly K6h6N2k[], s: number ): { x: number; z: number } =>
-  n2kJeBaza( n2k, s, 0o10 ** -0o6 );
+  n2kJeBaza( n2k, s, 0o10 ** -0o4 );
 
 function kmaProfundaDipo(
   hateru: readonly { x: number; z: number; y: number; s: number }[]

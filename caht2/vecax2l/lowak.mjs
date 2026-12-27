@@ -10404,7 +10404,7 @@ function px01oBikuba(qox2n2k, n, vepat6ni, tsiq, raqa, kaq) {
 	return Math.max(0, bikubaPx01o(qox2n2k, n, fx, fz));
 }
 // kanta/mut6q-havop2/geles/1asa.ts
-const SKULPTAAKVANIVELO = -4.5;
+const SKULPTAAKVANIVELO = -288;
 // skek2/p6kpu/weh2ruva.ts
 const weh2Ruva = (weh2) => "#" + weh2.toString(16).padStart(6, "0");
 // skek2/p6kpu/haweh2.ts
@@ -10509,15 +10509,15 @@ function qacepu01(vem2Kek) {
 }
 new Color(4749416), new Color(5802104), new Color(6854792), new Color(7907464), new Color(8958096), new Color(0x98b888), new Color(0xa8c088), new Color(0xb8c080), new Color(0xc8c878);
 new Color(0xd8c870);
-function mut6qWeh2(natakatomasai, h, pukazSefini, pukazL6da, haga, vem2Fn) {
+function mut6qWeh2(natakatomasai, h, pukazSefini, pukazL6da, haga, vem2Fn, fasVem2 = .75) {
 	const haweh2 = T6LIMAHAWEH2;
-	const tsasaKek = .5 + .25 * (2 * k2w2k(pukazSefini / 64, pukazL6da / 64) - 1);
+	const tsasaKek = .5 + .25 * (2 * k2w2k(pukazSefini / 4096, pukazL6da / 4096) - 1);
 	let weh2Xaqadi = haweh2.fe1afSaxe.r, weh2Sost2 = haweh2.fe1afSaxe.g, weh2Tlakak = haweh2.fe1afSaxe.b;
 	let vem2Kek = qacepu01(tsasaKek);
 	weh2Xaqadi += (haweh2.fe1afTlakak.r - weh2Xaqadi) * vem2Kek;
 	weh2Sost2 += (haweh2.fe1afTlakak.g - weh2Sost2) * vem2Kek;
 	weh2Tlakak += (haweh2.fe1afTlakak.b - weh2Tlakak) * vem2Kek;
-	vem2Kek = qacepu01((h - 8) / 22) * 1 / 2;
+	vem2Kek = qacepu01((h - 512) / 1408) * 1 / 2;
 	weh2Xaqadi += (haweh2.nex2caFe1af.r - weh2Xaqadi) * vem2Kek;
 	weh2Sost2 += (haweh2.nex2caFe1af.g - weh2Sost2) * vem2Kek;
 	weh2Tlakak += (haweh2.nex2caFe1af.b - weh2Tlakak) * vem2Kek;
@@ -10526,11 +10526,11 @@ function mut6qWeh2(natakatomasai, h, pukazSefini, pukazL6da, haga, vem2Fn) {
 	weh2Xaqadi += (haweh2.t6keqHunanu.r - weh2Xaqadi) * vem2Kek;
 	weh2Sost2 += (haweh2.t6keqHunanu.g - weh2Sost2) * vem2Kek;
 	weh2Tlakak += (haweh2.t6keqHunanu.b - weh2Tlakak) * vem2Kek;
-	vem2Kek = Math.max(qacepu01((haga - .5) / .25), qacepu01((h - 22) / 20) * 3 / 4);
+	vem2Kek = Math.max(qacepu01((haga - .5) / .25), qacepu01((h - 1408) / 1280) * 3 / 4);
 	weh2Xaqadi += (haweh2.t6keq.r - weh2Xaqadi) * vem2Kek;
 	weh2Sost2 += (haweh2.t6keq.g - weh2Sost2) * vem2Kek;
 	weh2Tlakak += (haweh2.t6keq.b - weh2Tlakak) * vem2Kek;
-	const h6kuniVem2 = qacepu01((h - 36) / 12);
+	const h6kuniVem2 = qacepu01((h - 2304) / 768);
 	if (h6kuniVem2 > 0) {
 		vem2Kek = h6kuniVem2 * (1 - qacepu01((haga - .75) / .5));
 		weh2Xaqadi += (haweh2.xana.r - weh2Xaqadi) * vem2Kek;
@@ -10541,42 +10541,42 @@ function mut6qWeh2(natakatomasai, h, pukazSefini, pukazL6da, haga, vem2Fn) {
 		weh2Sost2 += (haweh2.kzi3a.g - weh2Sost2) * vem2Kek;
 		weh2Tlakak += (haweh2.kzi3a.b - weh2Tlakak) * vem2Kek;
 	}
-	const pukazXetoh2 = (k2w2k(pukazSefini / 16, pukazL6da / 16) - .5) * 1 / 4;
+	const pukazXetoh2 = (k2w2k(pukazSefini / 1024, pukazL6da / 1024) - .5) * 16;
 	const teru = h - (vem2Fn ? vem2Fn(pukazSefini, pukazL6da) : TSASAVEM2);
 	const qun2 = 1 - qacepu01((haga - .25) / .5);
 	if (teru > 0) {
-		vem2Kek = qacepu01((1 - teru + pukazXetoh2) / 1) * qun2 * 3 / 4;
+		vem2Kek = qacepu01((64 - teru + pukazXetoh2) / 64) * qun2 * fasVem2;
 		weh2Xaqadi += (haweh2.fas.r - weh2Xaqadi) * vem2Kek;
 		weh2Sost2 += (haweh2.fas.g - weh2Sost2) * vem2Kek;
 		weh2Tlakak += (haweh2.fas.b - weh2Tlakak) * vem2Kek;
-		vem2Kek = qacepu01((.5 - teru + pukazXetoh2) / .5) * 1 / 4 * qun2;
+		vem2Kek = qacepu01((32 - teru + pukazXetoh2) / 32) * 1 / 4 * qun2;
 		weh2Xaqadi += (haweh2.qacacu.r - weh2Xaqadi) * vem2Kek;
 		weh2Sost2 += (haweh2.qacacu.g - weh2Sost2) * vem2Kek;
 		weh2Tlakak += (haweh2.qacacu.b - weh2Tlakak) * vem2Kek;
-		vem2Kek = qacepu01((1.5 - teru + pukazXetoh2) / 1.5) * 1 / 4;
+		vem2Kek = qacepu01((96 - teru + pukazXetoh2) / 96) * 1 / 4;
 		weh2Xaqadi += (haweh2.tlutsu.r - weh2Xaqadi) * vem2Kek;
 		weh2Sost2 += (haweh2.tlutsu.g - weh2Sost2) * vem2Kek;
 		weh2Tlakak += (haweh2.tlutsu.b - weh2Tlakak) * vem2Kek;
 	} else {
 		const prof = Math.max(0, -teru + pukazXetoh2);
 		const hagaPukaz = qacepu01((1 - haga) / 1.5);
-		vem2Kek = qacepu01((.5 - prof) / .5) * 1 / 2;
+		vem2Kek = qacepu01((32 - prof) / 32) * 1 / 2;
 		weh2Xaqadi += (haweh2.fas.r - weh2Xaqadi) * vem2Kek;
 		weh2Sost2 += (haweh2.fas.g - weh2Sost2) * vem2Kek;
 		weh2Tlakak += (haweh2.fas.b - weh2Tlakak) * vem2Kek;
-		vem2Kek = Math.min(1, prof) * (1 - hagaPukaz) * 1 / 2;
+		vem2Kek = Math.min(64, prof) * (1 - hagaPukaz) / 128;
 		weh2Xaqadi += (haweh2.camutsa.r - weh2Xaqadi) * vem2Kek;
 		weh2Sost2 += (haweh2.camutsa.g - weh2Sost2) * vem2Kek;
 		weh2Tlakak += (haweh2.camutsa.b - weh2Tlakak) * vem2Kek;
-		const profPukaz = qacepu01(prof / 1.5) * hagaPukaz;
+		const profPukaz = qacepu01(prof / 96) * hagaPukaz;
 		weh2Xaqadi += (haweh2.tlutsubaz2.r - weh2Xaqadi) * profPukaz;
 		weh2Sost2 += (haweh2.tlutsubaz2.g - weh2Sost2) * profPukaz;
 		weh2Tlakak += (haweh2.tlutsubaz2.b - weh2Tlakak) * profPukaz;
-		vem2Kek = qacepu01((prof - 1) / 2) * hagaPukaz;
+		vem2Kek = qacepu01((prof - 64) / 128) * hagaPukaz;
 		weh2Xaqadi += (haweh2.camutsa.r - weh2Xaqadi) * vem2Kek;
 		weh2Sost2 += (haweh2.camutsa.g - weh2Sost2) * vem2Kek;
 		weh2Tlakak += (haweh2.camutsa.b - weh2Tlakak) * vem2Kek;
-		vem2Kek = qacepu01((prof - 3) / 3);
+		vem2Kek = qacepu01((prof - 192) / 192);
 		weh2Xaqadi += (haweh2.jufu.r - weh2Xaqadi) * vem2Kek;
 		weh2Sost2 += (haweh2.jufu.g - weh2Sost2) * vem2Kek;
 		weh2Tlakak += (haweh2.jufu.b - weh2Tlakak) * vem2Kek;
@@ -10647,7 +10647,7 @@ const weh2 = new Color();
 vecax2l("mut6qWeh2", 65536, () => {
 	let s = 0;
 	for (let i = 0; i < 65536; i++) {
-		mut6qWeh2(weh2, i % 128 - 64, i % 512 - 320, i % 511 - 256, .25);
+		mut6qWeh2(weh2, (i % 128 - 64) * 64, (i % 512 - 320) * 64, (i % 511 - 256) * 64, .25);
 		s += weh2.r;
 	}
 	return s;

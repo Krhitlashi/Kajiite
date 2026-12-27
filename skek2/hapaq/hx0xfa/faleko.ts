@@ -4,7 +4,7 @@ import * as THREE from "three";
 export function kf2Falekon(sost2: number, uCet2: number, uSubo: number, pukazBendo: number, largxo: number, rBot: number, rTop: number, H: number): THREE.BufferGeometry {
   const SEG = 0o20;
   const ARMA = 0o10;
-  const M2M2 = 0o1 / 0o200;
+  const M2M2 = 0o1 / 0o2;
   const cx = Math.cos(sost2), cz = Math.sin(sost2);
   const tx = -cz, tz = cx;
   const d = ( u: number ) => ( rBot - ( rBot - rTop ) * ( u / H ) ) * Math.SQRT1_2;

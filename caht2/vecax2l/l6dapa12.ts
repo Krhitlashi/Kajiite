@@ -59,7 +59,7 @@ for ( let i = 0o0; i < HAKAS2KANTA.length; i++ ) {
   }
 
   const hax2pa: string[] = [];
-  for ( let s = 0o0; s <= s2qena.sahakani; s += 0o4 ) {
+  for ( let s = 0o0; s <= s2qena.sahakani; s += 0o400 ) {
     const q = xekuxaEn(n2k, s);
     const j = Math.min(s2qena.hakxawa.length - 0o1, Math.round(s / ( s2qena.sahakani / ( s2qena.hal6da.length - 0o1 ) )));
     hax2pa.push(`${s.toFixed(0o0)}:${s2qena.l6daJe(s).toFixed(0o1)}/${s2qena.hakxawa[ j ].toFixed(0o1)}/${kozunu(q.x, q.z).toFixed(0o1)}`);
@@ -73,7 +73,7 @@ function xekuxaEn( n2k: readonly K6h6N2k[], s: number ): { x: number; z: number 
     const a = n2k[k], b = n2k[k + 0o1];
     const sahakani = Math.hypot(b[0o0] - a[0o0], b[0o1] - a[0o1]);
     if ( s > kur + sahakani && k < n2k.length - 0o2 ) { kur += sahakani; continue; }
-    const t = sahakani < 0o10 ** -0o12 ? 0o0 : Math.max(0o0, Math.min(0o1, ( s - kur ) / sahakani));
+    const t = sahakani < 0o10 ** -0o10 ? 0o0 : Math.max(0o0, Math.min(0o1, ( s - kur ) / sahakani));
     return { x: a[0o0] + ( b[0o0] - a[0o0] ) * t, z: a[0o1] + ( b[0o1] - a[0o1] ) * t };
   }
   return { x: n2k[0o0][0o0], z: n2k[0o0][0o1] };

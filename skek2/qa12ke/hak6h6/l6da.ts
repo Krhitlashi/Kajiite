@@ -15,9 +15,9 @@ export interface AltaVeb6kek {
   p2somani?: number;
 }
 
-export const K6H6ATERARADII = [ 0o1/0o2, 0o1, 0o2 ];
+export const K6H6ATERARADII = [ 0o40, 0o100, 0o200 ];
 export const K6H6AT12NAVEK2FE = 0o12;
-export const K6H6AALTECAKVANTO = 0o2;
+export const K6H6AALTECAKVANTO = 0o1/0o40;
 
 const KOZUTAFKAQOFXETOCSARA: readonly ( readonly [ number, number, number ] )[] = ( () => {
   const csara: [ number, number, number ][] = [];
@@ -55,7 +55,7 @@ export function kf2KozuK6h6L6da(
   };
 }
 
-export const K6H6AVEB6KEKACELO = 0o20;
+export const K6H6AVEB6KEKACELO = 0o2000;
 
 const VEB6KEKAKEN2QVEK2FE = 0o2;
 export const K6H6AVEB6KEKARADIUSO = Math.hypot(K6H6ATRUAP2SOMANI, K6H6AEKSTERAP2SOMANI);
@@ -110,7 +110,7 @@ export function kf2Veb6kekK6h6L6da(
       for ( let sekvaS2cax2l = s2cax2l + 0o1; sekvaS2cax2l < gelTonoqHac.length; sekvaS2cax2l++ ) {
         const dx = gelTonoqHac[ sekvaS2cax2l ].x - gelTonoqHac[ s2cax2l ].x, dz = gelTonoqHac[ sekvaS2cax2l ].z - gelTonoqHac[ s2cax2l ].z;
         const h6kuni = Math.hypot(dx, dz);
-        if ( h6kuni < 0o1/0o100 ) continue;
+        if ( h6kuni < 0o1 ) continue;
         const ux = dx / h6kuni, uz = dz / h6kuni;
 
         const brakaOfsaA = brakaVecax2l(gelTonoqHac[ s2cax2l ], ux, uz);

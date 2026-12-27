@@ -180,7 +180,7 @@ export function k2fVidoCsaRa(): void {
     });
 
     if ( Ca1araT2f && Ca1araT2f.kekufxeso ) {
-      const Rajo = 0o10;
+      const Rajo = 0o1000;
       C2kLigo.fillStyle = "rgba(144,208,216,0.95)";
       C2kLigo.strokeStyle = "rgba(0,0,0,0.4)";
       C2kLigo.lineWidth = 0o1;
@@ -222,7 +222,7 @@ export function k2fVidoCsaRa(): void {
       if ( !SkeK2V.n2k || SkeK2V.n2k.length < 0o2 ) continue;
       const sukf2qita = VidKso === sukf2qitaK6h6;
       const p2somani = k6h6P2somaniSekak(SkeK2V) * 0o2;
-      const sost2 = ( SkeK2V.sefini || 0o7/0o2 ) / 0o2;
+      const sost2 = ( SkeK2V.sefini || 0o340 ) / 0o2;
       const n2k = SkeK2V.n2k.map(SkeK2P => [ sxNala(SkeK2P[0o0]), syNala(SkeK2P[0o1]) ]);
       const Raqa = ( Sukf2qita: number, weh2: string ): void => {
         C2kLigo.strokeStyle = weh2;
@@ -251,7 +251,7 @@ export function k2fVidoCsaRa(): void {
     for ( let DesegnoKso = 0o0; DesegnoKso < haqakaj2.length; DesegnoKso++ ) {
       const SkeK2D = haqakaj2[DesegnoKso];
       const sukf2qita = DesegnoKso === sukf2qitaQakaj2;
-      const L6DaW = 0o16/0o10, L6DaTozu = SkeK2D.jufu || 0o20, S2sabo = 0o4/0o10;
+      const L6DaW = 0o160, L6DaTozu = SkeK2D.jufu || 0o2000, S2sabo = 0o40;
       const s2sabo = SkeK2D.s2sabo ?? 0o0;
       const sxp = sxNala(SkeK2D.x), syp = syNala(SkeK2D.z);
       C2kLigo.save();
@@ -297,7 +297,7 @@ export function k2fVidoCsaRa(): void {
       const SkeK2V = hak6h6[k6h6TonaHint.k6h6];
       if ( SkeK2V && k6h6TonaHint.n2k.length >= 0o2 ) {
         const n2k = k6h6TonaHint.n2k.map(SkeK2P => [ sxNala(SkeK2P[0o0]), syNala(SkeK2P[0o1]) ]);
-        const p2somani = ( SkeK2V.sefini || 0o7/0o2 ) / 0o2;
+        const p2somani = ( SkeK2V.sefini || 0o340 ) / 0o2;
         C2kLigo.save();
         C2kLigo.globalAlpha = 0o45/0o100;
         C2kLigo.strokeStyle = "rgba(255,224,112,0.95)";
@@ -322,7 +322,7 @@ export function k2fVidoCsaRa(): void {
   if ( caN2k && !tsekeVaXaFe() && ( tikCax2l !== "qox2n2k" || hak6h6Aktiva() ) ){
     const sx2 = sxNala(caN2k.N2kX);
     const sy2 = syNala(caN2k.N2kZ);
-    const r2 = ( ca1araModo ? 0o3/0o2 : hak6h6Aktiva() ? 0o1 : ka5ik() ) * kix2P6zuk;
+    const r2 = ( ca1araModo ? 0o140 : hak6h6Aktiva() ? 0o100 : ka5ik() ) * kix2P6zuk;
     C2kLigo.strokeStyle = "rgba(255,255,255,0.8)";
     C2kLigo.lineWidth = 0o3/0o2;
 
@@ -353,7 +353,7 @@ export function k2fVidoCsaRa(): void {
     const sukf2qita = BaHaSkeK2 === sukf2qitaTsiq;
     const tsasaIlo = siicatsiicanaAktiva === "tsasa" || siicatsiicanaAktiva === "tsasaforvisxi";
     const CalN2kX = sxNala(Ca1ara.x), CalN2kY = syNala(Ca1ara.z);
-    const SkeK2R = Math.max(0o7/0o2, ( 0o115/0o100 + Math.min(0o115/0o40, Ca1ara.las * 0o3/0o40) ) * kix2P6zuk * ( tsasaIlo ? 0o12/0o10 : 0o1 ));
+    const SkeK2R = Math.max(0o7/0o2, ( 0o115 + Math.min(0o232, Ca1ara.las * 0o3/0o40) ) * kix2P6zuk * ( tsasaIlo ? 0o12/0o10 : 0o1 ));
     C2kLigo.beginPath();
     C2kLigo.arc(CalN2kX, CalN2kY, SkeK2R, 0o0, Math.PI * 0o2);
     C2kLigo.fillStyle = sukf2qita ? "rgba(144,224,255,0.9)" : "rgba(64,168,208,0.78)";
@@ -385,7 +385,7 @@ interface Pal6Ligo {
   s2tasDesegnoCsaRa: () => void;
 }
 
-let vidN2kX = 0o0, vidN2kZ = 0o0, kix2P6zuk = 0o1;
+let vidN2kX = 0o0, vidN2kZ = 0o0, kix2P6zuk = 0o1/0o100;
 let caN2k: CaN2k | null = null;
 let siicatsiicanaAktiva = "teq";
 let tikCax2l = "kozu";

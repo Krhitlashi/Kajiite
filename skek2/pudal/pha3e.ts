@@ -9,6 +9,7 @@ import {
 } from "./qoxa-caceme.js";
 
 const PHA3EK3F = 0o540;
+const PHA3EPAL6 = 0o3/0o10;
 
 const PHA3EZACE: number[][] = [
   [ 0o106, 0o76 ], [ 0o156, 0o104 ], [ 0o264, 0o74 ], [ 0o353, 0o74 ],
@@ -243,7 +244,7 @@ export function vepaqCaceme(): PudalCaceme {
   }
 
   return {
-    caceme: hate2, tap2: new THREE.Vector3(0o1, 0o1, 0o1), teru: 0o0, pudal: "pha3e",
+    kf2Caceme: () => ( { hate2: hate2.clone(), ha3ap2: [] } ), p6zukani: PHA3EPAL6, teru: 0o0, pudal: "pha3e",
     h6kuniPlosteq: 0o1,
   };
 }

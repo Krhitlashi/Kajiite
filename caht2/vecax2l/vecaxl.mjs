@@ -23,15 +23,15 @@ const KANALOBESTOJ = 8;
 const KANALOMONTARASEMO = 9;
 const KANALOKARAKT6LIMA = 10;
 const KANALO1ASA1EQAI = 11;
-const KONTINENTASKALO = 272;
-const JAQOSAHAKANI = 112;
-const HAKILASKALO = 72;
-const ONDETASKALO = 26;
-const KONTINENTAFORTO = 46;
-const KONTINENTAL6DA = 2;
-const JAQOFORTO = 36;
-const HAKILAFORTO = 12;
-const ONDETAFORTO = 8;
+const KONTINENTASKALO = 17408;
+const JAQOSAHAKANI = 7168;
+const HAKILASKALO = 4608;
+const ONDETASKALO = 1664;
+const KONTINENTAFORTO = 2944;
+const KONTINENTAL6DA = 128;
+const JAQOFORTO = 2304;
+const HAKILAFORTO = 768;
+const ONDETAFORTO = 512;
 const KONTINENTAMEDIANO = .5;
 const MONTARAKVANTILO = .875;
 const MONTARASOJLLO = 5 / 64;
@@ -46,14 +46,14 @@ const BIOMOEKVIZETO = 5;
 const BESTOAKVA = 1;
 const BESTOPETRELA = 2;
 const BESTONPC = 4;
-const FONTAMINIMUMAL6DA = 16;
-const FONTADISTANCO = 32;
+const FONTAMINIMUMAL6DA = 1024;
+const FONTADISTANCO = 2048;
 const FONTAKVANTO = 20;
 const FONTAFLUO = 16;
 const PLANEDOFORTO = 1.625;
 const PLANEDOFORTO2 = 6.625;
 const PLANEDOTERPROCENTO = 41 / 64;
-const PLANEDOMONTOJ = .9375;
+const PLANEDOMONTOJ = 60;
 function miksu(a, b, s) {
 	let n = Math.imul(a, 461845907) ^ Math.imul(b, 668265261) ^ s | 0;
 	n = Math.imul(n ^ n >>> 13, 0x85ebca6b);
@@ -195,11 +195,11 @@ function vepaqNalaKozu(tk2ni, n, vepat6ni, tsiq, vem2, enQoxa, limigita = false)
 		const maro = multoblaFamaf3(d[0] * 19 / 8, d[1] * 19 / 8, d[2] * 19 / 8, 3, sOndetoj) - .5;
 		const con = tutul - terSojlo;
 		if (con > 0) {
-			const altajxo = con * 72 + .5;
+			const altajxo = con * 4608 + 32;
 			const montoMasko = baz2Tona(0, 1 / 8, con);
-			return altajxo + hakhacaht2 * 4 + montoJaqo * montoJaqo * PLANEDOMONTOJ * montoMasko * montoVap6zukani * 4;
+			return altajxo + hakhacaht2 * 256 + montoJaqo * montoJaqo * PLANEDOMONTOJ * montoMasko * montoVap6zukani * 4;
 		}
-		return Math.max(-24, -4 + con * 80 + maro * 3);
+		return Math.max(-1536, -256 + con * 5120 + maro * 192);
 	}
 	function l6da(x, z) {
 		if (planedo) {
@@ -209,7 +209,7 @@ function vepaqNalaKozu(tk2ni, n, vepat6ni, tsiq, vem2, enQoxa, limigita = false)
 		return l6daElKontinento(x, z, multoblaFamaf(x / KONTINENTASKALO, z / KONTINENTASKALO, 5, sKontinento));
 	}
 	function kvantiguL6da(l6daV) {
-		return l6daV <= 0 ? l6daV : Math.round(l6daV / 1) * 1;
+		return l6daV <= 0 ? l6daV : Math.round(l6daV / 64) * 64;
 	}
 	const hal6da = new Float32Array(N);
 	let planedoKrado = null;
@@ -249,8 +249,8 @@ function vepaqNalaKozu(tk2ni, n, vepat6ni, tsiq, vem2, enQoxa, limigita = false)
 		if (!c2h2Nala[id]) continue;
 		const h = hal6da[id];
 		if (h < vem2) {
-			if (famaf(x0 / 36 + i, z0 / 36 + j, s1asa1eqai) > .5) habs2[id] = 6;
-			else habs2[id] = famaf(x0 / 36 + i, z0 / 36 + j, sPlantoj) > .5 ? BIOMOAKVAJPLANTOJ : BIOMOEKVIZETO;
+			if (famaf(x0 / 2304 + i, z0 / 2304 + j, s1asa1eqai) > .5) habs2[id] = 6;
+			else habs2[id] = famaf(x0 / 2304 + i, z0 / 2304 + j, sPlantoj) > .5 ? BIOMOAKVAJPLANTOJ : BIOMOEKVIZETO;
 			continue;
 		}
 		if (planedo) {
@@ -258,15 +258,15 @@ function vepaqNalaKozu(tk2ni, n, vepat6ni, tsiq, vem2, enQoxa, limigita = false)
 			const d = planedaDirekto(x0 + i * vepat6ni, z0 + j * vepat6ni);
 			const malseka = multoblaFamaf3(d[0] * 25 / 8, d[1] * 25 / 8, d[2] * 25 / 8, 3, sPlantoj);
 			const absLat = Math.abs(lat);
-			if (h > 18) habs2[id] = BIOMOJAQO;
-			else if (absLat > 19 / 64 * Math.PI || h > 22) habs2[id] = BIOMOVALO;
+			if (h > 1152) habs2[id] = BIOMOJAQO;
+			else if (absLat > 19 / 64 * Math.PI || h > 1408) habs2[id] = BIOMOVALO;
 			else if (absLat > .125 * Math.PI && absLat < 21 / 64 * Math.PI && malseka < 37 / 64) habs2[id] = BIOMOEBENAJXO;
-			else if (h > 4) habs2[id] = malseka > 34 / 64 ? BIOMOEKVIZETO : BIOMOVALO;
+			else if (h > 256) habs2[id] = malseka > 34 / 64 ? BIOMOEKVIZETO : BIOMOVALO;
 			else habs2[id] = malseka > .5 ? BIOMOEKVIZETO : BIOMOEBENAJXO;
 			continue;
 		}
-		if (h > 18) habs2[id] = BIOMOJAQO;
-		else if (h > 4) habs2[id] = BIOMOVALO;
+		if (h > 1152) habs2[id] = BIOMOJAQO;
+		else if (h > 256) habs2[id] = BIOMOVALO;
 		else habs2[id] = BIOMOEBENAJXO;
 	}
 	const hapaga = new Uint8Array(N);
@@ -274,7 +274,7 @@ function vepaqNalaKozu(tk2ni, n, vepat6ni, tsiq, vem2, enQoxa, limigita = false)
 		const id = j * n + i;
 		if (!c2h2Nala[id]) continue;
 		const h = hal6da[id];
-		if (h < vem2 + .5) {
+		if (h < vem2 + 32) {
 			hapaga[id] |= BESTOAKVA;
 			continue;
 		}
@@ -283,7 +283,7 @@ function vepaqNalaKozu(tk2ni, n, vepat6ni, tsiq, vem2, enQoxa, limigita = false)
 		const w = i > 0 && i < n - 1 ? i + 1 : i;
 		const p = j > 0 && j < n - 1 ? j - 1 : j;
 		const q = j > 0 && j < n - 1 ? j + 1 : j;
-		if (Math.max(Math.abs(hal6da[j * n + w] - hal6da[j * n + v]), Math.abs(hal6da[q * n + i] - hal6da[p * n + i])) / (2 * vepat6ni) < .375 && h > vem2 + 1) hapaga[id] |= BESTONPC;
+		if (Math.max(Math.abs(hal6da[j * n + w] - hal6da[j * n + v]), Math.abs(hal6da[q * n + i] - hal6da[p * n + i])) / (2 * vepat6ni) < .375 && h > vem2 + 64) hapaga[id] |= BESTONPC;
 	}
 	const hakandidato = [];
 	for (let j = 1; j < n - 1; j++) for (let i = 1; i < n - 1; i++) {
@@ -340,9 +340,9 @@ function vepaqNalaKozu(tk2ni, n, vepat6ni, tsiq, vem2, enQoxa, limigita = false)
 	};
 }
 // kanta/mut6q-havop2/geles/qox2n2k.ts
-const SKULPTAORIGINO = [-384, -384];
+const SKULPTAORIGINO = [-24576, -24576];
 // kanta/mut6q-havop2/geles/1asa.ts
-const SKULPTAAKVANIVELO = -4.5;
+const SKULPTAAKVANIVELO = -288;
 // skek2/p6kpu/mapqoxa.ts
 const QOXASUKF2QJ = [
 	{
@@ -393,7 +393,7 @@ function qoxaBsej2kuq(qoxa, pal6) {
 	const rc = qoxaPal6(qoxa, pal6);
 	const santaKozuni = qoxa === "qotawa" || qoxa === "t6hk2" ? rc * Math.SQRT2 : 2 * rc;
 	return qoxaTltani(qoxa, pal6).map((p) => {
-		const d = Math.hypot(p[0], p[1]) || 1;
+		const d = Math.hypot(p[0], p[1]) || 64;
 		return [p[0] * (1 - santaKozuni / d), p[1] * (1 - santaKozuni / d)];
 	});
 }
@@ -404,7 +404,7 @@ function pukazXiix2qKa5ik(tltani) {
 	for (let i = 0; i < n; i++) {
 		const a = tltani[i], b = tltani[(i + 1) % n];
 		const mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2;
-		const d = Math.hypot(mx, mz) || 1;
+		const d = Math.hypot(mx, mz) || 64;
 		xiix2q.push([mx / d, mz / d]);
 		haka5ik.push(d);
 	}
@@ -414,7 +414,7 @@ function pukazXiix2qKa5ik(tltani) {
 	};
 }
 function pukazBsej2kuq(xiix2q, haka5ik, x, z) {
-	for (let i = 0; i < xiix2q.length; i++) if (xiix2q[i][0] * x + xiix2q[i][1] * z > haka5ik[i] + 1 / 512) return false;
+	for (let i = 0; i < xiix2q.length; i++) if (xiix2q[i][0] * x + xiix2q[i][1] * z > haka5ik[i] + 1 / 8) return false;
 	return true;
 }
 const qoxaVepabok = /* @__PURE__ */ new Map();
@@ -473,7 +473,7 @@ const Habal2 = [{
 	ksaka: "Geles bal2",
 	kxe: true,
 	qoxa: "t6hk2",
-	pal6: 384
+	pal6: 24576
 }];
 // kanta/mut6q-havop2/bal2-s2kanta.ts
 function vefalQoxaSukf2q() {
@@ -509,10 +509,10 @@ const bal2 = kxeBal2();
 const NOMBRODAJXUROJ = 9;
 let kamasumo = 0;
 function kuri() {
-	const mut6q = vepaqNalaKozu(342391, 192, 4, SKULPTAORIGINO, SKULPTAAKVANIVELO, (x, z) => bsej2kuqQoxa(bal2.qoxa, bal2.pal6, x, z));
+	const mut6q = vepaqNalaKozu(342391, 192, 256, SKULPTAORIGINO, SKULPTAAKVANIVELO, (x, z) => bsej2kuqQoxa(bal2.qoxa, bal2.pal6, x, z));
 	let tlunakani = 0;
 	for (let i = 0; i < mut6q.tsasaMasko.length; i += 9) tlunakani += mut6q.tsasaMasko[i] + mut6q.habs2[i] * 3 + mut6q.hapaga[i] * 7;
-	for (let i = 0; i < 64; i++) tlunakani += mut6q.l6da(SKULPTAORIGINO[0] + i * 3, SKULPTAORIGINO[1] + i * 5);
+	for (let i = 0; i < 64; i++) tlunakani += mut6q.l6da(SKULPTAORIGINO[0] + i * 192, SKULPTAORIGINO[1] + i * 320);
 	return tlunakani;
 }
 kamasumo = kuri();

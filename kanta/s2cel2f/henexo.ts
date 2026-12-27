@@ -78,8 +78,8 @@ export function kf2Enkonduko( hasukf2qani: EnkondukajHasukf2qani ): Enkonduko {
     if ( stih2 - saxeTlakakai >= Math.max(STIH2PLOTEQ, k2feTlakakai * STIH2K2FE) ) {
       saxeTlakakai = stih2;
       const k2feTafkaq = stih2 * 0o35/0o400;
-      catahaq.position.set(Math.cos(k2feTafkaq) * 0o110, 0o30 + Math.sin(k2feTafkaq * 0o1/0o2) * 0o4, Math.sin(k2feTafkaq) * 0o110);
-      catahaq.lookAt(0o0, 0o10, 0o0);
+      catahaq.position.set(Math.cos(k2feTafkaq) * 0o11000, 0o3000 + Math.sin(k2feTafkaq * 0o1/0o2) * 0o400, Math.sin(k2feTafkaq) * 0o11000);
+      catahaq.lookAt(0o0, 0o1000, 0o0);
       try {
         k2fcakuk.render(qena, catahaq);
       } catch ( tlohk2nik2p2 ) {

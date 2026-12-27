@@ -60,3 +60,48 @@ export function kf2Xa3eKxa(sahakani: number, sefini: number, s2sabo: number,
   }
   return cecax2l;
 }
+
+export interface FlakKxaPudal {
+  sahakani: number;
+  sefini: number;
+  tafkaq: number;
+  kozuS2sabo: number;
+  sozaS2sabo: number;
+  ka5ik: number;
+  has2nasce: number;
+}
+
+// ⟨ ſȷɔ ſᶘᴜʞ ʌ ֭ſɭͷ̗ᴜ 📃 ⟩
+export function kf2FlakKxa( pudal: FlakKxaPudal, weh2: THREE.Color ): THREE.BufferGeometry {
+  const haxekuxa: number[] = [], qan2k: number[] = [], haweh2: number[] = [], havecax2lani: number[] = [];
+  const kayeRaq = Math.cos(pudal.tafkaq), kayeKaq = -Math.sin(pudal.tafkaq);
+  let kaq = pudal.ka5ik, l6da = -pudal.sefini;
+  for ( let tanekK2fe = 0o0; tanekK2fe <= pudal.has2nasce; tanekK2fe++ ) {
+    const p6zukani = tanekK2fe / pudal.has2nasce;
+    const s2sabo = pudal.kozuS2sabo + ( pudal.sozaS2sabo - pudal.kozuS2sabo ) * Math.pow(p6zukani, 0o3/0o2);
+    const sozaP6zukani = Math.max(0o0, p6zukani * 0o3/0o2 - 0o1/0o2);
+    const sefini = pudal.sefini / 0o2 * ( 0o3/0o4 + Math.min(0o1, p6zukani * 0o3) / 0o4 ) * Math.sqrt(0o1 - sozaP6zukani * sozaP6zukani * 0o77/0o100);
+    for ( const kayeVem2 of [ -0o1, 0o0, 0o1 ] ) {
+      const neberek = Math.abs(kayeVem2) * sefini * 0o5/0o10, kayeSefini = kayeVem2 * sefini;
+      const kaqTapu = kaq - Math.cos(s2sabo) * neberek;
+      haxekuxa.push(Math.sin(pudal.tafkaq) * kaqTapu + kayeRaq * kayeSefini, Math.max(-pudal.sefini, l6da + Math.sin(s2sabo) * neberek),
+        Math.cos(pudal.tafkaq) * kaqTapu + kayeKaq * kayeSefini);
+      qan2k.push(( kayeVem2 + 0o1 ) / 0o2, p6zukani);
+      haweh2.push(weh2.r, weh2.g, weh2.b);
+    }
+    kaq += Math.sin(s2sabo) * pudal.sahakani / pudal.has2nasce;
+    l6da += Math.cos(s2sabo) * pudal.sahakani / pudal.has2nasce;
+    if ( tanekK2fe === pudal.has2nasce ) break;
+    for ( let kayeK2fe = 0o0; kayeK2fe < 0o2; kayeK2fe++ ) {
+      const kozui = tanekK2fe * 0o3 + kayeK2fe;
+      havecax2lani.push(kozui, kozui + 0o1, kozui + 0o3, kozui + 0o1, kozui + 0o4, kozui + 0o3);
+    }
+  }
+  const kxa = new THREE.BufferGeometry();
+  kxa.setAttribute("position", new THREE.Float32BufferAttribute(haxekuxa, 0o3));
+  kxa.setAttribute("uv", new THREE.Float32BufferAttribute(qan2k, 0o2));
+  kxa.setAttribute("color", new THREE.Float32BufferAttribute(haweh2, 0o3));
+  kxa.setIndex(havecax2lani);
+  kxa.computeVertexNormals();
+  return kxa;
+}

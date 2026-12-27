@@ -5,12 +5,12 @@ import { kf2Xa3eSakxo } from "../sakxo-xa3e.js";
 import { N2kKp6taf, n2kKfekoc2kai } from "../raqa.js";
 import { fe1afKekWeh2, nex2caFe1afKekWeh2 } from "../../../p6kpu/mut6q-haweh2.js";
 import { bs2, type Bs2 } from "../../../../kanta/nala/mut6q-soza.js";
-import { kf2Xa3eKxa } from "./hakxa.js";
+import { kf2FlakKxa } from "./hakxa.js";
 import { kf2Xa3ePukek } from "./g2b2.js";
 
-export const KXAVEM2 = 0o34;
+export const KXAVEM2 = 0o44;
 
-export const XA3EH6KUNI = 0o12/0o10;
+export const XA3EH6KUNI = 0o120;
 
 export type KlingaWeh2 = ( weh2Kek: THREE.Color, nex2ca: boolean,
   sakxo: () => number ) => void;
@@ -24,30 +24,19 @@ function xaqadiKxaWeh2( weh2Kek: THREE.Color, nex2ca: boolean,
 export function vepaqXa3eQoxaKefou(tk2ni = 0o2715,
   kxaWeh2: KlingaWeh2 = xaqadiKxaWeh2): THREE.BufferGeometry {
   const sakxo = kf2Xa3eSakxo(tk2ni);
-  const hakxa: THREE.BufferGeometry[] = [];
-  const xaqadiWeh2 = new THREE.Color();
-  const nex2ca = new THREE.Color();
-  for ( let tom6K2fe = 0o0; tom6K2fe < KXAVEM2; tom6K2fe++ ) {
-    const tafkaq = sakxo() * Math.PI * 0o2;
-    const ka5ik = 0o13/0o100 * Math.sqrt(sakxo());
-    const kozunuRaq = Math.cos(tafkaq) * ka5ik, kozunuKaq = Math.sin(tafkaq) * ka5ik;
-    const fkabeSahakani = 0o5/0o10 + ka5ik * 0o55/0o100;
-    const sahakani = 0o33/0o100 + sakxo() * 0o23/0o40;
-    const sefini = ( 0o1/0o40 + sakxo() * 0o1/0o100 ) * ( 0o27/0o40 + sahakani * 0o15/0o40 );
-    const pabokS2karanu = 0o43/0o100 + ka5ik * 0o215/0o100;
-    const s2sabo = Math.cos(tafkaq) * fkabeSahakani * ( 0o13/0o40 + sakxo() * 0o25/0o40 )
-      + ( sakxo() - 0o1/0o2 ) * 0o5/0o40;
-    const kekaf2 = Math.sin(tafkaq) * fkabeSahakani * ( 0o13/0o40 + sakxo() * 0o25/0o40 ) * pabokS2karanu
-      + ( sakxo() - 0o1/0o2 ) * 0o5/0o40;
-    const pabokTafkaq = ( sakxo() - 0o1/0o2 ) * 0o115/0o100;
-
-    const nex2caKxa = tom6K2fe % 0o10 === 0o1;
-    const klingaWeh2 = nex2caKxa ? nex2ca : xaqadiWeh2;
-    kxaWeh2(klingaWeh2, nex2caKxa, sakxo);
-    const kxa = kf2Xa3eKxa(sahakani, sefini, s2sabo, kekaf2, pabokTafkaq,
-      klingaWeh2);
-    kxa.translate(kozunuRaq, 0o0, kozunuKaq);
-    hakxa.push(kxa);
+  const hakxa: THREE.BufferGeometry[] = [], weh2 = new THREE.Color();
+  for ( let kxaK2fe = 0o0; kxaK2fe < KXAVEM2; kxaK2fe++ ) {
+    const pabokP6zukani = Math.sqrt(( kxaK2fe + 0o1/0o2 ) / KXAVEM2);
+    const sakxoS2sabo = ( sakxo() - 0o1/0o2 ) / 0o4;
+    const kozuS2sabo = pabokP6zukani * 0o3/0o10 + sakxoS2sabo;
+    kxaWeh2(weh2, kxaK2fe % 0o10 === 0o1, sakxo);
+    hakxa.push(kf2FlakKxa({
+      sahakani: ( 0o1 - pabokP6zukani * pabokP6zukani * 0o3/0o10 ) * ( 0o54 + sakxo() * 0o50 ),
+      sefini: 0o4 + sakxo() * 0o2,
+      tafkaq: kxaK2fe * Math.PI * ( 0o3 - Math.sqrt(0o5) ) + ( sakxo() - 0o1/0o2 ) / 0o2,
+      kozuS2sabo, sozaS2sabo: kozuS2sabo + 0o1/0o4 + pabokP6zukani * ( 0o3/0o4 + sakxo() * 0o3/0o4 ),
+      ka5ik: pabokP6zukani * 0o12, has2nasce: 0o6,
+    }, weh2));
   }
   return vakox2qB6Vecax2l(hakxa);
 }
@@ -67,21 +56,21 @@ export function vepaqFe1af(qena: THREE.Scene,
   const raqaQoxa = new THREE.Matrix4();
   const tafkaqS2sabo = new THREE.Quaternion();
   const tafkaqRaqa = new THREE.Euler();
-  const haneq2qKp6taf = new N2kKp6taf<[ number, number ]>(0o4);
+  const haneq2qKp6taf = new N2kKp6taf<[ number, number ]>(0o400);
   let fe1afK2fe = 0o0;
   let vatsel2ni = 0o0;
 
   while ( fe1afK2fe < vem2 && vatsel2ni++ < 0o5660 ) {
     const tafkaq = sakxoCasacakai() * Math.PI * 0o2;
-    const ka5ik = 0o20 + 0o1000 * Math.sqrt(sakxoCasacakai());
+    const ka5ik = 0o2000 + 0o100000 * Math.sqrt(sakxoCasacakai());
     const raq = Math.sin(tafkaq) * ka5ik;
     const kaq = Math.cos(tafkaq) * ka5ik;
-    if ( Math.abs(raq) > 0o600 || Math.abs(kaq) > 0o600 ) continue;
+    if ( Math.abs(raq) > 0o60000 || Math.abs(kaq) > 0o60000 ) continue;
     if ( hatBs2 && !hatBs2.includes(bs2(raq, kaq)) ) continue;
     if ( s2tonaK6si(raq, kaq) ) continue;
-    if ( s2tonaK6h6(raq, kaq, 0o2) ) continue;
-    if ( s2tonaPaq(raq, kaq, 0o2) ) continue;
-    if ( Math.hypot(raq, kaq) < 0o16 ) continue;
+    if ( s2tonaK6h6(raq, kaq, 0o200) ) continue;
+    if ( s2tonaPaq(raq, kaq, 0o200) ) continue;
+    if ( Math.hypot(raq, kaq) < 0o1600 ) continue;
     if ( !n2kKfekoc2kai(haneq2qKp6taf, raq, kaq, XA3EH6KUNI) ) continue;
 
     const p6zukani = 0o4/0o10 + sakxoCasacakai() * 0o6/0o10;
@@ -120,17 +109,17 @@ export function vepaqFe1afS2xuru(qena: THREE.Scene,
   const raqaQoxa = new THREE.Matrix4();
   const tafkaqS2sabo = new THREE.Quaternion();
   const tafkaqRaqa = new THREE.Euler();
-  const haneq2qKp6taf = new N2kKp6taf<[ number, number ]>(0o4);
+  const haneq2qKp6taf = new N2kKp6taf<[ number, number ]>(0o400);
   let fe1afK2fe = 0o0;
   let vatsel2ni = 0o0;
 
   while ( fe1afK2fe < vem2 && vatsel2ni++ < 0o5660 ) {
     const tafkaq = sakxoCasacakai() * Math.PI * 0o2;
-    const ka5ik = tu5ekaniKa5ik(tafkaq) + sakxoCasacakai() * 0o40;
+    const ka5ik = tu5ekaniKa5ik(tafkaq) + sakxoCasacakai() * 0o4000;
     const raq = raqKozunu + Math.cos(tafkaq) * ka5ik;
     const kaq = kaqKxa + Math.sin(tafkaq) * ka5ik;
-    if ( Math.abs(raq) > 0o450 || Math.abs(kaq) > 0o450 ) continue;
-    if ( s2tonaK6si(raq, kaq) || s2tonaK6h6(raq, kaq, 0o2) || s2tonaPaq(raq, kaq, 0o2) ) continue;
+    if ( Math.abs(raq) > 0o45000 || Math.abs(kaq) > 0o45000 ) continue;
+    if ( s2tonaK6si(raq, kaq) || s2tonaK6h6(raq, kaq, 0o200) || s2tonaPaq(raq, kaq, 0o200) ) continue;
     if ( l6daRaqa(raq, kaq) < tsasaVem2(raq, kaq) ) continue;
     if ( !n2kKfekoc2kai(haneq2qKp6taf, raq, kaq, XA3EH6KUNI) ) continue;
 

@@ -9,7 +9,7 @@ import { kas2kantaHasoza } from "../../skek2/qa12ke/hak6h6/hahunaq.js";
 import { rampaKuro, STUPAF2KKURO, K6H6ASTUPAF2K } from "../../skek2/qa12ke/hak6h6/havecax2l.js";
 
 const HAGAK2PA = 0o1 / K6H6ASTUPAF2K + 0o1 / 0o20;
-const SAHAKANIK2PA = 0o1 / 0o40;
+const SAHAKANIK2PA = 0o2;
 
 const qena = new THREE.Scene();
 const t6g6 = new THREE.Texture();
@@ -24,7 +24,7 @@ let kobesaiVek2fe = 0o0;
 for ( const kek of kas2kantaHasoza ) {
   const sahakani = Math.hypot(kek.x2 - kek.x1, kek.z2 - kek.z1);
   const l6da = Math.abs(kek.y1 - kek.y0);
-  if ( l6da < 0o1 / 0o1000 || sahakani < 0o1 / 0o1000 ) continue;
+  if ( l6da < 0o1 / 0o10 || sahakani < 0o1 / 0o10 ) continue;
 
   if ( kek.f2k !== true ) { kobesaiVek2fe++; continue; }
   hak6h6.push({ l6da, sahakani, haga: l6da / sahakani,

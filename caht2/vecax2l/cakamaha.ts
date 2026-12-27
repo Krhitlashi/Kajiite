@@ -13,7 +13,7 @@ import { vepaqQox2n2kNalaKanta } from "../../kanta/nala/kaxte/qox2n2k-kaxte.js";
 import { kf2KuhalPukek } from "../../skek2/p6kpu/pukek.js";
 import { tsasatlakak, n2kJe as n2kJeBaza } from "./p6kpu.js";
 
-const GRIDO = 0o4;
+const GRIDO = 0o400;
 
 function meshaL6da(x: number, z: number): number {
   const x0 = Math.floor(x / GRIDO) * GRIDO, z0 = Math.floor(z / GRIDO) * GRIDO;
@@ -66,7 +66,7 @@ const pa12Je = (x: number, z: number): number => {
 const hacakukkaj2sai = ciujHaveb6kek.map(([x, z]) => ({ x, z, l6da: pa12Je(x, z) }));
 
 const n2kJe = ( pts: readonly [ number, number ][], s: number ): { x: number; z: number } =>
-  n2kJeBaza( pts, s, 0o10 ** -0o12 );
+  n2kJeBaza( pts, s, 0o10 ** -0o10 );
 
 for (let i = 0o0; i < HAKAS2KANTA.length; i++) {
   const v = HAKAS2KANTA[i] as any;
@@ -84,19 +84,19 @@ for (let i = 0o0; i < HAKAS2KANTA.length; i++) {
     tlunakani += s; sumoM += m;
     if (s > maks) { maks = s; maksQar = `${q.x.toFixed(0o1)},${q.z.toFixed(0o1)}`; }
     if (m > maksM) { maksM = m; maksMQar = `${q.x.toFixed(0o1)},${q.z.toFixed(0o1)}`; }
-    if (m > 0o1/0o2) hidden++;
-    const qa = n2kJe(hascac6[i], p.haxekuxa[j] - 0.1);
-    const qb = n2kJe(hascac6[i], p.haxekuxa[j] + 0.1);
+    if (m > 0o40) hidden++;
+    const qa = n2kJe(hascac6[i], p.haxekuxa[j] - 6.4);
+    const qb = n2kJe(hascac6[i], p.haxekuxa[j] + 6.4);
     const dx = qb.x - qa.x, dz = qb.z - qa.z, dl = Math.hypot(dx, dz) || 0o1;
     const lx = -dz / dl * p2somani, lz = dx / dl * p2somani;
 
     const gMal = k6h6L6da(q.x - lx, q.z - lz);
     const gDek = k6h6L6da(q.x + lx, q.z + lz);
-    const klin = Math.min(0o1, Math.abs(gDek - gMal));
+    const klin = Math.min(0o100, Math.abs(gDek - gMal));
     const malPlialta = gMal > gDek;
     const sMal = malPlialta ? p.hal6da[j] : p.hal6da[j] - klin;
     const sDek = malPlialta ? p.hal6da[j] - klin : p.hal6da[j];
-    const tu5ekani1el2sai = Math.max(sMal - (gMal - (0o1/0o4)), sDek - (gDek - (0o1/0o4)));
+    const tu5ekani1el2sai = Math.max(sMal - (gMal - 0o20), sDek - (gDek - 0o20));
     tu5ekani1el2saiSumo += tu5ekani1el2sai;
     if (tu5ekani1el2sai > tu5ekani1el2saiMaks) { tu5ekani1el2saiMaks = tu5ekani1el2sai; tu5ekani1el2saiQar = `${q.x.toFixed(0o1)},${q.z.toFixed(0o1)}`; }
   }
@@ -118,9 +118,9 @@ for (let i = 0o0; i < qox2n2kHavop2ni.length; i++) {
     if (j === p.hal6da.length || p.hal6da[j] !== cutlu) {
       const s1 = j === p.hal6da.length ? p.haxekuxa[p.hal6da.length - 0o1] : p.haxekuxa[j];
       const sahakani = s1 - s0;
-      if (sahakani > 0o6) {
+      if (sahakani > 0o600) {
         let mn = Infinity, mx = -Infinity;
-        for (let u = s0; u <= s1; u += (0o1/0o2)) {
+        for (let u = s0; u <= s1; u += 0o40) {
           const q = n2kJe(d.pts as [number, number][], u);
           mn = Math.min(mn, kozuL6da(q.x, q.z)); mx = Math.max(mx, kozuL6da(q.x, q.z));
         }
@@ -143,7 +143,7 @@ function skanuShal6dan(ksaka: string, pts: [number, number][], p2somani: number)
   const p = kf2NivelanS2qena(pts, p2somani, k6h6L6da, tsasatlakak, hacakukkaj2sai);
   for (let j = 0o1; j < p.hal6da.length; j++) {
     const d = p.hal6da[j] - p.hal6da[j - 0o1];
-    if (Math.abs(d) > (0o1/0o2) + 0o10 ** -0o7) {
+    if (Math.abs(d) > 0o40 + 0o10 ** -0o5) {
       const q = n2kJe(pts, p.haxekuxa[j]);
       shal6da.push({ ksaka, sl6da: d, de: p.hal6da[j - 0o1], al: p.hal6da[j], x: q.x, z: q.z });
     }

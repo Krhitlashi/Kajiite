@@ -48,7 +48,7 @@ const weh2 = new THREE.Color();
 vecax2l("mut6qWeh2", 0o200000, () => {
   let s = 0o0;
   for (let i = 0o0; i < 0o200000; i++) {
-    mut6qWeh2(weh2, (i % 0o200) - 0o100, (i % 0o1000) - 0o500, (i % 0o777) - 0o400, (0o1/0o4));
+    mut6qWeh2(weh2, ((i % 0o200) - 0o100) * 0o100, ((i % 0o1000) - 0o500) * 0o100, ((i % 0o777) - 0o400) * 0o100, (0o1/0o4));
     s += weh2.r;
   }
   return s;

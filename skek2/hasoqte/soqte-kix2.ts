@@ -22,8 +22,8 @@ export function kf2SoqteKix2( soqteKof: Soqte, hunaq?: SoqteKixHunaq ): HTMLCanv
     vesto.visible = kixHakek;
     if ( kixHakek ) h6kuni.expandByObject(vesto);
   }
-  const c2w2q = hunaq === "soza" ? new THREE.Vector3(0o3, 0o2, -0o6)
-    : hunaq === "pat6" ? new THREE.Vector3(0o3, 0o1, 0o6) : new THREE.Vector3(0o3, 0o2, 0o6);
+  const c2w2q = hunaq === "soza" ? new THREE.Vector3(0o300, 0o200, -0o600)
+    : hunaq === "pat6" ? new THREE.Vector3(0o300, 0o100, 0o600) : new THREE.Vector3(0o300, 0o200, 0o600);
   const pal6Kof = hunaq === "soza" ? 0o6/0o5 : 0o1;
   return kf2KixKadro(qena, h6kuni, c2w2q, pal6Kof);
 }
@@ -36,6 +36,6 @@ export function kf2T2banuKix2( soqteKof: Soqte, weh2: number | readonly [ number
   t2banu.updateMatrixWorld(true);
   const h6kuni = new THREE.Box3();
   h6kuni.expandByObject(t2banu);
-  const c2w2q = new THREE.Vector3(0o0, 0o0, 0o4);
+  const c2w2q = new THREE.Vector3(0o0, 0o0, 0o400);
   return kf2KixKadro(qena, h6kuni, c2w2q, 0o11/0o10);
 }

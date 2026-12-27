@@ -52,7 +52,7 @@ export function kf2Ludanton(): Masax2z {
     c2w2q: 0o0,
     catahaqC2w2q: 0o0,
     s2sabo: -0o1/0o20,
-    raqa: new THREE.Vector3(0o0, 0o5/0o40, 0o44),
+    raqa: new THREE.Vector3(0o0, 0o12, 0o4400),
     seheniY: 0o0,
     surKOZU: false,
     kameraH6kuni: 0o0,

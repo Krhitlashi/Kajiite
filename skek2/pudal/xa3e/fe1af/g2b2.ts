@@ -5,7 +5,7 @@ import { kf2HerbanKlinganCac2sex } from "../../../p6kpu/cac2sex/kxa-fe1af.js";
 import { KOZUS212GLSL, kozuHunastafUnihaqoxa } from "../../../p6kpu/kozu-s212.js";
 
 export const XA3EHAMASUROKVEM2 = 0o4;
-const XA3EHAMASUROKKA5IK = 0o13/0o10;
+const XA3EHAMASUROKKA5IK = 0o130;
 
 interface TsiicaG2b2 {
   uStih2: THREE.IUniform;
@@ -36,9 +36,9 @@ export interface TsiicaTanek {
 }
 export const hatTsiicaTanek: TsiicaTanek[] = [];
 
-const XA3ETANEKP2SA = 0o3;
+const XA3ETANEKP2SA = 0o300;
 // j͑ʃ'ᴜ ı],ᴜ ſȷᴜ ʌ ſɟᴜ ɭʃᴜ ֭ſɭᴜȝ ⟅
-const XA3ETANEKVEPAT6 = 0o1;
+const XA3ETANEKVEPAT6 = 0o100;
 
 let tlakakaiTsiicaRaq = Infinity, tlakakaiTsiicaKaq = Infinity;
 let tsiicaG2sai = true;
@@ -50,6 +50,7 @@ export function kf23ak2Xa3e(): void {
 
 export interface TsiicaPukekHasukf2qani {
   slafCax2l?: boolean;
+  qoxaCax2l?: boolean;
   kozuBando?: boolean;
   l6da?: number;
   b6ke?: number;
@@ -58,7 +59,7 @@ export interface TsiicaPukekHasukf2qani {
 
 let xaqadiTsiicaBacac2sex: THREE.CanvasTexture | null = null;
 
-export function kf2Xa3ePukek(plosteq = 0o120,
+export function kf2Xa3ePukek(plosteq = 0o12000,
   cac2sex?: THREE.CanvasTexture,
   hasukf2qani?: TsiicaPukekHasukf2qani ): THREE.MeshStandardMaterial {
   const kxaBacac2sex = cac2sex
@@ -66,9 +67,9 @@ export function kf2Xa3ePukek(plosteq = 0o120,
   const uStih2 = { value: 0o0 };
   const uCatahaq = { value: new THREE.Vector2(0o0, 0o0) };
   const uTu5ekani = { value: plosteq };
-  const uL6da = { value: hasukf2qani?.l6da ?? 0o1 };
-  const uB6ke = { value: hasukf2qani?.b6ke ?? 0o7/0o100 };
-  const uSurok = { value: hasukf2qani?.surok ?? 0o6/0o10 };
+  const uL6da = { value: hasukf2qani?.l6da ?? 0o100 };
+  const uB6ke = { value: hasukf2qani?.b6ke ?? 0o7 };
+  const uSurok = { value: hasukf2qani?.surok ?? 0o60 };
   const uHamasurok = { value: Array.from({ length: XA3EHAMASUROKVEM2 },
     () => new THREE.Vector4(0o0, 0o0, 0o0, 0o0)) };
   const pukek = new THREE.MeshStandardMaterial({
@@ -76,8 +77,9 @@ export function kf2Xa3ePukek(plosteq = 0o120,
     vertexColors: true, roughness: 0o1,
   });
   if ( hasukf2qani?.slafCax2l ) pukek.defines = { ...pukek.defines, XA3ESLAFCAX2L: "" };
+  if ( hasukf2qani?.qoxaCax2l ) pukek.defines = { ...pukek.defines, XA3EQOXACAX2L: "" };
   const kozuBando = hasukf2qani?.kozuBando === true;
-  pukek.customProgramCacheKey = () => `xa3e${kozuBando ? "-kozu" : ""}${hasukf2qani?.slafCax2l ? "-slaf" : ""}`;
+  pukek.customProgramCacheKey = () => `xa3e${kozuBando ? "-kozu" : ""}${hasukf2qani?.slafCax2l ? "-slaf" : ""}${hasukf2qani?.qoxaCax2l ? "-qoxa" : ""}`;
   pukek.onBeforeCompile = ( s2k2p2ni ) => {
     s2k2p2ni.uniforms.uTsiicaStih2 = uStih2;
     s2k2p2ni.uniforms.uTsiicaCatahaq = uCatahaq;
@@ -103,6 +105,9 @@ export function kf2Xa3ePukek(plosteq = 0o120,
       #ifdef XA3ESLAFCAX2L
         attribute vec2 tsiicaSlafCax2l;
       #endif
+      #ifdef XA3EQOXACAX2L
+        attribute vec3 tsiicaQoxaCax2l;
+      #endif
       ${kozuBando ? "varying vec3 vKozuRaqa;\nvarying float vKozuHunanu;" : ""}`
     ).replace(
       "#include <begin_vertex>",
@@ -122,11 +127,14 @@ export function kf2Xa3ePukek(plosteq = 0o120,
         float tsiicaH6w6 = 1.0 - smoothstep( uTsiicaTu5ekani * ${0o60 / 0o100}, uTsiicaTu5ekani, tsiicaH6kuni );
         // ⟨ ſȷƽᴜ ʃɔ 📃 ⟩
         if ( tsiicaH6w6 > 0.0 ) {
+          float tsiicaK6liq = clamp( transformed.y / uTsiicaL6da, 0.0, 1.0 );
           #ifdef XA3ESLAFCAX2L
             transformed.y += dot( tsiicaSlafCax2l, transformed.xz );
           #endif
-          float tsiicaK6liq = clamp( transformed.y / uTsiicaL6da, 0.0, 1.0 );
-          float tsiicaXafanitapu = tsiicaN2k.x * ${0o21 / 0o40} + tsiicaN2k.z * ${0o12 / 0o40};
+          #ifdef XA3EQOXACAX2L
+            transformed.y += dot( tsiicaQoxaCax2l, vec3( transformed.xz * transformed.xz, transformed.x * transformed.z ) );
+          #endif
+          float tsiicaXafanitapu = tsiicaN2k.x * ${0o21 / 0o4000} + tsiicaN2k.z * ${0o12 / 0o4000};
           float tsiicaX6mi = sin( uTsiicaStih2 * ${0o63 / 0o100} + tsiicaXafanitapu )
             + ${0o1 / 0o2} * sin( uTsiicaStih2 * ${0o135 / 0o100} + tsiicaXafanitapu * ${0o75 / 0o40} );
           transformed.x += tsiicaX6mi * uTsiicaB6ke * tsiicaK6liq * tsiicaK6liq;
@@ -139,10 +147,10 @@ export function kf2Xa3ePukek(plosteq = 0o120,
               vec2 surokRaqKaq = tsiicaN2k.xz - surok.xy;
               float surokH6kuni = length( surokRaqKaq );
               if ( surokH6kuni >= surok.z ) continue;
-              vec2 surokC2w2q = surokRaqKaq / max( surokH6kuni, ${0o1 / 0o20000} );
+              vec2 surokC2w2q = surokRaqKaq / max( surokH6kuni, ${0o1 / 0o200} );
               float surokS2karanu = 1.0 - surokH6kuni / surok.z;
               surokS2karanu *= surokS2karanu;
-              float surokX6mi = 1.0 + ${0o1 / 0o4} * sin( uTsiicaStih2 * 3.25 - surokH6kuni * 4.0 );
+              float surokX6mi = 1.0 + ${0o1 / 0o4} * sin( uTsiicaStih2 * 3.25 - surokH6kuni * 0.0625 );
               surok3unakHat += vec3( surokC2w2q.x, ${-0o3 / 0o5}, surokC2w2q.y )
                 * ( surok.w * surokS2karanu * surokX6mi );
             }

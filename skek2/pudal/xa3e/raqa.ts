@@ -1,4 +1,5 @@
 // ≺⧼ ſ͕ɭᴜ ʌ ɽ͑ʃ'ᴜ ſ͕ɭᴜ 📐 ⧽≻
+import type * as THREE from "three";
 import { HASOZAQAQUN2 } from "./hasoza.js";
 
 export class N2kKp6taf<Kek> {
@@ -41,20 +42,22 @@ export const h6kuniKozunu = ( h6kuniXaqadi: number, ka5ikXaqadi: number, ka5ikP2
   Math.max(h6kuniXaqadi, ka5ikXaqadi + ka5ikP2sadi + HASOZAQAQUN2);
 
 export function jaqoHaga(l6daRaqa: ( raq: number, kaq: number ) => number, raq: number, kaq: number): number {
-  const vepat6ni = 0o4;
+  const vepat6ni = 0o400;
   const l6daXaqadi = l6daRaqa(raq, kaq);
   return Math.max(Math.abs(l6daRaqa(raq + vepat6ni, kaq) - l6daXaqadi),
     Math.abs(l6daRaqa(raq, kaq + vepat6ni) - l6daXaqadi)) / vepat6ni;
 }
 
 export function sefiniP2somani(sefiniRaqa: number, kaq: number, h6w6: ( kaq: number ) => number): number {
-  return sefiniRaqa * ( 0o75/0o100 + 0o25/0o100 * h6w6(kaq) );
+  return sefiniRaqa * ( 0o75 + 0o25 * h6w6(kaq) );
 }
 
 export interface Cel2Raqa {
   raq: number; kaq: number; l6da: number; p6zukani: number;
   ka5ik?: number;
   xa3eL6da?: number;
+  cepuC2w2q?: THREE.Vector3;
+  ka5ikS2qena?: ( l6daP6zukani: number ) => number;
 }
 
 export interface C23u { raq: number; kaq: number; ka5ik: number; }
@@ -67,20 +70,20 @@ export function kf2C23uK6h6(vem2: number, raqaKa5ik: number,
   let hatsale1a = 0o0;
   while ( hatC23u.length < vem2 && hatsale1a++ < 0o10000 ) {
     const tafkaq = sakxoCasacakai() * Math.PI * 0o2;
-    const ka5ik = 0o40 + ( raqaKa5ik - 0o40 ) * Math.sqrt(sakxoCasacakai());
+    const ka5ik = 0o4000 + ( raqaKa5ik - 0o4000 ) * Math.sqrt(sakxoCasacakai());
     const raq = Math.sin(tafkaq) * ka5ik;
     const kaq = Math.cos(tafkaq) * ka5ik;
-    if ( Math.hypot(raq, kaq) < 0o40 ) continue;
+    if ( Math.hypot(raq, kaq) < 0o4000 ) continue;
     if ( s2tonaK6si(raq, kaq) ) continue;
-    if ( Math.abs(raq) > raqaKa5ik + 0o20 || Math.abs(kaq) > raqaKa5ik + 0o20 ) continue;
+    if ( Math.abs(raq) > raqaKa5ik + 0o2000 || Math.abs(kaq) > raqaKa5ik + 0o2000 ) continue;
     let hatsiike = false;
     for ( const c23u of hatC23u ) {
-      if ( Math.hypot(raq - c23u.raq, kaq - c23u.kaq) < 0o40 ) { hatsiike = true; break; }
+      if ( Math.hypot(raq - c23u.raq, kaq - c23u.kaq) < 0o4000 ) { hatsiike = true; break; }
     }
     if ( hatsiike ) continue;
-    hatC23u.push({ raq, kaq, ka5ik: 0o20 + sakxoCasacakai() * 0o60 });
+    hatC23u.push({ raq, kaq, ka5ik: 0o2000 + sakxoCasacakai() * 0o6000 });
   }
-  if ( hatC23u.length === 0o0 ) hatC23u.push({ raq: 0o70, kaq: 0o70, ka5ik: 0o40 });
+  if ( hatC23u.length === 0o0 ) hatC23u.push({ raq: 0o7000, kaq: 0o7000, ka5ik: 0o4000 });
   return hatC23u;
 }
 

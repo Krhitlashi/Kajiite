@@ -74,8 +74,8 @@ export function restarigiC2h2(sys: C2h2Kanta, spec: VepaqSpec, gelesKagani: THRE
     haxekuxa.needsUpdate = true;
   }
   sys.cutluCa3aq = ca3aq;
-  if ( spec.type === "ka5asexazxipo" ) return { x: 0o0, z: 0o5/0o2, y: 0o4/0o10, c2w2q: 0o0 };
-  const d = Math.min(spec.d, 0o10);
-  const enirR = Math.max(0o3/0o2, d / 0o2) - 0o4/0o10;
-  return { x: Math.sin(pordaTafkaq) * enirR, z: Math.cos(pordaTafkaq) * enirR, y: 0o4/0o10, c2w2q: pordaTafkaq };
+  if ( spec.type === "ka5asexazxipo" ) return { x: 0o0, z: 0o240, y: 0o40, c2w2q: 0o0 };
+  const d = Math.min(spec.d, 0o1000);
+  const enirR = Math.max(0o140, d / 0o2) - 0o40;
+  return { x: Math.sin(pordaTafkaq) * enirR, z: Math.cos(pordaTafkaq) * enirR, y: 0o40, c2w2q: pordaTafkaq };
 }

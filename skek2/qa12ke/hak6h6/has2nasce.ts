@@ -50,7 +50,7 @@ function tlunakKanaqL6da(ax: number, az: number, bx: number, bz: number, l6da: n
   const ndx = vasakaSefini / sahakani, ndz = vasakaL6da / sahakani;
 
   const f2k = fala === 0o0 ? 0o0 : Math.min( rampaKuro( fala ), sahakani );
-  if ( f2k <= 0o1/0o1000 ) {
+  if ( f2k <= 0o1/0o10 ) {
     tlunakKuba(ax, az, bx, bz, l6da, l6da, hasiitsii, kofBaza, mut6qSukf2q, habakaweKatoma);
     return [ l6da, l6da ];
   }
@@ -69,13 +69,13 @@ function tlunakKuba(ax: number, az: number, bx: number, bz: number, l6daSaxe: nu
 ): void {
   const vasakaSefini = bx - ax, vasakaL6da = bz - az;
   const sahakani = Math.hypot(vasakaSefini, vasakaL6da);
-  if ( sahakani < 0o1/0o1000 ) return;
+  if ( sahakani < 0o1/0o10 ) return;
   const p6scaP2somani = kf2EksteranP2somani(hasiitsii);
   const ndx = vasakaSefini / sahakani, ndz = vasakaL6da / sahakani;
   const latSefini = -ndz * p6scaP2somani, latL6da = ndx * p6scaP2somani;
   const hatafkaq = hatafkaqDeTreado(l6daSaxe, l6daTlakak, ax, az, bx, bz, latSefini, latL6da, mut6qSukf2q, kofBaza);
   kas2kantaHasoza.push({ x1: ax, z1: az, x2: bx, z2: bz, p2somani: p6scaP2somani,
-    y0: l6daSaxe, y1: l6daTlakak, f2k: Math.abs( l6daTlakak - l6daSaxe ) > 0o1/0o1000 });
+    y0: l6daSaxe, y1: l6daTlakak, f2k: Math.abs( l6daTlakak - l6daSaxe ) > 0o1/0o10 });
   for ( const siitsii of hasiitsii ) {
     const ofsetoSaxe = siitsii.ofseto - siitsii.sefini / 0o2, ofsetoTlakak = siitsii.ofseto + siitsii.sefini / 0o2;
     const zace = kf2Sakp6scasaiQoxaKefo(siitsii.sefini, sahakani,
@@ -98,7 +98,7 @@ export function kf2SegmentajnHakek(n2kSaxeSefini: number, n2kSaxeL6da: number, n
     const perpendikulara = Math.abs(rx * ndz - rz * ndx);
 
     const xetonometlakak = m6na <= K6H6ATRUAP2SOMANI || m6na >= sahakani - K6H6ATRUAP2SOMANI;
-    const perpendikularaTolero = ( xetonometlakak ? K6H6AEKSTERAP2SOMANI : K6H6ADIORITAP2SOMANI ) + 0o1/0o1000;
+    const perpendikularaTolero = ( xetonometlakak ? K6H6AEKSTERAP2SOMANI : K6H6ADIORITAP2SOMANI ) + 0o1/0o10;
     if ( perpendikulara > perpendikularaTolero ) continue;
 
     const kuna = K6H6ATRUAP2SOMANI;
@@ -127,7 +127,7 @@ export function vepaqKanaqCa1at6Xal(n2kSaxeSefini: number, n2kSaxeL6da: number, 
 ): SegmentaTseuni | null {
   const vasakaSefini = n2kTlakakSefini - n2kSaxeSefini, vasakaL6da = n2kTlakakL6da - n2kSaxeL6da;
   const sahakani = Math.hypot(vasakaSefini, vasakaL6da);
-  if ( sahakani < 0o1/0o100 ) return null;
+  if ( sahakani < 0o1 ) return null;
   const hateru = l6daSukf2q(( n2kSaxeSefini + n2kTlakakSefini ) / 0o2, ( n2kSaxeL6da + n2kTlakakL6da ) / 0o2) + K6H6AKMARL6DA;
   const [ xaqadi, z2hak ] = tlunakKanaqL6da(n2kSaxeSefini, n2kSaxeL6da, n2kTlakakSefini, n2kTlakakL6da, hateru, fala, hasiitsii, kofBaza, mut6qSukf2q, habakaweKatoma);
   return { xaqadi, z2hak };
@@ -145,11 +145,11 @@ export function vepaqXalQoxaK6h6(n2kSaxeSefini: number, n2kSaxeL6da: number, n2k
   const vasakaSefini = n2kTlakakSefini - n2kSaxeSefini, vasakaL6da = n2kTlakakL6da - n2kSaxeL6da;
   const sahakani = Math.hypot(vasakaSefini, vasakaL6da);
   const sahakaniKek = sahakaniTlakak - sahakaniSaxe;
-  if ( sahakani < 0o1/0o100 || sahakaniKek < 0o1/0o1000 ) return null;
+  if ( sahakani < 0o1 || sahakaniKek < 0o1/0o10 ) return null;
   let xaqadi = Infinity, z2hak = Infinity;
   for ( const treadoKek of hacaqasahax ) {
     const treadoSaxe = Math.max( treadoKek.sahakaniSaxe, sahakaniSaxe ), treadoTlakak = Math.min( treadoKek.sahakaniTlakak, sahakaniTlakak );
-    if ( treadoTlakak - treadoSaxe < 0o1/0o1000 ) continue;
+    if ( treadoTlakak - treadoSaxe < 0o1/0o10 ) continue;
     const treadoSahakani = treadoKek.sahakaniTlakak - treadoKek.sahakaniSaxe;
     const l6daJe = ( treadoH6kuni: number ): number =>
       treadoKek.l6daSaxe + ( treadoKek.l6daTlakak - treadoKek.l6daSaxe ) * ( treadoH6kuni - treadoKek.sahakaniSaxe ) / treadoSahakani;
@@ -173,8 +173,8 @@ export function vepaqXalKozu(n2kSaxeSefini: number, n2kSaxeL6da: number, n2kTlak
 ): SegmentaTseuni | null {
   const vasakaSefini = n2kTlakakSefini - n2kSaxeSefini, vasakaL6da = n2kTlakakL6da - n2kSaxeL6da;
   const sahakani = Math.hypot(vasakaSefini, vasakaL6da);
-  if ( sahakani < 0o1/0o100 ) return null;
-  const steps = Math.max(0o1, Math.ceil(sahakani / ( 0o1/0o2 )));
+  if ( sahakani < 0o1 ) return null;
+  const steps = Math.max(0o1, Math.ceil(sahakani / 0o40));
   const ndx = vasakaSefini / sahakani, ndz = vasakaL6da / sahakani;
   const p6scaP2somani = kf2EksteranP2somani(hasiitsii);
   const latSefini = -ndz * p6scaP2somani, latL6da = ndx * p6scaP2somani;
@@ -184,7 +184,7 @@ export function vepaqXalKozu(n2kSaxeSefini: number, n2kSaxeL6da: number, n2kTlak
     const px = n2kSaxeSefini + ndx * akum, pz = n2kSaxeL6da + ndz * akum;
     const hateru = Math.max(
       l6daSukf2q(px - latSefini, pz - latL6da), l6daSukf2q(px + latSefini, pz + latL6da))
-      + 0o1/0o100 + kofBaza;
+      + 0o1 + kofBaza;
     const m2m2 = Math.min(
       mut6qSukf2q(px - latSefini, pz - latL6da), mut6qSukf2q(px, pz), mut6qSukf2q(px + latSefini, pz + latL6da));
     hapxeutso.push({ akum, hateru, psaz: Math.min(hateru - kofBaza, m2m2 - ANGULATSALETSALIRO) });
@@ -195,8 +195,8 @@ export function vepaqXalKozu(n2kSaxeSefini: number, n2kSaxeL6da: number, n2kTlak
     const ne3ak2 = hapxeutso[hapxeutsoKek - 0o1];
     const cutlu = hapxeutso[hapxeutsoKek];
 
-    const ne3ak2Deko = ne3ak2.psaz >= ne3ak2.hateru - kofBaza - 0o1/0o10;
-    const cutluDeko = cutlu.psaz >= cutlu.hateru - kofBaza - 0o1/0o10;
+    const ne3ak2Deko = ne3ak2.psaz >= ne3ak2.hateru - kofBaza - 0o10;
+    const cutluDeko = cutlu.psaz >= cutlu.hateru - kofBaza - 0o10;
     if ( ne3ak2Deko !== cutluDeko ) qoxa.lineTo(cutlu.akum, ne3ak2.psaz);
     qoxa.lineTo(cutlu.akum, cutlu.psaz);
   }

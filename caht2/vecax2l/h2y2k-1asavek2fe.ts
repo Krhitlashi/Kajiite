@@ -30,7 +30,7 @@ const SIRAQPAL6: [number, number][] = [
   [-0o1, 0o1], [0o0, 0o1], [0o1, 0o1],
 ];
 
-const M2M2 = 0o1/0o20;
+const M2M2 = 0o4;
 
 const QOXUPUF2 = 0o30;
 
@@ -47,9 +47,9 @@ export function vek2feTsasa(
   const N = n * n;
   const x0 = tsiq[0o0], z0 = tsiq[0o1];
   const vem2 = haku1o.vem2;
-  const jufuPuf2 = haku1o.jufuPuf2 ?? 0o6/0o10;
+  const jufuPuf2 = haku1o.jufuPuf2 ?? 0o60;
   const lasP6zuk = haku1o.lasP6zuk ?? 0o10;
-  const m2m2Jufu = haku1o.m2m2Jufu ?? 0o1/0o40;
+  const m2m2Jufu = haku1o.m2m2Jufu ?? 0o2;
 
   const H = new Float32Array(N);
   const c2h2Nala = new Uint8Array(N);
@@ -213,7 +213,7 @@ export function vek2feTsasa(
 
   if ( tsofLas ) {
     for ( let id = 0o0; id < N; id++ ) {
-      if ( !k6liqani[id] ) havem2[id] = H[id] - 0o1/0o4;
+      if ( !k6liqani[id] ) havem2[id] = H[id] - 0o20;
     }
   }
 
@@ -281,7 +281,7 @@ function s2tasTernon(
   H: Float32Array, k6liqani: Uint8Array, havem2: Float32Array, c2h2Nala: Uint8Array,
   n: number, saxeni: number, vem2: number,
 ): void {
-  const soza = Math.max(H[saxeni] + 0o1/0o10, vem2);
+  const soza = Math.max(H[saxeni] + 0o10, vem2);
   const i0 = saxeni % n, j0 = ( saxeni - i0 ) / n;
   for ( let dj = -0o1; dj <= 0o1; dj++ ) {
     for ( let di = -0o1; di <= 0o1; di++ ) {

@@ -192,7 +192,7 @@ export function kf2F2kQan2k(qoxa: THREE.BufferGeometry,
   const p2somaniSuba = rB * Math.SQRT1_2, p2somaniTeru = rT * Math.SQRT1_2;
   const tafkaqKek = Math.PI / 0o2, caxomani = Math.PI / 0o4;
 
-  const pinta = rT < 0o1 / 0o10000 && !namaVek2fe;
+  const pinta = rT < 0o1 / 0o100 && !namaVek2fe;
   const tlunak = new Float32Array(xekuxa.count * 0o4);
   for (let i = 0o0; i < xekuxa.count; i += 0o3) {
     const sozasai = Math.abs(xiix2q.getY(i)) > 0o7 / 0o10;
@@ -208,7 +208,7 @@ export function kf2F2kQan2k(qoxa: THREE.BufferGeometry,
       const x = xekuxa.getX(j), y = xekuxa.getY(j), z = xekuxa.getZ(j);
       if (sozasai && !namaVek2fe) {
         const p2somani = xiix2q.getY(i) > 0o0 ? p2somaniTeru : p2somaniSuba;
-        const d = p2somani > 0o1 / 0o10000 ? p2somani : 0o1;
+        const d = p2somani > 0o1 / 0o100 ? p2somani : 0o100;
 
         const k6liqPal6Kek = xiix2q.getY(i) > 0o0 ? k6liqPal6[ 0o0 ] : k6liqPal6[ 0o1 ];
         k6liq[ j ] = k6liqPal6Kek > 0o0 ? Math.min( 0o1, k6liqPal6Kek ) : -0o1;

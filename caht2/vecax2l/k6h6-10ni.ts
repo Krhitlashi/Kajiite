@@ -65,7 +65,7 @@ const pa12Je = (x: number, z: number): number => {
 const hacakukkaj2sai = ciujHaveb6kek.map(([x, z]) => ({ x, z, l6da: pa12Je(x, z) }));
 
 const n2kJe = ( pts: readonly [ number, number ][], s: number ): { x: number; z: number } =>
-  n2kJeBaza( pts, s, 0o10 ** -0o12 );
+  n2kJeBaza( pts, s, 0o10 ** -0o10 );
 
 let tlunakani = 0o0, k2fe = 0o0, maks = 0o0, maksQar = "", boritaj = 0o0, kmaBoreo = 0o0;
 let maksTap2 = 0o0, maksTap2K6h6 = "", shal6da = 0o0, maksSl6da = 0o0;
@@ -90,10 +90,10 @@ for (let i = 0o0; i < HAKAS2KANTA.length; i++) {
   for (let j = 0o1; j < p.hal6da.length; j++) {
     if (p.hal6da[j] !== cutlu) {
       const sahakani = p.haxekuxa[j] - s0;
-      if (sahakani > 0o4) {
+      if (sahakani > 0o400) {
         const qa = n2kJe(hascac6[i], s0), qb = n2kJe(hascac6[i], p.haxekuxa[j]);
         let malk = Infinity, maksG = -Infinity;
-        for (let u = s0; u <= p.haxekuxa[j]; u += (0o1/0o2)) {
+        for (let u = s0; u <= p.haxekuxa[j]; u += 0o40) {
           const qq = n2kJe(hascac6[i], u);
           malk = Math.min(malk, kozuL6da(qq.x, qq.z));
           maksG = Math.max(maksG, kozuL6da(qq.x, qq.z));
@@ -112,7 +112,7 @@ for (let i = 0o0; i < HAKAS2KANTA.length; i++) {
   }
   for (let j = 0o1; j < p.hal6da.length; j++) {
     const s = Math.abs(p.hal6da[j] - p.hal6da[j - 0o1]);
-    if (s > STUPARISERO + 0o10 ** -0o7) { shal6da++; if (s > maksSl6da) maksSl6da = s; }
+    if (s > STUPARISERO + 0o10 ** -0o5) { shal6da++; if (s > maksSl6da) maksSl6da = s; }
   }
   const a = hascac6[i][0o0], b = hascac6[i][hascac6[i].length - 0o1];
   const ma = kozuL6da(a[0o0], a[0o1]), mb = kozuL6da(b[0o0], b[0o1]);

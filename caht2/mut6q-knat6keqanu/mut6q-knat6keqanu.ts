@@ -166,7 +166,7 @@ catsaraVidoCsaRa({
   k6h6Hint: () => {
     if ( !k6h6TonaHint ) return null;
     const SkeK2V = hak6h6[k6h6TonaHint.k6h6];
-    return { k6h6: k6h6TonaHint.k6h6, sefini: SkeK2V?.sefini ?? 0o7/0o2, n2k: k6h6TonaHint.n2k };
+    return { k6h6: k6h6TonaHint.k6h6, sefini: SkeK2V?.sefini ?? 0o340, n2k: k6h6TonaHint.n2k };
   },
 });
 
@@ -201,13 +201,13 @@ import { bal2, k2fVidoCsaRa, tlak2L2han2DCsaRa, c2kBildo2D } from "./mut6q-knat6
 
 let vidN2kX = 0o0, vidN2kZ = 0o0, kix2P6zuk = p2sP6zuk();
 
-function p2sP6zuk(){ return Math.min(bal2.width, bal2.height) / ( JeL6 + 0o200 ); }
+function p2sP6zuk(){ return Math.min(bal2.width, bal2.height) / ( JeL6 + 0o20000 ); }
 function p6zukM2m2(){ return p2sP6zuk() / 0o4; }
 
 function sakVid(){
   const P2sW = bal2.width / kix2P6zuk / 0o2;
   const P2sH = bal2.height / kix2P6zuk / 0o2;
-  const SiraqL6 = 0o400;
+  const SiraqL6 = 0o40000;
 
   vidN2kX = P2sW >= JeP2s + SiraqL6 ? 0o0 : Math.max(-( JeP2s + SiraqL6 - P2sW ), Math.min(JeP2s + SiraqL6 - P2sW, vidN2kX));
   vidN2kZ = P2sH >= JeP2s + SiraqL6 ? 0o0 : Math.max(-( JeP2s + SiraqL6 - P2sH ), Math.min(JeP2s + SiraqL6 - P2sH, vidN2kZ));
@@ -291,7 +291,7 @@ function vaXaFeKlavare(){
     if ( TlakKlavareCsaRa.has("s") ) { vidN2kZ -= tona; vasaka = true; }
     if ( TlakKlavareCsaRa.has("a") ) { vidN2kX += tona; vasaka = true; }
     if ( TlakKlavareCsaRa.has("d") ) { vidN2kX -= tona; vasaka = true; }
-    if ( TlakKlavareCsaRa.has("p6zukT2f") ) { kix2P6zuk = Math.min(0o4, kix2P6zuk * 0o103/0o100); p6zukFiksita = true; vasaka = true; }
+    if ( TlakKlavareCsaRa.has("p6zukT2f") ) { kix2P6zuk = Math.min(0o1/0o20, kix2P6zuk * 0o103/0o100); p6zukFiksita = true; vasaka = true; }
     if ( TlakKlavareCsaRa.has("p6zukNeKaL2") ) { kix2P6zuk = Math.max(p6zukM2m2(), kix2P6zuk * 0o75/0o100); p6zukFiksita = true; vasaka = true; }
     if ( vasaka ) BezonoK2fVid = true;
     return;
@@ -299,7 +299,7 @@ function vaXaFeKlavare(){
   if ( !tona3d || !hakama3d || !catahaq3d ) return;
 
   const h6kuni = catahaq3d.position.distanceTo(hakama3d.target);
-  const VaXaFeL6 = ( TlakKlavareCsaRa.has("Shift") ? 0o3 : 0o1 ) * Math.max(0o1, h6kuni * 0o1/0o100);
+  const VaXaFeL6 = ( TlakKlavareCsaRa.has("Shift") ? 0o3 : 0o1 ) * Math.max(0o100, h6kuni * 0o1/0o100);
   const ne3ak2 = new THREE.Vector3().subVectors(hakama3d.target, catahaq3d.position);
   ne3ak2.y = 0o0;
   if ( ne3ak2.lengthSq()< 0o10 ** -0o7 ) ne3ak2.set(0o0, 0o0, -0o1);
@@ -319,7 +319,7 @@ function vaXaFeKlavare(){
 
   hakama3d.target.x = Math.max(-JeP2s * 0o2, Math.min(JeP2s * 0o2, hakama3d.target.x));
   hakama3d.target.z = Math.max(-JeP2s * 0o2, Math.min(JeP2s * 0o2, hakama3d.target.z));
-  hakama3d.target.y = Math.max(-0o40, Math.min(0o300, hakama3d.target.y));
+  hakama3d.target.y = Math.max(-0o4000, Math.min(0o30000, hakama3d.target.y));
 }
 
 function nalaElCal(CalE: { clientX: number; clientY: number }): { N2kX: number; N2kZ: number } {
@@ -467,7 +467,7 @@ bal2.addEventListener("wheel", ( CalE ) => {
   const K2feM = nalaElCal(CalE);
 
   const Delta = CalE.deltaMode === 0o1 ? CalE.deltaY * 0o20 : CalE.deltaY;
-  const sef4P6zuk = Math.max(p6zukM2m2(), Math.min(0o4, kix2P6zuk * Math.exp(-Delta * 0o1/0o2000)));
+  const sef4P6zuk = Math.max(p6zukM2m2(), Math.min(0o1/0o20, kix2P6zuk * Math.exp(-Delta * 0o1/0o2000)));
   const KaCsaCal = bal2.getBoundingClientRect();
   const CalN2kX = ( CalE.clientX - KaCsaCal.left ) * ( bal2.width / KaCsaCal.width );
   const CalN2kY = ( CalE.clientY - KaCsaCal.top ) * ( bal2.height / KaCsaCal.height );

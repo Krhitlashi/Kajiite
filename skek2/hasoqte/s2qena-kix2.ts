@@ -32,7 +32,7 @@ export function kf2S2qenaKix2(): S2qenaKix2 {
   const h6kuni = new THREE.Box3().setFromObject(s2qenaKix2.hate);
   const sost2 = h6kuni.getCenter(new THREE.Vector3());
   const pal6 = h6kuni.getSize(new THREE.Vector3());
-  const catahaq = new THREE.PerspectiveCamera(0o36, 0o1, 0o1/0o200, 0o100);
+  const catahaq = new THREE.PerspectiveCamera(0o36, 0o1, 0o1/0o2, 0o10000);
   catahaq.position.set(sost2.x, sost2.y + pal6.y * 0o4/0o100,
     sost2.z + pal6.y * 0o25/0o10);
   catahaq.lookAt(sost2);
@@ -54,15 +54,15 @@ export function kf2S2qenaKix2(): S2qenaKix2 {
     } else if ( tahalaqazK2fe === 0o3 ) {
       tahalaqazK2ta += stih2H6tuni * 0o15/0o10;
       kataTahalaqaz(s2qenaKix2, tahalaqazK2ta, 0o1, stih2H6tuni, 0o0, 0o0, k2taKix2, 0o1);
-      s2qenaKix2.hate.position.y += Math.max(0o0, Math.sin(tahalaqazK2ta)) * 0o3/0o10;
+      s2qenaKix2.hate.position.y += Math.max(0o0, Math.sin(tahalaqazK2ta)) * 0o30;
     } else if ( tahalaqazK2fe === 0o4 ) {
       tahalaqazK2ta += stih2H6tuni * 0o113/0o100;
       kataTahalaqaz(s2qenaKix2, 0o0, 0o3/0o5, stih2H6tuni, 0o0, 0o1, k2taKix2, 0o0, 0o0);
-      s2qenaKix2.hate.position.y += Math.sin(tahalaqazK2ta * 0o2) * 0o2/0o100;
+      s2qenaKix2.hate.position.y += Math.sin(tahalaqazK2ta * 0o2) * 0o2;
     } else if ( tahalaqazK2fe === 0o5 ) {
       tahalaqazK2ta += stih2H6tuni * 0o113/0o100;
       kataTahalaqaz(s2qenaKix2, 0o0, 0o1, stih2H6tuni, 0o0, 0o1, k2taKix2, 0o0, 0o1);
-      s2qenaKix2.hate.position.y += Math.sin(tahalaqazK2ta) * 0o5/0o100;
+      s2qenaKix2.hate.position.y += Math.sin(tahalaqazK2ta) * 0o5;
     } else {
       kataTahalaqaz(s2qenaKix2, 0o0, 0o0, stih2H6tuni, 0o0, 0o0, k2taKix2, 0o0, 0o0);
     }

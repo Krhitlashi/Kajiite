@@ -108,7 +108,7 @@ export function vepaqCaceme(): PudalCaceme {
     kf2QoxaC2k([ q6h6(0o226, 0o561/0o1000), q6h6(0o257, 0o0) ]), kf2HkoPukek("#486830")));
 
   return {
-    caceme: hate2, tap2: new THREE.Vector3(0o1, 0o1, 0o1), teru: 0o0, pudal: "phane", h6kuniPlosteq: 0o1,
+    kf2Caceme: () => ( { hate2: hate2.clone(), ha3ap2: [] } ), teru: 0o0, pudal: "phane", h6kuniPlosteq: 0o1,
   };
 }
 

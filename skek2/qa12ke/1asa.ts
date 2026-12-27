@@ -30,7 +30,7 @@ export function vepaqK6siLaqa(qena: THREE.Scene,
   havepat6ni: number,
   l6daSukf2q: ( pukazSefini: number, pukazL6da: number ) => number
 ): Vop21asa {
-  return vepaqK6siKanto(qena, k6liqSukf2q, l6da1asaSukf2q, p2somaniSefini, zSaxeni, zSefini, havepat6ni, l6daSukf2q, true, 0o20);
+  return vepaqK6siKanto(qena, k6liqSukf2q, l6da1asaSukf2q, p2somaniSefini, zSaxeni, zSefini, havepat6ni, l6daSukf2q, true, 0o2000);
 }
 
 function vepaqK6siKanto(qena: THREE.Scene,
@@ -48,11 +48,11 @@ function vepaqK6siKanto(qena: THREE.Scene,
   for ( let s2cax2l = 0o0; s2cax2l <= havepat6ni; s2cax2l++ ) {
     const raqa = tSaxeni + ( tSefini - tSaxeni ) * s2cax2l / havepat6ni;
     haxekuxa.push(lauZ
-      ? new THREE.Vector3(k6liqSukf2q(raqa), l6da1asaSukf2q(raqa) + 0o1/0o20, raqa)
-      : new THREE.Vector3(raqa, l6da1asaSukf2q(raqa) + 0o1/0o20, k6liqSukf2q(raqa)));
+      ? new THREE.Vector3(k6liqSukf2q(raqa), l6da1asaSukf2q(raqa) + 0o4, raqa)
+      : new THREE.Vector3(raqa, l6da1asaSukf2q(raqa) + 0o4, k6liqSukf2q(raqa)));
   }
   const w6qaP2somaniOfxeto = ( raqa: number ) =>
-    baz2Tona(tSefini, tSefini + 0o40, raqa) * ( tsiqP2somaniOfxeto > 0o0 ? 0o1 - baz2Tona(tSaxeni - tsiqP2somaniOfxeto, tSaxeni, raqa) : 0o1 );
+    baz2Tona(tSefini, tSefini + 0o4000, raqa) * ( tsiqP2somaniOfxeto > 0o0 ? 0o1 - baz2Tona(tSaxeni - tsiqP2somaniOfxeto, tSaxeni, raqa) : 0o1 );
   const sefiniSukf2q = ( s2cax2l: number ) => w6qaP2somaniOfxeto(lauZ ? haxekuxa[s2cax2l].z : haxekuxa[s2cax2l].x);
 
   const { zace } = vepaqK6liqHamas(haxekuxa, p2somaniSefini, 0o0, sefiniSukf2q);
@@ -89,7 +89,7 @@ export function vepaqS2xuru(qena: THREE.Scene,
       const ka5ik = tsiikeS2cax2l === 0o0 ? 0o0 : cabole(tafkaq) * p2somaniKof;
       const pukazSefini = cx + Math.cos(tafkaq) * ka5ik;
       const pukazL6da = cz + Math.sin(tafkaq) * ka5ik;
-      haxekuxa.push(pukazSefini, kafani1asa + 0o1/0o20, pukazL6da);
+      haxekuxa.push(pukazSefini, kafani1asa + 0o4, pukazL6da);
       qan2k.push(0o1/0o2 + 0o1/0o2 * p2somaniKof, Math.max(0o0, kafani1asa - l6daSukf2q(pukazSefini, pukazL6da)));
     }
   }
@@ -174,7 +174,7 @@ export function vepaqKnat6keqanuitanTsasa(qena: THREE.Scene,
       const kafani = kafaniSukf2q(pukazSefini, pukazL6da);
       const jufu = kafani - mut6q;
 
-      haxekuxa.push(pukazSefini, kafani + 0o1/0o20, pukazL6da);
+      haxekuxa.push(pukazSefini, kafani + 0o4, pukazL6da);
       // ⟨ ſᶘᴜ j͑ʃᴜ j͑ʃᴜꞇ ʌ ſןw ſɭᴜƴ 📃 ⟩
       qan2k.push(0o1/0o2, jufu);
     }
@@ -186,7 +186,7 @@ export function vepaqKnat6keqanuitanTsasa(qena: THREE.Scene,
       havecax2lani.push(n2kSaxe, n2kK2fe, n2kTlakak, n2kSaxe, n2kTlakak, n2kSost2);
 
       const videble = Math.max(qan2k[n2kSaxe * 0o2 + 0o1], qan2k[n2kK2fe * 0o2 + 0o1],
-        qan2k[n2kSost2 * 0o2 + 0o1], qan2k[n2kTlakak * 0o2 + 0o1]) > -0o1/0o4;
+        qan2k[n2kSost2 * 0o2 + 0o1], qan2k[n2kTlakak * 0o2 + 0o1]) > -0o20;
       if ( videble ) videblajCax2l.push(n2kSaxe, n2kK2fe, n2kTlakak, n2kSaxe, n2kTlakak, n2kSost2);
     }
   }
@@ -208,7 +208,7 @@ export function vepaqKnat6keqanuitanTsasa(qena: THREE.Scene,
 // ⟨ ı],ᴜ ֭ſɭᴜ j͐ʃ ʌ ſᶘᴜ j͑ʃᴜ j͑ʃᴜꞇ ʌ ֭ſɭᴜ ſ͔ɭᴜ 📃 ⟩
 function kf2M2m2Jufu(qan2k: number[], sefini: number, l6da: number, vepat6niKek: number): Float32Array {
   let jufuHac = Float32Array.from({ length: sefini * l6da }, ( _, s2cax2l ) => Math.max(0o0, qan2k[s2cax2l * 0o2 + 0o1]));
-  const ka5ik = Math.max(0o1, Math.round(0o3 / vepat6niKek));
+  const ka5ik = Math.max(0o1, Math.round(0o300 / vepat6niKek));
   for ( let sak = 0o0; sak < 0o6; sak++ ) {
     const lauL6da = sak % 0o2 === 0o1;
     const pal6 = lauL6da ? l6da : sefini, tsiikeni = lauL6da ? sefini : l6da;
@@ -241,7 +241,7 @@ function kf2Pukek1asa(qena: THREE.Scene, k6liqita = false): THREE.ShaderMaterial
 
   const cana = qena.userData.canaajUnihaqoxa as CanaUnihaqoxa | undefined;
   const k6liqHaxekuxa = k6liqita ? "attribute vec3 aM2m2Jufu;\nvarying vec3 vM2m2Jufu;\n" : "";
-  const k6liqHaxekuxaS2kanta = k6liqita ? "vM2m2Jufu = aM2m2Jufu;\n" : "";
+  const k6liqHaxekuxaS2kanta = k6liqita ? "vM2m2Jufu = vec3( aM2m2Jufu.x / 64.0, aM2m2Jufu.yz );\n" : "";
   const k6liqFragmento = k6liqita ? "varying vec3 vM2m2Jufu;\n" : "";
   const jufuS2kanta = k6liqita ? "if ( vQan2k.y < -0.25 ) discard;\n" : "";
   const m2m2JufuS2kanta = k6liqita
@@ -277,18 +277,18 @@ function kf2Pukek1asa(qena: THREE.Scene, k6liqita = false): THREE.ShaderMaterial
       varying vec3 vSozaHaxekuxa;
 
       void main() {
-        vQan2k = uv;
+        vQan2k = vec2( uv.x, uv.y / 64.0 );
         ${k6liqHaxekuxaS2kanta}
         vec4 sozaHaxekuxa = modelMatrix * vec4(position, 1.0);
-        vSozaHaxekuxa = sozaHaxekuxa.xyz;
+        vSozaHaxekuxa = sozaHaxekuxa.xyz / 64.0;
 
-        float x6mi1 = sin(sozaHaxekuxa.x * 0.09375 + uStih2 * 0.1171875) * 0.0234375;
-        float x6mi2 = cos(sozaHaxekuxa.z * 0.125 - uStih2 * 0.087890625) * 0.015625;
-        float l6daOfxeto = ( x6mi1 + x6mi2 ) * smoothstep( 0.0, 0.75, max( 0.0, uv.y ) );
-        float malproksimo = length( cameraPosition - sozaHaxekuxa.xyz );
+        float x6mi1 = sin(vSozaHaxekuxa.x * 0.09375 + uStih2 * 0.1171875) * 0.0234375;
+        float x6mi2 = cos(vSozaHaxekuxa.z * 0.125 - uStih2 * 0.087890625) * 0.015625;
+        float l6daOfxeto = ( x6mi1 + x6mi2 ) * smoothstep( 0.0, 0.75, max( 0.0, vQan2k.y ) );
+        float malproksimo = length( cameraPosition / 64.0 - vSozaHaxekuxa );
         l6daOfxeto *= 1.0 / ( 1.0 + malproksimo * 0.0625 );
 
-        vec3 ofsetHaxekuxa = position + normal * l6daOfxeto;
+        vec3 ofsetHaxekuxa = position + normal * l6daOfxeto * 64.0;
         vec4 mvPosition = modelViewMatrix * vec4(ofsetHaxekuxa, 1.0);
         gl_Position = projectionMatrix * mvPosition;
         #include <fog_vertex>
@@ -326,7 +326,7 @@ function kf2Pukek1asa(qena: THREE.Scene, k6liqita = false): THREE.ShaderMaterial
         float profondo = 1.0 - exp( -dEho * 0.28125 );
         float ehoDamp = exp( -dEho * 0.140625 ) * smoothstep( 0.0625, 0.375, jufu );
         float bordaMenisko = 1.0 - smoothstep( 0.03125, 0.4375, dEho );
-        vec3 vidoC2w2q = normalize( cameraPosition - vSozaHaxekuxa );
+        vec3 vidoC2w2q = normalize( cameraPosition / 64.0 - vSozaHaxekuxa );
         vec3 n1asa = normalize( vec3( kurbA * 0.03125 + kurbE * 0.0625, 1.0, kurbB * 0.03125 + kurbD * 0.0625 ) );
         float fresnel = 0.04 + 0.88 * pow( 1.0 - max( dot( vidoC2w2q, n1asa ), 0.0 ), 4.0 );
 
@@ -376,7 +376,7 @@ function kf2Pukek1asa(qena: THREE.Scene, k6liqita = false): THREE.ShaderMaterial
         vec2 x6miN1asa = ( sunaAks * sin( x6mi1Fazo ) * 0.109375
           + sunaAksK2fe * sin( sunaSost2 * 0.59375 + kurbD * 1.5 ) * 0.078125 ) * x6miVem2;
         float sunGlint = dot( normalize( n1asa + vec3( x6miN1asa.x, 0.0, x6miN1asa.y ) ), duonVek );
-        sunGlint -= 0.0234375 * ( 1.0 - smoothstep( 4.0, 28.0, distance( cameraPosition, vSozaHaxekuxa ) ) );
+        sunGlint -= 0.0234375 * ( 1.0 - smoothstep( 4.0, 28.0, distance( cameraPosition / 64.0, vSozaHaxekuxa ) ) );
         bex1ije = max( bex1ije, pukazHaga( sunGlint, 0.984375 ) );
         dci1ije = max( dci1ije, pukazHaga( sunGlint, 0.99609375 ) );
         // ⟨ ı],ᴜͷ̗ ꞁȷ̀ᴜꞇ ʌ ſᶘᴜ j͑ʃᴜ 📃 ⟩

@@ -8,7 +8,7 @@ import { surokQoxa } from "../../skek2/p6kpu/mapqoxa.js";
 import { kxeBal2 } from "../../kanta/mut6q-havop2/bal2-s2kanta.js";
 import { tbo, knak2fecajasai } from "../../kanta/k2fe/s2cax2l.js";
 
-const p2somani = 0o1400;
+const p2somani = 0o140000;
 const HAS2NASCE = 0o300;
 const SX = HAS2NASCE + 0o1;
 const N = SX * SX;
@@ -61,7 +61,7 @@ function xafanitapuHavecax2l(): number {
 }
 function xafanitapuFamaf(): number {
   let s = 0o0;
-  for (let i = 0o0; i < N; i++) s += k2w2k(posX[i] / 0o13, posZ[i] / 0o13);
+  for (let i = 0o0; i < N; i++) s += k2w2k(posX[i] / 0o1300, posZ[i] / 0o1300);
   return s;
 }
 function xafanitapuCxiuj(): number {

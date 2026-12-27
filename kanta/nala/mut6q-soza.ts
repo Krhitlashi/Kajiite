@@ -12,16 +12,16 @@ import { baz2Tona } from "../k2fe/fkabe.js";
 import { kradaN2k } from "./krado.js";
 import { BIOMO1ASA1EQAI } from "./csararuvasai.js";
 
-export function k6siZ(raqa: number): number { return 0o14 * Math.sin(raqa * 0o1/0o100) - 0o160; }
+export function k6siZ(raqa: number): number { return 0o1400 * Math.sin(raqa / 0o10000) - 0o16000; }
 
-export const K6SIP2SSEFINI = 0o124/0o10;
+export const K6SIP2SSEFINI = 0o1240;
 
-export const LAGOX = -0o270;
-export const LAGORX = 0o60;
-export const LAGORZ = 0o110;
-export const LAGO1IQX = LAGOX + LAGORX - 0o10;
+export const LAGOX = -0o27000;
+export const LAGORX = 0o6000;
+export const LAGORZ = 0o11000;
+export const LAGO1IQX = LAGOX + LAGORX - 0o1000;
 
-const LAGOZ = k6siZ(LAGO1IQX) + 0o30;
+const LAGOZ = k6siZ(LAGO1IQX) + 0o3000;
 const LAGONIVELO = tsasaY(LAGO1IQX);
 export function s2xuruZ(): number { return LAGOZ; }
 export function s2xuruVem2(): number { return LAGONIVELO; }
@@ -46,14 +46,14 @@ export function tsekeEnS2xuru(raqa: number, kaq: number): boolean {
 
 export const K6SIW6QAX: number = ( () => {
   for ( let saxeni = 0o0; saxeni <= 0o470; saxeni++ ) {
-    const raqa = LAGOX + LAGORX + 0o100 - saxeni;
+    const raqa = LAGOX + LAGORX + 0o10000 - saxeni * 0o100;
     if ( tsekeEnS2xuru(raqa, k6siZ(raqa)) ) return raqa;
   }
   return LAGOX + LAGORX;
 } )();
 
 export function k6siAkvaVem2(raqa: number): number {
-  const vap6zukani = baz2Tona(K6SIW6QAX - 0o110, K6SIW6QAX, raqa);
+  const vap6zukani = baz2Tona(K6SIW6QAX - 0o11000, K6SIW6QAX, raqa);
 
   if ( vap6zukani === 0o0 ) return tsasaY(raqa);
   if ( vap6zukani === 0o1 ) return LAGONIVELO;
@@ -68,58 +68,58 @@ export function tsasaVem2(raqa: number, kaq: number): number {
 }
 
 export function jaqoKozunu(raqa: number, kaq: number): number {
-  return 0o215/0o100 * Math.sin(raqa * 0o1/0o40 + 0o43/0o40) * Math.cos(kaq * 0o1/0o40 - 0o4/0o10)
-    + 0o55/0o40 * Math.sin(raqa * 0o1/0o20 - 0o163/0o100) * Math.sin(kaq * 0o1/0o20 + 0o115/0o100)
-    + 0o23/0o40 * Math.sin(( raqa + kaq ) * 0o3/0o100 + 0o23/0o100);
+  return 0o215 * Math.sin(raqa / 0o4000 + 0o43/0o40) * Math.cos(kaq / 0o4000 - 0o4/0o10)
+    + 0o132 * Math.sin(raqa / 0o2000 - 0o163/0o100) * Math.sin(kaq / 0o2000 + 0o115/0o100)
+    + 0o46 * Math.sin(( raqa + kaq ) * 0o3/0o10000 + 0o23/0o100);
 }
 
-export function tsasaY(raqa: number): number { return jaqoKozunu(raqa, k6siZ(raqa)) - 0o415/0o100; }
+export function tsasaY(raqa: number): number { return jaqoKozunu(raqa, k6siZ(raqa)) - 0o415; }
 
 export function jaqoLaqRaq(raqa: number, kaq: number): number {
-  const kaqEniro = baz2Tona(0o44, 0o122, kaq);
+  const kaqEniro = baz2Tona(0o4400, 0o12200, kaq);
   if ( kaqEniro <= 0o0 ) return 0o0;
-  const laqEliro = 0o1 - baz2Tona(0o130, 0o200, kaq);
+  const laqEliro = 0o1 - baz2Tona(0o13000, 0o20000, kaq);
   if ( laqEliro <= 0o0 ) return 0o0;
-  const saqEliro = baz2Tona(-0o434, -0o400, raqa);
+  const saqEliro = baz2Tona(-0o43400, -0o40000, raqa);
   if ( saqEliro <= 0o0 ) return 0o0;
-  const raqEliro = 0o1 - baz2Tona(-0o366, -0o302, raqa);
+  const raqEliro = 0o1 - baz2Tona(-0o36600, -0o30200, raqa);
   if ( raqEliro <= 0o0 ) return 0o0;
   const vas2las = Math.min(kaqEniro, laqEliro, saqEliro, raqEliro);
 
-  const dx1 = ( raqa + 0o370 ) / 0o56, dz1 = ( kaq - 0o126 ) / 0o56;
-  const cet21 = 0o40 * Math.exp(-0o1/0o2 * ( dx1 * dx1 + dz1 * dz1 ));
-  const dx2 = ( raqa + 0o340 ) / 0o40, dz2 = ( kaq - 0o104 ) / 0o40;
-  const cet22 = 0o21 * Math.exp(-0o1/0o2 * ( dx2 * dx2 + dz2 * dz2 ));
-  const dx3 = ( raqa + 0o354 ) / 0o40, dz3 = ( kaq - 0o110 ) / 0o54;
-  const cet23 = 0o16 * Math.exp(-0o1/0o2 * ( dx3 * dx3 + dz3 * dz3 ));
-  const dxS = ( raqa + 0o354 ) / 0o42, dzS = ( kaq - 0o116 ) / 0o40;
-  const selo = 0o14 * Math.exp(-0o1/0o2 * ( dxS * dxS + dzS * dzS ));
+  const dx1 = ( raqa + 0o37000 ) / 0o5600, dz1 = ( kaq - 0o12600 ) / 0o5600;
+  const cet21 = 0o4000 * Math.exp(-0o1/0o2 * ( dx1 * dx1 + dz1 * dz1 ));
+  const dx2 = ( raqa + 0o34000 ) / 0o4000, dz2 = ( kaq - 0o10400 ) / 0o4000;
+  const cet22 = 0o2100 * Math.exp(-0o1/0o2 * ( dx2 * dx2 + dz2 * dz2 ));
+  const dx3 = ( raqa + 0o35400 ) / 0o4000, dz3 = ( kaq - 0o11000 ) / 0o5400;
+  const cet23 = 0o1600 * Math.exp(-0o1/0o2 * ( dx3 * dx3 + dz3 * dz3 ));
+  const dxS = ( raqa + 0o35400 ) / 0o4200, dzS = ( kaq - 0o11600 ) / 0o4000;
+  const selo = 0o1400 * Math.exp(-0o1/0o2 * ( dxS * dxS + dzS * dzS ));
   return Math.max(0o0, ( cet21 + cet22 + cet23 - selo ) * vas2las);
 }
 
-export const K6SILAQRAQ1IQZ = 0o100;
-export const K6SILAQRAQP2SSEFINI = 0o6;
+export const K6SILAQRAQ1IQZ = 0o10000;
+export const K6SILAQRAQP2SSEFINI = 0o600;
 
 export function k6siLaqRaqX(kaq: number): number {
-  const zS = K6SILAQRAQ1IQZ, zM = -0o200;
+  const zS = K6SILAQRAQ1IQZ, zM = -0o20000;
   const vap6zukani = Math.max(0o0, Math.min(0o1, ( kaq - zM ) / ( zS - zM )));
   const maltikn = 0o1 - vap6zukani;
-  return -0o350 + 0o30 * maltikn + 0o4 * Math.sin(maltikn * Math.PI * 0o2);
+  return -0o35000 + 0o3000 * maltikn + 0o400 * Math.sin(maltikn * Math.PI * 0o2);
 }
 
 export const K6SILAQRAQW6QAZ: number = ( () => {
   for ( let saxeni = 0o0; saxeni <= 0o700; saxeni++ ) {
-    const kaq = K6SILAQRAQ1IQZ - saxeni;
+    const kaq = K6SILAQRAQ1IQZ - saxeni * 0o100;
     if ( tsekeEnS2xuru(k6siLaqRaqX(kaq), kaq) ) return kaq;
   }
-  return -0o200;
+  return -0o20000;
 } )();
 
 export function k6siLaqRaqVem2(kaq: number): number {
-  const vap6zukani = 0o1 - baz2Tona(K6SILAQRAQW6QAZ, K6SILAQRAQW6QAZ + 0o110, kaq);
+  const vap6zukani = 0o1 - baz2Tona(K6SILAQRAQW6QAZ, K6SILAQRAQW6QAZ + 0o11000, kaq);
   if ( vap6zukani === 0o1 ) return LAGONIVELO;
   const raqa = k6siLaqRaqX(kaq);
-  const mut6q = jaqoKozunu(raqa, kaq) + jaqoLaqRaq(raqa, kaq) - 0o415/0o100;
+  const mut6q = jaqoKozunu(raqa, kaq) + jaqoLaqRaq(raqa, kaq) - 0o415;
   if ( vap6zukani === 0o0 ) return mut6q;
   return mut6q * ( 0o1 - vap6zukani ) + LAGONIVELO * vap6zukani;
 }
@@ -141,7 +141,7 @@ export function l6daKrado(raqa: number, kaq: number): number {
   const nivel = kozonuL6da(raqa, kaq) + knat6keqanuDelta(raqa, kaq);
   return nivel <= 0o0
     ? nivel
-    : kradaN2k(nivel, 0o1, 0o0);
+    : kradaN2k(nivel, 0o100, 0o0);
 }
 
 export type Bs2 = "tsasa" | "lota" | "qun2nu" | "jaqo" | "tsasa-haxa3e" | "tsake" | "qun2" | "iikzehziisla";

@@ -85,7 +85,7 @@ export function kf2Qox2n2kB6vakanta(ptalu: Qox2n2kPtalu, hateru?: Map<string, K2
     for ( let saxeni = 0o0; saxeni < hakamekai.length - 0o1; saxeni++ ) {
       const x1 = hakamekai[saxeni], x2 = hakamekai[saxeni + 0o1];
       const dl = Math.abs(x2 - x1);
-      if ( dl > 0o1/0o10 && dl <= TONA + 0o1/0o10 ) hak6h6.push({ kanto: "EW", haxekuxa: roadZ, l6: x1, sai: x2 });
+      if ( dl > 0o10 && dl <= TONA + 0o10 ) hak6h6.push({ kanto: "EW", haxekuxa: roadZ, l6: x1, sai: x2 });
     }
   }
   for ( const [ roadX, hakamekai ] of NS ) {
@@ -93,7 +93,7 @@ export function kf2Qox2n2kB6vakanta(ptalu: Qox2n2kPtalu, hateru?: Map<string, K2
     for ( let saxeni = 0o0; saxeni < hakamekai.length - 0o1; saxeni++ ) {
       const z1 = hakamekai[saxeni], z2 = hakamekai[saxeni + 0o1];
       const dl = Math.abs(z2 - z1);
-      if ( dl > 0o1/0o10 && dl <= TONA + 0o1/0o10 ) hak6h6.push({ kanto: "NS", haxekuxa: roadX, l6: z1, sai: z2 });
+      if ( dl > 0o10 && dl <= TONA + 0o10 ) hak6h6.push({ kanto: "NS", haxekuxa: roadX, l6: z1, sai: z2 });
     }
   }
 
@@ -101,15 +101,15 @@ export function kf2Qox2n2kB6vakanta(ptalu: Qox2n2kPtalu, hateru?: Map<string, K2
     for ( let saxeni = hak6h6.length - 0o1; saxeni >= 0o0; saxeni-- ) {
       const seg = hak6h6[saxeni];
       const sekura = seg.kanto === "EW"
-        ? s2l2meSekcioTere(tere, seg.l6, seg.haxekuxa, seg.sai, seg.haxekuxa, 0o7/0o4)
-        : s2l2meSekcioTere(tere, seg.haxekuxa, seg.l6, seg.haxekuxa, seg.sai, 0o7/0o4);
+        ? s2l2meSekcioTere(tere, seg.l6, seg.haxekuxa, seg.sai, seg.haxekuxa, 0o160)
+        : s2l2meSekcioTere(tere, seg.haxekuxa, seg.l6, seg.haxekuxa, seg.sai, 0o160);
       if ( !sekura ) hak6h6.splice(saxeni, 0o1);
     }
   }
 
   const hahufwuk2: { x: number; z: number }[] = [];
   if ( ptalu.hahufwuk2 !== false ) {
-    const LAMPADEDUPO = 0o2;
+    const LAMPADEDUPO = 0o200;
     const tlunakLampon = ( raqa: number, kaq: number ) => {
       for ( const hxeuxfo of hahufwuk2 ) if ( Math.hypot(hxeuxfo.x - raqa, hxeuxfo.z - kaq) < LAMPADEDUPO ) return;
       hahufwuk2.push({ x: raqa, z: kaq });
@@ -120,8 +120,8 @@ export function kf2Qox2n2kB6vakanta(ptalu: Qox2n2kPtalu, hateru?: Map<string, K2
       if ( kakNS.kanto !== "NS" ) continue;
       for ( const kakEW of hak6h6 ) {
         if ( kakEW.kanto !== "EW" ) continue;
-        if ( kakEW.haxekuxa <= kakNS.l6 + 0o1/0o10 || kakEW.haxekuxa >= kakNS.sai - 0o1/0o10 ) continue;
-        if ( kakNS.haxekuxa <= kakEW.l6 + 0o1/0o10 || kakNS.haxekuxa >= kakEW.sai - 0o1/0o10 ) continue;
+        if ( kakEW.haxekuxa <= kakNS.l6 + 0o10 || kakEW.haxekuxa >= kakNS.sai - 0o10 ) continue;
+        if ( kakNS.haxekuxa <= kakEW.l6 + 0o10 || kakNS.haxekuxa >= kakEW.sai - 0o10 ) continue;
         for ( const [ dx, dz ] of krucaKvaropoOfsetoj ) tlunakLampon(kakNS.haxekuxa + dx, kakEW.haxekuxa + dz);
       }
     }
@@ -131,21 +131,21 @@ export function kf2Qox2n2kB6vakanta(ptalu: Qox2n2kPtalu, hateru?: Map<string, K2
   const hatohtanu: Qox2n2kC2k[] = [];
   if ( ptalu.k6liqPal6 === "vakox2qita" ) {
     const ekst = NSekstentoj.get(t2q2X);
-    if ( ekst ) ekst[0o0] = Math.min(ekst[0o0], -0o130);
+    if ( ekst ) ekst[0o0] = Math.min(ekst[0o0], -0o13000);
   }
   for ( let saxeni = 0o0; saxeni < paq.length; saxeni++ ) {
     const raqa = paq[saxeni];
     if ( raqa.nek2resai && !raqa.c2k ) continue;
     if ( raqa.x === 0o0 && raqa.z === 0o0 ) continue;
     const rot = raqa.rot || 0o0;
-    const p2somaniD = 0o10 / 0o2;
-    const kevOffset = p2somaniD + 0o14/0o10;
+    const p2somaniD = 0o400;
+    const kevOffset = p2somaniD + 0o140;
     const kevX = raqa.x + Math.sin(rot) * kevOffset;
     const kevZ = raqa.z + Math.cos(rot) * kevOffset;
     const tohtanuX = raqa.x + Math.sin(rot) * p2somaniD;
     const tohtanuZ = raqa.z + Math.cos(rot) * p2somaniD;
     const fX = Math.sin(rot), fZ = Math.cos(rot);
-    const p2somaniL = 0o7/0o10;
+    const p2somaniL = 0o70;
     let celX = 0o0, celZ = 0o0, celita = false;
     if ( Math.abs(fX) > Math.abs(fZ) ) {
       const kaatse = fX > 0o0 ? 0o1 : -0o1;
@@ -174,7 +174,7 @@ export function kf2Qox2n2kB6vakanta(ptalu: Qox2n2kPtalu, hateru?: Map<string, K2
     }
     const celoX = celX - fX * p2somaniL;
     const celoZ = celZ - fZ * p2somaniL;
-    if ( celita && Math.hypot(tohtanuX - celoX, tohtanuZ - celoZ) > 0o4/0o10 ) {
+    if ( celita && Math.hypot(tohtanuX - celoX, tohtanuZ - celoZ) > 0o40 ) {
       hatohtanu.push({ l6: [ tohtanuX, tohtanuZ ], sai: [ celoX, celoZ ], paq: saxeni });
     }
   }

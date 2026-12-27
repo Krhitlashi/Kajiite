@@ -12,10 +12,10 @@ import { s2l2me1asaSakp6scasai, kf2C2kanu1asaS2l2me } from "../../skek2/qa12ke/h
 import { surGrid, K6H6ATRUAP2SOMANI } from "../../skek2/qa12ke/hak6h6/havecax2l.js";
 import { tsasatlakak, tsekeVeraTsasa } from "./p6kpu.js";
 
-const SL6DALIMO = 0o1/0o2 + 0o1/0o4;
+const SL6DALIMO = 0o40 + 0o20;
 
-const DIPLIMO = 0o1/0o4;
-const DIPDISTO = 0o6;
+const DIPLIMO = 0o20;
+const DIPDISTO = 0o600;
 
 const DEKLIVOLIMO = 0o1 + 0o1/0o20;
 
@@ -80,7 +80,7 @@ for ( let v = 0o0; v < HAKAS2KANTA.length; v++ ) {
   let maks = 0o0, maksQar = -0o1, kek2 = 0o0;
   for ( let k = 0o1; k < kas2kantaHasoza.length; k++ ) {
     const ne3ak2 = kas2kantaHasoza[k - 0o1], cutlu = kas2kantaHasoza[k];
-    if ( Math.hypot(ne3ak2.x2 - cutlu.x1, ne3ak2.z2 - cutlu.z1) > 0o10 ** -0o4 ) continue;
+    if ( Math.hypot(ne3ak2.x2 - cutlu.x1, ne3ak2.z2 - cutlu.z1) > 0o10 ** -0o2 ) continue;
 
     if ( distoAlVeb6kek(cutlu.x1, cutlu.z1) <= K6H6ATRUAP2SOMANI * 0o2 ) continue;
     kek2++;
@@ -91,9 +91,9 @@ for ( let v = 0o0; v < HAKAS2KANTA.length; v++ ) {
   let deklivoMaks = 0o0, deklivoQar: [ number, number ] | null = null;
   for ( const kek of kas2kantaHasoza ) {
     const sl6da = Math.abs(kek.y1 - kek.y0);
-    if ( sl6da < 0o1/0o1000 ) continue;
+    if ( sl6da < 0o1/0o10 ) continue;
     const sahakaniKek = Math.hypot(kek.x2 - kek.x1, kek.z2 - kek.z1);
-    if ( sahakaniKek < 0o1/0o1000 ) continue;
+    if ( sahakaniKek < 0o1/0o10 ) continue;
     const haga = sl6da / sahakaniKek;
     if ( haga > deklivoMaks ) {
       deklivoMaks = haga;
@@ -133,7 +133,7 @@ for ( let v = 0o0; v < HAKAS2KANTA.length; v++ ) {
     ( maks > SL6DALIMO ? "  ⚠" : "" ) +
     ` ｡ ſɭɜ ſɭ,w ɭl̀w ſȷw ${maksBurial.toFixed(0o3)}` +
     ( burialQar ? ` @${burialQar[0o0].toFixed(0o1)},${burialQar[0o1].toFixed(0o1)}` : "" ) +
-    ( maksBurial > 0o1/0o4 ? "  ⚠" : "" ) +
+    ( maksBurial > 0o20 ? "  ⚠" : "" ) +
     ( dipo ? ` ｡ ֭ſɭэ ſɭэ ŋᷠɹ ${dipo.jufu.toFixed(0o3)} @${dipo.x.toFixed(0o1)},${dipo.z.toFixed(0o1)}` : "" ) +
     ( dipo && dipo.jufu > DIPLIMO ? "  ⚠" : "" ) +
     ` ｡ ſɭᴜc̗ ɭʃɜ ʌ ֭ſɭᴜ ſ͔ɭᴜ ɭl̀ᴜ ${deklivoMaks.toFixed(0o2)}` +

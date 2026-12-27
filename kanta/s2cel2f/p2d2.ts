@@ -158,7 +158,7 @@ export function kf2Hap2d2( hasukf2qani: P2d2Hasukf2qani ): Hap2d2 {
       masax2z.tlunakRigardon(-b6teqX * 0o1/0o400, -b6teqY * 0o1/0o400);
     },
     ts2naVekep2: ( vekep2Kozunu, sef4 ) => {
-      if ( !masax2z.fsata() ) masax2z.tlunakZumon(( vekep2Kozunu - sef4 ) * 0o1/0o10);
+      if ( !masax2z.fsata() ) masax2z.tlunakZumon(( vekep2Kozunu - sef4 ) * 0o10);
     },
   });
 
@@ -210,7 +210,7 @@ export function kf2Hap2d2( hasukf2qani: P2d2Hasukf2qani ): Hap2d2 {
   p2t6zo.addEventListener("wheel", ( e ) => {
     if ( ( masax2z.supknu() !== "kata" && masax2z.supknu() !== "c2h2" ) || masax2z.fsata() ) return;
     e.preventDefault();
-    const vem2 = e.deltaMode === 0o2 ? e.deltaY * 0o16 : e.deltaMode === 0o1 ? e.deltaY * 0o4/0o10 : e.deltaY * 0o3/0o400;
+    const vem2 = e.deltaMode === 0o2 ? e.deltaY * 0o1600 : e.deltaMode === 0o1 ? e.deltaY * 0o40 : e.deltaY * 0o3/0o4;
     masax2z.tlunakZumon(vem2);
   }, { passive: false });
 

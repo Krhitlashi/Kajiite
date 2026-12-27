@@ -64,7 +64,7 @@ export function kf2Bufehazace(haxekuxa: number[], havecax2lani: number[],
   return zace;
 }
 
-export function p6zukaSkatolaCeqQan2k(zace: THREE.BufferGeometry, p6zukani = 0o1): void {
+export function p6zukaSkatolaCeqQan2k(zace: THREE.BufferGeometry, p6zukani = 0o1/0o100): void {
   const raqa = zace.getAttribute("position");
   const xiix2q = zace.getAttribute("normal");
   if ( !xiix2q ) zace.computeVertexNormals();
@@ -333,7 +333,7 @@ export function vakox2qKajVeldoi(geos: THREE.BufferGeometry[]): THREE.BufferGeom
   const raqa = vakox2qita.getAttribute("position") as THREE.BufferAttribute;
   const idxArr = vakox2qita.getIndex()!.array as Uint16Array | Uint32Array;
   const tv = raqa.count;
-  const p6zukani = 0o10000;
+  const p6zukani = 0o100;
   const bal2 = new Map<string, number>();
   const sef4Vecax2l = new Uint32Array(tv);
   let nv = 0o0;

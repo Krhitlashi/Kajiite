@@ -28,7 +28,7 @@ interface Fe1afTufo {
 
 const fe1afTufoCa1ara: Fe1afTufo[] = [];
 for ( let n2k = 0o0; n2k < N2K; n2k++ ) {
-  fe1afTufoCa1ara.push({ x: ( n2k % 0o400 ) - 0o200, z: Math.floor(n2k / 0o400) - 0o200, y: 0o0,
+  fe1afTufoCa1ara.push({ x: ( ( n2k % 0o400 ) - 0o200 ) * 0o100, z: ( Math.floor(n2k / 0o400) - 0o200 ) * 0o100, y: 0o0,
     p6zukX: 1.1, p6zukY: 1.3, p6zukZ: 1.2,
     s2weh2: 1.02, haga: 0.2, bs2: "lota" });
 }
@@ -101,7 +101,7 @@ vepaqVep2("mut6qWeh2 + tsasaVem2Tsiike", 0o1, () => {
 });
 
 vepaqVep2("ſןɔ ʌ ſɭɹ ſᶘɔ", 0o1, () => {
-  for ( let n2k = 0o0; n2k < N2K; n2k++ ) if ( fe1afTufoCa1ara[n2k].x < -0o1000 ) console.log("ſɭɜ ɭʃᴜ ʃɔ ʌ ⺓ ʌ }ʃɹƽ ⟅");
+  for ( let n2k = 0o0; n2k < N2K; n2k++ ) if ( fe1afTufoCa1ara[n2k].x < -0o100000 ) console.log("ſɭɜ ɭʃᴜ ʃɔ ʌ ⺓ ʌ }ʃɹƽ ⟅");
 });
 
 console.log(`( ɭʃɹ ʃᴜ ſɭɹ ſןɹ ) l6da=${l6da(0o0, 0o0).toFixed(0o3)} N=${N2K}`);

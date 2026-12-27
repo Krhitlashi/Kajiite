@@ -10,7 +10,7 @@ import { STUPARISERO, K6H6AEKSTERAP2SOMANI }
   from "../../skek2/qa12ke/hak6h6/havecax2l.js";
 import type { Kas2kantaDitlakak } from "../../skek2/qa12ke/hak6h6/hahunaq.js";
 
-const TOLERO = 0o1 / 0o200;
+const TOLERO = 0o1 / 0o2;
 
 const t6g6 = new THREE.MeshStandardMaterial({ color: 0xdddddd });
 const t6hna = new THREE.MeshStandardMaterial({ color: 0x999999 });
@@ -30,31 +30,31 @@ interface Kazo {
 const kazoj: Kazo[] = [
   { ksaka: "ſɭᴜc̗ ɭʃɜ ꞙɭц ｡ ֭ſɭᴜ ſ͔ɭᴜ x",
     knece: [ c2w2q(0o0), c2w2q(0o132), c2w2q(0o264), c2w2q(0o416) ],
-    mut6q: ( x ) => x * 0o1/0o2, sahakani: 0o10 },
+    mut6q: ( x ) => x * 0o1/0o2, sahakani: 0o1000 },
   { ksaka: "ſɭᴜc̗ ɭʃɜ ꞙɭц ｡ ֭ſɭᴜ ſ͔ɭᴜ xz",
     knece: [ c2w2q(0o0), c2w2q(0o132), c2w2q(0o264), c2w2q(0o416) ],
-    mut6q: ( x, z ) => x * 0o1/0o2 + z * 0o1/0o4, sahakani: 0o10 },
+    mut6q: ( x, z ) => x * 0o1/0o2 + z * 0o1/0o4, sahakani: 0o1000 },
   { ksaka: "ſɭᴜc̗ ɭʃɜ ꞙɭц ｡ l̀ᴜ ſ͕ɭɜ ʌ j͑ʃɜ j͑ʃƨɹ",
     knece: [ c2w2q(0o0), c2w2q(0o132), c2w2q(0o264), c2w2q(0o416) ],
-    mut6q: ( x, z ) => 0o4 - Math.hypot(x, z) * 0o1/0o2, sahakani: 0o10 },
+    mut6q: ( x, z ) => 0o400 - Math.hypot(x, z) * 0o1/0o2, sahakani: 0o1000 },
   { ksaka: "ſɭᴜc̗ ɭʃɜ ɿ ʌ T ｡ ֭ſɭᴜ ſ͔ɭᴜ x",
     knece: [ c2w2q(0o0), c2w2q(0o132), c2w2q(0o264) ],
-    mut6q: ( x ) => x * 0o1/0o2, sahakani: 0o10 },
+    mut6q: ( x ) => x * 0o1/0o2, sahakani: 0o1000 },
   { ksaka: "ſɭᴜc̗ ɭʃɜ ꞙɭц ʌ jɟɜ ｡ ֭ſɭᴜ ſ͔ɭᴜ x",
     knece: [ c2w2q(0o36), c2w2q(0o170), c2w2q(0o322), c2w2q(0o454) ],
-    mut6q: ( x ) => x * 0o1/0o2, sahakani: 0o10 },
+    mut6q: ( x ) => x * 0o1/0o2, sahakani: 0o1000 },
   { ksaka: "ſɭᴜc̗ ɭʃɜ ɔı ｡ ֭ſɭᴜ ſ͔ɭᴜ x",
     knece: [ c2w2q(0o0), c2w2q(0o264) ],
-    mut6q: ( x ) => x * 0o1/0o2, sahakani: 0o10 },
+    mut6q: ( x ) => x * 0o1/0o2, sahakani: 0o1000 },
 ];
 
-const PASHO = 0o1/0o4;
+const PASHO = 0o20;
 let tutaMaks = 0o0;
 let tutaSenUv = 0o0;
 
 for ( const kazo of kazoj ) {
   const defs: Kas2kantaDitlakak[] = kazo.knece.map(([ dx, dz ]) =>
-    ( { pts: [ [ 0o0, 0o0 ], [ dx * kazo.sahakani, dz * kazo.sahakani ] ], w: 1.75 } as Kas2kantaDitlakak ));
+    ( { pts: [ [ 0o0, 0o0 ], [ dx * kazo.sahakani, dz * kazo.sahakani ] ], w: 0o160 } as Kas2kantaDitlakak ));
   const haveb6kek: [ number, number ][] = [ [ 0o0, 0o0 ] ];
   const k6h6L6da = kf2Veb6kekK6h6L6da(kazo.mut6q, [ { x: 0o0, z: 0o0, c2w2qa: kazo.knece } ]);
   const qena = new THREE.Scene();
@@ -81,7 +81,7 @@ for ( const kazo of kazoj ) {
     let ne3ak2 = NaN;
 
     for ( let r = 0o0; r < kazo.sahakani - TOLERO; r += PASHO ) {
-      rc.set(new THREE.Vector3(dx * r, 0o120, dz * r), new THREE.Vector3(0o0, -0o1, 0o0));
+      rc.set(new THREE.Vector3(dx * r, 0o12000, dz * r), new THREE.Vector3(0o0, -0o1, 0o0));
       const h = rc.intersectObjects(qena.children, true);
       if ( h.length === 0o0 ) { hanekexo++; ne3ak2 = NaN; continue; }
       const y = h[ 0o0 ].point.y;
@@ -92,8 +92,8 @@ for ( const kazo of kazoj ) {
       ne3ak2 = y;
     }
 
-    const rMouth = K6H6AEKSTERAP2SOMANI + 0o1/0o2;
-    rc.set(new THREE.Vector3(dx * rMouth, 0o120, dz * rMouth), new THREE.Vector3(0o0, -0o1, 0o0));
+    const rMouth = K6H6AEKSTERAP2SOMANI + 0o40;
+    rc.set(new THREE.Vector3(dx * rMouth, 0o12000, dz * rMouth), new THREE.Vector3(0o0, -0o1, 0o0));
     const h = rc.intersectObjects(qena.children, true);
     const y = h.length ? h[ 0o0 ].point.y : NaN;
     const c2w2q = Math.abs(y - b6qaiQafej2);

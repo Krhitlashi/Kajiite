@@ -36,17 +36,19 @@ export function vepaqTlexlefP2sa(qena: THREE.Scene,
   let slafK2fe = 0o0;
 
   hatXa3e.forEach(( xa3e ) => {
-    const l6da = ( 0o5/0o10 + xa3e.p6zukani * 0o3/0o10 ) * ( 0o6/0o10 + sakxoCasacakai() * 0o3/0o10 );
+    const l6da = ( 0o5/0o10 + xa3e.p6zukani * 0o3/0o10 ) * ( 0o60 + sakxoCasacakai() * 0o30 );
     xa3e.xa3eL6da = l6da;
     const sost2cel2saiTafkaqS2sabo = kf2S2sabo(sakxoCasacakai, 0o1/0o10, sakxoCasacakai() * Math.PI * 0o2);
+    xa3e.cepuC2w2q = new THREE.Vector3(0o0, 0o1, 0o0).applyQuaternion(sost2cel2saiTafkaqS2sabo);
     const kozui = new THREE.Vector3(xa3e.raq, xa3e.l6da, xa3e.kaq);
     const hafeRaqa = kf2HafeRaqa(kozui, sost2cel2saiTafkaqS2sabo);
 
     raqaQoxa.compose(hafeRaqa(new THREE.Vector3(0o0, l6da / 0o2, 0o0)), sost2cel2saiTafkaqS2sabo,
-      new THREE.Vector3(0o1, l6da, 0o1));
+      new THREE.Vector3(0o100, l6da, 0o100));
 
     const hatanek = 0o1 + ( ( sakxoCasacakai() * 0o2 ) | 0o0 );
     const ku1o = HASOST2CEL2SAIKU1O[hatanek - 0o1], sost2cel2sai = hatSost2cel2sai[hatanek - 0o1];
+    xa3e.ka5ikS2qena = ( l6daP6zukani ) => sost2cel2saiKa5ikS2qena(ku1o, l6daP6zukani) * 0o100;
     sost2cel2sai.setMatrixAt(sost2cel2sai.count++, raqaQoxa);
     for ( let tanekK2fe = 0o0; tanekK2fe < hatanek; tanekK2fe++ ) {
       const slafTanek = ku1o.slafTanek[tanekK2fe] - 0o1/0o2;

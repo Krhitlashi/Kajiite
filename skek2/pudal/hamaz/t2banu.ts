@@ -11,41 +11,41 @@ function t2banuWeh2Sost2(weh2Kozonu: number, weh2Koto: number): number {
   return weh2Sost2(0o20) << 0o20 | weh2Sost2(0o10) << 0o10 | weh2Sost2(0o0);
 }
 
-export const T2BANUSEFINI = 0o11/0o400;
-export const T2BANUL6DA = 0o14/0o1000;
+export const T2BANUSEFINI = 0o11/0o4;
+export const T2BANUL6DA = 0o3/0o2;
 
-export const T2BANUSEFIH6TUNI = 0o11/0o200;
-export const T2BANUL6DAH6TUNI = -0o13/0o1000;
-export const T2BANUJUFUH6TUNI = 0o117/0o1000;
+export const T2BANUSEFIH6TUNI = 0o11/0o2;
+export const T2BANUL6DAH6TUNI = -0o13/0o10;
+export const T2BANUJUFUH6TUNI = 0o117/0o10;
 
-export const TLAPIIWUPOSAIP2SOMANI = 0o24/0o1000;
-export const TLAPIIWUPOSAIL6DA = 0o21/0o1000;
-export const TLAPIIWUPOSAIFKABE = 0o6/0o1000;
-export const TLAPIIWUPOSAISAK = 0o2/0o1000;
+export const TLAPIIWUPOSAIP2SOMANI = 0o5/0o2;
+export const TLAPIIWUPOSAIL6DA = 0o21/0o10;
+export const TLAPIIWUPOSAIFKABE = 0o3/0o4;
+export const TLAPIIWUPOSAISAK = 0o1/0o4;
 export const TLAPIIWUPOSAISEFINI = 0o6/0o1000;
-export const TLAPIIWUPOSAIKOF = 0o2/0o1000;
-export const TLAPIIWUPOSAICTA = -0o1/0o2000;
+export const TLAPIIWUPOSAIKOF = 0o1/0o4;
+export const TLAPIIWUPOSAICTA = -0o1/0o20;
 export const TU5EKANIT2BANUSAISEFINI = 0o3/0o1000;
-export const TU5EKANIT2BANUSAIKOF = 0o2/0o1000;
-export const TU5EKANIT2BANUSAICTA = -0o1/0o2000;
+export const TU5EKANIT2BANUSAIKOF = 0o1/0o4;
+export const TU5EKANIT2BANUSAICTA = -0o1/0o20;
 export const TEZSAKVEK2FE = 0o14;
 
-export const W6QAP2SOMANI = 0o26/0o1000;
-export const W6QATAFKAQ = -0o64/0o1000;
-export const W6QASOST2 = -0o72/0o1000;
+export const W6QAP2SOMANI = 0o13/0o4;
+export const W6QATAFKAQ = -0o15/0o2;
+export const W6QASOST2 = -0o35/0o4;
 export const W6QASEFINI = 0o4/0o1000;
-export const W6QAKOF = 0o2/0o1000;
-export const W6QACTA = 0o1/0o1000;
+export const W6QAKOF = 0o1/0o4;
+export const W6QACTA = 0o1/0o10;
 export const W6QAVEPAT6 = 0o10;
 
-export const T2BANUKOF = 0o1/0o200;
+export const T2BANUKOF = 0o1/0o2;
 export const TU5EKANIT2BANUSAIPUF2 = 0o23/0o20;
-export const TU5EKANIT2BANUSAIHAZACE = 0o1/0o400;
+export const TU5EKANIT2BANUSAIHAZACE = 0o1/0o4;
 
 export const T2BANUP6KPUL6DA = T2BANUL6DAH6TUNI / Math.sqrt(
   T2BANUSEFIH6TUNI * T2BANUSEFIH6TUNI + T2BANUL6DAH6TUNI * T2BANUL6DAH6TUNI + T2BANUJUFUH6TUNI * T2BANUJUFUH6TUNI );
 
-export const TU5EKANIT2BANUSAISAK = 0o14/0o1000;
+export const TU5EKANIT2BANUSAISAK = 0o3/0o2;
 export const TU5EKANIT2BANUSAIFATA = 0o1/0o40;
 export const TU5EKANIT2BANUSAIK6H6H6TUNI = 0o72/0o10;
 export const TU5EKANIT2BANUSAIK6H6SAHAK = 0o253/0o1000;

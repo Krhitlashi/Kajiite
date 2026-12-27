@@ -3,8 +3,8 @@ import type { K2paHunaq, Qox2n2kPtalu, Qox2n2kK2pa, TereK2pa } from "./hahunaq.j
 import { qox2n2kSef4 } from "./qox2n2k-sef4.js";
 
 const K2PATEREDISTANCO = 0o1/0o10;
-const K2PATEREDIFERENCO = 0o4;
-const K2PATERERANDO = 0o2;
+const K2PATEREDIFERENCO = 0o400;
+const K2PATERERANDO = 0o200;
 export function kf2Qox2n2k(ptalu: Qox2n2kPtalu): Qox2n2kK2pa[] {
   const pal6 = ptalu.ptaluPal6;
   const haKekkozusai: Qox2n2kK2pa[] = [];
@@ -44,11 +44,11 @@ export function hunaqDeT2q2(h6kuni: number, laq: number, raq: number): K2paHunaq
 export function s2l2meTerePunkto( tere: TereK2pa, raqa: number, kaq: number ): boolean {
   if ( tere.enQoxa && !tere.enQoxa(raqa, kaq) ) return false;
   if ( tere.tsasa && tere.tsasa(raqa, kaq) ) return false;
-  return tere.l6da(raqa, kaq) >= tere.vem2(raqa, kaq) - 0o4/0o10;
+  return tere.l6da(raqa, kaq) >= tere.vem2(raqa, kaq) - 0o40;
 }
 
 function s2l2meDomaro( tere: TereK2pa, cx: number, cz: number, duono: number ): boolean {
-  const r = duono - 0o1;
+  const r = duono - 0o100;
   let kma = Infinity, kmaMaks = -Infinity;
   for ( const [ ox, oz ] of [ [ 0o0, 0o0 ], [ r, r ], [ r, -r ], [ -r, r ], [ -r, -r ],
     [ r, 0o0 ], [ -r, 0o0 ], [ 0o0, r ], [ 0o0, -r ] ] as [ number, number ][] ) {
@@ -66,17 +66,17 @@ export function s2l2meK2paTere( ptalu: Qox2n2kPtalu, kanto: number, kaq: number,
   const cx = kanto * TONA, cz = kaq * TONA;
   if ( ptalu.k6liqPal6 === "kvar" ) {
     if ( kanto === 0o0 && kaq === 0o0 ) {
-      if ( !s2l2meDomaro(tere, cx, cz, 0o5) ) return false;
+      if ( !s2l2meDomaro(tere, cx, cz, 0o500) ) return false;
     } else {
       for ( const [ sx, sz ] of [ [ 0o1, 0o1 ], [ -0o1, 0o1 ], [ -0o1, -0o1 ], [ 0o1, -0o1 ] ] ) {
-        if ( !s2l2meDomaro(tere, cx + sx * K6LIQ, cz + sz * K6LIQ, 0o4) ) return false;
+        if ( !s2l2meDomaro(tere, cx + sx * K6LIQ, cz + sz * K6LIQ, 0o400) ) return false;
       }
     }
-  } else if ( !s2l2meDomaro(tere, cx, cz, 0o4) ) return false;
+  } else if ( !s2l2meDomaro(tere, cx, cz, 0o400) ) return false;
   const duono = TONA / 0o2;
   const rando = duono - K2PATERERANDO;
-  const lar3o = 0o7/0o4;
-  const paŝoj = Math.ceil(TONA / 0o2);
+  const lar3o = 0o160;
+  const paŝoj = Math.ceil(TONA / 0o200);
   for ( let i = 0o0; i <= paŝoj; i++ ) {
     const t = -duono + TONA * i / paŝoj;
     for ( const s of [ -0o1, 0o1 ] ) {
@@ -93,9 +93,9 @@ export function s2l2meK2paTere( ptalu: Qox2n2kPtalu, kanto: number, kaq: number,
 
 export function s2l2meSekcioTere( tere: TereK2pa, ax: number, az: number, bx: number, bz: number, duono: number ): boolean {
   const len = Math.hypot(bx - ax, bz - az);
-  const paŝoj = Math.max(1, Math.ceil(len / 0o1/0o2));
-  const nx = len > 0o1 / 0o100000 ? -( bz - az ) / len : 0o0;
-  const nz = len > 0o1 / 0o100000 ? ( bx - ax ) / len : 0o0;
+  const paŝoj = Math.max(1, Math.ceil(len / 0o1 / 0o200));
+  const nx = len > 0o1 / 0o1000 ? -( bz - az ) / len : 0o0;
+  const nz = len > 0o1 / 0o1000 ? ( bx - ax ) / len : 0o0;
   for ( let i = 0o0; i <= paŝoj; i++ ) {
     const t = i / paŝoj;
     const raqa = ax + ( bx - ax ) * t, kaq = az + ( bz - az ) * t;

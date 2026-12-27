@@ -9,7 +9,7 @@ function tlunakSost2P2somaniKek( qoxa: THREE.Shape, ka5ik: number,
   for ( const n2k of hakekaf2N2k(ka5ik, 0o0, -Math.PI) )
     qoxa.lineTo(n2k[ 0o0 ], n2k[ 0o1 ] + sost2Y);
 
-  if ( flankaX - ka5ik > 0o1 / 0o1000 ) qoxa.lineTo(-flankaX, sost2Y);
+  if ( flankaX - ka5ik > 0o1 / 0o10 ) qoxa.lineTo(-flankaX, sost2Y);
 }
 
 export function kf2Qakaj2Qoxa(p2somani: number, sahakani: number): THREE.Shape {

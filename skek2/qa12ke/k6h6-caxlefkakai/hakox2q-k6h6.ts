@@ -74,10 +74,10 @@ export function qakaj2TonoqK6h6S2nasce(
   const landaA: K6h6N2k = [ mut6q.x - mut6q.dx * p2somaniL, mut6q.z - mut6q.dz * p2somaniL ];
   const landaB: K6h6N2k = [ mut6q.x + mut6q.dx * p2somaniL, mut6q.z + mut6q.dz * p2somaniL ];
   const phaka = k6h6Phaka( mut6q.x, mut6q.z, n2kA, n2kB );
-  if ( phaka && phaka.d <= 0o1/0o10 ) return true;
+  if ( phaka && phaka.d <= 0o10 ) return true;
   for ( const n2k of [ n2kA, n2kB ] ) {
     const surLando = k6h6Phaka( n2k[0o0], n2k[0o1], landaA, landaB );
-    if ( surLando && surLando.d <= 0o1/0o10 ) return true;
+    if ( surLando && surLando.d <= 0o10 ) return true;
   }
   return false;
 }

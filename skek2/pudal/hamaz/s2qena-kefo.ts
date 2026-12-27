@@ -42,7 +42,7 @@ export function s2qenaKefoHakek(): NonNullable<typeof s2qenaHavecax2lani> {
 
   const wepo3ac2wuc2sai = kf2Wepo3ac2wuc2sai();
 
-  const laz = new THREE.CylinderGeometry(0o44/0o1000, 0o60/0o1000, 0o140/0o1000, 0o14, 0o1);
+  const laz = new THREE.CylinderGeometry(0o11/0o2, 0o6, 0o14, 0o14, 0o1);
   laz.translate(0o0, LAZL6DA, 0o0);
   const wepoHakek: THREE.BufferGeometry[] = [ wepo3ac2wuc2sai, laz ];
 
@@ -68,12 +68,12 @@ export function s2qenaKefoHakek(): NonNullable<typeof s2qenaHavecax2lani> {
 
   const hatama = kf2SoqTama();
 
-  const TAMASOQTESAIKA5IK = 0o11/0o200;
+  const TAMASOQTESAIKA5IK = 0o11/0o2;
 
-  const TAMASOQTESAIKA5IKKOTO = 0o50/0o1000;
+  const TAMASOQTESAIKA5IKKOTO = 0o5;
   const TAFANITAMCESAIL6DAKOZONU = TAFANITAMCESAIL6DA;
 
-  const TAMAKA5IKKOTO = 0o1/0o4;
+  const TAMAKA5IKKOTO = 0o20;
   const TAMASOQTESAIKOZONU = TAFANITAMCESAIL6DAKOZONU - TAMAKA5IKKOTO;
   const TAFANITAMCESAIVEM2 = TAFANITAMCESAIL6DAKOZONU / TAMASOQTESAIKOZONU;
 
@@ -81,13 +81,13 @@ export function s2qenaKefoHakek(): NonNullable<typeof s2qenaHavecax2lani> {
   const tamasoqtesaiTeru = kf2Cac2sexQan2k(kf2SoqteLazaHakek(TAMASOQTESAIKA5IK, TAFANITAMCESAIKA5IK, 0o0,
     TAFANITAMCESAIL6DAKOZONU, 0o60, 0o4, 0o0, 0o0, true), 0o0, TAFANITAMCESAIVEM2);
 
-  const jufuH6tuni = 0o3/0o200;
+  const jufuH6tuni = 0o3/0o2;
   const tamasoqtesaiMaltik = kf2SoqteLazaHakek(TAFANITAMCESAIKA5IK, TAMASOQTESAIKA5IKKOTO, TAFANITAMCESAIL6DAKOZONU,
-    TAMASOQTESAIKOZONU, 0o60, 0o4, jufuH6tuni, 0o10/0o1000, false);
+    TAMASOQTESAIKOZONU, 0o60, 0o4, jufuH6tuni, 0o1, false);
   kf2Cac2sexQan2k(tamasoqtesaiMaltik, TAFANITAMCESAIVEM2, 0o1);
   tamasoqtesaiMaltik.translate(0o0, -TAFANITAMCESAIL6DAKOZONU, 0o0);
 
-  const tamasoqtesaiTafanitamcesai = kf2L6kCeq([ 0o0, 0o0, -0o3/0o1000 ], TAFANITAMCESAIKA5IK, 0o7/0o10);
+  const tamasoqtesaiTafanitamcesai = kf2L6kCeq([ 0o0, 0o0, -0o3/0o10 ], TAFANITAMCESAIKA5IK, 0o7/0o10);
   s2qenaHavecax2lani = {
 
     wepo,

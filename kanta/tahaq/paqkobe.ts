@@ -9,10 +9,10 @@ import type { VepaqSpec } from "../../skek2/hapaq/satalaj/hahunaq.js";
 
 const TAFKAQVEM2 = 0o2000;
 const TAFKAQ = Math.PI * 0o2 / TAFKAQVEM2;
-const PLOSTEQ = 0o200;
+const PLOSTEQ = 0o20000;
 // j͑ʃ'ɔ ſɟᴜ ı],ɹͷ̗ ʌ ֭ſɭэ ſɭw }ʃꞇ ⟅
-const VEPAT6 = 0o1/0o4;
-const M2M2 = 0o3/0o10;
+const VEPAT6 = 0o20;
+const M2M2 = 0o30;
 
 interface Mura { x: number; z: number; kos: number; sin: number; hw: number; hd: number; psaz: number; teru: number; ka5ik: number }
 
@@ -29,7 +29,7 @@ export function kf2Paqkobe( hatspec: VepaqSpec[] ): Paqkobe {
     // j͑ʃ'ɔ ſɟᴜ ı],ɹͷ̗ ʌ j͑ʃɔ ſȷꞇ }ʃꞇ ⟅
     for ( const { y, hw, hd } of hatanekHavem2(spec.w, spec.d, spec.havem2, spec.b6k61oL6da) ) {
       const kozuiHw = hw - MURAKLINO - M2M2, kozuiHd = hd - MURAKLINO - M2M2;
-      if ( kozuiHw < 0o1/0o2 || kozuiHd < 0o1/0o2 ) continue;
+      if ( kozuiHw < 0o40 || kozuiHd < 0o40 ) continue;
       hamura.push({ x: spec.x, z: spec.z, kos: Math.cos(spec.rot), sin: Math.sin(spec.rot),
         hw: kozuiHw, hd: kozuiHd, psaz, teru: psaz + y + spec.b6k61oL6da - M2M2, ka5ik: Math.hypot(kozuiHw, kozuiHd) });
     }
@@ -59,7 +59,7 @@ export function kf2Paqkobe( hatspec: VepaqSpec[] ): Paqkobe {
     for ( const mura of hamura ) {
       const dx = mura.x - cx, dz = mura.z - cz;
       const h6kuni = Math.hypot(dx, dz);
-      if ( h6kuni > PLOSTEQ || h6kuni <= mura.ka5ik + 0o1 || mura.teru <= cy ) continue;
+      if ( h6kuni > PLOSTEQ || h6kuni <= mura.ka5ik + 0o100 || mura.teru <= cy ) continue;
       const sost2 = Math.atan2(dz, dx), p2somani = Math.asin(mura.ka5ik / h6kuni);
       const saxeKek = Math.ceil(( sost2 - p2somani ) / TAFKAQ), tlakakKek = Math.floor(( sost2 + p2somani ) / TAFKAQ);
       let xaqadi = vefalSaxe(mura, Math.cos(saxeKek * TAFKAQ), Math.sin(saxeKek * TAFKAQ));
@@ -96,7 +96,7 @@ export function kf2Paqkobe( hatspec: VepaqSpec[] ): Paqkobe {
       const h6kuni = Math.sqrt(dx * dx + dz * dz);
       const surok = ka5ik + 0o2 * VEPAT6;
       const saxe = h6kuni - surok;
-      if ( saxe < 0o1 ) return false;
+      if ( saxe < 0o100 ) return false;
       const teruKek = y + surok - cy, psazKek = y - surok - cy;
       const teru = teruKek / ( teruKek > 0o0 ? saxe : h6kuni + surok );
       const psaz = psazKek / ( psazKek < 0o0 ? saxe : h6kuni + surok );
@@ -144,7 +144,7 @@ export interface PaqkobeKek { oxemani: THREE.Object3D; x: number; y: number; z: 
 export function kf2PaqkobeKanta( k2fcakuk: THREE.WebGLRenderer, hatspec: VepaqSpec[],
   kant2: PaqkobeKek[], hataxalaqaz: { hate: THREE.Object3D; l6da: number; ka5ik: number }[] ): PaqkobeKanta {
   const paqkobe = kf2Paqkobe(hatspec);
-  const hakant2 = kant2.filter(kek => kek.ka5ik < 0o60);
+  const hakant2 = kant2.filter(kek => kek.ka5ik < 0o6000);
   let n2k = 0o0, laqaziTlakak = false;
 
   const hunanu = k2fcakuk.shadowMap as unknown as { render: ( ...hat: unknown[] ) => void };

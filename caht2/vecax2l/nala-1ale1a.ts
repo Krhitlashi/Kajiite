@@ -16,9 +16,9 @@ const k2fe = ( i: number, defaŭlto: number ): number => {
 };
 
 function vem2(): void {
-  const n2k: [ number, number ][] = [ [ 0o0, 0o0 ], [ 0o12, 0o0 ] ];
+  const n2k: [ number, number ][] = [ [ 0o0, 0o0 ], [ 0o1200, 0o0 ] ];
   const h = ( x: number ): number => x * 0.2;
-  const p = kf2NivelanS2qena(n2k, 1.475, h, undefined, [ { x: 0o5, z: 0o0, l6da: 0o4 } ]);
+  const p = kf2NivelanS2qena(n2k, 94.4, h, undefined, [ { x: 0o500, z: 0o0, l6da: 0o400 } ]);
   console.log(`ſɭэ }ʃᴜ ${p.sahakani} ｡ ſᶘᴜ j͐ʃɹ ${p.hal6da.length}`);
   for ( let i = 0o0; i < p.hal6da.length; i += 0o4 )
     console.log(`  s ${p.haxekuxa[ i ].toFixed(0o1)}` +
@@ -49,7 +49,7 @@ function s2qena(): void {
   const i = k2fe(0o3, 0o0);
   const v = m.hak6h6[ i ];
   if ( !v ) { console.log(`ſןɔ ʌ ſɭэ ֭ſɭэ ${i}`); return; }
-  const tona = k2fe(0o4, 0o2);
+  const tona = k2fe(0o4, 0o200);
   const p = m.s2qenaDe(i);
   console.log(`${i} ${v.ksaka} ｡ }ʃɹƽ ${m.hascac6[ i ].length}` +
     ` ｡ ſɭэ }ʃᴜ ${p.sahakani} ｡ ſɟɹƽ ${m.hacakukkaj2sai.length}`);
@@ -70,7 +70,7 @@ function ne1anesai(): void {
   const i = k2fe(0o3, 0o0);
   const v = m.hak6h6[ i ];
   if ( !v ) { console.log(`ſןɔ ʌ ſɭэ ֭ſɭэ ${i}`); return; }
-  const tona = k2fe(0o4, 0o2);
+  const tona = k2fe(0o4, 0o200);
   const p = m.s2qenaDe(i);
   const h6kuni = p.sahakani / ( p.hal6da.length - 0o1 );
   console.log(`ſɭэ ֭ſɭэ ${i} ${v.ksaka} ｡ ſɭэ }ʃᴜ ${p.sahakani}` +
@@ -90,10 +90,10 @@ function ne1anesai(): void {
 
 function kozu(): void {
   const X = k2fe(3, 0), Z = k2fe(4, 0);
-  const tona = k2fe(5, 0.5), cabole = k2fe(6, 3);
-  for ( let dz = -cabole; dz <= cabole + 0o10 ** -0o11; dz += tona ) {
+  const tona = k2fe(5, 0o40), cabole = k2fe(6, 0o300);
+  for ( let dz = -cabole; dz <= cabole + 0o10 ** -0o7; dz += tona ) {
     const x2pa: string[] = [];
-    for ( let dx = -cabole; dx <= cabole + 0o10 ** -0o11; dx += tona )
+    for ( let dx = -cabole; dx <= cabole + 0o10 ** -0o7; dx += tona )
       x2pa.push(l6da(X + dx, Z + dz).toFixed(1));
     console.log(`${( Z + dz ).toFixed(0o1)} ${x2pa.join(" ")}`);
   }

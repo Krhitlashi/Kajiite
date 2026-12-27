@@ -2,13 +2,13 @@
 
 import { bikubaPx01o, baz2Tona } from "../k2fe/fkabe.js";
 import { SKULPTAAKVANIVELO, SKULPTA, SKULPTAORIGINO, SKULPTAPASO } from "../mut6q-havop2/kxe.js";
-import { l6da, nex2caL6da, tsasaEltrancxo, kf2Akva } from "./mut6q-soza.js";
+import { l6da, nex2caL6da, tsasaEltrancxo, tsasaVem2, kf2Akva } from "./mut6q-soza.js";
 import type { LasKek2 } from "./1asa-vek2fe.js";
 
 const TSASAKA5IK = 0o11/0o4;
-const TANEKQUN2 = 0o3/0o20;
-const XALL6DA = 0o3/0o2;
-const TSASASOZA = 0o1/0o20;
+const TANEKQUN2 = 0o14;
+const XALL6DA = 0o140;
+const TSASASOZA = 0o4;
 
 export interface TsasaQoxa { vem2: number; k6liq: number }
 
@@ -59,15 +59,15 @@ export function tikTsasaQoxa(raqa: number, kaq: number): TsasaQoxa {
 // ⟨ ſᶘᴜ j͑ʃᴜ j͑ʃᴜꞇ ʌ j͐ʃэ ɭ(ᴜ 📃 ⟩
 export function tsasaVem2Qoxa(raqa: number, kaq: number): number {
   const tsasa = tikTsasaQoxa(raqa, kaq);
-  return tsasa.vem2 - ( 0o1 - baz2Tona(0o1/0o10, 0o3/0o10, tsasa.k6liq) ) * 0o2;
+  return tsasa.vem2 - ( 0o1 - baz2Tona(0o1/0o10, 0o3/0o10, tsasa.k6liq) ) * 0o200;
 }
 
 // ⟨ ſɟꞇ ʃɔ j͐ʃ ʌ ſɭɜ ſɭ,w j͑ʃᴜꞇ ʌ ɭʃᴜ }ʃɔƽ 📃 ⟩
 function tanekQoxa(l6daKek: number): number {
   if ( l6daKek <= 0o0 ) return l6daKek;
-  const tanek = Math.round(l6daKek), haga = l6daKek - tanek;
-  const qun2 = Math.max(0o0, Math.abs(haga) - TANEKQUN2) / ( 0o1/0o2 - TANEKQUN2 );
-  return tanek + Math.sign(haga) * qun2 * qun2 / 0o2;
+  const tanek = Math.round(l6daKek / 0o100) * 0o100, haga = l6daKek - tanek;
+  const qun2 = Math.max(0o0, Math.abs(haga) - TANEKQUN2) / ( 0o40 - TANEKQUN2 );
+  return tanek + Math.sign(haga) * qun2 * qun2 * 0o40;
 }
 
 export function l6daQoxa(raqa: number, kaq: number): number {
@@ -78,11 +78,60 @@ export function l6daQoxa(raqa: number, kaq: number): number {
   const tsasaKek = baz2Tona(0o1/0o20, 0o3/0o10, tsasa.k6liq);
   const tanek = tanekQoxa(l6daKek);
   const l6daVem2 = tanek + ( l6daKek - tanek ) * tsasaKek - catasaiL6da;
-  const xalVem2 = ( 0o1 - baz2Tona(0o0, XALL6DA, Math.abs(l6daVem2 - tsasa.vem2)) ) * tsasaKek * ( 0o1 - baz2Tona(0o0, 0o1/0o10, catasaiL6da) );
+  const xalVem2 = ( 0o1 - baz2Tona(0o0, XALL6DA, Math.abs(l6daVem2 - tsasa.vem2)) ) * tsasaKek * ( 0o1 - baz2Tona(0o0, 0o10, catasaiL6da) );
   if ( xalVem2 <= 0o0 ) return l6daVem2;
   const m2m2L6da = bikubaPx01o(kf2M2m2Hal6da(akva), SKULPTA,
     ( raqa - SKULPTAORIGINO[0o0] ) / SKULPTAPASO, ( kaq - SKULPTAORIGINO[0o1] ) / SKULPTAPASO);
   return l6daVem2 + ( m2m2L6da - l6daVem2 ) * xalVem2 * 0o7/0o10;
+}
+
+interface KozuL6da {
+  hal6da: ArrayLike<number>; hahaga: ArrayLike<number>; hac2ta: Uint8Array;
+  pal6: number; vek2fe: number; kos: number; sin: number;
+}
+
+let kozuL6daVop2: KozuL6da | null = null;
+
+// ⟨ ſɭɜ ſɭ,w ʌ j͐ʃэ ɭ(ᴜ 📃 ⟩
+export function k2reiKozuL6da(hal6da: ArrayLike<number>, hahaga: ArrayLike<number>,
+  hac2ta: Uint8Array, pal6: number, tafkaq: number): void {
+  kozuL6daVop2 = { hal6da, hahaga, hac2ta, pal6, vek2fe: Math.round(Math.sqrt(hac2ta.length)),
+    kos: Math.cos(tafkaq), sin: Math.sin(tafkaq) };
+}
+
+function kf2KozuSost2( raqa: number, kaq: number, hac2w2qKek: "hal6da" | "hahaga" ): number | null {
+  if ( !kozuL6daVop2 ) return null;
+  const { hac2ta, pal6, vek2fe, kos, sin } = kozuL6daVop2, hac2w2q = kozuL6daVop2[hac2w2qKek];
+  const sefiniN2k = ( raqa * kos - kaq * sin + pal6 / 0o2 ) / pal6 * vek2fe;
+  const kaqN2k = ( raqa * sin + kaq * kos + pal6 / 0o2 ) / pal6 * vek2fe;
+  const sefini = Math.floor(sefiniN2k), kaqKek = Math.floor(kaqN2k);
+  if ( sefini < 0o0 || kaqKek < 0o0 || sefini >= vek2fe || kaqKek >= vek2fe ) return null;
+  if ( hac2w2qKek === "hal6da" && hac2ta[kaqKek * vek2fe + sefini] === 0o1 ) return null;
+  const saxe = kaqKek * ( vek2fe + 0o1 ) + sefini, sost2 = saxe + vek2fe + 0o1;
+  const saxeVem2 = hac2w2q[saxe], k2feVem2 = hac2w2q[saxe + 0o1], sost2Vem2 = hac2w2q[sost2], tlakakVem2 = hac2w2q[sost2 + 0o1];
+  const sefiniW2d2 = sefiniN2k - sefini, kaqW2d2 = kaqN2k - kaqKek;
+  if ( ( sefini + kaqKek ) % 0o2 === 0o0 ) {
+    return kaqW2d2 > sefiniW2d2
+      ? saxeVem2 + ( tlakakVem2 - sost2Vem2 ) * sefiniW2d2 + ( sost2Vem2 - saxeVem2 ) * kaqW2d2
+      : saxeVem2 + ( k2feVem2 - saxeVem2 ) * sefiniW2d2 + ( tlakakVem2 - k2feVem2 ) * kaqW2d2;
+  }
+  return sefiniW2d2 + kaqW2d2 < 0o1
+    ? saxeVem2 + ( k2feVem2 - saxeVem2 ) * sefiniW2d2 + ( sost2Vem2 - saxeVem2 ) * kaqW2d2
+    : tlakakVem2 + ( sost2Vem2 - tlakakVem2 ) * ( 0o1 - sefiniW2d2 ) + ( k2feVem2 - tlakakVem2 ) * ( 0o1 - kaqW2d2 );
+}
+
+// ⟨ ſɭɜ ſɭ,w ʌ j͐ʃэ ɭ(ᴜ 📃 ⟩
+export function tikKozuL6da(raqa: number, kaq: number): number {
+  return kf2KozuSost2(raqa, kaq, "hal6da") ?? l6daQoxa(raqa, kaq);
+}
+
+export function tikKozuHaga(raqa: number, kaq: number): number {
+  return kf2KozuSost2(raqa, kaq, "hahaga") ?? 0o0;
+}
+
+// ⟨ ſᶘᴜ j͑ʃᴜ j͑ʃᴜꞇ ʌ j͐ʃэ ɭ(ᴜ 📃 ⟩
+export function tikKozuTsasa(raqa: number, kaq: number): number {
+  return kf2Akva() ? tsasaVem2Qoxa(raqa, kaq) : tsasaVem2(raqa, kaq);
 }
 
 // ⟨ ſᶘᴜ j͑ʃᴜ j͑ʃᴜꞇ j͐ʃ ʌ ſɭɜ ſɭ,w j͑ʃᴜꞇ ʌ j͐ʃэ ɭ(ᴜ 📃 ⟩
@@ -93,18 +142,18 @@ export function teruTsasa(raqa: number, kaq: number, l6daKek: number): number {
 // ⟪ ı],ᴜͷ̗ ꞁȷ̀ᴜꞇ ʌ ֭ſɭэ ſɭw }ʃꞇ 📃 ⟫
 
 export const XALKAGANI = 0o400;
-const KAGANIPAL6 = 0o1400;
-const KMAXAL = 0o100;
+const KAGANIPAL6 = 0o140000;
+const KMAXAL = 0o10000;
 
 // ⟨ ſ͕ɭɜᶗ‹ ꞁȷ̀ɹ }ʃɹƽ ꞁȷ̀ᴜꞇ ʌ ֭ſɭэ ſɭw }ʃꞇ 📃 ⟩
 function kf2XalH6kuni(hateru: Float32Array, vepat6ni: number): Float32Array {
   const pal6 = XALKAGANI;
-  const hah6kuni = new Float32Array(hateru.length).fill(0o2000);
+  const hah6kuni = new Float32Array(hateru.length).fill(0o200000);
   for ( let kek = 0o0; kek < hateru.length; kek++ ) {
     const sefini = kek % pal6;
     for ( const [ c2h2Pal6, k6ne ] of [ [ sefini > 0o0, -0o1 ], [ sefini < pal6 - 0o1, 0o1 ], [ kek >= pal6, -pal6 ], [ kek < hateru.length - pal6, pal6 ] ] as const ) {
       if ( !c2h2Pal6 || hateru[kek] > 0o0 === hateru[kek + k6ne] > 0o0 ) continue;
-      const h6kuni = Math.abs(hateru[kek]) / Math.max(Math.abs(hateru[kek] - hateru[kek + k6ne]), 0o1/0o1000) * vepat6ni;
+      const h6kuni = Math.abs(hateru[kek]) / Math.max(Math.abs(hateru[kek] - hateru[kek + k6ne]), 0o1/0o10) * vepat6ni;
       hah6kuni[kek] = Math.min(hah6kuni[kek], h6kuni);
     }
   }
@@ -114,8 +163,8 @@ function kf2XalH6kuni(hateru: Float32Array, vepat6ni: number): Float32Array {
       const kaq = c2w2qKaq ? kaqKek : pal6 - 0o1 - kaqKek;
       for ( let sefiniKek = 0o0; sefiniKek < pal6; sefiniKek++ ) {
         const sefini = c2w2qSefini ? sefiniKek : pal6 - 0o1 - sefiniKek, kek = kaq * pal6 + sefini;
-        const sefiniH6kuni = Math.min(sefini > 0o0 ? hah6kuni[kek - 0o1] : 0o2000, sefini < pal6 - 0o1 ? hah6kuni[kek + 0o1] : 0o2000);
-        const kaqH6kuni = Math.min(kaq > 0o0 ? hah6kuni[kek - pal6] : 0o2000, kaq < pal6 - 0o1 ? hah6kuni[kek + pal6] : 0o2000);
+        const sefiniH6kuni = Math.min(sefini > 0o0 ? hah6kuni[kek - 0o1] : 0o200000, sefini < pal6 - 0o1 ? hah6kuni[kek + 0o1] : 0o200000);
+        const kaqH6kuni = Math.min(kaq > 0o0 ? hah6kuni[kek - pal6] : 0o200000, kaq < pal6 - 0o1 ? hah6kuni[kek + pal6] : 0o200000);
         const haga = sefiniH6kuni - kaqH6kuni;
         const h6kuni = Math.abs(haga) >= vepat6ni ? Math.min(sefiniH6kuni, kaqH6kuni) + vepat6ni
           : ( sefiniH6kuni + kaqH6kuni + Math.sqrt(0o2 * vepat6ni * vepat6ni - haga * haga) ) / 0o2;
@@ -163,9 +212,9 @@ export function kf2XalKagani(): Float32Array {
   const kagani = new Float32Array(hateru.length * 0o4);
   for ( let kek = 0o0; kek < hateru.length; kek++ ) {
     const h6kuni = hah6kuni[kek], c2w2q = hateru[kek] > 0o0 ? 0o1 : -0o1;
-    let ruva = h6kuni + ( m2m2Tsiike[kek] - h6kuni ) * baz2Tona(0o4, 0o20, h6kuni);
-    ruva += ( m2m2Maha[kek] - ruva ) * baz2Tona(0o20, 0o60, h6kuni);
-    const ruvaMaha = Math.round(ruva / 0o10) * 0o10;
+    let ruva = h6kuni + ( m2m2Tsiike[kek] - h6kuni ) * baz2Tona(0o400, 0o2000, h6kuni);
+    ruva += ( m2m2Maha[kek] - ruva ) * baz2Tona(0o2000, 0o6000, h6kuni);
+    const ruvaMaha = Math.min(0o177000, Math.round(ruva / 0o1000) * 0o1000);
     kagani[kek * 0o4] = ruvaMaha;
     kagani[kek * 0o4 + 0o1] = ruva - ruvaMaha;
     kagani[kek * 0o4 + 0o2] = c2w2q * Math.min(KMAXAL, h6kuni);

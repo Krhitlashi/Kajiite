@@ -96,25 +96,26 @@ export function kf2AsfaSlafPukek(): THREE.MeshStandardMaterial {
 }
 
 // ⟨ j͑ʃͷ̗ᴜʞ ꞁȷ̀ᴜꞇ ʌ ſɭᴜ ſɭˬꞇƽ 📃 ⟩
-export const asfaSlafKa5ik = ( slafK2fe: number ): number => slafK2fe & 0o1 ? 0o7/0o10 : 0o5/0o10;
+export const asfaSlafKa5ik = ( slafK2fe: number ): number => slafK2fe & 0o1 ? 0o70 : 0o50;
 
 export const ASFASLAFWEH2 = [ 0xf8f8f8, 0xe8e8f8, 0xf8e8f8, 0xe8d8e8, 0xd8d8e8 ];
 
 // ⟨ ſȷƽᴜ ʃɔ j͑ʃᴜꞇ ʌ j͑ʃͷ̗ᴜʞ 📃 ⟩
-export function vepaqFkabeSlaf(fkabeSahakani = 0o2, sefini = 0o6/0o5, h6kuniHaxekuxa = 0o3/0o40): THREE.BufferGeometry {
-  const sahakani = 0o5/0o2, l6daVek2fe = 0o16, tapuVek2fe = 0o6, fkabeVek2fe = 0o10;
+export function vepaqFkabeSlaf(fkabeSahakani = 0o2, sefini = 0o600/0o5, h6kuniHaxekuxa = 0o6,
+  fkabeP6zukani = 0o2, x6miP6zukani = 0o1): THREE.BufferGeometry {
+  const sahakani = 0o240, l6daVek2fe = 0o16, tapuVek2fe = 0o6, fkabeVek2fe = 0o10;
   const hatKer: { l6daP6zukani: number; l6da: number; kaq: number; tafkaq: number }[] = [];
   let l6da = 0o0, kaq = 0o0, l6daP6zukani = 0o0;
   for ( let l6daK2fe = 0o0; l6daK2fe <= l6daVek2fe; l6daK2fe++ ) {
     const p2sadiP6zukani = 0o1 - Math.pow(0o1 - l6daK2fe / l6daVek2fe, 0o3/0o2);
     const vepat6ni = ( p2sadiP6zukani - l6daP6zukani ) / fkabeVek2fe;
     for ( let fkabeK2fe = 0o0; fkabeK2fe < fkabeVek2fe; fkabeK2fe++ ) {
-      const tafkaq = Math.pow(l6daP6zukani + ( fkabeK2fe + 0o1/0o2 ) * vepat6ni, 0o2) * fkabeSahakani;
+      const tafkaq = Math.pow(l6daP6zukani + ( fkabeK2fe + 0o1/0o2 ) * vepat6ni, fkabeP6zukani) * fkabeSahakani;
       l6da += Math.cos(tafkaq) * vepat6ni * sahakani;
       kaq += Math.sin(tafkaq) * vepat6ni * sahakani;
     }
     l6daP6zukani = p2sadiP6zukani;
-    hatKer.push({ l6daP6zukani, l6da, kaq, tafkaq: l6daP6zukani * l6daP6zukani * fkabeSahakani });
+    hatKer.push({ l6daP6zukani, l6da, kaq, tafkaq: Math.pow(l6daP6zukani, fkabeP6zukani) * fkabeSahakani });
   }
   const vepaqKaq = ( kaqVek2fe: number ): THREE.BufferGeometry => {
     const haxekuxa: number[] = [], qan2kCax2l: number[] = [], havecax2lani: number[] = [];
@@ -124,7 +125,7 @@ export function vepaqFkabeSlaf(fkabeSahakani = 0o2, sefini = 0o6/0o5, h6kuniHaxe
       for ( let tapuK2fe = 0o0; tapuK2fe <= tapuVek2fe; tapuK2fe++ ) {
         const tapuVem2 = tapuK2fe / tapuVek2fe * 0o2 - 0o1, pukazVem2 = tapuVem2 * tapuVem2;
         const h6kuni = pukazVem2 * kxaSefini * sefini * ( 0o5/0o10 - ker.l6daP6zukani * 0o3/0o10 )
-          + pukazVem2 * pukazVem2 * Math.sin(ker.l6daP6zukani * Math.PI * 0o6) * kxaSefini / 0o10
+          + pukazVem2 * pukazVem2 * Math.sin(ker.l6daP6zukani * Math.PI * 0o6) * kxaSefini * 0o10 * x6miP6zukani
           + kaqVek2fe * ( 0o1 - pukazVem2 ) * h6kuniHaxekuxa / 0o2 * Math.sqrt(kxaSefini * 0o2);
         haxekuxa.push(tapuVem2 * kxaSefini * sefini, ker.l6da + l6daC2w2q * h6kuni, ker.kaq + kaqC2w2q * h6kuni);
         qan2kCax2l.push(0o1/0o2 + tapuVem2 * kxaSefini, ker.l6daP6zukani);

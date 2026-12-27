@@ -50,7 +50,7 @@ export function vepaqNeq2qnHatoxemani(
       const b = vepaqNeq2qnPaga(qena, zace.pagapudal ?? 0o0, zace.x, zace.z, tsasaVem2Fn(zace.x, zace.z), p6zukani);
       if ( b ) hapaga.hapaga.push(b);
     } else if ( zace.pudal === "temek" ) {
-      const p = vepaqNeq2qnTemek(qena, zace.x, zace.z, l6daFn, zace.cabole ?? 0o4, p6zukani);
+      const p = vepaqNeq2qnTemek(qena, zace.x, zace.z, l6daFn, zace.cabole ?? 0o400, p6zukani);
       if ( p ) hatemek.hatemek.push(p);
     } else if ( zace.pudal === "npco" ) {
       const v = vefalSoqte(zace.soqte ?? 0o0);
@@ -61,7 +61,7 @@ export function vepaqNeq2qnHatoxemani(
       s2qena.natakatomasai.set(zace.x, havem2, zace.z);
       s2qena.hate.rotation.y = zace.s2sabo ?? 0o0;
       s2qena.kol2 = Math.random() * 0o104/0o10;
-      s2qena.seheni = 0o25/0o100 + Math.random() * 0o17/0o100;
+      s2qena.seheni = 0o25 + Math.random() * 0o17;
       qena.add(s2qena.hate);
       hanpco.push(s2qena);
     } else if ( zace.pudal === "s2kaj2" ) {
@@ -72,22 +72,22 @@ export function vepaqNeq2qnHatoxemani(
     } else if ( zace.pudal === "kekufxeso" ) {
       vepaqKekufxeso(qena, [ { x: zace.x, z: zace.z, s2sabo: zace.s2sabo ?? 0o0 } ], l6daFn, oraPukek);
     } else if ( zace.pudal === "spacosxipo" ) {
-      const spacoSupraStacio = HAVEM2K2FE.ka5asexazxipo * ( 0o155/0o40 )
-        + SXIPANIVELOJ * SXIPATIERO + 0o4;
+      const spacoSupraStacio = HAVEM2K2FE.ka5asexazxipo * 0o332
+        + SXIPANIVELOJ * SXIPATIERO + 0o400;
       const spacoL6da = l6daFn(zace.x, zace.z) + spacoSupraStacio;
       hatsaaf6k6k.push(vepaqKrasesxagxon(qena, zace.x, spacoL6da, zace.z, oraPukek, eniraPukek));
     } else if ( zace.pudal === "qaman2" || zace.pudal === "kawuk2" || zace.pudal === "kap2"
         || zace.pudal === "geqqa" || zace.pudal === "kasafeo" || zace.pudal === "ka5asexaz" ) {
       const hunaq = zace.pudal === "ka5asexaz" ? "ka5asexazxipo" : zace.pudal;
       const havem2 = hunaq === "ka5asexazxipo" ? HAVEM2K2FE.ka5asexazxipo : hunaq === "qaman2" ? 0o7 : hunaq === "kawuk2" ? 0o10 : 0o4;
-      const kakHaxekuxa = 0o10 * ( zace.p6zukani ?? 0o1 ), kakP2somani = kakHaxekuxa;
+      const kakHaxekuxa = 0o1000 * ( zace.p6zukani ?? 0o1 ), kakP2somani = kakHaxekuxa;
       vepaqPaq({
         x: zace.x, z: zace.z, type: hunaq, name: "zace",
         havem2, w: kakHaxekuxa, d: kakP2somani,
-        b6k61oL6da: hunaq === "ka5asexazxipo" ? 0o155/0o40
-          : hunaq === "kawuk2" ? 0o30/0o10 : hunaq === "kasafeo" ? 0o155/0o40 : 0o315/0o100,
+        b6k61oL6da: hunaq === "ka5asexazxipo" ? 0o332
+          : hunaq === "kawuk2" ? 0o300 : hunaq === "kasafeo" ? 0o332 : 0o315,
         rot: zace.s2sabo ?? 0o0, diamond: true, h0: l6daFn(zace.x, zace.z),
-        psaz: hunaq === "ka5asexazxipo" ? 0o0 : havem2, b6k61oL6daSub: 0o123/0o40,
+        psaz: hunaq === "ka5asexazxipo" ? 0o0 : havem2, b6k61oL6daSub: 0o246,
       }, qena, knasukf2qdalai, l6daFn);
     }
   }
@@ -101,13 +101,13 @@ export function vepaqNeq2qnHatoxemani(
   for ( const raqa of hatsaaf6k6k ) hamov.add(raqa.group);
   // ſɭɜ ı],ɹȝ ʌ ſɭᴜc̗ ɭʃɜ ſןᴜȝ ꞁȷ̀ᴜꞇ ⟅
   vakox2qNalaKox2qCakamaha(qena, qena.children.filter(zace => !ne3ak2Gefhacaht2.has(zace) && !hamov.has(zace)), {
-    natakatomasai: 0o100, sakKek: true, kobeNe: true,
+    natakatomasai: 0o10000, sakKek: true, kobeNe: true,
     ve3aq: ( mesh ) => !vetlaqotaj.has(mesh),
   });
   vakox2qNalaKox2qCakamaha(qena,
     qena.children.filter(zace => !ne3ak2Gefhacaht2.has(zace) && !hamov.has(zace)
       && zace.userData.kobeNe !== true), {
-      natakatomasai: 0o100,
+      natakatomasai: 0o10000,
       sakKek: true,
       ve3aq: ( mesh ) => vetlaqotaj.has(mesh),
     });

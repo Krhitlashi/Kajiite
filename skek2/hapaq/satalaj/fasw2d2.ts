@@ -75,19 +75,19 @@ export function tlunakSexieanKaatse(group: THREE.Group, name: string, hunaq: str
 
   const cac2sex = kf2S2banaCac2sex(ksakaAih(name, hunaq), { w: 0o300, h: 0o1516, weh2: "#ffffff" });
   cac2sex.wrapS = cac2sex.wrapT = THREE.ClampToEdgeWrapping;
-  const signaY = 0o1/0o100;
+  const signaY = 0o1;
 
   const sexieaGeo = sax0baPukazQan2k(new THREE.ExtrudeGeometry(
-    kf2SexieanQoxan(0o5/0o10, 0o24/0o10, 0o1/0o4, 0o1/0o10),
-    { depth: 0o5/0o40, bevelEnabled: false, curveSegments: 0o10 }));
+    kf2SexieanQoxan(0o50, 0o240, 0o20, 0o10),
+    { depth: 0o12, bevelEnabled: false, curveSegments: 0o10 }));
   const sexieo = new THREE.Mesh(
     sexieaGeo,
 
     sexieaVitro()
 );
-  sexieo.position.set(w * 0o13/0o40, signaY, d / 0o2 + 0o104/0o100 - 0o5/0o100); sexieo.castShadow = false; group.add(sexieo);
+  sexieo.position.set(w * 0o13/0o40, signaY, d / 0o2 + 0o104 - 0o5); sexieo.castShadow = false; group.add(sexieo);
 
-  const faceGeo = new THREE.ShapeGeometry(kf2SexieanQoxan(0o5/0o10, 0o24/0o10, 0o1/0o4, 0o1/0o10), 0o10);
+  const faceGeo = new THREE.ShapeGeometry(kf2SexieanQoxan(0o50, 0o240, 0o20, 0o10), 0o10);
   faceGeo.computeBoundingBox();
   const facePoz = faceGeo.getAttribute("position");
   const faceUV = faceGeo.getAttribute("uv");
@@ -103,5 +103,5 @@ export function tlunakSexieanKaatse(group: THREE.Group, name: string, hunaq: str
   }
   faceUV.needsUpdate = true;
   const face = new THREE.Mesh(faceGeo, sexieaS2bana(cac2sex));
-  face.position.set(w * 0o13/0o40, signaY, d / 0o2 + 0o112/0o100); group.add(face);
+  face.position.set(w * 0o13/0o40, signaY, d / 0o2 + 0o112); group.add(face);
 }

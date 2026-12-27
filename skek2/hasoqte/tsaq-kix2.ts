@@ -8,7 +8,7 @@ import { HASOQTE, type TsaqHaxe } from "./hasoqte.js";
 
 const TSAQKIXKOF = 0o1;
 const TSAQKIXPALUK = 0o12/0o10;
-const TSAQKIXC2W2Q = new THREE.Vector3(0o3, 0o2, 0o6);
+const TSAQKIXC2W2Q = new THREE.Vector3(0o300, 0o200, 0o600);
 
 export function kf2TsaqKix2( haxe: TsaqHaxe, weh2?: number ): HTMLCanvasElement {
   const qena = kf2KixQena(TSAQKIXKOF);

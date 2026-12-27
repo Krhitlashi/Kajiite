@@ -16,7 +16,7 @@ const t6hna = new THREE.MeshStandardMaterial({ color: 0x989898 });
 function defsPor(knece: readonly [ number, number ][]): Kas2kantaDitlakak[] {
   return knece.map(([ dx, dz ]) => {
     const sahakani = Math.hypot(dx, dz);
-    return { pts: [[ 0o0, 0o0 ], [ dx / sahakani * 0o10, dz / sahakani * 0o10 ]], w: 1.75 } as Kas2kantaDitlakak;
+    return { pts: [[ 0o0, 0o0 ], [ dx / sahakani * 0o1000, dz / sahakani * 0o1000 ]], w: 0o160 } as Kas2kantaDitlakak;
   });
 }
 
@@ -44,7 +44,7 @@ function atenduKovron( x: number, z: number, knece: [ number , number ][]): bool
     const m6na = x * ux + z * uz;
     const flanka = Math.abs(-x * uz + z * ux);
 
-    if ( m6na >= 0o0 && m6na <= K6H6ATRUAP2SOMANI - 0.02 && flanka <= K6H6AEKSTERAP2SOMANI - 0.02 ) return true;
+    if ( m6na >= 0o0 && m6na <= K6H6ATRUAP2SOMANI - 1.28 && flanka <= K6H6AEKSTERAP2SOMANI - 1.28 ) return true;
   }
   return false;
 }
@@ -54,19 +54,19 @@ function analizi(ksaka: string, qena: THREE.Scene, knece: [ number , number ][])
   const hanekexo: string[] = [];
   const duoblajHan2k: string[] = [];
   let duoblaj = 0o0, provitaj = 0o0;
-  const tona = (0o1/0o10);
-  const plosteq = K6H6ATRUAP2SOMANI + 0.02;
+  const tona = 0o10;
+  const plosteq = K6H6ATRUAP2SOMANI + 1.28;
   for ( let x = -plosteq; x <= plosteq; x += tona ) {
     for ( let z = -plosteq; z <= plosteq; z += tona ) {
       if ( !atenduKovron(x, z, knece) ) continue;
       provitaj++;
-      rc.set(new THREE.Vector3(x, 0o50, z), new THREE.Vector3(0o0, -0o1, 0o0));
+      rc.set(new THREE.Vector3(x, 0o5000, z), new THREE.Vector3(0o0, -0o1, 0o0));
       const h = rc.intersectObjects(qena.children, true);
       const hateru: number[] = [];
       for ( const p of h ) if ( p.face && Math.abs(p.face.normal.y) > (0o1/0o2) ) hateru.push(p.point.y);
       hateru.sort((a, b) => b - a);
       for ( let i = 0o1; i < hateru.length; i++ ) {
-        if ( Math.abs(hateru[i - 0o1] - hateru[i]) < 0o10 ** -0o4 ) {
+        if ( Math.abs(hateru[i - 0o1] - hateru[i]) < 0o10 ** -0o2 ) {
           duoblaj++;
           duoblajHan2k.push(`${x.toFixed(0o2)},${z.toFixed(0o2)}`);
           break;
@@ -101,9 +101,9 @@ function filletTsaletsa( xaqadi: Knece, p2sadi: Knece, delta: number, p2somani: 
   const cx = ( t * p2sadi.uz - xaqadi.uz * t ) / det;
   const cz = ( xaqadi.ux * t - t * p2sadi.ux ) / det;
   const dist = ( cx - xaqadi.ux * t ) * xaqadi.nx + ( cz - xaqadi.uz * t ) * xaqadi.nz;
-  if ( dist <= K6H6AEKSTERAP2SOMANI + 0o1 / 0o2000 ) return null;
+  if ( dist <= K6H6AEKSTERAP2SOMANI + 0o1 / 0o20 ) return null;
   const r = dist - p2somani;
-  if ( r <= 0o1 / 0o2000 ) return null;
+  if ( r <= 0o1 / 0o20 ) return null;
   const p0x = xaqadi.ux * t + xaqadi.nx * p2somani;
   const p0z = xaqadi.uz * t + xaqadi.nz * p2somani;
   const p1x = p2sadi.ux * t - p2sadi.nx * p2somani;
@@ -130,7 +130,7 @@ function kamauMolon( ksaka: string, knece: Knece[] ): void {
     let surArko = 0o0;
     for ( const [ x, z ] of pukazj ) {
       const h6kuni = Math.hypot(x - fillet.cx, z - fillet.cz);
-      if ( Math.abs(h6kuni - fillet.r) > 0o1 / 0o50 ) continue;
+      if ( Math.abs(h6kuni - fillet.r) > 0o10 / 0o5 ) continue;
       let rel = ( Math.atan2(z - fillet.cz, x - fillet.cx) - fillet.phi0 )
         % ( Math.PI * 0o2 );
       if ( rel > Math.PI ) rel -= Math.PI * 0o2;

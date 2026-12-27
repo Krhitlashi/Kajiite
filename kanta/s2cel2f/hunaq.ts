@@ -89,9 +89,9 @@ function kf2PaqCakamaha( paqCatlaq: string ): THREE.Object3D {
   const havem2 = HAVEM2K2FE[paqCatlaq] ?? 0o4;
   const spec: VepaqSpec = {
     x: 0o0, z: 0o0, type: paqCatlaq, name: paqCatlaq,
-    havem2, w: 0o10, d: 0o10,
-    b6k61oL6da: paqCatlaq === "ka5asexazxipo" || paqCatlaq === "kasafeo" ? 0o155/0o40
-      : paqCatlaq === "kawuk2" ? 0o30/0o10 : 0o315/0o100,
+    havem2, w: 0o1000, d: 0o1000,
+    b6k61oL6da: paqCatlaq === "ka5asexazxipo" || paqCatlaq === "kasafeo" ? 0o332
+      : paqCatlaq === "kawuk2" ? 0o300 : 0o315,
     rot: 0o0, h0: 0o0,
   };
   if ( paqCatlaq !== "ka5asexazxipo" ) spec.psaz = havem2;
@@ -155,6 +155,7 @@ function vepaqCel2Cakamaha( kf2Cel2: ( qena: THREE.Scene, hatCel2: {
 interface PagaHunaq {
   paga: Paga;
   tlak2: ( paga: Paga, stih2Vem2: number, stih2H6tuni: number ) => void;
+  k6taVem2: number;
 }
 
 const PAGAJ: PagaHunaq["tlak2"][] = [
@@ -162,7 +163,7 @@ const PAGAJ: PagaHunaq["tlak2"][] = [
   ( paga, stih2Vem2 ) => tlak2Mnemiopsa(paga, stih2Vem2),
   ( paga, stih2Vem2 ) => tlak2Lpuhasai(paga, stih2Vem2),
   ( paga, stih2Vem2, stih2H6tuni ) => tlak2Tq2wa(paga, stih2Vem2, stih2H6tuni),
-  ( paga, stih2Vem2 ) => tlak2Tolxu(paga, stih2Vem2),
+  ( paga, stih2Vem2, stih2H6tuni ) => tlak2Tolxu(paga, stih2Vem2, stih2H6tuni),
   ( paga, stih2Vem2 ) => tlak2Phane(paga, stih2Vem2),
   ( paga, stih2Vem2 ) => tlak2Pha3e(paga, stih2Vem2),
 ];
@@ -181,22 +182,20 @@ function kf2PagaCakamaha( pudalBahaskek2: number ): THREE.Object3D {
   paga.c2w2q = 0o0;
   paga.b6 = 0o0;
   paga.seheni = 0o225/0o10000;
-  PAGAHUNAQ.set(paga.hate2, { paga, tlak2: PAGAJ[pudalBahaskek2]! });
+  PAGAHUNAQ.set(paga.hate2, { paga, tlak2: PAGAJ[pudalBahaskek2]!, k6taVem2: pudalBahaskek2 === 0o4 ? 0o3/0o20 : 0o0 });
   return paga.hate2;
 }
 
 function kf2TemekCakamaha(): THREE.Object3D {
-  const hate2 = vepaqTemekCaceme();
-  const flughacaht2 = hate2.children.filter( kek => kek.name === "tsog2" );
-  const hatama = flughacaht2.map( tsogii => tsogii.getObjectByName("tama")! );
-  const nar2sa = hate2.getObjectByName("nar2sa")!;
+  const { hate2, ha3ap2 } = vepaqTemekCaceme();
+  hate2.scale.setScalar(0o100);
   const temek: Temek = {
-    hate2, flughacaht2, hatama, nar2sa,
+    hate2, ha3ap2,
     kanto: 0o0, ksoko: 0o0, ka5ik: 0o0, kozunuL6da: 0o0,
     seheni: 0o36/0o1000, xafanitapu: 0o0, c2w2q: 0o1,
-    tsutaXafanitapu: 0o0, tsutaSeheni: 0o17/0o10,
-    kawoni: 0o3/0o20, p6zukani: 0o1, tsutaL6dax6misai: 0o7/0o10,
-    tafkaq: 0o0, l6daVem2: 0o0, l6da: -0o2, l6daSeheni: 0o0, s2n2taStih2: 0o0,
+    tsutaXafanitapu: 0o0, tsutaSeheni: 0o7,
+    kawoni: 0o3/0o20, p6zukani: 0o100, tsutaL6dax6misai: 0o7/0o10,
+    tafkaq: 0o0, l6daVem2: 0o0, l6da: -0o200, l6daSeheni: 0o0, s2n2taStih2: 0o0,
   };
   TEMEKHUNAQ.set(hate2, temek);
   return hate2;
@@ -233,6 +232,7 @@ function k2reiPudalTahalaqaz( cakamaha: THREE.Object3D, k2fe: number, stih2H6tun
   const pagaHunaq = PAGAHUNAQ.get(cakamaha);
   if ( pagaHunaq ) {
     pagaHunaq.paga.hate2.rotation.set(0o0, 0o0, 0o0);
+    pagaHunaq.paga.k6taVem2 = k2fe === 0o0 ? 0o0 : pagaHunaq.k6taVem2;
     pagaHunaq.tlak2(pagaHunaq.paga, k2taKix2 * keh2, stih2H6tuni * keh2);
     return;
   }
@@ -301,13 +301,15 @@ const PUDALCAKAMAHA: Record<string, () => THREE.Object3D> = {
   pudalTlexlefhxakai: () => vepaqCel2Cakamaha(vepaqTlexlefhxakai),
   pudalTlexlefp2sai: () => vepaqCel2Cakamaha(vepaqTlexlefP2sa),
   pudalXabe: () => vepaqXabeCakamaha(0o0),
-  pudalAsfaXabe: () => vepaqXabeCakamaha(0o1),
+  pudalAsfaXabeBuk2: () => vepaqXabeCakamaha(0o1),
+  pudalAsfaXabeWuk2: () => vepaqXabeCakamaha(0o2),
+  pudalAsfaXabeCel2: () => vepaqXabeCakamaha(0o3),
   pudalF2ma: () => {
     const hate = new THREE.Group();
     const hatQoxa: [ THREE.BufferGeometry, THREE.Texture, number ][] = [
-      [ vepaqFe1afSoqQoxa(), kf2TokF2maCac2sex(), -0o12/0o10 ],
+      [ vepaqFe1afSoqQoxa(), kf2TokF2maCac2sex(), -0o120 ],
       [ vepaqF2maSoqQoxa(), kf2Kox2qSlafCac2sex(), 0o0 ],
-      [ vepaqXcabeSoqQoxa(), kf2XcabenLikenanCac2sex(), 0o12/0o10 ],
+      [ vepaqXcabeSoqQoxa(), kf2XcabenLikenanCac2sex(), 0o120 ],
     ];
     for ( const [ qoxaKefou, cac2sex, raq ] of hatQoxa ) {
       const cakamaha = new THREE.Mesh(qoxaKefou, kf2F2maPukek(cac2sex));
@@ -359,7 +361,9 @@ const HAPUDALWEH2: [ string, HunaqHat, string, PudalMut6q ][] = [
   [ "Tlexlefhxakai", "xa3e", "#a868c880", "iikzehziisla" ],
   [ "Tlexlefp2sai", "xa3e", "#c8b8e880", "iikzehziisla" ],
   [ "Xabe", "xa3e", "#78a86880", "t6lima" ],
-  [ "AsfaXabe", "xa3e", "#9858b880", "iikzehziisla" ],
+  [ "AsfaXabeBuk2", "xa3e", "#a868c880", "iikzehziisla" ],
+  [ "AsfaXabeWuk2", "xa3e", "#9858b880", "iikzehziisla" ],
+  [ "AsfaXabeCel2", "xa3e", "#8848a880", "iikzehziisla" ],
   [ "F2mafe1afai", "xa3e", "#b8c89880", "t6lima" ],
   [ "F2manl'asai", "xa3e", "#a8b88880", "t6lima" ],
   [ "F2mac6xai", "xa3e", "#d0c8a080", "t6lima" ],
@@ -400,7 +404,7 @@ interface Kaj2Hunaq {
 
 const KAJ2HUNAQ = new WeakMap<THREE.Object3D, Kaj2Hunaq>();
 const KAJ2K2TA = Math.PI + Math.PI / 0o10;
-const KAJ2HAL6DA = -0o2/0o10;
+const KAJ2HAL6DA = -0o20;
 
 function kf2Skek2Kaj2Cakamaha( haxe: "kozunu" | "satala" ): THREE.Object3D {
   const hate = new THREE.Group();
@@ -426,7 +430,7 @@ function k2reiSkek2Tahalaqaz( cakamaha: THREE.Object3D, k2fe: number, stih2H6tun
   const { s2qena, s2tani } = kaj2;
   if ( k2fe === 0o0 ) {
     s2qena.hate.visible = false;
-    s2tani.position.y = KAJ2HAL6DA + Math.sin(k2taKix2 * 0o61/0o100) * 0o2/0o100;
+    s2tani.position.y = KAJ2HAL6DA + Math.sin(k2taKix2 * 0o61/0o100) * 0o2;
     s2tani.rotation.x = Math.sin(k2taKix2 * 0o415/0o1000) * 0o2/0o100;
     s2tani.rotation.z = Math.sin(k2taKix2 * 0o453/0o1000) * 0o3/0o100;
     return;
@@ -505,8 +509,8 @@ function kf2HunaqKix2Kadro( hunaq: Hunaq ): HTMLCanvasElement {
   let h6kuni = new THREE.Box3().setFromObject(cakamaha);
   if ( h6kuni.isEmpty() ) {
     h6kuni = new THREE.Box3(
-      new THREE.Vector3(-0o1/0o2, 0o0, -0o1/0o2),
-      new THREE.Vector3(0o1/0o2, 0o1, 0o1/0o2),
+      new THREE.Vector3(-0o40, 0o0, -0o40),
+      new THREE.Vector3(0o40, 0o100, 0o40),
     );
   }
   return kf2KixKadro(qena, h6kuni);
@@ -676,8 +680,8 @@ export function laqaziHunaq( hunaq: Hunaq ): void {
     let h6kuni = new THREE.Box3().setFromObject(hate);
     if ( h6kuni.isEmpty() ) {
       h6kuni = new THREE.Box3(
-        new THREE.Vector3(-0o1/0o2, -0o1/0o2, -0o1/0o2),
-        new THREE.Vector3(0o1/0o2, 0o1/0o2, 0o1/0o2),
+        new THREE.Vector3(-0o40, -0o40, -0o40),
+        new THREE.Vector3(0o40, 0o40, 0o40),
       );
     }
     const sost2Vop2 = h6kuni.getCenter(new THREE.Vector3());
@@ -685,7 +689,7 @@ export function laqaziHunaq( hunaq: Hunaq ): void {
     hate.position.sub(sost2Vop2);
     hate.updateMatrixWorld(true);
     const sost2 = new THREE.Vector3();
-    const ka5ik = Math.max(h6kuni.getBoundingSphere(new THREE.Sphere()).radius, 0o1/0o100);
+    const ka5ik = Math.max(h6kuni.getBoundingSphere(new THREE.Sphere()).radius, 0o1);
     const kix2Vahakani = hunaqVulaKix2.clientWidth;
     const kix2L6da = hunaqVulaKix2.clientHeight;
     const kix2Hat2 = kix2Vahakani > 0o0 && kix2L6da > 0o0 ? kix2Vahakani / kix2L6da : 0o1;

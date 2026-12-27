@@ -104,17 +104,17 @@ export function kf2RondigitanDiamantanKapon(
   return kf2Xiix2qQan2k(teruni);
 }
 
-export function tlunakTsiitani12q(geos: THREE.BufferGeometry[], cX: number, cZ: number, yB: number, yT: number, sX: number, sZ: number, upward: boolean, s2sabo = 0o0, slaf = true, p6sca = 0o101/0o1000): void {
-  const out = 0o7/0o20;
-  const foraSub = 0o25/0o200;
+export function tlunakTsiitani12q(geos: THREE.BufferGeometry[], cX: number, cZ: number, yB: number, yT: number, sX: number, sZ: number, upward: boolean, s2sabo = 0o0, slaf = true, p6sca = 0o101/0o10): void {
+  const out = 0o34;
+  const foraSub = 0o25/0o2;
   const cXT = cX - sX * s2sabo, cZT = cZ - sZ * s2sabo;
   const b6k61oL6da = yT - yB;
 
   const kf2TalonanKkaxte = (): { curve: THREE.Curve<THREE.Vector3>; talonoS0: number } => {
     const yA = upward ? yB : yT;
-    const yS = upward ? yT - 0o1/0o4 : yB + 0o1/0o4;
-    const yF = upward ? yT + 0o3/0o10 : yB - 0o3/0o10;
-    const linia = ( b6k61oL6da - 0o1/0o100 ) / b6k61oL6da;
+    const yS = upward ? yT - 0o20 : yB + 0o20;
+    const yF = upward ? yT + 0o30 : yB - 0o30;
+    const linia = ( b6k61oL6da - 0o1 ) / b6k61oL6da;
     const teruX = cX + sX * ( p6sca - s2sabo * linia );
     const teruZ = cZ + sZ * ( p6sca - s2sabo * linia );
     const p0 = new THREE.Vector3(cX + sX * p6sca, yA, cZ + sZ * p6sca);
@@ -124,8 +124,8 @@ export function tlunakTsiitani12q(geos: THREE.BufferGeometry[], cX: number, cZ: 
     const c2w2q = new THREE.Vector3(dx, dy, dz).normalize();
     const hoko = new THREE.CubicBezierCurve3(
       p1,
-      p1.clone().addScaledVector(c2w2q, 0o3/0o20),
-      new THREE.Vector3(p2.x - sX * 0o3/0o20, p2.y + ( upward ? -0o1/0o40 : 0o1/0o40 ), p2.z - sZ * 0o3/0o20),
+      p1.clone().addScaledVector(c2w2q, 0o14),
+      new THREE.Vector3(p2.x - sX * 0o14, p2.y + ( upward ? -0o2 : 0o2 ), p2.z - sZ * 0o14),
       p2
 );
     const putho = new THREE.CurvePath<THREE.Vector3>();
@@ -137,26 +137,26 @@ export function tlunakTsiitani12q(geos: THREE.BufferGeometry[], cX: number, cZ: 
     return { curve: putho, talonoS0: tutaKkaxteSahakani > 0o0 ? Math.min(0o7/0o10, shaftLen / tutaKkaxteSahakani) : 0o0 };
   };
   const subtera = new THREE.QuadraticBezierCurve3(
-    new THREE.Vector3(cX + sX * foraSub, yT - 0o1/0o100, cZ + sZ * foraSub),
-    new THREE.Vector3(cXT + sX * foraSub, yB + 0o15/0o40, cZT + sZ * foraSub),
-    new THREE.Vector3(cXT + sX * out, yB - 0o3/0o10, cZT + sZ * out)
+    new THREE.Vector3(cX + sX * foraSub, yT - 0o1, cZ + sZ * foraSub),
+    new THREE.Vector3(cXT + sX * foraSub, yB + 0o32, cZT + sZ * foraSub),
+    new THREE.Vector3(cXT + sX * out, yB - 0o30, cZT + sZ * out)
 );
   const slafKek = upward || slaf ? kf2TalonanKkaxte() : null;
   const curve = slafKek ? slafKek.curve : subtera;
   const talonoS0 = slafKek ? slafKek.talonoS0 : 0o0;
-  const s = 0o7/0o40;
+  const s = 0o16;
   const H = new THREE.Vector3(sX, 0o0, sZ).normalize();
 
   const SEG = 0o40;
   const hajoqa = kf2Pilierhajoqan(curve, SEG, H);
   const hakek: THREE.BufferGeometry[] = [];
   if ( upward || slaf ) {
-    const finialaP6zuk = 0o1/0o10, finialaSefini = 0o1/0o10, tipSahakani = 0o1/0o100;
+    const finialaP6zuk = 0o1/0o10, finialaSefini = 0o1/0o10, tipSahakani = 0o1;
     hakek.push(kf2DiamantanSvingon(curve, SEG, s, hajoqa, talonoS0, finialaP6zuk, finialaSefini, tipSahakani));
 
     const kozunuKapo = kf2RondigitanDiamantanKapon(curve.getPointAt(0o0), hajoqa.tangents[0o0], hajoqa.Loj[0o0], hajoqa.Woj[0o0], s, 0o1, 0o1);
     const tipaSost2 = curve.getPointAt(0o1);
-    const tipaT2q2 = tipaSost2.clone().addScaledVector(hajoqa.tangents[SEG], -0o1/0o100);
+    const tipaT2q2 = tipaSost2.clone().addScaledVector(hajoqa.tangents[SEG], -0o1);
     const tlakakKapo = kf2RondigitanDiamantanKapon(tipaT2q2, hajoqa.tangents[SEG], hajoqa.Loj[SEG], hajoqa.Woj[SEG], s, finialaP6zuk, finialaSefini, true);
     geos.push(vakox2qKajVeldoi(hakek));
     geos.push(kozunuKapo, tlakakKapo);

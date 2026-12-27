@@ -7,7 +7,7 @@ export interface Qakaj2Platqoxa { x: number; z: number; w: number; d: number; ro
 
 export function kf2KolizianQox2n2k(hasap2: KoliziaCirklo[], qakaj2Hasap2ni: Qakaj2Platqoxa[]) {
 
-  const QOX2N2KK2PAPAL6 = 0o20;
+  const QOX2N2KK2PAPAL6 = 0o2000;
   const qox2n2kCa3aq = ( cx: number, cz: number ): number => ( cx + 0o10000 ) * 0o20000 + cz + 0o10000;
   const koliziaQox2n2k = new Map<number, number[]>();
   const qakaj2Qox2n2k = new Map<number, number[]>();
@@ -104,13 +104,13 @@ export function kf2KolizianQox2n2k(hasap2: KoliziaCirklo[], qakaj2Hasap2ni: Qaka
     for ( let surokK2p2 = 0o0; surokK2p2 < 0o3; surokK2p2++ ) {
       let surokX = 0o0, surokZ = 0o0;
       let qakaj2En = false;
-      const lape1 = lap2lQox2n2kB6(koliziaQox2n2k, koliziaVidita, raqa, kaq, kmaGpukazKoliziaR * 0o2 + 0o10, koliziaLape1Vop2);
+      const lape1 = lap2lQox2n2kB6(koliziaQox2n2k, koliziaVidita, raqa, kaq, kmaGpukazKoliziaR * 0o2 + 0o1000, koliziaLape1Vop2);
       for ( let k2feK2pa = 0o0; k2feK2pa < lape1.length; k2feK2pa++ ) {
         const ksiraniKak = hasap2[lape1[k2feK2pa]];
         const raqaH6kuni = raqa + surokX - ksiraniKak.x, kaqH6kuni = kaq + surokZ - ksiraniKak.z;
-        const hapaqPlosteq = ksiraniKak.r + 0o4/0o10;
+        const hapaqPlosteq = ksiraniKak.r + 0o40;
         const qakaj2H6kuni2 = raqaH6kuni * raqaH6kuni + kaqH6kuni * kaqH6kuni;
-        if ( qakaj2H6kuni2 < hapaqPlosteq * hapaqPlosteq && qakaj2H6kuni2 > ( 0o1/0o20000 ) * ( 0o1/0o20000 ) ) {
+        if ( qakaj2H6kuni2 < hapaqPlosteq * hapaqPlosteq && qakaj2H6kuni2 > ( 0o1/0o200 ) * ( 0o1/0o200 ) ) {
           const qakaj2 = Math.sqrt(qakaj2H6kuni2);
           const qaqun2 = hapaqPlosteq - qakaj2;
           surokX += ( raqaH6kuni / qakaj2 ) * qaqun2;
@@ -151,7 +151,7 @@ export function kf2KolizianQox2n2k(hasap2: KoliziaCirklo[], qakaj2Hasap2ni: Qaka
   }
 
   // ⟪ ſɭᴜ ∧ j͐ʃᴜ ∧ j͑ʃw ɽ͑ʃ'ɜƽ ∧ ꞁȷ̀ᴜꞇ ｡ k2feK2pa ｡ }ʃɔ ∧ ſɭᴜ ∧ ſɭᴜ ｡ ſɭᴜc̗ ɭʃɹ ｡ ſɟɔ ſןᴜȝ ｡ ſɭэ ∧ ſɟᴜ ∧ ſɭᴜ ｡ ſɭᴜ ∧ ſɟᴜ ∧ }ʃᴜ ｡ }ʃɔ ∧ ſɭᴜ ∧ ſɭᴜ ⟅ 📃 ⟫
-  function kf2Qakaj2nKolizionsai(raqa: number, kaq: number, y: number, qaqun2 = 0o3/0o10): { x: number; z: number } {
+  function kf2Qakaj2nKolizionsai(raqa: number, kaq: number, y: number, qaqun2 = 0o30): { x: number; z: number } {
     let kf2Raqa = raqa, kf2Kaq = kaq;
     for ( let surokK2p2 = 0o0; surokK2p2 < 0o3; surokK2p2++ ) {
       let kf2eK2paX = 0o0, kf2eK2paZ = 0o0;
@@ -164,7 +164,7 @@ export function kf2KolizianQox2n2k(hasap2: KoliziaCirklo[], qakaj2Hasap2ni: Qaka
         const qakaj2Raqa = raqH6kuniX * cosR - kaqH6kuniZ * sinR;
         const qakaj2Kaq = raqH6kuniX * sinR + kaqH6kuniZ * cosR;
         const sefiniP2sa2 = qakaj2.w / 0o2 + qaqun2, vk2fP2sa2 = qakaj2.d / 0o2 + qaqun2;
-        if ( Math.abs(qakaj2Raqa) < sefiniP2sa2 && Math.abs(qakaj2Kaq) < vk2fP2sa2 && y < qakaj2.y - 0o1/0o4 ) {
+        if ( Math.abs(qakaj2Raqa) < sefiniP2sa2 && Math.abs(qakaj2Kaq) < vk2fP2sa2 && y < qakaj2.y - 0o20 ) {
           const qaqun2X = sefiniP2sa2 - Math.abs(qakaj2Raqa), qaqun2Z = vk2fP2sa2 - Math.abs(qakaj2Kaq);
           let surokRaqa = 0o0, surokKaq = 0o0;
           if ( qaqun2X < qaqun2Z ) surokRaqa = ( qakaj2Raqa >= 0o0 ? 0o1 : -0o1 ) * qaqun2X;

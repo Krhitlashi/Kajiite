@@ -7,8 +7,8 @@ export function kf2C2xBaskek2Pik(kox2q: THREE.Object3D, c2xN2kVek2fe: { qan2kX: 
   const baskek2CakamahaVek2fe: M7xEro[] = [];
   if ( c2xN2kVek2fe.length === 0o0 ) return baskek2CakamahaVek2fe;
   const vop2 = PUSSXLEFOPIKCA1ARA[0o0];
-  const pikQoxa = new THREE.SphereGeometry(0o1, 0o10, 0o10);
-  const s2dalk2Qoxa = new THREE.SphereGeometry(0o1, 0o10, 0o6);
+  const pikQoxa = new THREE.SphereGeometry(0o100, 0o10, 0o10);
+  const s2dalk2Qoxa = new THREE.SphereGeometry(0o100, 0o10, 0o6);
   const pikPukek = new THREE.MeshStandardMaterial({
     color: vop2.weh2K2fe, transparent: true, opacity: 0o45 / 0o100, roughness: 0o15/0o100, depthWrite: false,
   });
@@ -23,14 +23,14 @@ export function kf2C2xBaskek2Pik(kox2q: THREE.Object3D, c2xN2kVek2fe: { qan2kX: 
     if ( Math.random() > 0o55/0o100 ) continue;
     const baskek2Cakamaha = new THREE.Group();
 
-    const c2xN2kL6da = c2xN2kSost2.c2xN2kL6da ?? ( 0o5/0o10 + c2xN2kSost2.sahakani * 0o3/0o10 ) * 0o17/0o20;
+    const c2xN2kL6da = c2xN2kSost2.c2xN2kL6da ?? ( 0o5/0o10 + c2xN2kSost2.sahakani * 0o3/0o10 ) * 0o74;
     const xaqadiTanekY = c2xN2kL6da * 0o3/0o10;
     const s2cel2L6da = c2xN2kL6da * 0o2/0o10;
     const sost2cel2saiR = ( 0o5/0o40 - ( xaqadiTanekY / c2xN2kL6da ) * 0o2/0o40 )
       * sost2cel2saiCet2Qoxa(xaqadiTanekY / c2xN2kL6da);
     const c2qS2karanu = Math.max(0o3/0o40, sost2cel2saiR / ( 0o13/0o40 ) * 0o11/0o10);
     const caxemaPsaz = c2xN2kSost2.pal6H + xaqadiTanekY - s2cel2L6da * 0o14/0o40;
-    const c2h2R = c2qS2karanu * 0o2/0o10;
+    const c2h2R = c2qS2karanu * 0o20;
     const baskek2Vek2fe = 0o3 + ( ( Math.random() * 0o3 ) | 0o0 );
     const tafkaq = Math.random() * Math.PI * 0o2;
     const p6zukani = 0o2/0o100 + Math.random() * 0o2/0o100;

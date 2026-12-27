@@ -22,7 +22,7 @@ export function kf2HerbaHamasurok( hasukf2qani: HatsiicaPusaHasukf2qani ): Hatsi
     { raq: 0o0, kaq: 0o0 }, { raq: 0o0, kaq: 0o0 }, { raq: 0o0, kaq: 0o0 }, { raq: 0o0, kaq: 0o0 },
   ];
   const hatsiicaHamasurok: TsiicaHamasurok[] = [];
-  const PUSAVIDO = 0o30;
+  const PUSAVIDO = 0o3000;
   const PUSAVIDO2 = PUSAVIDO * PUSAVIDO;
   const herbaHaqarSefini = [ 0o0, 0o0, 0o0, 0o0 ];
   const herbaHaqarL6da = [ 0o0, 0o0, 0o0, 0o0 ];

@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { K6H6ABORDASEFINI } from "../hak6h6/havecax2l.js";
 
-export const QAKAJ2KOZUNUASEFINI = 0o16/0o10;
+export const QAKAJ2KOZUNUASEFINI = 0o160;
 export const HAQAKAJ2OQASEFINI = K6H6ABORDASEFINI;
 
 export interface Qakaj2Qaroxema {

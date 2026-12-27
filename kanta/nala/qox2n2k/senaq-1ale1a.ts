@@ -16,7 +16,7 @@ export function validiQox2n2k(b6vakanta: Qox2n2kB6vakanta): Qox2n2kQoxa[] {
     }
   }
 
-  const p2somaniSefini = 0o10 / 0o2;
+  const p2somaniSefini = 0o400;
   for ( const hatohtanuSefini of hatohtanu ) {
     const [ laqL6, raqL6 ] = hatohtanuSefini.l6, [ laqSai, raqSai ] = hatohtanuSefini.sai;
     const limLaqKez = Math.min(laqL6, laqSai), limLaqSai = Math.max(laqL6, laqSai);
@@ -32,8 +32,8 @@ export function validiQox2n2k(b6vakanta: Qox2n2kB6vakanta): Qox2n2kQoxa[] {
 
   if ( ptalu.k6liqPal6 === "kvar" ) {
     const P2somaniTona = TONA / 0o2;
-    const kantoLaqKaq = ( laqHaxekuxa: number, raqHaxekuxa: number ) => hak6h6.some(k6h6Sefini => k6h6Sefini.kanto === "NS" && Math.abs(k6h6Sefini.haxekuxa - laqHaxekuxa) < 0o1/0o1000 && k6h6Sefini.l6 <= raqHaxekuxa && raqHaxekuxa <= k6h6Sefini.sai);
-    const kantoRaqSaq = ( raqHaxekuxa: number, laqHaxekuxa: number ) => hak6h6.some(k6h6Sefini => k6h6Sefini.kanto === "EW" && Math.abs(k6h6Sefini.haxekuxa - raqHaxekuxa) < 0o1/0o1000 && k6h6Sefini.l6 <= laqHaxekuxa && laqHaxekuxa <= k6h6Sefini.sai);
+    const kantoLaqKaq = ( laqHaxekuxa: number, raqHaxekuxa: number ) => hak6h6.some(k6h6Sefini => k6h6Sefini.kanto === "NS" && Math.abs(k6h6Sefini.haxekuxa - laqHaxekuxa) < 0o1/0o10 && k6h6Sefini.l6 <= raqHaxekuxa && raqHaxekuxa <= k6h6Sefini.sai);
+    const kantoRaqSaq = ( raqHaxekuxa: number, laqHaxekuxa: number ) => hak6h6.some(k6h6Sefini => k6h6Sefini.kanto === "EW" && Math.abs(k6h6Sefini.haxekuxa - raqHaxekuxa) < 0o1/0o10 && k6h6Sefini.l6 <= laqHaxekuxa && laqHaxekuxa <= k6h6Sefini.sai);
     for ( const [ kekLaq, kekRaq, kekHunaq ] of b6vakanta.haKekkozusai ) {
       if ( kekLaq === 0o0 && kekRaq === 0o0 ) continue;
       const kekLaqRaqa = kekLaq * TONA, kekRaqRaqa = kekRaq * TONA;
@@ -75,11 +75,11 @@ export function validiQox2n2k(b6vakanta: Qox2n2kB6vakanta): Qox2n2kQoxa[] {
   }
 
   if ( ptalu.k6liqPal6 === "kvar" ) {
-    const p2somaniL = 0o7/0o10;
+    const p2somaniL = 0o70;
     for ( const hatohtanuSefini of hatohtanu ) {
       const sahakani = Math.hypot(hatohtanuSefini.sai[0o0] - hatohtanuSefini.l6[0o0], hatohtanuSefini.sai[0o1] - hatohtanuSefini.l6[0o1]);
       const HatohtanuH6kuni = sahakani + p2somaniL;
-      if ( Math.abs(HatohtanuH6kuni - 0o10) > 0o1/0o1000 ) {
+      if ( Math.abs(HatohtanuH6kuni - 0o1000) > 0o1/0o10 ) {
         hajeqani.push({ s2kanta: "qaqun2", vop2lna: `ɽ͑ʃ'ᴜ ſ͕ɭᴜ ${hatohtanuSefini.paq} , ֭ſɭэ ſɭw }ʃꞇ ʌ ſɭэ ֭ſɭэ ${HatohtanuH6kuni.toFixed(0o1)} ≠ ꞙɭıɔ` });
       }
     }

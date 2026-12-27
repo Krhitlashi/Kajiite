@@ -45,7 +45,7 @@ vecax2lPare("px01oBikuba", 0o1, () => { let s = 0o0; for (let i = 0o0; i < 0o400
 vecax2lPare("knat6keqanuDelta", 0o1, () => { let s = 0o0; for (let i = 0o0; i < 0o400000; i++) s += l6daSef4(T, 0o300, 0o4, [-0o600, -0o600], (i % 0o1000) - 0o500, (i % 0o777) - 0o400); return s; },
   () => { let s = 0o0; for (let i = 0o0; i < 0o400000; i++) s += l6daH2y2k(T, 0o300, 0o4, [-0o600, -0o600], (i % 0o1000) - 0o500, (i % 0o777) - 0o400); return s; });
 
-const SX = 0o300 + 0o1, GR = 0o1400, PS = GR / 0o300;
+const SX = 0o300 + 0o1, GR = 0o140000, PS = GR / 0o300;
 const px = new Float32Array(SX * SX), pz = new Float32Array(SX * SX), hh = new Float32Array(SX * SX);
 { let p = 0o0; for (let j = 0o0; j < SX; j++) for (let i = 0o0; i < SX; i++) { px[p] = -GR / 0o2 + i * PS; pz[p] = -GR / 0o2 + j * PS; p++; } }
 const kol = new THREE.Color();

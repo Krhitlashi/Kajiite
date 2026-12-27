@@ -84,9 +84,9 @@ function kf2H6w6TafkaqFkabe(haxekuxa: number[], hacel2nu: number, vek2fe: number
 
 export function kf2H6w6MusoteCeq(): THREE.BufferGeometry {
 
-  const haka5ik = [ 0o104/0o400, 0o101/0o400, 0o75/0o400, 0o73/0o400, 0o71/0o400,
-    0o70/0o400, 0o70/0o400, 0o71/0o400, 0o73/0o400, 0o74/0o400, 0o74/0o400,
-    0o73/0o400, 0o71/0o400, 0o65/0o400, 0o40/0o400 ];
+  const haka5ik = [ 0o21, 0o101/0o4, 0o75/0o4, 0o73/0o4, 0o71/0o4,
+    0o16, 0o16, 0o71/0o4, 0o73/0o4, 0o17, 0o17,
+    0o73/0o4, 0o71/0o4, 0o65/0o4, 0o10 ];
   const hax2pa = haka5ik.length;
   const hacel2nu = 0o40;
   const haxekuxa: number[] = [];
@@ -106,11 +106,11 @@ export function kf2H6w6MusoteCeq(): THREE.BufferGeometry {
   }
 
   const hac2qCa1ara: [ number, number ][] = [
-    [ 0o135/0o100, 0o42/0o400 ],
-    [ 0o273/0o200, 0o36/0o400 ],
-    [ 0o136/0o100, 0o34/0o400 ],
-    [ 0o137/0o100, 0o33/0o400 ],
-    [ 0o275/0o200, 0o36/0o400 ],
+    [ 0o135, 0o21/0o2 ],
+    [ 0o273/0o2, 0o17/0o2 ],
+    [ 0o136, 0o7 ],
+    [ 0o137, 0o33/0o4 ],
+    [ 0o275/0o2, 0o17/0o2 ],
   ];
   for ( const [ l6da, ka5ik ] of hac2qCa1ara ) {
     for ( let bahaskek2Kozonu = 0o0; bahaskek2Kozonu <= hacel2nu; bahaskek2Kozonu++ ) {
@@ -135,23 +135,23 @@ export function kf2H6w6MusoteCeq(): THREE.BufferGeometry {
 export function kf2C2h2Ceq(): THREE.BufferGeometry {
 
   const hac2q: [ number, number, number, number ][] = [
-    [ C2H2YMALKMARO, 0o70/0o400, MUSOTEJUFU, 0o1 ],
-    [ 0o3/0o4,            0o66/0o400, MUSOTEJUFU, 0o1/0o2 ],
-    [ 0o167/0o200,        0o64/0o400, MUSOTEJUFU, 0o0 ],
-    [ 0o212/0o200,        0o60/0o400, MUSOTEJUFU, 0o0 ],
-    [ 0o241/0o200,        0o60/0o400, MUSOTEJUFU, 0o0 ],
-    [ 0o131/0o100,        0o55/0o400, MUSOTEJUFU, 0o0 ],
-    [ 0o132/0o100,        0o52/0o400, 0o31/0o40, 0o0 ],
-    [ 0o133/0o100,        0o44/0o400, 0o33/0o40, 0o0 ],
-    [ 0o134/0o100,        0o35/0o400, 0o1, 0o0 ],
-    [ 0o271/0o200,        0o31/0o400, 0o1, 0o0 ],
-    [ 0o135/0o100,        0o26/0o400, 0o44/0o40, 0o0 ],
-    [ 0o273/0o200,        0o25/0o400, 0o44/0o40, 0o0 ],
-    [ 0o274/0o200,        0o24/0o400, 0o44/0o40, 0o0 ],
-    [ 0o140/0o100,        0o24/0o400, 0o44/0o40, 0o0 ],
+    [ C2H2YMALKMARO, 0o16, MUSOTEJUFU, 0o1 ],
+    [ 0o60,            0o33/0o2, MUSOTEJUFU, 0o1/0o2 ],
+    [ 0o167/0o2,        0o15, MUSOTEJUFU, 0o0 ],
+    [ 0o105,        0o14, MUSOTEJUFU, 0o0 ],
+    [ 0o241/0o2,        0o14, MUSOTEJUFU, 0o0 ],
+    [ 0o131,        0o55/0o4, MUSOTEJUFU, 0o0 ],
+    [ 0o132,        0o25/0o2, 0o31/0o40, 0o0 ],
+    [ 0o133,        0o11, 0o33/0o40, 0o0 ],
+    [ 0o134,        0o35/0o4, 0o1, 0o0 ],
+    [ 0o271/0o2,        0o31/0o4, 0o1, 0o0 ],
+    [ 0o135,        0o13/0o2, 0o44/0o40, 0o0 ],
+    [ 0o273/0o2,        0o25/0o4, 0o44/0o40, 0o0 ],
+    [ 0o136,        0o5, 0o44/0o40, 0o0 ],
+    [ 0o140,        0o5, 0o44/0o40, 0o0 ],
   ];
 
-  const SOQTECTASOST2 = 0o1/0o10;
+  const SOQTECTASOST2 = 0o10;
   const soqteCtaSost2 = (tafkaq: number, n2k: number) => SOQTECTASOST2 * n2k * ( Math.cos(tafkaq) + 0o1 ) / 0o2;
   const hacel2nu = 0o24;
   const hax2pa = hac2q.length;

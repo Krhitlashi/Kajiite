@@ -31,7 +31,7 @@ function raqa( n2k: readonly K6h6N2k[], s: number ) {
     const a = n2k[k], b = n2k[k + 0o1];
     const sahakani = Math.hypot(b[0o0] - a[0o0], b[0o1] - a[0o1]);
     if ( s > kur + sahakani && k < n2k.length - 0o2 ) { kur += sahakani; continue; }
-    const t = sahakani < 0o10 ** -0o12 ? 0o0 : Math.max(0o0, Math.min(0o1, ( s - kur ) / sahakani));
+    const t = sahakani < 0o10 ** -0o10 ? 0o0 : Math.max(0o0, Math.min(0o1, ( s - kur ) / sahakani));
     const lx = -( b[0o1] - a[0o1] ) / ( sahakani || 0o1 ), lz = ( b[0o0] - a[0o0] ) / ( sahakani || 0o1 );
     return { x: a[0o0] + ( b[0o0] - a[0o0] ) * t, z: a[0o1] + ( b[0o1] - a[0o1] ) * t, lx, lz };
   }
@@ -47,11 +47,11 @@ for ( let k = 0o0; k < n2k.length - 0o1; k++ )
 const flanka = k6h6SefiniP2somani( HAKAS2KANTA[natakatomasai].sefini );
 console.log(`⟨ ${HAKAS2KANTA[natakatomasai].ksaka} ⟩ ｡ ſɭэ }ʃᴜ ${sahakani.toFixed(0o1)} ｡ ſɭɜc̗ ɭʃɜ ${flanka.toFixed(0o2)}`);
 const xaqadi = Number(process.argv[0o3] ?? 0o0), z2hak = Number(process.argv[0o4] ?? sahakani);
-for ( let s = xaqadi; s <= z2hak; s += 0o2 ) {
+for ( let s = xaqadi; s <= z2hak; s += 0o200 ) {
   const p = raqa(n2k, s);
   const sost2 = l6da(p.x, p.z);
   const radioj: string[] = [];
-  for ( const r of [ 0o1/0o2, 0o1, 0o2 ] ) {
+  for ( const r of [ 0o40, 0o100, 0o200 ] ) {
     let maks = -Infinity, qun2 = Infinity;
     for ( let i = 0o0; i < 0o20; i++ ) {
       const a = i * Math.PI * 0o2 / 0o20;

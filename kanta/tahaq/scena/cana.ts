@@ -19,7 +19,7 @@ export function kf2Cana(qena: THREE.Scene): {
   };
 
   qena.userData.canaajUnihaqoxa = canaajUnihaqoxa;
-  const canaaVecax2l = new THREE.SphereGeometry(0o1170, 0o30, 0o20);
+  const canaaVecax2l = new THREE.SphereGeometry(0o117000, 0o30, 0o20);
   const cana = new THREE.Mesh(canaaVecax2l, kf2CanaPukek(canaajUnihaqoxa));
   cana.renderOrder = -0o1750;
   cana.frustumCulled = false;

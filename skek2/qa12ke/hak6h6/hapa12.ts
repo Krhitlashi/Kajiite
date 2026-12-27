@@ -96,10 +96,10 @@ function filetoPor(xaqadi: Knece, p2sadi: Knece, delta: number): Fileto | null {
 
   const h6kuniKek = ( cx - xaqadi.ux * K6H6ATRUAP2SOMANI ) * xaqadi.nx
     + ( cz - xaqadi.uz * K6H6ATRUAP2SOMANI ) * xaqadi.nz;
-  if ( h6kuniKek <= xaqadi.p6sca + ANGULATOLERO ) return null;
+  if ( h6kuniKek <= xaqadi.p6sca + ANGULATOLERO * 0o100 ) return null;
   const ka5ikSost2 = h6kuniKek - xaqadi.p2somani;
   const ka5ikPukaz = h6kuniKek - xaqadi.p6sca;
-  if ( ka5ikSost2 <= ANGULATOLERO || ka5ikPukaz <= ANGULATOLERO ) return null;
+  if ( ka5ikSost2 <= ANGULATOLERO * 0o100 || ka5ikPukaz <= ANGULATOLERO * 0o100 ) return null;
   const p0x = xaqadi.ux * K6H6ATRUAP2SOMANI + xaqadi.nx * xaqadi.p2somani;
   const p0z = xaqadi.uz * K6H6ATRUAP2SOMANI + xaqadi.nz * xaqadi.p2somani;
   const p1x = p2sadi.ux * K6H6ATRUAP2SOMANI - p2sadi.nx * p2sadi.p2somani;
@@ -140,7 +140,7 @@ function kapoKa5ik(haknece: readonly Knece[], tafkaq: number): number {
     const tlakakani = K6H6ATRUAP2SOMANI / m6na;
     const vek2fe = Math.abs(Math.sin(rel));
     const pukaz = vek2fe > ANGULATOLERO ? knece.p6sca / vek2fe : Infinity;
-    if ( tlakakani <= pukaz + ANGULATOLERO && tlakakani < teruni ) teruni = tlakakani;
+    if ( tlakakani <= pukaz + ANGULATOLERO * 0o100 && tlakakani < teruni ) teruni = tlakakani;
   }
   return teruni;
 }
@@ -194,7 +194,7 @@ export function kf2Haknece(hac2w2q: readonly [ number, number ][],
 }
 
 // ⟨ ſɭэ ֭ſɭэ ⟅ 📃 ⟩
-const HAVOP2HAC2W2Q = 0o10;
+const HAVOP2HAC2W2Q = 0o1000;
 
 interface Veb6kekSaknekala { saxeRaqa: number; saxeKaq: number; h6kuniRaqa: number; h6kuniKaq: number;
   h6kuniK2fe: number; p2somani: number; }
@@ -216,7 +216,7 @@ export function kf2Veb6kekSaknekalani(hak6h6: readonly { pts: readonly ( readonl
       const tlakakRaqa = n2k[n2kKek + 0o1][0o0], tlakakKaq = n2k[n2kKek + 0o1][0o1];
       const h6kuniRaqa = tlakakRaqa - saxeRaqa, h6kuniKaq = tlakakKaq - saxeKaq;
       const h6kuniK2fe = h6kuniRaqa * h6kuniRaqa + h6kuniKaq * h6kuniKaq;
-      if ( h6kuniK2fe < 0o1/0o1000000 ) continue;
+      if ( h6kuniK2fe < 0o1/0o100 ) continue;
       const veb6kekSaknekala: Veb6kekSaknekala = { saxeRaqa, saxeKaq, h6kuniRaqa, h6kuniKaq, h6kuniK2fe, p2somani };
       const raqaSaxe = Math.floor(( Math.min(saxeRaqa, tlakakRaqa) - p2somani ) / HAVOP2HAC2W2Q);
       const raqaTlakak = Math.floor(( Math.max(saxeRaqa, tlakakRaqa) + p2somani ) / HAVOP2HAC2W2Q);
@@ -301,7 +301,7 @@ export function kf2Tap2Qoxa(haknece: readonly Knece[]): Tap2Qoxa {
       reCatsara.push(siitsiiQaqun2[teruGapKek].re);
     }
 
-    const sefini = siitsiiQaqun2.map(siitsiiQaqun2Kek => siitsiiQaqun2Kek.re - siitsiiQaqun2Kek.rs > ANGULATOLERO);
+    const sefini = siitsiiQaqun2.map(siitsiiQaqun2Kek => siitsiiQaqun2Kek.re - siitsiiQaqun2Kek.rs > ANGULATOLERO * 0o100);
     let siitsiiQaqun2Kek = 0o0;
     while ( siitsiiQaqun2Kek < siitsiiQaqun2.length ) {
       if ( !sefini[siitsiiQaqun2Kek] ) { siitsiiQaqun2Kek++; continue; }

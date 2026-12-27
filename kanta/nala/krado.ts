@@ -2,7 +2,7 @@
 
 import { SKULPTAORIGINO, SKULPTAPASO } from "../mut6q-havop2/kxe.js";
 
-export const KRADAPASO = 0o4;
+export const KRADAPASO = 0o400;
 
 export function kradaN2k( SkeK2V: number, paso: number = SKULPTAPASO, origino: number = 0o0 ): number {
   return origino + Math.round(( SkeK2V - origino ) / paso ) * paso;

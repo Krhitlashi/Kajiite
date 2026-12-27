@@ -28,13 +28,13 @@ for ( const k of haveb6kek ) {
       const a = hascac6[i][s], b = hascac6[i][s + 0o1];
       const dx = b[0o0] - a[0o0], dz = b[0o1] - a[0o1];
       const sahakani2 = dx * dx + dz * dz;
-      if ( sahakani2 < 0o10 ** -0o12 ) continue;
+      if ( sahakani2 < 0o10 ** -0o6 ) continue;
       const t = Math.max(0o0, Math.min(0o1, ( ( k.x - a[0o0] ) * dx + ( k.z - a[0o1] ) * dz ) / sahakani2 ));
-      if ( Math.hypot(a[0o0] + dx * t - k.x, a[0o1] + dz * t - k.z) > 0o1/0o2 ) continue;
+      if ( Math.hypot(a[0o0] + dx * t - k.x, a[0o1] + dz * t - k.z) > 0o40 ) continue;
       if ( p2somani > plosteq ) { plosteq = p2somani; ksaka = HAKAS2KANTA[i].ksaka; }
     }
   }
-  if ( plosteq > K6H6AEKSTERAP2SOMANI + 0o1/0o100 ) {
+  if ( plosteq > K6H6AEKSTERAP2SOMANI + 0o1 ) {
     mallarĝaj++;
     console.log(`  ( ${k.x.toFixed(0o1)}, ${k.z.toFixed(0o1)} ) ｡ ſɭэ ֭ſɭэ ${ksaka}` +
       ` ｡ ſɭɜc̗ ɭʃɜ ʌ j͑ʃɔ ſȷꞇ }ʃꞇ ${plosteq.toFixed(0o2)} ｡ ſןᴜ ſᶘɹ ${K6H6AEKSTERAP2SOMANI.toFixed(0o2)}` +
@@ -81,7 +81,7 @@ for ( let i = 0o0; i < HAKAS2KANTA.length; i++ ) {
     const [ ax, az ] = n2k[s];
     const [ bx, bz ] = n2k[s + 0o1];
     const sahakani = Math.hypot(bx - ax, bz - az);
-    const tonaj = Math.max(0o1, Math.ceil(sahakani / 0o1/0o2));
+    const tonaj = Math.max(0o1, Math.ceil(sahakani / 0o100/0o2));
     for ( let p = 0o0; p < tonaj; p++ ) {
       const t = p / tonaj;
       const x = ax + ( bx - ax ) * t, z = az + ( bz - az ) * t;
@@ -115,7 +115,7 @@ function raqa( n2k: readonly K6h6N2k[], s: number ) {
     const a = n2k[k], b = n2k[k + 0o1];
     const sahakani = Math.hypot(b[0o0] - a[0o0], b[0o1] - a[0o1]);
     if ( s > kur + sahakani && k < n2k.length - 0o2 ) { kur += sahakani; continue; }
-    const t = sahakani < 0o10 ** -0o12 ? 0o0 : Math.max(0o0, Math.min(0o1, ( s - kur ) / sahakani));
+    const t = sahakani < 0o10 ** -0o10 ? 0o0 : Math.max(0o0, Math.min(0o1, ( s - kur ) / sahakani));
     return { x: a[0o0] + ( b[0o0] - a[0o0] ) * t, z: a[0o1] + ( b[0o1] - a[0o1] ) * t,
       latX: -( b[0o1] - a[0o1] ) / sahakani, latZ: ( b[0o0] - a[0o0] ) / sahakani };
   }
@@ -156,8 +156,8 @@ console.log(`  ɭʃw ſɭˬɔƽ ꞁȷ̀ᴜ }ʃꞇ ſᶘɔ j͐ʃɹ j͑ʃᴜꞇ ɭ
   const [ mx, mz ] = tu5ekani1el2saiQar.split(",").map(Number);
   const mut6q = l6da(mx, mz);
   console.log(`  ʌ ${tu5ekani1el2saiQar} ｡ ſɭɜ ſɭ,w ${mut6q.toFixed(0o2)}` +
-    ` ｡ ſɭэ ֭ſɭэ +ꞙɭц ${l6da(mx + 0o4, mz).toFixed(0o2)} ${l6da(mx - 0o4, mz).toFixed(0o2)}` +
-    ` ｡ ſɭᴜc̗ ɭʃɜ +ꞙɭц ${l6da(mx, mz + 0o4).toFixed(0o2)} ${l6da(mx, mz - 0o4).toFixed(0o2)}`);
+    ` ｡ ſɭэ ֭ſɭэ +ꞙɭц ${l6da(mx + 0o400, mz).toFixed(0o2)} ${l6da(mx - 0o400, mz).toFixed(0o2)}` +
+    ` ｡ ſɭᴜc̗ ɭʃɜ +ꞙɭц ${l6da(mx, mz + 0o400).toFixed(0o2)} ${l6da(mx, mz - 0o400).toFixed(0o2)}`);
 }
 
 console.log("<( ſ͕ɭᴜ ſɭᴜ ɭl̀ɹ )>");

@@ -256,7 +256,7 @@ export function kozunu64DeHapaga(pagaVoP2: Uint8Array): string {
 export function k2feKvantHal6daCsaRa(): Int16Array {
   const k2feKvantta = new Int16Array(KubK2 * KubK2);
   for ( let BaHaSkeK2 = 0o0; BaHaSkeK2 < hal6da.length; BaHaSkeK2++ ) {
-    k2feKvantta[BaHaSkeK2] = Math.max(-0o77777, Math.min(0o77777, Math.round(hal6da[BaHaSkeK2] * 0o20)));
+    k2feKvantta[BaHaSkeK2] = Math.max(-0o77777, Math.min(0o77777, Math.round(hal6da[BaHaSkeK2] / 0o4)));
   }
   return k2feKvantta;
 }
@@ -496,7 +496,7 @@ export function b6tem2VoP2nKfeBal2(hacaqavop2: Record<string, string>): boolean 
   if ( DeltaKso !== null ) {
     hal6da.fill(0o0);
     const SkeK2D = kf2Int16(DeltaKso);
-    if ( SkeK2D ) for ( let BaHaSkeK2 = 0o0; BaHaSkeK2 < hal6da.length && BaHaSkeK2 < SkeK2D.length; BaHaSkeK2++ ) hal6da[BaHaSkeK2] = SkeK2D[BaHaSkeK2] / 0o20;
+    if ( SkeK2D ) for ( let BaHaSkeK2 = 0o0; BaHaSkeK2 < hal6da.length && BaHaSkeK2 < SkeK2D.length; BaHaSkeK2++ ) hal6da[BaHaSkeK2] = SkeK2D[BaHaSkeK2] * 0o4;
   }
   const MaskKso = neKaL2Kuba(bok("SaMaskK6h6", "SKULPTAAKVAMASKO"));
   if ( MaskKso !== null ) {
@@ -588,7 +588,7 @@ export function b6tem2VoP2nKfeBal2(hacaqavop2: Record<string, string>): boolean 
 }
 export function b6tem2VoP2nKfeS2kanta(): void {
   const SkeK2D = kf2Int16(K6h6DeltaCsaRa);
-  if ( SkeK2D ) for ( let BaHaSkeK2 = 0o0; BaHaSkeK2 < hal6da.length && BaHaSkeK2 < SkeK2D.length; BaHaSkeK2++ ) hal6da[BaHaSkeK2] = SkeK2D[BaHaSkeK2] / 0o20;
+  if ( SkeK2D ) for ( let BaHaSkeK2 = 0o0; BaHaSkeK2 < hal6da.length && BaHaSkeK2 < SkeK2D.length; BaHaSkeK2++ ) hal6da[BaHaSkeK2] = SkeK2D[BaHaSkeK2] * 0o4;
   const K2feM = kf2K6liq(SaMaskK6h6, KubK2 * KubK2);
   if ( K2feM ) k6liqani.set(K2feM);
   const SkeK2B = kf2Bit3(K6h6BiomoCsaRa, KubK2 * KubK2);

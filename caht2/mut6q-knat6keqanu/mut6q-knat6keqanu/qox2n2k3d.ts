@@ -105,7 +105,7 @@ function tsasaTlakak3D(N2kX: number, N2kZ: number): number {
 
 const VEB6KEKAKLINO = 0o1/0o4;
 const VEB6KEKARADIUSO = Math.hypot(K6H6ATRUAP2SOMANI, K6H6AEKSTERAP2SOMANI);
-const VEB6KEKACELO = 0o20;
+const VEB6KEKACELO = 0o2000;
 
 function c2kanuK6h6(SkeK2V: Knat6keqanuK6h6N2k): { Ca1araA: K6h6N2k; SkeK2B: K6h6N2k } | null {
   if ( !tsasaTseuni || SkeK2V.n2k.length < 0o2 ) return null;
@@ -113,8 +113,8 @@ function c2kanuK6h6(SkeK2V: Knat6keqanuK6h6N2k): { Ca1araA: K6h6N2k; SkeK2B: K6h
   const tsasa = tsekeTsasa;
   if ( tsasa(Ca1araA[0o0], Ca1araA[0o1]) || tsasa(SkeK2B[0o0], SkeK2B[0o1]) ) return null;
   const sahakani = Math.hypot(SkeK2B[0o0] - Ca1araA[0o0], SkeK2B[0o1] - Ca1araA[0o1]);
-  if ( sahakani < 0o10 ) return null;
-  const hapxeutso = Math.max(0o10, Math.round(sahakani));
+  if ( sahakani < 0o1000 ) return null;
+  const hapxeutso = Math.max(0o10, Math.round(sahakani / 0o100));
   let hatsasa = 0o0;
   for ( let BaHaSkeK2 = 0o0; BaHaSkeK2 <= hapxeutso; BaHaSkeK2++ ) {
     const KsoT = BaHaSkeK2 / hapxeutso;
@@ -136,7 +136,7 @@ export function vepaqTom6K6h6CsaRa3D(): void {
   const VoP2CsaRa: Kas2kantaDitlakak[] = [];
   for ( const SkeK2V of hak6h6() ) {
     if ( !SkeK2V.n2k || SkeK2V.n2k.length < 0o2 ) continue;
-    const Sukf2qita = SkeK2V.sefini || 0o7/0o2;
+    const Sukf2qita = SkeK2V.sefini || 0o340;
     const vop2ni: Kas2kantaDitlakak = { pts: SkeK2V.n2k.map(SkeK2P => [ SkeK2P[0o0], SkeK2P[0o1] ] as K6h6N2k),
       w: Sukf2qita / 0o2, hateruni: true };
     const c2kanu = c2kanuK6h6(SkeK2V);
@@ -155,7 +155,7 @@ export function vepaqTom6K6h6CsaRa3D(): void {
   const JeK2fe = VoP2CsaRa.length;
 // ⟪ ſɭэ ֭ſɭэ 🏙️ ⟫
 
-  const KRADAK6H6ASEFINI = 0o16/0o10;
+  const KRADAK6H6ASEFINI = 0o160;
   for ( const qox2n2k of vidotajHaqox2n2k() ) {
     const ofsX = qox2n2k.ofsX, ofsZ = qox2n2k.ofsZ;
     for ( const SkeK2R of qox2n2k.b6vakanta.hak6h6 ) {
@@ -209,7 +209,7 @@ export function vepaqTom6K6h6CsaRa3D(): void {
         if ( !ca1ara ) continue;
         for ( const tsiq of ca1ara ) {
           const h6kuni = Math.hypot(N2kX - tsiq.N2kX, N2kZ - tsiq.N2kZ);
-          if ( h6kuni > VEB6KEKARADIUSO + 0o10 ) continue;
+          if ( h6kuni > VEB6KEKARADIUSO + 0o1000 ) continue;
           l6da = Math.max(l6da, tsiq.l6da
             - VEB6KEKAKLINO * Math.max(0o0, h6kuni - VEB6KEKARADIUSO));
         }
@@ -252,16 +252,16 @@ export function vepaqTom6K6h6CsaRa3D(): void {
     hapukxe, s2sabo, hac2w2q, mut6qL6da);
   const SeleK6h6 = hak6h6()[sukf2qitaK6h6()];
   if ( SeleK6h6 && SeleK6h6.n2k.length ) {
-    const Sukf2qita = SeleK6h6.sefini || 0o7/0o2;
+    const Sukf2qita = SeleK6h6.sefini || 0o340;
     const P2t6CsaRa = SeleK6h6.n2k.map(SkeK2P => {
       const N2kX = SkeK2P[0o0], N2kZ = SkeK2P[0o1];
-      const l6da = k6h6TeruBaza(N2kX, N2kZ, Sukf2qita, mut6qL6da) + 0o15/0o10;
+      const l6da = k6h6TeruBaza(N2kX, N2kZ, Sukf2qita, mut6qL6da) + 0o150;
       return new THREE.Vector3(N2kX, l6da, N2kZ);
     });
     const kxe = sukf2qitaN2k();
     P2t6CsaRa.forEach(( P2t6, BaHaSkeK2 ) => {
       const marko = new THREE.Mesh(
-        new THREE.SphereGeometry(kxe === BaHaSkeK2 ? 0o24/0o10 : 0o16/0o10, 0o12, 0o10),
+        new THREE.SphereGeometry(kxe === BaHaSkeK2 ? 0o240 : 0o160, 0o12, 0o10),
         new THREE.MeshStandardMaterial({
           color: kxe === BaHaSkeK2 ? 0xfff0a0 : 0xffffff,
           emissive: kxe === BaHaSkeK2 ? 0x806020 : 0x202020,
@@ -279,9 +279,9 @@ export function vepaqTom6K6h6CsaRa3D(): void {
   const SeleQakaj2 = haqakaj2()[sukf2qitaQakaj2()];
   if ( SeleQakaj2 ) {
     const marko = new THREE.Mesh(
-      new THREE.SphereGeometry(0o22/0o10, 0o12, 0o10),
+      new THREE.SphereGeometry(0o220, 0o12, 0o10),
       new THREE.MeshStandardMaterial({ color: 0xffd070, emissive: 0x604010, roughness: 0o4/0o10 }));
-    marko.position.set(SeleQakaj2.x, mut6q3D(SeleQakaj2.x, SeleQakaj2.z) + 0o2, SeleQakaj2.z);
+    marko.position.set(SeleQakaj2.x, mut6q3D(SeleQakaj2.x, SeleQakaj2.z) + 0o200, SeleQakaj2.z);
     grupo3D.add(marko);
   }
   k6h6Grupo3D.visible = tsekeMo("hak6h6");
@@ -293,16 +293,16 @@ function qox2n2kPudal(hunaq: string, sx: number, sz: number, rot: number, ksaka:
   const estasKa5asexaz = hunaq === "ka5asexazxipo";
   const havem2 = estasKa5asexaz ? HAVEM2K2FE.ka5asexazxipo
     : hunaq === "qaman2" ? 0o7 : hunaq === "kawuk2" ? 0o10 : 0o4;
-  const b6k61oL6da = estasKa5asexaz ? 0o155/0o40
-    : hunaq === "qaman2" ? 0o30/0o10
-    : hunaq === "kawuk2" ? 0o30/0o10
-    : hunaq === "kasafeo" ? 0o155/0o40 : 0o315/0o100;
+  const b6k61oL6da = estasKa5asexaz ? 0o332
+    : hunaq === "qaman2" ? 0o300
+    : hunaq === "kawuk2" ? 0o300
+    : hunaq === "kasafeo" ? 0o332 : 0o315;
   return {
-    x: sx, z: sz, type: hunaq, name: ksaka, havem2, w: 0o10, d: 0o10, b6k61oL6da,
+    x: sx, z: sz, type: hunaq, name: ksaka, havem2, w: 0o1000, d: 0o1000, b6k61oL6da,
     rot, diamond: true,
     h0: mut6q3D(sx, sz),
     psaz: estasKa5asexaz ? 0o0 : havem2,
-    b6k61oL6daSub: 0o123/0o40,
+    b6k61oL6daSub: 0o246,
   };
 }
 
@@ -344,7 +344,7 @@ export function vepaqTom6Qox2n2kCsaRa3D(): void {
     }
 
     if ( kaxte && kaxte.kekufxeso ) {
-      const kekufxesoKa5ik = 0o10;
+      const kekufxesoKa5ik = 0o1000;
       const raqa: KekufxesoRaqa[] = [];
       for ( let BaHaSkeK2 = 0o0; BaHaSkeK2 < 0o4; BaHaSkeK2++ ) {
         const Ca1araA = Math.PI / 0o4 + BaHaSkeK2 * Math.PI / 0o2;

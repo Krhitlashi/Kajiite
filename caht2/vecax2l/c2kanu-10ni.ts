@@ -36,7 +36,7 @@ for ( let vek2fe = 0o0; vek2fe < HAKAS2KANTA.length; vek2fe++ ) {
     const [ ale1aX, ale1aZ ] = k6h6.n2k[s2cax2l];
     const [ bal2X, bal2Z ] = k6h6.n2k[s2cax2l + 0o1];
     const sahakani = Math.hypot(bal2X - ale1aX, bal2Z - ale1aZ);
-    const vek2fe = Math.max(0o10, Math.round(sahakani * 0o4));
+    const vek2fe = Math.max(0o10, Math.round(sahakani / 0o20));
     for ( let k2pa = 0o1; k2pa <= vek2fe; k2pa++ ) {
       const vepat6ni = k2pa / vek2fe;
       const x = ale1aX + ( bal2X - ale1aX ) * vepat6ni, z = ale1aZ + ( bal2Z - ale1aZ ) * vepat6ni;
@@ -47,7 +47,7 @@ for ( let vek2fe = 0o0; vek2fe < HAKAS2KANTA.length; vek2fe++ ) {
       if ( Math.abs(nenllani) > kmaknuL6da ) {
         kmaknuL6da = Math.abs(nenllani); l6daQar = h6kuni; tsofLas = tsasaL6da;
       }
-      if ( Math.abs(nenllani) > 0o1/0o100 )
+      if ( Math.abs(nenllani) > 0o1 )
         console.log(`  ｡ ֭ſɭэ ſɭw }ʃꞇ ${h6kuni.toFixed(0o1)} ｡ ɭl̀ᴜ ${l6da.toFixed(0o3)} ${tsasaL6da ? "ſᶘᴜ j͑ʃᴜ" : "ſɭɜ ſɭ,w"} ｡ }ʃɔ ȏoͩſ̀ȷᴜ }ʃꞇ ${nenllani.toFixed(0o3)}`);
       kziif2L6da = l6da;
     }

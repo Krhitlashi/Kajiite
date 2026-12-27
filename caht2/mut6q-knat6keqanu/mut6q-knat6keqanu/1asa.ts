@@ -127,7 +127,7 @@ export function tsekeTsasaK2pa(BaHaSkeK2: number, BaHaSkeK2Du: number): boolean 
 export function tsekeTsasaSoza(N2kX: number, N2kZ: number): boolean {
   if ( !tsekeTsasa(N2kX, N2kZ) ) return false;
   const vem2 = tsasaVem2ECsaRa(N2kX, N2kZ);
-  return vem2 === null || mut6qL6da(N2kX, N2kZ) < vem2 - 0o1/0o100;
+  return vem2 === null || mut6qL6da(N2kX, N2kZ) < vem2 - 0o1;
 }
 
 export function kx2K2feTsasa(): void {
@@ -152,7 +152,7 @@ export function tsasaKoBeKx2(): void {
 function xahaTsiqKsoX(SkeK2V: number): number { return kradaN2kX(SkeK2V); }
 function xahaTsiqKsoZ(SkeK2V: number): number { return kradaN2kZ(SkeK2V); }
 
-export function tsiqJeN2k(N2kX: number, N2kZ: number, SkeK2R = 0o10): number {
+export function tsiqJeN2k(N2kX: number, N2kZ: number, SkeK2R = 0o1000): number {
   const kx = xahaTsiqKsoX(N2kX), kz = xahaTsiqKsoZ(N2kZ);
   let KmaN2k = -0o1, kmaXobeD = SkeK2R;
   for ( let BaHaSkeK2 = 0o0; BaHaSkeK2 < hatsiq.length; BaHaSkeK2++ ) {
@@ -222,7 +222,7 @@ export function kx2HatsiqCsaRaKfePentrita(): { hatsiq: LasTsiq[]; Nex2caK2fe: nu
     if ( !k6liqani[BaHaSkeK2] ) continue;
     const BaHaSkeK2X = BaHaSkeK2 % KubK2, BaHaSkeK2Z = ( BaHaSkeK2 - BaHaSkeK2X ) / KubK2;
     Hak2pa[BaHaSkeK2] = kozonuL6da(N2kX0 + BaHaSkeK2X * TozuP2t6, N2kZ0 + BaHaSkeK2Z * TozuP2t6) + hal6da[BaHaSkeK2];
-    if ( Hak2pa[BaHaSkeK2] > tsasaVem2Vem2 + 0o1/0o2 ) jufu++;
+    if ( Hak2pa[BaHaSkeK2] > tsasaVem2Vem2 + 0o40 ) jufu++;
   }
   const hasef4: LasTsiq[] = [];
   let Nex2caK2fe = 0o0, ne3ak2 = -0o1, nelane = 0o0;
@@ -236,7 +236,7 @@ export function kx2HatsiqCsaRaKfePentrita(): { hatsiq: LasTsiq[]; Nex2caK2fe: nu
     Nex2caK2fe = 0o0;
     for ( let BaHaSkeK2 = 0o0; BaHaSkeK2 < KubK2 * KubK2; BaHaSkeK2++ ) {
       if ( !k6liqani[BaHaSkeK2] ) continue;
-      if ( Hak2pa[BaHaSkeK2] <= tsasaVem2Vem2 + 0o1/0o2 ) continue;
+      if ( Hak2pa[BaHaSkeK2] <= tsasaVem2Vem2 + 0o40 ) continue;
       const BaHaSkeK2X = BaHaSkeK2 % KubK2, BaHaSkeK2Z = ( BaHaSkeK2 - BaHaSkeK2X ) / KubK2;
       const N2kX = N2kX0 + BaHaSkeK2X * TozuP2t6, N2kZ = N2kZ0 + BaHaSkeK2Z * TozuP2t6;
       if ( h6kuniQoxa(QoxaKso, Pal6Kso, N2kX, N2kZ) > 0o0 ) continue;
@@ -251,9 +251,9 @@ export function kx2HatsiqCsaRaKfePentrita(): { hatsiq: LasTsiq[]; Nex2caK2fe: nu
       const BaHaSkeK2X = BaHaSkeK2 % KubK2, BaHaSkeK2Z = ( BaHaSkeK2 - BaHaSkeK2X ) / KubK2;
       const N2kXF = xahaTsiqKsoX(N2kX0 + BaHaSkeK2X * TozuP2t6), N2kZF = xahaTsiqKsoZ(N2kZ0 + BaHaSkeK2Z * TozuP2t6);
       let JamC2k = false;
-      for ( const Ca1ara of hatsiq ) if ( Math.hypot(Ca1ara.x - N2kXF, Ca1ara.z - N2kZF) < 0o14 ) { JamC2k = true; break; }
+      for ( const Ca1ara of hatsiq ) if ( Math.hypot(Ca1ara.x - N2kXF, Ca1ara.z - N2kZF) < 0o1400 ) { JamC2k = true; break; }
       if ( JamC2k ) continue;
-      for ( const Ca1ara of hasef4 ) if ( Math.hypot(Ca1ara.x - N2kXF, Ca1ara.z - N2kZF) < 0o14 ) { JamC2k = true; break; }
+      for ( const Ca1ara of hasef4 ) if ( Math.hypot(Ca1ara.x - N2kXF, Ca1ara.z - N2kZF) < 0o1400 ) { JamC2k = true; break; }
       if ( JamC2k ) continue;
       sukf2qita = BaHaSkeK2;
       break;

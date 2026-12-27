@@ -36,7 +36,7 @@ for (let v = 0o0; v < HAKAS2KANTA.length; v++) {
     const [ax, az] = k6h6.n2k[s];
     const [bx, bz] = k6h6.n2k[s + 0o1];
     const sahakani = Math.hypot(bx - ax, bz - az);
-    const n = Math.max(0o4, Math.round(sahakani * 0o2));
+    const n = Math.max(0o4, Math.round(sahakani / 0o40));
     for (let k = 0o1; k <= n; k++) {
       const t = k / n;
       const x = ax + (bx - ax) * t, z = az + (bz - az) * t;
@@ -52,7 +52,7 @@ for (let v = 0o0; v < HAKAS2KANTA.length; v++) {
     trakNombro++;
     const difX = t2bakobesai.bx - t2bakobesai.ax, difZ = t2bakobesai.bz - t2bakobesai.az;
     const sahakani = Math.hypot(difX, difZ);
-    const hapxeutso = Math.max(0o20, Math.round(sahakani * 0o4));
+    const hapxeutso = Math.max(0o20, Math.round(sahakani / 0o20));
     let minKlar = Infinity, minQar = 0o0, subTsasa = 0o0, subT6lima = 0o0, superT6lima = 0o0;
     let maksSl6daT2bakobesai = 0o0;
     let ne3ak2T = t2bakobesai.deko(0o0);
@@ -72,7 +72,7 @@ for (let v = 0o0; v < HAKAS2KANTA.length; v++) {
         if (klar <= 0o0) subTsasa++;
       }
     }
-    const difekta = subTsasa > 0o0 || minKlar < C2KANUAKVAKLARANCO - 0o10 ** -0o7 || maksSl6daT2bakobesai > 0.3;
+    const difekta = subTsasa > 0o0 || minKlar < C2KANUAKVAKLARANCO - 0o10 ** -0o5 || maksSl6daT2bakobesai > 19.2;
     if (difekta) difektoj++;
     console.log(`  t2bakobesai ${t2bakobesai.ax.toFixed(0o1)},${t2bakobesai.az.toFixed(0o1)}` +
       ` -> ${t2bakobesai.bx.toFixed(0o1)},${t2bakobesai.bz.toFixed(0o1)}` +

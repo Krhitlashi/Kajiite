@@ -245,7 +245,7 @@ export function vepaqTom6Hatsiq3D(): void {
   }
   for ( let BaHaSkeK2 = 0o0; BaHaSkeK2 < hatsiq.length; BaHaSkeK2++ ) {
     const Ca1ara = hatsiq[BaHaSkeK2];
-    const SkeK2R = 0o1/0o2 + Math.min(0o63/0o40, Ca1ara.las * 0o1/0o20);
+    const SkeK2R = 0o40 + Math.min(0o146, Ca1ara.las * 0o4);
     const SferoSak = new THREE.Mesh(
       new THREE.SphereGeometry(SkeK2R, 0o14, 0o10),
       new THREE.MeshStandardMaterial({
@@ -258,7 +258,7 @@ export function vepaqTom6Hatsiq3D(): void {
       new THREE.TorusGeometry(SkeK2R * 0o155/0o100, SkeK2R * 0o5/0o40, 0o10, 0o24),
       new THREE.MeshStandardMaterial({ color: 0xe8f8f8, roughness: 0o1/0o2, metalness: 0o0 }));
     C2qSak.rotation.x = -Math.PI / 0o2;
-    C2qSak.position.set(Ca1ara.x, mut6qL6da(Ca1ara.x, Ca1ara.z) * YTROIGO + 0o1/0o4, Ca1ara.z);
+    C2qSak.position.set(Ca1ara.x, mut6qL6da(Ca1ara.x, Ca1ara.z) * YTROIGO + 0o20, Ca1ara.z);
     tsiqGrupo3D.add(C2qSak);
   }
 }
@@ -282,8 +282,8 @@ function tlak2Qox2n2k3DCsaRa(): void {
     const sakVop2 = sakN2k * N1;
     for ( let kekS2k61o = 0o0; kekS2k61o < KubK2; kekS2k61o++ ) {
       const qox2n2kX0 = N2kX0 + kekS2k61o * TozuP2t6, qox2n2kX1 = qox2n2kX0 + TozuP2t6;
-      p6kpuQox2n2kVop2[vop2S2k61o++] = qox2n2kX0; p6kpuQox2n2kVop2[vop2S2k61o++] = mut6qVop2[( sakVop2 + kekS2k61o ) * 0o3 + 0o1] + 0o1/0o10; p6kpuQox2n2kVop2[vop2S2k61o++] = qox2n2kZ;
-      p6kpuQox2n2kVop2[vop2S2k61o++] = qox2n2kX1; p6kpuQox2n2kVop2[vop2S2k61o++] = mut6qVop2[( sakVop2 + kekS2k61o + 0o1 ) * 0o3 + 0o1] + 0o1/0o10; p6kpuQox2n2kVop2[vop2S2k61o++] = qox2n2kZ;
+      p6kpuQox2n2kVop2[vop2S2k61o++] = qox2n2kX0; p6kpuQox2n2kVop2[vop2S2k61o++] = mut6qVop2[( sakVop2 + kekS2k61o ) * 0o3 + 0o1] + 0o10; p6kpuQox2n2kVop2[vop2S2k61o++] = qox2n2kZ;
+      p6kpuQox2n2kVop2[vop2S2k61o++] = qox2n2kX1; p6kpuQox2n2kVop2[vop2S2k61o++] = mut6qVop2[( sakVop2 + kekS2k61o + 0o1 ) * 0o3 + 0o1] + 0o10; p6kpuQox2n2kVop2[vop2S2k61o++] = qox2n2kZ;
     }
   }
   for ( let sakS2k61o = 0o0; sakS2k61o <= sakK2fe; sakS2k61o++ ) {
@@ -291,8 +291,8 @@ function tlak2Qox2n2k3DCsaRa(): void {
     const qox2n2kX = N2kX0 + kekS2k61o * TozuP2t6;
     for ( let sakN2k = 0o0; sakN2k < KubK2; sakN2k++ ) {
       const qox2n2kZ0 = N2kZ0 + sakN2k * TozuP2t6, qox2n2kZ1 = qox2n2kZ0 + TozuP2t6;
-      p6kpuQox2n2kVop2[vop2S2k61o++] = qox2n2kX; p6kpuQox2n2kVop2[vop2S2k61o++] = mut6qVop2[( sakN2k * N1 + kekS2k61o ) * 0o3 + 0o1] + 0o1/0o10; p6kpuQox2n2kVop2[vop2S2k61o++] = qox2n2kZ0;
-      p6kpuQox2n2kVop2[vop2S2k61o++] = qox2n2kX; p6kpuQox2n2kVop2[vop2S2k61o++] = mut6qVop2[( ( sakN2k + 0o1 ) * N1 + kekS2k61o ) * 0o3 + 0o1] + 0o1/0o10; p6kpuQox2n2kVop2[vop2S2k61o++] = qox2n2kZ1;
+      p6kpuQox2n2kVop2[vop2S2k61o++] = qox2n2kX; p6kpuQox2n2kVop2[vop2S2k61o++] = mut6qVop2[( sakN2k * N1 + kekS2k61o ) * 0o3 + 0o1] + 0o10; p6kpuQox2n2kVop2[vop2S2k61o++] = qox2n2kZ0;
+      p6kpuQox2n2kVop2[vop2S2k61o++] = qox2n2kX; p6kpuQox2n2kVop2[vop2S2k61o++] = mut6qVop2[( ( sakN2k + 0o1 ) * N1 + kekS2k61o ) * 0o3 + 0o1] + 0o10; p6kpuQox2n2kVop2[vop2S2k61o++] = qox2n2kZ1;
     }
   }
   p6kpuQox2n2kKek.needsUpdate = true;
@@ -307,8 +307,8 @@ function tlak2Qox2n2k3DCsaRa(): void {
       const qox2n2kZ = N2kZ0 + sakN2k * TozuP2t6;
       for ( let kekS2k61o = 0o0; kekS2k61o < KubK2; kekS2k61o++ ) {
         const qox2n2kX0 = N2kX0 + kekS2k61o * TozuP2t6, qox2n2kX1 = qox2n2kX0 + TozuP2t6;
-        vop2[s2k61o++] = qox2n2kX0; vop2[s2k61o++] = mut6qVop2[( sakN2k * N1 + kekS2k61o ) * 0o3 + 0o1] + 0o12/0o100; vop2[s2k61o++] = qox2n2kZ;
-        vop2[s2k61o++] = qox2n2kX1; vop2[s2k61o++] = mut6qVop2[( sakN2k * N1 + kekS2k61o + 0o1 ) * 0o3 + 0o1] + 0o12/0o100; vop2[s2k61o++] = qox2n2kZ;
+        vop2[s2k61o++] = qox2n2kX0; vop2[s2k61o++] = mut6qVop2[( sakN2k * N1 + kekS2k61o ) * 0o3 + 0o1] + 0o12; vop2[s2k61o++] = qox2n2kZ;
+        vop2[s2k61o++] = qox2n2kX1; vop2[s2k61o++] = mut6qVop2[( sakN2k * N1 + kekS2k61o + 0o1 ) * 0o3 + 0o1] + 0o12; vop2[s2k61o++] = qox2n2kZ;
       }
     }
     for ( let linio = 0o0; linio < linioj; linio++ ) {
@@ -316,8 +316,8 @@ function tlak2Qox2n2k3DCsaRa(): void {
       const qox2n2kX = N2kX0 + kekS2k61o * TozuP2t6;
       for ( let sakN2k = 0o0; sakN2k < KubK2; sakN2k++ ) {
         const qox2n2kZ0 = N2kZ0 + sakN2k * TozuP2t6, qox2n2kZ1 = qox2n2kZ0 + TozuP2t6;
-        vop2[s2k61o++] = qox2n2kX; vop2[s2k61o++] = mut6qVop2[( sakN2k * N1 + kekS2k61o ) * 0o3 + 0o1] + 0o12/0o100; vop2[s2k61o++] = qox2n2kZ0;
-        vop2[s2k61o++] = qox2n2kX; vop2[s2k61o++] = mut6qVop2[( ( sakN2k + 0o1 ) * N1 + kekS2k61o ) * 0o3 + 0o1] + 0o12/0o100; vop2[s2k61o++] = qox2n2kZ1;
+        vop2[s2k61o++] = qox2n2kX; vop2[s2k61o++] = mut6qVop2[( sakN2k * N1 + kekS2k61o ) * 0o3 + 0o1] + 0o12; vop2[s2k61o++] = qox2n2kZ0;
+        vop2[s2k61o++] = qox2n2kX; vop2[s2k61o++] = mut6qVop2[( ( sakN2k + 0o1 ) * N1 + kekS2k61o ) * 0o3 + 0o1] + 0o12; vop2[s2k61o++] = qox2n2kZ1;
       }
     }
     qox.needsUpdate = true;
@@ -336,8 +336,8 @@ async function eniri3D(): Promise<void> {
     kagani3d = new THREE.Scene();
     // ⟨ ſɟᴜ }ʃᴜ ʌ }ʃɜ ʌ ſɟᴜ ſןᴜ ｡ ſɟᴜ ſᶘᴜ ʌ ſɟᴜ ſןᴜ ⟅ 📃 ⟩
     kagani3d.fog = mahaAktiva ? new THREE.FogExp2(0xc8d8d8, MAHAVEM2) : null;
-    catahaq3d = new THREE.PerspectiveCamera(0o62, 0o1, 0o1, 0o4770);
-    catahaq3d.position.set(0o400, 0o300, 0o400);
+    catahaq3d = new THREE.PerspectiveCamera(0o62, 0o1, 0o100, 0o477000);
+    catahaq3d.position.set(0o40000, 0o30000, 0o40000);
     tona3d = new THREE.WebGLRenderer({ canvas: bal23d, antialias: true });
     kf2K2fcakukC2c2k( tona3d, { hunanuHunaq: THREE.PCFShadowMap,
       pikslaVem2: Math.min( devicePixelRatio, KMAKANAQANIDOMAC2TA ) } );
@@ -349,8 +349,8 @@ async function eniri3D(): Promise<void> {
     hakama3d.target.set(0o0, 0o0, 0o0);
     hakama3d.enableDamping = true;
     hakama3d.dampingFactor = 0o1/0o20;
-    hakama3d.minDistance = 0o60;
-    hakama3d.maxDistance = 0o4000;
+    hakama3d.minDistance = 0o6000;
+    hakama3d.maxDistance = 0o400000;
     hakama3d.maxPolarAngle = Math.PI * 0o47/0o100;
     hakama3d.mouseButtons = { LEFT: -0o1, MIDDLE: THREE.MOUSE.PAN, RIGHT: THREE.MOUSE.ROTATE };
     hakama3d.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
@@ -364,8 +364,8 @@ async function eniri3D(): Promise<void> {
     const hauv = new Float32Array(N1 * N1 * 0o2);
     for ( let z = 0o0; z < N1; z++ ) for ( let x = 0o0; x < N1; x++ ) {
       const k = ( z * N1 + x ) * 0o2;
-      hauv[k] = ( N2kX0 + x * TozuP2t6 ) / 0o100;
-      hauv[k + 0o1] = ( N2kZ0 + z * TozuP2t6 ) / 0o100;
+      hauv[k] = ( N2kX0 + x * TozuP2t6 ) / 0o10000;
+      hauv[k + 0o1] = ( N2kZ0 + z * TozuP2t6 ) / 0o10000;
     }
     VoP2.setAttribute("uv", new THREE.BufferAttribute(hauv, 0o2));
     VoP2.setIndex(new THREE.BufferAttribute(p6kpus2k61oCsaRa(), 0o1));
@@ -525,7 +525,7 @@ function tlak23DTsasaCsaRa(SkeK2G: KradKaCsa): void {
       const Nivel = tsasaVem2De(BaHaSkeK2, BaHaSkeK2Du, N2kX, N2kZ);
       if ( Nivel === null ) {
         const SkeK2D = hal6da[Math.min(BaHaSkeK2Du, KubK2 - 0o1) * KubK2 + Math.min(BaHaSkeK2, KubK2 - 0o1)];
-        haxekuxa.array[SkeK2V + 0o1] = ( kozonuL6da(N2kX, N2kZ) + SkeK2D - 0o20 ) * YTROIGO;
+        haxekuxa.array[SkeK2V + 0o1] = ( kozonuL6da(N2kX, N2kZ) + SkeK2D - 0o2000 ) * YTROIGO;
       } else {
         haxekuxa.array[SkeK2V + 0o1] = Nivel * YTROIGO;
       }
@@ -555,7 +555,7 @@ function radiaXes2waz(CalE: PointerEvent): THREE.Vector3 | null {
 function tlak2C2qCsaRa(SkeK2P: THREE.Vector3 | null): void {
   if ( !C2qCa1ara ) return;
   if ( !SkeK2P ) { C2qCa1ara.visible = false; return; }
-  const SkeK2R = ca1araModo() ? 0o3/0o2 : hak6h6Aktiva() ? 0o1 : ka5ik();
+  const SkeK2R = ca1araModo() ? 0o140 : hak6h6Aktiva() ? 0o100 : ka5ik();
   const haxekuxa = C2qCa1ara.geometry.attributes.position.array;
   for ( let Ca1araA = 0o0; Ca1araA <= RINGAPUNKTCsaRa; Ca1araA++ ) {
 
@@ -613,8 +613,8 @@ function S2l2me3DKf2(CalE: PointerEvent): void {
     const SkeK2P = radiaXes2waz(CalE);
     if ( !SkeK2P ) return;
     CalE.preventDefault();
-    const h6kuni = catahaq3d && hakama3d ? catahaq3d.position.distanceTo(hakama3d.target) : 0o120;
-    const p6zukR = Math.max(0o3, Math.min(0o16, h6kuni * 0o3/0o200));
+    const h6kuni = catahaq3d && hakama3d ? catahaq3d.position.distanceTo(hakama3d.target) : 0o12000;
+    const p6zukR = Math.max(0o300, Math.min(0o1600, h6kuni * 0o3/0o200));
     k6h6CeloCsaRa(SkeK2P.x, SkeK2P.z, p6zukR);
     return;
   }
@@ -703,10 +703,10 @@ function s2l2me3dTona(N2kXCenter: number, N2kZCenter: number): void {
   s2tasTsasaS2tlohk2saiCsaRa();
   Luj2("ſɭэ j͐ʃꞇ ｡ ɭʃᴜ");
   const SkeK2R = ka5ik();
-  const N2kX0 = Math.max(0o0, Math.min(CalK2 - 0o1, jeN2kXAlCal(Math.max(N2kX, N2kXCenter) + SkeK2R + 0o1)));
-  const N2kX1 = Math.max(0o0, Math.min(CalK2 - 0o1, jeN2kXAlCal(Math.min(N2kX, N2kXCenter) - SkeK2R - 0o1)));
-  const N2kY0 = Math.max(0o0, Math.min(CalK2 - 0o1, jeN2kZAlCal(Math.max(N2kZ, N2kZCenter) + SkeK2R + 0o1)));
-  const N2kY1 = Math.max(0o0, Math.min(CalK2 - 0o1, jeN2kZAlCal(Math.min(N2kZ, N2kZCenter) - SkeK2R - 0o1)));
+  const N2kX0 = Math.max(0o0, Math.min(CalK2 - 0o1, jeN2kXAlCal(Math.max(N2kX, N2kXCenter) + SkeK2R + 0o100)));
+  const N2kX1 = Math.max(0o0, Math.min(CalK2 - 0o1, jeN2kXAlCal(Math.min(N2kX, N2kXCenter) - SkeK2R - 0o100)));
+  const N2kY0 = Math.max(0o0, Math.min(CalK2 - 0o1, jeN2kZAlCal(Math.max(N2kZ, N2kZCenter) + SkeK2R + 0o100)));
+  const N2kY1 = Math.max(0o0, Math.min(CalK2 - 0o1, jeN2kZAlCal(Math.min(N2kZ, N2kZCenter) - SkeK2R - 0o100)));
   kx2K2feDeklik6h6CsaRa(N2kX0 - 0o2, N2kY0 - 0o2, N2kX1 + 0o2, N2kY1 + 0o2);
   kx2weh2(N2kX0, N2kY0, N2kX1, N2kY1);
   s2tasDesegnoCsaRa();
@@ -739,11 +739,11 @@ export function tlak2K6h6Hint3D(): void {
     }
   }
   if ( !hint || hint.n2k.length < 0o2 ) return;
-  const duono = ( hint.sefini || 0o7/0o2 ) / 0o2 + 0o2/0o10;
+  const duono = ( hint.sefini || 0o340 ) / 0o2 + 0o20;
   const vop2: number[] = [];
   const indeksoj: number[] = [];
   const aldoni = ( N2kX: number, N2kZ: number ): number => {
-    const y = mut6qL6da(N2kX, N2kZ) * YTROIGO + 0o12/0o10;
+    const y = mut6qL6da(N2kX, N2kZ) * YTROIGO + 0o120;
     vop2.push(N2kX, y, N2kZ);
     return vop2.length / 0o3 - 0o1;
   };

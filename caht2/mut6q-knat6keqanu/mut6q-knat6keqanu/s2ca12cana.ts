@@ -9,7 +9,7 @@ import { s2tasTsasaS2tlohk2saiCsaRa, tsekeTsasaK2pa } from "./1asa.js";
 import { kradaN2kX, kradaN2kZ, kradaPaso } from "./krado.js";
 import { h6kuniQoxa, type Bal2Qoxa } from "../../../skek2/p6kpu/mapqoxa.js";
 
-const ALTSKALO = 0o1/0o10;
+const ALTSKALO = 0o10;
 function kvantiguL6da(SkeK2V: number): number {
   return Math.round(SkeK2V / ALTSKALO) * ALTSKALO;
 }
@@ -80,9 +80,9 @@ export function siicatsiicanaApliki(N2kXCenter: number, N2kZCenter: number, SkeK
       const df = h2y2kF === undefined ? Ca1ara : Ca1ara - h2y2kF;
       t12na.set(idx, Ca1ara);
       if ( hunaq === "teq" ) {
-        hal6da[idx] = kvantiguL6da(hal6da[idx] + G2saSkeK2 * 0o2 * df);
+        hal6da[idx] = kvantiguL6da(hal6da[idx] + G2saSkeK2 * 0o200 * df);
       } else if ( hunaq === "toM6" ) {
-        hal6da[idx] = kvantiguL6da(hal6da[idx] - G2saSkeK2 * 0o2 * df);
+        hal6da[idx] = kvantiguL6da(hal6da[idx] - G2saSkeK2 * 0o200 * df);
       } else if ( hunaq === "tozu" && TozuN2k !== null ) {
         const SefKso = TozuN2k - kozonuL6da(N2kX, N2kZ);
         hal6da[idx] = kvantiguL6da(hal6da[idx] + ( SefKso - hal6da[idx] ) * G2saSkeK2 * df);
@@ -132,10 +132,10 @@ export function siicatsiicanaTona(N2kXCenter: number, N2kZCenter: number): void 
   s2tasTsasaS2tlohk2saiCsaRa();
   Luj2("j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ ｡ ſɭɜ ſȷɔ ſɭ,ꞇ");
   const SkeK2R = ka5ik();
-  const N2kX0 = Math.max(0o0, Math.min(CalK2 - 0o1, jeN2kXAlCal(Math.max(N2kX, N2kXCenter) + SkeK2R + 0o1)));
-  const N2kX1 = Math.max(0o0, Math.min(CalK2 - 0o1, jeN2kXAlCal(Math.min(N2kX, N2kXCenter) - SkeK2R - 0o1)));
-  const N2kY0 = Math.max(0o0, Math.min(CalK2 - 0o1, jeN2kZAlCal(Math.max(N2kZ, N2kZCenter) + SkeK2R + 0o1)));
-  const N2kY1 = Math.max(0o0, Math.min(CalK2 - 0o1, jeN2kZAlCal(Math.min(N2kZ, N2kZCenter) - SkeK2R - 0o1)));
+  const N2kX0 = Math.max(0o0, Math.min(CalK2 - 0o1, jeN2kXAlCal(Math.max(N2kX, N2kXCenter) + SkeK2R + 0o100)));
+  const N2kX1 = Math.max(0o0, Math.min(CalK2 - 0o1, jeN2kXAlCal(Math.min(N2kX, N2kXCenter) - SkeK2R - 0o100)));
+  const N2kY0 = Math.max(0o0, Math.min(CalK2 - 0o1, jeN2kZAlCal(Math.max(N2kZ, N2kZCenter) + SkeK2R + 0o100)));
+  const N2kY1 = Math.max(0o0, Math.min(CalK2 - 0o1, jeN2kZAlCal(Math.min(N2kZ, N2kZCenter) - SkeK2R - 0o100)));
   kx2K2feDeklik6h6CsaRa(N2kX0 - 0o2, N2kY0 - 0o2, N2kX1 + 0o2, N2kY1 + 0o2);
   kx2weh2(N2kX0, N2kY0, N2kX1, N2kY1);
   s2tasDesegnoCsaRa();

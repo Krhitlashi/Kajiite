@@ -43,11 +43,11 @@ function wereKozu(raqa: number, kaq: number): number {
 export function fasS2tona(raqa: number, kaq: number): boolean {
   if ( !xalVop2 ) return false;
   const { kagani, pal6 } = xalVop2;
-  const tikKek = ( n2k: number ): number => Math.max(0o0, Math.min(pal6 - 0o1, Math.round(( n2k / 0o1400 + 0o1/0o2 ) * pal6 - 0o1/0o2)));
+  const tikKek = ( n2k: number ): number => Math.max(0o0, Math.min(pal6 - 0o1, Math.round(( n2k / 0o140000 + 0o1/0o2 ) * pal6 - 0o1/0o2)));
   const h6kuni = kagani[( tikKek(kaq) * pal6 + tikKek(raqa) ) * 0o4 + 0o2];
-  if ( h6kuni > 0o14 ) return false;
-  return 0o1/0o2 + wereKozu(raqa / 0o30 + 0o11, kaq / 0o30 + 0o11) * 0o10
-    + ( wereKozu(raqa / 0o7, kaq / 0o7) - 0o1/0o2 ) * 0o3/0o2 > h6kuni;
+  if ( h6kuni > 0o1400 ) return false;
+  return 0o40 + wereKozu(raqa / 0o3000 + 0o11, kaq / 0o3000 + 0o11) * 0o1000
+    + ( wereKozu(raqa / 0o700, kaq / 0o700) - 0o1/0o2 ) * 0o140 > h6kuni;
 }
 
 // ⟨ ı],ᴜͷ̗ ꞁȷ̀ᴜꞇ j͐ʃ ʌ ſȷᴜɔ˞ ꞁȷ̀ᴜꞇ ʌ ᶅſɔ ֭ſɭɹ 📃 ⟩
@@ -116,8 +116,8 @@ float kKozuXal = ${0o100}.0;
 float kKozuTasa = ${0o1}.0;
 // ⟨ j͑ʃɹ ſᶘɹ 📃 ⟩
 float kozuS212( vec3 raqa ) {
-  vec2 kQanRaqa = raqa.xz;
-  vec4 kXal = kozuXal( kQanRaqa );
+  vec2 kQanRaqa = raqa.xz * ${0o1 / 0o100};
+  vec4 kXal = kozuXal( kQanRaqa ) * vec4( ${0o1}.0, ${0o1}.0, ${0o1 / 0o100}, ${0o1 / 0o100} );
   float kL6da = kXal.w;
   kKozuXal = kXal.z;
   kKozuTasa = clamp( length( fwidth( kQanRaqa ) ) * ${0o1 / 0o2}, ${0o1 / 0o100}, ${0o4}.0 );
@@ -154,7 +154,8 @@ float kozuS212( vec3 raqa ) {
 float kozuXalTanek( float h6kuni ) {
   return smoothstep( -kKozuTasa, kKozuTasa, h6kuni );
 }
-vec3 kozuXalWeh2( vec3 weh2, vec2 qan ) {
+vec3 kozuXalWeh2( vec3 weh2, vec2 raqaKaq ) {
+  vec2 qan = raqaKaq * ${0o1 / 0o100};
   if ( kKozuXal > ${0o14}.0 || kKozuXal < ${-0o4}.0 ) return weh2;
   float kHaga = kozuWere( qan * ${0o1 / 0o30} + ${0o11}.0 );
   float kHagaM2m2 = kozuWere( qan * ${0o1 / 0o7} ) - ${0o1 / 0o2};

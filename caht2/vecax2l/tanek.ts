@@ -6,21 +6,21 @@ import type { Kas2kantaDitlakak } from "../../skek2/qa12ke/hak6h6/hahunaq.js";
 import { kf2Qakaj2Qoxa } from "../../skek2/qa12ke/qakaj2/haqoxa.js";
 
 const DIORITO = 0xf80000, ANDEZITO = 0x0000f8;
-const TOLERO = 0o1 / 0o1000;
+const TOLERO = 0o1 / 0o10;
 let hatlohk2nik2p2 = 0o0;
 
 const qena = new THREE.Scene();
 const diorita = new THREE.MeshStandardMaterial({ color: DIORITO });
 const andezita = new THREE.MeshStandardMaterial({ color: ANDEZITO });
-const defs: Kas2kantaDitlakak[] = [ { pts: [ [ -0o12, 0o0 ], [ 0o0, 0o0 ], [ 0o0, 0o12 ] ],
-  w: 0o7 / 0o4, hateruni: true } ];
+const defs: Kas2kantaDitlakak[] = [ { pts: [ [ -0o1200, 0o0 ], [ 0o0, 0o0 ], [ 0o0, 0o1200 ] ],
+  w: 0o160, hateruni: true } ];
 vepaqHak6h6(qena, defs, () => 0o0, diorita, andezita, []);
 qena.updateMatrixWorld(true);
 
 const rc = new THREE.Raycaster();
 
 function pukekJe( x: number, z: number ): string {
-  rc.set(new THREE.Vector3(x, 0o120, z), new THREE.Vector3(0o0, -0o1, 0o0));
+  rc.set(new THREE.Vector3(x, 0o12000, z), new THREE.Vector3(0o0, -0o1, 0o0));
   const h = rc.intersectObjects(qena.children, true);
   if ( !h.length ) return "ſןɔ";
   const teru = h[ 0o0 ].point.y;
@@ -37,15 +37,15 @@ function pukekJe( x: number, z: number ): string {
 }
 
 const hatsale1a: [ number, number, string ][] = [
-  [ -0o1, 0o0, "ʃэ ſɭᴜ ɔ" ],
-  [ -0o1 / 0o2, 0o0, "ʃэ ſɭᴜ ɔ" ],
-  [ -0o2, 0o0, "ʃэ ſɭᴜ ɔ" ],
-  [ 0o0, 0o1, "ʃэ ſɭᴜ ɔ" ],
-  [ 0o0, 0o2, "ʃэ ſɭᴜ ɔ" ],
-  [ -0o1, 0o6 / 0o5, "ʃэ ſɭᴜ ı" ],
-  [ 0o6 / 0o5, 0o0, "ʃэ ſɭᴜ ı" ],
-  [ 0o1 / 0o2, -0o1 / 0o2, "ʃэ ſɭᴜ ɔ" ],
-  [ 0o1, -0o1, "ʃэ ſɭᴜ ı" ],
+  [ -0o100, 0o0, "ʃэ ſɭᴜ ɔ" ],
+  [ -0o40, 0o0, "ʃэ ſɭᴜ ɔ" ],
+  [ -0o200, 0o0, "ʃэ ſɭᴜ ɔ" ],
+  [ 0o0, 0o100, "ʃэ ſɭᴜ ɔ" ],
+  [ 0o0, 0o200, "ʃэ ſɭᴜ ɔ" ],
+  [ -0o100, 0o600 / 0o5, "ʃэ ſɭᴜ ı" ],
+  [ 0o600 / 0o5, 0o0, "ʃэ ſɭᴜ ı" ],
+  [ 0o40, -0o40, "ʃэ ſɭᴜ ɔ" ],
+  [ 0o100, -0o100, "ʃэ ſɭᴜ ı" ],
 ];
 for ( const [ x, z, atendita ] of hatsale1a ) {
   const ricevita = pukekJe(x, z);
@@ -59,7 +59,7 @@ const senUv = qena.children.filter(o =>
 if ( senUv > 0o0 ) hatlohk2nik2p2 += senUv;
 console.log(`ſɟɹƽ ｡ ſ̀ȷɜᴜ̩ ſɭɹ j͑ʃᴜꞇ ${hatlohk2nik2p2} ｡ ſןɔ ʌ uv ${senUv} ｡ Mesh ${qena.children.length}`);
 
-const dockaW = 0o16 / 0o10, dockaL = 0o10;
+const dockaW = 0o160, dockaL = 0o1000;
 const p2somaniW = dockaW / 0o2, p2somaniL = dockaL / 0o2;
 const n2k = kf2Qakaj2Qoxa(dockaW, dockaL).getPoints();
 let kmaY = -Infinity, kmaX = 0o0, hakekaf2a = 0o0;

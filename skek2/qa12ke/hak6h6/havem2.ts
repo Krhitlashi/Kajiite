@@ -7,17 +7,17 @@ import { rampaKuro, STUPAF2KKURO, STUPARISERO, subGrid, surGrid,
 
 export const NIVELAPASO = STUPAF2KKURO;
 
-export const NIVELAGLATIGO = 0o10;
+export const NIVELAGLATIGO = 0o1000;
 
-export const NIVELAKONFIRMO = 0o10;
+export const NIVELAKONFIRMO = 0o1000;
 
 export const NIVELASTUPADISTO = STUPAF2KKURO;
 
 const HagaVek2fe = [ -0o1/0o2, 0o0, 0o1/0o2 ];
 
-export const NIVELAVETEM2ADISTO = 0o2;
+export const NIVELAVETEM2ADISTO = 0o200;
 
-export const NIVELAVEM2PLOTEQ = 0o1/0o2;
+export const NIVELAVEM2PLOTEQ = 0o40;
 
 const TafkaqK2pa = 0o10;
 const TafkaqH6kuni = [ 0o1/0o2, 0o1 ];
@@ -209,11 +209,11 @@ function kf2K6h6L6daS2qena(
     const [ bx, bz ] = n2k[ n2kKek + 0o1 ];
     const dx = bx - ax, dz = bz - az;
     const sahakani2 = Math.hypot(dx, dz);
-    if ( sahakani2 < 0o1/0o100 ) continue;
+    if ( sahakani2 < 0o1 ) continue;
     haqaroxema.push({ ax, az, dx, dz, sahakani: sahakani2, saxeN2k: sahakani });
     sahakani += sahakani2;
   }
-  if ( haqaroxema.length === 0o0 || sahakani < 0o1/0o100 ) return null;
+  if ( haqaroxema.length === 0o0 || sahakani < 0o1 ) return null;
   const raqa = kf2Raqa(haqaroxema, sahakani);
   const k2fe = Math.max(0o1, Math.ceil(sahakani / NIVELAPASO));
   const h6kuni = sahakani / k2fe;
@@ -442,7 +442,7 @@ export function kf2KanaqL6daSakp6scasai( s2qena: NivelaS2qena,
   hah6k6: readonly K6h6Truo[] = [] ): UnuformaTreado[] {
   const hacaqasahax: UnuformaTreado[] = [];
   const { hal6da, haxekuxa, sahakani } = s2qena;
-  const P2SOMANIPLOTEQ = 0o1/0o1000;
+  const P2SOMANIPLOTEQ = 0o1/0o10;
   if ( hal6da.length === 0o0 || sahakani <= P2SOMANIPLOTEQ ) return hacaqasahax;
   const tlunakani = ( sahakaniSaxe: number, sahakaniTlakak: number, l6daSaxe: number, l6daTlakak: number ): void => {
     if ( sahakaniTlakak - sahakaniSaxe > P2SOMANIPLOTEQ ) hacaqasahax.push({ sahakaniSaxe, sahakaniTlakak, l6daSaxe, l6daTlakak });

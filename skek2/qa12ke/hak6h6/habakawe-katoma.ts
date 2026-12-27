@@ -12,7 +12,7 @@ export interface Kas2kantaQoxaK6h6 {
   veb6kek(qena: THREE.Scene, kf2Hunanu?: boolean): void;
 }
 
-const K6H6C2TAK2FE = 0o400;
+const K6H6C2TAK2FE = 0o40000;
 
 export function kf2QoxaK6h6(): Kas2kantaQoxaK6h6 {
   const c2taHaca1ara = new Map<THREE.Material, Map<number, THREE.BufferGeometry[]>>();
@@ -61,7 +61,7 @@ export function matricoPor(dx: number, dz: number, x: number, y: number, z: numb
   return qox2n2k;
 }
 
-export const ANGULATSALETSALIRO = 0o1/0o4;
+export const ANGULATSALETSALIRO = 0o20;
 
 export interface Kas2kantaSiitsii {
   sefini: number;
@@ -91,19 +91,20 @@ export function kf2K6h6Hapukek(dioritaPukek: THREE.MeshStandardMaterial,
   const dioritaTx = kf2T6g6Cac2sex().clone();
   const andezitaTx = kf2T6hnaCac2sex().clone();
   dioritaTx.channel = 0o1; andezitaTx.channel = 0o1;
+  dioritaTx.repeat.divideScalar(0o100); andezitaTx.repeat.divideScalar(0o100);
   dioritaTx.needsUpdate = true; andezitaTx.needsUpdate = true;
   const teruPukek = dioritaPukek.clone();
   teruPukek.map = dioritaTx; teruPukek.needsUpdate = true;
   if ( teruPukek.bumpMap ) {
     teruPukek.bumpMap = teruPukek.bumpMap.clone();
-    teruPukek.bumpMap.channel = 0o1; teruPukek.bumpMap.needsUpdate = true;
+    teruPukek.bumpMap.channel = 0o1; teruPukek.bumpMap.repeat.divideScalar(0o100); teruPukek.bumpMap.needsUpdate = true;
   }
   teruPukek.polygonOffset = true; teruPukek.polygonOffsetFactor = sost2F; teruPukek.polygonOffsetUnits = sost2U;
   const bordaPukek = andezitaPukek.clone();
   bordaPukek.map = andezitaTx; bordaPukek.needsUpdate = true;
   if ( bordaPukek.bumpMap ) {
     bordaPukek.bumpMap = bordaPukek.bumpMap.clone();
-    bordaPukek.bumpMap.channel = 0o1; bordaPukek.bumpMap.needsUpdate = true;
+    bordaPukek.bumpMap.channel = 0o1; bordaPukek.bumpMap.repeat.divideScalar(0o100); bordaPukek.bumpMap.needsUpdate = true;
   }
   bordaPukek.polygonOffset = true; bordaPukek.polygonOffsetFactor = bordoF; bordaPukek.polygonOffsetUnits = bordoU;
   return { teruPukek, bordaPukek };

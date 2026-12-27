@@ -1,46 +1,26 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ſɭͷ̗ꞇ }ʃɴᴜ ʞ ſᶘᴜʞ 📃 ⧽≻
 
 import * as THREE from "three";
-import { kf2Sakxo } from "../caq2q.js";
+import { hunanu } from "../haweh2.js";
 import { kf2P2t6zoTahaq, ve3aqTahaq } from "./pukek.js";
 
-export const kf2HerbanKlinganCac2sex = ve3aqTahaq((): THREE.CanvasTexture => {
-  const w = 0o100, h = 0o400;
-  return kf2P2t6zoTahaq(w, h, ( kuns2bana ) => {
+const KXAWEH2 = 0xf8f8f8;
 
-    const ar2ha = kuns2bana.createLinearGradient(0o0, h, 0o0, 0o0);
-    ar2ha.addColorStop(0o0, "#203028");
-    ar2ha.addColorStop(0o1/0o4, "#305038");
-    ar2ha.addColorStop(0o43/0o100, "#507858");
-    ar2ha.addColorStop(0o15/0o20, "#88a088");
-    ar2ha.addColorStop(0o1, "#b8c0b0");
-    kuns2bana.fillStyle = ar2ha;
-    kuns2bana.fillRect(0o0, 0o0, w, h);
-    const sost2 = w / 0o2;
-    const kresto = kuns2bana.createLinearGradient(sost2 - 0o6, 0o0, sost2 + 0o6, 0o0);
-    kresto.addColorStop(0o0, "rgba(16,32,24,0.30)");
-    kresto.addColorStop(0o13/0o40, "rgba(200,208,192,0.28)");
-    kresto.addColorStop(0o1/0o2, "rgba(216,224,208,0.34)");
-    kresto.addColorStop(0o25/0o40, "rgba(200,208,192,0.28)");
-    kresto.addColorStop(0o1, "rgba(16,32,24,0.30)");
-    kuns2bana.fillStyle = kresto;
-    kuns2bana.fillRect(sost2 - 0o6, 0o0, 0o14, h);
-    const sakxo = kf2Sakxo(0o2717);
-    for ( let i = 0o0; i < 0o22; i++ ) {
-      const x = sakxo() * w;
-      const h6kuni = Math.abs(x - sost2) / sost2;
-      kuns2bana.fillStyle = sakxo() < 0o1/0o2
-        ? `rgba(24,48,32,${0o3/0o40 + h6kuni * 0o1/0o10})`
-        : `rgba(176,192,176,${0o1/0o20 + ( 0o1 - h6kuni ) * 0o3/0o40})`;
-      kuns2bana.fillRect(x, 0o0, 0o1, h);
+export const kf2HerbanKlinganCac2sex = ve3aqTahaq((): THREE.CanvasTexture => {
+  const sefini = 0o100, l6da = 0o400, sost2 = sefini / 0o2;
+  return kf2P2t6zoTahaq(sefini, l6da, ( kumukalasai ) => {
+    kumukalasai.lineCap = "round";
+    kumukalasai.fillStyle = hunanu(KXAWEH2, 0o7);
+    kumukalasai.fillRect(0o0, 0o0, sefini, l6da);
+    // ⟨ ɭʃᴜ }ʃɔƽ ʌ ֭ſɭᴜ ᶅſɔ ֭ſɭɹ 📃 ⟩
+    const hatanek: [ number, number, number, number ][] = [ [ 0o5, 0o54, 0o14, 0o370 ], [ 0o3, 0o34, 0o30, 0o320 ], [ 0o0, 0o10, 0o70, 0o220 ] ];
+    for ( const [ hunanuK2fe, tanekSefini, sozaL6da, kozuL6da ] of hatanek ) {
+      kumukalasai.strokeStyle = hunanu(KXAWEH2, hunanuK2fe);
+      kumukalasai.lineWidth = tanekSefini;
+      kumukalasai.beginPath();
+      kumukalasai.moveTo(sost2, sozaL6da + tanekSefini / 0o2);
+      kumukalasai.lineTo(sost2, kozuL6da - tanekSefini / 0o2);
+      kumukalasai.stroke();
     }
-    kuns2bana.fillStyle = "rgba(16,32,24,0.34)";
-    kuns2bana.fillRect(0o0, 0o0, 0o3/0o2, h);
-    kuns2bana.fillRect(w - 0o3/0o2, 0o0, 0o3/0o2, h);
-    const kozunu = kuns2bana.createLinearGradient(0o0, h, 0o0, h * 0o3/0o4);
-    kozunu.addColorStop(0o0, "rgba(8,24,16,0.55)");
-    kozunu.addColorStop(0o1, "rgba(8,24,16,0)");
-    kuns2bana.fillStyle = kozunu;
-    kuns2bana.fillRect(0o0, h * 0o3/0o4, w, h * 0o1/0o4);
   }, [ 0o1, 0o1 ], { vas2flof: THREE.ClampToEdgeWrapping, s2haba: 0o4 });
 });

@@ -18,9 +18,9 @@ const K6XAFQOXA: [ number, number ][] = [
   [ 0o0/0o10, 0o10/0o10 ],
 ];
 
-export const SLALL6DA = 0o14/0o100;
+export const SLALL6DA = 0o14;
 
-export const PATSIIL6DA = 0o15/0o100;
+export const PATSIIL6DA = 0o15;
 
 export function kf2K6xafQoxaKefoun( l6da: number, sefini: number, ml: number,
   tk2ni: number, has2nasce = 0o20 ): THREE.BufferGeometry {

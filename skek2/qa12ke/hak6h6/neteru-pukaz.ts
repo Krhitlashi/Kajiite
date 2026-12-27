@@ -33,9 +33,12 @@ export function vepaqXalKawoniQoxa(
 
   const habakaweKatoma = kf2QoxaK6h6();
   for ( const [ x, z ] of haqar ) {
-    tlunakXa3eK6liqC2q(x, z, 0o3);
+    tlunakXa3eK6liqC2q(x, z, 0o210);
+    for ( const [ xK2pa, zK2pa ] of [ [ 0o1, 0o0 ], [ -0o1, 0o0 ], [ 0o0, 0o1 ], [ 0o0, -0o1 ] ] ) {
+      tlunakXa3eK6liqC2q(x + xK2pa * 0o160, z + zK2pa * 0o160, 0o70);
+    }
     const y = l6daSukf2q(x, z);
-    const e = 0o1/0o4;
+    const e = 0o200;
     const gx = ( l6daSukf2q(x + e, z) - l6daSukf2q(x - e, z) ) / ( 0o2 * e );
     const gz = ( l6daSukf2q(x, z + e) - l6daSukf2q(x, z - e) ) / ( 0o2 * e );
     const p6kpu = new THREE.Vector3(-gx, 0o1, -gz).normalize();
@@ -43,12 +46,12 @@ export function vepaqXalKawoniQoxa(
     const orienti = s2sabo.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 0o2, 0o0, 0o0)));
     const qox2n2k = new THREE.Matrix4().makeRotationFromQuaternion(orienti).setPosition(x, y, z);
 
-    habakaweKatoma.tlunakani(kf2C2qKawoni(0o3, 0o2/0o10), subaPukek, qox2n2k);
+    habakaweKatoma.tlunakani(kf2C2qKawoni(0o300, 0o20), subaPukek, qox2n2k);
 
-    const bordoMatrico = qox2n2k.clone().multiply(new THREE.Matrix4().makeTranslation(0o0, 0o0, 0o2/0o10));
-    habakaweKatoma.tlunakani(kf2C2qKawoni(0o25/0o10, 0o2/0o10), subaPukek, bordoMatrico);
+    const bordoMatrico = qox2n2k.clone().multiply(new THREE.Matrix4().makeTranslation(0o0, 0o0, 0o20));
+    habakaweKatoma.tlunakani(kf2C2qKawoni(0o250, 0o20), subaPukek, bordoMatrico);
 
-    habakaweKatoma.tlunakani(kf2C2qKawoni(0o22/0o10, 0o2/0o10), teruPukek, bordoMatrico);
+    habakaweKatoma.tlunakani(kf2C2qKawoni(0o220, 0o20), teruPukek, bordoMatrico);
   }
   habakaweKatoma.veb6kek(qena, false);
   return haqar;

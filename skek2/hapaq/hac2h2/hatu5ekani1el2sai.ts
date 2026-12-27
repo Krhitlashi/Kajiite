@@ -89,19 +89,19 @@ export function tlunakSahakananCah6k6(
   fenestraPukek: THREE.MeshStandardMaterial,
   joqaPukek: THREE.MeshStandardMaterial
 ): void {
-  const ww = Math.min(tap2Sefini * 0o2 - 0o3/0o10, tap2Sefini * 0o4/0o3 + 0o1/0o4);
-  const hh = Math.min(0o5/0o10, l6da * 0o23/0o100);
-  const fenY = kozunuHal6da + Math.max(l6da * 0o2/0o5, 0o3/0o4);
+  const ww = Math.min(tap2Sefini * 0o2 - 0o30, tap2Sefini * 0o4/0o3 + 0o20);
+  const hh = Math.min(0o50, l6da * 0o23/0o100);
+  const fenY = kozunuHal6da + Math.max(l6da * 0o2/0o5, 0o60);
   if ( fenY + hh > kozunuHal6da + l6da ) return;
   const neteru = orientacio === "neteru";
   const ne3ak2 = orientacio === "ne3ak2";
   // ⟨ ſɟɹ ᶅſɹȝ ʌ ɭʃᴜ 📃 ⟩
   const s2sabo = orientacio === "dnek2resai" ? -Math.PI / 0o2
     : orientacio === "maldnek2resai" ? Math.PI / 0o2 : Math.PI;
-  const ofseto = 0o3/0o40;
+  const ofseto = 0o6;
   const aCx = neteru || ne3ak2 ? cx : cx + ( orientacio === "dnek2resai" ? -ofseto : ofseto );
   const aCz = neteru ? cz + ofseto : ne3ak2 ? cz - ofseto : cz;
-  const kof = 0o3/0o20;
+  const kof = 0o14;
   vepaqTu5ekani1el2saiKunPilolaTruo(group, tap2Sefini, kozunuHal6da, l6da, kof, ww, hh, fenY, muraPukek, cx, cz, neteru ? 0o0 : s2sabo);
   const fenGeo = new THREE.ShapeGeometry(kf2Cawez2Qoxa(ww, hh), 0o100);
   const fen = new THREE.Mesh(fenGeo, fenestraPukek);
@@ -109,23 +109,23 @@ export function tlunakSahakananCah6k6(
   if ( !neteru ) fen.rotation.y = s2sabo;
   group.add(fen);
 
-  const joqaSefini = 0o1/0o10, joqaKof = 0o1/0o20;
+  const joqaSefini = 0o10, joqaKof = 0o4;
 
   const liberoSahakani = tap2Sefini - ww / 0o2;
   const liberoC2na = Math.min(fenY - hh / 0o2 - kozunuHal6da, kozunuHal6da + l6da - fenY - hh / 0o2);
   const cet2Tik = hh * 0o1/0o2;
-  const cet2Flanko = Math.max(0o0, Math.min(cet2Tik, liberoSahakani - joqaSefini - 0o1/0o100));
-  const cet2C2na = Math.max(0o0, Math.min(cet2Tik, liberoC2na - joqaSefini - 0o1/0o100));
+  const cet2Flanko = Math.max(0o0, Math.min(cet2Tik, liberoSahakani - joqaSefini - 0o1));
+  const cet2C2na = Math.max(0o0, Math.min(cet2Tik, liberoC2na - joqaSefini - 0o1));
   const sexi = veb6qaiPukaz(
     kf2SexiQoxa(ww, hh, joqaSefini, cet2Flanko, cet2C2na).getPoints(0o20),
-    0o1/0o20);
-  const h6k6 = kf2Cawez2Qoxa(ww - 0o1/0o100, hh - 0o1/0o100).getPoints(0o20);
+    0o4);
+  const h6k6 = kf2Cawez2Qoxa(ww - 0o1, hh - 0o1).getPoints(0o20);
   sexi.holes.push(new THREE.Path(h6k6.reverse()));
   const joqaGeo = new THREE.ExtrudeGeometry(sexi,
     { depth: joqaKof, bevelEnabled: false, curveSegments: 0o10 });
   const joqa = new THREE.Mesh(joqaGeo, joqaPukek);
   // ⟨ ſ͕ɭᴜ ʃэ ɭʃɔ ŋᷠɹ ʌ ſןɔ ſ͕ɭɔ }ʃꞇ 📃 ⟩
-  const santa = 0o1/0o100;
+  const santa = 0o1;
   joqa.position.set(
     neteru || ne3ak2 ? aCx : aCx + ( orientacio === "dnek2resai" ? -santa : santa ),
     fenY,

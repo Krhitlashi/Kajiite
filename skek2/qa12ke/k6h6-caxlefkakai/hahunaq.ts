@@ -24,5 +24,5 @@ export interface K6h6CaxlefkakaiVeb6kek {
   p2somani: number;
 }
 
-export const TOLERANCO = 0o1/0o1000;
-export const ALGLUARANDO = 0o5/0o2;
+export const TOLERANCO = 0o1/0o10;
+export const ALGLUARANDO = 0o240;

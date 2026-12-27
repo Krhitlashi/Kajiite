@@ -22,11 +22,11 @@ export function kf2JoqanKkaxten(qoxa: THREE.Path, z: number,
   return putho;
 }
 
-const BLOKALARGHO = 0o233/0o100, TW = BLOKALARGHO * 0o45/0o100, EH = 0o11/0o4;
+const BLOKALARGHO = 0o233, TW = BLOKALARGHO * 0o45/0o100, EH = 0o220;
 
-const PORDDIKECO = 0o7/0o100, PORDBEVELO = 0o1/0o40;
+const PORDDIKECO = 0o7, PORDBEVELO = 0o2;
 const PORDDIKECOTUTA = PORDDIKECO + PORDBEVELO * 0o2;
-const PORDZ = -0o1/0o100;
+const PORDZ = -0o1;
 
 interface EnirejajHavecax2lani {
   kev: THREE.BufferGeometry;
@@ -38,7 +38,7 @@ let enirejajKashmemoro: EnirejajHavecax2lani | null = null;
 function bokEnirejajnQoxaKefoujn(): EnirejajHavecax2lani {
   if ( enirejajKashmemoro ) return enirejajKashmemoro;
 
-  const pordaC2q = 0o1/0o4;
+  const pordaC2q = 0o20;
   const shape = rondigitaTrah6poQoxa(BLOKALARGHO, TW, EH, pordaC2q, pordaC2q);
   const kev = new THREE.ExtrudeGeometry(shape, { depth: PORDDIKECO, bevelEnabled: true, bevelSize: PORDBEVELO, bevelThickness: PORDBEVELO, bevelSegments: 0o2, curveSegments: 0o20 });
 
@@ -53,7 +53,7 @@ function bokEnirejajnQoxaKefoujn(): EnirejajHavecax2lani {
 function kf2Hakula( b6k61oL6da: number ): THREE.BufferGeometry[] {
   const kozunuSefini = BLOKALARGHO / 0o2;
   const teruX = TW / 0o2;
-  const nagetaKof = 0o1/0o20;
+  const nagetaKof = 0o4;
   const zMebl = PORDZ + PORDDIKECO / 0o2;
   const tafkaq = b6k61oL6da > 0o0 ? -Math.atan(MURAKLINO / b6k61oL6da) : 0o0;
   const kos = Math.cos(tafkaq), sin = Math.sin(tafkaq);

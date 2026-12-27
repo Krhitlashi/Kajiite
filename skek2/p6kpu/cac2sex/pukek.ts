@@ -525,3 +525,34 @@ export function k2fSlafK6h6(kumukalasai: CanvasRenderingContext2D, sahakani: num
   kumukalasai.quadraticCurveTo(0o0, -sefini, sahakani, 0o0);
   kumukalasai.quadraticCurveTo(0o0, sefini, -sahakani, 0o0);
 }
+
+// ⟨ ɭʃᴜ }ʃɔƽ ʌ ſ͕ɭɜ ı],ᴜ 📃 ⟩
+export function k2fTanekQoxa( kumukalasai: CanvasRenderingContext2D, vemai: number, vek2fe: number, pukaz: number,
+  kaweh2Kf2: ( tanekP6zukani: number ) => string[] ): void {
+  const { width: sefini, height: l6da } = kumukalasai.canvas;
+  const vemaiSefini = sefini / vemai, tanekL6da = l6da / vek2fe;
+  kumukalasai.fillStyle = kaweh2Kf2(0o1)[0o0];
+  kumukalasai.fillRect(0o0, 0o0, sefini, l6da);
+  kumukalasai.lineCap = "round";
+  for ( let tanekK2fe = -0o1; tanekK2fe <= vek2fe + 0o2; tanekK2fe++ ) {
+    const cepuVem2 = Math.abs(tanekK2fe % 0o2) / 0o2, kaweh2 = kaweh2Kf2(Math.max(0o0, Math.min(0o1, tanekK2fe / ( vek2fe - 0o1 ))));
+    for ( let vemaiK2fe = -0o1; vemaiK2fe <= vemai; vemaiK2fe++ ) {
+      const raq = ( vemaiK2fe + 0o1/0o2 + cepuVem2 ) * vemaiSefini, sozaL6da = tanekK2fe * tanekL6da;
+      for ( let weh2K2fe = 0o0; weh2K2fe < kaweh2.length - 0o1; weh2K2fe++ ) {
+        const tapu = vemaiSefini * 0o21/0o40 - weh2K2fe * pukaz, sozunu = sozaL6da - tanekL6da / 0o2 + weh2K2fe * pukaz;
+        kumukalasai.fillStyle = kaweh2[weh2K2fe];
+        kumukalasai.beginPath();
+        kumukalasai.moveTo(raq - tapu * 0o3/0o4, sozaL6da + tanekL6da * 0o2);
+        kumukalasai.bezierCurveTo(raq - tapu * 0o5/0o4, sozunu + tanekL6da * 0o3/0o4, raq - tapu * 0o7/0o10, sozunu, raq, sozunu);
+        kumukalasai.bezierCurveTo(raq + tapu * 0o7/0o10, sozunu, raq + tapu * 0o5/0o4, sozunu + tanekL6da * 0o3/0o4, raq + tapu * 0o3/0o4, sozaL6da + tanekL6da * 0o2);
+        kumukalasai.fill();
+      }
+      kumukalasai.strokeStyle = kaweh2[kaweh2.length - 0o1];
+      kumukalasai.lineWidth = pukaz * 0o3/0o2;
+      kumukalasai.beginPath();
+      kumukalasai.moveTo(raq, sozaL6da - tanekL6da / 0o40);
+      kumukalasai.lineTo(raq, sozaL6da + tanekL6da * 0o3/0o20);
+      kumukalasai.stroke();
+    }
+  }
+}

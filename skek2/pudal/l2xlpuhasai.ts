@@ -1,126 +1,87 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ j͐ʃɹ ı],ͷ̗ɘw ֭ſɭᴜ j͑ʃᴜꞇ 📃 ⧽≻
 
 import * as THREE from "three";
-import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { kf2T2banuQoxa, kf2TamceS2karanu, kf2TokQoxa, type Kef3ap2, type N2kKa5ik, type S2karanu } from "./3ap2-qoxa.js";
+import { kf2L2xKf2Caceme, kf2L2xSoq, kf2L2xSoqQoxa, kf2SoqX2pa, tlak2L2xSoq, X2PAVEM2 } from "./l2x-soq.js";
+import { L2XLPUHASAIWEH2, tlak2S2cascana } from "./tanek-haweh2.js";
 import type { Paga, PudalCaceme } from "./pudal-hahunaq.js";
-import { ku1oS2cascana, k2reiLiixTohtok, caxoCeqe, kf2S2cascanaPukek,
-  kf2Soqe, s2qenaKa5ik, sozaKek } from "./l2x-soq.js";
-import { kf2GelanCac2sex as kf2LalscaceCac2sex } from "../p6kpu/cac2sex/l2x-gelo.js";
 
-const S2qena: [ number, number ][] = [
-  [ 0o2/0o100, -0o1 ],
-  [ 0o15/0o100, -0o74/0o100 ],
-  [ 0o33/0o100, -0o67/0o100 ],
-  [ 0o50/0o100, -0o54/0o100 ],
-  [ 0o62/0o100, -0o33/0o100 ],
-  [ 0o70/0o100, -0o12/0o100 ],
-  [ 0o73/0o100, 0o12/0o100 ],
-  [ 0o71/0o100, 0o32/0o100 ],
-  [ 0o63/0o100, 0o50/0o100 ],
-  [ 0o51/0o100, 0o62/0o100 ],
-  [ 0o34/0o100, 0o71/0o100 ],
-  [ 0o16/0o100, 0o75/0o100 ],
-  [ 0o3/0o100, 0o77/0o100 ],
-];
+const SOQ = kf2L2xSoq([
+  [ 0o0, 0o0, 0o1/0o2 ], [ 0o37/0o1000, 0o103/0o1000, 0o37/0o100 ], [ 0o122/0o1000, 0o224/0o1000, 0o324/0o1000 ], [ 0o23/0o100, 0o33/0o100, 0o173/0o1000 ], [ 0o35/0o100, 0o36/0o100, 0o122/0o10000 ], [ 0o46/0o100, 0o33/0o100, -0o146/0o1000 ],
+  [ 0o57/0o100, 0o23/0o100, -0o303/0o1000 ], [ 0o67/0o100, 0o13/0o100, -0o37/0o100 ], [ 0o74/0o100, 0o56/0o1000, -0o43/0o100 ], [ 0o76/0o100, 0o34/0o1000, -0o434/0o1000 ], [ 0o1, 0o0, -0o41/0o100 ],
+], 0o17/0o20);
+const LAPEQN2K = { kanto: 0o315/0o1000, l6da: 0o146/0o1000 }, LAPEQKEKVEM2 = 0o6, LAPEQSAHAKANI = 0o3/0o2;
+const KEKSAHAKANI = LAPEQSAHAKANI / LAPEQKEKVEM2;
 
-const SPUQL6DA = 0o43/0o100;
-const LAPEQSAHAKANI = 0o130/0o100;
+const HAKEF3AP2: Kef3ap2[] = [ { n2k: [ 0o0, 0o0, 0o0 ] }, ...[ 0o1, -0o1 ].flatMap(( kaye, kayeK2fe ) =>
+  Array.from({ length: LAPEQKEKVEM2 }, ( _vem2, kekK2fe ): Kef3ap2 => kekK2fe === 0o0
+    ? { n2k: [ kaye * LAPEQN2K.kanto, LAPEQN2K.l6da, 0o0 ], hat: 0o0 }
+    : { n2k: [ 0o0, -KEKSAHAKANI, 0o0 ], hat: kayeK2fe * LAPEQKEKVEM2 + kekK2fe })) ];
 
-export function vepaqCaceme(cac2sex: THREE.CanvasTexture): PudalCaceme {
-  const hate2 = new THREE.Group();
-  const lalscace = kf2LalscaceCac2sex({
-    kozui: "rgb(224,240,232)", qar6xe: "rgb(152,200,184)",
-    poluso: "rgb(192,232,208)", polusaG2sa: 0o45/0o100, hacehe: 0o470,
-  });
-  const soq = kf2Soqe(lalscace, cac2sex, S2qena, 0xd8f0e8, 0x286858);
-  soq.name = "soq";
-  hate2.add(soq);
-  ku1oS2cascana(hate2, S2qena, kf2S2cascanaPukek(0x60d8b8));
-
-  const cag2t2 = new THREE.Mesh(
-    new THREE.SphereGeometry(0o5/0o100, 0o10, 0o6).scale(0o1, 0o6/0o10, 0o1),
-    new THREE.MeshPhysicalMaterial({
-      color: 0xd8f0e0, transparent: true, opacity: 0o3/0o5, depthWrite: false,
-      roughness: 0o1/0o10, emissive: 0x48a888, emissiveIntensity: 0o7/0o10,
-    }));
-  cag2t2.name = "cag2t2";
-  cag2t2.position.y = 0o75/0o100;
-  sozaKek(cag2t2);
-  hate2.add(cag2t2);
-
-  const w6qaL6da = -0o74/0o100;
-  const w6qaPukaz = new THREE.Mesh(
-    new THREE.TorusGeometry(s2qenaKa5ik(S2qena, w6qaL6da), 0o25/0o1000, 0o6, 0o16),
-    new THREE.MeshPhysicalMaterial({
-      color: 0xb8e0d0, transparent: true, opacity: 0o1/0o2, depthWrite: false,
-      roughness: 0o1/0o4, emissive: 0x205848, emissiveIntensity: 0o2/0o10,
-    }));
-  w6qaPukaz.rotation.x = -Math.PI / 0o2;
-  w6qaPukaz.position.y = w6qaL6da;
-  w6qaPukaz.name = "tlace";
-  sozaKek(w6qaPukaz);
-  hate2.add(w6qaPukaz);
-
-  const lapeqPukek = new THREE.MeshPhysicalMaterial({
-    color: 0xc8e8e0, transparent: true, opacity: 0o1/0o2, depthWrite: false,
-    roughness: 0o1/0o4, emissive: 0x288878, emissiveIntensity: 0o1/0o2,
-    side: THREE.DoubleSide,
-  });
-  const spuqKa5ik = s2qenaKa5ik(S2qena, SPUQL6DA);
-  for ( const kaye of [ 0o1, -0o1 ] ) {
-    const spuq = new THREE.Mesh(new THREE.ConeGeometry(0o6/0o100, 0o12/0o100, 0o10),
-      lapeqPukek);
-    spuq.name = "spuq";
-    spuq.position.set(kaye * spuqKa5ik, SPUQL6DA, 0o0);
-    spuq.rotation.z = kaye * 0o1/0o2;
-    spuq.userData.vek2fe = kaye;
-    sozaKek(spuq);
-    hate2.add(spuq);
-
-    const spuqKanto = kaye * spuqKa5ik;
-    const n2k: THREE.Vector3[] = [];
-    for ( let bahaskek2 = 0o0; bahaskek2 <= 0o10; bahaskek2++ ) {
-      const domani = bahaskek2 / 0o10;
-      n2k.push(new THREE.Vector3(
-        spuqKanto + kaye * Math.sin(domani * Math.PI * 0o3/0o2) * 0o22/0o100,
-        SPUQL6DA - domani * LAPEQSAHAKANI,
-        Math.sin(domani * Math.PI * 0o2 + kaye) * 0o20/0o100));
-    }
-    const fkabe = new THREE.CatmullRomCurve3(n2k);
-    const hakek: THREE.BufferGeometry[] = [ new THREE.TubeGeometry(fkabe, 0o16, 0o3/0o1000, 0o6) ];
-    for ( let bahaskek2 = 0o1; bahaskek2 < 0o16; bahaskek2++ ) {
-      const sozaN2k = fkabe.getPoint(bahaskek2 / 0o16);
-      const tsaq = new THREE.CylinderGeometry(0o1/0o200, 0o2/0o200, 0o12/0o100, 0o4);
-      tsaq.rotateZ(kaye * ( 0o4/0o5 + ( bahaskek2 % 0o2 ? 0o15/0o100 : -0o15/0o100 )));
-      tsaq.translate(sozaN2k.x, sozaN2k.y, sozaN2k.z);
-      hakek.push(tsaq);
-    }
-    const lapeq = new THREE.Mesh(mergeGeometries(hakek)!, lapeqPukek);
-    lapeq.name = "lapeq";
-    lapeq.userData.vek2fe = kaye;
-    sozaKek(lapeq);
-    hate2.add(lapeq);
-  }
-
-  return { caceme: hate2, tap2: new THREE.Vector3(0o1, 0o1, 0o1),
-    teru: 0o63/0o100, pudal: "liixlpuhasai",
-    tohtokSeheni: 0o17/0o10, tohtokL6dax6misai: 0o3/0o40, tohtokXafanitapu: 0o1/0o10,
-    tohtokPal6: 0o7/0o10 };
+// ⟨ j͐ʃᴜ ſןɔȝ ʌ j͑ʃɹ ſɭᴜ ɽ͑ʃ'ᴜ }ʃw 📃 ⟩
+function kf2Tem2S2karanu( n2k: THREE.Vector3 ): S2karanu[] {
+  if ( Math.abs(n2k.x) < LAPEQN2K.kanto - 0o122/0o10000 ) return [ [ 0o0, 0o1 ] ];
+  const hat = n2k.x < 0o0 ? LAPEQKEKVEM2 : 0o0;
+  const hakek = Array.from({ length: LAPEQKEKVEM2 }, ( _vem2, kekK2fe ) => kekK2fe);
+  return kf2TamceS2karanu(LAPEQN2K.l6da - n2k.y, hakek.map(kekK2fe => kekK2fe * KEKSAHAKANI), KEKSAHAKANI / 0o2,
+    hakek.map(kekK2fe => hat + kekK2fe + 0o1));
 }
 
-export function tlak2Lpuhasai(paga: Paga, stih2Vem2: number): void {
-  const tohtok = k2reiLiixTohtok(paga, stih2Vem2);
-  let bahaskek2 = 0o0;
-  for ( const kek of paga.hatahalaqaz ) {
-    if ( kek.name === "lapeq" ) {
-      caxoCeqe(kek, tohtok);
-      kek.rotation.x = Math.sin(stih2Vem2 * 0o17/0o100 + paga.xafanitapu + bahaskek2) * 0o2/0o10;
-      kek.rotation.z = Math.cos(stih2Vem2 * 0o263/0o1000 + paga.xafanitapu + bahaskek2) * 0o1/0o10;
-      bahaskek2++;
-    } else if ( kek.name === "spuq" || kek.name === "cag2t2"
-      || kek.name === "tlace" ) {
-      caxoCeqe(kek, tohtok);
+// ⟨ j͐ʃᴜ ſןɔȝ ʌ ſ͕ɭɜ ı],ᴜ 📃 ⟩
+function kf2Lapeq( kaye: number ): THREE.BufferGeometry[] {
+  const kanto = LAPEQN2K.kanto + 0o122/0o10000;
+  const kf2Kaye = ( n2kCa1ara: N2kKa5ik[] ): N2kKa5ik[] =>
+    n2kCa1ara.map(( [ kantoVem2, l6da, ksoko, ka5ik ] ) => [ kantoVem2 * kaye, l6da, ksoko, ka5ik ]);
+  const kf2Ka5ik = ( kek: number ): number => 0o102/0o10000 - kek * 0o41/0o10000;
+  const hakek = [
+    kf2TokQoxa(kf2Kaye([ [ 0o103/0o1000, -0o63/0o1000, 0o0, 0o244/0o10000 ], [ 0o146/0o1000, 0o0, 0o0, 0o4/0o100 ], [ 0o224/0o1000, 0o75/0o1000, 0o0, 0o315/0o10000 ], [ LAPEQN2K.kanto - 0o173/0o10000, LAPEQN2K.l6da, 0o0, 0o152/0o10000 ] ]), 0o12, 0o10, 0o3, 0o1),
+    kf2TokQoxa(kf2Kaye([ [ LAPEQN2K.kanto - 0o51/0o10000, LAPEQN2K.l6da + 0o244/0o100000, 0o0, 0o122/0o10000 ], ...Array.from({ length: 0o15 }, ( _vem2, kekK2fe ): N2kKa5ik => {
+      const kek = kekK2fe / 0o14;
+      return [ kanto, LAPEQN2K.l6da - 0o122/0o10000 - kek * ( LAPEQSAHAKANI - 0o122/0o10000 ), 0o0, kf2Ka5ik(kek) ];
+    }) ]), 0o40, 0o6, 0o3, 0o1),
+  ];
+  const tsaqVem2 = 0o17;
+  for ( let tsaqK2fe = 0o1; tsaqK2fe < tsaqVem2; tsaqK2fe++ ) {
+    const kek = tsaqK2fe / tsaqVem2, l6da = LAPEQN2K.l6da - kek * LAPEQSAHAKANI;
+    const sahakani = 0o173/0o1000 * Math.sin(( 0o115/0o1000 + kek * 0o3/0o4 ) * Math.PI), ksokoKaye = tsaqK2fe % 0o2 === 0o0 ? 0o1 : -0o1;
+    hakek.push(kf2TokQoxa(kf2Kaye([ [ kanto, l6da, 0o0, 0o35/0o10000 ],
+      [ kanto + sahakani * 0o3/0o10, l6da - sahakani * 0o1/0o10, ksokoKaye * sahakani * 0o1/0o4, 0o35/0o10000 ],
+      [ kanto + sahakani * 0o5/0o10, l6da - sahakani * 0o1/0o2, ksokoKaye * sahakani * 0o3/0o10, 0o305/0o100000 ],
+      [ kanto + sahakani * 0o13/0o20, l6da - sahakani, ksokoKaye * sahakani * 0o3/0o10, 0o244/0o100000 ] ]), 0o5, 0o4, 0o3, 0o1));
+  }
+  return hakek;
+}
+
+export function vepaqCaceme(): PudalCaceme {
+  return {
+    kf2Caceme: kf2L2xKf2Caceme({
+      haweh2: L2XLPUHASAIWEH2, hakef3ap2: HAKEF3AP2, s2karanuRuva: () => [ [ 0o0, 0o1 ] ], tem2S2karanuRuva: kf2Tem2S2karanu,
+      soq: kf2L2xSoqQoxa(SOQ, 0o50, 0o354/0o1000, 0o315/0o1000),
+      hatem2: [ kf2TokQoxa([ [ 0o0, -0o1/0o2, 0o0, 0o173/0o10000 ], [ 0o0, -0o26/0o100, 0o0, 0o37/0o1000 ], [ 0o0, -0o11/0o100, 0o0, 0o46/0o1000 ], [ 0o0, 0o37/0o1000, 0o0, 0o315/0o10000 ], [ 0o0, 0o173/0o1000, 0o0, 0o163/0o10000 ], [ 0o0, 0o33/0o100, 0o0, 0o132/0o10000 ] ], 0o16, 0o10, 0o1, 0o2),
+        kf2T2banuQoxa(0o0, 0o37/0o100, 0o0, 0o213/0o10000, 0o2), ...kf2Lapeq(0o1), ...kf2Lapeq(-0o1) ],
+      has2cascana: Array.from({ length: X2PAVEM2 }, ( _vem2, x2paK2fe ) => kf2SoqX2pa(SOQ, x2paK2fe, 0o63/0o1000, 0o63/0o100, 0o30, 0o244/0o10000)).flat(),
+    }),
+    p6zukani: 0o100, teru: 0o66, pudal: "liixlpuhasai", seheniP6zuk: 0o3/0o10,
+  };
+}
+
+// ⟨ j͐ʃɹ ı],ͷ̗ɘw ֭ſɭᴜ j͑ʃᴜꞇ ʌ ɭʃᴜ ֭ſɭᴜ j͐ʃᴜ ſ͕ɭᴜƴ 📃 ⟩
+export function tlak2Lpuhasai( paga: Paga, stih2Vem2: number ): void {
+  tlak2S2cascana(stih2Vem2);
+  tlak2L2xSoq(paga, stih2Vem2, 0o3/0o400);
+  const zez = 0o15/0o20 + Math.sin(stih2Vem2 * 0o5/0o20 + paga.xafanitapu) * 0o3/0o20;
+  const seheniVem2 = Math.min(0o1/0o2, Math.hypot(paga.seheniKanto, paga.seheniKsoko) / 0o100);
+  for ( const [ kayeK2fe, kaye ] of [ 0o1, -0o1 ].entries() ) {
+    for ( let kekK2fe = 0o0; kekK2fe < LAPEQKEKVEM2; kekK2fe++ ) {
+      const kef3ap2 = paga.ha3ap2[0o1 + kayeK2fe * LAPEQKEKVEM2 + kekK2fe];
+      const xafanitapu = stih2Vem2 * 0o7/0o10 + paga.xafanitapu - kekK2fe * 0o3/0o4 + kayeK2fe;
+      const flak = 0o1/0o20 + kekK2fe * 0o1/0o40;
+      if ( kekK2fe === 0o0 ) {
+        kef3ap2.scale.y = zez;
+        kef3ap2.rotation.set(-paga.hate2.rotation.x + Math.sin(xafanitapu) * 0o1/0o20, 0o0, kaye * ( 0o3/0o20 + seheniVem2 * 0o1/0o4 ) - paga.hate2.rotation.z);
+      } else {
+        kef3ap2.rotation.set(Math.sin(xafanitapu) * flak, 0o0, kaye * ( Math.cos(xafanitapu * 0o3/0o4) * flak - 0o1/0o40 ));
+      }
     }
   }
-  paga.hate2.rotation.x = Math.sin(stih2Vem2 * 0o17/0o100 + paga.xafanitapu * 0o3) * 0o3/0o100;
 }

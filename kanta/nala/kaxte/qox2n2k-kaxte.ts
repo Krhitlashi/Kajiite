@@ -53,11 +53,11 @@ export function vepaqQox2n2kNalaKanta(
     const estasKa5asexaz = hunaq === "ka5asexaz";
     const specHunaq = estasKa5asexaz ? "ka5asexazxipo" : hunaq;
     const havem2 = estasKa5asexaz ? HAVEM2K2FE.ka5asexazxipo : hunaq === "qaman2" ? 0o7 : hunaq === "kawuk2" ? 0o10 : 0o4;
-    const kakHaxekuxa = 0o10, kakP2somani = kakHaxekuxa;
-    const b6k61oL6da = estasKa5asexaz ? 0o155/0o40
-      : hunaq === "qaman2" ? 0o30/0o10 : hunaq === "kawuk2" ? 0o30/0o10 : hunaq === "kasafeo" ? 0o155/0o40 : 0o315/0o100;
+    const kakHaxekuxa = 0o1000, kakP2somani = kakHaxekuxa;
+    const b6k61oL6da = estasKa5asexaz ? 0o332
+      : hunaq === "qaman2" ? 0o300 : hunaq === "kawuk2" ? 0o300 : hunaq === "kasafeo" ? 0o332 : 0o315;
     const psaz = estasKa5asexaz ? undefined : havem2;
-    const b6k61oL6daSub = 0o123/0o40;
+    const b6k61oL6daSub = 0o246;
     vepaqPudal.push({ x: raqa, z: kaq, type: specHunaq, name: "vepaqKsaka" + paqK2feKek, havem2, w: kakHaxekuxa, d: kakP2somani, b6k61oL6da, psaz, b6k61oL6daSub, rot, diamond: true, fixed: t2bakani });
     paqK2feKek++;
   };
@@ -65,7 +65,7 @@ export function vepaqQox2n2kNalaKanta(
     const cx = ofsetoSefini + kanto * TONA, cz = ofsetoL6da + kaq * TONA;
     if ( kanto === 0o0 && kaq === 0o0 ) {
       if ( ptalu.k6liqPal6 === "kvar" ) {
-        vepaqPudal.push({ x: ofsetoSefini, z: ofsetoL6da, type: "ka5asexazxipo", name: "vepaqKsaka" + paqK2feKek, havem2: HAVEM2K2FE.ka5asexazxipo, w: 0o10, d: 0o10, b6k61oL6da: 0o155/0o40, rot: 0o0, diamond: true, fixed: "kvar" });
+        vepaqPudal.push({ x: ofsetoSefini, z: ofsetoL6da, type: "ka5asexazxipo", name: "vepaqKsaka" + paqK2feKek, havem2: HAVEM2K2FE.ka5asexazxipo, w: 0o1000, d: 0o1000, b6k61oL6da: 0o332, rot: 0o0, diamond: true, fixed: "kvar" });
         paqK2feKek++;
       } else {
         kf2Pudaln(ofsetoSefini, ofsetoL6da, hunaq, 0o0);
@@ -92,7 +92,7 @@ export function vepaqQox2n2kNalaKanta(
   for ( const kak of tlunakHak6liq ) {
     const t2bakani = kak.c2k ? "tlunak-c2k" : "tlunak";
     if ( kak.kuk ) {
-      vepaqPudal.push({ x: ofsetoSefini + kak.x, z: ofsetoL6da + kak.z, type: "ka5asexazxipo", name: "vepaqKsaka" + paqK2feKek, havem2: HAVEM2K2FE.ka5asexazxipo, w: 0o10, d: 0o10, b6k61oL6da: 0o155/0o40, rot: kak.rot ?? 0o0, diamond: true, fixed: t2bakani });
+      vepaqPudal.push({ x: ofsetoSefini + kak.x, z: ofsetoL6da + kak.z, type: "ka5asexazxipo", name: "vepaqKsaka" + paqK2feKek, havem2: HAVEM2K2FE.ka5asexazxipo, w: 0o1000, d: 0o1000, b6k61oL6da: 0o332, rot: kak.rot ?? 0o0, diamond: true, fixed: t2bakani });
       paqK2feKek++;
     } else {
       kf2Pudaln(ofsetoSefini + kak.x, ofsetoL6da + kak.z, kak.hunaq, kak.rot ?? 0o0, t2bakani);
@@ -106,7 +106,7 @@ export function vepaqQox2n2kNalaKanta(
 
   vepaqPudal.forEach(kak => {
     kak.h0 = l6da(kak.x, kak.z);
-    hasap2.push({ x: kak.x, z: kak.z, r: Math.hypot(kak.w, kak.d) / 0o2 + 0o4/0o10 });
+    hasap2.push({ x: kak.x, z: kak.z, r: Math.hypot(kak.w, kak.d) / 0o2 + 0o40 });
   });
 
   const knasukf2qdalai: THREE.Mesh[] = [];
@@ -158,12 +158,12 @@ export function vepaqQox2n2kNalaKanta(
   const vetlaqotaj = new Set<THREE.Object3D>(knasukf2qdalai);
   // ſɭɜ ı],ɹȝ ʌ ſɭᴜc̗ ɭʃɜ ſןᴜȝ ꞁȷ̀ᴜꞇ ⟅
   vakox2qNalaKox2qCakamaha(qena, qena.children.filter(zace => !ne3ak2Gefhacaht2.has(zace)), {
-    natakatomasai: 0o100, sakKek: true, kobeNe: true,
+    natakatomasai: 0o10000, sakKek: true, kobeNe: true,
     ve3aq: ( mesh ) => !vetlaqotaj.has(mesh),
   });
   vakox2qNalaKox2qCakamaha(qena, qena.children.filter(zace => !ne3ak2Gefhacaht2.has(zace)
     && zace.userData.kobeNe !== true), {
-    natakatomasai: 0o100,
+    natakatomasai: 0o10000,
     sakKek: true,
     ve3aq: ( mesh ) => vetlaqotaj.has(mesh),
   });
@@ -174,9 +174,9 @@ export function vepaqQox2n2kNalaKanta(
   const haqotawaHamaxema: [ number, number ][] = [];
   const tsekeMaxemaValidas = ( raqa: number, kaq: number ): boolean => {
     if ( tsasa(raqa, kaq) ) return false;
-    if ( Math.hypot(raqa - ofsetoSefini, kaq - ofsetoL6da) > laqN2k + 0o100 ) return false;
+    if ( Math.hypot(raqa - ofsetoSefini, kaq - ofsetoL6da) > laqN2k + 0o10000 ) return false;
     for ( const kak of vepaqPudal ) {
-      if ( Math.hypot(raqa - kak.x, kaq - kak.z) < Math.max(kak.w, kak.d) / 0o2 + 0o14/0o10 ) return false;
+      if ( Math.hypot(raqa - kak.x, kaq - kak.z) < Math.max(kak.w, kak.d) / 0o2 + 0o140 ) return false;
     }
     return true;
   };
@@ -208,11 +208,11 @@ export function vepaqQox2n2kNalaKanta(
     raqPukazVop2.set(k6h6L6da, [ hakamekai[0o0], hakamekai[hakamekai.length - 0o1] ]);
     tlunaktlakakn(hakamekai[0o0], k6h6L6da, -0o1, 0o0);
     tlunaktlakakn(hakamekai[hakamekai.length - 0o1], k6h6L6da, 0o1, 0o0);
-    const kakHaxekuxa = 0o16/0o10;
+    const kakHaxekuxa = 0o160;
     for ( let saxeni = 0o0; saxeni < hakamekai.length - 0o1; saxeni++ ) {
       const hakamekaiSaxe = hakamekai[saxeni], hakamekaiTlakak = hakamekai[saxeni + 0o1];
-      if ( Math.abs(hakamekaiTlakak - hakamekaiSaxe) > 0o1/0o10
-        && Math.abs(hakamekaiTlakak - hakamekaiSaxe) <= TONA + 0o1/0o10
+      if ( Math.abs(hakamekaiTlakak - hakamekaiSaxe) > 0o10
+        && Math.abs(hakamekaiTlakak - hakamekaiSaxe) <= TONA + 0o10
         && sekcioSekura(hakamekaiSaxe, k6h6L6da, hakamekaiTlakak, k6h6L6da, kakHaxekuxa) ) {
         kas2kantaHavop2ni.push({ pts: [ [ hakamekaiSaxe, k6h6L6da ], [ hakamekaiTlakak, k6h6L6da ] ], w: kakHaxekuxa });
       }
@@ -224,11 +224,11 @@ export function vepaqQox2n2kNalaKanta(
     laqPukazVop2.set(k6h6Sefini, [ hakamekai[0o0], hakamekai[hakamekai.length - 0o1] ]);
     tlunaktlakakn(k6h6Sefini, hakamekai[0o0], 0o0, -0o1);
     tlunaktlakakn(k6h6Sefini, hakamekai[hakamekai.length - 0o1], 0o0, 0o1);
-    const kakHaxekuxa = 0o16/0o10;
+    const kakHaxekuxa = 0o160;
     for ( let saxeni = 0o0; saxeni < hakamekai.length - 0o1; saxeni++ ) {
       const hakamekaiSaxe = hakamekai[saxeni], hakamekaiTlakak = hakamekai[saxeni + 0o1];
-      if ( Math.abs(hakamekaiTlakak - hakamekaiSaxe) > 0o1/0o10
-        && Math.abs(hakamekaiTlakak - hakamekaiSaxe) <= TONA + 0o1/0o10
+      if ( Math.abs(hakamekaiTlakak - hakamekaiSaxe) > 0o10
+        && Math.abs(hakamekaiTlakak - hakamekaiSaxe) <= TONA + 0o10
         && sekcioSekura(k6h6Sefini, hakamekaiSaxe, k6h6Sefini, hakamekaiTlakak, kakHaxekuxa) ) {
         kas2kantaHavop2ni.push({ pts: [ [ k6h6Sefini, hakamekaiSaxe ], [ k6h6Sefini, hakamekaiTlakak ] ], w: kakHaxekuxa });
       }
@@ -265,13 +265,13 @@ export function vepaqQox2n2kNalaKanta(
   const k6h6L6daCsara = RETOZ;
   if ( ptalu.k6liqPal6 === "vakox2qita" ) {
     const ekst = laqPukazVop2.get(ofsetoSefini + t2q2Sefini);
-    if ( ekst ) ekst[0o0] = Math.min(ekst[0o0], ofsetoL6da - 0o130);
+    if ( ekst ) ekst[0o0] = Math.min(ekst[0o0], ofsetoL6da - 0o13000);
   }
   for ( const kak of vepaqPudal ) {
     if ( kak.x === ofsetoSefini && kak.z === ofsetoL6da ) continue;
     if ( kak.fixed === "tlunak" ) continue;
     const rot = kak.rot || 0o0;
-    const kevOffset = kak.d / 0o2 + 0o14/0o10;
+    const kevOffset = kak.d / 0o2 + 0o140;
     const paqPukazSefini = kak.x + Math.sin(rot) * kevOffset;
     const paqPukazL6da = kak.z + Math.cos(rot) * kevOffset;
     const paqQam2Sefini = kak.x + Math.sin(rot) * ( kak.d / 0o2 );
@@ -288,7 +288,7 @@ export function vepaqQox2n2kNalaKanta(
         if ( kaatse < 0o0 && retoxKek < paqPukazSefini && retoxKek > retoxTsiike ) retoxTsiike = retoxKek;
       }
       if ( ( kaatse > 0o0 && retoxTsiike <= paqQam2Sefini ) || ( kaatse < 0o0 && retoxTsiike >= paqQam2Sefini ) ) continue;
-      const p2somaniKek = 0o7/0o10;
+      const p2somaniKek = 0o70;
       const laqPukaz = laqPukazVop2.get(retoxTsiike);
       if ( !laqPukaz || paqQam2L6da < laqPukaz[0o0] - p2somaniKek || paqQam2L6da > laqPukaz[0o1] + p2somaniKek ) continue;
       // ſ͕ɭᴜ ŋᷠɹ ʌ ſɭэ ֭ſɭэ ʌ j͑ʃɜ j͑ʃƨɹ ⟅
@@ -302,17 +302,17 @@ export function vepaqQox2n2kNalaKanta(
         if ( kaatse < 0o0 && retozKek < paqPukazL6da && retozKek > retozTsiike ) retozTsiike = retozKek;
       }
       if ( ( kaatse > 0o0 && retozTsiike <= paqQam2L6da ) || ( kaatse < 0o0 && retozTsiike >= paqQam2L6da ) ) continue;
-      const p2somaniKek = 0o7/0o10;
+      const p2somaniKek = 0o70;
       const raqPukaz = raqPukazVop2.get(retozTsiike);
       if ( !raqPukaz || paqQam2Sefini < raqPukaz[0o0] - p2somaniKek || paqQam2Sefini > raqPukaz[0o1] + p2somaniKek ) continue;
       kas2kantaSefini = paqQam2Sefini;
       kas2kantaL6da = retozTsiike;
     }
 
-    if ( Math.hypot(paqQam2Sefini - kas2kantaSefini, paqQam2L6da - kas2kantaL6da) > 0o4/0o10
-      && sekcioSekura(paqQam2Sefini, paqQam2L6da, kas2kantaSefini, kas2kantaL6da, 0o7/0o10)
+    if ( Math.hypot(paqQam2Sefini - kas2kantaSefini, paqQam2L6da - kas2kantaL6da) > 0o40
+      && sekcioSekura(paqQam2Sefini, paqQam2L6da, kas2kantaSefini, kas2kantaL6da, 0o70)
       && ( !tere || s2l2meTerePunkto(tere, kas2kantaSefini - ofsetoSefini, kas2kantaL6da - ofsetoL6da) ) ) {
-      kas2kantaHavop2ni.push({ pts: [ [ paqQam2Sefini, paqQam2L6da ], [ kas2kantaSefini, kas2kantaL6da ] ], w: 0o16/0o10 });
+      kas2kantaHavop2ni.push({ pts: [ [ paqQam2Sefini, paqQam2L6da ], [ kas2kantaSefini, kas2kantaL6da ] ], w: 0o160 });
     }
   }
 
@@ -329,16 +329,16 @@ export function vepaqQox2n2kNalaKanta(
   const sekcioEstas = ( ax: number, az: number, bx: number, bz: number ): boolean =>
     kas2kantaHavop2ni.some(s => {
       const [ p, q ] = s.pts;
-      return ( Math.abs(p[0] - ax) < 0o1/0o100 && Math.abs(p[1] - az) < 0o1/0o100
-        && Math.abs(q[0] - bx) < 0o1/0o100 && Math.abs(q[1] - bz) < 0o1/0o100 )
-        || ( Math.abs(q[0] - ax) < 0o1/0o100 && Math.abs(q[1] - az) < 0o1/0o100
-        && Math.abs(p[0] - bx) < 0o1/0o100 && Math.abs(p[1] - bz) < 0o1/0o100 );
+      return ( Math.abs(p[0] - ax) < 0o1 && Math.abs(p[1] - az) < 0o1
+        && Math.abs(q[0] - bx) < 0o1 && Math.abs(q[1] - bz) < 0o1 )
+        || ( Math.abs(q[0] - ax) < 0o1 && Math.abs(q[1] - az) < 0o1
+        && Math.abs(p[0] - bx) < 0o1 && Math.abs(p[1] - bz) < 0o1 );
     });
   const estasKvaropo = ( gx: number, gz: number ): boolean => {
     const ew = EW.get(gz), ns = NS.get(gx);
     if ( !ew || !ns ) return false;
-    const ix = ew.findIndex(x => Math.abs(x - gx) < 0o1/0o100);
-    const iz = ns.findIndex(z => Math.abs(z - gz) < 0o1/0o100);
+    const ix = ew.findIndex(x => Math.abs(x - gx) < 0o1);
+    const iz = ns.findIndex(z => Math.abs(z - gz) < 0o1);
     if ( ix <= 0o0 || ix >= ew.length - 0o1 || iz <= 0o0 || iz >= ns.length - 0o1 ) return false;
     return sekcioEstas(gx, gz, ew[ix - 0o1], gz) && sekcioEstas(gx, gz, ew[ix + 0o1], gz)
       && sekcioEstas(gx, gz, gx, ns[iz - 0o1]) && sekcioEstas(gx, gz, gx, ns[iz + 0o1]);
@@ -346,15 +346,15 @@ export function vepaqQox2n2kNalaKanta(
   if ( ptalu.hahufwuk2 !== false ) {
     for ( const gx of RETOX ) {
       for ( const gz of RETOZ ) {
-        if ( Math.abs(gz - k6siZ(gx)) < 0o14 ) continue;
+        if ( Math.abs(gz - k6siZ(gx)) < 0o1400 ) continue;
         if ( !realajHaxes2waz.has(gx + "," + gz) ) continue;
         if ( !estasKvaropo(gx, gz) ) continue;
-        tsijeK2pa(gx, gz, 0o23/0o10);
+        tsijeK2pa(gx, gz, 0o230);
       }
     }
   }
 
-  const kekufxesoKa5ik = 0o10;
+  const kekufxesoKa5ik = 0o1000;
   const raqa: KekufxesoRaqa[] = [];
   if ( ptalu.kekufxeso ) {
     for ( let saxeni = 0o0; saxeni < 0o4; saxeni++ ) {
@@ -362,7 +362,7 @@ export function vepaqQox2n2kNalaKanta(
       raqa.push({ x: ofsetoSefini + Math.cos(tafkaq) * kekufxesoKa5ik, z: ofsetoL6da + Math.sin(tafkaq) * kekufxesoKa5ik, s2sabo: tafkaq });
     }
     vepaqKekufxeso(qena, raqa, l6da, oraPukek);
-    for ( const hxeuxfo of raqa ) hasap2.push({ x: hxeuxfo.x, z: hxeuxfo.z, r: 0o16/0o10 });
+    for ( const hxeuxfo of raqa ) hasap2.push({ x: hxeuxfo.x, z: hxeuxfo.z, r: 0o160 });
   }
 
   const kukK6liq = tlunakHak6liq.find(kak => kak.kuk) ?? tlunakHak6liq[0o0];

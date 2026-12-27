@@ -5,9 +5,9 @@ import { kf2Cah6k6Pukek } from "../../p6kpu/pukek.js";
 import { kf2Cawez2Qoxa, kf2SexiQoxa, veb6qaiPukaz, kf2Xiix2qQan2k } from "../../p6kpu/haqoxa.js";
 import { paqPukek } from "./hahunaq.js";
 
-const fenProud = 0o1/0o100;
+const fenProud = 0o1;
 
-const joqaRondigo = 0o1/0o20;
+const joqaRondigo = 0o4;
 
 export function fenestraSubFaco(facaKa5ik: number, s2sabo: number, fenL6da: number,
   b6k61oL6da: number, psaz = false
@@ -23,7 +23,7 @@ export function fenestraMargxeno(facaKa5ikLarga: number): number {
 
 export function fenestraSefini(facaKa5ik: number, fenL6da: number, pukazBendo?: number): number {
   if ( pukazBendo !== undefined ) return facaKa5ik * 0o2 - pukazBendo * 0o2;
-  return Math.min(facaKa5ik * 0o2 - 0o3/0o10, facaKa5ik * 0o4/0o3 + 0o1/0o4, fenL6da * 0o11);
+  return Math.min(facaKa5ik * 0o2 - 0o30, facaKa5ik * 0o4/0o3 + 0o20, fenL6da * 0o11);
 }
 
 const fenestrajKashmemoroj = new Map<string, { ch2: THREE.BufferGeometry; joqa: THREE.BufferGeometry }>();
@@ -42,20 +42,20 @@ function fenestrajHavecax2lani(ww: number, fenL6da: number, facaKa5ik: number,
     ch2.translate(fenL6da / 0o2, ww / 0o2, 0o0);
   }
 
-  const joqaSefini = 0o1/0o10, joqaKof = 0o1/0o20;
+  const joqaSefini = 0o10, joqaKof = 0o4;
 
   const liberoSahakani = vertikala ? ( b6k61oL6da - ww ) * 0o1/0o2 : facaKa5ik - ww * 0o1/0o2;
   const liberoC2na = vertikala ? facaKa5ik - fenL6da * 0o1/0o2
     : ( b6k61oL6da - fenL6da ) * 0o1/0o2;
   const cet2Tik = fenL6da * 0o1/0o2;
-  const cet2Flanko = Math.max(0o0, Math.min(cet2Tik, liberoSahakani - joqaSefini - 0o1/0o100));
+  const cet2Flanko = Math.max(0o0, Math.min(cet2Tik, liberoSahakani - joqaSefini - 0o1));
   const cet2C2na = Math.max(0o0, Math.min(cet2Tik,
-    liberoC2na - joqaSefini - 0o1/0o100));
+    liberoC2na - joqaSefini - 0o1));
 
   const sexi = veb6qaiPukaz(
     kf2SexiQoxa(ww, fenL6da, joqaSefini, cet2Flanko, cet2C2na).getPoints(0o10),
     joqaRondigo);
-  const h6k6 = kf2Cawez2Qoxa(ww - 0o1/0o100, fenL6da - 0o1/0o100).getPoints(0o10);
+  const h6k6 = kf2Cawez2Qoxa(ww - 0o1, fenL6da - 0o1).getPoints(0o10);
   sexi.holes.push(new THREE.Path(h6k6.reverse()));
   const joqa = new THREE.ExtrudeGeometry(sexi,
     { depth: joqaKof, bevelEnabled: false, curveSegments: 0o4 });

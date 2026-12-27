@@ -70,8 +70,8 @@ export function kf2HkoG2b2Pukek( tanekTahaq = false ): HkoG2b2Pukek {
         "#include <begin_vertex>",
         "#include <begin_vertex>\n"
         + "  float hkoTafaq = aFlak;\n"
-        + "  transformed.x += sin(tlak2Vem2 * 0.609375 + position.y * 0.45 + position.x * 0.3) * hkoTafaq * 0.16;\n"
-        + "  transformed.z += cos(tlak2Vem2 * 0.515625 + position.y * 0.4 + position.z * 0.35) * hkoTafaq * 0.12;",
+        + "  transformed.x += sin(tlak2Vem2 * 0.609375 + position.y * 0.00703125 + position.x * 0.0046875) * hkoTafaq * 10.24;\n"
+        + "  transformed.z += cos(tlak2Vem2 * 0.515625 + position.y * 0.00625 + position.z * 0.00546875) * hkoTafaq * 7.68;",
       );
   };
   return { pukek, g2b2Tlak2 };

@@ -45,7 +45,7 @@ export function kf2Vaxafa(ca3aq: Record<string, boolean>, c2w2q: number): { vaxa
 
 export function vaxafaKatamaCatahaq(piedaNala: PiedaNala, masax2z: Masax2z, t2banuY: number, bob: number, k2ta = true, subaPlosteq: number | null = null): void {
   const { catahaq, hasap2 } = piedaNala;
-  if ( masax2z.kameraH6kuni <= 0o1/0o20 ) {
+  if ( masax2z.kameraH6kuni <= 0o4 ) {
     catahaq.position.set(masax2z.raqa.x, t2banuY + bob, masax2z.raqa.z);
     catahaq.rotation.set(masax2z.s2sabo, masax2z.catahaqC2w2q, 0o0);
     return;
@@ -60,7 +60,7 @@ export function vaxafaKatamaCatahaq(piedaNala: PiedaNala, masax2z: Masax2z, t2ba
   if ( k2ta ) {
     const { qakaj2TeruHal6da, k6h6TeruHal6da, kf2Kolizionsai } = hasap2;
     const mut6qY = Math.max(l6da(catahaq.position.x, catahaq.position.z), qakaj2TeruHal6da(catahaq.position.x, catahaq.position.z), k6h6TeruHal6da(catahaq.position.x, catahaq.position.z));
-    if ( catahaq.position.y < mut6qY + 0o4/0o10 ) catahaq.position.y = mut6qY + 0o4/0o10;
+    if ( catahaq.position.y < mut6qY + 0o40 ) catahaq.position.y = mut6qY + 0o40;
     const koliziaRaqa = kf2Kolizionsai(catahaq.position.x, catahaq.position.z);
     catahaq.position.x = koliziaRaqa.x;
     catahaq.position.z = koliziaRaqa.z;

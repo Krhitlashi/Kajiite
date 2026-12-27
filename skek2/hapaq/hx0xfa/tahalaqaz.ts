@@ -35,18 +35,18 @@ export function tahalaqazHxeuxfa(kanta: HxeuxfaKanta, stih2: number,
     FLAMAE.set(s2saboSefini, stih2 * 0o66/0o100 + xafanitapu, s2saboL6da);
     FLAMAQ.setFromEuler(FLAMAE);
     FLAMAS.set(p6zukani, p6zukHal6da, p6zukani);
-    FLAMAM.compose(FLAMATMP.set(raqa.x, raqa.y + ( p6zukHal6da - 0o1 ) * 0o35/0o200, raqa.z), FLAMAQ, FLAMAS);
+    FLAMAM.compose(FLAMATMP.set(raqa.x, raqa.y + ( p6zukHal6da - 0o1 ) * 0o35/0o2, raqa.z), FLAMAQ, FLAMAS);
     kanta.k6xafP6sca.setMatrixAt(natakatomasai, FLAMAM);
 
     FLAMAS.set(p6zukani * 0o35/0o40, p6zukHal6da * 0o35/0o40, p6zukani * 0o35/0o40);
-    FLAMAM.compose(FLAMATMP.set(raqa.x, raqa.y + ( p6zukHal6da * 0o35/0o40 - 0o1 ) * 0o23/0o200,
+    FLAMAM.compose(FLAMATMP.set(raqa.x, raqa.y + ( p6zukHal6da * 0o35/0o40 - 0o1 ) * 0o23/0o2,
       raqa.z), FLAMAQ, FLAMAS);
     kanta.k6xafSost2.setMatrixAt(natakatomasai, FLAMAM);
 
     const kerna = 0o7/0o10 + 0o15/0o100 * Math.sin(stih2 * 0o145/0o100 + xafanitapu * 0o5/0o2)
       + 0o1/0o10 * Math.sin(stih2 * 0o353/0o100 + xafanitapu);
     FLAMAS.set(p6zukani * kerna, p6zukHal6da * kerna * 0o7/0o10, p6zukani * kerna);
-    FLAMAM.compose(FLAMATMP.set(raqa.x, raqa.y + ( p6zukHal6da * kerna * 0o7/0o10 - 0o1 ) * 0o10/0o200, raqa.z), FLAMAQ, FLAMAS);
+    FLAMAM.compose(FLAMATMP.set(raqa.x, raqa.y + ( p6zukHal6da * kerna * 0o7/0o10 - 0o1 ) * 0o4, raqa.z), FLAMAQ, FLAMAS);
     kanta.k6xafLowak.setMatrixAt(natakatomasai, FLAMAM);
 
     for ( let slalKek = 0o0; slalKek < slalK2fe; slalKek++ ) {
@@ -64,9 +64,9 @@ export function tahalaqazHxeuxfa(kanta: HxeuxfaKanta, stih2: number,
       FLAMAQ2.setFromEuler(FLAMAE2);
       FLAMAQ2.premultiply(FLAMAQ);
       FLAMAS.set(p6zukSefini, slalP6zukHal6da, p6zukSefini);
-      FLAMAM.compose(FLAMATMP.set(raqa.x + kozui.x * ( 0o23/0o40 + 0o15/0o40 * slalVem2 ),
+      FLAMAM.compose(FLAMATMP.set(raqa.x + kozui.x * ( 0o46 + 0o32 * slalVem2 ),
         raqa.y + ( slalP6zukHal6da - 0o1 ) * SLALL6DA / 0o2 * 0o7/0o10,
-        raqa.z + kozui.y * ( 0o23/0o40 + 0o15/0o40 * slalVem2 )), FLAMAQ2, FLAMAS);
+        raqa.z + kozui.y * ( 0o46 + 0o32 * slalVem2 )), FLAMAQ2, FLAMAS);
       kanta.k6xafSlal.setMatrixAt(natakatomasai * slalK2fe + slalKek, FLAMAM);
     }
   }

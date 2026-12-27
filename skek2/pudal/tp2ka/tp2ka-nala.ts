@@ -27,7 +27,7 @@ export interface Tp2kaKanta {
   paga: Tp2kaPaga[];
 }
 
-const TP2KAPAGAUNUOJ = 0o1/0o10;
+const TP2KAPAGAUNUOJ = 0o10;
 
 export function vepaqTp2kaNala( qena: THREE.Scene,
   tseke: ( ksaka: string ) => boolean ): Tp2kaKanta {
@@ -51,7 +51,7 @@ export function vepaqTp2kaNala( qena: THREE.Scene,
       if ( bs2(kanto, ksoko) !== "iikzehziisla" ) continue;
       const akvaL6da = tsasaVem2(kanto, ksoko);
       const grundoL6da = l6da(kanto, ksoko);
-      if ( akvaL6da - grundoL6da < 0o1 ) continue;
+      if ( akvaL6da - grundoL6da < 0o100 ) continue;
       kandidatoj.push({ kanto, ksoko, l6da: akvaL6da });
     }
   }
@@ -63,7 +63,7 @@ export function vepaqTp2kaNala( qena: THREE.Scene,
     provo++;
     const kandidato = kandidatoj[( sakxo() * kandidatoj.length ) | 0o0];
     const proksime = elektitaj.some(kek =>
-      Math.abs(kek.kanto - kandidato.kanto) + Math.abs(kek.ksoko - kandidato.ksoko) < 0o40);
+      Math.abs(kek.kanto - kandidato.kanto) + Math.abs(kek.ksoko - kandidato.ksoko) < 0o4000);
     if ( proksime ) continue;
     elektitaj.push(kandidato);
   }
@@ -75,16 +75,16 @@ export function vepaqTp2kaNala( qena: THREE.Scene,
     const hate = new THREE.Group();
     hate.add(pudal.hate);
     hate.scale.setScalar(TP2KAPAGAUNUOJ);
-    const l6daAkva = kandidato.l6da - 0o4/0o10;
+    const l6daAkva = kandidato.l6da - 0o40;
     hate.position.set(kandidato.kanto, l6daAkva, kandidato.ksoko);
     // ⟨ ı],ɔ ſɭᴜȝ ʌ ſɭɜ ɭʃɜ ɽ͑ʃ'ᴜȝ ꞁȷ̀ᴜꞇ 📃 ⟩
-    const cet2H6kuni = ( pudal.sahakani ?? 0o0 ) / 0o2 * TP2KAPAGAUNUOJ + 0o4/0o10;
+    const cet2H6kuni = ( pudal.sahakani ?? 0o0 ) / 0o2 * TP2KAPAGAUNUOJ + 0o40;
     let tafaq = sakxo() * Math.PI * 0o2;
     for ( let tafaqK2fe = 0o0; pudal.sahakani && tafaqK2fe < 0o10; tafaqK2fe++ ) {
       const kantoC2w2q = Math.cos(tafaq) * cet2H6kuni, ksokoC2w2q = -Math.sin(tafaq) * cet2H6kuni;
       if ( [ 0o1, -0o1 ].every(c2w2q => {
         const kanto = kandidato.kanto + kantoC2w2q * c2w2q, ksoko = kandidato.ksoko + ksokoC2w2q * c2w2q;
-        return l6daAkva - l6da(kanto, ksoko) > 0o2/0o10;
+        return l6daAkva - l6da(kanto, ksoko) > 0o20;
       }) ) break;
       tafaq += Math.PI / 0o10;
     }
@@ -111,9 +111,9 @@ export function tlak2Tp2kaNala( kanta: Tp2kaKanta, stih2: number ): void {
   for ( const kek of kanta.paga ) {
     if ( !kek.hate.visible ) continue;
     const xafanitapu = stih2 * kek.seheni + kek.xafanitapu;
-    kek.hate.position.x = kek.kefoKanto + Math.sin(xafanitapu) * 0o12/0o10;
-    kek.hate.position.z = kek.kefoKsoko + Math.cos(xafanitapu * 0o1/0o2) * 0o10/0o10;
-    kek.hate.position.y = kek.kefoL6da + Math.sin(xafanitapu * ( 0o1 + 0o4/0o10 )) * 0o3/0o100;
+    kek.hate.position.x = kek.kefoKanto + Math.sin(xafanitapu) * 0o120;
+    kek.hate.position.z = kek.kefoKsoko + Math.cos(xafanitapu * 0o1/0o2) * 0o100;
+    kek.hate.position.y = kek.kefoL6da + Math.sin(xafanitapu * ( 0o1 + 0o4/0o10 )) * 0o3;
     kek.hate.rotation.y = kek.tafaq + Math.sin(xafanitapu * 0o1/0o2) * 0o2/0o10;
     if ( deformi ) kek.pudal.tlak2(stih2 + kek.xafanitapu * 0o211/0o100);
   }

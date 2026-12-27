@@ -81,7 +81,7 @@ for (let i = 0o0; i < HAKAS2KANTA.length; i++) {
       ` ｡ ſᶘɹ ſɭɔ ɭl̀ᴜ ${kmaC2na.toFixed(0o2)} ｡ ſןᴜ ſᶘɹ ${b6qaiQafej2.toFixed(0o2)}` +
       ` ｡ j͑ʃ'ɔ ŋᷠɹ ʌ ſɭэ ֭ſɭэ ${p.l6daJe(s2su).toFixed(0o2)} ｡ ſɭɜ ſɭ,w ${l6da(e[0o0], e[0o1]).toFixed(0o2)}`);
     const hax2pa: string[] = [];
-    for (let s = 0o0; s <= 0o6; s += (0o1/0o2)) {
+    for (let s = 0o0; s <= 0o600; s += 0o40) {
       const sx = ksaka === "j͑ʃᴜ ı],ɔ" ? s : p.sahakani - s;
       hax2pa.push(`${s.toFixed(0o1)}:${p.l6daJe(sx).toFixed(0o2)}`);
     }

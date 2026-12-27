@@ -71,9 +71,9 @@ function kf2FkabeTok(han2k: THREE.Vector3[], xaqadiKa5ik: number, cet2Ka5ik: num
 
 function vepaqS2cel2QoxaKefou(tanekVem2Puf2: number, hatTok2q: boolean): THREE.BufferGeometry {
   const hakek: THREE.BufferGeometry[] = [];
-  const s2cel2L6da = hatTok2q ? 0o1 : 0o72/0o100;
+  const s2cel2L6da = hatTok2q ? 0o100 : 0o72;
   const tanekL6da = s2cel2L6da / tanekVem2Puf2;
-  const ka5ikKozu = hatTok2q ? 0o22/0o1000 : 0o24/0o1000, ka5ikSoza = hatTok2q ? 0o6/0o1000 : 0o13/0o1000;
+  const ka5ikKozu = hatTok2q ? 0o11/0o4 : 0o5/0o2, ka5ikSoza = hatTok2q ? 0o3/0o4 : 0o13/0o10;
   const kf2Ka5ik = ( l6da: number ): number => ka5ikKozu + ( ka5ikSoza - ka5ikKozu ) * l6da / s2cel2L6da;
 
   const kf2C2w2q = ( tafkaq: number, h6kuni: number, l6da: number ): THREE.Vector3 =>
@@ -101,7 +101,7 @@ function vepaqS2cel2QoxaKefou(tanekVem2Puf2: number, hatTok2q: boolean): THREE.B
     const p6zukani = tanekK2fe / tanekVem2Puf2;
     const tokVem2 = hatTok2q ? 0o16 : S2CEL2KAKOVEM2;
     const tokSahakani = hatTok2q
-      ? 0o15/0o100 * Math.sin(Math.PI * ( 0o1/0o4 + p6zukani * 0o5/0o10 )) * ( 0o11/0o10 - p6zukani * 0o5/0o10 )
+      ? 0o15/0o100 * Math.sin(Math.PI * ( 0o1/0o4 + p6zukani * 0o5/0o10 )) * ( 0o110 - p6zukani * 0o50 )
       : tanekL6da * 0o54/0o100;
     for ( let tokK2fe = 0o0; tokK2fe < tokVem2; tokK2fe++ ) {
       const kakoTafkaq = ( tokK2fe + 0o1/0o2 ) / tokVem2 * Math.PI * 0o2;
@@ -114,21 +114,21 @@ function vepaqS2cel2QoxaKefou(tanekVem2Puf2: number, hatTok2q: boolean): THREE.B
           kf2C2w2q(tafkaq, ka5ik, xaqadiL6da), kf2C2w2q(tafkaq, ka5ik + sahakani * 0o3/0o10, xaqadiL6da + sahakani * ( 0o14/0o100 + cepu * 0o3/0o10 )),
           kf2C2w2q(tafkaq, ka5ik + sahakani * 0o6/0o10, xaqadiL6da + sahakani * ( 0o13/0o100 + cepu * 0o7/0o10 )),
           kf2C2w2q(tafkaq, ka5ik + sahakani, xaqadiL6da + sahakani * ( cepu * 0o12/0o10 - 0o4/0o100 )),
-        ], 0o6/0o2000, 0o3/0o2000, 0o6, 0o3)
+        ], 0o3/0o10, 0o3/0o20, 0o6, 0o3)
         : kf2FkabeTok([
           kf2C2w2q(tafkaq, ka5ik * 0o11/0o10, xaqadiL6da), kf2C2w2q(tafkaq, ka5ik * 0o12/0o10 + sahakani * 0o14/0o100, xaqadiL6da + sahakani * 0o4/0o10),
           kf2C2w2q(tafkaq, ka5ik * 0o12/0o10 + sahakani * 0o44/0o100, xaqadiL6da + sahakani * 0o6/0o10),
-        ], 0o4/0o2000, 0o2/0o2000, 0o3, 0o3));
+        ], 0o1/0o4, 0o1/0o10, 0o3, 0o3));
     }
   }
 
   // ⟨ j͑ʃɹ ſɟwƽ ʌ ֭ſɭᴜ }ʃɔ 📃 ⟩
-  const s2cukL6da = hatTok2q ? 0o3/0o100 : 0o6/0o100, s2cukKa5ik = ka5ikSoza * ( hatTok2q ? 0o1 : 0o13/0o10 );
+  const s2cukL6da = hatTok2q ? 0o3 : 0o6, s2cukKa5ik = ka5ikSoza * ( hatTok2q ? 0o1 : 0o13/0o10 );
   const s2cukXaqadi = s2cel2L6da - ka5ikSoza / 0o4;
   const s2cukTanek = Array.from({ length: 0o11 }, ( _, tanekK2fe ): [ number, number, number ] => {
     const cepu = tanekK2fe / 0o10;
     const ka5ik = s2cukKa5ik * Math.sqrt(Math.max(0o0, 0o1 - ( ( cepu - 0o3/0o10 ) / 0o5 * 0o10 ) ** 0o2));
-    return [ s2cukXaqadi + cepu * s2cukL6da, Math.max(ka5ik, 0o1/0o10000), cepu * 0o7/0o10 + 0o1/0o20 ];
+    return [ s2cukXaqadi + cepu * s2cukL6da, Math.max(ka5ik, 0o1/0o100), cepu * 0o7/0o10 + 0o1/0o20 ];
   });
   hakek.push(kf2Ka5ikCeq(s2cukTanek, KAKOTAKAK, hatTok2q ? S2CEL2QAN2K : S2CUKQAN2K));
 
@@ -199,14 +199,14 @@ export function vepaqCetku(qena: THREE.Scene,
   neq2qCetkuCake(qena, vem2, l6daRaqa, 0o26511, vepaqCetkuQoxaKefou(),
     kf2KavalErbanCac2sex(false), 0xf0f8e8, 0o14/0o10, 0o30/0o10, ( sakxo ) => {
       const tafkaq = sakxo() * Math.PI * 0o2;
-      const ka5ik = 0o20 + 0o177 * Math.sqrt(sakxo());
+      const ka5ik = 0o2000 + 0o17700 * Math.sqrt(sakxo());
       const raq = Math.sin(tafkaq) * ka5ik;
       const kaq = Math.cos(tafkaq) * ka5ik;
-      if ( Math.abs(raq) > 0o200 || Math.abs(kaq) > 0o200 ) return null;
+      if ( Math.abs(raq) > 0o20000 || Math.abs(kaq) > 0o20000 ) return null;
       if ( hatBs2 && !hatBs2.includes(bs2(raq, kaq)) ) return null;
-      if ( Math.abs(kaq - k6siKaq(raq)) > 0o10 ) return null;
-      if ( s2tonaPaq(raq, kaq, 0o3) || s2tonaK6h6(raq, kaq, 0o2) ) return null;
-      if ( Math.hypot(raq, kaq) < 0o16 ) return null;
+      if ( Math.abs(kaq - k6siKaq(raq)) > 0o1000 ) return null;
+      if ( s2tonaPaq(raq, kaq, 0o3) || s2tonaK6h6(raq, kaq, 0o200) ) return null;
+      if ( Math.hypot(raq, kaq) < 0o1600 ) return null;
       return { raq, kaq };
     });
 }
@@ -225,13 +225,13 @@ export function vepaqCake(qena: THREE.Scene,
   neq2qCetkuCake(qena, vem2, l6daRaqa, tk2ni, vepaqCakeQoxaKefou(),
     kf2KavalErbanCac2sex(true), 0xe8f8e0, 0o12/0o10, 0o24/0o10, ( sakxo ) => {
       const tafkaq = sakxo() * Math.PI * 0o2;
-      const ka5ik = tu5ekaniKa5ik(tafkaq) + sakxo() * 0o10;
+      const ka5ik = tu5ekaniKa5ik(tafkaq) + sakxo() * 0o1000;
       const raq = raqKozunu + Math.cos(tafkaq) * ka5ik;
       const kaq = kaqKxa + Math.sin(tafkaq) * ka5ik;
-      if ( Math.abs(raq) > 0o450 || Math.abs(kaq) > 0o450 ) return null;
+      if ( Math.abs(raq) > 0o45000 || Math.abs(kaq) > 0o45000 ) return null;
       if ( hatBs2 && !hatBs2.includes(bs2(raq, kaq)) ) return null;
-      if ( s2tonaPaq(raq, kaq, 0o3) || s2tonaK6h6(raq, kaq, 0o2) ) return null;
-      if ( l6daRaqa(raq, kaq) > tsasaVem2(raq, kaq) + 0o2 ) return null;
+      if ( s2tonaPaq(raq, kaq, 0o300) || s2tonaK6h6(raq, kaq, 0o200) ) return null;
+      if ( l6daRaqa(raq, kaq) > tsasaVem2(raq, kaq) + 0o200 ) return null;
       return { raq, kaq };
     });
 }

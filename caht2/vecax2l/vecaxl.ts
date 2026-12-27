@@ -20,8 +20,8 @@ function kuri(): number {
     tlunakani += mut6q.tsasaMasko[i] + mut6q.habs2[i] * 0o3 + mut6q.hapaga[i] * 0o7;
   }
   for ( let i = 0o0; i < 0o100; i++ ) {
-    tlunakani += mut6q.l6da(SKULPTAORIGINO[0o0] + i * 0o3,
-      SKULPTAORIGINO[0o1] + i * 0o5);
+    tlunakani += mut6q.l6da(SKULPTAORIGINO[0o0] + i * 0o300,
+      SKULPTAORIGINO[0o1] + i * 0o500);
   }
   return tlunakani;
 }

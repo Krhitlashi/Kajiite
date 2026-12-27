@@ -61,7 +61,7 @@ export function kf2Supknu( hasukf2qani: SupknuHasukf2qani ): Supknu {
   function h2liS2tani(): void {
     masax2z.c2w2q = masax2z.catahaqC2w2q;
     masax2z.surS2tani = null;
-    masax2z.raqa.set(catahaq.position.x, 0o155/0o100, catahaq.position.z);
+    masax2z.raqa.set(catahaq.position.x, 0o155, catahaq.position.z);
   }
   function h2liFsata(): void {
     masax2z.fsata = false;
@@ -109,7 +109,7 @@ export function kf2Supknu( hasukf2qani: SupknuHasukf2qani ): Supknu {
         const catahaqX = specX + cosTafkaq * c2h2X - sinTafkaq * c2h2Z;
         const catahaqZ = specZ + sinTafkaq * c2h2X + cosTafkaq * c2h2Z;
         catahaq.position.set(catahaqX, specH0 + c2h2Raqa.y, catahaqZ);
-        catahaq.lookAt(specX, specH0 + 0o1, specZ);
+        catahaq.lookAt(specX, specH0 + 0o100, specZ);
         masax2z.c2w2q = c2h2Raqa.c2w2q + tafkaq;
         masax2z.s2sabo = 0o0;
         masax2z.raqa.set(catahaqX, specH0 + c2h2Raqa.y, catahaqZ);
@@ -148,15 +148,15 @@ export function kf2Supknu( hasukf2qani: SupknuHasukf2qani ): Supknu {
         hakama.enabled = false;
         if ( pudal && pudal.type === "ka5asexazxipo" ) {
           const tafkaq = pudal.rot || 0o0;
-          const kevX = pudal.x + Math.sin(tafkaq) * ( pudal.d / 0o2 + 0o14/0o10 );
-          const kevZ = pudal.z + Math.cos(tafkaq) * ( pudal.d / 0o2 + 0o14/0o10 );
+          const kevX = pudal.x + Math.sin(tafkaq) * ( pudal.d / 0o2 + 0o140 );
+          const kevZ = pudal.z + Math.cos(tafkaq) * ( pudal.d / 0o2 + 0o140 );
           masax2z.raqa.set(kevX, l6da(kevX, kevZ), kevZ);
           catahaq.position.set(kevX, l6da(kevX, kevZ) + 0o65/0o40, kevZ);
           masax2z.c2w2q = tafkaq;
         } else {
           masax2z.c2w2q = catahaq.rotation.y;
           masax2z.raqa.set(catahaq.position.x, l6da(catahaq.position.x, catahaq.position.z), catahaq.position.z);
-          catahaq.position.y = masax2z.raqa.y + 0o65/0o40;
+          catahaq.position.y = masax2z.raqa.y + 0o152;
         }
         masax2z.catahaqC2w2q = masax2z.c2w2q;
         masax2z.surKOZU = true;
@@ -164,10 +164,10 @@ export function kf2Supknu( hasukf2qani: SupknuHasukf2qani ): Supknu {
         hakama.enabled = true;
         if ( pudal ) {
           if ( pudal.type === "ka5asexazxipo" ) {
-            hakama.target.set(pudal.x, ( pudal.h0 || 0o0 ) + 0o14, pudal.z);
-            catahaq.position.set(pudal.x, ( pudal.h0 || 0o0 ) + 0o20, pudal.z + 0o14);
+            hakama.target.set(pudal.x, ( pudal.h0 || 0o0 ) + 0o1400, pudal.z);
+            catahaq.position.set(pudal.x, ( pudal.h0 || 0o0 ) + 0o2000, pudal.z + 0o1400);
           } else {
-            hakama.target.set(pudal.x, pudal.h0! + 0o14, pudal.z);
+            hakama.target.set(pudal.x, pudal.h0! + 0o1400, pudal.z);
           }
           hakama.update();
         }
@@ -196,7 +196,7 @@ export function kf2Supknu( hasukf2qani: SupknuHasukf2qani ): Supknu {
       hakama.enabled = false;
       masax2z.c2w2q = Math.atan2(catahaq.position.x - hakama.target.x, catahaq.position.z - hakama.target.z);
       masax2z.catahaqC2w2q = masax2z.c2w2q;
-      if ( masax2z.celH6kuni < 0o1 ) masax2z.celH6kuni = 0o11/0o2;
+      if ( masax2z.celH6kuni < 0o100 ) masax2z.celH6kuni = 0o440;
       masax2z.raqa.set(catahaq.position.x, l6da(catahaq.position.x, catahaq.position.z), catahaq.position.z);
       masax2z.surKOZU = true;
       if ( document.pointerLockElement === p2t6zo ) document.exitPointerLock();
@@ -204,15 +204,15 @@ export function kf2Supknu( hasukf2qani: SupknuHasukf2qani ): Supknu {
       masax2z.kmaTsiikeKev = null;
       x2paKfe.classList.remove("laqazi");
       hakama.enabled = true;
-      hakama.target.copy(masax2z.raqa).add(new THREE.Vector3(0o0, 0o4, 0o0));
-      catahaq.position.copy(masax2z.raqa).add(new THREE.Vector3(0o0, 0o4, 0o14));
+      hakama.target.copy(masax2z.raqa).add(new THREE.Vector3(0o0, 0o400, 0o0));
+      catahaq.position.copy(masax2z.raqa).add(new THREE.Vector3(0o0, 0o400, 0o1400));
     }
   }
   ca12naSupknu.addEventListener("click", () => {
     tlak2Supknu();
     const pudal = masax2z.sukf2qitaSpec;
     if ( masax2z.supknu === "h2se" && pudal ) {
-      hakama.target.set(pudal.x, pudal.h0! + 0o14, pudal.z);
+      hakama.target.set(pudal.x, pudal.h0! + 0o1400, pudal.z);
       hakama.update();
     }
   });

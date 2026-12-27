@@ -17,8 +17,8 @@ import { tlunakSexieanKaatse } from "./satalaj/fasw2d2.js";
 export interface TavolaVem2 { y: number; hw: number; hd: number; }
 
 export function hatanekHavem2(w: number, d: number, tiers: number, b6k61oL6da: number): TavolaVem2[] {
-  const teruSefini = Math.max(0o215/0o100, w * 0o23/0o100);
-  const teruProfundo = Math.max(0o20/0o10, d * 0o23/0o100);
+  const teruSefini = Math.max(0o215, w * 0o23/0o100);
+  const teruProfundo = Math.max(0o200, d * 0o23/0o100);
   const malpliiX = ( w / 0o2 - teruSefini / 0o2 ) / Math.max(0o1, tiers - 0o1);
   const malpliiZ = ( d / 0o2 - teruProfundo / 0o2 ) / Math.max(0o1, tiers - 0o1);
   const havem2: TavolaVem2[] = [];
@@ -61,8 +61,8 @@ function satalaBazaL6da(spec: VepaqSpec,
   mut6qSukf2q?: ( x: number, z: number ) => number): number {
   const sost2 = spec.h0 || 0o0;
   if ( spec.type !== "qaman2" || !mut6qSukf2q ) return sost2;
-  const p2somaniX = ( spec.w + 0o72/0o100 ) / 0o2;
-  const p2somaniZ = ( spec.d + 0o72/0o100 ) / 0o2;
+  const p2somaniX = ( spec.w + 0o72 ) / 0o2;
+  const p2somaniZ = ( spec.d + 0o72 ) / 0o2;
   const kos = Math.cos(spec.rot), sin = Math.sin(spec.rot);
   let l6da = sost2;
   for ( let ix = -0o4; ix <= 0o4; ix++ ) {
@@ -70,7 +70,7 @@ function satalaBazaL6da(spec: VepaqSpec,
       const lx = ix / 0o4 * p2somaniX, lz = iz / 0o4 * p2somaniZ;
       const wx = spec.x + kos * lx + sin * lz;
       const wz = spec.z - sin * lx + kos * lz;
-      l6da = Math.max(l6da, mut6qSukf2q(wx, wz) + 0o1/0o100);
+      l6da = Math.max(l6da, mut6qSukf2q(wx, wz) + 0o1);
     }
   }
   return l6da;
@@ -81,7 +81,7 @@ export function vepaqPaq(spec: VepaqSpec, qena: THREE.Scene, knasukf2qdalai: THR
   const { havem2: tiers, b6k61oL6da, w, d, type: typeKey, name } = spec;
   spec.h0 = satalaBazaL6da(spec, mut6qSukf2q);
   const psaz = spec.psaz || 0o0;
-  const teruSefini = Math.max(0o215/0o100, w * 0o23/0o100);
+  const teruSefini = Math.max(0o215, w * 0o23/0o100);
   const T = TIPARO[typeKey] || TIPARO.kap2;
   const muraWeh2 = T.wall, joqaWeh2 = T.catu5ek;
   const s2sabo = MURAKLINO;
@@ -111,45 +111,45 @@ export function vepaqPaq(spec: VepaqSpec, qena: THREE.Scene, knasukf2qdalai: THR
   if ( typeKey === "qaman2" ) {
     const pintaKa5ik = teruSefini * 0o43/0o100;
     const pintaGeo = kf2F2kQan2k(
-      new THREE.ConeGeometry(pintaKa5ik, 0o63/0o40, 0o4).rotateY(Math.PI / 0o4), pintaKa5ik, 0o0);
+      new THREE.ConeGeometry(pintaKa5ik, 0o146, 0o4).rotateY(Math.PI / 0o4), pintaKa5ik, 0o0);
     const pintajxo = new THREE.Mesh(pintaGeo, joqaPukek);
-    pintajxo.position.y = tiers * b6k61oL6da + 0o63/0o100; pintajxo.castShadow = true; group.add(pintajxo);
+    pintajxo.position.y = tiers * b6k61oL6da + 0o63; pintajxo.castShadow = true; group.add(pintajxo);
   }
 
   if ( typeKey === "ka5asexazxipo" ) {
-    const apronQoxa = kf2CibeKen2qQoxa(w + 0o4, d + 0o4, 0o10/0o10);
-    const apronGeo = new THREE.ExtrudeGeometry(apronQoxa, { depth: 0o3/0o40, bevelEnabled: false, curveSegments: 0o10 });
+    const apronQoxa = kf2CibeKen2qQoxa(w + 0o400, d + 0o400, 0o100);
+    const apronGeo = new THREE.ExtrudeGeometry(apronQoxa, { depth: 0o6, bevelEnabled: false, curveSegments: 0o10 });
     apronGeo.rotateX(-Math.PI / 0o2);
-    apronGeo.translate(0o0, -0o1/0o40, 0o0);
+    apronGeo.translate(0o0, -0o2, 0o0);
     apronGeo.setAttribute("uv1", (apronGeo.getAttribute("uv") as THREE.BufferAttribute).clone());
     kf2Xiix2qQan2k(apronGeo);
     const apronPukek = muraPukek.clone();
-    if ( apronPukek.map ) { apronPukek.map = apronPukek.map.clone(); apronPukek.map.channel = 0o1; apronPukek.map.needsUpdate = true; }
-    if ( apronPukek.bumpMap ) { apronPukek.bumpMap = apronPukek.bumpMap.clone(); apronPukek.bumpMap.channel = 0o1; apronPukek.bumpMap.needsUpdate = true; }
+    if ( apronPukek.map ) { apronPukek.map = apronPukek.map.clone(); apronPukek.map.channel = 0o1; apronPukek.map.repeat.divideScalar(0o100); apronPukek.map.needsUpdate = true; }
+    if ( apronPukek.bumpMap ) { apronPukek.bumpMap = apronPukek.bumpMap.clone(); apronPukek.bumpMap.channel = 0o1; apronPukek.bumpMap.repeat.divideScalar(0o100); apronPukek.bumpMap.needsUpdate = true; }
     const apron = new THREE.Mesh(apronGeo, apronPukek);
     apron.receiveShadow = true; group.add(apron);
     for ( const sZ of [ -0o1, 0o1 ] ) {
-      const b1 = new THREE.BoxGeometry(w + 0o4, 0o1/0o20, 0o5/0o20); b1.translate(0o0, 0o7/0o100, sZ * ( d / 0o2 + 0o4/0o10 )); group.add(new THREE.Mesh(b1, joqaPukek));
+      const b1 = new THREE.BoxGeometry(w + 0o400, 0o4, 0o24); b1.translate(0o0, 0o7, sZ * ( d / 0o2 + 0o40 )); group.add(new THREE.Mesh(b1, joqaPukek));
     }
     for ( const sX of [ -0o1, 0o1 ] ) {
-      const b2 = new THREE.BoxGeometry(0o5/0o20, 0o1/0o20, d + 0o4); b2.translate(sX * ( w / 0o2 + 0o4/0o10 ), 0o7/0o100, 0o0); group.add(new THREE.Mesh(b2, joqaPukek));
+      const b2 = new THREE.BoxGeometry(0o24, 0o4, d + 0o400); b2.translate(sX * ( w / 0o2 + 0o40 ), 0o7, 0o0); group.add(new THREE.Mesh(b2, joqaPukek));
     }
     for ( const sX of [ -0o1, 0o1 ] ) for ( const sZ of [ -0o1, 0o1 ] ) {
-      const cel2nu = new THREE.Mesh(new THREE.CylinderGeometry(0o1/0o10, 0o3/0o20, 0o7/0o4, 0o6), joqaPukek);
-      cel2nu.position.set(sX * ( w / 0o2 + 0o15/0o10 ), 0o7/0o10, sZ * ( d / 0o2 + 0o15/0o10 )); cel2nu.castShadow = true; group.add(cel2nu);
-      const dci = new THREE.Mesh(new THREE.SphereGeometry(0o5/0o40, 0o10, 0o6), eniraPukek);
-      dci.position.set(sX * ( w / 0o2 + 0o15/0o10 ), 0o7/0o4 + 0o5/0o40, sZ * ( d / 0o2 + 0o15/0o10 )); group.add(dci);
+      const cel2nu = new THREE.Mesh(new THREE.CylinderGeometry(0o10, 0o14, 0o160, 0o6), joqaPukek);
+      cel2nu.position.set(sX * ( w / 0o2 + 0o150 ), 0o70, sZ * ( d / 0o2 + 0o150 )); cel2nu.castShadow = true; group.add(cel2nu);
+      const dci = new THREE.Mesh(new THREE.SphereGeometry(0o12, 0o10, 0o6), eniraPukek);
+      dci.position.set(sX * ( w / 0o2 + 0o150 ), 0o160 + 0o12, sZ * ( d / 0o2 + 0o150 )); group.add(dci);
     }
 
     const roofY = tiers * b6k61oL6da;
-    const c2q = new THREE.Mesh(new THREE.RingGeometry(0o5/0o20, 0o11/0o20, 0o40).rotateX(-Math.PI / 0o2), joqaPukek);
-    c2q.position.y = roofY + 0o1/0o40; group.add(c2q);
+    const c2q = new THREE.Mesh(new THREE.RingGeometry(0o24, 0o44, 0o40).rotateX(-Math.PI / 0o2), joqaPukek);
+    c2q.position.y = roofY + 0o2; group.add(c2q);
   }
 
   const senEksterajHacah6k6 = typeKey === "kap2" || typeKey === "geqqa"
     || typeKey === "kawuk2" || typeKey === "qaman2";
   if ( !senEksterajHacah6k6 ) {
-    const fenL6da = Math.min(0o5/0o10, b6k61oL6da * 0o23/0o100);
+    const fenL6da = Math.min(0o50, b6k61oL6da * 0o23/0o100);
     const ch2 = fenestraPukek();
 
     const facoLarga = Math.min(w / 0o2, d / 0o2) - s2sabo / 0o2;
@@ -158,7 +158,7 @@ export function vepaqPaq(spec: VepaqSpec, qena: THREE.Scene, knasukf2qdalai: THR
       const faco = Math.min(hw, hd) - s2sabo / 0o2;
 
       const tapu = faco * 0o2 - fenMargxeno * 0o2 >= fenL6da;
-      if ( !tapu && faco < fenL6da * 0o1/0o2 + 0o1/0o10 ) continue;
+      if ( !tapu && faco < fenL6da * 0o1/0o2 + 0o10 ) continue;
       const yC = y + b6k61oL6da / 0o2;
       for ( let f = 0o0; f < 0o4; f++ ) {
         if ( y === 0o0 && f === 0o0 ) continue;
@@ -176,19 +176,19 @@ export function vepaqPaq(spec: VepaqSpec, qena: THREE.Scene, knasukf2qdalai: THR
     const lignaPukek = paqPukek("ligno",
       () => new THREE.MeshStandardMaterial({ color: KEHUWEH2, roughness: 0o41/0o100, metalness: 0o11/0o100 }));
     for ( let i = -0o1; i <= 0o1; i += 0o2 ) {
-      const tx = i * 0o5, tz = d / 0o2 + 0o3;
+      const tx = i * 0o500, tz = d / 0o2 + 0o300;
       tlunakKofaMangx(eksterajHacax2l, tx, tz, 0o0, lignaPukek, joqaPukek);
     }
   }
   if ( psaz > 0o0 && typeKey === "qaman2" ) {
 
     const joqaW = w + SANKTEJABAZPA12KROMO, joqaD = d + SANKTEJABAZPA12KROMO;
-    const kof = 0o1/0o2;
-    const rHatafkaq = 0o1/0o2;
+    const kof = 0o40;
+    const rHatafkaq = 0o40;
     const pa12L6da = SANKTEJABAZPA12L6DA;
     const joqaQoxa = kf2CibeKen2qQoxa(joqaW, joqaD, rHatafkaq);
     const ena = kf2CibeKen2qQoxa(
-      joqaW - kof * 0o2, joqaD - kof * 0o2, Math.max(0o1/0o20, rHatafkaq - kof)
+      joqaW - kof * 0o2, joqaD - kof * 0o2, Math.max(0o4, rHatafkaq - kof)
 ).getPoints(0o40);
     joqaQoxa.holes.push(new THREE.Path(ena.reverse()));
     const joqaGeo = new THREE.ExtrudeGeometry(joqaQoxa, { depth: pa12L6da, bevelEnabled: false, curveSegments: 0o40 });

@@ -3,8 +3,8 @@
 import { KRADAPASO } from "../../../kanta/nala/krado.js";
 
 let TozuP2t6 = KRADAPASO;
-let N2kX0 = -0o600;
-let N2kZ0 = -0o600;
+let N2kX0 = -0o60000;
+let N2kZ0 = -0o60000;
 
 export function catsaraKradoCsaRa(SkeK2G: {
   TozuP2t6: number; N2kX0: number; N2kZ0: number;

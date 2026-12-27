@@ -22,7 +22,7 @@ interface FkohneWuk2 {
 }
 
 const KANTOK2PA = 0o2556, L6DAK2PA = 0o2572;
-const FKOHNEH6TUNI = 0o16 + 0o10/0o100;
+const FKOHNEH6TUNI = 0o1600 + 0o10;
 
 const ZACECA1ARA: FkohneZace[][] = [
   [
@@ -220,8 +220,8 @@ export function vepaqFkohne(
   vepaqHkoXa3e(qena, vem2, {
     qoxa: kf2FkohneQoxa(), pukek: fkohneHko.pukek,
     l6daRaqa, tsasaRaqa, tsasaVem2Raqa, s2tonaK6h6, s2tonaPaq,
-    h6tuni: FKOHNEH6TUNI, pal6K2pa: 0o1/0o10, pal6K3f: 0o3/0o10, jufuM2m2: 0o1/0o5, l6daK2rei: 0o1/0o2,
-    kp6tafPal6: 0o4, kp6tafKa5ik: 0o3, s2tonaK6h6Ka5ik: 0o2, s2tonaPaqKa5ik: 0o2,
+    h6tuni: FKOHNEH6TUNI, pal6K2pa: 0o1/0o10, pal6K3f: 0o3/0o10, jufuM2m2: 0o100/0o5, l6daK2rei: 0o40,
+    kp6tafPal6: 0o400, kp6tafKa5ik: 0o300, s2tonaK6h6Ka5ik: 0o200, s2tonaPaqKa5ik: 0o200,
     tafkaqFlak: 0o51/0o1000, tk2ni,
   });
 }

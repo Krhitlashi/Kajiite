@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { HKOQOXAPUKEK } from "./hko-weh2.js";
 
-export const QOXAPAL6 = 0o1/0o100;
+export const QOXAPAL6 = 0o1;
 
 export type QoxaSak = number[];
 

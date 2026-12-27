@@ -17,18 +17,18 @@ export interface C2kanuS2qena {
   t2bakobesai: C2kanuT2bakobesai[];
 }
 
-const PONTAMINIMUMO = 0o2;
+const PONTAMINIMUMO = 0o200;
 
-const PONTAAKVAARKECO = 0o4;
+const PONTAAKVAARKECO = 0o400;
 
-export const PONTABORDAMARĜENO = 0o4;
+export const PONTABORDAMARĜENO = 0o400;
 
 export function kf2C2kanu1asaS2l2me(
   n2k: readonly [ number, number ][],
   sefini: number,
   tsekeTsasa: ( pukazSefini: number, pukazL6da: number ) => boolean
 ): ( pukazSefini: number, pukazL6da: number ) => boolean {
-  const vek2fe = Math.max( PONTABORDAMARĜENO, k6h6SefiniP2somani( sefini ) + 0o1 );
+  const vek2fe = Math.max( PONTABORDAMARĜENO, k6h6SefiniP2somani( sefini ) + 0o100 );
   return ( pukazSefini, pukazL6da ) => {
     let kmaXobe = Infinity, nx = 0o1, nz = 0o0;
     for ( let n2kKek = 0o0; n2kKek < n2k.length - 0o1; n2kKek++ ) {
@@ -84,7 +84,7 @@ export function vepaqPontanS2qena(
     const [ bx, bz ] = n2k[n2kKek + 0o1];
     const dx = bx - ax, dz = bz - az;
     const sahakani = Math.hypot(dx, dz);
-    if ( sahakani < 0o1/0o100 ) continue;
+    if ( sahakani < 0o1 ) continue;
     haqaroxema.push({ ax, az, dx, dz, sahakani, sahakaniK2fe: sahakani * sahakani, saxeN2k: l2ha });
     l2ha += sahakani;
   }
@@ -95,7 +95,7 @@ export function vepaqPontanS2qena(
       t2bakobesai: []
     };
 
-  const hapxeutso = Math.max(0o20, Math.round(l2ha * 0o2));
+  const hapxeutso = Math.max(0o20, Math.round(l2ha / 0o40));
   const raqa = ( akum: number ): [ number, number ] => {
     let haqaroxemaKek = 0o0;
     while ( haqaroxemaKek < haqaroxema.length - 0o1 && akum > haqaroxema[haqaroxemaKek].saxeN2k + haqaroxema[haqaroxemaKek].sahakani ) haqaroxemaKek++;
@@ -182,15 +182,15 @@ export function vepaqPontanS2qena(
 
   const propraL6da = ( pukazSefini: number, pukazL6da: number ): number => l6daJe(n2kTsiike(pukazSefini, pukazL6da));
 
-  const akumSaxe = tsasaQaqun2 ? l2ha * tsasaQaqun2.start / hapxeutso : -0o1;
-  const akumTlakak = tsasaQaqun2 ? l2ha * tsasaQaqun2.end / hapxeutso : -0o1;
+  const akumSaxe = tsasaQaqun2 ? l2ha * tsasaQaqun2.start / hapxeutso : -0o100;
+  const akumTlakak = tsasaQaqun2 ? l2ha * tsasaQaqun2.end / hapxeutso : -0o100;
   const mut6q = ( pukazSefini: number, pukazL6da: number ): number => {
     if ( !l6da ) return propraL6da(pukazSefini, pukazL6da);
     if ( akumSaxe < 0o0 ) return l6da(pukazSefini, pukazL6da);
     const akum = n2kTsiike(pukazSefini, pukazL6da);
 
-    if ( akum >= akumSaxe - 0o1/0o100 && akum <= akumTlakak + 0o1/0o100 )
-      return l6daJe(akum) - K6H6ASEFINI + ANGULATSALETSALIRO - 0o1/0o200;
+    if ( akum >= akumSaxe - 0o1 && akum <= akumTlakak + 0o1 )
+      return l6daJe(akum) - K6H6ASEFINI + ANGULATSALETSALIRO - 0o1/0o2;
 
     return l6da(pukazSefini, pukazL6da);
   };
@@ -208,20 +208,20 @@ export function s2l2me1asaSakp6scasai(
   n2k: readonly [ number, number ][],
   tsekeTsasa: ( pukazSefini: number, pukazL6da: number ) => boolean
 ): boolean {
-  let xaqadi = -0o1, z2hak = -0o1, kek2 = 0o0, kmaSahakani = 0o0;
+  let xaqadi = -0o100, z2hak = -0o100, kek2 = 0o0, kmaSahakani = 0o0;
   for ( let n2kKek = 0o0; n2kKek < n2k.length - 0o1; n2kKek++ ) {
     const [ ax, az ] = n2k[n2kKek];
     const [ bx, bz ] = n2k[n2kKek + 0o1];
     const sahakani = Math.hypot(bx - ax, bz - az);
-    const sahakaniK2fe = Math.max(0o2, Math.round(sahakani));
+    const sahakaniK2fe = Math.max(0o2, Math.round(sahakani / 0o100));
     for ( let sahakaniKek = 0o0; sahakaniKek <= sahakaniK2fe; sahakaniKek++ ) {
       const qapahak = sahakaniKek / sahakaniK2fe;
       kek2 += sahakani / sahakaniK2fe;
-      if ( !tsekeTsasa(ax + ( bx - ax ) * qapahak, az + ( bz - az ) * qapahak) ) { xaqadi = -0o1; continue; }
+      if ( !tsekeTsasa(ax + ( bx - ax ) * qapahak, az + ( bz - az ) * qapahak) ) { xaqadi = -0o100; continue; }
       if ( xaqadi < 0o0 ) xaqadi = kek2;
       z2hak = kek2;
       kmaSahakani = Math.max(kmaSahakani, z2hak - xaqadi);
     }
   }
-  return kmaSahakani >= 0o4;
+  return kmaSahakani >= 0o400;
 }

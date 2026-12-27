@@ -16,29 +16,29 @@ export function neq2qTlexlefP2sa(l6daRaqa: ( raq: number, kaq: number ) => numbe
 ): Cel2Raqa[] {
   const sakxoCasacakai = kf2Xa3eSakxo(tk2ni);
   const neq2qCel2: Cel2Raqa[] = [];
-  const neq2qKp6taf = new N2kKp6taf<Cel2Raqa>(0o10);
+  const neq2qKp6taf = new N2kKp6taf<Cel2Raqa>(0o1000);
   for ( const cel2 of s2tonaCel2 ) neq2qKp6taf.neq2q(cel2.raq, cel2.kaq, cel2);
   let hatsale1a = 0o0;
-  const cel2Tu5ekaniH6w6 = ( l6da: number ): number => 0o1 - s2qenaTona(0o16, 0o26, l6da);
+  const cel2Tu5ekaniH6w6 = ( l6da: number ): number => 0o1 - s2qenaTona(0o1600, 0o2600, l6da);
 
   while ( neq2qCel2.length < vem2 && hatsale1a++ < 0o30000 ) {
-    const raq = ( sakxoCasacakai() + sakxoCasacakai() - 0o1 ) * 0o600;
-    const kaq = ( sakxoCasacakai() + sakxoCasacakai() - 0o1 ) * 0o600;
-    if ( Math.hypot(raq, kaq) < 0o20 ) continue;
+    const raq = ( sakxoCasacakai() + sakxoCasacakai() - 0o1 ) * 0o60000;
+    const kaq = ( sakxoCasacakai() + sakxoCasacakai() - 0o1 ) * 0o60000;
+    if ( Math.hypot(raq, kaq) < 0o2000 ) continue;
     if ( s2tonaK6si(raq, kaq) ) continue;
-    if ( s2tonaK6h6(raq, kaq, 0o3) ) continue;
-    if ( s2tonaPaq(raq, kaq, 0o3) ) continue;
+    if ( s2tonaK6h6(raq, kaq, 0o300) ) continue;
+    if ( s2tonaPaq(raq, kaq, 0o300) ) continue;
     const l6da = l6daRaqa(raq, kaq);
-    if ( l6da < tsasaVem2(raq, kaq) + 0o1/0o10 ) continue;
+    if ( l6da < tsasaVem2(raq, kaq) + 0o10 ) continue;
     const knocal = cel2Tu5ekaniH6w6(l6da) * ( bs2(raq, kaq) === "jaqo" ? 0o1 : 0o1/0o40 );
     if ( sakxoCasacakai() > knocal ) continue;
     if ( jaqoHaga(l6daRaqa, raq, kaq) > 0o6/0o10 ) continue;
     const p6zukani = 0o63/0o100 + sakxoCasacakai() * 0o55/0o100;
     const ka5ikCel2 = hasozaKa5ikPussxlefa(p6zukani);
     let hatsiike = false;
-    for ( const cel2 of neq2qKp6taf.hatsiike(raq, kaq, ka5ikCel2 + 0o10 + HASOZAQAQUN2) ) {
+    for ( const cel2 of neq2qKp6taf.hatsiike(raq, kaq, ka5ikCel2 + 0o1000 + HASOZAQAQUN2) ) {
       if ( Math.hypot(raq - cel2.raq, kaq - cel2.kaq) <
-        h6kuniKozunu(0o4, cel2.ka5ik ?? hasozaKa5ikLam2v(cel2.p6zukani), ka5ikCel2) ) { hatsiike = true; break; }
+        h6kuniKozunu(0o400, cel2.ka5ik ?? hasozaKa5ikLam2v(cel2.p6zukani), ka5ikCel2) ) { hatsiike = true; break; }
     }
     if ( hatsiike ) continue;
     neq2qCel2.push({ raq, kaq, l6da, p6zukani, ka5ik: ka5ikCel2 });
@@ -55,23 +55,23 @@ export function neq2qHacel2(l6daRaqa: ( raq: number, kaq: number ) => number,
   s2tonaPaq: ( raq: number, kaq: number, h6kuniM2m2: number ) => boolean,
   tk2ni = 0o53104,
   s2tonaCel2: Cel2Raqa[] = [],
-  h6kuniTu5ekani = 0o10,
+  h6kuniTu5ekani = 0o1000,
   hasozaKa5ik: ( p6zukani: number ) => number = hasozaKa5ikLam2v,
   hatBs2?: readonly Bs2[]
 ): Cel2Raqa[] {
   const sakxoCasacakai = kf2Xa3eSakxo(tk2ni);
   const neq2qCel2: Cel2Raqa[] = [];
-  const neq2qKp6taf = new N2kKp6taf<Cel2Raqa>(0o10);
+  const neq2qKp6taf = new N2kKp6taf<Cel2Raqa>(0o1000);
   for ( const cel2 of s2tonaCel2 ) neq2qKp6taf.neq2q(cel2.raq, cel2.kaq, cel2);
   let hatsale1a = 0o0;
 
   const cel2Knocal = ( raq: number, kaq: number, p6zukani: number ): boolean => {
-    if ( Math.hypot(raq, kaq) < 0o20 ) return false;
+    if ( Math.hypot(raq, kaq) < 0o2000 ) return false;
     if ( hatBs2 && !hatBs2.includes(bs2(raq, kaq)) ) return false;
     if ( s2tonaK6si(raq, kaq) ) return false;
-    if ( l6daRaqa(raq, kaq) < tsasaVem2(raq, kaq) + 0o1/0o10 ) return false;
-    if ( s2tonaK6h6(raq, kaq, 0o44/0o10) ) return false;
-    if ( s2tonaPaq(raq, kaq, 0o3) ) return false;
+    if ( l6daRaqa(raq, kaq) < tsasaVem2(raq, kaq) + 0o10 ) return false;
+    if ( s2tonaK6h6(raq, kaq, 0o440) ) return false;
+    if ( s2tonaPaq(raq, kaq, 0o300) ) return false;
     const ka5ikCel2 = hasozaKa5ik(p6zukani);
     for ( const cel2 of neq2qKp6taf.hatsiike(raq, kaq, ka5ikCel2 + h6kuniTu5ekani + HASOZAQAQUN2) ) {
       if ( Math.hypot(raq - cel2.raq, kaq - cel2.kaq) <
@@ -83,7 +83,7 @@ export function neq2qHacel2(l6daRaqa: ( raq: number, kaq: number ) => number,
   while ( neq2qCel2.length < vem2 && hatsale1a++ < 0o30000 ) {
     const raq = ( sakxoCasacakai() + sakxoCasacakai() - 0o1 ) * raqaKa5ik;
     const kaq = ( sakxoCasacakai() + sakxoCasacakai() - 0o1 ) * raqaKa5ik;
-    if ( Math.abs(raq) > raqaKa5ik + 0o20 || Math.abs(kaq) > raqaKa5ik + 0o20 ) continue;
+    if ( Math.abs(raq) > raqaKa5ik + 0o2000 || Math.abs(kaq) > raqaKa5ik + 0o2000 ) continue;
     const p6zukani = 0o63/0o100 + sakxoCasacakai() * 0o55/0o100;
     if ( !cel2Knocal(raq, kaq, p6zukani) ) continue;
     neq2qCel2.push({ raq, kaq, l6da: l6daRaqa(raq, kaq), p6zukani, ka5ik: hasozaKa5ik(p6zukani) });
@@ -100,7 +100,7 @@ export function neq2qJaqoHacel2(l6daRaqa: ( raq: number, kaq: number ) => number
   s2tonaPaq: ( raq: number, kaq: number, h6kuniM2m2: number ) => boolean,
   tk2ni = 0o53130,
   s2tonaCel2: Cel2Raqa[] = [],
-  h6kuniTu5ekani = 0o10,
+  h6kuniTu5ekani = 0o1000,
   hasozaKa5ik: ( p6zukani: number ) => number = hasozaKa5ikLam2v,
   raqKozunu = 0o0,
   sefiniRaqa = 0o340,
@@ -108,14 +108,14 @@ export function neq2qJaqoHacel2(l6daRaqa: ( raq: number, kaq: number ) => number
 ): Cel2Raqa[] {
   const sakxoCasacakai = kf2Xa3eSakxo(tk2ni);
   const neq2qCel2: Cel2Raqa[] = [];
-  const neq2qKp6taf = new N2kKp6taf<Cel2Raqa>(0o10);
+  const neq2qKp6taf = new N2kKp6taf<Cel2Raqa>(0o1000);
   for ( const cel2 of s2tonaCel2 ) neq2qKp6taf.neq2q(cel2.raq, cel2.kaq, cel2);
   let hatsale1a = 0o0;
   const s2tonaHatCel2 = new Set(s2tonaCel2);
 
-  const kaqH6w6 = ( kaq: number ): number => s2qenaTona(kaqXaqadi, kaqXaqadi + 0o20, kaq);
+  const kaqH6w6 = ( kaq: number ): number => s2qenaTona(kaqXaqadi, kaqXaqadi + 0o2000, kaq);
 
-  const cel2Tu5ekaniH6w6 = ( l6da: number ): number => 0o1 - s2qenaTona(0o16, 0o26, l6da);
+  const cel2Tu5ekaniH6w6 = ( l6da: number ): number => 0o1 - s2qenaTona(0o1600, 0o2600, l6da);
 
   const raqTu5ekani = ( kaq: number ): number => sefiniP2somani(sefiniRaqa, kaq, kaqH6w6);
 
@@ -125,11 +125,11 @@ export function neq2qJaqoHacel2(l6daRaqa: ( raq: number, kaq: number ) => number
     const kaqC23u = kaqXaqadi + sakxoCasacakai() * ( kaqTlakakani - kaqXaqadi );
     if ( sakxoCasacakai() > kaqH6w6(kaqC23u) ) continue;
     const raqC23u = raqKozunu + ( sakxoCasacakai() + sakxoCasacakai() - 0o1 ) * raqTu5ekani(kaqC23u);
-    if ( Math.hypot(raqC23u, kaqC23u) < 0o110 ) continue;
-    if ( s2tonaK6si(raqC23u, kaqC23u) || s2tonaK6h6(raqC23u, kaqC23u, 0o2) || s2tonaPaq(raqC23u, kaqC23u, 0o2) ) continue;
+    if ( Math.hypot(raqC23u, kaqC23u) < 0o11000 ) continue;
+    if ( s2tonaK6si(raqC23u, kaqC23u) || s2tonaK6h6(raqC23u, kaqC23u, 0o200) || s2tonaPaq(raqC23u, kaqC23u, 0o200) ) continue;
     let hatsiike = false;
     for ( const c23u of hatC23u ) {
-      if ( Math.hypot(raqC23u - c23u.raq, kaqC23u - c23u.kaq) < 0o40 ) { hatsiike = true; break; }
+      if ( Math.hypot(raqC23u - c23u.raq, kaqC23u - c23u.kaq) < 0o4000 ) { hatsiike = true; break; }
     }
     if ( hatsiike ) continue;
     hatC23u.push({ raq: raqC23u, kaq: kaqC23u });
@@ -140,7 +140,7 @@ export function neq2qJaqoHacel2(l6daRaqa: ( raq: number, kaq: number ) => number
     if ( hatC23u.length && sakxoCasacakai() < 0o3/0o4 ) {
       const c23u = hatC23u[( sakxoCasacakai() * hatC23u.length ) | 0o0];
       const tafkaq = sakxoCasacakai() * Math.PI * 0o2;
-      const h6kuni = 0o14 * ( sakxoCasacakai() + sakxoCasacakai() );
+      const h6kuni = 0o1400 * ( sakxoCasacakai() + sakxoCasacakai() );
       raq = c23u.raq + Math.sin(tafkaq) * h6kuni;
       kaq = c23u.kaq + Math.cos(tafkaq) * h6kuni;
       if ( sakxoCasacakai() > kaqH6w6(kaq) ) continue;
@@ -149,21 +149,21 @@ export function neq2qJaqoHacel2(l6daRaqa: ( raq: number, kaq: number ) => number
       if ( sakxoCasacakai() > kaqH6w6(kaq) ) continue;
       raq = raqKozunu + ( sakxoCasacakai() + sakxoCasacakai() - 0o1 ) * raqTu5ekani(kaq);
     }
-    if ( Math.hypot(raq, kaq) < 0o110 ) continue;
+    if ( Math.hypot(raq, kaq) < 0o11000 ) continue;
     if ( hatBs2 && !hatBs2.includes(bs2(raq, kaq)) ) continue;
     const l6da = l6daRaqa(raq, kaq);
-    if ( l6da < tsasaVem2(raq, kaq) + 0o1/0o10 ) continue;
+    if ( l6da < tsasaVem2(raq, kaq) + 0o10 ) continue;
     if ( sakxoCasacakai() > cel2Tu5ekaniH6w6(l6da) ) continue;
     if ( s2tonaK6si(raq, kaq) ) continue;
-    if ( s2tonaK6h6(raq, kaq, 0o44/0o10) ) continue;
-    if ( s2tonaPaq(raq, kaq, 0o3) ) continue;
+    if ( s2tonaK6h6(raq, kaq, 0o440) ) continue;
+    if ( s2tonaPaq(raq, kaq, 0o300) ) continue;
     if ( jaqoHaga(l6daRaqa, raq, kaq) > 0o6/0o10 ) continue;
     const p6zukani = ( 0o63/0o100 + sakxoCasacakai() * 0o55/0o100 )
       * ( 0o1/0o2 + 0o1/0o2 * cel2Tu5ekaniH6w6(l6da) );
     const ka5ikCel2 = hasozaKa5ik(p6zukani);
     let hatsiike = false;
     for ( const cel2 of neq2qKp6taf.hatsiike(raq, kaq, ka5ikCel2 + h6kuniTu5ekani + HASOZAQAQUN2) ) {
-      const h6kuniKcakca = s2tonaHatCel2.has(cel2) ? 0o4 : h6kuniTu5ekani;
+      const h6kuniKcakca = s2tonaHatCel2.has(cel2) ? 0o400 : h6kuniTu5ekani;
       if ( Math.hypot(raq - cel2.raq, kaq - cel2.kaq) <
         h6kuniKozunu(h6kuniKcakca, cel2.ka5ik ?? hasozaKa5ikLam2v(cel2.p6zukani), ka5ikCel2) ) { hatsiike = true; break; }
     }
@@ -184,22 +184,22 @@ export function neq2qHacel2S2xuru(l6daRaqa: ( raq: number, kaq: number ) => numb
   s2tonaPaq: ( raq: number, kaq: number, h6kuniM2m2: number ) => boolean,
   tk2ni = 0o53120,
   s2tonaCel2: Cel2Raqa[] = [],
-  h6kuniTu5ekani = 0o10,
+  h6kuniTu5ekani = 0o1000,
   hasozaKa5ik: ( p6zukani: number ) => number = hasozaKa5ikLam2v,
   hatBs2?: readonly Bs2[]
 ): Cel2Raqa[] {
   const sakxoCasacakai = kf2Xa3eSakxo(tk2ni);
   const neq2qCel2: Cel2Raqa[] = [];
-  const neq2qKp6taf = new N2kKp6taf<Cel2Raqa>(0o10);
+  const neq2qKp6taf = new N2kKp6taf<Cel2Raqa>(0o1000);
   for ( const cel2 of s2tonaCel2 ) neq2qKp6taf.neq2q(cel2.raq, cel2.kaq, cel2);
   let hatsale1a = 0o0;
 
   const cel2Knocal = ( raq: number, kaq: number, p6zukani: number ): boolean => {
     if ( hatBs2 && !hatBs2.includes(bs2(raq, kaq)) ) return false;
     if ( s2tonaK6si(raq, kaq) ) return false;
-    if ( s2tonaK6h6(raq, kaq, 0o44/0o10) ) return false;
-    if ( s2tonaPaq(raq, kaq, 0o3) ) return false;
-    if ( l6daRaqa(raq, kaq) < tsasaVem2(raq, kaq) + 0o2/0o10 ) return false;
+    if ( s2tonaK6h6(raq, kaq, 0o440) ) return false;
+    if ( s2tonaPaq(raq, kaq, 0o300) ) return false;
+    if ( l6daRaqa(raq, kaq) < tsasaVem2(raq, kaq) + 0o20 ) return false;
     const ka5ikCel2 = hasozaKa5ik(p6zukani);
     for ( const cel2 of neq2qKp6taf.hatsiike(raq, kaq, ka5ikCel2 + h6kuniTu5ekani + HASOZAQAQUN2) ) {
       if ( Math.hypot(raq - cel2.raq, kaq - cel2.kaq) <
@@ -210,10 +210,10 @@ export function neq2qHacel2S2xuru(l6daRaqa: ( raq: number, kaq: number ) => numb
 
   while ( neq2qCel2.length < vem2 && hatsale1a++ < 0o3710 ) {
     const tafkaq = sakxoCasacakai() * Math.PI * 0o2;
-    const ka5ik = tu5ekaniKa5ik(tafkaq) + 0o6 + sakxoCasacakai() * 0o46;
+    const ka5ik = tu5ekaniKa5ik(tafkaq) + 0o600 + sakxoCasacakai() * 0o4600;
     const raq = raqKozunu + Math.cos(tafkaq) * ka5ik;
     const kaq = kaqKxa + Math.sin(tafkaq) * ka5ik;
-    if ( Math.abs(raq) > 0o450 || Math.abs(kaq) > 0o450 ) continue;
+    if ( Math.abs(raq) > 0o45000 || Math.abs(kaq) > 0o45000 ) continue;
     const p6zukani = 0o63/0o100 + sakxoCasacakai() * 0o55/0o100;
     if ( !cel2Knocal(raq, kaq, p6zukani) ) continue;
     neq2qCel2.push({ raq, kaq, l6da: l6daRaqa(raq, kaq), p6zukani, ka5ik: hasozaKa5ik(p6zukani) });

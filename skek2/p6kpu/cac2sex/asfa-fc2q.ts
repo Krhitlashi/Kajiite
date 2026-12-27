@@ -1,30 +1,23 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ꞁȷ̀ᴜ j͑ʃʞᴜ ʞᴜ̭ȝ 📃 ⧽≻
 
 import * as THREE from "three";
-import { hunanu } from "../haweh2.js";
-import { kf2G2boCac2sex } from "./xabe.js";
+import { kf2G2boCac2sex, type G2boKu1o } from "./xabe.js";
 
-export const asfaG2boVecabok = new Map<boolean, THREE.CanvasTexture>();
+export type AsfaPudal = "buk2" | "wuk2" | "cel2";
 
-export function qumuAsfaG2boCac2sex(t6f: boolean = false): THREE.CanvasTexture {
-  const vecabokCac2sex = asfaG2boVecabok.get(t6f);
-  if ( vecabokCac2sex ) return vecabokCac2sex;
-  const cac2sex = kf2G2boCac2sex({
-    p2t6zoPal6: 0o400,
-    g2boVek2fe: t6f ? 0o26 : 0o22,
-    g2boPal6: t6f ? 0o67/0o100 : 0o77/0o100,
-    g2boTafkaq: 0o33/0o100,
-    g2boX6mi: 0o1/0o10,
-    g2boPal6Cet2: t6f ? 0o3/0o20 : 0o17/0o100,
-    x6miL6dax6misai: t6f ? 0o3/0o20 : 0o21/0o100,
-    x6miVek2fe: 0o115/0o40,
-    g2boWeh2Kf2: ( vem2, kox2q ) =>
-      `rgb(${Math.round(0o140 + vem2 * 0o130 + ( kox2q > 0o0 ? 0o20 : 0o0 ))},${Math.round(0o70 + vem2 * 0o76)},${Math.round(0o226 + vem2 * 0o124)})`,
-    g2boKozunu: hunanu(0x603890, 0o3, 0o35/0o100),
-    qafej2: "rgba(208,176,240,0.30)",
-    sost2cel2sai: "#482868",
-    sost2cel2saiPal6: 0o4,
-  });
-  asfaG2boVecabok.set(t6f, cac2sex);
+const ASFAWEH2 = 0x9860c8;
+const HAG2BOKU1O: Record<AsfaPudal, G2boKu1o> = {
+  buk2: { weh2: ASFAWEH2, g2boVem2: 0o15, g2boSefini: 0o7/0o20, g2boTafkaq: Math.PI * 0o3/0o10, saxeP6zukani: 0o1/0o20, ruva: 0o2111 },
+  wuk2: { weh2: ASFAWEH2, g2boVem2: 0o23, g2boSefini: 0o7/0o20, g2boTafkaq: Math.PI * 0o5/0o20, saxeP6zukani: 0o3/0o20, ruva: 0o2117 },
+  cel2: { weh2: ASFAWEH2, g2boVem2: 0o27, g2boSefini: 0o7/0o20, g2boTafkaq: Math.PI * 0o3/0o10, saxeP6zukani: 0o1/0o10, ruva: 0o2125 },
+};
+
+const asfaG2boVecabok = new Map<AsfaPudal, THREE.CanvasTexture>();
+export function qumuAsfaG2boCac2sex( pudal: AsfaPudal ): THREE.CanvasTexture {
+  let cac2sex = asfaG2boVecabok.get(pudal);
+  if ( !cac2sex ) {
+    cac2sex = kf2G2boCac2sex(HAG2BOKU1O[pudal]);
+    asfaG2boVecabok.set(pudal, cac2sex);
+  }
   return cac2sex;
 }

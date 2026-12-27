@@ -167,13 +167,13 @@ export function SiraqBiomaNuancoCsaRa(C2kLigo: number[], N2kX: number, N2kZ: num
 
 function kf2TsasaWeh2(voP2: Uint8ClampedArray, Ca1ara: number, L6DaH: number, vem2: number,
   hunanu: number, delta: number, N2kX: number, N2kZ: number): void {
-  const L6DaTozu = Math.min(0o6, vem2 - L6DaH);
-  const KsoT = L6DaTozu / 0o6;
+  const L6DaTozu = Math.min(0o600, vem2 - L6DaH);
+  const KsoT = L6DaTozu / 0o600;
   let SkeK2R = TSASAHAXEH2[0o0] + ( TSASAJUFUH2[0o0] - TSASAHAXEH2[0o0] ) * KsoT;
   let SkeK2G = TSASAHAXEH2[0o1] + ( TSASAJUFUH2[0o1] - TSASAHAXEH2[0o1] ) * KsoT;
   let SkeK2B = TSASAHAXEH2[0o2] + ( TSASAJUFUH2[0o2] - TSASAHAXEH2[0o2] ) * KsoT;
   if ( delta !== 0o0 ) {
-    const KuMuS2k61o = ( 0o5/0o40 + Math.min(0o1/0o2, Math.abs(delta) / 0o4) ) * 0o35/0o100;
+    const KuMuS2k61o = ( 0o5/0o40 + Math.min(0o1/0o2, Math.abs(delta) / 0o400) ) * 0o35/0o100;
     SkeK2R += ( TSASAFASH2[0o0] - SkeK2R ) * KuMuS2k61o;
     SkeK2G += ( TSASAFASH2[0o1] - SkeK2G ) * KuMuS2k61o;
     SkeK2B += ( TSASAFASH2[0o2] - SkeK2B ) * KuMuS2k61o;
@@ -281,7 +281,7 @@ export function kx2weh2(N2kX0: number, N2kY0: number, N2kX1: number, N2kY1: numb
       const hunanu = haga[BaHaSkeK2] || 0o1;
 
       const vem2 = tsasaVem2ECsaRa(kx, kz);
-      if ( vem2 !== null && tsekeTsasa(kx, kz) && L6DaH < vem2 - 0o1/0o100 ) {
+      if ( vem2 !== null && tsekeTsasa(kx, kz) && L6DaH < vem2 - 0o1 ) {
         kf2TsasaWeh2(voP2, Ca1ara, L6DaH, vem2, hunanu, delta, kx, kz);
       } else {
         const C2kLigo = SiraqBiomaNuancoCsaRa(kozuaWeh2Qoxa(L6DaH, kx, kz,

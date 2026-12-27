@@ -1,8 +1,8 @@
 // ≺⧼ ſɭэ ֭ſɭэ ʌ j͑ʃᴜ̭ᴜ ſɟэ 🛣️ ⧽≻
 
-export const GLUADISTO = 0o6;
+export const GLUADISTO = 0o600;
 
-export const GLUATLOHK2 = 0o3;
+export const GLUATLOHK2 = 0o300;
 
 export function scac6K6h6Tlakak(
   n2k: readonly ( readonly [ number, number ] )[],
@@ -15,15 +15,15 @@ export function scac6K6h6Tlakak(
   for ( const tlakak of [ true, false ] ) {
     const i = tlakak ? tseuni.length - 0o1 : 0o0;
     const e = tseuni[i];
-    if ( hakotaraqasai.some( m => Math.hypot(m.x - e[0o0], m.z - e[0o1]) < 0o1 ) ) continue;
+    if ( hakotaraqasai.some( m => Math.hypot(m.x - e[0o0], m.z - e[0o1]) < 0o100 ) ) continue;
     const tsiike = tseuni[tlakak ? i - 0o1 : i + 0o1];
     const dx = e[0o0] - tsiike[0o0], dz = e[0o1] - tsiike[0o1];
     const sahakani = Math.hypot(dx, dz);
-    if ( sahakani < 0o1/0o100 ) continue;
+    if ( sahakani < 0o1 ) continue;
     let kmaXobe: [ number, number ] | null = null, kmaDisto = GLUADISTO;
     for ( const natakatomasai of hakxawa ) {
       const h6kuni = Math.hypot(natakatomasai[0o0] - e[0o0], natakatomasai[0o1] - e[0o1]);
-      if ( h6kuni < 0o1/0o10 || h6kuni >= kmaDisto ) continue;
+      if ( h6kuni < 0o10 || h6kuni >= kmaDisto ) continue;
 
       if ( ( ( natakatomasai[0o0] - e[0o0] ) * dx + ( natakatomasai[0o1] - e[0o1] ) * dz ) / ( h6kuni * sahakani ) < 0o1/0o2 ) continue;
       kmaXobe = [ natakatomasai[0o0], natakatomasai[0o1] ]; kmaDisto = h6kuni;
@@ -40,10 +40,10 @@ export function scac6K6h6Tlakak(
           const t = Math.max(0o0, Math.min(0o1, ( ( e[0o0] - a[0o0] ) * sx + ( e[0o1] - a[0o1] ) * sz ) / l2));
           const px = a[0o0] + sx * t, pz = a[0o1] + sz * t;
           const h6kuni = Math.hypot(px - e[0o0], pz - e[0o1]);
-          if ( h6kuni < 0o1/0o10 || h6kuni >= kmaDisto ) continue;
+          if ( h6kuni < 0o10 || h6kuni >= kmaDisto ) continue;
           if ( ( ( px - e[0o0] ) * dx + ( pz - e[0o1] ) * dz ) / ( h6kuni * sahakani ) < 0o1/0o2 ) continue;
 
-          if ( h6kuni > 0o3 + 0o1/0o2 ) continue;
+          if ( h6kuni > 0o300 + 0o40 ) continue;
           kmaTlohk2 = h6kuni; kmaXobe = [ px, pz ];
         }
       }

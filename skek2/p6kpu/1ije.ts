@@ -82,12 +82,12 @@ vec2 pukazC2w2qKox2q( vec3 c2w2qCakamaha, vec3 p6kpu, vec3 vek2feU, vec3 vek2feV
   float kox2qVakox2q = dot( vek2feU, vek2feV );
   float sahakaniV = dot( vek2feV, vek2feV );
   float kox2qK2fe = sahakaniU * sahakaniV - kox2qVakox2q * kox2qVakox2q;
-  if ( kox2qK2fe <= ${0o1 / 0o10000} ) return vec2( ${0o0}.0 );
+  if ( kox2qK2fe <= ${0o10000}.0 ) return vec2( ${0o0}.0 );
   vec2 kox2qCakamaha = vec2(
     ( dot( phaka, vek2feU ) * sahakaniV - dot( phaka, vek2feV ) * kox2qVakox2q ) / kox2qK2fe,
     ( dot( phaka, vek2feV ) * sahakaniU - dot( phaka, vek2feU ) * kox2qVakox2q ) / kox2qK2fe );
   float kox2qSahakani = length( kox2qCakamaha );
-  if ( kox2qSahakani <= ${0o1 / 0o10000} ) return vec2( ${0o0}.0 );
+  if ( kox2qSahakani <= ${0o1 / 0o1000000} ) return vec2( ${0o0}.0 );
   return kox2qCakamaha / kox2qSahakani * length( phaka );
 }
 float pukazWere( vec3 p6kpu, vec2 uv, vec3 raqa, vec3 teruC2w2q, vec3 tsije,
@@ -122,7 +122,7 @@ float pukazWere( vec3 p6kpu, vec2 uv, vec3 raqa, vec3 teruC2w2q, vec3 tsije,
   vec2 tsije1ijeT = vec2( dot( tsijeN, sef1eluXaqadi ), dot( tsijeN, sef1eluK2fe ) );
   vec2 teruT = vec2( dot( teruKox2q, sef1eluXaqadi ), dot( teruKox2q, sef1eluK2fe ) );
   #if __VERSION__ >= 300
-    if ( h6kuni < ${CAK2P2KUFU3OHENI ? 0o100 : 0o200}.0 ) {
+    if ( h6kuni < ${CAK2P2KUFU3OHENI ? 0o10000 : 0o20000}.0 ) {
       vec2 uvXekuxaSaxe = dFdx( uv );
       vec2 uvXekuxaK2fe = dFdy( uv );
       vec3 raqaXekuxaSaxe = dFdx( raqa );
@@ -207,7 +207,7 @@ float pukazMut6q( vec3 p6kpu, vec3 teruC2w2q, vec3 tsije, vec3 raqa, vec3 mut6q,
   vec3 teruKox2q = normalize( teruC2w2q );
   float normaTeru = clamp( dot( p6kpuN, teruKox2q ), ${0o0}.0, ${0o1}.0 );
   float hagaMut6q = ${0o1}.0 - normaTeru;
-  float mut6qL6da = clamp( ( mut6q.y + ${0o44 / 0o100} ) / ${0o60}.0, ${0o0}.0, ${0o1}.0 );
+  float mut6qL6da = clamp( ( mut6q.y + ${0o44}.0 ) / ${0o6000}.0, ${0o0}.0, ${0o1}.0 );
   float hunanu = clamp( mut6qHunanu, ${0o0}.0, ${0o1}.0 );
   float sunaT6f = max( dot( p6kpuN, tsijeN ), ${0o0}.0 );
   float raqaT6f = max( dot( p6kpuN, raqaN ), ${0o0}.0 );
@@ -699,7 +699,7 @@ export function kf2K2fcakukC2c2k( k2fcakuk: THREE.WebGLRenderer, ku1o: K2fcakukC
             for ( int i = 0; i < NUM_POINT_LIGHTS; i ++ ) {
               kN2kC2w2q = pointLights[ i ].position - vPukazPoz;
               kN2kH6kuni = length( kN2kC2w2q );
-              kN2kW2d2 = getDistanceAttenuation( kN2kH6kuni, pointLights[ i ].distance, pointLights[ i ].decay );
+              kN2kW2d2 = getDistanceAttenuation( kN2kH6kuni * ${0o1 / 0o100}, pointLights[ i ].distance * ${0o1 / 0o100}, pointLights[ i ].decay );
               kN2kT6f = pow( clamp( dot( pukazC2w2q, normalize( kN2kC2w2q ) ) * ${0o1 / 0o2} + ${0o1 / 0o2}, ${0o0}.0, ${0o1}.0 ), ${0o5 / 0o4} );
               kN2kTsije += pointLights[ i ].color * kN2kW2d2 * kN2kT6f;
             }
@@ -717,8 +717,8 @@ export function kf2K2fcakukC2c2k( k2fcakuk: THREE.WebGLRenderer, ku1o: K2fcakukC
           #ifdef PUKAZMUT6Q
             float kTeruVem2 = clamp( dot( pukazC2w2q, pukazTeruKox2q ), ${0o0}.0, ${0o1}.0 );
             float kHagaMut6q = ${0o1}.0 - kTeruVem2;
-            float kPsaz1asa = clamp( -vKozuRaqa.y / ${0o6}.0, ${0o0}.0, ${0o1}.0 );
-            float kMut6qL6da = clamp( vKozuRaqa.y / ${0o44}.0, ${0o0}.0, ${0o1}.0 );
+            float kPsaz1asa = clamp( -vKozuRaqa.y / ${0o600}.0, ${0o0}.0, ${0o1}.0 );
+            float kMut6qL6da = clamp( vKozuRaqa.y / ${0o4400}.0, ${0o0}.0, ${0o1}.0 );
             float kPuf2Hunanu = kHagaMut6q * ${0o1 / 0o4}
               + clamp( vKozuHunanu, ${0o0}.0, ${0o1}.0 ) * ${0o5 / 0o10}
               + kPsaz1asa * ${0o3 / 0o2}
@@ -790,7 +790,7 @@ const TAJ2GELETSIJE = {
   canaVem2: 0o63 / 0o100,
   sunaWeh2: 0xf8f0d8,
   sunaVem2: 0o45 / 0o40,
-  sunaHaxekuxa: [ 0o110, 0o160, 0o40 ] as [ number, number, number ],
+  sunaHaxekuxa: [ 0o11000, 0o16000, 0o4000 ] as [ number, number, number ],
 };
 
 export function kf2GelesᶅijeCakamaha( qena: THREE.Scene,
@@ -810,18 +810,18 @@ export function kf2GelesᶅijeCakamaha( qena: THREE.Scene,
   sunaWeh2Cakamaha.position.set( raqa[ 0o0 ], raqa[ 0o1 ], raqa[ 0o2 ] );
   if ( ku1o.hahunanu ) {
     const bal2 = ku1o.hunanuBal2 ?? 0o2000;
-    const p2somani = ku1o.hunanuP2somani ?? 0o100;
+    const p2somani = ku1o.hunanuP2somani ?? 0o10000;
     sunaWeh2Cakamaha.castShadow = true;
     sunaWeh2Cakamaha.shadow.mapSize.set( bal2, bal2 );
     sunaWeh2Cakamaha.shadow.camera.left = -p2somani;
     sunaWeh2Cakamaha.shadow.camera.right = p2somani;
     sunaWeh2Cakamaha.shadow.camera.top = p2somani;
     sunaWeh2Cakamaha.shadow.camera.bottom = -p2somani;
-    sunaWeh2Cakamaha.shadow.camera.near = ku1o.hunanuTsiike ?? 0o20;
-    sunaWeh2Cakamaha.shadow.camera.far = ku1o.hunanuMaltsiike ?? 0o520;
+    sunaWeh2Cakamaha.shadow.camera.near = ku1o.hunanuTsiike ?? 0o2000;
+    sunaWeh2Cakamaha.shadow.camera.far = ku1o.hunanuMaltsiike ?? 0o52000;
     sunaWeh2Cakamaha.shadow.bias = ku1o.hunanuVem2 ?? -0o1 / ( 0o2 * bal2 );
     sunaWeh2Cakamaha.shadow.normalBias = ku1o.hunanuKox2qVem2
-      ?? Math.max( 0o4 / 0o10, ( 0o200 / bal2 ) * 0o22 / 0o10 );
+      ?? Math.max( 0o40, ( 0o20000 / bal2 ) * 0o22 / 0o10 );
     sunaWeh2Cakamaha.shadow.camera.updateProjectionMatrix();
   }
   qena.add( sunaWeh2Cakamaha, sunaWeh2Cakamaha.target );

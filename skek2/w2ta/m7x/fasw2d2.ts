@@ -9,7 +9,7 @@ import { qumuVecabokPukek } from "./pukek.js";
 import type { MangxajxVop2 } from "./vop2.js";
 export function kf2Fasw2d2(f: MangxajxVop2): THREE.Group {
   const g = new THREE.Group();
-  const ph2la = 0o1/0o100;
+  const ph2la = 0o1;
   const fasw2d2Pukek = qumuVecabokPukek("fasw2d2Pukek", () => new THREE.MeshStandardMaterial({
     color: 0xe0f0e8, transparent: true, opacity: 0o26 / 0o100, roughness: 0o6/0o100,
     depthWrite: false, side: THREE.DoubleSide, map: fasw2d2Cac2sex(),
@@ -17,36 +17,36 @@ export function kf2Fasw2d2(f: MangxajxVop2): THREE.Group {
 
   const s2qena = [
     new THREE.Vector2(0o0, 0o0),
-    new THREE.Vector2(0o6/0o100, 0o0),
-    new THREE.Vector2(0o6/0o100, 0o1/0o100),
-    new THREE.Vector2(0o5/0o100, 0o10/0o100),
-    new THREE.Vector2(0o6/0o100, 0o14/0o100),
-    new THREE.Vector2(0o7/0o100, 0o16/0o100),
-    new THREE.Vector2(0o5/0o100, 0o15/0o100),
-    new THREE.Vector2(0o5/0o100, 0o1/0o100),
-    new THREE.Vector2(0o0, 0o1/0o100),
+    new THREE.Vector2(0o6, 0o0),
+    new THREE.Vector2(0o6, 0o1),
+    new THREE.Vector2(0o5, 0o10),
+    new THREE.Vector2(0o6, 0o14),
+    new THREE.Vector2(0o7, 0o16),
+    new THREE.Vector2(0o5, 0o15),
+    new THREE.Vector2(0o5, 0o1),
+    new THREE.Vector2(0o0, 0o1),
   ];
   const glaso = new THREE.Mesh(new THREE.LatheGeometry(s2qena, 0o24), fasw2d2Pukek);
   glaso.position.y = ph2la;
   g.add(glaso);
 
   const kx2Pukek = qumuVecabokPukek("kx2:" + f.weh2K2fe, () => new THREE.MeshStandardMaterial({ color: f.weh2K2fe, transparent: true, opacity: 0o64 / 0o100, roughness: 0o5/0o20, depthWrite: false }));
-  const kx2 = new THREE.Mesh(new THREE.CylinderGeometry(0o45/0o1000, 0o45/0o1000, 0o10/0o100, 0o20), kx2Pukek);
-  kx2.position.y = ph2la + 0o5/0o100;
+  const kx2 = new THREE.Mesh(new THREE.CylinderGeometry(0o45/0o10, 0o45/0o10, 0o10, 0o20), kx2Pukek);
+  kx2.position.y = ph2la + 0o5;
   g.add(kx2);
-  const kx2c6 = new THREE.Mesh(new THREE.CircleGeometry(0o45/0o1000, 0o20), qumuVecabokPukek("soza:" + f.weh2K2fe,
+  const kx2c6 = new THREE.Mesh(new THREE.CircleGeometry(0o45/0o10, 0o20), qumuVecabokPukek("soza:" + f.weh2K2fe,
     () => new THREE.MeshStandardMaterial({ color: f.weh2K2fe, roughness: 0o2/0o10, transparent: true, opacity: 0o63/0o100 })));
 
-  kx2c6.rotation.x = -Math.PI / 0o2; kx2c6.position.y = ph2la + 0o5/0o100 + 0o10/0o200 + 0o1/0o200;
+  kx2c6.rotation.x = -Math.PI / 0o2; kx2c6.position.y = ph2la + 0o5 + 0o4 + 0o1/0o2;
   g.add(kx2c6);
-  const menisko = new THREE.Mesh(new THREE.TorusGeometry(0o44/0o1000, 0o1/0o100, 0o5, 0o20), qumuVecabokPukek("menisko",
+  const menisko = new THREE.Mesh(new THREE.TorusGeometry(0o11/0o2, 0o1, 0o5, 0o20), qumuVecabokPukek("menisko",
     () => new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0o2/0o10, transparent: true, opacity: 0o45/0o100 })));
-  menisko.rotation.x = Math.PI / 0o2; menisko.position.y = ph2la + 0o5/0o100 + 0o10/0o200 + 0o1/0o200;
+  menisko.rotation.x = Math.PI / 0o2; menisko.position.y = ph2la + 0o5 + 0o4 + 0o1/0o2;
   g.add(menisko);
   if ( f.key !== "tla2" ) {
-    const chej2c2wa = new THREE.Mesh(new THREE.CylinderGeometry(0o5/0o100, 0o5/0o100, 0o1/0o40, 0o12, 0o1, false, 0o0, Math.PI), qumuVecabokPukek("chej2c2wa",
+    const chej2c2wa = new THREE.Mesh(new THREE.CylinderGeometry(0o5, 0o5, 0o2, 0o12, 0o1, false, 0o0, Math.PI), qumuVecabokPukek("chej2c2wa",
       () => new THREE.MeshStandardMaterial({ color: 0xe0c060, roughness: 0o45/0o100, map: kzusaqCac2sex(), side: THREE.DoubleSide })));
-    chej2c2wa.position.set(0o2/0o100, ph2la + 0o15/0o100, -0o4/0o100);
+    chej2c2wa.position.set(0o2, ph2la + 0o15, -0o4);
     chej2c2wa.rotation.set(0o14/0o10, 0o0, 0o1/0o10);
     g.add(chej2c2wa);
   }
@@ -54,15 +54,15 @@ export function kf2Fasw2d2(f: MangxajxVop2): THREE.Group {
   if ( f.key !== "tla2" ) {
     const kotsiix = qumuVecabokPukek("kotsiix",
       () => new THREE.MeshStandardMaterial({ color: 0x507848, roughness: 0o6/0o10, side: THREE.DoubleSide }));
-    const kotsiixKozunu = f.key === "tla1" ? ph2la + 0o6/0o100 : ph2la + 0o14/0o100;
-    const tok2q = new THREE.Mesh(new THREE.CylinderGeometry(0o1/0o200, 0o1/0o200, 0o12/0o100, 0o5), kotsiix);
-    tok2q.position.set(0o4/0o100, kotsiixKozunu, 0o2/0o100);
+    const kotsiixKozunu = f.key === "tla1" ? ph2la + 0o6 : ph2la + 0o14;
+    const tok2q = new THREE.Mesh(new THREE.CylinderGeometry(0o1/0o2, 0o1/0o2, 0o12, 0o5), kotsiix);
+    tok2q.position.set(0o4, kotsiixKozunu, 0o2);
     tok2q.rotation.z = 0o4/0o10;
     g.add(tok2q);
     for ( let i = 0o0; i < 0o3; i++ ) {
-      const slaf = new THREE.Mesh(new THREE.SphereGeometry(0o1/0o50, 0o10, 0o6), kotsiix);
+      const slaf = new THREE.Mesh(new THREE.SphereGeometry(0o10/0o5, 0o10, 0o6), kotsiix);
       slaf.scale.set(0o6/0o10, 0o3/0o10, 0o1);
-      slaf.position.set(0o4/0o100 + i * 0o1/0o100 - 0o1/0o50, kotsiixKozunu + 0o2/0o100 + i * 0o1/0o100, 0o2/0o100);
+      slaf.position.set(0o4 + i - 0o10/0o5, kotsiixKozunu + 0o2 + i, 0o2);
       slaf.rotation.z = 0o15/0o10 - i * 0o1/0o10;
       g.add(slaf);
     }
@@ -75,21 +75,21 @@ export function kf2Fasw2d2(f: MangxajxVop2): THREE.Group {
         color: 0xf8f8f8, roughness: 0o1/0o10, metalness: 0o3/0o10, emissive: 0x88a8a0, emissiveIntensity: 0o3/0o10,
       }));
     for ( let i = 0o0; i < 0o12; i++ ) {
-      const ang = sakxo() * Math.PI * 0o2, r = sakxo() * 0o5/0o100;
-      const bop2 = new THREE.Mesh(new THREE.SphereGeometry(0o2/0o100 + sakxo() * 0o2/0o100, 0o6, 0o5), dci);
-      bop2.position.set(Math.sin(ang) * r, ph2la + 0o3/0o100 + sakxo() * 0o6/0o100, Math.cos(ang) * r);
+      const ang = sakxo() * Math.PI * 0o2, r = sakxo() * 0o5;
+      const bop2 = new THREE.Mesh(new THREE.SphereGeometry(0o2 + sakxo() * 0o2, 0o6, 0o5), dci);
+      bop2.position.set(Math.sin(ang) * r, ph2la + 0o3 + sakxo() * 0o6, Math.cos(ang) * r);
       g.add(bop2);
     }
   } else if ( f.key === "tla1" ) {
     const loc2 = qumuVecabokPukek("loc2",
       () => new THREE.MeshStandardMaterial({ color: 0xd8a040, roughness: 0o2/0o10, metalness: 0o1/0o10 }));
 
-    const tanek = new THREE.Mesh(new THREE.CylinderGeometry(0o44/0o1000, 0o43/0o1000, 0o4/0o100, 0o20), loc2);
-    tanek.position.y = ph2la + 0o7/0o100;
+    const tanek = new THREE.Mesh(new THREE.CylinderGeometry(0o11/0o2, 0o43/0o10, 0o4, 0o20), loc2);
+    tanek.position.y = ph2la + 0o7;
     g.add(tanek);
-    const fu36 = new THREE.Mesh(new THREE.SphereGeometry(0o2/0o100, 0o10, 0o6), loc2);
+    const fu36 = new THREE.Mesh(new THREE.SphereGeometry(0o2, 0o10, 0o6), loc2);
     fu36.scale.set(0o1, 0o16/0o10, 0o1);
-    fu36.position.set(-0o7/0o100, ph2la + 0o16/0o100, 0o3/0o100);
+    fu36.position.set(-0o7, ph2la + 0o16, 0o3);
     g.add(fu36);
   } else if ( f.key === "tla2" ) {
     const kzi3a = qumuVecabokPukek("kzi3a",
@@ -99,20 +99,20 @@ export function kf2Fasw2d2(f: MangxajxVop2): THREE.Group {
 
     for ( let i = 0o0; i < 0o3; i++ ) {
       const ang = i / 0o3 * Math.PI * 0o2 + sakxo();
-      const kek = new THREE.Mesh(new RoundedBoxGeometry(0o5/0o100, 0o5/0o100, 0o5/0o100, 0o2, 0o1/0o100), kzi3a);
-      kek.position.set(Math.sin(ang) * 0o3/0o100, ph2la + 0o6/0o100 + sakxo() * 0o5/0o100, Math.cos(ang) * 0o3/0o100);
+      const kek = new THREE.Mesh(new RoundedBoxGeometry(0o5, 0o5, 0o5, 0o2, 0o1), kzi3a);
+      kek.position.set(Math.sin(ang) * 0o3, ph2la + 0o6 + sakxo() * 0o5, Math.cos(ang) * 0o3);
       kek.rotation.set(sakxo() * 0o4/0o10, ang, sakxo() * 0o4/0o10);
       g.add(kek);
     }
     const c2c2s = qumuVecabokPukek("c2c2s",
       () => new THREE.MeshStandardMaterial({ color: 0xe8f0f8, roughness: 0o2/0o10, transparent: true, opacity: 0o5/0o10, depthWrite: false }));
-    const lazKtop2te = new THREE.Mesh(new THREE.TorusGeometry(0o6/0o100, 0o3/0o100, 0o10, 0o20).rotateX(Math.PI / 0o2), c2c2s);
-    lazKtop2te.position.y = ph2la + 0o12/0o100;
+    const lazKtop2te = new THREE.Mesh(new THREE.TorusGeometry(0o6, 0o3, 0o10, 0o20).rotateX(Math.PI / 0o2), c2c2s);
+    lazKtop2te.position.y = ph2la + 0o12;
     g.add(lazKtop2te);
   }
-  const vaku3a = new THREE.Mesh(new THREE.CylinderGeometry(0o7/0o100, 0o7/0o100, 0o1/0o100, 0o20), qumuVecabokPukek("vaku3a",
+  const vaku3a = new THREE.Mesh(new THREE.CylinderGeometry(0o7, 0o7, 0o1, 0o20), qumuVecabokPukek("vaku3a",
     () => new THREE.MeshStandardMaterial({ color: 0x483020, roughness: 0o7/0o10 })));
-  vaku3a.position.y = 0o1/0o200;
+  vaku3a.position.y = 0o1/0o2;
   g.add(vaku3a);
 
   kox2qKek(g);

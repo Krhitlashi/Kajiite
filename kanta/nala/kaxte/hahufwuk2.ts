@@ -19,21 +19,21 @@ export function kf2LampTlunakani(
   tsijeHaqar: TsijeQar[],
 ): LampTlunakani {
   const estasKfekoc2kai = ( raqa: number, kaq: number, tsasaB: boolean ): boolean => {
-    if ( tsasaB && ( tsasa( raqa, kaq ) || l6da( raqa, kaq ) <= tsasaVem2( raqa, kaq ) + 0o1/0o10 ) ) return false;
+    if ( tsasaB && ( tsasa( raqa, kaq ) || l6da( raqa, kaq ) <= tsasaVem2( raqa, kaq ) + 0o10 ) ) return false;
     for ( const kak of vepaqPudal ) {
       const difX = Math.sin( kak.rot || 0o0 ), difZ = Math.cos( kak.rot || 0o0 );
-      const kevX = kak.x + difX * ( kak.d / 0o2 + 0o14/0o10 );
-      const kevZ = kak.z + difZ * ( kak.d / 0o2 + 0o14/0o10 );
-      if ( Math.hypot( raqa - kevX, kaq - kevZ ) < 0o4 ) return false;
-      if ( Math.hypot( raqa - kak.x, kaq - kak.z ) < Math.max( kak.w, kak.d ) / 0o2 + 0o14/0o10 ) return false;
+      const kevX = kak.x + difX * ( kak.d / 0o2 + 0o140 );
+      const kevZ = kak.z + difZ * ( kak.d / 0o2 + 0o140 );
+      if ( Math.hypot( raqa - kevX, kaq - kevZ ) < 0o400 ) return false;
+      if ( Math.hypot( raqa - kak.x, kaq - kak.z ) < Math.max( kak.w, kak.d ) / 0o2 + 0o140 ) return false;
     }
-    return !tsijeHaqar.some( hxeuxfo => Math.hypot( raqa - hxeuxfo.x, kaq - hxeuxfo.z ) < 0o2 );
+    return !tsijeHaqar.some( hxeuxfo => Math.hypot( raqa - hxeuxfo.x, kaq - hxeuxfo.z ) < 0o200 );
   };
   return ( raqa, kaq, kozunuHal6da, s2sabo = Math.PI / 0o4, t2bakano = true ): boolean => {
     [ raqa, kaq ] = kradaPunkto(raqa, kaq);
     const hakandidato: [ number, number ][] = [ [ raqa, kaq ] ];
     if ( kozunuHal6da === undefined && t2bakano ) {
-      for ( const h6kuni of [ 0o1/0o2, 0o1, 0o3/0o2, 0o2, 0o3 ] ) {
+      for ( const h6kuni of [ 0o40, 0o100, 0o140, 0o200, 0o300 ] ) {
         for ( let saxeni = 0o0; saxeni < 0o20; saxeni++ ) {
           const tafkaq = saxeni * Math.PI * 0o2 / 0o20;
           hakandidato.push([ raqa + Math.cos( tafkaq ) * h6kuni, kaq + Math.sin( tafkaq ) * h6kuni ]);
@@ -43,7 +43,7 @@ export function kf2LampTlunakani(
     const kraditaj: [ number, number ][] = [];
     for ( const [ hx, hz ] of hakandidato ) {
       const [ kx, kz ] = kradaPunkto(hx, hz);
-      if ( kraditaj.some(([ qx, qz ]) => Math.abs(qx - kx) < 0o1/0o100 && Math.abs(qz - kz) < 0o1/0o100) ) continue;
+      if ( kraditaj.some(([ qx, qz ]) => Math.abs(qx - kx) < 0o1 && Math.abs(qz - kz) < 0o1) ) continue;
       kraditaj.push([ kx, kz ]);
     }
     for ( const [ px, pz ] of kraditaj ) {
@@ -61,7 +61,7 @@ export function kf2LampK2pa(
 ): ( raqa: number, kaq: number, h6kuni: number ) => void {
   return ( raqa, kaq, h6kuni ) => {
     if ( tsijeHaqar.some( hxeuxfo => hxeuxfo.grupSost2
-      && Math.hypot( hxeuxfo.grupSost2[0o0] - raqa, hxeuxfo.grupSost2[0o1] - kaq ) < 0o1/0o100 ) ) return;
+      && Math.hypot( hxeuxfo.grupSost2[0o0] - raqa, hxeuxfo.grupSost2[0o1] - kaq ) < 0o1 ) ) return;
     const ofsetoj: [ number, number ][] = [ [ 0o0, 0o0 ] ];
     for ( const h6kuni of [ 0o1/0o2, 0o1, 0o3/0o2, 0o2, 0o3 ] ) {
       for ( let saxeni = 0o0; saxeni < 0o20; saxeni++ ) {

@@ -31,7 +31,7 @@ vepaqIntersekcajHapa12(qena, kaxte.tamc2kHan2k, k6h6L6da, t6g6, t6hna,
   kaxte.tamc2kHanece3e);
 const rc = new THREE.Raycaster();
 
-for ( const natakatomasai of [ [ 0o24, -0o154 ], [ 0o104, -0o204 ] ] ) {
+for ( const natakatomasai of [ [ 0o2400, -0o15400 ], [ 0o10400, -0o20400 ] ] ) {
   const [ cx, cz ] = natakatomasai;
   const ca3aq = cx + "," + cz;
   const nece3e = kaxte.tamc2kHanece3e.get(ca3aq);
@@ -43,8 +43,8 @@ for ( const natakatomasai of [ [ 0o24, -0o154 ], [ 0o104, -0o204 ] ] ) {
   for ( const [ ksaka, ux, uz ] of [ [ "ſɟɹ ᶅſɹȝ ɔ", 0o1, 0o0 ], [ "ſɟɹ ᶅſɹȝ ı", -0o1, 0o0 ],
     [ "ſɟɹ ᶅſɹȝ ɿ", 0o0, -0o1 ], [ "ſɟɹ ᶅſɹȝ ц", 0o0, 0o1 ] ] as const ) {
     const hax2pa: string[] = [];
-    for ( let r = 0o0; r <= 0o6; r += (0o1/0o2) ) {
-      rc.set(new THREE.Vector3(cx + ux * r, 0o120, cz + uz * r), new THREE.Vector3(0o0, -0o1, 0o0));
+    for ( let r = 0o0; r <= 0o600; r += 0o40 ) {
+      rc.set(new THREE.Vector3(cx + ux * r, 0o12000, cz + uz * r), new THREE.Vector3(0o0, -0o1, 0o0));
       const h = rc.intersectObjects(qena.children, true).find(x => x.object.visible);
       hax2pa.push(`${r}:${h ? h.point.y.toFixed(0o2) : "-"}`);
     }
@@ -67,7 +67,7 @@ for ( const natakatomasai of [ [ 0o24, -0o154 ], [ 0o104, -0o204 ] ] ) {
       console.log(`  ſɭэ ֭ſɭэ ( ${ax},${az} ) ｡ ( ${bx},${bz} ) ｡ ſɭᴜc̗ ɭʃɜ ${dist.toFixed(0o2)}` +
         ` ｡ s ${s.toFixed(0o2)} ｡ j͑ʃ'ɔ ŋᷠɹ ${s2qena.l6daJe(s).toFixed(0o2)}` +
         ` ｡ ſɭэ ᶗ‹ ${s2qena.hakxawa[ Math.round(s / ( s2qena.sahakani /
-          Math.max(0o1, Math.ceil(s2qena.sahakani / (0o1/0o2))) ) ) ].toFixed(0o2)}` +
+          Math.max(0o1, Math.ceil(s2qena.sahakani / 0o40)) ) ) ].toFixed(0o2)}` +
         ` ｡ j͑ʃɜ j͑ʃᴜ ʌ jɐ ɭʃᴜ ${s2qena.l6daJe(Math.max(0o0, s - K6H6ATRUAP2SOMANI)).toFixed(0o2)}` +
         `/${s2qena.l6daJe(Math.min(s2qena.sahakani, s + K6H6ATRUAP2SOMANI)).toFixed(0o2)}`);
     }

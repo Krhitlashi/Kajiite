@@ -41,7 +41,7 @@ export function ksakaAih(ca3aq: string, hunaq = ca3aq): string {
 }
 
 const pudalKsakaCsara = new Set([
-  "pudalBetulo", "pudalLariko", "pudalTlexlefhxakai", "pudalTlexlefp2sai", "pudalXabe", "pudalAsfaXabe",
+  "pudalBetulo", "pudalLariko", "pudalTlexlefhxakai", "pudalTlexlefp2sai", "pudalXabe",
   "pudalF2ma", "pudalF2mafe1afai", "pudalF2manl'asai", "pudalF2mac6xai",
   "pudalFe1af", "pudalC6x", "pudalCetkuo", "pudalCakeo",
 ]);

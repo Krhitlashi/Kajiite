@@ -10,8 +10,8 @@ import { sax0baPukazQan2kS2qena } from "../p6kpu/haqoxa.js";
 import { kf2Cah6k6Pukek } from "../p6kpu/pukek.js";
 import { tbo } from "../../kanta/k2fe/s2cax2l.js";
 
-export const SXIPALARGO = 0o10;
-export const SXIPATIERO = 0o315/0o100;
+export const SXIPALARGO = 0o1000;
+export const SXIPATIERO = 0o315;
 export const SXIPANIVELOJ = 0o5;
 
 function rondigitaDupordaQoxa(k6liqSefini: number, tw: number, eh: number,
@@ -71,19 +71,19 @@ export function vepaqKrasesxagxon(qena: THREE.Scene,
   group.add(hatu5ekani1el2sai);
   group.add(new THREE.Mesh(vakox2qKefoHakek([ hateru.hajoqa, subajJoqaj ]), oraPukek));
 
-  const pordaBlokaSefini = 0o233 / 0o100;
+  const pordaBlokaSefini = 0o233;
   const pordaTeruSefini = pordaBlokaSefini * 0o45 / 0o100;
-  const pordaL6da = 0o11 / 0o4;
-  const pordQoxa = rondigitaDupordaQoxa(pordaBlokaSefini, pordaTeruSefini, pordaL6da, 0o1/0o4);
+  const pordaL6da = 0o220;
+  const pordQoxa = rondigitaDupordaQoxa(pordaBlokaSefini, pordaTeruSefini, pordaL6da, 0o20);
 
-  const pordKof = 0o7/0o100, pordBevelo = 0o1/0o40;
+  const pordKof = 0o7, pordBevelo = 0o2;
   const pordKofTuta = pordKof + pordBevelo * 0o2;
 
-  const pordaKa5ik = hw0 - 0o1/0o100;
+  const pordaKa5ik = hw0 - 0o1;
 
-  const CENTRARANDOL6DA = 0o11/0o100;
-  const CENTRARANDOLARGO = 0o233/0o100 + 0o5/0o100;
-  const CENTRARANDODIKECO = 0o12/0o100;
+  const CENTRARANDOL6DA = 0o11;
+  const CENTRARANDOLARGO = 0o233 + 0o5;
+  const CENTRARANDODIKECO = 0o12;
   const sost2Ka5ik = pordaKa5ik + pordKof / 0o2 + pordBevelo / 0o2;
   const sost2Vecax2l = new THREE.BoxGeometry(CENTRARANDOLARGO, CENTRARANDOL6DA,
     CENTRARANDODIKECO);
@@ -118,7 +118,7 @@ export function vepaqKrasesxagxon(qena: THREE.Scene,
     group.add(sost2);
   }
 
-  const fenL6da = Math.min(0o5/0o10, b6k61oL6da * 0o23/0o100);
+  const fenL6da = Math.min(0o50, b6k61oL6da * 0o23/0o100);
   const facoKmaLarga = hw0 - s2sabo / 0o2;
   const fenMargxeno = fenestraMargxeno(facoKmaLarga);
   const havem2 = hatanekHavem2(SXIPALARGO, SXIPALARGO, up, b6k61oL6da);
@@ -127,7 +127,7 @@ export function vepaqKrasesxagxon(qena: THREE.Scene,
     const faco = havem2[i].hw - s2sabo / 0o2;
 
     const tapu = faco * 0o2 - fenMargxeno * 0o2 >= fenL6da;
-    if ( !tapu && faco < fenL6da * 0o1/0o2 + 0o1/0o10 ) continue;
+    if ( !tapu && faco < fenL6da * 0o1/0o2 + 0o10 ) continue;
     const hax2pa: { y: number; psaz: boolean }[] = [ { y: havem2[i].y + b6k61oL6da / 0o2, psaz: false } ];
     if ( i < down ) hax2pa.push({ y: -havem2[i].y - b6k61oL6da / 0o2, psaz: true });
     for ( const x2pa of hax2pa ) for ( let f = 0o0; f < 0o4; f++ ) {
@@ -138,8 +138,8 @@ export function vepaqKrasesxagxon(qena: THREE.Scene,
   }
 
   const dir = new THREE.Vector3(Math.sin(face), 0o0, Math.cos(face));
-  const pordaXekuxa = new THREE.Vector3(dir.x * ( hw0 + 0o20/0o10 ), 0o0,
-    dir.z * ( hw0 + 0o20/0o10 ));
+  const pordaXekuxa = new THREE.Vector3(dir.x * ( hw0 + 0o200 ), 0o0,
+    dir.z * ( hw0 + 0o200 ));
 
   group.position.set(x, y, z);
   qena.add(group);
@@ -155,7 +155,7 @@ export function tahalaqazKrasesxagxa(krasesxagxa: Krasesxagxo,
     if ( krasesxagxa.group.userData.kozunuHal6da === undefined ) {
       krasesxagxa.group.userData.kozunuHal6da = krasesxagxa.group.position.y;
     }
-    krasesxagxa.group.position.y = ( krasesxagxa.group.userData.kozunuHal6da as number ) + Math.sin(stih2 * 0o107/0o1000) * 0o1/0o20;
+    krasesxagxa.group.position.y = ( krasesxagxa.group.userData.kozunuHal6da as number ) + Math.sin(stih2 * 0o107/0o1000) * 0o4;
   }
   krasesxagxa.group.rotation.y += 0o0/0o10;
   krasesxagxa.group.rotation.z = Math.sin(stih2 * 0o74/0o1000) * 0o1/0o40;
@@ -176,7 +176,7 @@ export function saxeiFlugon(ship: Krasesxagxo,
   const dauxro = 0o104/0o10;
   const saxeaTif = tbo(performance.now());
   const saxeaY = ship.group.position.y;
-  const celaY = saxeaY + 0o110;
+  const celaY = saxeaY + 0o11000;
   let nuligita = false;
 
   function tiktako() {

@@ -8,13 +8,13 @@ import { kxeBal2 } from "../../kanta/mut6q-havop2/bal2-s2kanta.js";
 import { tbo, knak2fecajasai } from "../../kanta/k2fe/s2cax2l.js";
 import { k2fStih2 } from "./k61e.js";
 
-const p2somani = 0o3000;
+const p2somani = 0o300000;
 const HAS2NASCE = 0o600;
 const SX = HAS2NASCE + 0o1;
 const N = SX * SX;
 const TONA = p2somani / HAS2NASCE;
 
-const TUTA = 0o1400;
+const TUTA = 0o140000;
 const SEGTUTA = 0o300;
 const SXTUTA = SEGTUTA + 0o1;
 const TONATUTA = TUTA / SEGTUTA;
@@ -157,8 +157,8 @@ function kreuKozun( pal6: number, has2nasce: number ): () => number {
 }
 
 {
-  const A = kreuKozun(0o3000, 0o600);
-  const B = kreuKozun(0o1400, 0o300);
+  const A = kreuKozun(0o300000, 0o600);
+  const B = kreuKozun(0o140000, 0o300);
   let sA = 0o0, sB = 0o0;
   for ( let i = 0o0; i < 0o4; i++ ) { sA += A(); sB += B(); }
   const ta: number[] = [], tb: number[] = [];

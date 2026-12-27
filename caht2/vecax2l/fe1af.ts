@@ -16,7 +16,7 @@ const tu5ekomani = [ ...LOTABS2, ...QUN2NUBS2 ];
 const kobesaiTu5ekomani: readonly never[] = [];
 
 const pal6 = SKULPTA * SKULPTAPASO;
-const hacax2l = Math.ceil(pal6 / 0o100);
+const hacax2l = Math.ceil(pal6 / 0o10000);
 const qox2n2k = Math.round(0o100 / 0o2);
 console.log(`( ɭʃɹ ʃᴜ ſɭɹ ſןɹ ) ſןᴜ j͐ʃэ = ${pal6} ｡ ɭʃɜ }ʃᴜ = ${SKULPTAPASO} ｡ ɭɹ ſןᴜ = ${hacax2l * hacax2l * qox2n2k * qox2n2k}`);
 
@@ -49,9 +49,9 @@ const pukek1 = kf2Xa3ePukek();
 const pukek2 = kf2Xa3ePukek();
 if ( pukek1.map !== pukek2.map ) throw new Error("( ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ) j͐ʃƽɜ ʌ ſȷɔ ſᶘᴜʞ ｡ ſןɔ ʌ ſɟw ɭʃᴜ");
 console.log("( ɭʃɹ ʃᴜ ſɭɹ ſןɹ ) j͐ʃƽɜ ʌ ſȷɔ ſᶘᴜʞ ｡ ſɟw ɭʃᴜ ｡ ſɭɹ ſᶘɔ ✅");
-const l2haKxa = kf2Xa3eKxa(0o1, 0o1/0o10, 0o1/0o10, 0o1/0o10, 0o0,
+const l2haKxa = kf2Xa3eKxa(0o100, 0o10, 0o10, 0o10, 0o0,
   new THREE.Color(0x408058), 0o1, 0o4/0o10, 0o5, true);
-const senFundaKxa = kf2Xa3eKxa(0o1, 0o1/0o10, 0o1/0o10, 0o1/0o10, 0o0,
+const senFundaKxa = kf2Xa3eKxa(0o100, 0o10, 0o10, 0o10, 0o0,
   new THREE.Color(0x408058), 0o1, 0o4/0o10, 0o5, false);
 if ( l2haKxa.getIndex()!.count - senFundaKxa.getIndex()!.count !== 0o11 ) {
   throw new Error("( ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ) ſɭw ʃᴜ ʌ ſȷɔ ſᶘᴜʞ ｡ ſןɔ ʌ }ʃɔ ſ̀ȷw }ʃᴜƽ ʌ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ");

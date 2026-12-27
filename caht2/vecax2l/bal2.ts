@@ -84,7 +84,7 @@ function kf2Fikston( catsaraKagani?: ( qena: THREE.Scene ) => void ): {
     can2k: kfe<HTMLElement>(),
     kubapuc2qx2t2: kfe<HTMLElement>(),
     kubapuc2qx2t2HatC2h2: kfe<HTMLElement>(),
-    bal2Pal6: 0o100,
+    bal2Pal6: 0o10000,
     bal2Qoxa: "t6hk2",
     sakOxemani: {
       hanpco: [], hat6keqSak: [], hapaga: { hapaga: [] }, hatemek: { hatemek: [] },
@@ -155,7 +155,7 @@ await kom2(() => v2z.s2k61o.habilde === 0o1);
 cel2nu( v2z.s2k61o.habilde === 0o1 && v2z.bal2.tsekeSax0ba(),
   "GPU ｡ j͑ʃwc̗ ɭʃᴜ ʌ j͑ʃᴜ ſɭᴜ ｡ ſןɔ ʌ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ ʌ ſ͕ɭᴜ ſɭᴜ ɭl̀ɹ" );
 
-const NEBULADENSOTSALETSA = 0o5 / 0o400;
+const NEBULADENSOTSALETSA = 0o5 / 0o40000;
 const nebula = kf2Fikston(( qena ) => {
   qena.fog = new THREE.FogExp2(0xc8d8d8, NEBULADENSOTSALETSA);
 });

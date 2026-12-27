@@ -26,7 +26,7 @@ for ( let s2cax2l = 0o0; s2cax2l < HAQAKAJ2.length; s2cax2l++ ) {
   let vek2fe = 0o0, c2naH6kuni = Infinity, c2naKsaka = "", c2naZ = 0o0;
   for ( const veb6kek of nala.haveb6kek ) {
     const { x, z } = n2k(veb6kek.x, veb6kek.z);
-    if ( Math.abs(x) <= p2somani && z <= qa3akakP2somani + 0o1/0o20 && z >= -qakaj2.jufu / 0o2 ) vek2fe++;
+    if ( Math.abs(x) <= p2somani && z <= qa3akakP2somani + 0o4 && z >= -qakaj2.jufu / 0o2 ) vek2fe++;
     const h6kuni = Math.hypot(veb6kek.x - qakaj2.x, veb6kek.z - qakaj2.z);
     if ( h6kuni < c2naH6kuni ) { c2naH6kuni = h6kuni; c2naKsaka = `${veb6kek.x.toFixed(0o1)},${veb6kek.z.toFixed(0o1)}`; c2naZ = z; }
   }

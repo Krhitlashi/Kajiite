@@ -26,16 +26,16 @@ export function kf2Cageq(
     const teruY = KOFATERU;
     const cageqCa3aq = [ "fok0", "tla0", "fok1", "tla1", "fok2", "tla2" ];
     kofa.forEach(( kofaSost2, kofaTsiq ) => {
-      tlunakani(cageqCa3aq[( kofaTsiq * 0o2 ) % cageqCa3aq.length], kofaSost2.x - 0o1/0o10, teruY, kofaSost2.z);
-      tlunakani(cageqCa3aq[( kofaTsiq * 0o2 + 0o1 ) % cageqCa3aq.length], kofaSost2.x + 0o1/0o10, teruY, kofaSost2.z);
+      tlunakani(cageqCa3aq[( kofaTsiq * 0o2 ) % cageqCa3aq.length], kofaSost2.x - 0o10, teruY, kofaSost2.z);
+      tlunakani(cageqCa3aq[( kofaTsiq * 0o2 + 0o1 ) % cageqCa3aq.length], kofaSost2.x + 0o10, teruY, kofaSost2.z);
     });
   } else {
     const cageqSost2: { haxekuxa: [ number, number, number ]; ca3aq: string }[] = [
-      { haxekuxa: [ kantoKozonu + 0o15/0o40, 0o104/0o100, ksokoKozonu - 0o25/0o10 ], ca3aq: "fok0" },
-      { haxekuxa: [ kantoKozonu + 0o11/0o10, 0o104/0o100, ksokoKozonu - 0o25/0o10 ], ca3aq: "fok2" },
-      { haxekuxa: [ kantoKozonu + 0o17/0o10, 0o104/0o100, ksokoKozonu - 0o25/0o10 ], ca3aq: "tla2" },
-      { haxekuxa: [ kantoKozonu + 0o35/0o10, 0o63/0o100, ksokoKozonu + 0o23/0o10 ], ca3aq: "fok1" },
-      { haxekuxa: [ kantoKozonu + 0o41/0o10, 0o63/0o100, ksokoKozonu + 0o23/0o10 ], ca3aq: "tla0" },
+      { haxekuxa: [ kantoKozonu + 0o32, 0o104, ksokoKozonu - 0o250 ], ca3aq: "fok0" },
+      { haxekuxa: [ kantoKozonu + 0o110, 0o104, ksokoKozonu - 0o250 ], ca3aq: "fok2" },
+      { haxekuxa: [ kantoKozonu + 0o170, 0o104, ksokoKozonu - 0o250 ], ca3aq: "tla2" },
+      { haxekuxa: [ kantoKozonu + 0o350, 0o63, ksokoKozonu + 0o230 ], ca3aq: "fok1" },
+      { haxekuxa: [ kantoKozonu + 0o410, 0o63, ksokoKozonu + 0o230 ], ca3aq: "tla0" },
     ];
     for ( const cageqHaxekuxa of cageqSost2 ) {
       const havop2 = vop2De(cageqHaxekuxa.ca3aq);

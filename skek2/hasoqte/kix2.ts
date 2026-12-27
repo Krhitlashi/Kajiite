@@ -51,7 +51,7 @@ export function kf2KixVexo( qena: THREE.Scene, kof = 0o1 ): void {
 }
 
 export function kf2KixKadro( qena: THREE.Scene, h6kuni: THREE.Box3,
-  c2w2q = new THREE.Vector3(0o3, 0o2, 0o6), pal6Kof = 0o6/0o5 ): HTMLCanvasElement {
+  c2w2q = new THREE.Vector3(0o300, 0o200, 0o600), pal6Kof = 0o6/0o5 ): HTMLCanvasElement {
   const sost2 = h6kuni.getCenter(new THREE.Vector3());
   const pal6 = h6kuni.getSize(new THREE.Vector3());
   const kixKanaqanidoma = KIXSEFINI / KIXL6DA;
@@ -60,7 +60,7 @@ export function kf2KixKadro( qena: THREE.Scene, h6kuni: THREE.Box3,
   const catahaq = new THREE.OrthographicCamera(
     -cepuPal6 * kixKanaqanidoma / 0o2,
     cepuPal6 * kixKanaqanidoma / 0o2,
-    cepuPal6 / 0o2, -cepuPal6 / 0o2, 0o1/0o100, 0o100,
+    cepuPal6 / 0o2, -cepuPal6 / 0o2, 0o1, 0o10000,
   );
   catahaq.position.copy(sost2).add(c2w2q);
   catahaq.lookAt(sost2);

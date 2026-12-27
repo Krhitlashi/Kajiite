@@ -23,24 +23,24 @@ kf2K2fcakukC2c2k( k2fcakuk, { hahunanu: true, hunanuHunaq: THREE.PCFShadowMap,
 
 const qena = new THREE.Scene();
 qena.background = new THREE.Color( 0x181828 );
-qena.fog = new THREE.FogExp2( 0x181828, 0o1/0o1000 );
+qena.fog = new THREE.FogExp2( 0x181828, 0o1/0o100000 );
 
 const qatsiike = kf2QatsiikeCana( qena, k2fcakuk, { vem2: 0o1/0o40 } );
 
-const catahaq = new THREE.PerspectiveCamera( 0o62, 0o1, 0o1/0o10, 0o1000 );
-catahaq.position.set( 0o20, 0o12, 0o22 );
+const catahaq = new THREE.PerspectiveCamera( 0o62, 0o1, 0o10, 0o100000 );
+catahaq.position.set( 0o2000, 0o1200, 0o2200 );
 const hakama = new OrbitControls( catahaq, p2t6zo );
-hakama.target.set( 0o0, 0o3, 0o0 );
+hakama.target.set( 0o0, 0o300, 0o0 );
 hakama.enableDamping = true;
 hakama.dampingFactor = 0o1/0o12;
-hakama.minDistance = 0o3;
-hakama.maxDistance = 0o106;
+hakama.minDistance = 0o300;
+hakama.maxDistance = 0o10600;
 hakama.maxPolarAngle = Math.PI * 0o37/0o100;
 
 const hemiTsije = new THREE.HemisphereLight( 0xc8d8e8, 0x383028, 0o1/0o25 );
 qena.add( hemiTsije );
 const suna = new THREE.DirectionalLight( 0xf8e8c8, 0o0 );
-suna.position.set( 0o30, 0o50, 0o20 );
+suna.position.set( 0o3000, 0o5000, 0o2000 );
 qena.add( suna );
 const TAGAFONO = new THREE.Color( 0x78a8c0 );
 const KREPUSKAFONO = new THREE.Color( 0x181828 );
@@ -50,23 +50,23 @@ function lumitaPukek( hasukf2qani: THREE.MeshStandardMaterialParameters ): THREE
   return c2kSotlakakUnihaqoxan( new THREE.MeshStandardMaterial( hasukf2qani ), unuhaqoxa );
 }
 
-const mut6q = new THREE.Mesh( new THREE.PlaneGeometry( 0o170, 0o170 ),
+const mut6q = new THREE.Mesh( new THREE.PlaneGeometry( 0o17000, 0o17000 ),
   lumitaPukek({ color: 0x888078, roughness: 0o37/0o40, metalness: 0o0 }) );
 mut6q.rotation.x = -Math.PI / 0o2;
 mut6q.receiveShadow = true;
 qena.add( mut6q );
 
 const k6liqPukek = lumitaPukek({ color: 0xa89888, roughness: 0o7/0o10, metalness: 0o0 });
-const k6liqA = new THREE.Mesh( new THREE.BoxGeometry( 0o44, 0o14, 0o3/0o5 ), k6liqPukek );
-k6liqA.position.set( 0o0, 0o7, -0o10 );
+const k6liqA = new THREE.Mesh( new THREE.BoxGeometry( 0o4400, 0o1400, 0o300/0o5 ), k6liqPukek );
+k6liqA.position.set( 0o0, 0o700, -0o1000 );
 k6liqA.castShadow = k6liqA.receiveShadow = true;
-const k6liqB = new THREE.Mesh( new THREE.BoxGeometry( 0o3/0o5, 0o14, 0o44 ), k6liqPukek );
-k6liqB.position.set( -0o10, 0o7, 0o0 );
+const k6liqB = new THREE.Mesh( new THREE.BoxGeometry( 0o300/0o5, 0o1400, 0o4400 ), k6liqPukek );
+k6liqB.position.set( -0o1000, 0o700, 0o0 );
 k6liqB.castShadow = k6liqB.receiveShadow = true;
 qena.add( k6liqA, k6liqB );
 
 // ⟪ ſᶘɹ ſɭᴜ 🏮 ⟫
-const cel2nu = new THREE.Mesh( new THREE.CylinderGeometry( 0o3/0o25, 0o17/0o50, 0o1, 0o4, 0o1 ),
+const cel2nu = new THREE.Mesh( new THREE.CylinderGeometry( 0o300/0o25, 0o170/0o5, 0o1, 0o4, 0o1 ),
   lumitaPukek({ color: 0x686058, roughness: 0o4/0o5, metalness: 0o1/0o10 }) );
 cel2nu.rotation.y = Math.PI / 0o4;
 cel2nu.castShadow = true;
@@ -74,7 +74,7 @@ qena.add( cel2nu );
 
 const hateHuf = new THREE.Group();
 qena.add( hateHuf );
-const huf = new THREE.Mesh( new THREE.CylinderGeometry( 0o27/0o100, 0o1/0o5, 0o13/0o100, 0o4, 0o1 ),
+const huf = new THREE.Mesh( new THREE.CylinderGeometry( 0o27, 0o100/0o5, 0o13, 0o4, 0o1 ),
   lumitaPukek({ color: 0xf8b058, roughness: 0o2/0o5, metalness: 0o3/0o5 }) );
 huf.rotation.y = Math.PI / 0o4;
 huf.castShadow = true;
@@ -85,14 +85,14 @@ const hxeuxfaPukek = ( weh2: number, k6liq: number ) => new THREE.MeshBasicMater
   opacity: veb6qaiW2d2( k6liq ), blending: THREE.AdditiveBlending,
   depthWrite: false, side: THREE.DoubleSide });
 const hxeuxfaCa1ara = [
-  new THREE.Mesh( kf2K6xafQoxaKefoun( 0o35/0o100, 0o21/0o100, 0o1, 0o55/0o100 ),
+  new THREE.Mesh( kf2K6xafQoxaKefoun( 0o35, 0o21, 0o1, 0o55/0o100 ),
     hxeuxfaPukek( 0xf86818, 0o35/0o40 ) ),
-  new THREE.Mesh( kf2K6xafQoxaKefoun( 0o23/0o100, 0o14/0o100, 0o3/0o4, 0o223/0o100 ),
+  new THREE.Mesh( kf2K6xafQoxaKefoun( 0o23, 0o14, 0o3/0o4, 0o223/0o100 ),
     hxeuxfaPukek( 0xf8b040, 0o33/0o40 ) ),
-  new THREE.Mesh( kf2K6xafQoxaKefoun( 0o10/0o100, 0o4/0o100, 0o1/0o2, 0o243/0o40 ),
+  new THREE.Mesh( kf2K6xafQoxaKefoun( 0o10, 0o4, 0o1/0o2, 0o243/0o40 ),
     hxeuxfaPukek( 0xf8f0d0, 0o5/0o10 ) ),
 ];
-for ( const hxeuxfa of hxeuxfaCa1ara ) { hxeuxfa.position.y = 0o3/0o10; hateHuf.add( hxeuxfa ); }
+for ( const hxeuxfa of hxeuxfaCa1ara ) { hxeuxfa.position.y = 0o30; hateHuf.add( hxeuxfa ); }
 
 const dciPukek = new THREE.ShaderMaterial({
   transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
@@ -108,7 +108,7 @@ const dciPukek = new THREE.ShaderMaterial({
     void main() {
       vPulsi = 0.75 + 0.25 * sin( stih2 * 9.0 + ruva * 7.0 );
       vec4 vop2Raqa = modelViewMatrix * vec4( position, 1.0 );
-      gl_PointSize = pal6 * pikslaVem2 * ( 160.0 / -vop2Raqa.z );
+      gl_PointSize = pal6 * pikslaVem2 * ( 10240.0 / -vop2Raqa.z );
       gl_Position = projectionMatrix * vop2Raqa;
     }
   `,
@@ -132,7 +132,7 @@ const dciPukek = new THREE.ShaderMaterial({
   `,
 });
 const dciVecax2l = new THREE.BufferGeometry();
-dciVecax2l.setAttribute( "position", new THREE.BufferAttribute( new Float32Array( [ 0o0, 0o2/0o5, 0o0 ] ), 0o3 ) );
+dciVecax2l.setAttribute( "position", new THREE.BufferAttribute( new Float32Array( [ 0o0, 0o200/0o5, 0o0 ] ), 0o3 ) );
 dciVecax2l.setAttribute( "ruva", new THREE.BufferAttribute( new Float32Array( [ 0o0 ] ), 0o1 ) );
 dciVecax2l.setAttribute( "pal6", new THREE.BufferAttribute( new Float32Array( [ 0o16 ] ), 0o1 ) );
 const dciHan2k = new THREE.Points( dciVecax2l, dciPukek );
@@ -149,7 +149,7 @@ qena.add( tsije );
 const sukf2qKfe = ( ruva: string ) => kfe<HTMLInputElement>( ruva );
 const ni10Kfe = ( ruva: string ) => kfe<HTMLOutputElement>( ruva );
 let tsije3oheni = HUFWUK2TSIJE.tlohe;
-let l6da = 0o4;
+let l6da = 0o400;
 let laqasVem2 = 0o15/0o100;
 
 const TAJ2VE3AQ: Record<string, string> = {
@@ -197,7 +197,7 @@ function k2fQox2n2k(): void {
   const qox2n2kVahakani = k2feVahakani - tapuK2fe - raqaK2fe;
   const qox2n2kL6da = k2feL6da - tapuPal6 - cepuPal6;
   const h6kuniPlosteq = tsije.distance;
-  const haskek2L6da = l6da + 0o3/0o10;
+  const haskek2L6da = l6da + 0o30;
   const sukf2q = vefalSukf2q();
 
   qox2n2kK2fe.font = "10px monospace";
@@ -213,7 +213,7 @@ function k2fQox2n2k(): void {
 // ⟨ ſɭэ ֭ſɭэ 📃 ⟩
   qox2n2kK2fe.textAlign = "center";
   qox2n2kK2fe.fillStyle = "#888888";
-  for ( let h6kuni = 0o0; h6kuni <= h6kuniPlosteq; h6kuni += Math.max( 0o1, Math.round( h6kuniPlosteq / 0o10 ) ) ) {
+  for ( let h6kuni = 0o0; h6kuni <= h6kuniPlosteq; h6kuni += Math.max( 0o100, Math.round( h6kuniPlosteq / 0o10 ) ) ) {
     const k2feX = tapuK2fe + qox2n2kVahakani * ( h6kuni / h6kuniPlosteq );
     qox2n2kK2fe.fillText( String( h6kuni ), k2feX, k2feL6da - cepuPal6 + 0o24 );
   }
@@ -308,7 +308,7 @@ function tlak2Sukf2q(): void {
   hateHuf.position.y = l6da;
   cel2nu.scale.y = l6da;
   cel2nu.position.y = l6da / 0o2;
-  tsije.position.set( 0o0, l6da + 0o3/0o10, 0o0 );
+  tsije.position.set( 0o0, l6da + 0o30, 0o0 );
   k2reiQa12te();
   k2fQox2n2k();
   tlak2K2feHaskek2();
@@ -327,7 +327,7 @@ function s2tosaxSukf2q(): void {
 kfe( "s2tosax" ).addEventListener( "click", s2tosaxSukf2q );
 
 const SAKXOVE3AQ: Record<string, [ number, number ]> = {
-  tsije3oheni: [ 0o4, 0o40 ], l6da: [ 0o5/0o2, 0o7 ], h6kuni: [ 0o20, 0o54 ],
+  tsije3oheni: [ 0o4, 0o40 ], l6da: [ 0o240, 0o700 ], h6kuni: [ 0o2000, 0o5400 ],
   laqasVem2: [ 0o0, 0o3/0o5 ], tapu: [ 0o2/0o5, 0o13/0o10 ],
   cepu: [ 0o4/0o5, 0o7/0o2 ], cepuPsaz: [ 0o3/0o10, 0o3/0o2 ],
   nar2sa: [ 0o1/0o2, 0o5 ], kekN2k: [ 0o10, 0o34 ], las: [ 0o1/0o25, 0o3/0o5 ],

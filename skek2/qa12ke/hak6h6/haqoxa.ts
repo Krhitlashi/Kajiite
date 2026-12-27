@@ -131,7 +131,7 @@ export function tamc2kBrakHal6da(x: number, z: number,
     const ux = dx / sahakani, uz = dz / sahakani;
     const nx = -uz, nz = ux;
     let maks = -Infinity;
-    for ( const m6na of [ 0o0, 0o1/0o4 ] ) {
+    for ( const m6na of [ 0o0, 0o20 ] ) {
       const r = K6H6ATRUAP2SOMANI + m6na;
       for ( const vek2fe of [ -0o1, 0o0, 0o1 ] ) {
         maks = Math.max(maks,

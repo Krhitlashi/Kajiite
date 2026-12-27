@@ -30,7 +30,7 @@ export function kf2CakamahaKix2( hasukf2qani: CakamahaKix2Hasukf2qani ): Cakamah
   kfe.appendChild(kafas);
 
   const kix2C2w2q = catahaq.position.clone().sub(sost2);
-  const kix2H6kuni = Math.max(kix2C2w2q.length(), 0o1/0o1000);
+  const kix2H6kuni = Math.max(kix2C2w2q.length(), 0o1/0o10);
   const kix2Haga = Math.acos(Math.max(-0o1, Math.min(0o1, kix2C2w2q.y / kix2H6kuni)));
   const kix2Tafkaq = Math.atan2(kix2C2w2q.x, kix2C2w2q.z);
   const h6tuniKof = Math.max(pal6.x, pal6.y, pal6.z) * 0o1/0o2;

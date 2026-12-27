@@ -1,11 +1,11 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ֭ſɭᴜ j͑ʃ'ɔ ſɟᴜ ı],ɹͷ̗ 📃 ⧽≻
 
-export const JeL6 = 0o2100;
-export const JeP2s = 0o1040;
+export const JeL6 = 0o210000;
+export const JeP2s = 0o104000;
 export const CalK2 = 0o1400;
 
 // ⟨ j͑ʃɔ ı],ꞇ ʌ ſ͕ɭɜ ı],ᴜ 📃 ⟩
-const SEXIP2SOMANI = 0o604;
+const SEXIP2SOMANI = 0o60400;
 
 export function tsekeSexiQoxa(N2kX: number, N2kZ: number): boolean {
   const raqaPal6 = Math.abs(N2kX), kaqPal6 = Math.abs(N2kZ);

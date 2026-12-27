@@ -42,7 +42,7 @@ const hacakukkaj2sai = haveb6kek.map(k => ({ x: k.x, z: k.z, l6da: pa12Je(k.x, k
 console.log(`ſɭэ ֭ſɭэ ʌ ſɭɹ ſןᴜ ${havop2ni.length} ｡ ſɟɹƽ ${haveb6kek.length}`);
 
 const n2kJe = ( pts: readonly [ number, number ][], s: number ): { x: number; z: number } =>
-  n2kJeBaza( pts, s, 0o10 ** -0o6 );
+  n2kJeBaza( pts, s, 0o10 ** -0o4 );
 
 let tap2 = 0o0, maksTap2 = 0o0, maksTap2K6h6 = "";
 let shal6da = 0o0, maksSl6da = 0o0;
@@ -67,14 +67,14 @@ for ( let i = 0o0; i < havop2ni.length; i++ ) {
       kmaBoreo = -teru;
       boreoQar = `${p.x.toFixed(0o1)},${p.z.toFixed(0o1)} ſɭэ ֭ſɭэ ${i}`;
     }
-    if ( -teru > 0o1/0o2 ) boritaj++;
+    if ( -teru > 0o40 ) boritaj++;
   }
 
   let s0 = s2qena.haxekuxa[0o0], cutlu = s2qena.hal6da[0o0];
   for ( let j = 0o1; j < s2qena.hal6da.length; j++ ) {
     if ( s2qena.hal6da[j] !== cutlu ) {
       const sahakani = s2qena.haxekuxa[j] - s0;
-      if ( sahakani > 0o10 ) tap2++;
+      if ( sahakani > 0o1000 ) tap2++;
       if ( sahakani > maksTap2 ) {
         maksTap2 = sahakani;
         const a = d.pts[0o0], b = d.pts[d.pts.length - 0o1];
@@ -86,7 +86,7 @@ for ( let i = 0o0; i < havop2ni.length; i++ ) {
   }
   for ( let j = 0o1; j < s2qena.hal6da.length; j++ ) {
     const s = Math.abs(s2qena.hal6da[j] - s2qena.hal6da[j - 0o1]);
-    if ( s > 0o1/0o2 + 0o1/0o100 ) {
+    if ( s > 0o40 + 0o1 ) {
       shal6da++;
       const t = s2qena.haxekuxa[j] / s2qena.sahakani || 0o0;
       const a = d.pts[0o0], b = d.pts[d.pts.length - 0o1];
@@ -112,7 +112,7 @@ if ( havop2ni[laqazu] ) {
   console.log(`⟨ ſɭэ ֭ſɭэ ${laqazu} ⟩ ( ${a[0o0].toFixed(0o1)}, ${a[0o1].toFixed(0o1)} ) ｡` +
     ` ( ${b[0o0].toFixed(0o1)}, ${b[0o1].toFixed(0o1)} ) ｡ ſɭэ }ʃᴜ ${s2qena.sahakani.toFixed(0o1)}`);
   const hax2pa: string[] = [];
-  for ( let s = 0o0; s <= s2qena.sahakani; s += 0o4 ) {
+  for ( let s = 0o0; s <= s2qena.sahakani; s += 0o400 ) {
     const t = s / s2qena.sahakani;
     const x = a[0o0] + ( b[0o0] - a[0o0] ) * t, z = a[0o1] + ( b[0o1] - a[0o1] ) * t;
     hax2pa.push(`${s.toFixed(0o0)}:${s2qena.l6daJe(s).toFixed(0o1)}/${l6da(x, z).toFixed(0o1)}`);

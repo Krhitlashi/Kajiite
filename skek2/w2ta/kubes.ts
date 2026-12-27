@@ -9,9 +9,9 @@ export interface KekufxesoRaqa {
   s2sabo?: number;
 }
 
-export const KEUXFHXESOKA5IK = 0o63/0o100;
+export const KEUXFHXESOKA5IK = 0o63;
 
-export const KEUXFHXESOL6DA = 0o36 / 0o10;
+export const KEUXFHXESOL6DA = 0o360;
 
 function qaroxemaKa5ik(ka5ik: number, tafkaq: number): number {
   const skek2Ka5ik = ka5ik * 0o45 / 0o100;
@@ -158,7 +158,7 @@ export function vepaqKekufxeso(kagani: THREE.Scene,
   const soqS2niix = tlekubesSoq(ka5ik, l6da2, 0o40);
   const ksikS2niix: THREE.BufferGeometry[] = [];
   for ( let k = 0o0; k < 0o6; k++ ) {
-    ksikS2niix.push(ksikTsiiq(ka5ik, l6da2, k * Math.PI / 0o3, 0o4 / 0o100));
+    ksikS2niix.push(ksikTsiiq(ka5ik, l6da2, k * Math.PI / 0o3, 0o4));
   }
 
   for ( const p of raqa ) {

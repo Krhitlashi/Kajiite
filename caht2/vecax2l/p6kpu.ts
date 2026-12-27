@@ -21,7 +21,7 @@ import { K6H6AAKVAKLARANCO, K6H6ADIORITAP2SOMANI, K6H6AEKSTERAP2SOMANI,
 import { type Tap2Vem2 } from "../../skek2/qa12ke/hak6h6/haqoxa.js";
 
 export function tsekeVeraTsasa( x: number, z: number ): boolean {
-  return l6da(x, z) < tsasaVem2(x, z) - 0o1/0o200;
+  return l6da(x, z) < tsasaVem2(x, z) - 0o1/0o2;
 }
 
 export function tsasatlakak( x: number, z: number ): number {
@@ -212,7 +212,7 @@ export function distoAlVeb6kek( tamc2kHan2k: readonly [ number, number ][],
 }
 
 export function n2kJe( n2k: readonly ( readonly [ number, number ] )[],
-  s: number, eps = 0o10 ** -0o11 ): { x: number; z: number } {
+  s: number, eps = 0o10 ** -0o7 ): { x: number; z: number } {
   let akum = 0o0;
   for ( let k = 0o0; k < n2k.length - 0o1; k++ ) {
     const [ x1, z1 ] = n2k[ k ], [ x2, z2 ] = n2k[ k + 0o1 ];

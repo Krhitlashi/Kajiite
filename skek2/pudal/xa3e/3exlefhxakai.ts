@@ -33,7 +33,7 @@ export function vepaqTlexlefhxakai(qena: THREE.Scene,
   hatSost2cel2sai[0o0].userData.hatSost2cel2sai = hatSost2cel2sai;
   if ( hatCel2.length === 0o0 ) return hatSost2cel2sai[0o0];
 
-  const hatSlaf = new THREE.InstancedMesh(vepaqFkabeSlaf(), kf2AsfaSlafPukek(), hatCel2.length * ( tanekVem2Puf2 * 0o4 + 0o24 ));
+  const hatSlaf = new THREE.InstancedMesh(vepaqFkabeSlaf(0o15/0o10, undefined, undefined, 0o1, 0o0), kf2AsfaSlafPukek(), hatCel2.length * ( tanekVem2Puf2 * 0o4 + 0o24 ));
   const raqaQoxa = new THREE.Matrix4();
   const tafkaqS2sabo = new THREE.Quaternion();
   const tafkaqRaqa = new THREE.Euler();
@@ -42,17 +42,19 @@ export function vepaqTlexlefhxakai(qena: THREE.Scene,
   let slafK2fe = 0o0;
 
   hatCel2.forEach(( cel2 ) => {
-    const l6da = ( 0o110/0o10 + cel2.p6zukani * 0o40/0o10 ) * ( 0o3/0o4 + sakxoCasacakai() * 0o1/0o2 );
+    const l6da = ( 0o110/0o10 + cel2.p6zukani * 0o40/0o10 ) * ( 0o60 + sakxoCasacakai() * 0o40 );
     cel2.xa3eL6da = l6da;
     const sost2cel2saiTafkaqS2sabo = kf2S2sabo(sakxoCasacakai, 0o1/0o10, sakxoCasacakai() * Math.PI * 0o2);
+    cel2.cepuC2w2q = new THREE.Vector3(0o0, 0o1, 0o0).applyQuaternion(sost2cel2saiTafkaqS2sabo);
     const kozui = new THREE.Vector3(cel2.raq, cel2.l6da, cel2.kaq);
     const hafeRaqa = kf2HafeRaqa(kozui, sost2cel2saiTafkaqS2sabo);
 
     raqaQoxa.compose(hafeRaqa(new THREE.Vector3(0o0, l6da / 0o2, 0o0)), sost2cel2saiTafkaqS2sabo,
-      new THREE.Vector3(0o1, l6da, 0o1));
+      new THREE.Vector3(0o100, l6da, 0o100));
 
     const hatanek = 0o3 + ( ( sakxoCasacakai() * 0o3 ) | 0o0 );
     const ku1o = HASOST2CEL2SAIKU1O[hatanek - HATANEKXAQADI], sost2cel2sai = hatSost2cel2sai[hatanek - HATANEKXAQADI];
+    cel2.ka5ikS2qena = ( l6daP6zukani ) => sost2cel2saiKa5ikS2qena(ku1o, l6daP6zukani) * 0o100;
     sost2cel2sai.setMatrixAt(sost2cel2sai.count++, raqaQoxa);
     for ( let tanekK2fe = 0o0; tanekK2fe < hatanek; tanekK2fe++ ) {
       const tanekP6zukaniPabok = tanekK2fe / ( hatanek - 0o1 );

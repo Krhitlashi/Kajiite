@@ -119,12 +119,12 @@ saxeVeb6qai();
 const caxlefkakai = kf2Caxlefkakai(qena, laqaziK61e, skakef);
 
 const hakama = new OrbitControls(catahaq, k2fcakuk.domElement);
-hakama.target.set(0o0, 0o2, 0o0);
+hakama.target.set(0o0, 0o200, 0o0);
 hakama.enableDamping = true;
 hakama.dampingFactor = 0o5/0o100;
 hakama.maxPolarAngle = Math.PI * 0o37/0o100;
-hakama.minDistance = 0o10;
-hakama.maxDistance = 0o330;
+hakama.minDistance = 0o1000;
+hakama.maxDistance = 0o33000;
 hakama.update();
 ( window as unknown as { hakama?: typeof hakama } ).hakama = hakama;
 
@@ -193,7 +193,7 @@ const { ca3aq, tsekeSahax } = kf2Hap2d2({
       else masax2z.c2w2q += dC2w2q;
       masax2z.s2sabo = Math.max(-0o135/0o100, Math.min(0o135/0o100, masax2z.s2sabo + dKlinigxo));
     },
-    tlunakZumon: ( dZumo ) => { masax2z.celH6kuni = Math.max(0o0, Math.min(0o16, masax2z.celH6kuni + dZumo)); },
+    tlunakZumon: ( dZumo ) => { masax2z.celH6kuni = Math.max(0o0, Math.min(0o1600, masax2z.celH6kuni + dZumo)); },
   },
   hazegeni: { kama: s2l2meKsir2, tlak2Supknu, puha, sunta: sunta },
 });

@@ -114,7 +114,7 @@ export function vakox2qS2qena( s2qena: S2qena ): void {
     sef4.receiveShadow = xaqadi.receiveShadow;
     sef4.bind(skeleton, new THREE.Matrix4());
     // j͑ʃ'ɔ ſɟᴜ ı],ɹͷ̗ ʌ ŋᷠᴜƴ ⟅
-    sef4.boundingSphere = new THREE.Sphere(new THREE.Vector3(0o0, 0o1, 0o0), 0o14/0o10);
+    sef4.boundingSphere = new THREE.Sphere(new THREE.Vector3(0o0, 0o100, 0o0), 0o140);
     hasef4.push(sef4);
     for ( const { cakamaha } of hakek ) kobe.push(cakamaha);
   }

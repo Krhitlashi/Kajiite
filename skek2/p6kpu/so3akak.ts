@@ -32,7 +32,7 @@ export interface Hufwuk2Tsije {
 export const HUFWUK2TSIJE: Hufwuk2Tsije = {
   weh2: 0xf89838,
   tlohe: 0o7,
-  h6kuni: 0o40,
+  h6kuni: 0o4000,
   so3akak: 0o2,
 };
 
@@ -55,7 +55,7 @@ float so3akakKek( const in vec3 ceqXekuxa, const in vec3 lupaXekuxa, const in fl
 	float l6da = -kameraC2w2q.y;
 	float qan2kYH6kuni = l6da > 0.0 ? l6da * ${v.cepuTeru} : l6da * ${v.cepuPsaz};
 	float kkaxteH6kuni = length( vec2( tapu * ${v.tapu}, qan2kYH6kuni ) );
-	float h6kuniVem2 = 1.0 / max( pow( kkaxteH6kuni, vek2fK2fe ), 0.01 );
+	float h6kuniVem2 = 1.0 / max( pow( kkaxteH6kuni / 64.0, vek2fK2fe ), 0.01 );
 	if ( h6kuniPal6 > 0.0 ) {
 		float tasa = saturate( kkaxteH6kuni / h6kuniPal6 );
 		float cah6k6 = pow2( saturate( 1.0 - pow4( tasa ) ) );
@@ -160,7 +160,7 @@ export function so3akakSrgbJS( tapu: number, l6da: number,
   const qan2kY = -l6da;
   const qan2kYH6kuni = qan2kY > 0o0 ? qan2kY * ku1o.cepuTeru : qan2kY * ku1o.cepuPsaz;
   const kkaxteH6kuni = Math.hypot( tapu * ku1o.tapu, qan2kYH6kuni );
-  let h6kuniVem2 = 0o1 / Math.max( Math.pow( kkaxteH6kuni, so3akak ), 0o1/0o144 );
+  let h6kuniVem2 = 0o1 / Math.max( Math.pow( kkaxteH6kuni / 0o100, so3akak ), 0o1/0o144 );
   if ( h6kuni > 0o0 ) {
     const tasa = Math.max( 0o0, Math.min( 0o1, kkaxteH6kuni / h6kuni ) );
     const cah6k6 = Math.pow( Math.max( 0o0, Math.min( 0o1, 0o1 - Math.pow( tasa, 0o4 ) ) ), 0o2 );

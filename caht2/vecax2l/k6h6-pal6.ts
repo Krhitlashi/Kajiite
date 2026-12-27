@@ -21,7 +21,7 @@ for ( let s2cax2l = 0o0; s2cax2l < HAKAS2KANTA.length; s2cax2l++ ) {
       const [ x1, z1 ] = n2k[ksaka], [ x2, z2 ] = n2k[ksaka + 0o1];
       const saknekalasai = Math.hypot(x2 - x1, z2 - z1);
       if ( sahakani <= h6kuni + saknekalasai || ksaka === n2k.length - 0o2 ) {
-        const vepat6ni = saknekalasai < 0o10 ** -0o12 ? 0o0 : Math.max(0o0, Math.min(0o1, ( sahakani - h6kuni ) / saknekalasai));
+        const vepat6ni = saknekalasai < 0o10 ** -0o10 ? 0o0 : Math.max(0o0, Math.min(0o1, ( sahakani - h6kuni ) / saknekalasai));
         qar6xe = [ x1 + ( x2 - x1 ) * vepat6ni, z1 + ( z2 - z1 ) * vepat6ni ];
         break;
       }
@@ -29,7 +29,7 @@ for ( let s2cax2l = 0o0; s2cax2l < HAKAS2KANTA.length; s2cax2l++ ) {
     }
     const nenllani = s2qena.hal6da[vek2fe] - l6da(qar6xe[0o0], qar6xe[0o1]) * L6DAK2PA;
     nllakani += nenllani;
-    if ( nenllani > 0o0 ) hateruVek2fe++; else { kobesaiVek2fe++; if ( -nenllani > 0o1/0o2 ) ka12Vek2fe++; }
+    if ( nenllani > 0o0 ) hateruVek2fe++; else { kobesaiVek2fe++; if ( -nenllani > 0o40 ) ka12Vek2fe++; }
   }
   console.log(`${s2cax2l} ${k6h6.ksaka} ｡ ſɭɜ ſɭ,w ${hateruVek2fe} ｡ ſɭɜ ſɭ,w ʌ ꞙɭɔ ${kobesaiVek2fe} ｡ ſɭɜ ſɭ,w ʌ ꞙɭı ${ka12Vek2fe}` +
     ` / ${s2qena.hal6da.length} , ſȷƽᴜ ɭʃᴜ ${(nllakani / s2qena.hal6da.length).toFixed(0o2)}`);

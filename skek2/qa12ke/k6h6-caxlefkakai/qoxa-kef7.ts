@@ -9,7 +9,7 @@ export function k6h6P2somaniSefini( k6h6: K6h6CaxlefkakaiK6h6 ): number {
 }
 
 export function k6h6TeruP2somani( k6h6: K6h6CaxlefkakaiK6h6 | null | undefined ): number {
-  return Math.max( K6H6ADIORITAP2SOMANI, ( k6h6?.sefini || 0o7/0o2 ) / 0o4 );
+  return Math.max( K6H6ADIORITAP2SOMANI, ( k6h6?.sefini || 0o340 ) / 0o4 );
 }
 
 export function k6h6Veb6kekaP2somani( k6h6: K6h6CaxlefkakaiK6h6 ): number {
@@ -24,7 +24,7 @@ export function k6h6Phaka(
 ): { x: number; z: number; t: number; d: number } | null {
   const dx = b[0o0] - a[0o0], dz = b[0o1] - a[0o1];
   const ken2qk2h2 = dx * dx + dz * dz;
-  if ( ken2qk2h2 < TOLERANCO ) return null;
+  if ( ken2qk2h2 < TOLERANCO * 0o100 ) return null;
   const t = Math.max( 0o0, Math.min( 0o1, ( ( x - a[0o0] ) * dx + ( z - a[0o1] ) * dz ) / ken2qk2h2 ) );
   const px = a[0o0] + t * dx, pz = a[0o1] + t * dz;
   return { x: px, z: pz, t, d: Math.hypot( px - x, pz - z ) };

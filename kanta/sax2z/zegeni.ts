@@ -45,7 +45,7 @@ export function kf2Zegeni( hasukf2qani: ZegeniHasukf2qani ): Zegeni {
 
   function puha(): void {
     if ( masax2z.supknu !== "kata" || masax2z.surS2tani || !masax2z.surKOZU ) return;
-    masax2z.seheniY = 0o34/0o10;
+    masax2z.seheniY = 0o340;
     masax2z.surKOZU = false;
     if ( tsekeLaqazbolesai() ) sfx.jump(0o4/0o10 + 0o6/0o10 * masax2z.seheni);
   }
@@ -66,7 +66,7 @@ export function kf2Zegeni( hasukf2qani: ZegeniHasukf2qani ): Zegeni {
     surS2tani.vx = surS2tani.vz = 0o0;
     surS2tani.seheni = 0o0;
     surS2tani.s2loVem2 = 0o0;
-    masax2z.raqa.set(exit.x, 0o155/0o100, exit.z);
+    masax2z.raqa.set(exit.x, 0o155, exit.z);
     masax2z.c2w2q = masax2z.catahaqC2w2q;
     masax2z.surS2tani = null;
     x2paKfe.classList.remove("laqazi");
@@ -113,10 +113,10 @@ export function kf2Zegeni( hasukf2qani: ZegeniHasukf2qani ): Zegeni {
     masax2z.fsata = true;
     masax2z.fsataS2k61o = l;
     const specH0 = masax2z.sukf2qitaSpec!.flugoY ?? ( masax2z.sukf2qitaSpec!.h0 || 0o0 );
-    const kapX = l.lokaX + l.sefini / 0o2 - 0o3/0o10;
+    const kapX = l.lokaX + l.sefini / 0o2 - 0o30;
     masax2z.raqa.set(
       l.specX + l.cosR * kapX - l.sinR * l.lokaZ,
-      specH0 + l.y + 0o3/0o10,
+      specH0 + l.y + 0o30,
       l.specZ + l.sinR * kapX + l.cosR * l.lokaZ
 );
     masax2z.c2w2q = Math.atan2(l.cosR, l.sinR);
@@ -134,7 +134,7 @@ export function kf2Zegeni( hasukf2qani: ZegeniHasukf2qani ): Zegeni {
     masax2z.fsata = false;
     masax2z.fsataS2k61o = null;
     const specH0 = masax2z.sukf2qitaSpec!.flugoY ?? ( masax2z.sukf2qitaSpec!.h0 || 0o0 );
-    const piedX = l.lokaX - l.sefini / 0o2 - 0o6/0o10;
+    const piedX = l.lokaX - l.sefini / 0o2 - 0o60;
     masax2z.raqa.set(
       l.specX + l.cosR * piedX - l.sinR * l.lokaZ,
       specH0 + l.y,

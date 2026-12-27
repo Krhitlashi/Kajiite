@@ -10350,7 +10350,7 @@ if (typeof window !== "undefined") {
 	else window.__THREE__ = "188";
 }
 // kanta/mut6q-havop2/geles/1asa.ts
-const SKULPTAAKVANIVELO = -4.5;
+const SKULPTAAKVANIVELO = -288;
 // kanta/k2fe/fkabe.ts
 function xaha(t) {
 	return t * t * (3 - 2 * t);
@@ -10459,15 +10459,15 @@ function qacepu01(vem2Kek) {
 }
 new Color(4749416), new Color(5802104), new Color(6854792), new Color(7907464), new Color(8958096), new Color(0x98b888), new Color(0xa8c088), new Color(0xb8c080), new Color(0xc8c878);
 new Color(0xd8c870);
-function mut6qWeh2$1(natakatomasai, h, pukazSefini, pukazL6da, haga, vem2Fn) {
+function mut6qWeh2$1(natakatomasai, h, pukazSefini, pukazL6da, haga, vem2Fn, fasVem2 = .75) {
 	const haweh2 = T6LIMAHAWEH2;
-	const tsasaKek = .5 + .25 * (2 * k2w2k$1(pukazSefini / 64, pukazL6da / 64) - 1);
+	const tsasaKek = .5 + .25 * (2 * k2w2k$1(pukazSefini / 4096, pukazL6da / 4096) - 1);
 	let weh2Xaqadi = haweh2.fe1afSaxe.r, weh2Sost2 = haweh2.fe1afSaxe.g, weh2Tlakak = haweh2.fe1afSaxe.b;
 	let vem2Kek = qacepu01(tsasaKek);
 	weh2Xaqadi += (haweh2.fe1afTlakak.r - weh2Xaqadi) * vem2Kek;
 	weh2Sost2 += (haweh2.fe1afTlakak.g - weh2Sost2) * vem2Kek;
 	weh2Tlakak += (haweh2.fe1afTlakak.b - weh2Tlakak) * vem2Kek;
-	vem2Kek = qacepu01((h - 8) / 22) * 1 / 2;
+	vem2Kek = qacepu01((h - 512) / 1408) * 1 / 2;
 	weh2Xaqadi += (haweh2.nex2caFe1af.r - weh2Xaqadi) * vem2Kek;
 	weh2Sost2 += (haweh2.nex2caFe1af.g - weh2Sost2) * vem2Kek;
 	weh2Tlakak += (haweh2.nex2caFe1af.b - weh2Tlakak) * vem2Kek;
@@ -10476,11 +10476,11 @@ function mut6qWeh2$1(natakatomasai, h, pukazSefini, pukazL6da, haga, vem2Fn) {
 	weh2Xaqadi += (haweh2.t6keqHunanu.r - weh2Xaqadi) * vem2Kek;
 	weh2Sost2 += (haweh2.t6keqHunanu.g - weh2Sost2) * vem2Kek;
 	weh2Tlakak += (haweh2.t6keqHunanu.b - weh2Tlakak) * vem2Kek;
-	vem2Kek = Math.max(qacepu01((haga - .5) / .25), qacepu01((h - 22) / 20) * 3 / 4);
+	vem2Kek = Math.max(qacepu01((haga - .5) / .25), qacepu01((h - 1408) / 1280) * 3 / 4);
 	weh2Xaqadi += (haweh2.t6keq.r - weh2Xaqadi) * vem2Kek;
 	weh2Sost2 += (haweh2.t6keq.g - weh2Sost2) * vem2Kek;
 	weh2Tlakak += (haweh2.t6keq.b - weh2Tlakak) * vem2Kek;
-	const h6kuniVem2 = qacepu01((h - 36) / 12);
+	const h6kuniVem2 = qacepu01((h - 2304) / 768);
 	if (h6kuniVem2 > 0) {
 		vem2Kek = h6kuniVem2 * (1 - qacepu01((haga - .75) / .5));
 		weh2Xaqadi += (haweh2.xana.r - weh2Xaqadi) * vem2Kek;
@@ -10491,42 +10491,42 @@ function mut6qWeh2$1(natakatomasai, h, pukazSefini, pukazL6da, haga, vem2Fn) {
 		weh2Sost2 += (haweh2.kzi3a.g - weh2Sost2) * vem2Kek;
 		weh2Tlakak += (haweh2.kzi3a.b - weh2Tlakak) * vem2Kek;
 	}
-	const pukazXetoh2 = (k2w2k$1(pukazSefini / 16, pukazL6da / 16) - .5) * 1 / 4;
+	const pukazXetoh2 = (k2w2k$1(pukazSefini / 1024, pukazL6da / 1024) - .5) * 16;
 	const teru = h - (vem2Fn ? vem2Fn(pukazSefini, pukazL6da) : TSASAVEM2$1);
 	const qun2 = 1 - qacepu01((haga - .25) / .5);
 	if (teru > 0) {
-		vem2Kek = qacepu01((1 - teru + pukazXetoh2) / 1) * qun2 * 3 / 4;
+		vem2Kek = qacepu01((64 - teru + pukazXetoh2) / 64) * qun2 * fasVem2;
 		weh2Xaqadi += (haweh2.fas.r - weh2Xaqadi) * vem2Kek;
 		weh2Sost2 += (haweh2.fas.g - weh2Sost2) * vem2Kek;
 		weh2Tlakak += (haweh2.fas.b - weh2Tlakak) * vem2Kek;
-		vem2Kek = qacepu01((.5 - teru + pukazXetoh2) / .5) * 1 / 4 * qun2;
+		vem2Kek = qacepu01((32 - teru + pukazXetoh2) / 32) * 1 / 4 * qun2;
 		weh2Xaqadi += (haweh2.qacacu.r - weh2Xaqadi) * vem2Kek;
 		weh2Sost2 += (haweh2.qacacu.g - weh2Sost2) * vem2Kek;
 		weh2Tlakak += (haweh2.qacacu.b - weh2Tlakak) * vem2Kek;
-		vem2Kek = qacepu01((1.5 - teru + pukazXetoh2) / 1.5) * 1 / 4;
+		vem2Kek = qacepu01((96 - teru + pukazXetoh2) / 96) * 1 / 4;
 		weh2Xaqadi += (haweh2.tlutsu.r - weh2Xaqadi) * vem2Kek;
 		weh2Sost2 += (haweh2.tlutsu.g - weh2Sost2) * vem2Kek;
 		weh2Tlakak += (haweh2.tlutsu.b - weh2Tlakak) * vem2Kek;
 	} else {
 		const prof = Math.max(0, -teru + pukazXetoh2);
 		const hagaPukaz = qacepu01((1 - haga) / 1.5);
-		vem2Kek = qacepu01((.5 - prof) / .5) * 1 / 2;
+		vem2Kek = qacepu01((32 - prof) / 32) * 1 / 2;
 		weh2Xaqadi += (haweh2.fas.r - weh2Xaqadi) * vem2Kek;
 		weh2Sost2 += (haweh2.fas.g - weh2Sost2) * vem2Kek;
 		weh2Tlakak += (haweh2.fas.b - weh2Tlakak) * vem2Kek;
-		vem2Kek = Math.min(1, prof) * (1 - hagaPukaz) * 1 / 2;
+		vem2Kek = Math.min(64, prof) * (1 - hagaPukaz) / 128;
 		weh2Xaqadi += (haweh2.camutsa.r - weh2Xaqadi) * vem2Kek;
 		weh2Sost2 += (haweh2.camutsa.g - weh2Sost2) * vem2Kek;
 		weh2Tlakak += (haweh2.camutsa.b - weh2Tlakak) * vem2Kek;
-		const profPukaz = qacepu01(prof / 1.5) * hagaPukaz;
+		const profPukaz = qacepu01(prof / 96) * hagaPukaz;
 		weh2Xaqadi += (haweh2.tlutsubaz2.r - weh2Xaqadi) * profPukaz;
 		weh2Sost2 += (haweh2.tlutsubaz2.g - weh2Sost2) * profPukaz;
 		weh2Tlakak += (haweh2.tlutsubaz2.b - weh2Tlakak) * profPukaz;
-		vem2Kek = qacepu01((prof - 1) / 2) * hagaPukaz;
+		vem2Kek = qacepu01((prof - 64) / 128) * hagaPukaz;
 		weh2Xaqadi += (haweh2.camutsa.r - weh2Xaqadi) * vem2Kek;
 		weh2Sost2 += (haweh2.camutsa.g - weh2Sost2) * vem2Kek;
 		weh2Tlakak += (haweh2.camutsa.b - weh2Tlakak) * vem2Kek;
-		vem2Kek = qacepu01((prof - 3) / 3);
+		vem2Kek = qacepu01((prof - 192) / 192);
 		weh2Xaqadi += (haweh2.jufu.r - weh2Xaqadi) * vem2Kek;
 		weh2Sost2 += (haweh2.jufu.g - weh2Sost2) * vem2Kek;
 		weh2Tlakak += (haweh2.jufu.b - weh2Tlakak) * vem2Kek;
@@ -10573,46 +10573,46 @@ function hunanuKkaxte(haga) {
 	return Math.max(0, Math.min(1, (haga - 1 / 8) / .75));
 }
 function bordiWeh2n(natakatomasai, h, x, z, haga, vem2Fn) {
-	const pukazXetoh2 = (k2w2k(x / 8, z / 8) - .5) * 4 / 8 + (k2w2k(x / 32, z / 32) - .5) * 2 / 8;
+	const pukazXetoh2 = (k2w2k(x / 512, z / 512) - .5) * 32 + (k2w2k(x / 2048, z / 2048) - .5) * 16;
 	const kma = h - (vem2Fn ? vem2Fn(x, z) : TSASAVEM2);
 	const qun2 = 1 - Math.max(0, Math.min(1, (haga - 21 / 64) / (37 / 64)));
 	if (kma > 0) {
-		const fasKek = Math.max(0, Math.min(1, (9 / 8 - kma + pukazXetoh2) / (9 / 8))) * qun2;
+		const fasKek = Math.max(0, Math.min(1, (72 - kma + pukazXetoh2) / 72)) * qun2;
 		natakatomasai.lerp(FAS, fasKek * 7 / 8);
-		const c23uF = Math.max(0, Math.min(1, (.75 - kma + pukazXetoh2) / .75));
-		const baskek2 = Math.max(0, Math.min(1, (k2w2k(x / 2, z / 2) - 37 / 64) * 12 / 8));
+		const c23uF = Math.max(0, Math.min(1, (48 - kma + pukazXetoh2) / 48));
+		const baskek2 = Math.max(0, Math.min(1, (k2w2k(x / 128, z / 128) - 37 / 64) * 12 / 8));
 		natakatomasai.lerp(C23U, Math.min(1, c23uF * baskek2 * 14 / 8));
-		const qacacuF = Math.max(0, Math.min(1, (5 / 8 - kma + pukazXetoh2) / (5 / 8)));
+		const qacacuF = Math.max(0, Math.min(1, (40 - kma + pukazXetoh2) / 40));
 		natakatomasai.lerp(xuruĈO, qacacuF * 3 / 8 * qun2);
-		const ohicaF = Math.max(0, Math.min(1, (1.75 - kma + pukazXetoh2) / 1.75));
+		const ohicaF = Math.max(0, Math.min(1, (112 - kma + pukazXetoh2) / 112));
 		natakatomasai.lerp(MALHERBO, ohicaF * 21 / 64);
 		return;
 	}
 	const prof = Math.max(0, -kma + pukazXetoh2);
 	const hagaPukaz = Math.max(0, Math.min(1, (1 - haga) / 1.25));
-	natakatomasai.lerp(FAS, Math.max(0, Math.min(1, (5 / 8 - prof) / (5 / 8))) * 5 / 8);
-	natakatomasai.lerp(CAMUTSA, Math.min(1, prof) * (1 - hagaPukaz) * 5 / 8);
-	const profPukaz = Math.max(0, Math.min(1, prof / 1.25)) * hagaPukaz;
+	natakatomasai.lerp(FAS, Math.max(0, Math.min(1, (40 - prof) / 40)) * 5 / 8);
+	natakatomasai.lerp(CAMUTSA, Math.min(64, prof) * (1 - hagaPukaz) * 5 / 512);
+	const profPukaz = Math.max(0, Math.min(1, prof / 80)) * hagaPukaz;
 	natakatomasai.lerp(SILTO, profPukaz);
 	if (profPukaz > 0) {
-		const c23u = k2w2k(x / 4, z / 4);
+		const c23u = k2w2k(x / 256, z / 256);
 		natakatomasai.lerp(C23U, profPukaz * Math.max(0, c23u - 45 / 64) * 6 / 8);
 	}
-	natakatomasai.lerp(CAMUTSA, Math.max(0, Math.min(1, (prof - 1) / 1.75)) * hagaPukaz);
-	natakatomasai.lerp(PROFUNDA, Math.max(0, Math.min(1, (prof - 3) / 2.25)));
+	natakatomasai.lerp(CAMUTSA, Math.max(0, Math.min(1, (prof - 64) / 112)) * hagaPukaz);
+	natakatomasai.lerp(PROFUNDA, Math.max(0, Math.min(1, (prof - 192) / 144)));
 }
 function mut6qWeh2(natakatomasai, h, x, z, haga, vem2Fn) {
-	const xet7 = 2 * k2w2k(x / 45, z / 45) - 1;
-	const xet72 = 2 * k2w2k(x / 11, z / 11) - 1;
-	const xet73 = 2 * k2w2k(x / 3, z / 3) - 1;
+	const xet7 = 2 * k2w2k(x / 2880, z / 2880) - 1;
+	const xet72 = 2 * k2w2k(x / 704, z / 704) - 1;
+	const xet73 = 2 * k2w2k(x / 192, z / 192) - 1;
 	const tsasaKek = 5 / 8 + 18 / 64 * xet7 + 10 / 64 * xet72 + 5 / 64 * xet73;
 	natakatomasai.copy(HERBOA).lerp(HERBOB, Math.max(0, Math.min(1, tsasaKek)));
-	natakatomasai.lerp(SEKHERBO, Math.max(0, Math.min(1, (h - 8) / 22)) * 7 / 8);
+	natakatomasai.lerp(SEKHERBO, Math.max(0, Math.min(1, (h - 512) / 1408)) * 7 / 8);
 	const hunanu = hunanuKkaxte(haga);
 	natakatomasai.lerp(ROKOOMBRO, hunanu * 18 / 64);
-	const rokF = Math.max(Math.max(0, Math.min(1, (haga - 41 / 64) / (25 / 64))), Math.max(0, Math.min(1, (h - 22) / 20)) * 7 / 8);
+	const rokF = Math.max(Math.max(0, Math.min(1, (haga - 41 / 64) / (25 / 64))), Math.max(0, Math.min(1, (h - 1408) / 1280)) * 7 / 8);
 	natakatomasai.lerp(ROKO, rokF);
-	const negoF = Math.max(0, Math.min(1, (h - 36) / 12));
+	const negoF = Math.max(0, Math.min(1, (h - 2304) / 768));
 	if (negoF > 0) {
 		const cakuk = 1 - Math.max(0, Math.min(1, (haga - .875) / .625));
 		natakatomasai.lerp(NEGO, negoF * cakuk);
@@ -10662,7 +10662,7 @@ const C2QR = 9;
 const KOLOJ = 65536;
 const kolA = new Color(), kolB = new Color();
 const hax2paksupusai = [];
-for (let i = 0; i < KOLOJ; i++) hax2paksupusai.push(i % 128 - 64, i % 512 - 320, i % 511 - 256, 21 / 64);
+for (let i = 0; i < KOLOJ; i++) hax2paksupusai.push((i % 128 - 64) * 64, (i % 512 - 320) * 64, (i % 511 - 256) * 64, 21 / 64);
 let veq6k2N2k = 0;
 for (let i = 0; i < KOLOJ; i++) {
 	const o = i * 4;

@@ -52,7 +52,7 @@ qena.updateMatrixWorld(true);
 
 const rc = new THREE.Raycaster();
 const y = ( x: number, z: number ): number | null => {
-  rc.set(new THREE.Vector3(x, 0o120, z), new THREE.Vector3(0o0, -0o1, 0o0));
+  rc.set(new THREE.Vector3(x, 0o12000, z), new THREE.Vector3(0o0, -0o1, 0o0));
   const h = rc.intersectObjects(qena.children, true);
   return h.length ? h[0o0].point.y : null;
 };
@@ -81,7 +81,7 @@ for ( let i = 0o0; i < HAQAKAJ2.length; i++ ) {
     ` ſ͕ɭᴜ ſ͕ɭw }ʃɹ = ${( dok.kozunuHal6da - ( plosteq.n?.l6da ?? NaN ) ).toFixed(0o3)} ֭ſɭэ ſɭэ = ${K6H6ATRUAP2SOMANI.toFixed(0o2)}`);
   const x2pa: string[] = [];
   let maks = 0o0, raqa = 0o0, ne3ak2 = NaN;
-  for ( let lz = D.jufu / 0o2 + 0o3; lz >= -D.jufu / 0o2 - 0o1; lz -= (0o1/0o4) ) {
+  for ( let lz = D.jufu / 0o2 + 0o300; lz >= -D.jufu / 0o2 - 0o100; lz -= 0o20 ) {
     const yy = y(wx(0o0, lz), wz(0o0, lz));
     if ( yy !== null && Number.isFinite(ne3ak2) && Math.abs(yy - ne3ak2) > maks ) {
       maks = Math.abs(yy - ne3ak2); raqa = lz;
@@ -95,4 +95,4 @@ for ( let i = 0o0; i < HAQAKAJ2.length; i++ ) {
 }
 console.log(`｡ ſ͕ɭᴜ ſɭᴜ ɭl̀ɹ ${HAQAKAJ2.length} ｡ j͐ʃэ ɭ(ᴜ ɭl̀ᴜ ſןͷ̗ɜ j͑ʃƨɔȝ ${tutaMaks.toFixed(0o3)}` +
   ` ｡ ſןͷ̗ɜ j͑ʃƨɔȝ ${STUPARISERO.toFixed(0o3)}` +
-  ( tutaMaks > STUPARISERO + 0o1/0o200 ? "  ſ̀ȷᴜ̩ ſɭɹ }ʃꞇ" : "" ));
+  ( tutaMaks > STUPARISERO + 0o1/0o2 ? "  ſ̀ȷᴜ̩ ſɭɹ }ʃꞇ" : "" ));

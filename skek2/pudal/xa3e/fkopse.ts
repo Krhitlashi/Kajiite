@@ -10,7 +10,7 @@ import { vakox2qB6Vecax2l } from "../../p6kpu/hakox2q.js";
 import { vepaqHkoXa3e } from "./hko-xa3e.js";
 
 const KANTOK2PA = 0o3550, L6DAK2PA = 0o2607;
-const FKOPSEH6TUNI = 0o22 + 0o36/0o100;
+const FKOPSEH6TUNI = 0o2200 + 0o36;
 
 const fkopseHko = kf2HkoG2b2Pukek();
 
@@ -102,9 +102,9 @@ export function vepaqFkopse(
   vepaqHkoXa3e(qena, vem2, {
     qoxa: kf2FkopseQoxa(), pukek: fkopseHko.pukek,
     l6daRaqa, tsasaRaqa, tsasaVem2Raqa, s2tonaK6h6, s2tonaPaq,
-    h6tuni: FKOPSEH6TUNI, pal6K2pa: 0o1/0o24, pal6K3f: 0o463/0o1000, jufuM2m2: 0o1/0o5,
-    l6daK2rei: 0o1/0o2,
-    kp6tafPal6: 0o4, kp6tafKa5ik: 0o3, s2tonaK6h6Ka5ik: 0o1, s2tonaPaqKa5ik: 0o1,
+    h6tuni: FKOPSEH6TUNI, pal6K2pa: 0o1/0o24, pal6K3f: 0o463/0o1000, jufuM2m2: 0o100/0o5,
+    l6daK2rei: 0o40,
+    kp6tafPal6: 0o400, kp6tafKa5ik: 0o300, s2tonaK6h6Ka5ik: 0o100, s2tonaPaqKa5ik: 0o100,
     tafkaqFlak: 0o37/0o1000, tk2ni,
   });
 }

@@ -7,26 +7,26 @@ import { n2kFkabe, kf2FkabeCeq, kf2L6kCeq } from "./haqoxa.js";
 export function kf2SoqCeq(): THREE.BufferGeometry {
   const fkabeVek2fe = 0o20;
   const qaroxemaCa1ara: [ number, number, number, number ][] = [
-    [ 0o140/0o100, 0o22/0o400, 0o24/0o400,  0o0        ],
-    [ 0o136/0o100, 0o23/0o400, 0o25/0o400,  0o0        ],
-    [ 0o134/0o100, 0o33/0o400, 0o31/0o400,  0o1/0o400 ],
-    [ 0o263/0o200, 0o51/0o400, 0o37/0o400,  0o3/0o400 ],
-    [ 0o131/0o100, 0o51/0o400, 0o37/0o400,  0o3/0o400 ],
+    [ 0o140, 0o11/0o2, 0o5,  0o0        ],
+    [ 0o136, 0o23/0o4, 0o25/0o4,  0o0        ],
+    [ 0o134, 0o33/0o4, 0o31/0o4,  0o1/0o4 ],
+    [ 0o263/0o2, 0o51/0o4, 0o37/0o4,  0o3/0o4 ],
+    [ 0o131, 0o51/0o4, 0o37/0o4,  0o3/0o4 ],
 
-    [ 0o256/0o200, 0o44/0o400, 0o36/0o400,  0o3/0o400 ],
-    [ 0o241/0o200, 0o42/0o400, 0o35/0o400,  0o2/0o400 ],
-    [ 0o225/0o200, 0o40/0o400, 0o33/0o400,  0o1/0o400 ],
-    [ 0o212/0o200, 0o36/0o400, 0o32/0o400,  0o0        ],
-    [ 0o204/0o200, 0o40/0o400, 0o33/0o400,  0o0        ],
-    [ 0o175/0o200, 0o44/0o400, 0o35/0o400, -0o1/0o400 ],
-    [ 0o167/0o200, 0o46/0o400, 0o37/0o400, -0o3/0o400 ],
+    [ 0o127, 0o11, 0o17/0o2,  0o3/0o4 ],
+    [ 0o241/0o2, 0o21/0o2, 0o35/0o4,  0o1/0o2 ],
+    [ 0o225/0o2, 0o10, 0o33/0o4,  0o1/0o4 ],
+    [ 0o105, 0o17/0o2, 0o15/0o2,  0o0        ],
+    [ 0o102, 0o10, 0o33/0o4,  0o0        ],
+    [ 0o175/0o2, 0o11, 0o35/0o4, -0o1/0o4 ],
+    [ 0o167/0o2, 0o23/0o2, 0o37/0o4, -0o3/0o4 ],
 
-    [ 0o161/0o200, 0o51/0o400, 0o37/0o400, -0o4/0o400 ],
-    [ 0o155/0o200, 0o44/0o400, 0o34/0o400,  0o0        ],
-    [ 0o153/0o200, 0o37/0o400, 0o27/0o400,  0o0        ],
-    [ 0o151/0o200, 0o31/0o400, 0o21/0o400,  0o0        ],
-    [ 0o150/0o200, 0o23/0o400, 0o16/0o400,  0o0        ],
-    [ 0o147/0o200, 0o15/0o400, 0o11/0o400,  0o0        ],
+    [ 0o161/0o2, 0o51/0o4, 0o37/0o4, -0o1 ],
+    [ 0o155/0o2, 0o11, 0o7,  0o0        ],
+    [ 0o153/0o2, 0o37/0o4, 0o27/0o4,  0o0        ],
+    [ 0o151/0o2, 0o31/0o4, 0o21/0o4,  0o0        ],
+    [ 0o64, 0o23/0o4, 0o7/0o2,  0o0        ],
+    [ 0o147/0o2, 0o15/0o4, 0o11/0o4,  0o0        ],
   ];
   const sost2 = ( l6da: number, jufuH6tuni: number ) => Array.from({ length: fkabeVek2fe },
     () => [ 0o0, l6da, jufuH6tuni ] as [ number, number, number ]);
@@ -42,16 +42,16 @@ export function kf2SoqNasce(): { teru: THREE.BufferGeometry; ksoto: THREE.Buffer
   const TAFANITAMCESAI = 0o4;
 
   const qaroxemaCa1ara: [ number, number, number, number ][] = [
-    [  0o67/0o200, 0o21/0o400, 0o20/0o400,  0o0           ],
-    [  0o51/0o200, 0o26/0o400, 0o25/0o400,  0o1/0o400   ],
-    [  0o30/0o200, 0o26/0o400, 0o25/0o400,  0o1/0o400   ],
-    [  0o14/0o200, 0o23/0o400, 0o23/0o400,  0o0           ],
-    [  0o0,          0o21/0o400, 0o21/0o400,  0o2/0o400   ],
-    [ -0o15/0o200, 0o20/0o400, 0o21/0o400, -0o1/0o400   ],
-    [ -0o27/0o200, 0o17/0o400, 0o21/0o400, -0o1/0o400   ],
-    [ -0o37/0o200, 0o16/0o400, 0o21/0o400, -0o1/0o400   ],
-    [ -0o52/0o200, 0o14/0o400, 0o16/0o400, -0o1/0o400   ],
-    [ -0o64/0o200, 0o13/0o400, 0o14/0o400,  0o0           ],
+    [  0o67/0o2, 0o21/0o4, 0o4,  0o0           ],
+    [  0o51/0o2, 0o13/0o2, 0o25/0o4,  0o1/0o4   ],
+    [  0o14, 0o13/0o2, 0o25/0o4,  0o1/0o4   ],
+    [  0o6, 0o23/0o4, 0o23/0o4,  0o0           ],
+    [  0o0,          0o21/0o4, 0o21/0o4,  0o1/0o2   ],
+    [ -0o15/0o2, 0o4, 0o21/0o4, -0o1/0o4   ],
+    [ -0o27/0o2, 0o17/0o4, 0o21/0o4, -0o1/0o4   ],
+    [ -0o37/0o2, 0o7/0o2, 0o21/0o4, -0o1/0o4   ],
+    [ -0o25, 0o3, 0o7/0o2, -0o1/0o4   ],
+    [ -0o32, 0o13/0o4, 0o3,  0o0           ],
   ];
   const sost2 = ( l6da: number, jufu: number ) => Array.from({ length: fkabeVek2fe },
     () => [ 0o0, l6da, jufu ] as [ number, number, number ]);
@@ -65,7 +65,7 @@ export function kf2SoqNasce(): { teru: THREE.BufferGeometry; ksoto: THREE.Buffer
   const ksoto = kf2FkabeCeq([ ...sost2Ca1ara.slice(TAFANITAMCESAI), sost2(z2hak, 0o0) ]);
 
   const tafanitamcesaiN2k = qaroxemaCa1ara[TAFANITAMCESAI];
-  const tafanitamcesaiL6k = kf2L6kCeq([ 0o0, 0o0, tafanitamcesaiN2k[0o3] ], tafanitamcesaiN2k[0o1] - 0o1/0o1000, 0o7/0o10);
+  const tafanitamcesaiL6k = kf2L6kCeq([ 0o0, 0o0, tafanitamcesaiN2k[0o3] ], tafanitamcesaiN2k[0o1] - 0o1/0o10, 0o7/0o10);
   return { teru, ksoto: vakox2qKefoHakek([ ksoto, tafanitamcesaiL6k ]) };
 }
 
@@ -74,23 +74,23 @@ export function kf2SoqKnece(): { teru: THREE.BufferGeometry; ksoto: THREE.Buffer
   const fkabeVek2fe = 0o20;
 
   const qaroxemaCa1ara: [ number, number, number, number, number ][] = [
-    [  0o14/0o1000,  0o4/0o1000,  0o4/0o1000,  0o0,          -0o112/0o1000 ],
-    [  0o10/0o1000,  0o6/0o1000,  0o6/0o1000,  0o0,          -0o100/0o1000 ],
-    [  0o4/0o1000,   0o11/0o1000, 0o10/0o1000, 0o0,          -0o66/0o1000  ],
-    [  0o0,            0o17/0o1000, 0o16/0o1000, 0o0,          -0o54/0o1000  ],
-    [ -0o12/0o1000,  0o25/0o1000, 0o22/0o1000, 0o0,          -0o40/0o1000  ],
-    [ -0o15/0o1000,  0o33/0o1000, 0o30/0o1000, 0o0,          -0o17/0o1000  ],
-    [ -0o26/0o1000,  0o40/0o1000, 0o34/0o1000, 0o0,          -0o5/0o1000   ],
-    [ -0o42/0o1000,  0o37/0o1000, 0o33/0o1000, 0o0,          -0o2/0o1000   ],
-    [ -0o103/0o1000, 0o37/0o1000, 0o35/0o1000, 0o2/0o1000,  0o0            ],
-    [ -0o160/0o1000, 0o35/0o1000, 0o35/0o1000, 0o3/0o1000,  0o0           ],
-    [ -0o227/0o1000, 0o34/0o1000, 0o34/0o1000, 0o1/0o1000,  0o0           ],
-    [ -0o256/0o1000, 0o33/0o1000, 0o33/0o1000, -0o3/0o1000, 0o0           ],
-    [ -0o277/0o1000, 0o32/0o1000, 0o32/0o1000, -0o2/0o1000, 0o0           ],
-    [ -0o334/0o1000, 0o31/0o1000, 0o32/0o1000, 0o1/0o1000,  0o0           ],
-    [ -0o400/0o1000, 0o30/0o1000, 0o31/0o1000, 0o2/0o1000,  0o0           ],
-    [ -0o437/0o1000, 0o21/0o1000, 0o24/0o1000, 0o2/0o1000,  0o0           ],
-    [ -0o473/0o1000, 0o10/0o1000, 0o12/0o1000, 0o0,           0o0           ],
+    [  0o3/0o2,  0o1/0o2,  0o1/0o2,  0o0,          -0o45/0o4 ],
+    [  0o1,  0o3/0o4,  0o3/0o4,  0o0,          -0o10 ],
+    [  0o1/0o2,   0o11/0o10, 0o1, 0o0,          -0o33/0o4  ],
+    [  0o0,            0o17/0o10, 0o7/0o4, 0o0,          -0o13/0o2  ],
+    [ -0o5/0o4,  0o25/0o10, 0o11/0o4, 0o0,          -0o4  ],
+    [ -0o15/0o10,  0o33/0o10, 0o3, 0o0,          -0o17/0o10  ],
+    [ -0o13/0o4,  0o4, 0o7/0o2, 0o0,          -0o5/0o10   ],
+    [ -0o21/0o4,  0o37/0o10, 0o33/0o10, 0o0,          -0o1/0o4   ],
+    [ -0o103/0o10, 0o37/0o10, 0o35/0o10, 0o1/0o4,  0o0            ],
+    [ -0o16, 0o35/0o10, 0o35/0o10, 0o3/0o10,  0o0           ],
+    [ -0o227/0o10, 0o7/0o2, 0o7/0o2, 0o1/0o10,  0o0           ],
+    [ -0o127/0o4, 0o33/0o10, 0o33/0o10, -0o3/0o10, 0o0           ],
+    [ -0o277/0o10, 0o15/0o4, 0o15/0o4, -0o1/0o4, 0o0           ],
+    [ -0o67/0o2, 0o31/0o10, 0o15/0o4, 0o1/0o10,  0o0           ],
+    [ -0o40, 0o3, 0o31/0o10, 0o1/0o4,  0o0           ],
+    [ -0o437/0o10, 0o21/0o10, 0o5/0o2, 0o1/0o4,  0o0           ],
+    [ -0o473/0o10, 0o1, 0o5/0o4, 0o0,           0o0           ],
   ];
   const sost2 = ( l6da: number, jufuH6tuni: number, sefiSost2: number ) => Array.from({ length: fkabeVek2fe },
     () => [ sefiSost2, l6da, jufuH6tuni ] as [ number, number, number ]);
@@ -110,7 +110,7 @@ export function kf2SoqKnece(): { teru: THREE.BufferGeometry; ksoto: THREE.Buffer
 
   const tafanitamcesai = qaroxemaCa1ara[TAFANITAMCESAI];
   const tafanitamcesaiL6k = kf2L6kCeq([ 0o0, 0o0, tafanitamcesai[0o3] ],
-    tafanitamcesai[0o1] - 0o1/0o1000, 0o7/0o10);
+    tafanitamcesai[0o1] - 0o1/0o10, 0o7/0o10);
   return { teru, ksoto: vakox2qKefoHakek([ ksoto, tafanitamcesaiL6k ]) };
 }
 
@@ -138,15 +138,15 @@ export function kf2SoqTama(): { tama: THREE.BufferGeometry; tikCa1ara: SoqTikCa3
       sost2(qaroxemaCa1ara[qaroxemaCa1ara.length - 0o1][0o0], qaroxemaCa1ara[qaroxemaCa1ara.length - 0o1][0o1],
         qaroxemaCa1ara[qaroxemaCa1ara.length - 0o1][0o4]) ]);
   const tama12q = soq12q(0o3, [
-    [  0o40/0o1000,  0o0,          0o14/0o1000, 0o12/0o1000 ],
-    [  0o25/0o1000,  0o0,          0o23/0o1000, 0o14/0o1000 ],
-    [  0o12/0o1000,  0o0,          0o27/0o1000, 0o14/0o1000 ],
-    [ -0o2/0o1000,   0o0,          0o31/0o1000, 0o14/0o1000 ],
-    [ -0o14/0o1000,  0o0,          0o32/0o1000, 0o13/0o1000 ],
-    [ -0o26/0o1000,  0o0,          0o32/0o1000, 0o12/0o1000 ],
-    [ -0o36/0o1000, -0o1/0o1000,   0o27/0o1000, 0o11/0o1000 ],
-    [ -0o43/0o1000, -0o1/0o1000,   0o21/0o1000, 0o7/0o1000  ],
-    [ -0o46/0o1000, -0o1/0o1000,   0o10/0o1000, 0o4/0o1000  ],
+    [  0o4,  0o0,          0o3/0o2, 0o5/0o4 ],
+    [  0o25/0o10,  0o0,          0o23/0o10, 0o3/0o2 ],
+    [  0o5/0o4,  0o0,          0o27/0o10, 0o3/0o2 ],
+    [ -0o1/0o4,   0o0,          0o31/0o10, 0o3/0o2 ],
+    [ -0o3/0o2,  0o0,          0o15/0o4, 0o13/0o10 ],
+    [ -0o13/0o4,  0o0,          0o15/0o4, 0o5/0o4 ],
+    [ -0o17/0o4, -0o1/0o10,   0o27/0o10, 0o11/0o10 ],
+    [ -0o43/0o10, -0o1/0o10,   0o21/0o10, 0o7/0o10  ],
+    [ -0o23/0o4, -0o1/0o10,   0o1, 0o1/0o2  ],
   ]);
 
   const sost2Vem2 = ( qaroxemaCa1ara: number[][], vepat6Kozonu: number ): number[] => {
@@ -163,47 +163,47 @@ export function kf2SoqTama(): { tama: THREE.BufferGeometry; tikCa1ara: SoqTikCa3
   };
 
   const TIKQAROXEMACA1ARA: [ number, number, number ][] = [
-    [ 0o0,           0o7/0o1000, 0o6/0o1000 ],
-    [ 0o14/0o100,  0o6/0o1000, 0o5/0o1000 ],
-    [ 0o32/0o100,  0o5/0o1000, 0o5/0o1000 ],
-    [ 0o46/0o100,  0o6/0o1000, 0o5/0o1000 ],
-    [ 0o54/0o100,  0o5/0o1000, 0o5/0o1000 ],
-    [ 0o64/0o100,  0o6/0o1000, 0o5/0o1000 ],
-    [ 0o72/0o100,  0o5/0o1000, 0o4/0o1000 ],
-    [ 0o76/0o100,  0o4/0o1000, 0o3/0o1000 ],
-    [ 0o1,         0o3/0o1000, 0o2/0o1000 ],
+    [ 0o0,           0o7/0o10, 0o3/0o4 ],
+    [ 0o14/0o100,  0o3/0o4, 0o5/0o10 ],
+    [ 0o32/0o100,  0o5/0o10, 0o5/0o10 ],
+    [ 0o46/0o100,  0o3/0o4, 0o5/0o10 ],
+    [ 0o54/0o100,  0o5/0o10, 0o5/0o10 ],
+    [ 0o64/0o100,  0o3/0o4, 0o5/0o10 ],
+    [ 0o72/0o100,  0o5/0o10, 0o1/0o2 ],
+    [ 0o76/0o100,  0o1/0o2, 0o3/0o10 ],
+    [ 0o1,         0o3/0o10, 0o1/0o4 ],
   ];
-  const TIKKOZONUL6DA = -0o24/0o1000;
+  const TIKKOZONUL6DA = -0o5/0o2;
   const tikL6da = ( vepat6: number, n2k: number ) =>
     TIKKOZONUL6DA + ( n2k - TIKKOZONUL6DA ) * vepat6;
   const tikSefi = ( vepat6: number, sefiKozonu: number, sefiZ2hak: number ) =>
     sefiKozonu + ( sefiZ2hak - sefiKozonu ) * vepat6;
 
-  const tikJufu = ( vepat6: number ) => 0o10/0o1000 * vepat6 * vepat6
-    + 0o10/0o1000 * vepat6 * vepat6 * vepat6 * vepat6;
+  const tikJufu = ( vepat6: number ) => vepat6 * vepat6
+    + vepat6 * vepat6 * vepat6 * vepat6;
   const tikQaroxema = ( vepat6: number ): [ number, number ] => {
     const qaroxemaN2k = sost2Vem2(TIKQAROXEMACA1ARA, vepat6);
     return [ qaroxemaN2k[0o1], qaroxemaN2k[0o2] ];
   };
   const TIKN2KCA1ARA: [ number, number, number ][] = [
-    [ -0o22/0o1000, -0o30/0o1000, -0o100/0o1000 ],
-    [ -0o7/0o1000,  -0o11/0o1000, -0o112/0o1000 ],
-    [  0o6/0o1000,   0o7/0o1000,  -0o117/0o1000 ],
-    [  0o22/0o1000,  0o26/0o1000, -0o104/0o1000 ],
+    [ -0o11/0o4, -0o3, -0o10 ],
+    [ -0o7/0o10,  -0o11/0o10, -0o45/0o4 ],
+    [  0o3/0o4,   0o7/0o10,  -0o117/0o10 ],
+    [  0o11/0o4,  0o13/0o4, -0o21/0o2 ],
   ];
 
   const TIKPUF2QAROXEMACA1ARA: [ number, number, number, number, number, number ][] = [
-    [ 0o0,          0o13/0o1000, 0o21/0o1000, 0o12/0o1000, 0o11/0o1000, 0o1/0o1000 ],
-    [ 0o12/0o100,   0o4/0o1000,  0o31/0o1000, 0o11/0o1000, 0o10/0o1000, 0o2/0o1000 ],
-    [ 0o24/0o100,  -0o5/0o1000,  0o37/0o1000, 0o7/0o1000,  0o7/0o1000,  0o3/0o1000 ],
-    [ 0o37/0o100,  -0o16/0o1000, 0o42/0o1000, 0o6/0o1000,  0o6/0o1000,  0o5/0o1000 ],
-    [ 0o51/0o100,  -0o30/0o1000, 0o41/0o1000, 0o6/0o1000,  0o5/0o1000,  0o10/0o1000 ],
-    [ 0o62/0o100,  -0o40/0o1000, 0o35/0o1000, 0o5/0o1000,  0o5/0o1000,  0o13/0o1000 ],
-    [ 0o72/0o100,  -0o44/0o1000, 0o31/0o1000, 0o4/0o1000,  0o4/0o1000,  0o15/0o1000 ],
-    [ 0o1,         -0o46/0o1000, 0o30/0o1000, 0o2/0o1000,  0o2/0o1000,  0o16/0o1000 ],
+    [ 0o0,          0o13/0o10, 0o21/0o10, 0o5/0o4, 0o11/0o10, 0o1/0o10 ],
+    [ 0o12/0o100,   0o1/0o2,  0o31/0o10, 0o11/0o10, 0o1, 0o1/0o4 ],
+    [ 0o24/0o100,  -0o5/0o10,  0o37/0o10, 0o7/0o10,  0o7/0o10,  0o3/0o10 ],
+    [ 0o37/0o100,  -0o7/0o4, 0o21/0o4, 0o3/0o4,  0o3/0o4,  0o5/0o10 ],
+    [ 0o51/0o100,  -0o3, 0o41/0o10, 0o3/0o4,  0o5/0o10,  0o1 ],
+    [ 0o62/0o100,  -0o4, 0o35/0o10, 0o5/0o10,  0o5/0o10,  0o13/0o10 ],
+    [ 0o72/0o100,  -0o11/0o2, 0o31/0o10, 0o1/0o2,  0o1/0o2,  0o15/0o10 ],
+    [ 0o1,         -0o23/0o4, 0o3, 0o1/0o4,  0o1/0o4,  0o7/0o4 ],
   ];
 
-  const HACAVAXAHASANTA = 0o1/0o1000;
+  const HACAVAXAHASANTA = 0o1/0o10;
 
   const HACAVAXAHAQAROXEMACA1ARA: [ number, number, number ][] = [
     [ 0o0,           0o6/0o7,   0o1/0o10  ],
@@ -328,13 +328,13 @@ export function kf2SoqPat6(): THREE.BufferGeometry {
   const sost2 = ( l6da: number, jufu: number ) => Array.from({ length: fkabeVek2fe },
     () => [ 0o0, l6da, jufu ] as [ number, number, number ]);
 
-  const PAT6L6DAKOZONU = -0o74/0o200;
+  const PAT6L6DAKOZONU = -0o36;
   const pat6QaroxemaCa1ara: [ number, number, number ][] = [
-    [ -0o11/0o200, 0o6/0o200,  -0o72/0o200 ],
-    [ -0o5/0o200,  0o7/0o200,  -0o71/0o200 ],
-    [  0o1/0o200,  0o10/0o200, -0o70/0o200 ],
-    [  0o16/0o200, 0o7/0o200,  -0o72/0o200 ],
-    [  0o25/0o200, 0o5/0o200,  -0o73/0o200 ],
+    [ -0o11/0o2, 0o3,  -0o35 ],
+    [ -0o5/0o2,  0o7/0o2,  -0o71/0o2 ],
+    [  0o1/0o2,  0o4, -0o34 ],
+    [  0o7, 0o7/0o2,  -0o35 ],
+    [  0o25/0o2, 0o5/0o2,  -0o73/0o2 ],
   ];
   const sost2Pat6 = ( qaroxema: [ number, number, number ]) =>
     sost2(( qaroxema[0o2] + PAT6L6DAKOZONU ) / 0o2, qaroxema[0o0]);
@@ -353,14 +353,14 @@ export function kf2Nascete(): { teru: THREE.BufferGeometry; ksoto: THREE.BufferG
   const fkabeVek2fe = 0o20;
 
   const qaroxemaCa1ara: [ number, number, number, number ][] = [
-    [  0o67/0o200, 0o30/0o400, 0o30/0o400,  0o0        ],
-    [  0o51/0o200, 0o30/0o400, 0o30/0o400,  0o0        ],
-    [  0o32/0o200, 0o32/0o400, 0o30/0o400,  0o0        ],
-    [  0o15/0o200, 0o31/0o400, 0o30/0o400,  0o0        ],
-    [  0o0,          0o30/0o400, 0o31/0o400,  0o1/0o100 ],
-    [ -0o15/0o200, 0o24/0o400, 0o24/0o400, -0o1/0o400 ],
-    [ -0o34/0o200, 0o23/0o400, 0o23/0o400,  0o0        ],
-    [ -0o27/0o100, 0o21/0o400, 0o21/0o400,  0o0        ],
+    [  0o67/0o2, 0o6, 0o6,  0o0        ],
+    [  0o51/0o2, 0o6, 0o6,  0o0        ],
+    [  0o15, 0o15/0o2, 0o6,  0o0        ],
+    [  0o15/0o2, 0o31/0o4, 0o6,  0o0        ],
+    [  0o0,          0o6, 0o31/0o4,  0o1 ],
+    [ -0o15/0o2, 0o5, 0o5, -0o1/0o4 ],
+    [ -0o16, 0o23/0o4, 0o23/0o4,  0o0        ],
+    [ -0o27, 0o21/0o4, 0o21/0o4,  0o0        ],
   ];
 
   const sost2 = ( l6da: number ) => Array.from({ length: fkabeVek2fe },
@@ -378,7 +378,7 @@ export function kf2Nascete(): { teru: THREE.BufferGeometry; ksoto: THREE.BufferG
   const ksoto = kf2FkabeCeq([ ...sost2Ca1ara.slice(TAFANITAMCESAI), sost2(z2hak) ]);
 
   const tafanitamcesaiN2k = qaroxemaCa1ara[TAFANITAMCESAI];
-  const tafanitamcesaiL6k = kf2L6kCeq([ 0o0, 0o0, tafanitamcesaiN2k[0o3] ], tafanitamcesaiN2k[0o1] - 0o1/0o1000, 0o7/0o10);
+  const tafanitamcesaiL6k = kf2L6kCeq([ 0o0, 0o0, tafanitamcesaiN2k[0o3] ], tafanitamcesaiN2k[0o1] - 0o1/0o10, 0o7/0o10);
   // ⟨ ſ͕ɭᴜ }ʃɹƽ 📃 ⟩
 
   const sost2Vek2feL2ha = qaroxemaCa1ara.length + 0o2;

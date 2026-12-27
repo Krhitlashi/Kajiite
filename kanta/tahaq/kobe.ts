@@ -4,16 +4,16 @@ import * as THREE from "three";
 import { MAHAVEM2BA, mahaH6kuni } from "./scena/haweh2.js";
 import { CAK2P2KUFU3OHENI } from "./scena/cak2p2.js";
 
-const C2TAPLOTEQ = 0o100;
+const C2TAPLOTEQ = 0o10000;
 const PLOSTEQC2TA = 0o10;
 const KALTOKBA = 0o10;
 const KALTOKVEM2 = 0o3/0o2;
 
 const PLOSTEQVEM2 = CAK2P2KUFU3OHENI ? 0o34 : 0o100;
-const PLOSTEQSAXE = CAK2P2KUFU3OHENI ? 0o44 : 0o100;
+const PLOSTEQSAXE = CAK2P2KUFU3OHENI ? 0o4400 : 0o10000;
 export const PLOSTEQ3AKAK = CAK2P2KUFU3OHENI
-  ? Math.min(Math.round(mahaH6kuni(MAHAVEM2BA)), 0o220)
-  : Math.round(mahaH6kuni(MAHAVEM2BA));
+  ? Math.min(Math.round(mahaH6kuni(MAHAVEM2BA) / 0o100) * 0o100, 0o22000)
+  : Math.round(mahaH6kuni(MAHAVEM2BA) / 0o100) * 0o100;
 
 const PLOSTEQP2SA = 0o11/0o10;
 
@@ -63,7 +63,7 @@ const saj2saiKobeCsara = new Set<KekKobe>();
 let tlak2Saxe = true;
 let kaltokSaxe = false;
 
-const KANT2SAKPLOSTEQ2 = 0o2 * 0o2;
+const KANT2SAKPLOSTEQ2 = 0o200 * 0o200;
 let tlakakaiKant2Sefini = Infinity, tlakakaiKant2L6da = Infinity;
 let tlak2Kant2 = true;
 let tlakakaiSakSefini = NaN, tlakakaiSakL6da = NaN;
@@ -124,8 +124,8 @@ function k2reiKobeKek(oxemani: THREE.Object3D, plosteq: number, ka5ik: number,
   const plosteqKa5ik = plosteq + ka5ik;
   const plosteqP2saKa5ik = plosteq * PLOSTEQP2SA + ka5ik;
   const kozuH6kuni = ( CAK2P2KUFU3OHENI
-    ? Math.max(0o24, plosteq * 0o1 / 0o6)
-    : Math.max(0o24, plosteq * 0o1 / 0o6) ) + ka5ik;
+    ? Math.max(0o2400, plosteq * 0o1 / 0o6)
+    : Math.max(0o2400, plosteq * 0o1 / 0o6) ) + ka5ik;
   const kobesaiH6kuni = kozuH6kuni + KOBEP2SA;
   const puf2H6kuni = Math.max(0o0, kozuH6kuni - KOBEP2SA);
   for ( let kek = 0o0; kek < hapKobeCatsara.length; kek++ ) {
@@ -154,10 +154,10 @@ export function tlunakKobeKek(oxemani: THREE.Object3D, plosteq: number): void {
 
 // ⟨ ſ͔ɭɔ ſɭᴜ ɽ͑ʃ'ɔ 📃 ⟩
 
-const HAKACAH6KUNI = CAK2P2KUFU3OHENI ? 0o24 : 0o44;
+const HAKACAH6KUNI = CAK2P2KUFU3OHENI ? 0o2400 : 0o4400;
 const KOZUHAKEK = 0o12;
 
-export function k2fKobeHap(oxemani: THREE.Object3D, plosteq: number, ka5ik = 0o4,
+export function k2fKobeHap(oxemani: THREE.Object3D, plosteq: number, ka5ik = 0o400,
   hunanuPlosteq = 0o0, puf2Plosteq = 0o0): void {
   const hapKobeCatsara: HapKobe[] = [];
   // ⟨ ſɟᴜ ֭ſɭэ ſɭэ 📃 ⟩
@@ -186,10 +186,10 @@ export function k2fKobeHap(oxemani: THREE.Object3D, plosteq: number, ka5ik = 0o4
   k2reiKobeKek(oxemani, plosteq, ka5ik, oxemani.position.x, oxemani.position.y, oxemani.position.z, true, hapKobeCatsara);
 }
 
-const HAKACAPLOSTEQ = CAK2P2KUFU3OHENI ? 0o50 : 0o200;
-const HAKACAHUNANU = 0o50;
+const HAKACAPLOSTEQ = CAK2P2KUFU3OHENI ? 0o5000 : 0o20000;
+const HAKACAHUNANU = 0o5000;
 // j͑ʃ'ɔ ſɟᴜ ı],ɹͷ̗ ʌ ſɭᴜ ſɭ,ɔ ⟅
-const HAPAGAPLOSTEQ = CAK2P2KUFU3OHENI ? 0o50 : 0o100;
+const HAPAGAPLOSTEQ = CAK2P2KUFU3OHENI ? 0o5000 : 0o10000;
 
 export function k2fVeb6kekitaKobe(oxemani: THREE.Object3D, ksaka = "veb6kekita"): number {
   const hacakamaha: THREE.Mesh[] = [];
@@ -215,8 +215,8 @@ export function k2fHakacaKobe(hasukf2qani: {
   hapaga: { hate2: THREE.Object3D }[];
   hatemek: { hate2: THREE.Object3D }[];
 }): void {
-  for (const kekPal6 of hasukf2qani.hanpco) k2fKobeHap(kekPal6.hate, HAKACAPLOSTEQ, 0o4, HAKACAHUNANU, HAKACAH6KUNI);
-  for (const kek2 of hasukf2qani.hat6keqSak) k2fKobeHap(kek2.group, HAKACAPLOSTEQ, 0o4, HAKACAHUNANU, HAKACAH6KUNI);
+  for (const kekPal6 of hasukf2qani.hanpco) k2fKobeHap(kekPal6.hate, HAKACAPLOSTEQ, 0o400, HAKACAHUNANU, HAKACAH6KUNI);
+  for (const kek2 of hasukf2qani.hat6keqSak) k2fKobeHap(kek2.group, HAKACAPLOSTEQ, 0o400, HAKACAHUNANU, HAKACAH6KUNI);
   for (const kek4 of hasukf2qani.hapaga) k2fKobeHap(kek4.hate2, HAPAGAPLOSTEQ);
   for (const kek3 of hasukf2qani.hatemek) k2fKobeHap(kek3.hate2, HAKACAPLOSTEQ);
 }
@@ -228,7 +228,7 @@ function k2reiKuba(oxemani: THREE.Object3D, xaqadiKuba: THREE.Object3D | null): 
   if (oxemani.parent === null && xaqadiKuba !== null) xaqadiKuba.add(oxemani);
 }
 
-const KOBEP2SA = 0o4;
+const KOBEP2SA = 0o400;
 function tlak2KobeVecax2l( kekKobe: KekKobe, h6kuni2: number ): void {
   if ( kekKobe.puf2Vecax2l === null || kekKobe.kobesaiVecax2l === null ) return;
   if ( !( kekKobe.oxemani as THREE.Mesh ).visible ) return;
@@ -383,7 +383,7 @@ export function tlak2Kobe(pukazSefini: number, pukazL6da: number, vapat6K2fe = 0
   }
   const sakH6kuniSefini = pukazSefini - tlakakaiSakSefini, sakH6kuniL6da = pukazL6da - tlakakaiSakL6da;
   sakN2k++;
-  if (tlak2Sak || sakH6kuniSefini * sakH6kuniSefini + sakH6kuniL6da * sakH6kuniL6da > 0o1/0o10
+  if (tlak2Sak || sakH6kuniSefini * sakH6kuniSefini + sakH6kuniL6da * sakH6kuniL6da > 0o1000
     || (sakN2k & 0o17) === 0o0) {
     tlakakaiSakSefini = pukazSefini; tlakakaiSakL6da = pukazL6da;
     tlak2Sak = false;

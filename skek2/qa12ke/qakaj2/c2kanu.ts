@@ -8,17 +8,17 @@ export const C2KANUSEFINI = K6H6ASEFINI;
 
 export const C2KANUFINAL6DA = C2KANUSEFINI;
 
-export const C2KANUKORPADIKECO = 0o6/0o10;
+export const C2KANUKORPADIKECO = 0o60;
 
-export const C2KANUTERAPROFUNDECO = 0o1/0o10;
+export const C2KANUTERAPROFUNDECO = 0o10;
 
-export const C2KANUK6H6AKMAERPONO = 0o1/0o2;
+export const C2KANUK6H6AKMAERPONO = 0o40;
 
 export const C2KANUFINAORDO = 0o1/0o5;
 
 export const C2KANUFINAORDOMAKSO = 0o1/0o2;
 
-const C2KANUHAPX01OPORMETRO = 0o4;
+const C2KANUHAPX01OPORMETRO = 0o1/0o20;
 const C2KANUHAPX01OMINIMUME = 0o20;
 const C2KANUHAPX01OMAKSIMUME = 0o200;
 
@@ -50,7 +50,7 @@ export function kf2C2kanuKozu(
   };
 }
 
-export const C2KANUAKVAKLARANCO = 0o2;
+export const C2KANUAKVAKLARANCO = 0o200;
 
 export function vepaqC2kanu(
   qena: THREE.Scene,
@@ -63,17 +63,19 @@ export function vepaqC2kanu(
 ): void {
   const dx = bx - ax, dz = bz - az;
   const sahakani = Math.hypot(dx, dz);
-  if ( sahakani < 0o1/0o100 ) return;
+  if ( sahakani < 0o1 ) return;
 
   const pontaPukek = andezitaPukek.clone();
   if ( pontaPukek.map ) {
     pontaPukek.map = pontaPukek.map.clone();
     pontaPukek.map.channel = 0o1;
+    pontaPukek.map.repeat.divideScalar(0o100);
     pontaPukek.map.needsUpdate = true;
   }
   if ( pontaPukek.bumpMap ) {
     pontaPukek.bumpMap = pontaPukek.bumpMap.clone();
     pontaPukek.bumpMap.channel = 0o1;
+    pontaPukek.bumpMap.repeat.divideScalar(0o100);
     pontaPukek.bumpMap.needsUpdate = true;
   }
   const ndx = dx / sahakani, ndz = dz / sahakani;
@@ -84,7 +86,7 @@ export function vepaqC2kanu(
   const havepat6ni = Math.max(C2KANUHAPX01OMINIMUME,
     Math.min(C2KANUHAPX01OMAKSIMUME,
       Math.round(sahakani * C2KANUHAPX01OPORMETRO)));
-  const teruL6da = ( raqa: number ): number => deko(raqa) - C2KANUSEFINI + 0o1/0o200;
+  const teruL6da = ( raqa: number ): number => deko(raqa) - C2KANUSEFINI + 0o1/0o2;
 
   const maltikL6da = kf2C2kanuKozu(sahakani, teruL6da,
     mut6qL6da
@@ -131,7 +133,7 @@ export function vepaqC2kanu(
   const hate2 = new THREE.Group();
   hate2.position.set(ax, 0o0, az);
   hate2.rotation.y = Math.atan2(dx, dz);
-  if ( kernoP2somani > 0o1/0o1000 ) {
+  if ( kernoP2somani > 0o1/0o10 ) {
     const zace = kf2SahakaniQoxaKefo(qoxa, kernoP2somani * 0o2, kernoP2somani);
     const cakamaha = new THREE.Mesh(zace, pontaPukek);
     cakamaha.castShadow = true;
@@ -139,7 +141,7 @@ export function vepaqC2kanu(
     hate2.add(cakamaha);
   }
 
-  const fasado = kf2KozuS2qena(( raqa: number ) => deko(raqa) + 0o1/0o200);
+  const fasado = kf2KozuS2qena(( raqa: number ) => deko(raqa) + 0o1/0o2);
   for ( const ofseto of [ p2somani, -kernoP2somani ] ) {
     const fasadaVecax2l = kf2SahakaniQoxaKefo(fasado, fasadaSefini, ofseto);
     const fasadaCaxlefkakai = new THREE.Mesh(fasadaVecax2l, pontaPukek);

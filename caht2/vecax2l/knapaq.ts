@@ -31,17 +31,17 @@ function s2cebe( ksaka: string, zace: THREE.Object3D ): Vecax2l {
   return vecax2la;
 }
 
-const hatanek = bokTavolajnQoxaKefoujn("kap2", 0o10, 0o10, 0o4, 0o4);
+const hatanek = bokTavolajnQoxaKefoujn("kap2", 0o1000, 0o1000, 0o4, 0o400);
 const tavolaHate = new THREE.Group();
 tavolaHate.add(new THREE.Mesh(hatanek.hatu5ekani1el2sai, new THREE.MeshStandardMaterial()));
 tavolaHate.add(new THREE.Mesh(hatanek.hajoqa, new THREE.MeshStandardMaterial()));
 s2cebe("ɭʃᴜ }ʃɔƽ ꞙɭэ", tavolaHate);
 
 const eniraHate = new THREE.Group();
-tlunakKu3aKev(eniraHate, 0o10, new THREE.MeshStandardMaterial(), new THREE.MeshStandardMaterial());
+tlunakKu3aKev(eniraHate, 0o1000, new THREE.MeshStandardMaterial(), new THREE.MeshStandardMaterial());
 s2cebe("ſȷwɔ˞", eniraHate);
 
 const fenestraHate = new THREE.Group();
 tlunakPilolCah6k6(fenestraHate, new THREE.MeshStandardMaterial(), new THREE.MeshStandardMaterial(),
-  0o0, 0o0, 0o4, 0o1, 0o4, 0o1);
+  0o0, 0o0, 0o400, 0o100, 0o400, 0o100);
 s2cebe("ſɟᴜ ֭ſɭэ ſɭэ", fenestraHate);

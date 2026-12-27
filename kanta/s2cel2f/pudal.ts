@@ -20,7 +20,7 @@ const PUDALVEM2: Record<string, string> = {
   tlexlefhxakai: "pudalTlexlefhxakai",
   tlexlefp2sai: "pudalTlexlefp2sai",
   xabe: "pudalXabe",
-  asfaxabe: "pudalAsfaXabe",
+  asfaxabe: "pudalAsfaXabeBuk2",
   phane: "pudalPhane",
   pha3e: "pudalPha3e",
   fkohne: "pudalFkohne",
@@ -28,9 +28,13 @@ const PUDALVEM2: Record<string, string> = {
 };
 for ( const ksaka of PUDALJ ) PUDALVEM2[ksaka] = ksaka;
 
+const HASFAXABE = PUDALJ.filter(ksaka => ksaka.startsWith("pudalAsfaXabe"));
+
 export function pudalsukf2qNala( nala: Pick<Nala, "id" | "pudalsukf2q"> | null ): string[] {
   if ( !nala ) return [ ...PUDALJ ];
-  if ( nala.pudalsukf2q.length > 0o0 ) return nala.pudalsukf2q;
+  if ( nala.pudalsukf2q.length > 0o0 ) {
+    return nala.pudalsukf2q.flatMap(ksaka => ksaka === "pudalAsfaXabe" ? HASFAXABE : [ ksaka ]);
+  }
   if ( nala.id === CXEFANO ) {
     return PUDALJ.filter(ksaka => ksaka !== "pudalJosce" && ksaka !== "pudalPhane"
       && ksaka !== "pudalPha3e" && ksaka !== "pudalFkopse" && !ksaka.startsWith("pudalTp2ka"));

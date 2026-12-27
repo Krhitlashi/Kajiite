@@ -52,8 +52,8 @@ export function eniriSxipanC2h2(sys: C2h2Kanta, spec: VepaqSpec, gelesKagani: TH
   const hate2 = new THREE.Group();
   const vaknesmiB6k61oL6da = SXIPATIERO;
   const up = SXIPANIVELOJ, down = up;
-  const rMezCx = 0o17/0o4, rTeru = 0o3/0o4, rBoto = 0o155/0o100;
-  const rBoho = 0o1;
+  const rMezCx = 0o360, rTeru = 0o60, rBoto = 0o155;
+  const rBoho = 0o100;
   const yB = -down * vaknesmiB6k61oL6da, yT = up * vaknesmiB6k61oL6da;
   const konusaR = ( y: number ): number =>
     y >= 0o0 ? rMezCx - ( rMezCx - rTeru ) * ( y / ( up * vaknesmiB6k61oL6da ) )
@@ -67,7 +67,7 @@ export function eniriSxipanC2h2(sys: C2h2Kanta, spec: VepaqSpec, gelesKagani: TH
   const sxtupPukek = new THREE.MeshStandardMaterial({ color: 0x283838, roughness: 0o67/0o100 });
 
   const boho: BohoInfo = {
-    rKol: 0o3/0o10, rEkster: rBoho, perTurno: 0o14,
+    rKol: 0o30, rEkster: rBoho, perTurno: 0o14,
     turnoL6da: vaknesmiB6k61oL6da, turnoL6daSub: vaknesmiB6k61oL6da,
     hab6n: up - 0o1, hab6nSube: down,
   };
@@ -92,8 +92,8 @@ export function eniriSxipanC2h2(sys: C2h2Kanta, spec: VepaqSpec, gelesKagani: TH
   const plafono = new THREE.Mesh(new THREE.CircleGeometry(rTeru, 0o40).rotateX(Math.PI / 0o2), huna);
   plafono.position.y = yT;
   hate2.add(plafono);
-  const lumT2q2 = new THREE.Mesh(new THREE.RingGeometry(0o13/0o10, 0o21/0o10, 0o40).rotateX(Math.PI / 0o2), brila);
-  lumT2q2.position.y = yT - 0o1/0o20;
+  const lumT2q2 = new THREE.Mesh(new THREE.RingGeometry(0o130, 0o210, 0o40).rotateX(Math.PI / 0o2), brila);
+  lumT2q2.position.y = yT - 0o4;
   hate2.add(lumT2q2);
 
   for ( const p of sys.hakozu ) {
@@ -102,14 +102,14 @@ export function eniriSxipanC2h2(sys: C2h2Kanta, spec: VepaqSpec, gelesKagani: TH
     const kozu = new THREE.Mesh(
       estasMalteru
         ? new THREE.CircleGeometry(r, 0o40).rotateX(-Math.PI / 0o2)
-        : new THREE.RingGeometry(rBoho, Math.max(rBoho + 0o1/0o20, r - 0o1/0o40), 0o40).rotateX(-Math.PI / 0o2),
+        : new THREE.RingGeometry(rBoho, Math.max(rBoho + 0o4, r - 0o2), 0o40).rotateX(-Math.PI / 0o2),
       huna
 );
-    kozu.position.y = p.y + 0o1/0o40;
+    kozu.position.y = p.y + 0o2;
     hate2.add(kozu);
     if ( p.y === 0o0 ) {
-      const c2q = new THREE.Mesh(new THREE.RingGeometry(r - 0o3/0o10, r - 0o1/0o20, 0o40).rotateX(-Math.PI / 0o2), oro);
-      c2q.position.y = 0o5/0o100;
+      const c2q = new THREE.Mesh(new THREE.RingGeometry(r - 0o30, r - 0o4, 0o40).rotateX(-Math.PI / 0o2), oro);
+      c2q.position.y = 0o5;
       hate2.add(c2q);
     }
   }
@@ -123,7 +123,7 @@ export function eniriSxipanC2h2(sys: C2h2Kanta, spec: VepaqSpec, gelesKagani: TH
     const nSube = boho.hab6nSube * boho.perTurno;
     const nTik = boho.hab6n * boho.perTurno;
     const fundoY = bohoAltecxo(boho, -boho.hab6nSube);
-    const teruY = Math.min(yT, bohoAltecxo(boho, boho.hab6n) + 0o4/0o10);
+    const teruY = Math.min(yT, bohoAltecxo(boho, boho.hab6n) + 0o40);
     const cel2nu = new THREE.Mesh(
       new THREE.CylinderGeometry(boho.rKol, boho.rKol * 0o106/0o100, teruY - fundoY, 0o20),
       huna
@@ -147,87 +147,87 @@ export function eniriSxipanC2h2(sys: C2h2Kanta, spec: VepaqSpec, gelesKagani: TH
       const t = i / relHas2nasce;
       const b6n = -boho.hab6nSube + t * ( boho.hab6n + boho.hab6nSube );
       const ang = b6n * Math.PI * 0o2;
-      const y = Math.min(yT - 0o1/0o20, bohoAltecxo(boho, b6n) + 0o3/0o4);
-      relHan2k.push(new THREE.Vector3(( boho.rEkster + 0o1/0o10 ) * Math.sin(ang), y, ( boho.rEkster + 0o1/0o10 ) * Math.cos(ang)));
+      const y = Math.min(yT - 0o4, bohoAltecxo(boho, b6n) + 0o60);
+      relHan2k.push(new THREE.Vector3(( boho.rEkster + 0o10 ) * Math.sin(ang), y, ( boho.rEkster + 0o10 ) * Math.cos(ang)));
     }
     const relo = new THREE.Mesh(
-      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(relHan2k), relHas2nasce, 0o3/0o100, 0o6, false),
+      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(relHan2k), relHas2nasce, 0o3, 0o6, false),
       oro
 );
     hate2.add(relo);
   }
 
-  const fasw2d2loZ = -( konusaR(0o23/0o4) - 0o1/0o4 );
-  const fasw2d2lo = new THREE.Mesh(new THREE.PlaneGeometry(0o4, 0o25/0o10), glaso);
-  fasw2d2lo.position.set(0o0, 0o23/0o4, fasw2d2loZ);
+  const fasw2d2loZ = -( konusaR(0o460) - 0o20 );
+  const fasw2d2lo = new THREE.Mesh(new THREE.PlaneGeometry(0o400, 0o250), glaso);
+  fasw2d2lo.position.set(0o0, 0o460, fasw2d2loZ);
   hate2.add(fasw2d2lo);
   const vitJoqa = new THREE.LineSegments(
     new THREE.EdgesGeometry(new THREE.BoxGeometry(0o4 + 0o1/0o10, 0o25/0o10 + 0o1/0o10, 0o1/0o40)),
     new THREE.LineBasicMaterial({ color: GOLD, transparent: true, opacity: 0o4/0o10 })
 );
-  vitJoqa.position.set(0o0, 0o23/0o4, fasw2d2loZ);
+  vitJoqa.position.set(0o0, 0o460, fasw2d2loZ);
   hate2.add(vitJoqa);
 
   const kapsuloj: THREE.Mesh[] = [];
-  const rKaps = konusaR(0o3 - 0o13/0o40);
-  const kapsX = Math.sqrt(Math.max(0o1/0o4, rKaps * rKaps - ( 0o17/0o10 ) * ( 0o17/0o10 )));
+  const rKaps = konusaR(0o300 - 0o26);
+  const kapsX = Math.sqrt(Math.max(0o2000, rKaps * rKaps - 0o170 * 0o170));
   for ( const sX of [ -0o1, 0o1 ] ) for ( const sZ of [ -0o1, 0o1 ] ) {
     const fenMat = brila.clone();
     fenMat.side = THREE.DoubleSide;
-    const fen = new THREE.Mesh(new THREE.ShapeGeometry(kf2Cawez2Qoxa(0o13/0o10, 0o13/0o20), 0o40), fenMat);
+    const fen = new THREE.Mesh(new THREE.ShapeGeometry(kf2Cawez2Qoxa(0o130, 0o54), 0o40), fenMat);
     fen.rotation.y = Math.PI / 0o2;
-    fen.position.set(sX * kapsX, 0o3 - 0o13/0o40, sZ * 0o17/0o10);
+    fen.position.set(sX * kapsX, 0o300 - 0o26, sZ * 0o170);
     hate2.add(fen);
     kapsuloj.push(fen);
   }
 
-  const konzolo = new THREE.Mesh(new THREE.BoxGeometry(0o4, 0o3/0o2, 0o1), kareno);
-  konzolo.position.set(0o0, 0o3/0o4, -0o5/0o2);
+  const konzolo = new THREE.Mesh(new THREE.BoxGeometry(0o400, 0o140, 0o100), kareno);
+  konzolo.position.set(0o0, 0o60, -0o240);
   konzolo.rotation.x = -0o1/0o10;
   konzolo.castShadow = true;
   hate2.add(konzolo);
-  const ekrano = new THREE.Mesh(new THREE.PlaneGeometry(0o3, 0o1), brila.clone());
-  ekrano.position.set(0o0, 0o25/0o20, -0o61/0o20);
+  const ekrano = new THREE.Mesh(new THREE.PlaneGeometry(0o300, 0o100), brila.clone());
+  ekrano.position.set(0o0, 0o124, -0o304);
   hate2.add(ekrano);
 
-  const sidilo = new THREE.Mesh(new THREE.BoxGeometry(0o13/0o10, 0o3/0o10, 0o13/0o10), huna);
-  sidilo.position.set(0o0, 0o3/0o10, -0o3/0o2);
+  const sidilo = new THREE.Mesh(new THREE.BoxGeometry(0o130, 0o30, 0o130), huna);
+  sidilo.position.set(0o0, 0o30, -0o140);
   sidilo.castShadow = true; hate2.add(sidilo);
-  const kaqani = new THREE.Mesh(new THREE.BoxGeometry(0o13/0o10, 0o7/0o10, 0o1/0o4), kareno);
-  kaqani.position.set(0o0, 0o13/0o20, -0o17/0o10);
+  const kaqani = new THREE.Mesh(new THREE.BoxGeometry(0o130, 0o70, 0o20), kareno);
+  kaqani.position.set(0o0, 0o54, -0o170);
   hate2.add(kaqani);
-  const tigo = new THREE.Mesh(new THREE.CylinderGeometry(0o1/0o10, 0o1/0o10, 0o3/0o10, 0o6), oro);
-  tigo.position.set(0o0, 0o3/0o20, -0o3/0o2);
+  const tigo = new THREE.Mesh(new THREE.CylinderGeometry(0o10, 0o10, 0o30, 0o6), oro);
+  tigo.position.set(0o0, 0o14, -0o140);
   hate2.add(tigo);
 
-  const holoringo = new THREE.Mesh(new THREE.TorusGeometry(0o72/0o100, 0o3/0o100, 0o10, 0o40), brila);
-  holoringo.position.set(0o0, 0o7/0o2, -0o5/0o2);
+  const holoringo = new THREE.Mesh(new THREE.TorusGeometry(0o72, 0o3, 0o10, 0o40), brila);
+  holoringo.position.set(0o0, 0o340, -0o240);
   hate2.add(holoringo);
-  const holoringo2 = new THREE.Mesh(new THREE.TorusGeometry(0o52/0o100, 0o3/0o100, 0o10, 0o40), brila);
-  holoringo2.position.set(0o0, 0o7/0o2, -0o5/0o2);
+  const holoringo2 = new THREE.Mesh(new THREE.TorusGeometry(0o52, 0o3, 0o10, 0o40), brila);
+  holoringo2.position.set(0o0, 0o340, -0o240);
   hate2.add(holoringo2);
-  const holosfero = new THREE.Mesh(new THREE.SphereGeometry(0o1/0o4, 0o10, 0o10), brila);
-  holosfero.position.set(0o0, 0o7/0o2, -0o5/0o2);
+  const holosfero = new THREE.Mesh(new THREE.SphereGeometry(0o20, 0o10, 0o10), brila);
+  holosfero.position.set(0o0, 0o340, -0o240);
   hate2.add(holosfero);
-  const hololumo = new THREE.PointLight(0xa0e8e0, 0o6/0o10, 0o20, 0o2);
-  hololumo.position.set(0o0, 0o7/0o2, -0o5/0o2);
+  const hololumo = new THREE.PointLight(0xa0e8e0, 0o6/0o10, 0o2000, 0o2);
+  hololumo.position.set(0o0, 0o340, -0o240);
   hate2.add(hololumo);
 
-  const aerZ = konusaR(0o7/0o2) - 0o1/0o4;
+  const aerZ = konusaR(0o340) - 0o20;
   const aerJoqa = new THREE.LineSegments(
     new THREE.EdgesGeometry(new THREE.BoxGeometry(0o3, 0o5, 0o1/0o40)),
     new THREE.LineBasicMaterial({ color: GOLD, transparent: true, opacity: 0o4/0o10 })
 );
-  aerJoqa.position.set(0o0, 0o7/0o2, aerZ);
+  aerJoqa.position.set(0o0, 0o340, aerZ);
   hate2.add(aerJoqa);
-  const aerKev = new THREE.Mesh(new THREE.PlaneGeometry(0o3, 0o5), brila.clone());
-  aerKev.position.set(0o0, 0o7/0o2, aerZ);
+  const aerKev = new THREE.Mesh(new THREE.PlaneGeometry(0o300, 0o500), brila.clone());
+  aerKev.position.set(0o0, 0o340, aerZ);
   hate2.add(aerKev);
 
   const ambiento = new THREE.HemisphereLight(0xc0e8e0, 0x081010, 0o5/0o10);
   hate2.add(ambiento);
-  const tsije = new THREE.PointLight(GOLDWARM, 0o4/0o10, 0o14, 0o2);
-  tsije.position.set(0o0, 0o7, 0o0);
+  const tsije = new THREE.PointLight(GOLDWARM, 0o4/0o10, 0o1400, 0o2);
+  tsije.position.set(0o0, 0o700, 0o0);
   hate2.add(tsije);
 
   const ekranoMat = ekrano.material as THREE.MeshStandardMaterial;
@@ -248,5 +248,5 @@ export function eniriSxipanC2h2(sys: C2h2Kanta, spec: VepaqSpec, gelesKagani: TH
   gelesKagani.add(hate2);
   sys.currentGroup = hate2;
 
-  return { x: 0o0, z: 0o5/0o2, y: 0o4/0o10, c2w2q: 0o0 };
+  return { x: 0o0, z: 0o240, y: 0o40, c2w2q: 0o0 };
 }

@@ -10,7 +10,7 @@ const KOLOJ = 0o200000;
 const kolA = new THREE.Color(), kolB = new THREE.Color();
 const hax2paksupusai: number[] = [];
 for ( let i = 0o0; i < KOLOJ; i++ ) {
-  hax2paksupusai.push(( i % 0o200 ) - 0o100, ( i % 0o1000 ) - 0o500, ( i % 0o777 ) - 0o400, 0o25/0o100 );
+  hax2paksupusai.push(( ( i % 0o200 ) - 0o100 ) * 0o100, ( ( i % 0o1000 ) - 0o500 ) * 0o100, ( ( i % 0o777 ) - 0o400 ) * 0o100, 0o25/0o100 );
 }
 
 let veq6k2N2k = 0o0;

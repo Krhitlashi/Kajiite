@@ -41,7 +41,7 @@ export interface Qakaj2L6da {
 const qakaj2L6daK2pa: Qakaj2L6da[] = [];
 
 export function kf2Qakaj2L6da( x: number, z: number, l6da: number ): void {
-  const ekzistanta = qakaj2L6daK2pa.find(d => Math.hypot(d.x - x, d.z - z) < 0o1/0o20);
+  const ekzistanta = qakaj2L6daK2pa.find(d => Math.hypot(d.x - x, d.z - z) < 0o4);
   if ( ekzistanta ) { ekzistanta.x = x; ekzistanta.z = z; ekzistanta.l6da = l6da; return; }
   qakaj2L6daK2pa.push({ x, z, l6da });
 }
@@ -53,7 +53,7 @@ export function bokQakaj2L6da(): Qakaj2L6da[] {
 }
 
 export function qakaj2L6daEl( ca1ara: readonly Qakaj2L6da[], x: number, z: number ): number | undefined {
-  let plosteq = 0o1/0o10, rez: number | undefined;
+  let plosteq = 0o10, rez: number | undefined;
   for ( const d of ca1ara ) {
     const h6kuni = Math.hypot(d.x - x, d.z - z);
     if ( h6kuni <= plosteq ) { plosteq = h6kuni; rez = d.l6da; }

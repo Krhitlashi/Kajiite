@@ -29,7 +29,7 @@ const SIRAQX = new Int8Array([ -0o1, 0o0, 0o1, -0o1, 0o1, -0o1, 0o0, 0o1 ]);
 const SIRAQZ = new Int8Array([ -0o1, -0o1, -0o1, 0o0, 0o0, 0o1, 0o1, 0o1 ]);
 const SIRAQPAL6 = 0o10;
 
-const M2M2 = 0o1/0o20;
+const M2M2 = 0o4;
 
 const QOXUPUF2 = 0o30;
 
@@ -46,9 +46,9 @@ export function vek2feTsasa(
   const pal6K2pa = pal6 * pal6;
   const x0 = tsiq[0o0], z0 = tsiq[0o1];
   const vem2 = haku1o.vem2;
-  const jufuPuf2 = haku1o.jufuPuf2 ?? 0o6/0o10;
+  const jufuPuf2 = haku1o.jufuPuf2 ?? 0o60;
   const lasP6zuk = haku1o.lasP6zuk ?? 0o10;
-  const m2m2Jufu = haku1o.m2m2Jufu ?? 0o1/0o40;
+  const m2m2Jufu = haku1o.m2m2Jufu ?? 0o2;
 
   const l6daHavem2 = new Float32Array(pal6K2pa);
   const c2h2Nala = new Uint8Array(pal6K2pa);
@@ -224,7 +224,7 @@ export function vek2feTsasa(
 
   if ( tsofLas ) {
     for ( let saxeni = 0o0; saxeni < pal6K2pa; saxeni++ ) {
-      if ( !k6liqani[saxeni] ) havem2[saxeni] = l6daHavem2[saxeni] - 0o1/0o4;
+      if ( !k6liqani[saxeni] ) havem2[saxeni] = l6daHavem2[saxeni] - 0o20;
     }
   }
 
@@ -296,7 +296,7 @@ function s2tasTernon(
   l6daHavem2: Float32Array, k6liqani: Uint8Array, havem2: Float32Array, c2h2Nala: Uint8Array,
   n: number, saxeni: number, vem2: number,
 ): void {
-  const soza = Math.max(l6daHavem2[saxeni] + 0o1/0o10, vem2);
+  const soza = Math.max(l6daHavem2[saxeni] + 0o10, vem2);
   const i0 = saxeni % n, j0 = ( saxeni - i0 ) / n;
   for ( let dj = -0o1; dj <= 0o1; dj++ ) {
     for ( let di = -0o1; di <= 0o1; di++ ) {

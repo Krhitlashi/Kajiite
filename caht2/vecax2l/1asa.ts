@@ -56,9 +56,9 @@ for ( let k6h6 = 0o0; k6h6 < K6H6VEK2FE; k6h6++ ) {
 console.log(`( ɭʃɹ ʃᴜ ſɭɹ ſןɹ ) ſᶘᴜ j͑ʃᴜ ｡ ſɭˬɹ }ʃꞇ = ${knak2fecajasai(tbo(c2naH2y2k), 0o6)} He ſɭɔ˞ɜƴ ꞁȷ̀ᴜ }ʃꞇ = ${knak2fecajasai(tbo(c2naSef4), 0o6)} He j͑ʃɔ ֭ſɭɔ }ʃw = ${(c2naH2y2k / c2naSef4).toFixed(0o2)}x`);
 
 const qena = new THREE.Scene();
-const tsasaCakamaha = vepaqKnat6keqanuitanTsasa(qena, 0o0, 0o0, 0o2, 0o2, 0o2,
-  () => 0o1, () => 0o1,
-  ( x, z ) => x >= 0o1 && z >= 0o1 ? 0o0 : 0o2);
+const tsasaCakamaha = vepaqKnat6keqanuitanTsasa(qena, 0o0, 0o0, 0o200, 0o200, 0o200,
+  () => 0o100, () => 0o100,
+  ( x, z ) => x >= 0o100 && z >= 0o100 ? 0o0 : 0o200);
 const tsasaHavecax2l = tsasaCakamaha.caxlefkakai.geometry.getIndex()!;
 if ( tsasaHavecax2l.count !== 0o30 ) {
   throw new Error(`( ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ) ſᶘᴜ j͑ʃᴜ ʌ j͑ʃɜ j͑ʃƨɹ ${tsasaHavecax2l.count} ｡ ꞙɭɔ ʌ ꞙɭцɔ`);

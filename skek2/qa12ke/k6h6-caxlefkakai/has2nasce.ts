@@ -53,18 +53,18 @@ export function s2nasceVakox2q(
   const sx = a1[0o0] - a0[0o0], sz = a1[0o1] - a0[0o1];
   const qx = b1[0o0] - b0[0o0], qz = b1[0o1] - b0[0o1];
   const det = sx * qz - sz * qx;
-  if ( Math.abs( det ) <= TOLERANCO ) {
-    if ( Math.abs( rx * sz - rz * sx ) > TOLERANCO ) return false;
+  if ( Math.abs( det ) <= TOLERANCO * 0o100 ) {
+    if ( Math.abs( rx * sz - rz * sx ) > TOLERANCO * 0o100 ) return false;
     const qotawa = qx * qx + qz * qz;
     const t0 = ( a0[0o0] - b0[0o0] ) * qx + ( a0[0o1] - b0[0o1] ) * qz;
     const t1 = ( a1[0o0] - b0[0o0] ) * qx + ( a1[0o1] - b0[0o1] ) * qz;
     const h6ku = Math.max( 0o0, Math.min( t0, t1 ) ) - Math.min( qotawa, Math.max( t0, t1 ) );
-    return Math.abs( h6ku ) <= TOLERANCO && qotawa > TOLERANCO;
+    return Math.abs( h6ku ) <= TOLERANCO * 0o100 && qotawa > TOLERANCO * 0o100;
   }
   const t = ( rx * qz - rz * qx ) / det;
   const u = ( rx * sz - rz * sx ) / det;
   if ( t >= -0o1/0o100 && t <= 0o1 + 0o1/0o100 && u >= -0o1/0o100 && u <= 0o1 + 0o1/0o100 ) return true;
-  const pukaz = Math.max( p2somaniA, p2somaniB ) + 0o1/0o10;
+  const pukaz = Math.max( p2somaniA, p2somaniB ) + 0o10;
   for ( const p of [ a0, a1 ] ) {
     const phaka = k6h6Phaka( p[0o0], p[0o1], b0, b1 );
     if ( phaka && phaka.d <= pukaz ) return true;

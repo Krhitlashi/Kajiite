@@ -14,15 +14,15 @@ const KANALOMONTARASEMO = 0o11;
 const KANALOKARAKT6LIMA = 0o12;
 const KANALO1ASA1EQAI = 0o13;
 
-const KONTINENTASKALO = 0o420;
-const JAQOSAHAKANI = 0o160;
-const HAKILASKALO = 0o110;
-const ONDETASKALO = 0o32;
-const KONTINENTAFORTO = 0o56;
-const KONTINENTAL6DA = 0o2;
-const JAQOFORTO = 0o44;
-const HAKILAFORTO = 0o14;
-const ONDETAFORTO = 0o10;
+const KONTINENTASKALO = 0o42000;
+const JAQOSAHAKANI = 0o16000;
+const HAKILASKALO = 0o11000;
+const ONDETASKALO = 0o3200;
+const KONTINENTAFORTO = 0o5600;
+const KONTINENTAL6DA = 0o200;
+const JAQOFORTO = 0o4400;
+const HAKILAFORTO = 0o1400;
+const ONDETAFORTO = 0o1000;
 
 const KONTINENTAMEDIANO = 0o1/0o2;
 const MONTARAKVANTILO = 0o70/0o100;
@@ -37,23 +37,23 @@ const BIOMOEBENAJXO = 0o3;
 const BIOMOAKVAJPLANTOJ = 0o4;
 const BIOMOEKVIZETO = 0o5;
 export const BIOMO1ASA1EQAI = 0o6;
-export const BIOMAMONTAL6DA = 0o22;
-export const BIOMAVALAL6DA = 0o4;
+export const BIOMAMONTAL6DA = 0o2200;
+export const BIOMAVALAL6DA = 0o400;
 
 const BESTOAKVA = 0o1;
 const BESTOPETRELA = 0o2;
 const BESTONPC = 0o4;
 
-const FONTAMINIMUMAL6DA = 0o20;
-const FONTADISTANCO = 0o40;
+const FONTAMINIMUMAL6DA = 0o2000;
+const FONTADISTANCO = 0o4000;
 const FONTAKVANTO = 0o24;
 const FONTAFLUO = 0o20;
 
 const PLANEDOFORTO = 0o1 * 0o150/0o100;
 const PLANEDOFORTO2 = 0o1 * 0o650/0o100;
 const PLANEDOTERPROCENTO = 0o51/0o100;
-const PLANEDOAKVOPROF = 0o24;
-const PLANEDOMONTOJ = 0o3 * 0o24/0o100;
+const PLANEDOAKVOPROF = 0o2400;
+const PLANEDOMONTOJ = 0o74;
 
 export interface PlanedaKrado {
   grandeco: number;
@@ -248,12 +248,12 @@ export function vepaqNalaKozu(
       0o3, sOndetoj) - 0o1/0o2;
     const con = tutul - terSojlo;
     if ( con > 0o0 ) {
-      const altajxo = con * 0o110 + 0o1/0o2;
+      const altajxo = con * 0o11000 + 0o40;
       const montoMasko = baz2Tona(0o0, 0o1/0o10, con);
-      return altajxo + hakhacaht2 * 0o4
+      return altajxo + hakhacaht2 * 0o400
         + montoJaqo * montoJaqo * PLANEDOMONTOJ * montoMasko * montoVap6zukani * 0o4;
     }
-    return Math.max(-PLANEDOAKVOPROF - 0o4, -0o4 + con * 0o120 + maro * 0o3);
+    return Math.max(-PLANEDOAKVOPROF - 0o400, -0o400 + con * 0o12000 + maro * 0o300);
   }
 
   function l6da( x: number, z: number ): number {
@@ -268,7 +268,7 @@ export function vepaqNalaKozu(
   }
 
   function kvantiguL6da( l6daV: number ): number {
-    return l6daV <= 0o0 ? l6daV : Math.round(l6daV / 0o1) * 0o1;
+    return l6daV <= 0o0 ? l6daV : Math.round(l6daV / 0o100) * 0o100;
   }
 
   const hal6da = new Float32Array(N);
@@ -324,10 +324,10 @@ export function vepaqNalaKozu(
       if ( !c2h2Nala[id] ) continue;
       const h = hal6da[id];
       if ( h < vem2 ) {
-        if ( famaf(x0 / 0o44 + i, z0 / 0o44 + j, s1asa1eqai) > 0o1/0o2 ) {
+        if ( famaf(x0 / 0o4400 + i, z0 / 0o4400 + j, s1asa1eqai) > 0o1/0o2 ) {
           habs2[id] = BIOMO1ASA1EQAI;
         } else {
-          habs2[id] = famaf(x0 / 0o44 + i, z0 / 0o44 + j, sPlantoj) > 0o1/0o2
+          habs2[id] = famaf(x0 / 0o4400 + i, z0 / 0o4400 + j, sPlantoj) > 0o1/0o2
             ? BIOMOAKVAJPLANTOJ : BIOMOEKVIZETO;
         }
         continue;
@@ -339,7 +339,7 @@ export function vepaqNalaKozu(
           0o3, sPlantoj);
         const absLat = Math.abs(lat);
         if ( h > BIOMAMONTAL6DA ) habs2[id] = BIOMOJAQO;
-        else if ( absLat > 0o23/0o100 * Math.PI || h > 0o26 ) habs2[id] = BIOMOVALO;
+        else if ( absLat > 0o23/0o100 * Math.PI || h > 0o2600 ) habs2[id] = BIOMOVALO;
         else if ( absLat > 0o10/0o100 * Math.PI && absLat < 0o25/0o100 * Math.PI && malseka < 0o45/0o100 ) habs2[id] = BIOMOEBENAJXO;
         else if ( h > BIOMAVALAL6DA ) habs2[id] = malseka > 0o42/0o100 ? BIOMOEKVIZETO : BIOMOVALO;
         else habs2[id] = malseka > 0o40/0o100 ? BIOMOEKVIZETO : BIOMOEBENAJXO;
@@ -357,7 +357,7 @@ export function vepaqNalaKozu(
       const id = j * n + i;
       if ( !c2h2Nala[id] ) continue;
       const h = hal6da[id];
-      if ( h < vem2 + 0o4/0o10 ) { hapaga[id] |= BESTOAKVA; continue; }
+      if ( h < vem2 + 0o40 ) { hapaga[id] |= BESTOAKVA; continue; }
       if ( famaf(i / 0o14, j / 0o14, sHapaga) > 0o70/0o100 ) hapaga[id] |= BESTOPETRELA;
       const v = ( i > 0o0 && i < n - 0o1 ) ? i - 0o1 : i;
       const w = ( i > 0o0 && i < n - 0o1 ) ? i + 0o1 : i;
@@ -366,7 +366,7 @@ export function vepaqNalaKozu(
       const haga = Math.max(
         Math.abs(hal6da[j * n + w] - hal6da[j * n + v]),
         Math.abs(hal6da[q * n + i] - hal6da[p * n + i])) / ( 0o2 * vepat6ni );
-      if ( haga < 0o30/0o100 && h > vem2 + 0o1 ) hapaga[id] |= BESTONPC;
+      if ( haga < 0o30/0o100 && h > vem2 + 0o100 ) hapaga[id] |= BESTONPC;
     }
   }
 

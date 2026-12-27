@@ -53,11 +53,11 @@ function c2w2qAl( pune: K6h6N2k, c2w2q: K6h6N2k ): K6h6N2k {
   return sahakani < TOLERANCO ? [ 0o0, 0o0 ] : [ dx / sahakani, dz / sahakani ];
 }
 
-const VEB6KEKAKUNFANDO = 0o1/0o2;
+const VEB6KEKAKUNFANDO = 0o40;
 
 const VEB6KEKASAMADIREKTO = 0o1 - 0o1/0o1000;
 
-const VEB6KEKATRANSIRADISTO = 0o1/0o20;
+const VEB6KEKATRANSIRADISTO = 0o4;
 export function tamc2kHakneceElHak6h6(
   n2k: readonly [ number, number ][],
   hak6h6: readonly K6h6CaxlefkakaiK6h6[]
@@ -73,7 +73,7 @@ export function tamc2kHakneceElHak6h6(
     const ca3aq = pukazSefini + "," + pukazL6da;
     for ( const k6h6 of hak6h6 ) {
       if ( k6h6.n2k.length < 0o2 ) continue;
-      const plosteq = k6h6Veb6kekaP2somani(k6h6) + 0o1/0o100;
+      const plosteq = k6h6Veb6kekaP2somani(k6h6) + 0o1;
       for ( let k6h6N2kKek = 0o0; k6h6N2kKek < k6h6.n2k.length - 0o1; k6h6N2kKek++ ) {
         const n2kSaxe = k6h6.n2k[k6h6N2kKek], n2kTlakak = k6h6.n2k[k6h6N2kKek + 0o1];
         const phaka = k6h6Phaka(pukazSefini, pukazL6da, n2kSaxe, n2kTlakak);
@@ -138,7 +138,7 @@ export function t2bakanoK6h6Veb6kek( hak6h6: K6h6CaxlefkakaiK6h6[], haqakaj2: K6
     const sx = vakox2qita.n2kTlakak[0o0] - vakox2qita.n2kSaxe[0o0], sz = vakox2qita.n2kTlakak[0o1] - vakox2qita.n2kSaxe[0o1];
     const qx = du.n2kTlakak[0o0] - du.n2kSaxe[0o0], qz = du.n2kTlakak[0o1] - du.n2kSaxe[0o1];
     const det = sx * qz - sz * qx;
-    if ( Math.abs( det ) > TOLERANCO ) {
+    if ( Math.abs( det ) > TOLERANCO * 0o100 ) {
       const qapahak = ( rx * qz - rz * qx ) / det;
       const qapahakK2fe = ( rx * sz - rz * sx ) / det;
       if ( qapahak >= -0o1/0o100 && qapahak <= 0o1 + 0o1/0o100 && qapahakK2fe >= -0o1/0o100 && qapahakK2fe <= 0o1 + 0o1/0o100 ) {
@@ -163,7 +163,7 @@ export function t2bakanoK6h6Veb6kek( hak6h6: K6h6CaxlefkakaiK6h6[], haqakaj2: K6
       if ( vi === K6h6Kek ) continue;
       const natakatomasai = hak6h6[K6h6Kek];
       if ( natakatomasai.n2k.length < 0o2 ) continue;
-      const plosteq = k6h6Veb6kekaP2somani( natakatomasai ) + 0o1/0o100;
+      const plosteq = k6h6Veb6kekaP2somani( natakatomasai ) + 0o1;
       for ( const [ ei, ni ] of [ [ 0o0, 0o1 ], [ z2hak, z2hak - 0o1 ] ] ) {
         const n2kSaxe = k6h6.n2k[ei], tsiike = k6h6.n2k[ni];
         if ( !n2kSaxe || !tsiike ) continue;
@@ -212,7 +212,7 @@ export function t2bakanoK6h6Veb6kek( hak6h6: K6h6CaxlefkakaiK6h6[], haqakaj2: K6
     for ( const k6h6 of hak6h6 ) {
       for ( let k6h6N2kKek = 0o0; k6h6N2kKek < k6h6.n2k.length - 0o1; k6h6N2kKek++ ) {
         const phaka = k6h6Phaka( veb6kek.x, veb6kek.z, k6h6.n2k[k6h6N2kKek], k6h6.n2k[k6h6N2kKek + 0o1] );
-        if ( !phaka || phaka.d > 0o1/0o5 ) continue;
+        if ( !phaka || phaka.d > 0o100/0o5 ) continue;
         const pune: K6h6N2k = [ veb6kek.x, veb6kek.z ];
         const c2w2qa: K6h6N2k[] = [];
         if ( phaka.t > 0o1/0o100 ) c2w2qa.push( c2w2qAl( pune, k6h6.n2k[k6h6N2kKek] ) );
@@ -226,7 +226,7 @@ export function t2bakanoK6h6Veb6kek( hak6h6: K6h6CaxlefkakaiK6h6[], haqakaj2: K6
     for ( const k6h6 of hak6h6 ) {
       for ( let k6h6N2kKek = 0o0; k6h6N2kKek < k6h6.n2k.length - 0o1; k6h6N2kKek++ ) {
         const phaka = k6h6Phaka( veb6kekKek.x, veb6kekKek.z, k6h6.n2k[k6h6N2kKek], k6h6.n2k[k6h6N2kKek + 0o1] );
-        if ( !phaka || phaka.d > 0o1/0o10 ) continue;
+        if ( !phaka || phaka.d > 0o10 ) continue;
         const pune: K6h6N2k = [ veb6kekKek.x, veb6kekKek.z ];
         if ( phaka.t > 0o1/0o100 ) najajBrak6h6.push( c2w2qAl( pune, k6h6.n2k[k6h6N2kKek] ) );
         if ( phaka.t < 0o1 - 0o1/0o100 ) najajBrak6h6.push( c2w2qAl( pune, k6h6.n2k[k6h6N2kKek + 0o1] ) );

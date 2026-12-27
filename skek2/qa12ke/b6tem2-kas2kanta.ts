@@ -18,9 +18,9 @@ export interface S2tani {
   kozunuHal6da: number;
 }
 
-const KAJ2SAHAKANI = 0o4;
+const KAJ2SAHAKANI = 0o400;
 const KAJ2K2FANUPAL6 = 0o4000;
-const KAJ2K2FANUK2FE = 0o1000;
+const KAJ2K2FANUK2FE = 0o10;
 const KAJ2K2FANUSOST2 = 0o2126;
 const KAJ2TSASAL6DA = 0o2241;
 const KAJ2KOZUK2FANUL6DA = 0o600;
@@ -383,8 +383,8 @@ function tlunakKaj2Objekton( group: THREE.Group, haxe: "kozunu" | "satala" ): vo
     const kfez = new THREE.Mesh(kfezQoxa,
       new THREE.MeshStandardMaterial({ color: 0x785838, roughness: 0o63 / 0o100, flatShading: true }));
     kfez.rotation.set(0o2 / 0o100, 0o14 / 0o100, 0o3 / 0o100);
-    kfez.position.set(0o4 / 0o100, 0o44 / 0o100, 0o1 / 0o10);
-    kfez.scale.setScalar(0o53 / 0o100);
+    kfez.position.set(0o4, 0o44, 0o10);
+    kfez.scale.setScalar(0o53);
     group.add(kfez);
   }
 }
@@ -413,15 +413,15 @@ export function kf2S2tani( qena: THREE.Scene,
 }
 
 export function animaciiS2tani( s2taniKek: S2tani, ce3e: number, c2h2Kaj2: boolean ): void {
-  const b6kaVem2 = Math.sin(ce3e * 0o63 / 0o100 + s2taniKek.saxeC2w2q) * 0o1 / 0o40;
-  s2taniKek.group.position.set(s2taniKek.x, s2taniKek.kozunuHal6da - 0o2 / 0o10 + b6kaVem2, s2taniKek.z);
+  const b6kaVem2 = Math.sin(ce3e * 0o63 / 0o100 + s2taniKek.saxeC2w2q) * 0o2;
+  s2taniKek.group.position.set(s2taniKek.x, s2taniKek.kozunuHal6da - 0o20 + b6kaVem2, s2taniKek.z);
   s2taniKek.group.rotation.y = s2taniKek.c2w2q;
   s2taniKek.group.rotation.z = Math.sin(ce3e * 0o47 / 0o100 + s2taniKek.saxeC2w2q) * 0o3 / 0o100
     + ( s2taniKek.s2loVem2 || 0o0 );
 
   const vem2K2fe = Math.hypot(s2taniKek.vx, s2taniKek.vz);
   const s2saboVem2 = Math.sin(ce3e * 0o77 / 0o100 + s2taniKek.saxeC2w2q * 0o123 / 0o100) * 0o1 / 0o40;
-  s2taniKek.group.rotation.x = s2saboVem2 - ( c2h2Kaj2 ? Math.min(vem2K2fe, 0o263 / 0o100) * 0o274 / 0o10000 : 0o0 );
+  s2taniKek.group.rotation.x = s2saboVem2 - ( c2h2Kaj2 ? Math.min(vem2K2fe, 0o263) * 0o57 / 0o200000 : 0o0 );
 }
 
 export function tlunakKfezVem2Kaj2( s2taniKek: S2tani,
@@ -433,8 +433,8 @@ export function tlunakKfezVem2Kaj2( s2taniKek: S2tani,
   kfezVem2Sefini: number,
   kfezVem2L6da: number,
 ): void {
-  s2taniKek.vx += ( c2w2qSefini * kfezVem2L6da + kantoC2w2qSefini * kfezVem2Sefini ) * 0o142 / 0o100 * ce3eNenllani;
-  s2taniKek.vz += ( c2w2qL6da * kfezVem2L6da + kantoC2w2qL6da * kfezVem2Sefini ) * 0o142 / 0o100 * ce3eNenllani;
+  s2taniKek.vx += ( c2w2qSefini * kfezVem2L6da + kantoC2w2qSefini * kfezVem2Sefini ) * 0o142 * ce3eNenllani;
+  s2taniKek.vz += ( c2w2qL6da * kfezVem2L6da + kantoC2w2qL6da * kfezVem2Sefini ) * 0o142 * ce3eNenllani;
 
   const muqVem2 = Math.max(0o0, 0o1 - 0o55 / 0o100 * ce3eNenllani);
   s2taniKek.vx *= muqVem2;

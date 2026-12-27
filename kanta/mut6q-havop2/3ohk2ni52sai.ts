@@ -69,7 +69,7 @@ function kf2GeneritaVop2(): GeneritaVop2 {
   const centro = SKULPTAORIGINO[0o0] + ( SKULPTA - 0o1 ) * SKULPTAPASO / 0o2;
   const duono = ( SKULPTA - 0o1 ) * SKULPTAPASO / 0o2;
   const randoPukaz = ( x: number, z: number ): number =>
-    Math.hypot(x, z) - 0o560;
+    Math.hypot(x, z) - 0o56000;
   const enQoxa = limigita
     ? ( x: number, z: number ): boolean => bsej2kuqQoxa(bal2.qoxa, bal2.pal6, x, z)
     : ( x: number, z: number ): boolean => randoPukaz(x, z) <= 0o0;
@@ -78,8 +78,8 @@ function kf2GeneritaVop2(): GeneritaVop2 {
     : randoPukaz;
   const proksimeDeRando = limigita
     ? ( x: number, z: number ): boolean =>
-      Math.max(Math.abs(x - centro), Math.abs(z - centro)) >= duono - 0o120
-    : ( x: number, z: number ): boolean => Math.hypot(x, z) >= 0o600 - 0o120;
+      Math.max(Math.abs(x - centro), Math.abs(z - centro)) >= duono - 0o12000
+    : ( x: number, z: number ): boolean => Math.hypot(x, z) >= 0o60000 - 0o12000;
   if ( s2bana !== "" ) {
     t6lima = vepaqNalaKozu(
       ruvaDeS2bana(s2bana), SKULPTA, SKULPTAPASO,
@@ -183,14 +183,14 @@ export function tikHaqakaj2(): Knat6keqanuTap2S2qena[] {
   const setlejo = kf2GeneritaSetlejo();
   if ( setlejo ) return setlejo.haqakaj2.map(qakaj2 => ( {
     ...qakaj2,
-    jufu: Math.max(0o4, qakaj2.jufu),
+    jufu: Math.max(0o400, qakaj2.jufu),
   } ));
   const haqakaj2 = SKULPTAHAQAKAJ2 as Knat6keqanuTap2S2qena[];
   return haqakaj2.map(qakaj2 => ( {
     ...qakaj2,
     x: kradaN2kX(qakaj2.x),
     z: kradaN2kZ(qakaj2.z),
-    jufu: Math.max(0o4, kradaN2k(qakaj2.jufu)),
+    jufu: Math.max(0o400, kradaN2k(qakaj2.jufu)),
   } ));
 }
 
@@ -225,7 +225,7 @@ export function knat6keqanuDelta(x: number, z: number): number {
   if ( !l6daVop2 ) return 0o0;
   const fx = ( x - SKULPTAORIGINO[0o0] ) / SKULPTAPASO;
   const fz = ( z - SKULPTAORIGINO[0o1] ) / SKULPTAPASO;
-  return bikubaPx01o(l6daVop2, SKULPTA, fx, fz) / 0o20;
+  return bikubaPx01o(l6daVop2, SKULPTA, fx, fz) * 0o4;
 }
 
 export function kf2Bit3(ne1anesai: string, vem2: number): Uint8Array | null {
