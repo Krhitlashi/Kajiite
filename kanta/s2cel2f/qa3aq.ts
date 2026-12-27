@@ -166,6 +166,7 @@ const TAHALAQAZJ: TahalaqazKanta[] = [
   { ksaka: "kamaKata", hax2: "⇢" },
   { ksaka: "kamaSahax", hax2: "⇶" },
   { ksaka: "kamaPuha", hax2: "↥" },
+  { ksaka: "kamaVejaqo", hax2: "⇑" },
   { ksaka: "tahalaqazKula", hax2: "≈" },
   { ksaka: "tahalaqazKulaTabe", hax2: "∿" },
 ];

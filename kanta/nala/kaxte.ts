@@ -19,7 +19,7 @@ import { S2tani } from "../../skek2/qa12ke/b6tem2-kas2kanta.js";
 import type { S2qena, Soqte } from "../../skek2/pudal/hamaz.js";
 import type { C2h2Kanta } from "../../skek2/hapaq/hac2h2/hahunaq.js";
 import { tsasa, l6da, k6siZ, K6SIP2SSEFINI, LAGOX, LAGORZ, K6SIW6QAX, k6siAkvaVem2, s2xuruZ, s2xuruVem2, s2xuruCabole,
-  tsasaVem2, k6siLaqRaqX, k6siLaqRaqVem2, K6SILAQRAQ1IQZ, K6SILAQRAQP2SSEFINI, K6SILAQRAQW6QAZ, knat6keqanuAkvaHaplosteq, tsasaMeshVem2, SKULPTAPASO, SKULPTAAKTIVA } from "./mut6q-soza.js";
+  tsasaVem2, k6siLaqRaqX, k6siLaqRaqVem2, K6SILAQRAQ1IQZ, K6SILAQRAQP2SSEFINI, K6SILAQRAQW6QAZ, knat6keqanuAkvaHaplosteq, tsasaMeshVem2, bs2, tikPukazH6kuni, SKULPTAPASO, SKULPTAAKTIVA, type Bs2 } from "./mut6q-soza.js";
 import { SKULPTA, SKULPTAORIGINO } from "../mut6q-havop2/kxe.js";
 import { vepaqTlexlefhxakai } from "../../skek2/pudal/xa3e/3exlefhxakai.js";
 import { vepaqTlexlefP2sa } from "../../skek2/pudal/xa3e/3exlefp2sai.js";
@@ -39,6 +39,8 @@ import { LOTABS2, QUN2NUBS2,
 import { neq2qHacel2, neq2qJaqoHacel2,
   neq2qTlexlefP2sa, neq2qHacel2S2xuru } from "../../skek2/pudal/xa3e/xa3e-raqa.js";
 import { N2kKp6taf } from "../../skek2/pudal/xa3e/raqa.js";
+import type { Cel2Raqa } from "../../skek2/pudal/xa3e/raqa.js";
+import type { KoliziaCirklo } from "./ksirani.js";
 import { vepaqF2ma,
   vepaqSost2cel2saiF2ma } from "../../skek2/pudal/xa3e/haf2ma.js";
 import { vepaqHac6xKtuha } from "../../skek2/pudal/xa3e/hac6x.js";
@@ -48,6 +50,8 @@ import { vepaqFe1af,
   vepaqFe1afS2xuru } from "../../skek2/pudal/xa3e/fe1af/fe1af-kek.js";
 import { vepaqFkohne } from "../../skek2/pudal/xa3e/fkohne.js";
 import { vepaqFkopse } from "../../skek2/pudal/xa3e/fkopse.js";
+import { k2w2k } from "../../skek2/p6kpu/mut6q-haweh2.js";
+import { baz2Tona } from "../k2fe/fkabe.js";
 import { fasS2tona } from "../../skek2/p6kpu/kozu-s212.js";
 import { vepaqXa3eTanek, vepaqK6h6Xa3e, XA3EKAKOVEM2 } from "../../skek2/pudal/xa3e/fe1af/fe1af.js";
 import { k6h6Teru, k6h6TeruDeVeb6kek } from "../../skek2/qa12ke/hak6h6/haqoxa.js";
@@ -126,7 +130,7 @@ export async function vepaqNalaKanta(
   await s2pebe();
 
   const vepaqPudal = hakaxte.flatMap(hakaxteKek => hakaxteKek.vepaqPudal);
-  const hasap2 = hakaxte.flatMap(hakaxteKek => hakaxteKek.hasap2);
+  const hasap2: KoliziaCirklo[] = hakaxte.flatMap(hakaxteKek => hakaxteKek.hasap2);
   const knasukf2qdalai = hakaxte.flatMap(hakaxteKek => hakaxteKek.knasukf2qdalai);
   const vepaqHahate = hakaxte.flatMap(hakaxteKek => hakaxteKek.vepaqHahate);
   const haqotawaHamaxema = hakaxte.flatMap(hakaxteKek => hakaxteKek.haqotawaHamaxema);
@@ -469,7 +473,7 @@ export async function vepaqNalaKanta(
   for ( const hxeuxfo of tsijeHaqar ) hasap2.push({ x: hxeuxfo.x, z: hxeuxfo.z, r: 0o50 });
   await s2pebe();
 
-  const tsasaS2tona = ( raqa: number, kaq: number ) => tsasa(raqa, kaq);
+  const tsasaS2tona = ( raqa: number, kaq: number ) => tsasa(raqa, kaq) || tikPukazH6kuni(raqa, kaq) > 0o1000;
   const kas2kantaHapx01o = gelesKas2kantaHapx01o;
   // ⟪ ſɭɹ ſןᴜ ʌ }ʃɹƽ ʌ ſɭэ ֭ſɭэ 📃 ⟫
   const kozuP2somani = 0o1000;
@@ -606,16 +610,33 @@ export async function vepaqNalaKanta(
   // ⟨ ſɭɜ ſɭ,w ʌ j͐ʃэ ɭ(ᴜ 📃 ⟩
   const kf2KozuHacel2 = <KozuCel2 extends { raq: number; kaq: number; l6da: number }>( hacel2: KozuCel2[] ): KozuCel2[] =>
     hacel2.map(cel2 => ( { ...cel2, l6da: tikKozuL6da(cel2.raq, cel2.kaq) } ));
-  const cel2 = kf2KozuHacel2(neq2qHacel2(l6da, 0o1400, 0o60000, tsasaS2tona, k6h6Tsiike, paqTsiike,
-    0o53104, [], 0o1000, undefined, LOTABS2));
+  const saxeCel2 = neq2qHacel2(l6da, 0o1400, 0o60000, tsasaS2tona, k6h6Tsiike, paqTsiike,
+    0o53104, [], 0o1000, undefined, LOTABS2);
+  const saxeHataksal = neq2qHacel2(l6da, 0o700, 0o60000, tsasaS2tona, k6h6Tsiike, paqTsiike,
+    0o53114, saxeCel2, 0o1000, hasozaKa5ikLarika, LOTABS2);
+  const saxeTlexlef = neq2qHacel2(l6da, 0o400, 0o60000, tsasaS2tona, k6h6Tsiike, paqTsiike,
+    0o62445, [ ...saxeCel2, ...saxeHataksal ], 0o1000, hasozaKa5ikHxsxaksxlefa, LOTABS2);
+
+  // ⟨ ſןw ſɭᴜƴ ꞁȷ̀ᴜꞇ ʌ ſ͕ɭᴜ ſɟɔ j͐ʃɹ 📃 ⟩
+  const pukazKnocal = ( raqa: number, kaq: number ): number => {
+    const sost2Vem2 = Math.max(0o0, 0o1 - Math.abs(raqa) / 0o60000) * Math.max(0o0, 0o1 - Math.abs(kaq) / 0o60000);
+    const were = baz2Tona(0o3/0o10, 0o5/0o10, k2w2k(raqa / 0o4000 + 0o23, kaq / 0o4000 + 0o37));
+    return LOTABS2.includes(bs2(raqa, kaq)) ? ( 0o1 - sost2Vem2 ) * ( 0o3/0o10 + 0o5/0o10 * were )
+      : baz2Tona(-0o10000, 0o0, tikPukazH6kuni(raqa, kaq)) * were;
+  };
+  const PUKAZBS2: Bs2[] = [ ...LOTABS2, ...QUN2NUBS2 ];
+  const pukazCel2 = neq2qHacel2(l6da, 0o240, 0o74000, tsasaS2tona, k6h6Tsiike, paqTsiike,
+    0o53144, [ ...saxeCel2, ...saxeHataksal, ...saxeTlexlef ], 0o1000, undefined, PUKAZBS2, pukazKnocal);
+  const pukazHataksal = neq2qHacel2(l6da, 0o340, 0o74000, tsasaS2tona, k6h6Tsiike, paqTsiike,
+    0o53146, [ ...saxeCel2, ...saxeHataksal, ...saxeTlexlef, ...pukazCel2 ], 0o1000, hasozaKa5ikLarika, PUKAZBS2, pukazKnocal);
+
+  const cel2 = kf2KozuHacel2([ ...saxeCel2, ...pukazCel2 ]);
   const lam2vHasost2cel2sai = vepaqQacel2(qena, tsekePudal("pudalBetulo") ? cel2 : []);
 
-  const hataksal = kf2KozuHacel2(neq2qHacel2(l6da, 0o700, 0o60000, tsasaS2tona, k6h6Tsiike, paqTsiike,
-    0o53114, cel2, 0o1000, hasozaKa5ikLarika, LOTABS2));
+  const hataksal = kf2KozuHacel2([ ...saxeHataksal, ...pukazHataksal ]);
   const larikaHasost2cel2sai = vepaqLarika(qena, tsekePudal("pudalLariko") ? hataksal : []);
 
-  const tlexlefhxakai = kf2KozuHacel2(neq2qHacel2(l6da, 0o400, 0o60000, tsasaS2tona, k6h6Tsiike, paqTsiike,
-    0o62445, [ ...cel2, ...hataksal ], 0o1000, hasozaKa5ikHxsxaksxlefa, LOTABS2));
+  const tlexlefhxakai = kf2KozuHacel2(saxeTlexlef);
   const tsekeTlexlefhxakai = tsekePudal("pudalTlexlefhxakai");
   const tlexlefhxakaiHasost2cel2sai = vepaqTlexlefhxakai(qena,
     tsekeTlexlefhxakai ? tlexlefhxakai : []);
@@ -898,7 +919,11 @@ export async function vepaqNalaKanta(
   const sost2cel2saiPukaz = 0o24;
   for ( const hacel2 of [ cel2, hataksal, tlexlefhxakai, hajaqoHalam2v, hajaqoHataksal,
     neHalam2v, neHataksal, lagCel2, lagHataksal, lagTlexlefhxakai ] ) {
-    for ( const hacel2Kek of hacel2 ) hasap2.push({ x: hacel2Kek.raq, z: hacel2Kek.kaq, r: sost2cel2saiPukaz });
+    for ( const hacel2Kek of hacel2 as Cel2Raqa[] ) {
+      const { raq, kaq, l6da: cel2L6da, xa3eL6da, cepuC2w2q, ka5ikS2qena } = hacel2Kek;
+      hasap2.push({ x: raq, z: kaq, r: sost2cel2saiPukaz,
+        cel2: xa3eL6da && cepuC2w2q && ka5ikS2qena ? { raq, kaq, l6da: cel2L6da, xa3eL6da, cepuC2w2q, ka5ikS2qena } : undefined });
+    }
   }
   for ( const hat6keq of [ TsiikeT6keq, hajaqoHat6keq, neHat6keq ] ) {
     for ( const hat6keqKek of hat6keq ) hasap2.push({ x: hat6keqKek.raq, z: hat6keqKek.kaq, r: hat6keqKek.p6zukani });

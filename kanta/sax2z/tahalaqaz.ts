@@ -171,8 +171,11 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
     return {
       x: masax2z.raqa.x, y: raqaHal6da, z: masax2z.raqa.z,
       c2w2q: masax2z.c2w2q,
-      vaxafa: masax2z.supknu === "kata" || masax2z.supknu === "c2h2" ? masax2z.seheni : 0o0,
+      vaxafa: s2tani ? Math.abs(s2tani.seheni) : masax2z.supknu === "h2se" ? 0o0 : pieda.vaxafa,
       kula: pieda.kula,
+      kulaTabe: pieda.kulaTabe,
+      qun2: pieda.qun2,
+      vejaqo: masax2z.vejaqo,
       surKanuo: s2tani !== null,
       c2h2: masax2z.supknu === "c2h2" && masax2z.sukf2qitaSpec ? `${Math.round(masax2z.sukf2qitaSpec.x)}|${Math.round(masax2z.sukf2qitaSpec.z)}` : "",
       kmaknu: masax2z.supknu,
@@ -335,11 +338,15 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
         s2qena.hate.position.set(masax2z.raqa.x, masax2z.raqa.y, masax2z.raqa.z);
       }
       s2qena.hate.rotation.y = Math.atan2(-Math.sin(masax2z.c2w2q), -Math.cos(masax2z.c2w2q));
-      const vaxafaS2qena = s2tani ? 0o0 : pieda.kataVem2;
-      kataTahalaqaz(s2qena, pieda.oscilo * 0o2, vaxafaS2qena, deltaTif, pieda.sahaxVem2,
-        pieda.kulaVem2, stih2, pieda.qun2Vem2, pieda.kulaTabeVem2,
-        pieda.qun2S2m2Vem2, pieda.qun2KozuVem2);
-      if ( s2tani ) kataKaj2(s2qena, s2tani.x, s2tani.z, s2tani.kozunuHal6da, stih2, s2tani.seheni, s2tani.s2loVem2);
+      const { vejaqo } = masax2z;
+      if ( s2tani ) kataKaj2(s2qena, s2tani.x, s2tani.z, s2tani.kozunuHal6da, stih2, s2tani.seheni, s2tani.s2loVem2, deltaTif);
+      else kataTahalaqaz(s2qena, {
+        stih2H6tuni: deltaTif, stih2, vaxafa: pieda.vaxafa, xafanitapu: pieda.xafanitapu,
+        qun2: pieda.qun2, l6daK6h6: masax2z.seheniY, kula: pieda.kula, kulaTabe: pieda.kulaTabe,
+        vejaqo: vejaqo !== null, vejaqoL6da: vejaqo?.l6da, vejaqoPukaz: vejaqo?.pukaz, vejaqoKa5ik: vejaqo?.raqa.ka5ik, vejaqoS2sabo: vejaqo?.raqa.s2sabo,
+      });
+    } else {
+      s2qena.tahalaqazS2k61o.saxe = true;
     }
     if ( masax2z.supknu === "c2h2" ) tlak2C2h2(c2h2Kanta, stih2);
 

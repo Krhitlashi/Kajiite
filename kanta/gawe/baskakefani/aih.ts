@@ -27,6 +27,7 @@ export const AIH: Record<string, string> = {
   "kamaSahax": "j͑ʃᴜ ֭ſɭᴜᶗ‹",
   "catlaqSahax": "Shift",
   "kamaPuha": "ſןw ֭ſɭᴜ",
+  "kamaVejaqo": "j͑ʃ'ɔ ɭl̀ᴜ ſ͕ɭɜ",
   "catlaqKp6Qun2sai": "ſɭɘэ v ſ͕ɭw }ʃɹ j͑ʃᴜꞇ",
   "kamaKu3a": "ſɭw ſ̀ȷᴜ ʌ ſןᴜȝ",
   "catlaqKu3a": "E",

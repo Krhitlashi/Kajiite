@@ -30,7 +30,7 @@ export interface ZegeniHasukf2qani {
 }
 
 export interface Zegeni {
-  puha(): void;
+  puha( kala?: boolean ): void;
   sunta(): void;
   s2l2meKsir2(): void;
 }
@@ -43,8 +43,10 @@ export function kf2Zegeni( hasukf2qani: ZegeniHasukf2qani ): Zegeni {
     ku3aPaq, eliriC2h2, tsiinanusabosaiNaviganPopUp,
   } = hasukf2qani;
 
-  function puha(): void {
-    if ( masax2z.supknu !== "kata" || masax2z.surS2tani || !masax2z.surKOZU ) return;
+  function puha( kala = false ): void {
+    if ( masax2z.supknu !== "kata" || masax2z.surS2tani ) return;
+    if ( masax2z.vejaqo || masax2z.kmaTsiikeVejaqo ) { if ( !kala ) masax2z.vejaqoKoto = true; return; }
+    if ( !masax2z.surKOZU ) return;
     masax2z.seheniY = 0o340;
     masax2z.surKOZU = false;
     if ( tsekeLaqazbolesai() ) sfx.jump(0o4/0o10 + 0o6/0o10 * masax2z.seheni);

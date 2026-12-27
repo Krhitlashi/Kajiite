@@ -14,7 +14,7 @@ export interface P2d2Kanta {
 export interface P2d2Zegeni {
   kama(): void;
   tlak2Supknu(): void;
-  puha(): void;
+  puha( kala?: boolean ): void;
   sunta(): void;
 }
 
@@ -70,7 +70,7 @@ export function kf2Hap2d2( hasukf2qani: P2d2Hasukf2qani ): Hap2d2 {
     if ( e.code === "KeyE" && !e.repeat ) hazegeni.kama();
     if ( e.code === "KeyM" && !e.repeat ) hazegeni.tlak2Supknu();
     if ( e.code === "Escape" ) hazegeni.sunta();
-    if ( e.code === "Space" ) hazegeni.puha();
+    if ( e.code === "Space" ) hazegeni.puha(e.repeat);
   });
   window.addEventListener("keyup", e => { ca3aq[e.code] = false; });
 

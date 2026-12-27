@@ -65,7 +65,7 @@ export function vepaqFe1af(qena: THREE.Scene,
     const ka5ik = 0o2000 + 0o100000 * Math.sqrt(sakxoCasacakai());
     const raq = Math.sin(tafkaq) * ka5ik;
     const kaq = Math.cos(tafkaq) * ka5ik;
-    if ( Math.abs(raq) > 0o60000 || Math.abs(kaq) > 0o60000 ) continue;
+    if ( Math.abs(raq) > 0o74000 || Math.abs(kaq) > 0o74000 ) continue;
     if ( hatBs2 && !hatBs2.includes(bs2(raq, kaq)) ) continue;
     if ( s2tonaK6si(raq, kaq) ) continue;
     if ( s2tonaK6h6(raq, kaq, 0o200) ) continue;

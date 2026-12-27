@@ -3,6 +3,7 @@
 import * as THREE from "three";
 import { kf2KolizianQox2n2k } from "../nala/ksirani.js";
 import { l6da } from "../nala/mut6q-soza.js";
+import { xafanitapuH6tuni } from "../../skek2/pudal/hamaz.js";
 import type { Masax2z } from "./masax2z.js";
 
 export type KsiraniQox2n2k = ReturnType<typeof kf2KolizianQox2n2k>;
@@ -13,23 +14,17 @@ export interface PiedaNala {
 }
 
 export interface PiedaS2k61o {
-  oscilo: number;
-  kula: boolean;
+  xafanitapu: number;
+  vaxafa: number;
   sahaxVem2: number;
-  kataVem2: number;
-  kulaVem2: number;
-  kulaTabeVem2: number;
-  qun2Vem2: number;
-  qun2S2m2Vem2: number;
-  qun2KozuVem2: number;
-  qun2KozuK6h6: number;
+  kula: boolean;
+  kulaTabe: boolean;
+  qun2: boolean;
 }
 
 export function kf2PiedanS2k61o(): PiedaS2k61o {
   return {
-    oscilo: 0o0, kula: false, sahaxVem2: 0o0, kataVem2: 0o0,
-    kulaVem2: 0o0, kulaTabeVem2: 0o0, qun2Vem2: 0o0,
-    qun2S2m2Vem2: 0o0, qun2KozuVem2: 0o0, qun2KozuK6h6: 0o0,
+    xafanitapu: 0o0, vaxafa: 0o0, sahaxVem2: 0o0, kula: false, kulaTabe: false, qun2: false,
   };
 }
 
@@ -41,6 +36,14 @@ export function kf2Vaxafa(ca3aq: Record<string, boolean>, c2w2q: number): { vaxa
   const teruSefini = -Math.sin(c2w2q), teruL6da = -Math.cos(c2w2q);
   const ptamasaiSefini = Math.cos(c2w2q), ptamasaiL6da = -Math.sin(c2w2q);
   return { vaxafaSefini, vaxafaL6da, vem2Vaxafa, teruSefini, teruL6da, ptamasaiSefini, ptamasaiL6da };
+}
+
+// ⟨ ſɭᴜ ɭʃᴜ ʌ j͑ʃɔ ֭ſɭɔ }ʃꞇ 📃 ⟩
+export function k2fPiedaVaxafa( pieda: PiedaS2k61o, sefini: number, l6da: number, vasakaTif: number, vaxafaKoto: number ): boolean {
+  pieda.vaxafa = vasakaTif > 0o0 ? Math.min(vaxafaKoto, Math.hypot(sefini, l6da) / vasakaTif) : 0o0;
+  const kozuKozunu = Math.floor(pieda.xafanitapu / Math.PI);
+  if ( pieda.vaxafa > 0o4 ) pieda.xafanitapu += xafanitapuH6tuni(pieda.vaxafa, vasakaTif);
+  return Math.floor(pieda.xafanitapu / Math.PI) !== kozuKozunu;
 }
 
 export function vaxafaKatamaCatahaq(piedaNala: PiedaNala, masax2z: Masax2z, t2banuY: number, bob: number, k2ta = true, subaPlosteq: number | null = null): void {

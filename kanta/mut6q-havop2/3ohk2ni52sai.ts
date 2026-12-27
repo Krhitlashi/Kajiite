@@ -39,6 +39,19 @@ export function kf2K6liq(ne1anesai: string, vem2: number): Uint8Array | null {
   } catch { return null; }
 }
 
+// ⟨ ſɟɹȝ ꞁȷ̀ᴜꞇ ʌ ŋᷠw ɭʃэȝ 📃 ⟩
+export const C2QPAL6 = 0o300;
+export const C2QTSIQ: [ number, number ] = [ -0o60000, -0o60000 ];
+
+const C2QSIRAQ = ( SKULPTA - C2QPAL6 ) / 0o2;
+
+function kf2C2qVop2(hac2w2q: Uint8Array): Uint8Array {
+  if ( hac2w2q.length === SKULPTA * SKULPTA ) return hac2w2q;
+  const tik = ( kek: number ): number => Math.max(0o0, Math.min(C2QPAL6 - 0o1, kek - C2QSIRAQ));
+  return Uint8Array.from({ length: SKULPTA * SKULPTA }, ( _, kek ) =>
+    hac2w2q[tik(Math.floor(kek / SKULPTA)) * C2QPAL6 + tik(kek % SKULPTA)]);
+}
+
 interface GeneritaVop2 {
   s2bana: string;
   t6lima: GeneritaT6lima | null;
@@ -66,8 +79,8 @@ function kf2GeneritaVop2(): GeneritaVop2 {
   if ( generitaVop2 && generitaVop2.s2bana === klosilo ) return generitaVop2;
   const bal2 = kxeBal2();
   let t6lima: GeneritaT6lima | null = null;
-  const centro = SKULPTAORIGINO[0o0] + ( SKULPTA - 0o1 ) * SKULPTAPASO / 0o2;
-  const duono = ( SKULPTA - 0o1 ) * SKULPTAPASO / 0o2;
+  const centro = C2QTSIQ[0o0] + ( C2QPAL6 - 0o1 ) * SKULPTAPASO / 0o2;
+  const duono = ( C2QPAL6 - 0o1 ) * SKULPTAPASO / 0o2;
   const randoPukaz = ( x: number, z: number ): number =>
     Math.hypot(x, z) - 0o56000;
   const enQoxa = limigita
@@ -82,9 +95,11 @@ function kf2GeneritaVop2(): GeneritaVop2 {
     : ( x: number, z: number ): boolean => Math.hypot(x, z) >= 0o60000 - 0o12000;
   if ( s2bana !== "" ) {
     t6lima = vepaqNalaKozu(
-      ruvaDeS2bana(s2bana), SKULPTA, SKULPTAPASO,
-      SKULPTAORIGINO as [ number, number ], SKULPTAAKVANIVELO,
-      enQoxa, limigita);
+      ruvaDeS2bana(s2bana), limigita ? SKULPTA : C2QPAL6, SKULPTAPASO,
+      limigita ? SKULPTAORIGINO as [ number, number ] : C2QTSIQ, SKULPTAAKVANIVELO,
+      enQoxa, limigita ? C2QSIRAQ : null);
+    t6lima = { ...t6lima, tsasaMasko: kf2C2qVop2(t6lima.tsasaMasko),
+      habs2: kf2C2qVop2(t6lima.habs2), hapaga: kf2C2qVop2(t6lima.hapaga) };
   }
   const setlejo = t6lima ? vepaqKekk612sai(t6lima.ruva, t6lima, {
     vem2: SKULPTAAKVANIVELO,

@@ -467,6 +467,20 @@ export function kf2Hacaqavop(s2kanta: string = bal2Vop2.s2kanta): Record<string,
     "mut6q-havop2/kxe.ts": kxeS2bana,
   };
 }
+// ⟨ ʃᴜ j͐ʃɹ j͑ʃᴜꞇ ʌ ſןᴜ j͐ʃэ 📃 ⟩
+function tikPal6(kso: string, bit: number): number {
+  return Math.floor(Math.sqrt(atob(kso).length * 0o10 / bit));
+}
+
+function s2tasSaxe(hac2w2q: Float32Array | Uint8Array, saxe: ArrayLike<number> | null, p6zukani: number): void {
+  if ( !saxe ) return;
+  const pal6 = Math.floor(Math.sqrt(saxe.length)), siraq = Math.floor(( KubK2 - pal6 ) / 0o2);
+  if ( siraq < 0o0 ) return;
+  for ( let kek = 0o0; kek < pal6 * pal6; kek++ ) {
+    hac2w2q[( Math.floor(kek / pal6) + siraq ) * KubK2 + kek % pal6 + siraq] = saxe[kek] * p6zukani;
+  }
+}
+
 export function b6tem2VoP2nKfeBal2(hacaqavop2: Record<string, string>): boolean {
   let hasukf2qani = 0o0;
   const bok = ( ...haksaka: string[] ): string | null => {
@@ -488,33 +502,26 @@ export function b6tem2VoP2nKfeBal2(hacaqavop2: Record<string, string>): boolean 
   const Paso = parzVoP2(bok("K6h6Sak", "SKULPTAPASO"));
   const Pal6 = parzVoP2(bok("K6h6", "SKULPTA"));
   const tsiq = parzVoP2(bok("K6h6SoSt2", "SKULPTAORIGINO"));
-  if ( Paso !== null && Paso !== TozuP2t6 || Pal6 !== null && Pal6 !== KubK2 ) return false;
-  if ( tsiq !== null && ( !Array.isArray(tsiq) || tsiq[0o0] !== N2kX0 || tsiq[0o1] !== N2kZ0 ) ) return false;
+  if ( Paso !== null && Paso !== TozuP2t6 || Pal6 !== null && !( Pal6 > 0o0 && Pal6 <= KubK2 ) ) return false;
+  const siraq = ( KubK2 - ( Pal6 ?? KubK2 ) ) / 0o2 * TozuP2t6;
+  if ( tsiq !== null && ( !Array.isArray(tsiq) || tsiq[0o0] !== N2kX0 + siraq || tsiq[0o1] !== N2kZ0 + siraq ) ) return false;
   const vem22 = parzVoP2(bok("SaNivelK6h6", "SKULPTAAKVANIVELO"));
   const neKaL2Kuba = ( KuMuS2k61o: string | null ): string | null => ( KuMuS2k61o === null ? null : KuMuS2k61o.replace(/^"|"$/g, "") );
   const DeltaKso = neKaL2Kuba(bok("K6h6DeltaCsaRa", "SKULPTADELTAJ"));
   if ( DeltaKso !== null ) {
-    hal6da.fill(0o0);
-    const SkeK2D = kf2Int16(DeltaKso);
-    if ( SkeK2D ) for ( let BaHaSkeK2 = 0o0; BaHaSkeK2 < hal6da.length && BaHaSkeK2 < SkeK2D.length; BaHaSkeK2++ ) hal6da[BaHaSkeK2] = SkeK2D[BaHaSkeK2] * 0o4;
+    s2tasSaxe(hal6da, kf2Int16(DeltaKso), 0o4);
   }
   const MaskKso = neKaL2Kuba(bok("SaMaskK6h6", "SKULPTAAKVAMASKO"));
   if ( MaskKso !== null ) {
-    k6liqani.fill(0o0);
-    const K2feM = kf2K6liq(MaskKso, KubK2 * KubK2);
-    if ( K2feM ) k6liqani.set(K2feM);
+    s2tasSaxe(k6liqani, kf2K6liq(MaskKso, tikPal6(MaskKso, 0o1) ** 0o2), 0o1);
   }
   const Bs2Kso = neKaL2Kuba(bok("K6h6BiomoCsaRa", "SKULPTABIOMOJ"));
   if ( Bs2Kso !== null ) {
-    habs2.fill(0o0);
-    const SkeK2B = kf2Bit3(Bs2Kso, KubK2 * KubK2);
-    if ( SkeK2B ) habs2.set(SkeK2B);
+    s2tasSaxe(habs2, kf2Bit3(Bs2Kso, tikPal6(Bs2Kso, 0o3) ** 0o2), 0o1);
   }
   const PagaKso = neKaL2Kuba(bok("K6h6BestoCsaRa", "SKULPTABESTOJ"));
   if ( PagaKso !== null ) {
-    hapaga.fill(0o0);
-    const be = kf2Bit3(PagaKso, KubK2 * KubK2);
-    if ( be ) hapaga.set(be);
+    s2tasSaxe(hapaga, kf2Bit3(PagaKso, tikPal6(PagaKso, 0o3) ** 0o2), 0o1);
   }
   const SaTsiqKso = bok("SaTsiqK6h6", "SKULPTAHAXAIQ");
   if ( SaTsiqKso !== null ) {

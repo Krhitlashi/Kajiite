@@ -132,8 +132,11 @@ function kresto3(x, y, z, oktoj, s) {
 	}
 	return tlunakani / xiix2q;
 }
-function vepaqNalaKozu(tk2ni, n, vepat6ni, tsiq, vem2, enQoxa, limigita = false) {
-	const planedo = !limigita;
+function vepaqNalaKozu(tk2ni, n, vepat6ni, tsiq, vem2, enQoxa, c2qSiraq = null) {
+	const planedo = c2qSiraq === null;
+	const siraq = c2qSiraq ?? 0, c2qPal6 = n - siraq * 2;
+	const c2qX0 = tsiq[0] + siraq * vepat6ni, c2qZ0 = tsiq[1] + siraq * vepat6ni;
+	const tsekeC2q = (raqaKek, kaqKek, surok) => Math.min(raqaKek, kaqKek) >= siraq + surok && Math.max(raqaKek, kaqKek) < siraq + c2qPal6 - surok;
 	const sKontinento = subRuva(tk2ni, KANALOKONTINENTO);
 	const sJaqo = subRuva(tk2ni, KANALOJaqo);
 	const sHakhacaht2 = subRuva(tk2ni, KANALOHAKHACAHT2);
@@ -172,7 +175,7 @@ function vepaqNalaKozu(tk2ni, n, vepat6ni, tsiq, vem2, enQoxa, limigita = false)
 			tutul = multoblaFamaf3(d[0] * PLANEDOFORTO, d[1] * PLANEDOFORTO, d[2] * PLANEDOFORTO, 5, sKontinento);
 		} else tutul = multoblaFamaf(x / KONTINENTASKALO, z / KONTINENTASKALO, 5, sKontinento);
 		kontinentajHevem2[id] = tutul;
-		kontinentoj.push(tutul);
+		if (tsekeC2q(i, j, 0)) kontinentoj.push(tutul);
 	}
 	kontinentoj.sort((a, b) => a - b);
 	const havecax2l = kontinentoj.length;
@@ -249,8 +252,8 @@ function vepaqNalaKozu(tk2ni, n, vepat6ni, tsiq, vem2, enQoxa, limigita = false)
 		if (!c2h2Nala[id]) continue;
 		const h = hal6da[id];
 		if (h < vem2) {
-			if (famaf(x0 / 2304 + i, z0 / 2304 + j, s1asa1eqai) > .5) habs2[id] = 6;
-			else habs2[id] = famaf(x0 / 2304 + i, z0 / 2304 + j, sPlantoj) > .5 ? BIOMOAKVAJPLANTOJ : BIOMOEKVIZETO;
+			if (famaf(c2qX0 / 2304 + i - siraq, c2qZ0 / 2304 + j - siraq, s1asa1eqai) > .5) habs2[id] = 6;
+			else habs2[id] = famaf(c2qX0 / 2304 + i - siraq, c2qZ0 / 2304 + j - siraq, sPlantoj) > .5 ? BIOMOAKVAJPLANTOJ : BIOMOEKVIZETO;
 			continue;
 		}
 		if (planedo) {
@@ -278,7 +281,7 @@ function vepaqNalaKozu(tk2ni, n, vepat6ni, tsiq, vem2, enQoxa, limigita = false)
 			hapaga[id] |= BESTOAKVA;
 			continue;
 		}
-		if (famaf(i / 12, j / 12, sHapaga) > .875) hapaga[id] |= BESTOPETRELA;
+		if (famaf((i - siraq) / 12, (j - siraq) / 12, sHapaga) > .875) hapaga[id] |= BESTOPETRELA;
 		const v = i > 0 && i < n - 1 ? i - 1 : i;
 		const w = i > 0 && i < n - 1 ? i + 1 : i;
 		const p = j > 0 && j < n - 1 ? j - 1 : j;
@@ -303,8 +306,15 @@ function vepaqNalaKozu(tk2ni, n, vepat6ni, tsiq, vem2, enQoxa, limigita = false)
 	}
 	hakandidato.sort((a, b) => b.h - a.h);
 	const hatsiq = [];
-	for (const k of hakandidato) {
-		if (hatsiq.length >= FONTAKVANTO) break;
+	const tsekeC2qId = (id) => tsekeC2q(id % n, Math.floor(id / n), 1);
+	const c2qHakandidato = hakandidato.filter((c2qKek) => tsekeC2qId(c2qKek.id));
+	const c2qPlosteq = c2qHakandidato.length;
+	c2qHakandidato.push(...hakandidato.filter((c2qKek) => !tsekeC2qId(c2qKek.id)));
+	let c2qVem2 = 0;
+	for (const [kek, k] of c2qHakandidato.entries()) {
+		if (kek < c2qPlosteq && hatsiq.length >= FONTAKVANTO) continue;
+		if (kek === c2qPlosteq) c2qVem2 = hatsiq.length;
+		if (kek >= c2qPlosteq && hatsiq.length - c2qVem2 >= FONTAKVANTO / 4) break;
 		const i = k.id % n, j = (k.id - i) / n;
 		const x = x0 + i * vepat6ni, z = z0 + j * vepat6ni;
 		let troTsiike = false;
@@ -340,7 +350,7 @@ function vepaqNalaKozu(tk2ni, n, vepat6ni, tsiq, vem2, enQoxa, limigita = false)
 	};
 }
 // kanta/mut6q-havop2/geles/qox2n2k.ts
-const SKULPTAORIGINO = [-24576, -24576];
+const SKULPTAORIGINO = [-34816, -34816];
 // kanta/mut6q-havop2/geles/1asa.ts
 const SKULPTAAKVANIVELO = -288;
 // skek2/p6kpu/mapqoxa.ts
@@ -509,7 +519,7 @@ const bal2 = kxeBal2();
 const NOMBRODAJXUROJ = 9;
 let kamasumo = 0;
 function kuri() {
-	const mut6q = vepaqNalaKozu(342391, 192, 256, SKULPTAORIGINO, SKULPTAAKVANIVELO, (x, z) => bsej2kuqQoxa(bal2.qoxa, bal2.pal6, x, z));
+	const mut6q = vepaqNalaKozu(342391, 272, 256, SKULPTAORIGINO, SKULPTAAKVANIVELO, (x, z) => bsej2kuqQoxa(bal2.qoxa, bal2.pal6, x, z));
 	let tlunakani = 0;
 	for (let i = 0; i < mut6q.tsasaMasko.length; i += 9) tlunakani += mut6q.tsasaMasko[i] + mut6q.habs2[i] * 3 + mut6q.hapaga[i] * 7;
 	for (let i = 0; i < 64; i++) tlunakani += mut6q.l6da(SKULPTAORIGINO[0] + i * 192, SKULPTAORIGINO[1] + i * 320);

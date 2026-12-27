@@ -1,6 +1,9 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ſȷɔ ſᶘᴜʞ 📃 ⧽≻
 import * as THREE from "three";
 
+export const XALKAGANI = 0o600;
+export const KAGANIPAL6 = 0o220000;
+
 // ⟨ ı],ᴜͷ̗ ꞁȷ̀ᴜꞇ j͐ʃ ʌ ֭ſɭэ ſɭw }ʃꞇ j͑ʃᴜꞇ ʌ j͑ʃ'ɜ ſןɹ 📃 ⟩
 const kf2XalCac2sex = ( kagani: Float32Array, pal6: number ): THREE.DataTexture => {
   const cac2sex = new THREE.DataTexture(Uint16Array.from(kagani, THREE.DataUtils.toHalfFloat), pal6, pal6, THREE.RGBAFormat, THREE.HalfFloatType);
@@ -43,7 +46,7 @@ function wereKozu(raqa: number, kaq: number): number {
 export function fasS2tona(raqa: number, kaq: number): boolean {
   if ( !xalVop2 ) return false;
   const { kagani, pal6 } = xalVop2;
-  const tikKek = ( n2k: number ): number => Math.max(0o0, Math.min(pal6 - 0o1, Math.round(( n2k / 0o140000 + 0o1/0o2 ) * pal6 - 0o1/0o2)));
+  const tikKek = ( n2k: number ): number => Math.max(0o0, Math.min(pal6 - 0o1, Math.round(( n2k / KAGANIPAL6 + 0o1/0o2 ) * pal6 - 0o1/0o2)));
   const h6kuni = kagani[( tikKek(kaq) * pal6 + tikKek(raqa) ) * 0o4 + 0o2];
   if ( h6kuni > 0o1400 ) return false;
   return 0o40 + wereKozu(raqa / 0o3000 + 0o11, kaq / 0o3000 + 0o11) * 0o1000
@@ -102,13 +105,13 @@ float kozuPukaz( float vem2, float plosteq ) {
 }
 // ⟨ ı],ᴜ ֭ſɭᴜ ʌ ı],ᴜͷ̗ ꞁȷ̀ᴜꞇ ʌ ֭ſɭэ ſɭw }ʃꞇ 📃 ⟩
 vec4 kozuXal( vec2 raqaKaq ) {
-  vec2 qan = ( raqaKaq / ${0o1400}.0 + ${0o1 / 0o2} ) * ${0o400}.0 - ${0o1 / 0o2};
+  vec2 qan = ( raqaKaq / ${KAGANIPAL6 / 0o100}.0 + ${0o1 / 0o2} ) * ${XALKAGANI}.0 - ${0o1 / 0o2};
   vec2 qanCel2nu = floor( qan ), qanKek = qan - qanCel2nu, qanTiaq = ${0o1}.0 - qanKek;
   vec2 kTlakak = qanKek * qanKek * qanKek / ${0o6}.0;
   vec2 kK2fe = ( ${0o4}.0 + qanKek * qanKek * ( ${0o3}.0 * qanKek - ${0o6}.0 ) ) / ${0o6}.0;
   vec2 kSaxeHat = qanTiaq * qanTiaq * qanTiaq / ${0o6}.0 + kK2fe, kTlakakHat = ${0o1}.0 - kSaxeHat;
-  vec2 qanSaxe = ( qanCel2nu - ${0o1 / 0o2} + kK2fe / kSaxeHat ) / ${0o400}.0;
-  vec2 qanTlakak = ( qanCel2nu + ${0o3 / 0o2} + kTlakak / kTlakakHat ) / ${0o400}.0;
+  vec2 qanSaxe = ( qanCel2nu - ${0o1 / 0o2} + kK2fe / kSaxeHat ) / ${XALKAGANI}.0;
+  vec2 qanTlakak = ( qanCel2nu + ${0o3 / 0o2} + kTlakak / kTlakakHat ) / ${XALKAGANI}.0;
   return kSaxeHat.y * ( kSaxeHat.x * texture2D( uKozuXal, qanSaxe ) + kTlakakHat.x * texture2D( uKozuXal, vec2( qanTlakak.x, qanSaxe.y ) ) )
     + kTlakakHat.y * ( kSaxeHat.x * texture2D( uKozuXal, vec2( qanSaxe.x, qanTlakak.y ) ) + kTlakakHat.x * texture2D( uKozuXal, qanTlakak ) );
 }

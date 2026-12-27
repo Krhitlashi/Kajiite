@@ -1,6 +1,7 @@
 // ≺⧼ ı],ᴜ ֭ſɭᴜ j͐ʃ ʌ ſɭɜ ſɭ,w j͑ʃᴜꞇ ʌ ſ͕ɭɜ ı],ᴜ 📃 ⧽≻
 
 import { bikubaPx01o, baz2Tona } from "../k2fe/fkabe.js";
+import { XALKAGANI, KAGANIPAL6 } from "../../skek2/p6kpu/kozu-s212.js";
 import { SKULPTAAKVANIVELO, SKULPTA, SKULPTAORIGINO, SKULPTAPASO } from "../mut6q-havop2/kxe.js";
 import { l6da, nex2caL6da, tsasaEltrancxo, tsasaVem2, kf2Akva } from "./mut6q-soza.js";
 import type { LasKek2 } from "./1asa-vek2fe.js";
@@ -141,8 +142,6 @@ export function teruTsasa(raqa: number, kaq: number, l6daKek: number): number {
 
 // ⟪ ı],ᴜͷ̗ ꞁȷ̀ᴜꞇ ʌ ֭ſɭэ ſɭw }ʃꞇ 📃 ⟫
 
-export const XALKAGANI = 0o400;
-const KAGANIPAL6 = 0o140000;
 const KMAXAL = 0o10000;
 
 // ⟨ ſ͕ɭɜᶗ‹ ꞁȷ̀ɹ }ʃɹƽ ꞁȷ̀ᴜꞇ ʌ ֭ſɭэ ſɭw }ʃꞇ 📃 ⟩

@@ -233,6 +233,7 @@ const HELPAJHAVESEFESTAF: [ string, string ][] = [
   [ "kamaKata", "catlaqHata" ],
   [ "kamaSahax", "catlaqSahax" ],
   [ "kamaPuha", "catlaqKp6Qun2sai" ],
+  [ "kamaVejaqo", "catlaqKp6Qun2sai" ],
   [ "kamaKu3a", "catlaqKu3a" ],
   [ "kamaBal2", "catlaqBal2" ],
   [ "kamaSunta", "catlaqSunta" ],

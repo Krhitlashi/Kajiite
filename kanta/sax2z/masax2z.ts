@@ -4,6 +4,7 @@ import * as THREE from "three";
 import type { S2tani } from "../../skek2/qa12ke/b6tem2-kas2kanta.js";
 import type { VepaqSpec } from "../../skek2/hapaq/satalaj/hahunaq.js";
 import type { M7xEro } from "../../skek2/w2ta/m7x/hahunaq.js";
+import type { VejaqoS2k61o, VejaqoSoza } from "./vejaqo.js";
 
 export type Supknu = "h2se" | "kata" | "c2h2";
 
@@ -35,6 +36,9 @@ export interface Masax2z {
   fsataS2k61o: CamutsaInfo | null;
   kmaTsiikeCamutsa: CamutsaInfo | null;
   seheni: number;
+  vejaqo: VejaqoS2k61o | null;
+  kmaTsiikeVejaqo: VejaqoSoza | null;
+  vejaqoKoto: boolean;
 }
 
 export function kf2Ludanton(): Masax2z {
@@ -61,5 +65,8 @@ export function kf2Ludanton(): Masax2z {
     fsataS2k61o: null,
     kmaTsiikeCamutsa: null,
     seheni: 0o0,
+    vejaqo: null,
+    kmaTsiikeVejaqo: null,
+    vejaqoKoto: false,
   };
 }

@@ -32,7 +32,7 @@ export function vepaqXabe(qena: THREE.Scene,
   const haneq2qKp6taf = new N2kKp6taf<[ number, number ]>(0o400);
   let xabeK2fe = 0o0;
   let vatsel2ni = 0o0;
-  const xabeC23uK6h6 = kf2C23uK6h6(Math.max(0o4, Math.floor(vem2 / 0o20)), 0o60000, sakxoCasacakai, s2tonaK6si);
+  const xabeC23uK6h6 = kf2C23uK6h6(Math.max(0o4, Math.floor(vem2 / 0o20)), 0o74000, sakxoCasacakai, s2tonaK6si);
 
   while ( xabeK2fe < vem2 && vatsel2ni++ < 0o5660 ) {
     let raq: number, kaq: number;

@@ -10,8 +10,8 @@ import { mut6qWeh2, k2w2k } from "../../skek2/p6kpu/mut6q-haweh2.js";
 import { tbo } from "../k2fe/s2cax2l.js";
 import { KOZUNUQOXA } from "./scena.js";
 import { QOXASUKF2QJ, qoxaPukazN2k, type QoxaSukf2q, type Bal2Qoxa } from "../../skek2/p6kpu/mapqoxa.js";
-import { kf2GeneritaT6lima, kf2GeneritaSetlejo } from "../mut6q-havop2/3ohk2ni52sai.js";
-import { SKULPTA, SKULPTAORIGINO, SKULPTAPASO, SKULPTAAKVANIVELO } from "../mut6q-havop2/kxe.js";
+import { kf2GeneritaT6lima, kf2GeneritaSetlejo, C2QPAL6, C2QTSIQ } from "../mut6q-havop2/3ohk2ni52sai.js";
+import { SKULPTAPASO, SKULPTAAKVANIVELO } from "../mut6q-havop2/kxe.js";
 import type { PlanedaKrado } from "../nala/csararuvasai.js";
 import type { GeneritaSetlejo } from "../nala/kekk612sai.js";
 import { kf2Qox2n2kB6vakanta } from "../nala/qox2n2k/b6vakanta.js";
@@ -123,7 +123,7 @@ function kf2PlanedaEkvTeksto( krado: PlanedaKrado ): HTMLCanvasElement {
   const dat = tahaq.data;
   const n = krado.grandeco;
   const hal = krado.l6da;
-  const x0 = SKULPTAORIGINO[0o0], z0 = SKULPTAORIGINO[0o1];
+  const x0 = C2QTSIQ[0o0], z0 = C2QTSIQ[0o1];
   const vepat6ni = SKULPTAPASO;
   const akvaNivelo = (): number => krado.vem2;
   const koloro = new THREE.Color();
@@ -318,9 +318,9 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
   const BAL2XOKAFQOXA = Math.min(CAK2P2KUFU3OHENI ? 0o4000 : 0o6000,
     k2fcakuk.capabilities.maxTextureSize);
 
-  const MONDOXC = SKULPTAORIGINO[0o0] + ( SKULPTA - 0o1 ) * SKULPTAPASO / 0o2;
-  const MONDOZC = SKULPTAORIGINO[0o1] + ( SKULPTA - 0o1 ) * SKULPTAPASO / 0o2;
-  const MONDOD = ( SKULPTA - 0o1 ) * SKULPTAPASO / 0o2;
+  const MONDOXC = C2QTSIQ[0o0] + ( C2QPAL6 - 0o1 ) * SKULPTAPASO / 0o2;
+  const MONDOZC = C2QTSIQ[0o1] + ( C2QPAL6 - 0o1 ) * SKULPTAPASO / 0o2;
+  const MONDOD = ( C2QPAL6 - 0o1 ) * SKULPTAPASO / 0o2;
   function latLonMondo( x: number, z: number ): [ number, number ] {
     const lat = Math.max(-0o1, Math.min(0o1, ( z - MONDOZC ) / MONDOD)) * Math.PI / 0o2;
     const lon = ( x - MONDOXC ) / MONDOD * Math.PI;
@@ -847,7 +847,7 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
     const dat = tahaq.data;
     const n = planedaKrado.grandeco;
     const hal = planedaKrado.l6da;
-    const x0 = SKULPTAORIGINO[0o0], z0 = SKULPTAORIGINO[0o1], paso = SKULPTAPASO;
+    const x0 = C2QTSIQ[0o0], z0 = C2QTSIQ[0o1], paso = SKULPTAPASO;
     const rawH = ( wx: number, wz: number ): number => {
       const fx = Math.max(0o0, Math.min(n - 0o1, ( wx - x0 ) / paso));
       const fz = Math.max(0o0, Math.min(n - 0o1, ( wz - z0 ) / paso));
@@ -1468,9 +1468,9 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
       lokalaAktiva = false;
       lokalaTrajtoj = null; lokalaTrajtojFonto = null;
       lokalaTeroKanvaso = null; lokalaTeroKlosilo = "";
-      const centroX = SKULPTAORIGINO[0o0] + ( SKULPTA - 0o1 ) * SKULPTAPASO / 0o2;
-      const centroZ = SKULPTAORIGINO[0o1] + ( SKULPTA - 0o1 ) * SKULPTAPASO / 0o2;
-      const duono = ( SKULPTA - 0o1 ) * SKULPTAPASO / 0o2;
+      const centroX = C2QTSIQ[0o0] + ( C2QPAL6 - 0o1 ) * SKULPTAPASO / 0o2;
+      const centroZ = C2QTSIQ[0o1] + ( C2QPAL6 - 0o1 ) * SKULPTAPASO / 0o2;
+      const duono = ( C2QPAL6 - 0o1 ) * SKULPTAPASO / 0o2;
       const cefo = kf2GeneritaSetlejo()?.hakaxte[0o0];
       if ( cefo ) {
         globoLon = ( cefo.ofsX - centroX ) / duono * Math.PI;

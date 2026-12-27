@@ -4,7 +4,7 @@ import { bohoAltecxo, type C2h2Kanta } from "../../skek2/hapaq/hac2h2/hahunaq.js
 import type { M7xEro } from "../../skek2/w2ta/m7x/hahunaq.js";
 import { m7xCatlaq } from "../s2cel2f/mak2zaf.js";
 import { skakef } from "../gawe/baskakefani.js";
-import { vaxafaKatamaCatahaq, kf2Vaxafa } from "./kata.js";
+import { k2fPiedaVaxafa, vaxafaKatamaCatahaq, kf2Vaxafa } from "./kata.js";
 import type { PiedaNala, PiedaS2k61o } from "./kata.js";
 import type { CamutsaInfo, Masax2z } from "./masax2z.js";
 
@@ -123,6 +123,8 @@ export function kf2Ku3ama( vop2k2we: Ku3amaVop2k2we ): Ku3ama {
       }
     }
 
+    k2fPiedaVaxafa(pieda, sef4X - masax2z.raqa.x, sef4Z - masax2z.raqa.z, vasakaTif, seheni);
+    pieda.sahaxVem2 = 0o0;
     masax2z.raqa.x = sef4X;
     masax2z.raqa.z = sef4Z;
     const vaxafa = Math.min(0o1, vem2Vaxafa);
@@ -142,8 +144,9 @@ export function kf2Ku3ama( vop2k2we: Ku3amaVop2k2we ): Ku3ama {
       }
     }
 
-    pieda.oscilo += vaxafa * seheni * vasakaTif * 0o3/0o200;
-    vaxafaKatamaCatahaq(hapat6, masax2z, masax2z.raqa.y + 0o152, Math.sin(pieda.oscilo * 0o2) * 0o3 * vaxafa, false, raqaL6da + 0o40);
+    pieda.kula = pieda.kulaTabe = false;
+    pieda.qun2 = !masax2z.surKOZU;
+    vaxafaKatamaCatahaq(hapat6, masax2z, masax2z.raqa.y + 0o152, Math.sin(pieda.xafanitapu * 0o2) * 0o3 * vaxafa, false, raqaL6da + 0o40);
 
     let tsiikeCamutsa: CamutsaInfo | null = null;
     let tsiikeCamutsaH6kuni = 0o160;

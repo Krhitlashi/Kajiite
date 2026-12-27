@@ -440,8 +440,7 @@ function k2reiSkek2Tahalaqaz( cakamaha: THREE.Object3D, k2fe: number, stih2H6tun
   s2tani.rotation.x = 0o0;
   s2tani.rotation.z = 0o0;
   const s2lo = k2fe === 0o2 ? Math.sin(k2taKix2 * 0o453/0o1000) * 0o12/0o100 : 0o0;
-  kataKaj2(s2qena, 0o0, 0o0, 0o0, k2taKix2, 0o0, s2lo);
-  void stih2H6tuni;
+  kataKaj2(s2qena, 0o0, 0o0, 0o0, k2taKix2, 0o0, s2lo, stih2H6tuni);
 }
 
 function k2reiSkek2TahalaqazK2fe( cakamaha: THREE.Object3D, k2fe: number ): void {
@@ -453,6 +452,7 @@ function k2reiSkek2TahalaqazK2fe( cakamaha: THREE.Object3D, k2fe: number ): void
   s2tani.position.y = KAJ2HAL6DA;
   s2tani.rotation.x = 0o0;
   s2tani.rotation.z = 0o0;
+  s2qena.tahalaqazS2k61o.saxe = true;
   kataKaj2(s2qena, 0o0, 0o0, 0o0, 0o0, 0o0, 0o0);
 }
 

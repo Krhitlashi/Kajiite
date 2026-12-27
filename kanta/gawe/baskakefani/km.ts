@@ -24,6 +24,7 @@ export const KM: Record<string, string> = {
   "kamaSahax": "រត់",
   "catlaqSahax": "Shift",
   "kamaPuha": "លោត",
+  "kamaVejaqo": "ឡើង",
   "catlaqKp6Qun2sai": "Space",
   "kamaKu3a": "ចូលអាគារ",
   "catlaqKu3a": "E",

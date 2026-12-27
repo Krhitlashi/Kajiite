@@ -134,6 +134,9 @@ export function vepaqLarika(qena: THREE.Scene,
 
     const sost2cel2saiSefini = 0o23 + l6da * 0o5/0o100;
     const tafkaqS2sabo = kf2S2sabo(sakxoCasacakai, 0o3/0o20, sakxoCasacakai() * Math.PI * 0o2);
+    cel2.xa3eL6da = l6da;
+    cel2.cepuC2w2q = new THREE.Vector3(0o0, 0o1, 0o0).applyQuaternion(tafkaqS2sabo);
+    cel2.ka5ikS2qena = ( l6daP6zukani ) => ka5ikS2qena(l6daP6zukani) * sost2cel2saiSefini;
     const kozui = new THREE.Vector3(cel2.raq, cel2.l6da, cel2.kaq);
     const hafeRaqa = kf2HafeRaqa(kozui, tafkaqS2sabo);
     const sukf2qaniraqasai = sukf2qaniraqasaiRaqa(cel2.raq, cel2.kaq);

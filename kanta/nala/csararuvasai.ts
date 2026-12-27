@@ -169,9 +169,13 @@ export function vepaqNalaKozu(
   tsiq: [ number, number ],
   vem2: number,
   enQoxa: ( x: number, z: number ) => boolean,
-  limigita = false,
+  c2qSiraq: number | null = null,
 ): GeneritaT6lima {
-  const planedo = !limigita;
+  const planedo = c2qSiraq === null;
+  const siraq = c2qSiraq ?? 0o0, c2qPal6 = n - siraq * 0o2;
+  const c2qX0 = tsiq[0o0] + siraq * vepat6ni, c2qZ0 = tsiq[0o1] + siraq * vepat6ni;
+  const tsekeC2q = ( raqaKek: number, kaqKek: number, surok: number ): boolean =>
+    Math.min(raqaKek, kaqKek) >= siraq + surok && Math.max(raqaKek, kaqKek) < siraq + c2qPal6 - surok;
   const sKontinento = subRuva(tk2ni, KANALOKONTINENTO);
   const sJaqo = subRuva(tk2ni, KANALOJaqo);
   const sHakhacaht2 = subRuva(tk2ni, KANALOHAKHACAHT2);
@@ -213,7 +217,7 @@ export function vepaqNalaKozu(
         tutul = multoblaFamaf(x / KONTINENTASKALO, z / KONTINENTASKALO, 0o5, sKontinento);
       }
       kontinentajHevem2[id] = tutul;
-      kontinentoj.push(tutul);
+      if ( tsekeC2q(i, j, 0o0) ) kontinentoj.push(tutul);
     }
   }
   kontinentoj.sort(( a, b ) => a - b);
@@ -324,10 +328,10 @@ export function vepaqNalaKozu(
       if ( !c2h2Nala[id] ) continue;
       const h = hal6da[id];
       if ( h < vem2 ) {
-        if ( famaf(x0 / 0o4400 + i, z0 / 0o4400 + j, s1asa1eqai) > 0o1/0o2 ) {
+        if ( famaf(c2qX0 / 0o4400 + i - siraq, c2qZ0 / 0o4400 + j - siraq, s1asa1eqai) > 0o1/0o2 ) {
           habs2[id] = BIOMO1ASA1EQAI;
         } else {
-          habs2[id] = famaf(x0 / 0o4400 + i, z0 / 0o4400 + j, sPlantoj) > 0o1/0o2
+          habs2[id] = famaf(c2qX0 / 0o4400 + i - siraq, c2qZ0 / 0o4400 + j - siraq, sPlantoj) > 0o1/0o2
             ? BIOMOAKVAJPLANTOJ : BIOMOEKVIZETO;
         }
         continue;
@@ -358,7 +362,7 @@ export function vepaqNalaKozu(
       if ( !c2h2Nala[id] ) continue;
       const h = hal6da[id];
       if ( h < vem2 + 0o40 ) { hapaga[id] |= BESTOAKVA; continue; }
-      if ( famaf(i / 0o14, j / 0o14, sHapaga) > 0o70/0o100 ) hapaga[id] |= BESTOPETRELA;
+      if ( famaf(( i - siraq ) / 0o14, ( j - siraq ) / 0o14, sHapaga) > 0o70/0o100 ) hapaga[id] |= BESTOPETRELA;
       const v = ( i > 0o0 && i < n - 0o1 ) ? i - 0o1 : i;
       const w = ( i > 0o0 && i < n - 0o1 ) ? i + 0o1 : i;
       const p = ( j > 0o0 && j < n - 0o1 ) ? j - 0o1 : j;
@@ -389,8 +393,15 @@ export function vepaqNalaKozu(
   }
   hakandidato.sort(( a, b ) => b.h - a.h);
   const hatsiq: LasTsiq[] = [];
-  for ( const k of hakandidato ) {
-    if ( hatsiq.length >= FONTAKVANTO ) break;
+  const tsekeC2qId = ( id: number ): boolean => tsekeC2q(id % n, Math.floor(id / n), 0o1);
+  const c2qHakandidato = hakandidato.filter(c2qKek => tsekeC2qId(c2qKek.id));
+  const c2qPlosteq = c2qHakandidato.length;
+  c2qHakandidato.push(...hakandidato.filter(c2qKek => !tsekeC2qId(c2qKek.id)));
+  let c2qVem2 = 0o0;
+  for ( const [ kek, k ] of c2qHakandidato.entries() ) {
+    if ( kek < c2qPlosteq && hatsiq.length >= FONTAKVANTO ) continue;
+    if ( kek === c2qPlosteq ) c2qVem2 = hatsiq.length;
+    if ( kek >= c2qPlosteq && hatsiq.length - c2qVem2 >= FONTAKVANTO / 0o4 ) break;
     const i = k.id % n, j = ( k.id - i ) / n;
     const x = x0 + i * vepat6ni, z = z0 + j * vepat6ni;
     let troTsiike = false;

@@ -24,6 +24,7 @@ export const EO: Record<string, string> = {
   "kamaSahax": "Kuri",
   "catlaqSahax": "Shift",
   "kamaPuha": "Salti",
+  "kamaVejaqo": "Grimpi",
   "catlaqKp6Qun2sai": "Spaco",
   "kamaKu3a": "Eniri konstruaĵon",
   "catlaqKu3a": "E",

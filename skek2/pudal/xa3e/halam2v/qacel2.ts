@@ -67,6 +67,7 @@ export function vepaqQacel2(qena: THREE.Scene,
   if ( hatCel2.length === 0o0 ) return hasost2cel2sai;
 
   const raqaQoxa = new THREE.Matrix4();
+  const ka5ikS2qena = kf2Sost2cel2saiKa5ik(...LAM2VKA5IK);
   const weh2 = new THREE.Color();
 
   const weh2Cax2loSlaf = [ 0xf0f8e8, 0xe8f0d8, 0xe0e8d0, 0xe8f0e0 ];
@@ -93,6 +94,9 @@ export function vepaqQacel2(qena: THREE.Scene,
     const sukf2qaniraqasai = sukf2qaniraqasaiRaqa(cel2.raq, cel2.kaq);
 
     const sost2cel2saiL6da = l6da * 0o37/0o40;
+    cel2.xa3eL6da = sost2cel2saiL6da;
+    cel2.cepuC2w2q = new THREE.Vector3(0o0, 0o1, 0o0).applyQuaternion(tafkaqS2sabo);
+    cel2.ka5ikS2qena = ( l6daP6zukani ) => ka5ikS2qena(l6daP6zukani) * 0o100;
     raqaQoxa.compose(hafeRaqa(new THREE.Vector3(0o0, sost2cel2saiL6da / 0o2, 0o0)), tafkaqS2sabo, new THREE.Vector3(0o100, sost2cel2saiL6da, 0o100));
     sukf2qaniraqasai.hasost2cel2sai.push(raqaQoxa.clone());
 
@@ -209,7 +213,6 @@ export function vepaqQacel2(qena: THREE.Scene,
   }
 
   const hasukf2qaniSost2cel2sai = xaqadiSost2cel2sai ?? hasost2cel2sai;
-  const ka5ikS2qena = kf2Sost2cel2saiKa5ik(...LAM2VKA5IK);
   for ( const kek of hatSost2cel2sai ) kek.userData.ka5ikS2qena = ka5ikS2qena;
   hasukf2qaniSost2cel2sai.userData.hatSost2cel2sai = hatSost2cel2sai;
   return hasukf2qaniSost2cel2sai;

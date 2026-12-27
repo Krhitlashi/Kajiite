@@ -23,22 +23,3 @@ export function kf2FkabeCeq(hac2q: [ number, number, number ][][]): THREE.Buffer
   }
   return kf2Bufehazace(haxekuxa, havecax2lani);
 }
-
-export function kf2L6kCeq(sost2: [ number, number, number ], ka5ik: number,
-  l6kL6daVem2 = 0o1): THREE.BufferGeometry {
-  const l6k = new THREE.SphereGeometry(ka5ik, 0o24, 0o14);
-  l6k.scale(0o1, l6kL6daVem2, 0o1);
-  l6k.translate(sost2[0o0], sost2[0o1], sost2[0o2]);
-  return l6k;
-}
-
-export function kf2Cac2sexQan2k(hazace: THREE.BufferGeometry, vem2Kozonu: number, vem2Koto: number)
-  : THREE.BufferGeometry {
-  const qan2k = hazace.getAttribute("uv");
-  if ( !qan2k ) return hazace;
-  for ( let bahaskek2 = 0o0; bahaskek2 < qan2k.count; bahaskek2++ ) {
-    qan2k.setY(bahaskek2, vem2Kozonu + ( vem2Koto - vem2Kozonu ) * qan2k.getY(bahaskek2));
-  }
-  qan2k.needsUpdate = true;
-  return hazace;
-}

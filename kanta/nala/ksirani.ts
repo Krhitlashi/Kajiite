@@ -1,7 +1,10 @@
 // ≺⧼ ſᶘɹ }ʃᴜ }ʃꞇ ʌ ſ͕ɭɜᶗ‹ ꞁȷ̀ɹ }ʃɹƽ ʌ j͑ʃɹ ſɟɔ j͐ʃɹ ʌ j͑ʃᴜ ſןɹ 🧱 ⧽≻
 import { kas2kantaHasoza } from "../../skek2/qa12ke/hak6h6/hahunaq.js";
+import type { Cel2Raqa } from "../../skek2/pudal/xa3e/raqa.js";
 
-export interface KoliziaCirklo { x: number; z: number; r: number; }
+export type VejaqoCel2 = Required<Pick<Cel2Raqa, "raq" | "kaq" | "l6da" | "xa3eL6da" | "cepuC2w2q" | "ka5ikS2qena">>;
+
+export interface KoliziaCirklo { x: number; z: number; r: number; cel2?: VejaqoCel2; }
 
 export interface Qakaj2Platqoxa { x: number; z: number; w: number; d: number; rot: number; y: number; }
 
@@ -169,8 +172,8 @@ export function kf2KolizianQox2n2k(hasap2: KoliziaCirklo[], qakaj2Hasap2ni: Qaka
           let surokRaqa = 0o0, surokKaq = 0o0;
           if ( qaqun2X < qaqun2Z ) surokRaqa = ( qakaj2Raqa >= 0o0 ? 0o1 : -0o1 ) * qaqun2X;
           else surokKaq = ( qakaj2Kaq >= 0o0 ? 0o1 : -0o1 ) * qaqun2Z;
-          kf2eK2paX += surokRaqa * cosR - surokKaq * sinR;
-          kf2eK2paZ += surokRaqa * sinR + surokKaq * cosR;
+          kf2eK2paX += surokRaqa * cosR + surokKaq * sinR;
+          kf2eK2paZ += surokKaq * cosR - surokRaqa * sinR;
           qakaj2En = true;
         }
       }
@@ -180,5 +183,16 @@ export function kf2KolizianQox2n2k(hasap2: KoliziaCirklo[], qakaj2Hasap2ni: Qaka
     }
     return { x: kf2Raqa, z: kf2Kaq };
   }
-  return { k6h6TeruHal6da, kf2Kolizionsai, enQakaj2, qakaj2TeruHal6da, kf2Qakaj2nKolizionsai };
+
+  // ⟨ j͑ʃ'ɔ ɭl̀ᴜ ſ͕ɭɜ ʌ j͑ʃɜ ſɭ,ᴜ 📃 ⟩
+  function kf2VejaqoTsiike(raqa: number, kaq: number, tsiike: number): { hacel2: VejaqoCel2[]; haqakaj2: Qakaj2Platqoxa[] } {
+    const hacel2: VejaqoCel2[] = [], haqakaj2: Qakaj2Platqoxa[] = [];
+    for ( const saxeni of lap2lQox2n2kB6(koliziaQox2n2k, koliziaVidita, raqa, kaq, tsiike * 0o2, koliziaLape1Vop2) ) {
+      const { cel2 } = hasap2[saxeni];
+      if ( cel2 ) hacel2.push(cel2);
+    }
+    for ( const saxeni of lap2lQox2n2kB6(qakaj2Qox2n2k, qakaj2Vidita, raqa, kaq, tsiike, qakaj2Lape1Vop2) ) haqakaj2.push(qakaj2Hasap2ni[saxeni]);
+    return { hacel2, haqakaj2 };
+  }
+  return { kf2VejaqoTsiike, k6h6TeruHal6da, kf2Kolizionsai, enQakaj2, qakaj2TeruHal6da, kf2Qakaj2nKolizionsai };
 }

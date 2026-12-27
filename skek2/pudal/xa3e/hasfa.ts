@@ -65,7 +65,7 @@ function vepaqXabeTu5ekaniRaqa(qena: THREE.Scene,
   const pukek = new THREE.MeshStandardMaterial({ map: qumuAsfaG2boCac2sex(pudal), alphaTest: 0o4/0o10, side: THREE.DoubleSide, roughness: 0o1 });
   const xabe = new THREE.InstancedMesh(vepaqAsfaKek(l6da, pudal), pukek, vem2);
 
-  const hatC23u = kf2C23uK6h6(Math.max(0o4, Math.floor(vem2 / 0o20)), 0o60000, sakxoCasacakai, s2tonaK6si);
+  const hatC23u = kf2C23uK6h6(Math.max(0o4, Math.floor(vem2 / 0o20)), 0o74000, sakxoCasacakai, s2tonaK6si);
   const raqaQoxa = new THREE.Matrix4();
   const tafkaqS2sabo = new THREE.Quaternion();
   const tafkaqRaqa = new THREE.Euler();
@@ -77,7 +77,7 @@ function vepaqXabeTu5ekaniRaqa(qena: THREE.Scene,
     const c23u = sakxoC23uRaqa(sakxoCasacakai, hatC23u);
     const raq = c23u.raq;
     const kaq = c23u.kaq;
-    if ( Math.abs(raq) > 0o60000 || Math.abs(kaq) > 0o60000 ) continue;
+    if ( Math.abs(raq) > 0o74000 || Math.abs(kaq) > 0o74000 ) continue;
     if ( hatBs2 && !hatBs2.includes(bs2(raq, kaq)) ) continue;
     if ( s2tonaK6si(raq, kaq) ) continue;
     if ( s2tonaK6h6(raq, kaq, 0o200) ) continue;
@@ -123,13 +123,13 @@ export function vepaqPuf2AsfaXabe(qena: THREE.Scene,
   const neq2qK2fe = hatPudal.map(() => 0o0);
   const haneq2qKp6taf = new N2kKp6taf<[ number, number ]>(0o400);
   let hatsale1a = 0o0;
-  const hatC23u = kf2C23uK6h6(Math.max(0o4, Math.floor(vem2 / 0o20)), 0o60000, sakxoCasacakai, s2tonaK6si);
+  const hatC23u = kf2C23uK6h6(Math.max(0o4, Math.floor(vem2 / 0o20)), 0o74000, sakxoCasacakai, s2tonaK6si);
 
   while ( neq2qK2fe.reduce(( vem2Kozu, vem2Soza ) => vem2Kozu + vem2Soza, 0o0) < vem2 && hatsale1a++ < 0o10000 ) {
     const c23u = sakxoC23uRaqa(sakxoCasacakai, hatC23u);
     const raq = c23u.raq;
     const kaq = c23u.kaq;
-    if ( Math.abs(raq) > 0o60000 || Math.abs(kaq) > 0o60000 ) continue;
+    if ( Math.abs(raq) > 0o74000 || Math.abs(kaq) > 0o74000 ) continue;
     if ( hatBs2 && !hatBs2.includes(bs2(raq, kaq)) ) continue;
     if ( s2tonaK6si(raq, kaq) || s2tonaK6h6(raq, kaq, 0o300) || s2tonaPaq(raq, kaq, 0o300) ) continue;
     let hatsiike = !n2kKfekoc2kai(haneq2qKp6taf, raq, kaq, 0o314 + 0o300);
