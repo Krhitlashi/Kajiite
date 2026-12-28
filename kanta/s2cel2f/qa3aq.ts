@@ -1,30 +1,35 @@
 // ≺⧼ ſ͕ɭᴜ ſ̀ȷᴜȝ 👕 ⧽≻
 
-import { HASOQTE, HATSAQHAXE, TSAQWEH2J, SOZAHUNAQJ, PAT6HUNAQJ,
-  NASCETEUJOJ, NASCETEWEH2J,
-  vefalSoqte, vefalSozaHunaq, vefalPat6Hunaq, vefalNasceteWeh2, vefalNasceteUjo,
-  vefalTsaqHaxe, vefalTsaqWeh2 } from "../../skek2/hasoqte/hasoqte.js";
+import { HASOQTE, HATSAQHAXE, TSAQWEH2J, SOZAHUNAQJ, C2H2HUNAQJ, TAL2TEHUNAQJ, TAL2TEWEH2J, CEQWEH2J, PAT6HUNAQJ,
+  NASCETEUJOJ, NASCETEWEH2J, SOZAH2, vefalTsaqHaxe } from "../../skek2/hasoqte/hasoqte.js";
 import type { Soqte, SoqteHunaq, TsaqHaxe } from "../../skek2/hasoqte/hasoqte.js";
-import { T2BANUWEH2J, T2BANUSEFIJ, vefalT2banuWeh2, vefalT2banuSefi } from "../../skek2/pudal/hamaz/t2banu.js";
-import { weh2Ruva } from "../../skek2/p6kpu/weh2ruva.js";
+import { HABASAK, catsaraHaba, catsaraWeh2Kof, hasoqteP2sa, kofCa3aq, vefalHakekSoqte, vefalWeh2Ca1ara } from "../../skek2/hasoqte/soqte-vop2.js";
+import type { KofHunaq, SoqteMasukf2q } from "../../skek2/hasoqte/soqte-vop2.js";
+import type { SoqteKixHunaq } from "../../skek2/hasoqte/soqte-kix2.js";
+import { T2BANUWEH2J, T2BANUSEFIJ } from "../../skek2/pudal/hamaz/t2banu.js";
+import { HASOQHUNAQ, SOQHUNAQCA3AQ, SOQHUNAQKOTO, soqHunaqP2sa } from "../../skek2/pudal/hamaz/soqhunaq.js";
+import { HATAHALAQAZ, TAHALAQAZHUNAQSAK, tahalaqazHunaqP2sa } from "../../skek2/pudal/hamaz/tahalaqaz-hunaq.js";
+import { HATAMASOQTESAIHUNAQ } from "../../skek2/pudal/hamaz/has2cel2.js";
+import { vefalHatsaqSak } from "../../skek2/pudal/hamaz/1aq.js";
+import type { TsaqSak } from "../../skek2/pudal/hamaz/1aqsak.js";
 import type { S2qena } from "../../skek2/pudal/hamaz.js";
 import { skakef } from "../gawe/baskakefani.js";
 import { k2reiVacepu } from "./nesakf6ni.js";
-import { kf2Ksakap2sa, kf2Ksakat2xa, kf2Vico, ligiHavula, catsaraCax2l } from "./mak2zaf.js";
+import { kf2Ksakap2sa, kf2Ksakat2xa, kf2Vico } from "./mak2zaf.js";
 import { kf2Thala, kf2KsakaSak } from "./thala.js";
-import { kf2TahalaqazCa1ara, k2reiTahalaqazSukf2qi } from "./tahalaqaz-ca1ara.js";
-import type { TahalaqazKanta } from "./tahalaqaz-ca1ara.js";
+import { kf2HunaqSak, kf2Vet6lima, kf2Weh2Kfe, kf2Weh2Vop2 } from "./hunaq-sak.js";
+import { catsaraTsaqSakKek, kf2TsaqSakCa1ara } from "./tsaqsak-ca1ara.js";
+import type { TsaqSakTlak2 } from "./tsaqsak-ca1ara.js";
+import { kf2TahalaqazHunaqCa1ara } from "./tahalaqazhunaq-ca1ara.js";
 import { kf2S2k61o } from "./vula.js";
 import type { S2k61o } from "./vula.js";
 import { kf2S2qenaKix2 } from "../../skek2/hasoqte/s2qena-kix2.js";
-import type { S2qenaKix2 } from "../../skek2/hasoqte/s2qena-kix2.js";
+import type { Kix2RaqaHunaq, S2qenaKix2 } from "../../skek2/hasoqte/s2qena-kix2.js";
 
-export interface S2qenaHaba extends Omit<SoqteMasukf2q, "hatsaqK2fe" | "tsaqWeh2K2fe"> {
+export interface S2qenaHaba {
   soqte: Soqte;
   tsaqHaxe: TsaqHaxe;
-  tsaqHaxeK2fe: number;
-  harWeh2: number;
-  harWeh2K2fe: number;
+  haba: Readonly<SoqteMasukf2q>;
 }
 
 export interface SoqteHasukf2qani {
@@ -45,249 +50,181 @@ export interface SoqteHakama {
   tsekeH6w6ita(): boolean;
 }
 
-export interface SoqteMasukf2q {
-  soqteK2fe: number;
-  hatsaqK2fe: number;
-  tsaqWeh2K2fe: number;
-  sozaHunaqK2fe: number;
-  nasceteWeh2K2fe: number;
-  nasceteUjoK2fe: number;
-  pat6HunaqK2fe: number;
-  pat6Weh2K2fe: number;
-  t2banuK2fe: number;
-  t2banuSefiK2fe: number;
-  sozaWeh2Kof?: [ number, number, number ];
-  nasceteWeh2Kof?: [ number, number ];
-  pat6Weh2Kof?: [ number, number ];
-  harWeh2Kof?: number;
-  t2banuWeh2Kof?: [ number, number ];
-}
 export const HASOQTESXCA3AQ = "aranis-hasoqte";
-
-function k2feP2sa( k2feVop2: unknown, kol2nu: number ): number | null {
-  if ( typeof k2feVop2 !== "number" || !Number.isInteger(k2feVop2) || k2feVop2 < 0o0 || k2feVop2 >= kol2nu ) return null;
-  return k2feVop2;
-}
-
-function weh2KofP2sa( weh2Vop2: unknown ): number | null {
-  if ( typeof weh2Vop2 !== "number" || !Number.isFinite(weh2Vop2) ) return null;
-  const weh2 = Math.floor(weh2Vop2);
-  if ( weh2 < 0o0 || weh2 > 0xffffff ) return null;
-  return weh2;
-}
-
-function weh2KofCa1araP2sa( ca1araVop2: unknown, kol2nu: number ): number[] | null {
-  if ( !Array.isArray(ca1araVop2) || ca1araVop2.length !== kol2nu ) return null;
-  const ca1ara: number[] = [];
-  for ( const weh2Vop2 of ca1araVop2 ) {
-    const weh2 = weh2KofP2sa(weh2Vop2);
-    if ( weh2 === null ) return null;
-    ca1ara.push(weh2);
-  }
-  return ca1ara;
-}
 
 export function vefalVetlaqitanHasoqte(): SoqteMasukf2q | null {
   try {
-    const caqavop2 = localStorage.getItem(HASOQTESXCA3AQ);
-    if ( caqavop2 === null ) return null;
-    const caqavop2Kfe = JSON.parse(caqavop2) as Record<string, unknown>;
-    const soqteK2fe = k2feP2sa(caqavop2Kfe.soqteK2fe, HASOQTE.length);
-    const hatsaqK2fe = k2feP2sa(caqavop2Kfe.hatsaqK2fe, HATSAQHAXE.length);
-    const tsaqWeh2K2fe = k2feP2sa(caqavop2Kfe.tsaqWeh2K2fe, TSAQWEH2J.length);
-    if ( soqteK2fe === null || hatsaqK2fe === null || tsaqWeh2K2fe === null ) return null;
-    const sukf2qani: SoqteMasukf2q = {
-      soqteK2fe,
-      hatsaqK2fe,
-      tsaqWeh2K2fe,
-      sozaHunaqK2fe: k2feP2sa(caqavop2Kfe.sozaHunaqK2fe, SOZAHUNAQJ.length) ?? 0o0,
-      nasceteWeh2K2fe: k2feP2sa(caqavop2Kfe.nasceteWeh2K2fe, NASCETEWEH2J.length) ?? 0o0,
-      nasceteUjoK2fe: k2feP2sa(caqavop2Kfe.nasceteUjoK2fe, NASCETEUJOJ.length) ?? 0o0,
-      pat6HunaqK2fe: k2feP2sa(caqavop2Kfe.pat6HunaqK2fe, PAT6HUNAQJ.length) ?? 0o0,
-      pat6Weh2K2fe: k2feP2sa(caqavop2Kfe.pat6Weh2K2fe, HASOQTE.length) ?? soqteK2fe,
-      t2banuK2fe: k2feP2sa(caqavop2Kfe.t2banuK2fe, T2BANUWEH2J.length) ?? 0o0,
-      t2banuSefiK2fe: k2feP2sa(caqavop2Kfe.t2banuSefiK2fe, T2BANUSEFIJ.length) ?? 0o0,
-    };
-    const sozaWeh2Kof = weh2KofCa1araP2sa(caqavop2Kfe.sozaWeh2Kof, 0o3);
-    if ( sozaWeh2Kof ) sukf2qani.sozaWeh2Kof = [ sozaWeh2Kof[0o0], sozaWeh2Kof[0o1], sozaWeh2Kof[0o2] ];
-    const nasceteWeh2Kof = weh2KofCa1araP2sa(caqavop2Kfe.nasceteWeh2Kof, 0o2);
-    if ( nasceteWeh2Kof ) sukf2qani.nasceteWeh2Kof = [ nasceteWeh2Kof[0o0], nasceteWeh2Kof[0o1] ];
-    const pat6Weh2Kof = weh2KofCa1araP2sa(caqavop2Kfe.pat6Weh2Kof, 0o2);
-    if ( pat6Weh2Kof ) sukf2qani.pat6Weh2Kof = [ pat6Weh2Kof[0o0], pat6Weh2Kof[0o1] ];
-    const harWeh2Kof = weh2KofP2sa(caqavop2Kfe.harWeh2Kof);
-    if ( harWeh2Kof !== null ) sukf2qani.harWeh2Kof = harWeh2Kof;
-    const t2banuWeh2Kof = weh2KofCa1araP2sa(caqavop2Kfe.t2banuWeh2Kof, 0o2);
-    if ( t2banuWeh2Kof ) sukf2qani.t2banuWeh2Kof = [ t2banuWeh2Kof[0o0], t2banuWeh2Kof[0o1] ];
-    return sukf2qani;
+    return hasoqteP2sa(JSON.parse(localStorage.getItem(HASOQTESXCA3AQ) ?? "null"));
   } catch { return null; }
 }
 
-export function vetlaqiHasoqte( sukf2qani: SoqteMasukf2q ): void {
+export function vetlaqiHasoqte( haba: SoqteMasukf2q ): void {
   try {
-    localStorage.setItem(HASOQTESXCA3AQ, JSON.stringify(sukf2qani));
+    localStorage.setItem(HASOQTESXCA3AQ, JSON.stringify(haba));
   } catch {  }
 }
 
-export function vefalHakekSoqte( sukf2qani: SoqteMasukf2q ): Soqte {
-  const soza = vefalSoqte(sukf2qani.soqteK2fe);
-  const nascete = vefalNasceteWeh2(sukf2qani.nasceteWeh2K2fe);
-  const pat6 = vefalSoqte(sukf2qani.pat6Weh2K2fe);
-  const sozaKof = sukf2qani.sozaWeh2Kof;
-  const nasceteKof = sukf2qani.nasceteWeh2Kof;
-  const pat6Kof = sukf2qani.pat6Weh2Kof;
-  return {
-    ksaka: soza.ksaka,
-    soqteWeh2: sozaKof ? sozaKof[0o0] : soza.soqteWeh2,
-    tokhaxesai: sozaKof ? sozaKof[0o1] : soza.tokhaxesai,
-    c2h2: sozaKof ? sozaKof[0o2] : soza.c2h2,
-    nascete: nasceteKof ? nasceteKof[0o0] : nascete.weh2Cax2lo[0o0],
-    nasceteTokhax: nasceteKof ? nasceteKof[0o1] : nascete.weh2Cax2lo[0o1],
-    pat6te: pat6Kof ? pat6Kof[0o0] : pat6.pat6te,
-    pat6Tokhax: pat6Kof ? pat6Kof[0o1] : pat6.tokhaxesai,
-    sozaHunaq: sukf2qani.sozaHunaqK2fe,
-    pat6Hunaq: sukf2qani.pat6HunaqK2fe,
-  };
+// ⟪ ſ͕ɭᴜ ſ̀ȷᴜȝ ʌ ſɭэ ֭ſɭэ 📃 ⟫
+
+type Cax2l = string;
+
+interface Cax2lQaroxema {
+  cax2l: Cax2l;
+  ksaka: string;
+  raqa: Kix2RaqaHunaq;
+  tahalaqaz?: number;
 }
+
+const HAHAVULA: { ksaka: string; hacax2l: readonly Cax2lQaroxema[] }[] = [
+  { ksaka: "cax2lHasoqte", hacax2l: [
+    { cax2l: "wopo", ksaka: "cax2lWopo", raqa: "wopo" }, { cax2l: "soza", ksaka: "cax2lSoza", raqa: "soza" },
+    { cax2l: "nascete", ksaka: "nasceteQaroxema", raqa: "nascete" }, { cax2l: "pat6", ksaka: "pat6Qaroxema", raqa: "pat6" },
+  ] },
+  { ksaka: "cax2lS2qena", hacax2l: [
+    { cax2l: "soqHunaq", ksaka: "cax2lSoqHunaq", raqa: "soq" }, { cax2l: "tez", ksaka: "cax2lTez", raqa: "tez" },
+    { cax2l: "t2banu", ksaka: "t2banuSefiQaroxema", raqa: "t2banu" }, { cax2l: "nazanu", ksaka: "soqHunaqNazanu", raqa: "nazanu" },
+    { cax2l: "lukfenu", ksaka: "soqHunaqLukfenu", raqa: "lukfenu" }, { cax2l: "tsaq", ksaka: "tsaqQaroxema", raqa: "wopo" },
+  ] },
+  { ksaka: "cax2lTahalaqaz", hacax2l: HATAHALAQAZ.map(( { ksaka }, tahalaqaz ) => ( { cax2l: ksaka, ksaka, raqa: ksaka === "kamaVejaqo" ? "soq" : "tahalaqaz", tahalaqaz } )) },
+];
+const HACAX2L = HAHAVULA.flatMap(vulaKek => vulaKek.hacax2l);
+
+// ⟨ j͑ʃɜȝ ʌ ſ͕ɭɜ ı],ᴜ 📃 ⟩
+const HASOQHUNAQCAX2L: Record<Cax2l, string[]> = {
+  soqHunaq: [ "soqHunaqSoq", "soqHunaqKnece", "soqHunaqNasce" ],
+  tez: [ "soqHunaqWopo", "soqHunaqKp6p2", "soqHunaqTus", "soqHunaqW6qa" ],
+  t2banu: [ "soqHunaqT2banu", "soqHunaqTezSak" ],
+  nazanu: [ "soqHunaqNazanu" ],
+  lukfenu: [ "soqHunaqLukfenu" ],
+};
 
 interface SoqteKfe {
   kfe: HTMLElement;
-  hacax2l: HTMLElement;
-  soqteCatsara: HTMLElement;
-  s2qenaCatsara: HTMLElement;
-  tahalaqazCatsara: HTMLElement;
+  hahavula: HTMLElement;
+  hahacax2l: HTMLElement[];
+  hacatsara: Record<Cax2l, HTMLElement>;
+  tsaqSakCatsara: HTMLElement;
+  q2qHate: HTMLElement;
 }
 
-const Hacax2l: [ string, string ][] = [
-  [ "hasoqte", "cax2lHasoqte" ], [ "s2qena", "cax2lS2qena" ], [ "tahalaqaz", "cax2lTahalaqaz" ],
-];
-
-const TAHALAQAZJ: TahalaqazKanta[] = [
-  { ksaka: "tahalaqazTabe", hax2: "○" },
-  { ksaka: "kamaKata", hax2: "⇢" },
-  { ksaka: "kamaSahax", hax2: "⇶" },
-  { ksaka: "kamaPuha", hax2: "↥" },
-  { ksaka: "kamaVejaqo", hax2: "⇑" },
-  { ksaka: "tahalaqazKula", hax2: "≈" },
-  { ksaka: "tahalaqazKulaTabe", hax2: "∿" },
-];
+function kf2Cax2lHate(): HTMLElement {
+  const hate = document.createElement("sabosuc2w2q");
+  hate.className = "cakaxa hasoqteca12na";
+  return hate;
+}
 
 function vepaqSoqteKfon(): SoqteKfe {
-  const kfe = document.createElement("div");
+  const kfe = document.createElement("div"), hahavula = kf2Cax2lHate(), q2qHate = kf2Cax2lHate();
   kfe.className = "hasoqte";
-
-  const hacax2l = document.createElement("sabosuc2w2q");
-  hacax2l.className = "cakaxa hasoqteca12na";
-  for ( const [ cax2l ] of Hacax2l ) {
+  const kf2Haxecsara = (): HTMLElement => {
+    const catsara = document.createElement("div");
+    catsara.className = "haxecsara";
+    return catsara;
+  };
+  const kf2Catsiina = ( hate: HTMLElement, ku3a: () => void ): HTMLButtonElement => {
     const catsiina = document.createElement("button");
     catsiina.type = "button";
-    catsiina.dataset.cax2l = cax2l;
-    hacax2l.appendChild(catsiina);
-  }
-
-  const soqteQaroxema = document.createElement("div");
-  soqteQaroxema.dataset.qaroxema = "hasoqte";
-  const soqteCatsara = document.createElement("div");
-  soqteCatsara.className = "haxecsara";
-  soqteQaroxema.appendChild(soqteCatsara);
-
-  const s2qenaQaroxema = document.createElement("div");
-  s2qenaQaroxema.dataset.qaroxema = "s2qena";
-  const s2qenaCatsara = document.createElement("div");
-  s2qenaCatsara.className = "haxecsara";
-  s2qenaQaroxema.appendChild(s2qenaCatsara);
-
-  const tahalaqazQaroxema = document.createElement("div");
-  tahalaqazQaroxema.dataset.qaroxema = "tahalaqaz";
-  const tahalaqazCatsara = document.createElement("div");
-  tahalaqazCatsara.className = "haxecsara";
-  tahalaqazQaroxema.appendChild(tahalaqazCatsara);
-
-  kfe.append(hacax2l, soqteQaroxema, s2qenaQaroxema, tahalaqazQaroxema);
-  ligiHavula(kfe, Hacax2l[0o0][0o0]);
-  return { kfe, hacax2l, soqteCatsara, s2qenaCatsara, tahalaqazCatsara };
+    catsiina.addEventListener("click", ku3a);
+    hate.appendChild(catsiina);
+    return catsiina;
+  };
+  const hahacax2l = HAHAVULA.map(( { hacax2l } ) => {
+    const cax2lHate = kf2Cax2lHate();
+    let vulaCax2l = hacax2l[0o0].cax2l;
+    kf2Catsiina(hahavula, () => sukf2qiCax2l(vulaCax2l));
+    for ( const { cax2l } of hacax2l ) kf2Catsiina(cax2lHate, () => {
+      vulaCax2l = cax2l;
+      sukf2qiCax2l(cax2l);
+    }).dataset.cax2l = cax2l;
+    return cax2lHate;
+  });
+  const hacatsara = Object.fromEntries(HACAX2L.map(( { cax2l } ) => {
+    const qaroxemaHate = document.createElement("div"), catsara = kf2Haxecsara();
+    qaroxemaHate.dataset.qaroxema = cax2l;
+    qaroxemaHate.appendChild(catsara);
+    return [ cax2l, catsara ];
+  }));
+  kfe.append(hahavula, ...hahacax2l, ...Object.values(hacatsara).map(catsara => catsara.parentElement!), q2qHate);
+  return { kfe, hahavula, hahacax2l, hacatsara, tsaqSakCatsara: kf2Haxecsara(), q2qHate };
 }
 
-type Kixilo = ( soqte: Soqte, hunaq?: "soza" | "nascete" | "pat6" ) => HTMLCanvasElement;
-type TsaqKixilo = ( haxe: TsaqHaxe, weh2?: number ) => HTMLCanvasElement;
-type T2banuKixilo = ( soqte: Soqte, weh2: number | readonly [ number, number ], sefiK2fe: number ) => HTMLCanvasElement;
+// ⟨ ſ͕ɭᴜ ſ̀ȷᴜȝ ʌ j͑ʃw ſɭʞɹȝ 📃 ⟩
+function k2reiCax2l( { hahavula, hahacax2l, hacatsara }: SoqteKfe ): void {
+  HAHAVULA.forEach(( { hacax2l }, kek ) => {
+    const vulaP2sa = hacax2l.some(( { cax2l } ) => cax2l === tikCax2l);
+    hahavula.children[kek].setAttribute("aria-pressed", String(vulaP2sa));
+    hahacax2l[kek].style.display = vulaP2sa ? "" : "none";
+    hacax2l.forEach(( { cax2l }, cax2lKek ) => hahacax2l[kek].children[cax2lKek].setAttribute("aria-pressed", String(cax2l === tikCax2l)));
+  });
+  for ( const [ cax2l, catsara ] of Object.entries(hacatsara) ) catsara.parentElement!.style.display = cax2l === tikCax2l ? "" : "none";
+}
 
-type KofHunaq = "sozaWeh2" | "nasceteWeh2" | "pat6Weh2" | "harWeh2" | "t2banuWeh2";
+function sukf2qiCax2l( cax2l: Cax2l ): void {
+  tikCax2l = cax2l;
+  kofThalaKobe();
+  if ( kfeSoqte ) k2reiCax2l(kfeSoqte);
+  k2reiTahalaqaz();
+  k2reiRaqa();
+  void vetem2iHasoqte();
+}
 
-const KOFHCA3AQ: Record<KofHunaq, keyof SoqteMasukf2q> = {
-  sozaWeh2: "sozaWeh2Kof",
-  nasceteWeh2: "nasceteWeh2Kof",
-  pat6Weh2: "pat6Weh2Kof",
-  harWeh2: "harWeh2Kof",
-  t2banuWeh2: "t2banuWeh2Kof",
-};
+let kfeSoqte: SoqteKfe | null = null;
+let vulaKfe: HTMLElement | null = null;
+let qaroxemaKfe: HTMLElement | null = null;
+let vulaKix2Hate: HTMLElement | null = null;
+let qaroxemaKix2Hate: HTMLElement | null = null;
+let s2qenaKix2: S2qenaKix2 | null = null;
+let tikCax2l: Cax2l = "wopo";
+let tikTahalaqaz = 0o0;
+let tsaqSakKek = 0o0, tsaqSakPeqeKek = true;
+let vepaqVecax2l = false;
+let vula: S2k61o | null = null;
+let qaroxema: S2k61o | null = null;
+let s2qena: S2qena | null = null;
+let laqaziK61e: ( ( vop2lna: string ) => void ) | null = null;
+let tikHaba: SoqteMasukf2q = { ...HABASAK };
+
+function b6tem2Vetlaqitan(): void {
+  tikHaba = vefalVetlaqitanHasoqte() ?? tikHaba;
+}
+
+function vetlaqiCu3un(): void {
+  vetlaqiHasoqte(tikHaba);
+}
+
+let soqteN2k = 0o0;
+
+function k2reiSoqte(): void {
+  cancelAnimationFrame(soqteN2k);
+  soqteN2k = 0o0;
+  s2qenaKix2?.catsara(tikHaba);
+  if ( s2qena ) catsaraHaba(s2qena, tikHaba);
+}
+
+function ganiSoqte(): void {
+  soqteN2k ||= requestAnimationFrame(k2reiSoqte);
+}
+
+const vefalCax2lQaroxema = (): Cax2lQaroxema => HACAX2L.find(( { cax2l } ) => cax2l === tikCax2l)!;
+
+// ⟨ ſɭꞇ ı],ɹ ʌ ɽ͑ʃ'ᴜ ſ͕ɭᴜ 📃 ⟩
+function k2reiRaqa(): void {
+  s2qenaKix2?.catsaraRaqa(vefalCax2lQaroxema().raqa);
+  k2reiTsaqSakKanta();
+}
+
+// ⟪ ᶅſɔ ֭ſɭɹ 📃 ⟫
 
 const KOFHPARTO: Record<KofHunaq, string[]> = {
-  sozaWeh2: [ "weh2KofSoza", "weh2KofTox", "weh2KofC2h2" ],
+  sozaWeh2: [ "weh2KofSoza", "weh2KofTox" ],
+  c2h2Weh2: [ "c2h2Qaroxema", "weh2KofTox" ],
   nasceteWeh2: [ "weh2KofNascete", "weh2KofTox" ],
   pat6Weh2: [ "weh2KofPat6", "weh2KofTox" ],
+  tal2teWeh2: [ "weh2KofTal2teSak", "weh2KofTal2teCiq" ],
   harWeh2: [ "weh2KofHar" ],
   t2banuWeh2: [ "weh2KofTeru", "weh2KofMaltik" ],
+  ceqWeh2: [ "weh2KofCeq" ],
 };
-
-function kf2Weh2Kfe( teru: number, maltik?: number ): HTMLCanvasElement {
-  const weh2Kfe = document.createElement("canvas");
-  weh2Kfe.className = "weh2kfe";
-  weh2Kfe.width = 0o30; weh2Kfe.height = 0o30;
-  const kuns2bana = weh2Kfe.getContext("2d")!;
-  kuns2bana.fillStyle = weh2Ruva(teru);
-  kuns2bana.fillRect(0o0, 0o0, weh2Kfe.width, weh2Kfe.height);
-  if ( maltik !== undefined ) {
-    kuns2bana.fillStyle = weh2Ruva(maltik);
-    kuns2bana.beginPath();
-    kuns2bana.moveTo(weh2Kfe.width, 0o0);
-    kuns2bana.lineTo(weh2Kfe.width, weh2Kfe.height);
-    kuns2bana.lineTo(0o0, weh2Kfe.height);
-    kuns2bana.closePath();
-    kuns2bana.fill();
-  }
-  return weh2Kfe;
-}
-
-function kofVem2Ca1ara( hunaq: KofHunaq, sukf2qani: SoqteMasukf2q ): number[] {
-  if ( hunaq === "sozaWeh2" ) {
-    if ( sukf2qani.sozaWeh2Kof ) return [ ...sukf2qani.sozaWeh2Kof ];
-    const soza = vefalSoqte(sukf2qani.soqteK2fe);
-    return [ soza.soqteWeh2, soza.tokhaxesai, soza.c2h2 ];
-  }
-  if ( hunaq === "nasceteWeh2" ) {
-    if ( sukf2qani.nasceteWeh2Kof ) return [ ...sukf2qani.nasceteWeh2Kof ];
-    const nascete = vefalNasceteWeh2(sukf2qani.nasceteWeh2K2fe);
-    return [ nascete.weh2Cax2lo[0o0], nascete.weh2Cax2lo[0o1] ];
-  }
-  if ( hunaq === "pat6Weh2" ) {
-    if ( sukf2qani.pat6Weh2Kof ) return [ ...sukf2qani.pat6Weh2Kof ];
-    const pat6 = vefalSoqte(sukf2qani.pat6Weh2K2fe);
-    return [ pat6.pat6te, pat6.tokhaxesai ];
-  }
-  if ( hunaq === "harWeh2" ) {
-    return [ sukf2qani.harWeh2Kof ?? vefalTsaqWeh2(sukf2qani.tsaqWeh2K2fe).weh2 ];
-  }
-  if ( sukf2qani.t2banuWeh2Kof ) return [ ...sukf2qani.t2banuWeh2Kof ];
-  const t2banu = vefalT2banuWeh2(sukf2qani.t2banuK2fe);
-  return [ t2banu.weh2Cax2lo[0o0], t2banu.weh2Cax2lo[0o1] ];
-}
-
-function weh2Ksaka( weh2: number ): string {
-  return "#" + ( weh2 & 0xffffff ).toString(0o20).padStart(0o6, "0");
-}
-
-function weh2P2sa( ca3aq: string ): number | null {
-  const s2banani = ca3aq.trim();
-  const kpapa = /^#?([0-9a-f]{6})$/i.exec(s2banani);
-  if ( kpapa ) return parseInt(kpapa[0o1], 0o20);
-  const kpapa3 = /^#?([0-9a-f]{3})$/i.exec(s2banani);
-  if ( kpapa3 ) {
-    const kofCa3aq = kpapa3[0o1];
-    return parseInt(kofCa3aq[0o0] + kofCa3aq[0o0] + kofCa3aq[0o1] + kofCa3aq[0o1]
-      + kofCa3aq[0o2] + kofCa3aq[0o2], 0o20);
-  }
-  return null;
-}
 
 let kofThala: { kfe: HTMLElement; hunaq: KofHunaq } | null = null;
 
@@ -299,52 +236,25 @@ function kofThalaKobe(): void {
 }
 
 function kofSukf2qiPart( hunaq: KofHunaq, partoK2fe: number, weh2: number ): void {
-  if ( hunaq === "harWeh2" ) tikHaba.harWeh2Kof = weh2;
-  else if ( hunaq === "sozaWeh2" && tikHaba.sozaWeh2Kof ) tikHaba.sozaWeh2Kof[partoK2fe] = weh2;
-  else if ( hunaq === "nasceteWeh2" && tikHaba.nasceteWeh2Kof ) tikHaba.nasceteWeh2Kof[partoK2fe] = weh2;
-  else if ( hunaq === "pat6Weh2" && tikHaba.pat6Weh2Kof ) tikHaba.pat6Weh2Kof[partoK2fe] = weh2;
-  else if ( hunaq === "t2banuWeh2" && tikHaba.t2banuWeh2Kof ) tikHaba.t2banuWeh2Kof[partoK2fe] = weh2;
-  tikSoqte = vefalHakekSoqte(tikHaba);
-  k2reiSoqte();
-  vetlaqiCu3un();
+  const ca1ara = vefalWeh2Ca1ara(hunaq, tikHaba);
+  ca1ara[partoK2fe] = weh2;
+  catsaraWeh2Kof(hunaq, tikHaba, ca1ara);
+  ganiSoqte();
 }
 
 function kofThalaH6w6i( hunaq: KofHunaq ): void {
   kofThalaKobe();
-  const ca1ara = kofVem2Ca1ara(hunaq, tikHaba);
+  const ca1ara = vefalWeh2Ca1ara(hunaq, tikHaba);
   const kfe = document.createElement("thala");
   kfe.className = "n2tase aih";
   kfe.setAttribute("popover", "auto");
   kfe.appendChild(kf2KsakaSak(skakef("weh2KofQaroxema")));
-  KOFHPARTO[hunaq].forEach(( partoKsaka, partoK2fe ) => {
-    const vesefestaf = document.createElement("ciihii");
-    const ksakaHate = document.createElement("label");
-    ksakaHate.textContent = skakef(partoKsaka);
-    const vop2Hate = document.createElement("input");
-    vop2Hate.type = "text";
-    vop2Hate.autocomplete = "off";
-    vop2Hate.spellcheck = false;
-    vop2Hate.maxLength = 0o10;
-    vop2Hate.size = 0o10;
-    vop2Hate.value = weh2Ksaka(ca1ara[partoK2fe]);
-    vop2Hate.addEventListener("input", () => {
-      const weh2 = weh2P2sa(vop2Hate.value);
-      if ( weh2 === null ) return;
+  KOFHPARTO[hunaq].forEach(( partoKsaka, partoK2fe ) => kfe.appendChild(kf2Weh2Vop2(partoKsaka, ca1ara[partoK2fe],
+    weh2 => kofSukf2qiPart(hunaq, partoK2fe, weh2), weh2 => {
       kofSukf2qiPart(hunaq, partoK2fe, weh2);
-    });
-    vop2Hate.addEventListener("change", () => {
-      const weh2 = weh2P2sa(vop2Hate.value);
-      const ca1araVem2 = kofVem2Ca1ara(hunaq, tikHaba);
-      if ( weh2 === null ) {
-        vop2Hate.value = weh2Ksaka(ca1araVem2[partoK2fe]);
-        return;
-      }
-      kofSukf2qiPart(hunaq, partoK2fe, weh2);
+      vetlaqiCu3un();
       void vetem2iHasoqte();
-    });
-    vesefestaf.append(ksakaHate, vop2Hate);
-    kfe.appendChild(vesefestaf);
-  });
+    })));
   kfe.addEventListener("toggle", () => {
     if ( kfe.matches(":popover-open") ) return;
     if ( kofThala?.kfe === kfe ) kofThala = null;
@@ -357,15 +267,8 @@ function kofThalaH6w6i( hunaq: KofHunaq ): void {
 }
 
 function kofH6w6i( hunaq: KofHunaq ): void {
-  if ( tikHaba[KOFHCA3AQ[hunaq]] === undefined ) {
-    const ca1ara = kofVem2Ca1ara(hunaq, tikHaba);
-    if ( hunaq === "sozaWeh2" ) tikHaba.sozaWeh2Kof = [ ca1ara[0o0], ca1ara[0o1], ca1ara[0o2] ];
-    else if ( hunaq === "nasceteWeh2" ) tikHaba.nasceteWeh2Kof = [ ca1ara[0o0], ca1ara[0o1] ];
-    else if ( hunaq === "pat6Weh2" ) tikHaba.pat6Weh2Kof = [ ca1ara[0o0], ca1ara[0o1] ];
-    else if ( hunaq === "harWeh2" ) tikHaba.harWeh2Kof = ca1ara[0o0];
-    else tikHaba.t2banuWeh2Kof = [ ca1ara[0o0], ca1ara[0o1] ];
-    tikSoqte = vefalHakekSoqte(tikHaba);
-    k2reiSoqte();
+  if ( tikHaba[kofCa3aq(hunaq)] === undefined ) {
+    catsaraWeh2Kof(hunaq, tikHaba, vefalWeh2Ca1ara(hunaq, tikHaba));
     laqaziK61e?.(skakef("weh2Qaroxema"));
     vetlaqiCu3un();
     void vetem2iHasoqte();
@@ -374,221 +277,257 @@ function kofH6w6i( hunaq: KofHunaq ): void {
 }
 
 function kf2KofThala( hunaq: KofHunaq ): HTMLElement {
-  if ( tikHaba[KOFHCA3AQ[hunaq]] === undefined ) {
-    return kf2Thala(kf2KsakaSak(skakef("weh2Kof")), [], () => kofH6w6i(hunaq), false);
-  }
-  const ca1ara = kofVem2Ca1ara(hunaq, tikHaba);
-  return kf2Thala(kf2KsakaSak(""), [
-    kf2Weh2Kfe(ca1ara[0o0], ca1ara[0o1]),
-  ], () => kofH6w6i(hunaq), true);
+  if ( tikHaba[kofCa3aq(hunaq)] === undefined ) return kf2Thala(kf2KsakaSak(skakef("weh2Kof")), [], () => kofH6w6i(hunaq), false);
+  const ca1ara = vefalWeh2Ca1ara(hunaq, tikHaba);
+  return kf2Thala(kf2KsakaSak(""), [ kf2Weh2Kfe(ca1ara[0o0], ca1ara[0o1]) ], () => kofH6w6i(hunaq), true);
 }
 
-function vetem2iSoqteCa1arojn( kfeSoqte: SoqteKfe, sukf2qani: SoqteMasukf2q, kf2SoqteKix2: Kixilo,
-  kf2TsaqKix2: TsaqKixilo, kf2T2banuKix2: T2banuKixilo ): void {
-  const kf2SakVico = ( kfeni: HTMLElement, ksaka: string, ksakat2xa?: string ): HTMLElement => {
-    kfeni.appendChild(ksakat2xa ? kf2Ksakat2xa(ksakat2xa) : kf2Ksakap2sa(ksaka));
-    const vico = kf2Vico();
-    kfeni.appendChild(vico);
-    return vico;
-  };
-  const kf2KixSoqte = ( k2fe: Partial<SoqteMasukf2q> ): Soqte =>
-    vefalHakekSoqte({ ...sukf2qani, ...k2fe });
-  const kf2HunaqSoqteK2fe = ( hunaq: "sozaHunaq" | "pat6Hunaq" | "nasceteUjo", k2fe: number ): Partial<SoqteMasukf2q> =>
-    hunaq === "sozaHunaq" ? { sozaHunaqK2fe: k2fe }
-      : hunaq === "pat6Hunaq" ? { pat6HunaqK2fe: k2fe } : { nasceteUjoK2fe: k2fe };
-  const kf2HunaqVico = ( kfeni: HTMLElement, ksaka: string, hunaqCa1ara: SoqteHunaq[],
-    hunaq: "sozaHunaq" | "pat6Hunaq" | "nasceteUjo", hunaqK2fe: number, pudal: "soza" | "pat6" | "nascete" ): void => {
-    const vico = kf2SakVico(kfeni, ksaka);
-    hunaqCa1ara.forEach(( haxe, k2fe ) => {
-      vico.appendChild(kf2Thala(kf2KsakaSak(skakef(haxe.ksaka)), [
-        kf2SoqteKix2(kf2KixSoqte(kf2HunaqSoqteK2fe(hunaq, k2fe)), pudal),
-      ], () => sukf2qi(hunaq, k2fe), k2fe === hunaqK2fe));
-    });
-  };
-  const kf2Weh2Vico = < Weh2Vop2 >( kfeni: HTMLElement, ksaka: string,
-    hunaq: KofHunaq, hunaqK2fe: number,
-    weh2J: readonly Weh2Vop2[], weh2Ca1ara: ( vop2: Weh2Vop2 ) => readonly number[] ): void => {
-    const vico = kf2SakVico(kfeni, ksaka, "weh2Qaroxema");
-    weh2J.forEach(( weh2Vop2, weh2K2fe ) => {
-      const ca1ara = weh2Ca1ara(weh2Vop2);
-      vico.appendChild(kf2Thala(kf2KsakaSak(""), [
-        kf2Weh2Kfe(ca1ara[0o0], ca1ara[0o1]),
-      ], () => sukf2qi(hunaq, weh2K2fe),
-      weh2K2fe === hunaqK2fe && sukf2qani[KOFHCA3AQ[hunaq]] === undefined));
-    });
-    vico.appendChild(kf2KofThala(hunaq));
-  };
+// ⟪ j͑ʃw ſɭʞɹȝ 📃 ⟫
 
-  kfeSoqte.soqteCatsara.innerHTML = "";
-  kf2HunaqVico(kfeSoqte.soqteCatsara, "sozaQaroxema", SOZAHUNAQJ,
-    "sozaHunaq", sukf2qani.sozaHunaqK2fe, "soza");
-  kf2Weh2Vico(kfeSoqte.soqteCatsara, "sozaWeh2Qaroxema", "sozaWeh2", sukf2qani.soqteK2fe,
-    HASOQTE, soqte => [ soqte.soqteWeh2, soqte.tokhaxesai ]);
-  kf2HunaqVico(kfeSoqte.soqteCatsara, "nasceteQaroxema", NASCETEUJOJ,
-    "nasceteUjo", sukf2qani.nasceteUjoK2fe, "nascete");
-  kf2Weh2Vico(kfeSoqte.soqteCatsara, "nasceteWeh2Qaroxema", "nasceteWeh2", sukf2qani.nasceteWeh2K2fe,
-    NASCETEWEH2J, nascete => nascete.weh2Cax2lo);
-  kf2HunaqVico(kfeSoqte.soqteCatsara, "pat6Qaroxema", PAT6HUNAQJ,
-    "pat6Hunaq", sukf2qani.pat6HunaqK2fe, "pat6");
-  kf2Weh2Vico(kfeSoqte.soqteCatsara, "pat6Weh2Qaroxema", "pat6Weh2", sukf2qani.pat6Weh2K2fe,
-    HASOQTE, soqte => [ soqte.pat6te, soqte.tokhaxesai ]);
+type HunaqK2fe = "sozaHunaqK2fe" | "c2h2HunaqK2fe" | "nasceteUjoK2fe" | "pat6HunaqK2fe" | "tal2teHunaqK2fe" | "t2banuSefiK2fe" | "hatsaqK2fe";
+const KOFHK2FE = {
+  sozaWeh2: "soqteK2fe", c2h2Weh2: "c2h2Weh2K2fe", nasceteWeh2: "nasceteWeh2K2fe", pat6Weh2: "pat6Weh2K2fe",
+  tal2teWeh2: "tal2teWeh2K2fe", harWeh2: "tsaqWeh2K2fe", t2banuWeh2: "t2banuK2fe", ceqWeh2: "ceqWeh2K2fe",
+} as const satisfies Record<KofHunaq, keyof SoqteMasukf2q>;
 
-  kfeSoqte.s2qenaCatsara.innerHTML = "";
-  const haxeVico = kf2SakVico(kfeSoqte.s2qenaCatsara, "tsaqQaroxema");
-  HATSAQHAXE.forEach(( haxe, harK2fe ) => {
-    haxeVico.appendChild(kf2Thala(kf2KsakaSak(skakef(haxe.ksaka)), [
-      kf2TsaqKix2(haxe, vefalTsaqWeh2(sukf2qani.tsaqWeh2K2fe).weh2),
-    ], () => sukf2qi("tsaq", harK2fe), harK2fe === sukf2qani.hatsaqK2fe));
-  });
-  kf2Weh2Vico(kfeSoqte.s2qenaCatsara, "harWeh2Qaroxema", "harWeh2", sukf2qani.tsaqWeh2K2fe,
-    TSAQWEH2J, harWeh2 => [ harWeh2.weh2 ]);
-  const t2banuWeh2Vem2 = kofVem2Ca1ara("t2banuWeh2", sukf2qani);
-  const t2banuWeh2Vem2T2x = [ t2banuWeh2Vem2[0o0], t2banuWeh2Vem2[0o1] ] as [ number, number ];
-  const t2banuSefiVico = kf2SakVico(kfeSoqte.s2qenaCatsara, "t2banuSefiQaroxema");
-  T2BANUSEFIJ.forEach(( sefi, sefiK2fe ) => {
-    t2banuSefiVico.appendChild(kf2Thala(kf2KsakaSak(skakef(sefi.ksaka)), [
-      kf2T2banuKix2(kf2KixSoqte({ t2banuSefiK2fe: sefiK2fe }), t2banuWeh2Vem2T2x, sefiK2fe),
-    ], () => sukf2qi("t2banuSefi", sefiK2fe), sefiK2fe === sukf2qani.t2banuSefiK2fe));
-  });
-  kf2Weh2Vico(kfeSoqte.s2qenaCatsara, "t2banuWeh2Qaroxema", "t2banuWeh2", sukf2qani.t2banuK2fe,
-    T2BANUWEH2J, t2banu => t2banu.weh2Cax2lo);
-}
-
-let kfeSoqte: SoqteKfe | null = null;
-let vulaKfe: HTMLElement | null = null;
-let qaroxemaKfe: HTMLElement | null = null;
-let vulaKix2Hate: HTMLElement | null = null;
-let qaroxemaKix2Hate: HTMLElement | null = null;
-let s2qenaKix2: S2qenaKix2 | null = null;
-let tikTahalaqaz = 0o0;
-let vepaqVecax2l = false;
-let vula: S2k61o | null = null;
-let qaroxema: S2k61o | null = null;
-let s2qena: S2qena | null = null;
-let laqaziK61e: ( ( vop2lna: string ) => void ) | null = null;
-
-const HABASAK: SoqteMasukf2q = {
-  soqteK2fe: 0o0, hatsaqK2fe: 0o0, tsaqWeh2K2fe: 0o0,
-  sozaHunaqK2fe: 0o0, nasceteWeh2K2fe: 0o0, nasceteUjoK2fe: 0o0,
-  pat6HunaqK2fe: 0o0, pat6Weh2K2fe: 0o0, t2banuK2fe: 0o0,
-  t2banuSefiK2fe: 0o0,
-};
-let tikHaba: SoqteMasukf2q = { ...HABASAK };
-let tikSoqte = HASOQTE[0o0], tikHarHaxe = HATSAQHAXE[0o0], tikHarWeh2 = TSAQWEH2J[0o0].weh2;
-
-function b6tem2Vetlaqitan(): void {
-  const vetlaqita = vefalVetlaqitanHasoqte();
-  if ( vetlaqita !== null ) tikHaba = vetlaqita;
-  tikSoqte = vefalHakekSoqte(tikHaba);
-  tikHarHaxe = vefalTsaqHaxe(tikHaba.hatsaqK2fe);
-  tikHarWeh2 = vefalTsaqWeh2(tikHaba.tsaqWeh2K2fe).weh2;
-}
-
-function vetem2iTahalaqazCa1ara( kfeSoqte: SoqteKfe ): void {
-  kfeSoqte.tahalaqazCatsara.innerHTML = "";
-  kfeSoqte.tahalaqazCatsara.appendChild(kf2TahalaqazCa1ara(TAHALAQAZJ, tikTahalaqaz, laqaziTahalaqaz));
-}
-
-function vetem2iTahalaqazSukf2qi(): void {
-  if ( !kfeSoqte ) return;
-  k2reiTahalaqazSukf2qi(kfeSoqte.tahalaqazCatsara, tikTahalaqaz);
-}
-
-function laqaziTahalaqaz( k2fe: number ): void {
-  if ( k2fe < 0o0 || k2fe >= TAHALAQAZJ.length ) return;
-  tikTahalaqaz = k2fe;
-  s2qenaKix2?.tahalaqaz(tikTahalaqaz);
-  vetem2iTahalaqazSukf2qi();
-}
-
-function k2reiSoqte(): void {
-  const harWeh2Vem2 = tikHaba.harWeh2Kof ?? tikHarWeh2;
-  const t2banuVem2 = tikHaba.t2banuWeh2Kof ?? tikHaba.t2banuK2fe;
-  s2qenaKix2?.catsara(tikSoqte, tikHarHaxe, harWeh2Vem2, t2banuVem2, tikHaba.t2banuSefiK2fe);
-  if ( !s2qena ) return;
-  s2qena.catsaraSoqte(tikSoqte);
-  s2qena.catsaraTsaqHaxe(tikHarHaxe);
-  s2qena.catsara1aqWeh2(harWeh2Vem2);
-  s2qena.catsara2banu(t2banuVem2, tikHaba.t2banuSefiK2fe);
-}
-
-function vetlaqiCu3un(): void {
-  vetlaqiHasoqte(tikHaba);
-}
-
-type Sukf2qaHunaq = "sozaHunaq" | "sozaWeh2" | "nasceteWeh2" | "nasceteUjo"
-  | "pat6Hunaq" | "pat6Weh2" | "tsaq" | "harWeh2" | "t2banuSefi" | "t2banuWeh2";
-
-function ksakaDe( hunaq: Sukf2qaHunaq, k2fe: number ): string {
-  if ( hunaq === "sozaHunaq" ) return vefalSozaHunaq(k2fe).ksaka;
-  if ( hunaq === "sozaWeh2" ) return vefalSoqte(k2fe).ksaka;
-  if ( hunaq === "nasceteWeh2" ) return vefalNasceteWeh2(k2fe).ksaka;
-  if ( hunaq === "nasceteUjo" ) return vefalNasceteUjo(k2fe).ksaka;
-  if ( hunaq === "pat6Hunaq" ) return vefalPat6Hunaq(k2fe).ksaka;
-  if ( hunaq === "pat6Weh2" ) return vefalSoqte(k2fe).ksaka;
-  if ( hunaq === "tsaq" ) return vefalTsaqHaxe(k2fe).ksaka;
-  if ( hunaq === "harWeh2" ) return vefalTsaqWeh2(k2fe).ksaka;
-  if ( hunaq === "t2banuSefi" ) return vefalT2banuSefi(k2fe).ksaka;
-  return vefalT2banuWeh2(k2fe).ksaka;
-}
-
-function sukf2qi( hunaq: Sukf2qaHunaq, k2fe: number ): void {
+function sukf2qi( ksaka: string, k2fHaba: () => void ): void {
   kofThalaKobe();
-  if ( hunaq === "sozaHunaq" ) tikHaba.sozaHunaqK2fe = k2fe;
-  else if ( hunaq === "sozaWeh2" ) {
-    tikHaba.soqteK2fe = k2fe;
-    delete tikHaba.sozaWeh2Kof;
-  } else if ( hunaq === "nasceteWeh2" ) {
-    tikHaba.nasceteWeh2K2fe = k2fe;
-    delete tikHaba.nasceteWeh2Kof;
-  } else if ( hunaq === "nasceteUjo" ) tikHaba.nasceteUjoK2fe = k2fe;
-  else if ( hunaq === "pat6Hunaq" ) tikHaba.pat6HunaqK2fe = k2fe;
-  else if ( hunaq === "pat6Weh2" ) {
-    tikHaba.pat6Weh2K2fe = k2fe;
-    delete tikHaba.pat6Weh2Kof;
-  } else if ( hunaq === "tsaq" ) tikHaba.hatsaqK2fe = k2fe;
-  else if ( hunaq === "harWeh2" ) {
-    tikHaba.tsaqWeh2K2fe = k2fe;
-    delete tikHaba.harWeh2Kof;
-  } else if ( hunaq === "t2banuSefi" ) tikHaba.t2banuSefiK2fe = k2fe;
-  else {
-    tikHaba.t2banuK2fe = k2fe;
-    delete tikHaba.t2banuWeh2Kof;
-  }
-  tikSoqte = vefalHakekSoqte(tikHaba);
-  tikHarHaxe = vefalTsaqHaxe(tikHaba.hatsaqK2fe);
-  tikHarWeh2 = vefalTsaqWeh2(tikHaba.tsaqWeh2K2fe).weh2;
+  k2fHaba();
   k2reiSoqte();
-  laqaziK61e?.(skakef(ksakaDe(hunaq, k2fe)));
+  laqaziK61e?.(skakef(ksaka));
   vetlaqiCu3un();
-  vetem2iHasoqte();
+  void vetem2iHasoqte();
 }
 
-function tlak2Havula(): void {
-  if ( !kfeSoqte ) return;
-  for ( const [ cax2l, ca3aq ] of Hacax2l ) {
-    const catsiina = kfeSoqte.hacax2l.querySelector<HTMLElement>(`button[data-cax2l="${cax2l}"]`);
-    if ( catsiina ) catsiina.textContent = skakef(ca3aq);
-  }
-  const c2w2k = kfeSoqte.hacax2l.querySelector<HTMLElement>("button[data-cax2l][aria-pressed='true']");
-  catsaraCax2l(kfeSoqte.kfe, c2w2k?.dataset.cax2l || Hacax2l[0o0][0o0]);
+function kf2HunaqVico( ksaka: string, hunaqCa1ara: readonly SoqteHunaq[], hunaqK2fe: HunaqK2fe, kf2Kix: ( haba: SoqteMasukf2q, k2fe: number ) => HTMLCanvasElement ): HTMLElement[] {
+  const vico = kf2Vico();
+  hunaqCa1ara.forEach(( haxe, k2fe ) => vico.appendChild(kf2Thala(kf2KsakaSak(skakef(haxe.ksaka)),
+    [ kf2Kix({ ...tikHaba, [hunaqK2fe]: k2fe }, k2fe) ], () => sukf2qi(haxe.ksaka, () => { tikHaba[hunaqK2fe] = k2fe; }), k2fe === tikHaba[hunaqK2fe])));
+  return [ kf2Ksakap2sa(ksaka), vico ];
 }
+
+function kf2Weh2Vico< Weh2Vop2 extends SoqteHunaq >( hunaq: KofHunaq, weh2J: readonly Weh2Vop2[], weh2Ca1ara: ( vop2: Weh2Vop2 ) => readonly number[], ksaka?: string ): HTMLElement[] {
+  const vico = kf2Vico(), k2feCa3aq = KOFHK2FE[hunaq], ca3aq = kofCa3aq(hunaq);
+  weh2J.forEach(( weh2Vop2, k2fe ) => {
+    const ca1ara = weh2Ca1ara(weh2Vop2);
+    vico.appendChild(kf2Thala(kf2KsakaSak(""), [ kf2Weh2Kfe(ca1ara[0o0], ca1ara[0o1]) ], () => sukf2qi(weh2Vop2.ksaka, () => {
+      tikHaba[k2feCa3aq] = k2fe;
+      delete tikHaba[ca3aq];
+    }), k2fe === tikHaba[k2feCa3aq] && tikHaba[ca3aq] === undefined));
+  });
+  vico.appendChild(kf2KofThala(hunaq));
+  return [ ksaka ? kf2Ksakap2sa(ksaka) : kf2Ksakat2xa("weh2Qaroxema"), vico ];
+}
+
+// ⟪ j͑ʃɜȝ ʌ ſ͕ɭɜ ı],ᴜ 📃 ⟫
+
+function kf2TosaxVet6lima( ksaka: string, tosax: () => void ): HTMLElement {
+  return kf2Vet6lima(ksaka, () => {
+    tosax();
+    k2reiSoqte();
+    vetlaqiCu3un();
+    void vetem2iHasoqte();
+  });
+}
+
+function kf2VopHunaqSak( ca3aq: "soqHunaq" | "tamasoqtesaiHunaq", ksaka: string, kek: number, sak: readonly number[], kozonu: number, koto: number ): HTMLElement {
+  return kf2HunaqSak(ksaka, kozonu, koto, tikHaba[ca3aq]?.[kek] ?? sak[kek], vem2 => {
+    const hunaq = [ ...( tikHaba[ca3aq] ?? sak ) ];
+    hunaq[kek] = vem2;
+    tikHaba[ca3aq] = hunaq;
+    ganiSoqte();
+  }, vetlaqiCu3un);
+}
+
+function kf2SoqHunaqCa1ara( cax2l: Cax2l ): HTMLElement[] {
+  const sak = SOQHUNAQCA3AQ.map(() => 0o0), hasoqHunaq = HASOQHUNAQ.filter(( { ksaka } ) => HASOQHUNAQCAX2L[cax2l].includes(ksaka));
+  return [ ...hasoqHunaq.flatMap(( { ksaka, hunaqCa1ara } ) => [ kf2Ksakap2sa(ksaka),
+    ...hunaqCa1ara.map(hunaq => kf2VopHunaqSak("soqHunaq", hunaq, SOQHUNAQCA3AQ.indexOf(hunaq), sak, -SOQHUNAQKOTO, SOQHUNAQKOTO)) ]), kf2TosaxVet6lima("soqHunaqTosax", () => {
+      const hunaq = soqHunaqP2sa(tikHaba.soqHunaq?.map(( vem2, kek ) => hasoqHunaq.some(( { hunaqCa1ara } ) => hunaqCa1ara.includes(SOQHUNAQCA3AQ[kek])) ? 0o0 : vem2));
+      if ( hunaq ) tikHaba.soqHunaq = hunaq;
+      else delete tikHaba.soqHunaq;
+    }) ];
+}
+
+// ⟨ ɭʃᴜ ŋᷠᴜ j͑ʃɜȝ ɭʃɔ ʌ ſ͕ɭɜ ı],ᴜ 📃 ⟩
+function kf2TamasoqtesaiCa1ara(): HTMLElement[] {
+  if ( tikHaba.sozaHunaqK2fe === SOZAH2 ) return [];
+  const sak = HATAMASOQTESAIHUNAQ.map(hunaq => hunaq.sak);
+  return [ kf2Ksakat2xa("tamasoqtesaiQaroxema"), ...HATAMASOQTESAIHUNAQ.map(( { ca3aq, kozonu, koto }, kek ) => kf2VopHunaqSak("tamasoqtesaiHunaq", ca3aq, kek, sak, kozonu, koto)),
+    kf2TosaxVet6lima("tamasoqtesaiTosax", () => { delete tikHaba.tamasoqtesaiHunaq; }) ];
+}
+
+// ⟪ ſᶘᴜȝ ʌ j͑ʃᴜƽ 📃 ⟫
+
+const vefalHasak = (): readonly TsaqSak[] => tikHaba.tsaqSak ?? vefalHatsaqSak(vefalTsaqHaxe(tikHaba.hatsaqK2fe).ksaka);
+
+function sukf2qiTsaqSak( kek: number ): void {
+  catsaraTsaqSak(vefalHasak().map(sak => [ ...sak ]), kek, "vetem2i");
+}
+
+function catsaraTsaqSak( hasak: number[][], kek: number, tlak2: TsaqSakTlak2 ): void {
+  const saxe = tikHaba.tsaqSak === undefined;
+  tikHaba.tsaqSak = hasak;
+  tsaqSakKek = kek;
+  k2reiTsaqSakKanta();
+  ganiSoqte();
+  if ( tlak2 === "kata" ) return;
+  vetlaqiCu3un();
+  if ( saxe ) void vetem2iHasoqte();
+  else if ( tlak2 === "vetem2i" ) void vetem2iTsaqSak();
+}
+
+function k2reiTsaqSakKanta(): void {
+  const hasak = vefalHasak();
+  s2qenaKix2?.catsaraTsaqSak(tikCax2l !== "tsaq" ? null : {
+    hasak, kek: tikHaba.tsaqSak ? tsaqSakKek : -0o1, sukf2qi: sukf2qiTsaqSak,
+    kata: ( sak, koto ) => catsaraTsaqSak(catsaraTsaqSakKek({ hasak, kek: tsaqSakKek, peqe: tsaqSakPeqeKek, harWeh2: 0o0 }, sak), tsaqSakKek, koto ? "vetem2i" : "kata"),
+  });
+}
+
+async function vetem2iTsaqSak(): Promise<void> {
+  const kfe = kfeSoqte, { kf2TsaqSakKix } = await ( tsaqKix2P2sa ??= import("../../skek2/hasoqte/tsaq-kix2.js") );
+  if ( !kfe || kfe !== kfeSoqte ) return;
+  const hasak = vefalHasak();
+  tsaqSakKek = Math.min(tsaqSakKek, hasak.length - 0o1);
+  kfe.tsaqSakCatsara.replaceChildren(...kf2TsaqSakCa1ara({ hasak, kek: tikHaba.tsaqSak ? tsaqSakKek : -0o1, peqe: tsaqSakPeqeKek, harWeh2: vefalWeh2Ca1ara("harWeh2", tikHaba)[0o0] }, {
+    sukf2qi: sukf2qiTsaqSak,
+    catsara: catsaraTsaqSak,
+    peqe: peqe => {
+      tsaqSakPeqeKek = peqe;
+      void vetem2iTsaqSak();
+    },
+    kix: kf2TsaqSakKix,
+  }));
+  k2reiVacepu();
+}
+
+// ⟪ ſɟᴜ j͑ʃ'ɜ ſןɹ ʌ }ʃɔ ſ͕ɭɹȝ 📃 ⟫
+
+const Q2QKOTO = 0o1000000;
+
+function neq2qHasoqte(): void {
+  const cavop2 = URL.createObjectURL(new Blob([ JSON.stringify(tikHaba, null, 0o2) ], { type: "application/json" }));
+  const k6h6 = document.createElement("a");
+  k6h6.href = cavop2;
+  k6h6.download = HASOQTESXCA3AQ + ".json";
+  k6h6.click();
+  setTimeout(() => URL.revokeObjectURL(cavop2), 0o1000);
+}
+
+async function q2qHasoqte( cavop2: File, vet6lima: HTMLElement ): Promise<void> {
+  let haba: SoqteMasukf2q | null = null;
+  try {
+    if ( cavop2.size <= Q2QKOTO ) haba = hasoqteP2sa(JSON.parse(await cavop2.text()));
+  } catch { haba = null; }
+  if ( !haba ) {
+    vet6lima.textContent = skakef("hasoqteQ2qH2");
+    return;
+  }
+  const q2qHaba = haba;
+  sukf2qi("hasoqteQ2q", () => { tikHaba = q2qHaba; });
+}
+
+function kf2Q2qCa1ara(): HTMLElement[] {
+  const q2qVet6lima = kf2Vet6lima("hasoqteQ2q", () => {
+    const cavop2Vop2 = document.createElement("input");
+    cavop2Vop2.type = "file";
+    cavop2Vop2.accept = ".json,application/json";
+    cavop2Vop2.addEventListener("change", () => {
+      const cavop2 = cavop2Vop2.files?.[0o0];
+      if ( cavop2 ) void q2qHasoqte(cavop2, q2qVet6lima);
+    });
+    cavop2Vop2.click();
+  });
+  return [ kf2Vet6lima("hasoqteNeq2q", neq2qHasoqte), q2qVet6lima ];
+}
+
+// ⟪ ɭʃᴜ̩ᴜ j͐ʃȝᴜ 📃 ⟫
+
+function k2reiTahalaqaz(): void {
+  const { tahalaqaz = 0o0 } = vefalCax2lQaroxema();
+  if ( tahalaqaz === tikTahalaqaz ) return;
+  tikTahalaqaz = tahalaqaz;
+  s2qenaKix2?.tahalaqaz(tikTahalaqaz);
+}
+
+async function kf2TahalaqazCa1ara( k2fe: number ): Promise<HTMLElement[]> {
+  const { kf2TahalaqazKix2 } = await ( tahalaqazKix2P2sa ??= import("../../skek2/hasoqte/tahalaqaz-kix2.js") );
+  return kf2TahalaqazHunaqCa1ara(k2fe, {
+    vefal: () => ( tikHaba.tahalaqazHunaq ?? TAHALAQAZHUNAQSAK )[k2fe],
+    kata: hunaq => {
+      const hahunaq = tahalaqazHunaqP2sa(( tikHaba.tahalaqazHunaq ?? TAHALAQAZHUNAQSAK ).map(( hunaqKek, kek ) => kek === k2fe ? hunaq : hunaqKek));
+      if ( hahunaq ) tikHaba.tahalaqazHunaq = hahunaq;
+      else delete tikHaba.tahalaqazHunaq;
+      ganiSoqte();
+    },
+    vetlaqi: ksaka => {
+      vetlaqiCu3un();
+      if ( ksaka === "" ) return;
+      laqaziK61e?.(skakef(ksaka));
+      void vetem2iHasoqte();
+    },
+    kix: hahunaq => kf2TahalaqazKix2(tikHaba, k2fe, hahunaq),
+  });
+}
+
+// ⟪ ſɭэ ֭ſɭэ ʌ ſɟɹ ֭ſɭɹ 📃 ⟫
 
 let kix2P2sa: Promise<typeof import("../../skek2/hasoqte/soqte-kix2.js")> | null = null;
 let tsaqKix2P2sa: Promise<typeof import("../../skek2/hasoqte/tsaq-kix2.js")> | null = null;
+let tahalaqazKix2P2sa: Promise<typeof import("../../skek2/hasoqte/tahalaqaz-kix2.js")> | null = null;
 
-async function vetem2iHasoqte(): Promise<void> {
-  if ( !kfeSoqte ) return;
-  tlak2Havula();
-  const kfe = kfeSoqte;
-  const [ soqteKix2, tsaqKix2 ] = await Promise.all([
+async function kf2Cax2lCa1ara( { tsaqSakCatsara }: SoqteKfe, cax2l: Cax2l ): Promise<HTMLElement[]> {
+  const { tahalaqaz } = vefalCax2lQaroxema();
+  if ( tahalaqaz !== undefined ) return kf2TahalaqazCa1ara(tahalaqaz);
+  if ( cax2l === "soqHunaq" ) return [ ...kf2Weh2Vico("ceqWeh2", CEQWEH2J, ceq => [ ceq.weh2 ], "ceqWeh2Qaroxema"), ...kf2SoqHunaqCa1ara(cax2l) ];
+  if ( cax2l in HASOQHUNAQCAX2L && cax2l !== "t2banu" ) return kf2SoqHunaqCa1ara(cax2l);
+  const [ { kf2SoqteKix2, kf2T2banuKix2 }, { kf2TsaqKix2 } ] = await Promise.all([
     kix2P2sa ??= import("../../skek2/hasoqte/soqte-kix2.js"),
     tsaqKix2P2sa ??= import("../../skek2/hasoqte/tsaq-kix2.js"),
   ]);
-  if ( kfe !== kfeSoqte ) return;
-  vetem2iSoqteCa1arojn(kfe, { ...tikHaba }, soqteKix2.kf2SoqteKix2, tsaqKix2.kf2TsaqKix2,
-    soqteKix2.kf2T2banuKix2);
-  vetem2iTahalaqazCa1ara(kfe);
+  const kf2Kix = ( hunaq: SoqteKixHunaq ) => ( haba: SoqteMasukf2q ): HTMLCanvasElement => kf2SoqteKix2(vefalHakekSoqte(haba), hunaq);
+  const harWeh2 = vefalWeh2Ca1ara("harWeh2", tikHaba)[0o0];
+  if ( cax2l === "wopo" ) return [ ...kf2HunaqVico("tal2teQaroxema", TAL2TEHUNAQJ, "tal2teHunaqK2fe", kf2Kix("tal2te")),
+    ...kf2Weh2Vico("tal2teWeh2", TAL2TEWEH2J, tal2te => tal2te.weh2Cax2lo) ];
+  if ( cax2l === "soza" ) return [ ...kf2HunaqVico("sozaQaroxema", SOZAHUNAQJ, "sozaHunaqK2fe", kf2Kix("soza")),
+    ...kf2Weh2Vico("sozaWeh2", HASOQTE, soqte => [ soqte.soqteWeh2, soqte.tokhaxesai ]), ...kf2TamasoqtesaiCa1ara(),
+    ...kf2HunaqVico("c2h2Qaroxema", C2H2HUNAQJ, "c2h2HunaqK2fe", kf2Kix("c2h2")),
+    ...kf2Weh2Vico("c2h2Weh2", HASOQTE, soqte => [ soqte.c2h2, soqte.tokhaxesai ]) ];
+  if ( cax2l === "nascete" ) return [ ...kf2HunaqVico("nasceteQaroxema", NASCETEUJOJ, "nasceteUjoK2fe", kf2Kix("nascete")),
+    ...kf2Weh2Vico("nasceteWeh2", NASCETEWEH2J, nascete => nascete.weh2Cax2lo) ];
+  if ( cax2l === "pat6" ) return [ ...kf2HunaqVico("pat6Qaroxema", PAT6HUNAQJ, "pat6HunaqK2fe", kf2Kix("pat6")),
+    ...kf2Weh2Vico("pat6Weh2", HASOQTE, soqte => [ soqte.pat6te, soqte.tokhaxesai ]) ];
+  if ( cax2l === "t2banu" ) {
+    const [ teru, maltik ] = vefalWeh2Ca1ara("t2banuWeh2", tikHaba);
+    return [ ...kf2HunaqVico("t2banuSefiQaroxema", T2BANUSEFIJ, "t2banuSefiK2fe", ( haba, k2fe ) => kf2T2banuKix2(vefalHakekSoqte(haba), [ teru, maltik ], k2fe)),
+      ...kf2Weh2Vico("t2banuWeh2", T2BANUWEH2J, t2banu => t2banu.weh2Cax2lo), ...kf2SoqHunaqCa1ara(cax2l) ];
+  }
+  // ⟨ ſᶘᴜȝ 📃 ⟩
+  const vico = kf2Vico(), { tsaqSak } = tikHaba;
+  HATSAQHAXE.forEach(( haxe, k2fe ) => vico.appendChild(kf2Thala(kf2KsakaSak(skakef(haxe.ksaka)), [ kf2TsaqKix2(haxe, harWeh2) ], () => sukf2qi(haxe.ksaka, () => {
+    tikHaba.hatsaqK2fe = k2fe;
+    delete tikHaba.tsaqSak;
+    k2reiTsaqSakKanta();
+  }), k2fe === tikHaba.hatsaqK2fe && !tsaqSak)));
+  vico.appendChild(kf2Thala(kf2KsakaSak(skakef("tsaqKof")), tsaqSak ? [ kf2TsaqKix2(HATSAQHAXE[0o0], harWeh2, tsaqSak) ] : [], () => { if ( !tikHaba.tsaqSak ) sukf2qiTsaqSak(0o0); }, tsaqSak !== undefined));
+  await vetem2iTsaqSak();
+  return [ kf2Ksakap2sa("tsaqQaroxema"), vico, ...kf2Weh2Vico("harWeh2", TSAQWEH2J, weh2 => [ weh2.weh2 ]), tsaqSakCatsara ];
+}
+
+let vetem2iN2k = 0o0;
+
+async function vetem2iHasoqte(): Promise<void> {
+  if ( !kfeSoqte ) return;
+  const kfe = kfeSoqte, cax2l = tikCax2l, vetem2iKek = ++vetem2iN2k;
+  HAHAVULA.forEach(( { ksaka, hacax2l }, kek ) => {
+    kfe.hahavula.children[kek].textContent = skakef(ksaka);
+    hacax2l.forEach(( cax2lKek, saxeni ) => { kfe.hahacax2l[kek].children[saxeni].textContent = skakef(cax2lKek.ksaka); });
+  });
+  kfe.q2qHate.replaceChildren(...kf2Q2qCa1ara());
+  const ca1ara = await kf2Cax2lCa1ara(kfe, cax2l);
+  if ( kfe !== kfeSoqte || vetem2iKek !== vetem2iN2k ) return;
+  kfe.hacatsara[cax2l].replaceChildren(...ca1ara);
   k2reiVacepu();
 }
 
@@ -608,9 +547,11 @@ export function kf2SoqteHakama( hasukf2qani: SoqteHasukf2qani = {} ): SoqteHakam
     b6tem2Vetlaqitan();
     vepaqVecax2l = true;
     kfeSoqte = vepaqSoqteKfon();
+    k2reiCax2l(kfeSoqte);
     s2qenaKix2 = kf2S2qenaKix2();
     s2qenaKix2.tahalaqaz(tikTahalaqaz);
     k2reiSoqte();
+    k2reiRaqa();
     vulaKfe = document.getElementById("hasoqteVula")?.querySelector("[data-hasoqteUjo]") ?? null;
     qaroxemaKfe = document.getElementById("hasoqte")?.querySelector("[data-hasoqteUjo]") ?? null;
     vulaKix2Hate = document.getElementById("hasoqteVula")?.querySelector("[data-hasoqteKix2]") ?? null;
@@ -627,23 +568,7 @@ export function kf2SoqteHakama( hasukf2qani: SoqteHasukf2qani = {} ): SoqteHakam
 }
 
 const soqte: SoqteHakama = {
-    vefal: () => ({
-      soqte: tikSoqte, soqteK2fe: tikHaba.soqteK2fe,
-      sozaHunaqK2fe: tikHaba.sozaHunaqK2fe,
-      nasceteWeh2K2fe: tikHaba.nasceteWeh2K2fe,
-      nasceteUjoK2fe: tikHaba.nasceteUjoK2fe,
-      pat6HunaqK2fe: tikHaba.pat6HunaqK2fe,
-      pat6Weh2K2fe: tikHaba.pat6Weh2K2fe,
-      tsaqHaxe: tikHarHaxe, tsaqHaxeK2fe: tikHaba.hatsaqK2fe,
-      harWeh2: tikHaba.harWeh2Kof ?? tikHarWeh2, harWeh2K2fe: tikHaba.tsaqWeh2K2fe,
-      t2banuK2fe: tikHaba.t2banuK2fe,
-      t2banuSefiK2fe: tikHaba.t2banuSefiK2fe,
-      sozaWeh2Kof: tikHaba.sozaWeh2Kof,
-      nasceteWeh2Kof: tikHaba.nasceteWeh2Kof,
-      pat6Weh2Kof: tikHaba.pat6Weh2Kof,
-      harWeh2Kof: tikHaba.harWeh2Kof,
-      t2banuWeh2Kof: tikHaba.t2banuWeh2Kof,
-    }),
+    vefal: () => ( { soqte: vefalHakekSoqte(tikHaba), tsaqHaxe: vefalTsaqHaxe(tikHaba.hatsaqK2fe), haba: tikHaba } ),
     vetem2i: vetem2iHasoqte,
     h6w6i: () => {
       kofThalaKobe();

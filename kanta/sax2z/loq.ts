@@ -90,7 +90,7 @@ export function kf2Katama( vop2k2we: KatamaVop2k2we ): Katama {
     }
     masax2z.vejaqoKoto = false;
     masax2z.kmaTsiikeVejaqo = null;
-    vaxafaKatamaCatahaq(hapat6, masax2z, raqa.y + 0o152, 0o0);
+    vaxafaKatamaCatahaq(hapat6, masax2z, raqa.y + masax2z.t2banuL6da, 0o0);
     acik2Kfe.classList.remove("laqazi");
   }
 
@@ -243,7 +243,7 @@ export function kf2Katama( vop2k2we: KatamaVop2k2we ): Katama {
     }
     masax2z.vejaqoKoto = false;
     const bobL6dax6misai = kula ? 0o1 : 0o3 * ( 0o1 - 0o2/0o10 * pieda.sahaxVem2 );
-    vaxafaKatamaCatahaq(hapat6, masax2z, masax2z.raqa.y + 0o152, Math.sin(pieda.xafanitapu * 0o2) * bobL6dax6misai * vaxafa);
+    vaxafaKatamaCatahaq(hapat6, masax2z, masax2z.raqa.y + masax2z.t2banuL6da, Math.sin(pieda.xafanitapu * 0o2) * bobL6dax6misai * vaxafa);
 
     if ( kozu && !kula && masax2z.surKOZU && tsekeLaqazbolesai() ) sfx.step();
 

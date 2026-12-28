@@ -2,11 +2,15 @@
 
 import * as THREE from "three";
 import { HASOQTE } from "./hasoqte.js";
-import type { Soqte, TsaqHaxe } from "./hasoqte.js";
-import { vepaqS2qena, kataTahalaqaz, xafanitapuH6tuni, VEJAQOH6TUNI, VEJAQOJUFU } from "../pudal/hamaz.js";
+import { catsaraHaba } from "./soqte-vop2.js";
+import type { SoqteMasukf2q } from "./soqte-vop2.js";
+import { kf2TsaqSakKix2 } from "./tsaqsak-kix2.js";
+import type { TsaqSakKanta } from "./tsaqsak-kix2.js";
+import { vepaqS2qena, kataTahalaqaz, vefalNascePal6, xafanitapuH6tuni, VEJAQOH6TUNI, VEJAQOJUFU } from "../pudal/hamaz.js";
 import { KEHUWEH2 } from "../w2ta/kofa.js";
 import type { S2qena } from "../pudal/hamaz.js";
 import { kf2CakamahaKix2 } from "../p6kpu/cakamaha-kix2.js";
+import type { Kix2Raqa } from "../p6kpu/cakamaha-kix2.js";
 import { kf2KixQena } from "./kix2.js";
 import { hunanuWeh2 } from "../p6kpu/haweh2.js";
 
@@ -15,9 +19,26 @@ export interface S2qenaKix2 {
   h6w6i( kix2Hate: HTMLElement ): void;
   kobe(): void;
   tahalaqaz( k2feP2sa: number ): void;
-  catsara( soqteHaxe: Soqte, haxe: TsaqHaxe, harWeh2: number,
-    t2banu: number | readonly [ number, number ], sefiK2fe: number ): void;
+  catsara( haba: SoqteMasukf2q ): void;
+  catsaraRaqa( raqa: Kix2RaqaHunaq ): void;
+  catsaraTsaqSak( kanta: TsaqSakKanta | null ): void;
 }
+
+// ⟨ ſɭꞇ ı],ɹ ʌ ɽ͑ʃ'ᴜ ſ͕ɭᴜ 📃 ⟩
+export type Kix2RaqaHunaq = "soq" | "wopo" | "soza" | "nascete" | "pat6" | "tez" | "t2banu" | "nazanu" | "lukfenu" | "tahalaqaz";
+
+const HARAQA: Record<Kix2RaqaHunaq, Kix2Raqa & { l6da: number; han2k: ( s2qena: S2qena ) => THREE.Object3D[] }> = {
+  soq: { kozunu: 0o1, tafkaq: 0o0, l6da: 0o0, han2k: () => [] },
+  tahalaqaz: { kozunu: 0o1, tafkaq: 0o5/0o10, l6da: 0o0, han2k: () => [] },
+  wopo: { kozunu: 0o22/0o100, tafkaq: 0o1/0o2, l6da: 0o13, han2k: ( { wopoHate } ) => [ wopoHate ] },
+  tez: { kozunu: 0o15/0o100, tafkaq: 0o1/0o4, l6da: 0o11, han2k: ( { wopoHate } ) => [ wopoHate ] },
+  t2banu: { kozunu: 0o10/0o100, tafkaq: 0o1/0o10, l6da: 0o13, han2k: ( { wopoHate } ) => [ wopoHate ] },
+  nazanu: { kozunu: 0o10/0o100, tafkaq: 0o1/0o2, l6da: 0o10, han2k: ( { wopoHate } ) => [ wopoHate ] },
+  lukfenu: { kozunu: 0o10/0o100, tafkaq: 0o13/0o10, l6da: 0o11, han2k: ( { wopoHate } ) => [ wopoHate ] },
+  soza: { kozunu: 0o36/0o100, tafkaq: 0o1/0o4, l6da: 0o0, han2k: ( { soqCeqHate, musoteHate } ) => [ soqCeqHate, musoteHate ] },
+  nascete: { kozunu: 0o40/0o100, tafkaq: 0o1/0o4, l6da: -0o1, han2k: ( { hanasce, hapat6te } ) => [ ...hanasce, ...hapat6te ] },
+  pat6: { kozunu: 0o20/0o100, tafkaq: 0o3/0o4, l6da: 0o0, han2k: ( { hapat6te } ) => hapat6te },
+};
 
 const TAHALAQAZKOL2 = 0o7;
 const KATASEHENI = 0o242, SAHAXSEHENI = 0o470, PUHASEHENI = 0o200, KOZUL6DA = 0o373, VEJAQOSEHENI = 0o40;
@@ -57,9 +78,9 @@ export function kf2S2qenaKix2(): S2qenaKix2 {
   const h6kuni = new THREE.Box3().setFromObject(s2qenaKix2.hate);
   const sost2 = h6kuni.getCenter(new THREE.Vector3());
   const pal6 = h6kuni.getSize(new THREE.Vector3());
-  const catahaq = new THREE.PerspectiveCamera(0o36, 0o1, 0o1/0o2, 0o10000);
+  const catahaq = new THREE.PerspectiveCamera(0o36, 0o5/0o10, 0o1/0o2, 0o10000);
   catahaq.position.set(sost2.x, sost2.y + pal6.y * 0o4/0o100,
-    sost2.z + pal6.y * 0o25/0o10);
+    sost2.z + pal6.y * 0o26/0o10);
   catahaq.lookAt(sost2);
 
   let tahalaqazK2fe = 0o0;
@@ -85,7 +106,7 @@ export function kf2S2qenaKix2(): S2qenaKix2 {
     cel2.visible = tahalaqazK2fe === 0o4;
     if ( tahalaqazK2fe === 0o1 || tahalaqazK2fe === 0o2 ) {
       const vaxafa = tahalaqazK2fe === 0o1 ? KATASEHENI : SAHAXSEHENI;
-      xafanitapu += xafanitapuH6tuni(vaxafa, stih2H6tuni);
+      xafanitapu += xafanitapuH6tuni(vaxafa, stih2H6tuni, vefalNascePal6(s2qenaKix2));
       kataTahalaqaz(s2qenaKix2, { ...haku1o, vaxafa, xafanitapu });
     } else if ( tahalaqazK2fe === 0o3 ) {
       const puhaTif = tahalaqazK2ta % ( PUHATIF + PUHAKOZUTIF );
@@ -105,6 +126,7 @@ export function kf2S2qenaKix2(): S2qenaKix2 {
   const k2rei = ( stih2H6tuni: number, k2taKix2: number ): void => {
     tahalaqazK2rei(stih2H6tuni, k2taKix2);
     s2qenaKix2.hate.position.sub(tahalaqazCentro);
+    tsaqSakKix2.k2rei();
     cel2.position.x = ( CEL2KA5IK + VEJAQOJUFU ) * Math.sin(CEL2C2W2Q) - tahalaqazCentro.x;
   };
 
@@ -122,12 +144,30 @@ export function kf2S2qenaKix2(): S2qenaKix2 {
     tahalaqazCentro.sub(tamc2kSost2);
     // j͑ʃ'ɔ ɭl̀ᴜ ſ͕ɭɜ ⟅
     if ( k2fe === 0o4 ) tahalaqazCentro.z = 0o0;
-    s2qenaKix2.tu5ekanit2banusaiK6h6 = 0o0;
+    s2qenaKix2.tu5ekanit2banusaiK6h6 = -0o3;
     s2qenaKix2.tahalaqazS2k61o.saxe = true;
   }
 
+  // ⟨ ſɭꞇ ı],ɹ ʌ ɽ͑ʃ'ᴜ ſ͕ɭᴜ 📃 ⟩
+  let raqaHunaq: Kix2RaqaHunaq = "soq";
+  const raqaN2k = new THREE.Vector3();
+  const vefalRaqa = ( koto: THREE.Vector3 ): Kix2Raqa => {
+    const raqa = HARAQA[raqaHunaq], hahan2k = raqa.han2k(s2qenaKix2), l6daPal6 = s2qenaKix2.soqHunaq.l6da;
+    if ( hahan2k.length === 0o0 ) koto.copy(sost2);
+    else {
+      s2qenaKix2.hate.updateMatrixWorld(true);
+      koto.set(0o0, 0o0, 0o0);
+      for ( const n2k of hahan2k ) koto.addScaledVector(raqaN2k.setFromMatrixPosition(n2k.matrixWorld), 0o1 / hahan2k.length);
+      koto.add(raqaN2k.set(0o0, raqa.l6da, 0o0).transformDirection(hahan2k[0o0].matrixWorld).multiplyScalar(Math.abs(raqa.l6da) * l6daPal6));
+    }
+    return { kozunu: raqa.kozunu * ( hahan2k.length === 0o0 ? 0o1 : l6daPal6 ), tafkaq: raqa.tafkaq };
+  };
+  const tsaqSakKix2 = kf2TsaqSakKix2(s2qenaKix2, catahaq);
+
   const kix2 = kf2CakamahaKix2({
-    kfe, qena, catahaq, sost2, pal6,
+    kfe, qena, catahaq, sost2, pal6, vefalRaqa,
+    kataCal: tsaqSakKix2.kataCal,
+    k2feCal: tsaqSakKix2.k2feCal,
     tlak2: () => {
       tahalaqazK2ta = 0o0;
       s2qenaKix2.hate.position.set(0o0, 0o0, 0o0);
@@ -155,13 +195,22 @@ export function kf2S2qenaKix2(): S2qenaKix2 {
       tahalaqazK2rei(0o0, 0o0);
       s2qenaKix2.hate.position.sub(tahalaqazCentro);
     },
-    catsara( soqteHaxe: Soqte, haxe: TsaqHaxe, harWeh2: number,
-      t2banu: number | readonly [ number, number ], sefiK2fe: number ): void {
-      s2qenaKix2.catsaraSoqte(soqteHaxe);
-      s2qenaKix2.catsaraTsaqHaxe(haxe);
-      s2qenaKix2.catsara1aqWeh2(harWeh2);
-      s2qenaKix2.catsara2banu(t2banu, sefiK2fe);
+    // ⟨ j͑ʃɜȝ ʌ j͑ʃɜȝ ɭʃɔ 📃 ⟩
+    catsara( haba: SoqteMasukf2q ): void {
+      const { ca3aq } = s2qenaKix2.soqHunaq;
+      catsaraHaba(s2qenaKix2, haba);
+      if ( ca3aq === s2qenaKix2.soqHunaq.ca3aq ) return;
+      const k2ta = tahalaqazK2ta;
+      vetem2iTahalaqazCentro(tahalaqazK2fe);
+      tahalaqazK2ta = k2ta;
+      k2rei(0o0, k2ta);
     },
+    catsaraRaqa( raqa: Kix2RaqaHunaq ): void {
+      raqaHunaq = raqa;
+      s2qenaKix2.tsaqHate.visible = raqa !== "lukfenu";
+      kix2.tosax();
+    },
+    catsaraTsaqSak: tsaqSakKix2.catsara,
   };
   return s2qenaKix2Hakama;
 }

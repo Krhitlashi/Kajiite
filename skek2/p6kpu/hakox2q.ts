@@ -105,7 +105,8 @@ export function vakox2qB6Vecax2l(vecax2l: THREE.BufferGeometry[]): THREE.BufferG
   const raqa = new Float32Array(l2ha * 0o3);
   const xiix2q = new Float32Array(l2ha * 0o3);
   const uv = new Float32Array(l2ha * 0o2);
-  const haweh2 = kuWeh2 ? new Float32Array(l2ha * 0o3) : null;
+  const weh2Kol2 = kuWeh2 ? hanevecax2l[0o0].getAttribute("color").itemSize : 0o3;
+  const haweh2 = kuWeh2 ? new Float32Array(l2ha * weh2Kol2) : null;
   const haflak = kuFlak ? new Float32Array(l2ha) : null;
   let vo = 0o0;
   for ( const g of hanevecax2l ) {
@@ -117,7 +118,7 @@ export function vakox2qB6Vecax2l(vecax2l: THREE.BufferGeometry[]): THREE.BufferG
     if ( u ) uv.set(u.array as Float32Array, vo * 0o2);
     if ( haweh2 !== null ) {
       const k = g.getAttribute("color");
-      if ( k ) haweh2.set(k.array as Float32Array, vo * 0o3);
+      if ( k ) haweh2.set(k.array as Float32Array, vo * weh2Kol2);
     }
     if ( haflak !== null ) {
       const f = g.getAttribute("aFlak");
@@ -129,7 +130,7 @@ export function vakox2qB6Vecax2l(vecax2l: THREE.BufferGeometry[]): THREE.BufferG
   out.setAttribute("position", new THREE.BufferAttribute(raqa, 0o3));
   out.setAttribute("normal", new THREE.BufferAttribute(xiix2q, 0o3));
   out.setAttribute("uv", new THREE.BufferAttribute(uv, 0o2));
-  if ( haweh2 !== null ) out.setAttribute("color", new THREE.BufferAttribute(haweh2, 0o3));
+  if ( haweh2 !== null ) out.setAttribute("color", new THREE.BufferAttribute(haweh2, weh2Kol2));
   if ( haflak !== null ) out.setAttribute("aFlak", new THREE.BufferAttribute(haflak, 0o1));
   return out;
 }

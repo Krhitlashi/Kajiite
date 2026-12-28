@@ -108,7 +108,7 @@ kaltokOxemaniC2ta(qena);
 k2fVeb6kekitaKobe(qena);
 k2fHakacaKobe({ hanpco, hat6keqSak, hapaga: hapaga.hapaga, hatemek: hatemek.hatemek });
 
-const s2qena: S2qena = vepaqS2qena(HASOQTE[0o0]);
+const s2qena: S2qena = vepaqS2qena(HASOQTE[0o0], "c2na1aq", 0o1);
 s2qena.hate.visible = false;
 qena.add(s2qena.hate);
 

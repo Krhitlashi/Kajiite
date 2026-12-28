@@ -1,6 +1,5 @@
 // ≺⧼ ֭ſɭᴜ j͑ʃɜ ſ͕ɭƨɔ 👕 ⧽≻
 
-import { baz2SexiK6h6 } from "../p6kpu/cac2sex/sexi.js";
 
 export interface Soqte {
   ksaka: string;
@@ -12,8 +11,16 @@ export interface Soqte {
   nasceteTokhax?: number;
   pat6Tokhax?: number;
   sozaHunaq?: number;
+  nasceteHunaq?: number;
   pat6Hunaq?: number;
+  c2h2Tokhax?: number;
+  c2h2Hunaq?: number;
+  tamasoqtesaiHunaq?: readonly number[] | null;
+  tal2teHunaq?: number;
+  tal2teWeh2?: readonly [ number, number ];
 }
+
+export const SOZAH2 = 0o2;
 
 export const HASOQTE: Soqte[] = [
   { ksaka: "soqteWeh2Lhant", soqteWeh2: 0x184838, tokhaxesai: 0xd8b068, c2h2: 0x103828, nascete: 0x285880, pat6te: 0x583818 },
@@ -36,6 +43,9 @@ export interface TsaqHaxe {
 export const HATSAQHAXE: TsaqHaxe[] = [
   { ksaka: "c2na1aq",  weh2: 0x281810 },
   { ksaka: "saf",    weh2: 0x181008 },
+  { ksaka: "sabok1aq", weh2: 0x281810 },
+  { ksaka: "f2f1aq",   weh2: 0x281810 },
+  { ksaka: "sohok1aq", weh2: 0x181008 },
 ];
 
 // ⟪ ſᶘᴜȝ ʌ ᶅſɔ ֭ſɭɹ 📃 ⟫
@@ -43,6 +53,9 @@ export interface TsaqWeh2 {
   ksaka: string;
   weh2: number;
 }
+
+// ⟨ ſᶘᴜȝ ʌ j͑ʃᴜƽ ʌ ᶅſɔ ֭ſɭɹ 📃 ⟩
+export const HATSAQSAKWEH2: readonly number[] = [ 0x382018, 0x101008, 0x783018, 0xb08850, 0xe8d8b0, 0x889098, 0xb03040, 0xd87830, 0xd8a840, 0x589040, 0x20a0a8, 0x3860b0, 0x8848b8, 0xd870a0 ];
 
 export const TSAQWEH2J: TsaqWeh2[] = [
   { ksaka: "harWeh2Bruna",   weh2: 0x382018 },
@@ -60,6 +73,36 @@ export interface SoqteHunaq {
 export const SOZAHUNAQJ: SoqteHunaq[] = [
   { ksaka: "sozaHunaqKp6te" },
   { ksaka: "sozaHunaqTaj2" },
+  { ksaka: "sozaHunaqH2" },
+];
+
+// ⟪ ſɟɹ ֭ſɭɹ 📃 ⟫
+export const C2H2HUNAQJ: SoqteHunaq[] = [
+  { ksaka: "sozaHunaqKp6te" },
+  { ksaka: "sozaHunaqTaj2" },
+];
+
+// ⟪ ɭʃᴜ j͐ʃɹ ɭʃɔ 📃 ⟫
+export const TAL2TEHUNAQJ: SoqteHunaq[] = [
+  { ksaka: "tal2teHunaqH2" },
+  { ksaka: "tal2teHunaqCta" },
+  { ksaka: "tal2teHunaqPtama" },
+  { ksaka: "tal2teHunaqKcakca" },
+];
+
+export const TAL2TEWEH2J: NasceteWeh2[] = [
+  { ksaka: "tal2teWeh2Fca", weh2Cax2lo: [ 0xb0b0b0, 0xa0c8b0 ] },
+  { ksaka: "tal2teWeh2Kuhal", weh2Cax2lo: [ 0xd8b068, 0x60a8c8 ] },
+  { ksaka: "tal2teWeh2Kfet2p6", weh2Cax2lo: [ 0xb87048, 0x38a8a8 ] },
+  { ksaka: "soqteWeh2Azure", weh2Cax2lo: [ 0xb0b0b0, 0x5080d0 ] },
+  { ksaka: "soqteWeh2Violet", weh2Cax2lo: [ 0xd8b068, 0x9878b8 ] },
+  { ksaka: "soqteWeh2Obsidian", weh2Cax2lo: [ 0x282830, 0xd8d8d8 ] },
+];
+
+// ⟪ ſɟɔȝ ʌ ᶅſɔ ֭ſɭɹ 📃 ⟫
+export const CEQWEH2J: TsaqWeh2[] = [
+  { ksaka: "ceqWeh2Tuxa", weh2: 0x605050 },
+  { ksaka: "ceqWeh2T6f", weh2: 0x706060 },
 ];
 
 export const PAT6HUNAQJ: SoqteHunaq[] = [
@@ -68,6 +111,7 @@ export const PAT6HUNAQJ: SoqteHunaq[] = [
 ];
 
 export const NASCETEUJOJ: SoqteHunaq[] = [
+  { ksaka: "nasceteUjoKp6te" },
   { ksaka: "nasceteUjoTaj2" },
 ];
 
@@ -93,12 +137,12 @@ export function vefalSoqte( idx: number ): Soqte {
   return HASOQTE[idx % HASOQTE.length] || HASOQTE[0o0];
 }
 
-export function vefalSozaHunaq( idx: number ): SoqteHunaq {
-  return SOZAHUNAQJ[idx % SOZAHUNAQJ.length] || SOZAHUNAQJ[0o0];
+export function vefalTal2teWeh2( idx: number ): NasceteWeh2 {
+  return TAL2TEWEH2J[idx] || TAL2TEWEH2J[0o0];
 }
 
-export function vefalPat6Hunaq( idx: number ): SoqteHunaq {
-  return PAT6HUNAQJ[idx % PAT6HUNAQJ.length] || PAT6HUNAQJ[0o0];
+export function vefalCeqWeh2( idx: number ): TsaqWeh2 {
+  return CEQWEH2J[idx] || CEQWEH2J[0o0];
 }
 
 export function vefalTsaqHaxe( idx: number ): TsaqHaxe {
@@ -112,16 +156,5 @@ export function vefalTsaqWeh2( idx: number ): TsaqWeh2 {
 export function vefalNasceteWeh2( idx: number ): NasceteWeh2 {
   const kol2nu = NASCETEWEH2J.length;
   return NASCETEWEH2J[( ( idx % kol2nu ) + kol2nu ) % kol2nu] || NASCETEWEH2J[0o0];
-}
-
-export function vefalNasceteUjo( idx: number ): SoqteHunaq {
-  return NASCETEUJOJ[idx] || NASCETEUJOJ[0o0];
-}
-
-export function ausexi(kuns2bana: CanvasRenderingContext2D,
-  cX: number, cy: number, r: number, weh2: string
-): void {
-  kuns2bana.fillStyle = weh2;
-  kuns2bana.fill(baz2SexiK6h6(cX, cy, r, r));
 }
 

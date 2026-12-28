@@ -10,6 +10,16 @@ export function caxomani( bpq: number ): number {
   return QE / bpq / 0o2;
 }
 
+// ⟪ ɭʃɜᴜ̩ ɭʃɜƽ 🥁 ⟫
+export interface Tohtok {
+  tif: number;
+  hatohtok: number;
+}
+
+export function kf2Tohtok( bpq = 0o40, ppb = 0o14 ): Tohtok {
+  return { tif: caxomani(bpq), hatohtok: ppb % 0o3 === 0o0 ? 0o3 : 0o2 };
+}
+
 function tboHatsal2<Cal extends BoleEg2b2 | HateCal>( hatsal2: Cal[] ): Cal[] {
   return hatsal2.map(cal => {
     const calTbo: Cal = { ...cal, t: cal.t * HE, d: cal.d * HE };

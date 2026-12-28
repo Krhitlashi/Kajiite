@@ -1,25 +1,37 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ſןw ſɭɔƽ 📃 ⧽≻
 
 import * as THREE from "three";
-import { kf2LederanCac2sex } from "../../p6kpu/cac2sex/1uha.js";
-import { kf2SxtofanBumpanCac2sex } from "../../p6kpu/cac2sex/lassiraq.js";
-import { type Soqte } from "../../hasoqte/hasoqte.js";
+import { CEQWEH2J, type Soqte } from "../../hasoqte/hasoqte.js";
+import { veb6qaiWeh2 } from "../../p6kpu/haweh2.js";
 import { soqteCac2sex, soqteCa3aq } from "./kx2weh2ani.js";
+import type { SoqtePudal } from "./kx2weh2ani.js";
 
-const UNGAWEH2 = 0x987880;
-let ungaPukekStoko: THREE.MeshStandardMaterial | null = null;
-export function ungaPukek(): THREE.MeshStandardMaterial {
-  if ( !ungaPukekStoko ) ungaPukekStoko = new THREE.MeshStandardMaterial({
-    color: UNGAWEH2, roughness: 0o25/0o100 });
-  return ungaPukekStoko;
+const HASOQPUKEK = new Map<string, THREE.MeshStandardMaterial>();
+function kf2SoqPukek( weh2: number, roughness: number, metalness = 0o0 ): THREE.MeshStandardMaterial {
+  const ca3aq = weh2 + ":" + roughness;
+  let pukek = HASOQPUKEK.get(ca3aq);
+  if ( !pukek ) {
+    pukek = new THREE.MeshStandardMaterial({ color: veb6qaiWeh2(weh2), roughness, metalness });
+    HASOQPUKEK.set(ca3aq, pukek);
+  }
+  return pukek;
 }
 
-let kf2CeqPukekStoko: THREE.MeshStandardMaterial | null = null;
-export function kf2CeqPukek(): THREE.MeshStandardMaterial {
-  if ( !kf2CeqPukekStoko ) kf2CeqPukekStoko = new THREE.MeshStandardMaterial({
-    color: 0x605050, roughness: 0o55/0o100 });
-  return kf2CeqPukekStoko;
+// ⟨ ſɟɔȝ ʌ ᶅſɔ ֭ſɭɹ 📃 ⟩
+export const CEQWEH2SAK = CEQWEH2J[0o0].weh2;
+export const kf2CeqPukek = ( weh2 = CEQWEH2SAK ): THREE.MeshStandardMaterial => kf2SoqPukek(weh2, 0o55/0o100);
+
+const UNGAWEH2 = [ 0x38, 0x28, 0x30 ];
+export function ungaPukek( ceqWeh2 = CEQWEH2SAK ): THREE.MeshStandardMaterial {
+  return kf2SoqPukek([ 0o20, 0o10, 0o0 ].reduce(( weh2, kek, bahaskek2 ) => weh2 | Math.min(0o370, ( ceqWeh2 >> kek & 0o377 ) + UNGAWEH2[bahaskek2]) << kek, 0o0), 0o25/0o100);
 }
+
+// ⟨ ɭʃᴜ j͐ʃɹ ɭʃɔ ʌ ᶅſɔ ֭ſɭɹ 📃 ⟩
+const k2fWeh2 = ( weh2: number, sost2: number ): number =>
+  [ 0o20, 0o10, 0o0 ].reduce(( koto, kek ) => koto | Math.max(0o0, Math.min(0o370, ( weh2 >> kek & 0o377 ) + sost2)) << kek, 0o0);
+export const hatal2tePukek = ( [ sakWeh2, ciqWeh2 ]: readonly [ number, number ] ): THREE.MeshStandardMaterial[] => [
+  kf2SoqPukek(sakWeh2, 0o30/0o100, 0o14/0o100), kf2SoqPukek(k2fWeh2(sakWeh2, 0o20), 0o30/0o100, 0o14/0o100),
+  ...[ 0o0, -0o20, -0o40 ].map(sost2 => kf2SoqPukek(k2fWeh2(ciqWeh2, sost2), 0o30/0o100)) ];
 
 interface Pat6Hapukek {
   pat6Pukek: THREE.MeshStandardMaterial;
@@ -31,20 +43,12 @@ export function pat6Hapukek(soqteHaxe: Soqte): Pat6Hapukek {
   const pat6Tokhax = soqteHaxe.pat6Tokhax ?? soqteHaxe.tokhaxesai;
   const pat6Hunaq = soqteHaxe.pat6Hunaq ?? 0o0;
   const kuhalai = pat6Hunaq % 0o2 === 0o1;
-  const teruWeh2 = kuhalai ? pat6Tokhax : pat6Weh2;
-  const maltikWeh2 = kuhalai ? pat6Weh2 : pat6Tokhax;
   const ca3aq = pat6Hunaq + ":" + pat6Weh2 + ":" + pat6Tokhax;
   let pukekHakek = PAT6HAPUKEK.get(ca3aq);
   if ( !pukekHakek ) {
     pukekHakek = {
-      pat6Pukek: new THREE.MeshStandardMaterial({
-        color: teruWeh2, map: kf2LederanCac2sex(), bumpMap: kf2LederanCac2sex(),
-        bumpScale: 0o1/0o50, roughness: kuhalai ? 0o1/0o4 : 0o33/0o40,
-      }),
-      tokhaxPukek: new THREE.MeshStandardMaterial({
-        color: maltikWeh2, map: kf2LederanCac2sex(),
-        bumpMap: kf2LederanCac2sex(), bumpScale: 0o1/0o400, roughness: kuhalai ? 0o1/0o2 : 0o63/0o100,
-      }),
+      pat6Pukek: new THREE.MeshStandardMaterial({ map: soqteCac2sex(soqteHaxe, "pat6"), roughness: 0o33/0o40 }),
+      tokhaxPukek: new THREE.MeshStandardMaterial({ color: kuhalai ? pat6Weh2 : pat6Tokhax, roughness: 0o33/0o40 }),
     };
     PAT6HAPUKEK.set(ca3aq, pukekHakek);
   }
@@ -56,25 +60,21 @@ interface SoqteHapukek {
   sozaPukek: THREE.MeshStandardMaterial;
   nascetePukek: THREE.MeshStandardMaterial;
   tamasoqtesaiPukek: THREE.MeshStandardMaterial;
+  c2h2TamasoqtesaiPukek: THREE.MeshStandardMaterial;
 }
 const soqteHapukekStoko = new Map<string, SoqteHapukek>();
 export function soqteHapukek(soqteHaxe: Soqte): SoqteHapukek {
   const ca3aq = soqteCa3aq(soqteHaxe);
   let pukekHakek = soqteHapukekStoko.get(ca3aq);
   if ( !pukekHakek ) {
-    const pukekCac2sex = kf2SxtofanBumpanCac2sex();
-    const soqte = ( pudal: string, pukekSozaKof: number ): THREE.MeshStandardMaterial =>
-      new THREE.MeshStandardMaterial({
-        map: soqteCac2sex(soqteHaxe, pudal),
-        bumpMap: pukekCac2sex, bumpScale: 0o1/0o400,
-        roughness: pukekSozaKof,
-        side: THREE.DoubleSide,
-      });
+    const soqte = ( pudal: SoqtePudal ): THREE.MeshStandardMaterial =>
+      new THREE.MeshStandardMaterial({ map: soqteCac2sex(soqteHaxe, pudal), roughness: 0o33/0o40, side: THREE.DoubleSide });
     pukekHakek = {
-      c2h2Pukek: soqte("c2h2", 0o33/0o40),
-      sozaPukek: soqte("soza", 0o63/0o100),
-      nascetePukek: soqte("nascete", 0o63/0o100),
-      tamasoqtesaiPukek: soqte("tamasoqtesai", 0o63/0o100),
+      c2h2Pukek: soqte("c2h2"),
+      sozaPukek: soqte("soza"),
+      nascetePukek: soqte("nascete"),
+      tamasoqtesaiPukek: soqte("tamasoqtesai"),
+      c2h2TamasoqtesaiPukek: soqte("c2h2Tamasoqtesai"),
     };
     soqteHapukekStoko.set(ca3aq, pukekHakek);
   }

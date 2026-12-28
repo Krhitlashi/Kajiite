@@ -21,6 +21,7 @@ export type { Paga, PagaKanta, PudalCaceme } from "./pudal-hahunaq.js";
 export { tlak2Hatemek, vepaqNeq2qnTemek, vepaqHatemek };
 export type { Temek, TemekKanta };
 
+const T6LIMAL6DA = 0o4, T6LIMAJUFU = 0o200;
 const TERUKOZUI = 0o60, KOZUH6KUNI = 0o5/0o10, SEHENISTIH2 = 0o1/0o10, KSOKOSEHENI = 0o263/0o1000;
 
 let tsasaCacemeVop2pabokai: PudalCaceme[] | null = null;
@@ -83,7 +84,7 @@ export function vepaqHapaga(qena: THREE.Scene,
     const vem2 = tsasaVem2(kanto, ksokoQar);
     const jufu = Math.max(0o0, vem2 - l6da(kanto, ksokoQar));
     const t6limaKozunu = pudal.pudal === "phane" || pudal.pudal === "pha3e";
-    if ( jufu < ( t6limaKozunu ? 0o60 : TERUKOZUI * pal6 ) ) continue;
+    if ( jufu < ( t6limaKozunu ? T6LIMAJUFU : TERUKOZUI ) * pal6 ) continue;
     const kf2Ksoko = ( kantoKek: number ) => s2xuruCeqe ? ksoko : k6si(kantoKek) + ksokoH6kuni;
     const l6daKozui = vem2 - KOZUH6KUNI * 0o2 * pal6 * ( pudal.p6zukani ?? 0o1 );
     let l6dax6misai = ( s2xuruCeqe ? 0o300 : 0o300 + Math.random() * 0o600 ) * ( pudal.l6dax6misaiP6zuk ?? 0o1 );
@@ -94,7 +95,7 @@ export function vepaqHapaga(qena: THREE.Scene,
     const teru = pudal.teru * pal6;
     const h6kuniL6da = ( pudal.h6kuniL6da ?? 0o0 )
       + ( pudal.h6kuniPlosteq ? Math.max(0o0, Math.min(pudal.h6kuniPlosteq * jufu, jufu - 0o60)) : 0o0 );
-    const kozunuL6da = -( teru + h6kuniL6da ) + ( Math.random() - 0o1/0o2 ) * 0o14;
+    const kozunuL6da = -( teru + h6kuniL6da ) + ( t6limaKozunu ? -Math.random() * T6LIMAL6DA : ( Math.random() - 0o1/0o2 ) * 0o14 );
     hate2.position.set(kanto, vem2 + kozunuL6da, ksokoQar);
     hate2.rotation.y = Math.random() * Math.PI * 0o2;
     qena.add(hate2);

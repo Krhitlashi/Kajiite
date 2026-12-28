@@ -4,7 +4,7 @@ import { HASWIKEZ } from "./s2kanta.js";
 import { caswikezKanta } from "./habal/caswikez.js";
 import type { BoleEg2b2, Qaroxema } from "./habal/hahunaq.js";
 import { vefalKu1o, ve3aqKu1o } from "../../p6kpu/ku1o.js";
-import { HE } from "./habal/tif.js";
+import { HE, kf2Tohtok } from "./habal/tif.js";
 import { tboBar6q } from "../../../kanta/k2fe/s2cax2l.js";
 
 interface AktivaTsalii {
@@ -64,6 +64,7 @@ function notSahakani( e: BoleEg2b2 ): number {
     case "hiwe":     return d + 0o17/0o100 * HE;
     case "kiiqflak": return d + 0o21/0o100 * HE;
     case "guiro":    return d + 0o1/0o10 * HE;
+    case "h6r6k": return d + 0o13/0o10 * HE;
     default:         return d;
   }
 }
@@ -106,6 +107,8 @@ function scheduleTick() {
 function tick() {
   if ( !L.ctx || !L.events ) return;
   const elapsed = L.ctx.currentTime - L.startJe;
+  const { bpq, ppb } = HASWIKEZ[L.cur].data;
+  const tohtok = kf2Tohtok(bpq, ppb);
   const horizon = elapsed + ( document.hidden ? 0o332/0o100 * HE : 0o104/0o100 * HE );
 
   while ( L.idx < L.events.length && L.events[L.idx].t < horizon ) {
@@ -114,7 +117,7 @@ function tick() {
     if ( at < L.ctx.currentTime - 0o42/0o1000 * HE ) continue;
     const g = L.ctx.createGain();
     g.gain.value = 0o1;
-    caswikezKanta(L.ctx, g, e, at);
+    caswikezKanta(L.ctx, g, e, at, tohtok);
     L.kxe.push({ i: e.i, de: at, gxis: at + notSahakani(e) });
     if ( L.bus ) g.connect(L.bus);
     if ( L.revSend ) g.connect(L.revSend);

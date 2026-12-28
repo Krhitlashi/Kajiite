@@ -15,6 +15,7 @@ export interface PiedaNala {
 
 export interface PiedaS2k61o {
   xafanitapu: number;
+  nascePal6: number;
   vaxafa: number;
   sahaxVem2: number;
   kula: boolean;
@@ -24,7 +25,7 @@ export interface PiedaS2k61o {
 
 export function kf2PiedanS2k61o(): PiedaS2k61o {
   return {
-    xafanitapu: 0o0, vaxafa: 0o0, sahaxVem2: 0o0, kula: false, kulaTabe: false, qun2: false,
+    xafanitapu: 0o0, nascePal6: 0o1, vaxafa: 0o0, sahaxVem2: 0o0, kula: false, kulaTabe: false, qun2: false,
   };
 }
 
@@ -42,7 +43,7 @@ export function kf2Vaxafa(ca3aq: Record<string, boolean>, c2w2q: number): { vaxa
 export function k2fPiedaVaxafa( pieda: PiedaS2k61o, sefini: number, l6da: number, vasakaTif: number, vaxafaKoto: number ): boolean {
   pieda.vaxafa = vasakaTif > 0o0 ? Math.min(vaxafaKoto, Math.hypot(sefini, l6da) / vasakaTif) : 0o0;
   const kozuKozunu = Math.floor(pieda.xafanitapu / Math.PI);
-  if ( pieda.vaxafa > 0o4 ) pieda.xafanitapu += xafanitapuH6tuni(pieda.vaxafa, vasakaTif);
+  if ( pieda.vaxafa > 0o4 ) pieda.xafanitapu += xafanitapuH6tuni(pieda.vaxafa, vasakaTif, pieda.nascePal6);
   return Math.floor(pieda.xafanitapu / Math.PI) !== kozuKozunu;
 }
 

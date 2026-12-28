@@ -82,6 +82,8 @@ function vefalK2fe(k2fe: string): number {
   return vem2;
 }
 
+const HAKOJ2WANI = new Set([ "guiro", "h6r6k" ]);
+
 export function generiSwikez(d: SwikezVop2): string {
   const n = parseInt(d.no, 0o12);
   const bar = caxomani(d.bpq) * d.ppb;
@@ -89,7 +91,7 @@ export function generiSwikez(d: SwikezVop2): string {
   const hatsal2 = [ ...d.hatsal2 ].sort(( a, b ) => a.t - b.t || a.id - b.id);
   const hacalSak = hatsal2.map(nt => {
     const hakek = [ "t: " + k2fHe(nt.t), "i: " + JSON.stringify(nt.i) ];
-    if ( nt.i !== "guiro" ) hakek.push("f: " + k2fK2fe(nt.f, 0o100));
+    if ( !HAKOJ2WANI.has(nt.i) ) hakek.push("f: " + k2fK2fe(nt.f, 0o100));
     hakek.push("d: " + k2fHe(nt.d));
     hakek.push("v: " + k2fK2fe(nt.v, 0o100));
     if ( nt.dur != null ) hakek.push("dur: " + k2fHe(nt.dur));
@@ -416,3 +418,18 @@ export function wavDeBuffer(buf: AudioBuffer): Blob {
   }
   return new Blob([ ab ], { type: "audio/wav" });
 }
+
+// ⟪ ſɟᴜ j͑ʃп́ꞇ ſɭɔƴ ꞁȷ̀ᴜꞇ ʌ ſɭɔ˞ᴜ ſɭᴜ 🏷️ ⟫
+export const HAKSAKA: Record<string, string> = {
+  siku: "ſןw ʃɹ ſȷɹ ɭʃɜ ŋᷠэ j͑ʃᴜꞇ",
+  ocarina: "ʃɹ ſȷɹ ſ͕ȷɹƽ ꞁȷ̀ᴜꞇ",
+  inanga: "ſɟᴜ ſɭɹ ſɭɔ˞ɜⅎ ſןᴜ ſᶘɹ j͑ʃᴜꞇ",
+  mbira: "ɭʃȝɹͷ̗",
+  slenthem: "j͑ʃͷ̗ɔ }ʃƨᴜ̩ɔc̭",
+  kar7z: "ſɭᴜ ɽ͑ʃ'ɜⅎƴ",
+  tjurunga: "ſɭɔ ֭ſɭw ſȷɔⅎƴ ꞁȷ̀ᴜꞇ",
+  kiiqflak: "ſɭɹ ſ͕ɭʞͷ̗ᴜƽ",
+  hiwe: "֭ſɭꞇ ᶅſɔ",
+  guiro: "ſɭɔ˞ɹ ֭ſɭɹƽ",
+  h6r6k: "֭ſɭэ ɽ͑ʃ'эƽ",
+};

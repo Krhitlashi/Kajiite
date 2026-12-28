@@ -3,12 +3,12 @@
 import { HASWIKEZ } from "../../skek2/bole/swikez/s2kanta.js";
 import { caswikezKanta } from "../../skek2/bole/swikez/habal/caswikez.js";
 import { F, A4 } from "../../skek2/bole/swikez/habal/p6zuk.js";
-import { HE, caxomani } from "../../skek2/bole/swikez/habal/tif.js";
+import { HE, caxomani, kf2Tohtok } from "../../skek2/bole/swikez/habal/tif.js";
 import type { BoleEg2b2, Qaroxema } from "../../skek2/bole/swikez/habal/hahunaq.js";
 import { k2reiVacepu } from "../../kanta/s2cel2f/nesakf6ni.js";
 import { kfe, hakfe, kuns2bana2d, vaxafaTapu } from "../cas2tas/dom.js";
 import type { Tsalii, SwikezVop2, Registro, Hate, HateCal } from "./s2kanta.js";
-import { knak2fe, generiSwikez, kf2Swikez, parziSwikez, wavDeBuffer } from "./s2kanta.js";
+import { HAKSAKA, knak2fe, generiSwikez, kf2Swikez, parziSwikez, wavDeBuffer } from "./s2kanta.js";
 import { knak2fecajasai, tboBar6q } from "../../kanta/k2fe/s2cax2l.js";
 import { k2reiHateKnahtaka, vahate } from "../../skek2/bole/swikez/haswikez/hagrupoj.js";
 
@@ -75,16 +75,17 @@ interface Instr {
 }
 
 const INSTRUMENTOJ: Instr[] = [
-  { i: "siku", haksaka: "ſɭɹ ſןᴜ", emoji: "🪈", weh2: 0x38a088 },
-  { i: "ocarina", haksaka: "ſᶘɜ j͑ʃɹ ſɭɹ", emoji: "🏺", weh2: 0xa06828 },
-  { i: "inanga", haksaka: "ſɭɹ ſ͕ɭᴜ ſɭᴜ", emoji: "🪕", weh2: 0x98a860 },
-  { i: "mbira", haksaka: "ſɭᴜ ſɭɹ j͑ʃɹ", emoji: "🎶", weh2: 0xc08830 },
-  { i: "slenthem", haksaka: "ſɭꞇ ſɭɜ ſᶘᴜ", emoji: "🔔", weh2: 0x6878a8 },
-  { i: "kar7z", haksaka: "ſɭɹ ſןᴜ", emoji: "🐘", weh2: 0x885020, hz: true },
-  { i: "tjurunga", haksaka: "j͑ʃᴜ ɭʃᴜ ſɭᴜ", emoji: "🌀", weh2: 0xa03848, hz: true },
-  { i: "kiiqflak", haksaka: "ſɭɹ ſɭᴜ ɭʃɜ", emoji: "🦗", weh2: 0xa858a0 },
-  { i: "hiwe", haksaka: "ſɟᴜ ᶘw", emoji: "🏹", weh2: 0x50a8b8 },
-  { i: "guiro", haksaka: "j͑ʃɹ ſɭᴜ", emoji: "🥁", weh2: 0xb8b020, perk: true },
+  { i: "siku", haksaka: HAKSAKA.siku, emoji: "🪈", weh2: 0x38a088 },
+  { i: "ocarina", haksaka: HAKSAKA.ocarina, emoji: "🏺", weh2: 0xa06828 },
+  { i: "inanga", haksaka: HAKSAKA.inanga, emoji: "🪕", weh2: 0x98a860 },
+  { i: "mbira", haksaka: HAKSAKA.mbira, emoji: "🎶", weh2: 0xc08830 },
+  { i: "slenthem", haksaka: HAKSAKA.slenthem, emoji: "🔔", weh2: 0x6878a8 },
+  { i: "kar7z", haksaka: HAKSAKA.kar7z, emoji: "🐘", weh2: 0x885020, hz: true },
+  { i: "tjurunga", haksaka: HAKSAKA.tjurunga, emoji: "🌀", weh2: 0xa03848, hz: true },
+  { i: "kiiqflak", haksaka: HAKSAKA.kiiqflak, emoji: "🦗", weh2: 0xa858a0 },
+  { i: "hiwe", haksaka: HAKSAKA.hiwe, emoji: "🏹", weh2: 0x50a8b8 },
+  { i: "guiro", haksaka: HAKSAKA.guiro, emoji: "🥁", weh2: 0xb8b020, perk: true },
+  { i: "h6r6k", haksaka: HAKSAKA.h6r6k, emoji: "🌧️", weh2: 0x4070c0, perk: true },
 ];
 const INSTRMAP = new Map(INSTRUMENTOJ.map(x => [ x.i, x ]));
 function instrDe(i: string): Instr { return INSTRMAP.get(i) ?? INSTRUMENTOJ[0o0]; }
@@ -102,6 +103,7 @@ const SONPROK6H6: Record<string, BoleEg2b2> = {
   kiiqflak: { t: 0o0, i: "kiiqflak", f: F(0o131), d: 0o104/0o100 * HE, v: 0o7/0o10 },
   hiwe: { t: 0o0, i: "hiwe", f: F(0o71), d: 0o147/0o100 * HE, v: 0o7/0o10 },
   guiro: { t: 0o0, i: "guiro", d: HE / 0o10, v: 0o7/0o10 },
+  h6r6k: { t: 0o0, i: "h6r6k", d: 0o3 * HE, v: 0o7/0o10 },
 };
 
 const VICOKMA = 0o124;
@@ -856,7 +858,7 @@ function tick(): void {
     if ( at < L.ctx.currentTime - 0o42/0o1000 * HE ) continue;
     const g = L.ctx.createGain();
     g.gain.value = 0o1;
-    caswikezKanta(L.ctx, g, e, at);
+    caswikezKanta(L.ctx, g, e, at, kf2Tohtok(swikez.bpq, swikez.ppb));
     if ( L.bus ) g.connect(L.bus);
     if ( L.revSend ) g.connect(L.revSend);
   }
@@ -939,7 +941,7 @@ function reveqapahakani(): void {
 function auxdiTsalii(n: Tsalii): void {
   ensureAudio();
   if ( !L.ctx || !L.master ) return;
-  caswikezKanta(L.ctx, L.master, tsaliiAlEg2b2(n), L.ctx.currentTime + 0o42/0o1000 * HE);
+  caswikezKanta(L.ctx, L.master, tsaliiAlEg2b2(n), L.ctx.currentTime + 0o42/0o1000 * HE, kf2Tohtok(swikez.bpq, swikez.ppb));
 }
 
 function auxdiInstr(i: string): void {
@@ -1878,7 +1880,7 @@ function sekciaForigi(): void {
   const { a, b } = sekciaStrek;
   if ( b - a <= 0o0 ) return;
   mutigi(() => forigiStrek( a, b ));
-  statuso("ſ͕ɭᴜ j͐ʃэ ſɭᶗ‹ɹ ʌ ſɟw ɭʃᴜ 🗑️");
+  statuso("}ʃɔ ſ̀ȷw }ʃᴜƽ ʌ j͑ʃƨꞇ ֭ſɭɹ 🗑️");
 }
 
 function sekciaEnmeti(): void {
@@ -1899,7 +1901,7 @@ function sekciaEnmeti(): void {
     swikez.haqal6kx2 = vahaqal6kx2(dur() + len);
     sekciaStrek = null;
   });
-  statuso("ſ͕ɭᴜ j͐ʃэ ſɭᶗ‹ɹ ʌ ſɟw ɭʃᴜ ➕");
+  statuso("ſ̀ȷw }ʃᴜƽ ʌ ſ͕ɭᴜ ſ͕ɭw }ʃɹ ➕");
 }
 
 function cataElekton(): void {
@@ -1911,7 +1913,7 @@ function cataElekton(): void {
     .map(n => ({ ...n, t: n.t - a }));
   cutaSwikezNo = swikez.no;
   mutigi(() => forigiStrek( a, b ));
-  statuso("ſ͕ɭᴜ j͐ʃэ ſɭᶗ‹ɹ ʌ ſɟᴜ ɭʃᴜ " + knak2fecajasai(clipboard.length, 0o0) + " ✂️");
+  statuso("ſɟᴜ ɭʃᴜ ʌ ſᶘᴜ j͐ʃɹ " + knak2fecajasai(clipboard.length, 0o0) + " ✂️");
   tlak2SekciaIlaro();
 }
 
@@ -1950,7 +1952,7 @@ function kopiiElekton( pudo: KopiiPudo = "k21e" ): void {
       if ( !def ) {
         def = {
           id: panaaGrupoId++,
-          n: "ſɭᴜ ɭʃɔ ʌ ſᶘᴜ j͐ʃɹ " + knak2fecajasai(swikez.grupoj.length + 0o1, 0o0),
+          n: "֭ſɭᴜ ſᶘᴜ j͐ʃɹ " + knak2fecajasai(swikez.grupoj.length + 0o1, 0o0),
           i: nunInstr, len, notes,
         };
         swikez.grupoj.push(def);
@@ -1966,7 +1968,7 @@ function kopiiElekton( pudo: KopiiPudo = "k21e" ): void {
   }
   clipboard = fontoj.map(n => ({ ...n, t: n.t - bazo }));
   cutaSwikezNo = swikez.no;
-  statuso("ſᶘᴜ j͐ʃɹ ʌ ſɟw ɭʃᴜ " + knak2fecajasai(clipboard.length, 0o0) + ( grupoKreita ? " ｡ ſɭᴜ ɭʃɔ 🧱" : " 📋" ));
+  statuso("ſɟw ɭʃᴜ ʌ ſᶘᴜ j͐ʃɹ " + knak2fecajasai(clipboard.length, 0o0) + ( grupoKreita ? " ｡ ֭ſɭᴜ ſᶘᴜ j͐ʃɹ 🧱" : " 📋" ));
   tlak2SekciaIlaro();
 }
 
@@ -2061,7 +2063,7 @@ function n2tanuH6w6i(): void {
   n2tanu.appendChild(ksakaSak);
   n2tanu.appendChild(n2tanuCiihii("", n2tanuBut("ſɟᴜ ɭʃᴜ ✂️", cataElekton)));
   n2tanu.appendChild(n2tanuCiihii("ſɟw ɭʃᴜ",
-    n2tanuBut("j͑ʃw ſɭʞɹȝ ꞁȷ̀ᴜꞇ ʌ ſɟᴜ j͑ʃп́ꞇ ſɭɔƴ", () => kopiiElekton("kxe")),
+    n2tanuBut("j͐ʃэ j͑ʃw ſɭʞɹȝ ꞁȷ̀ᴜꞇ ʌ ſɟᴜ j͑ʃп́ꞇ ſɭɔƴ", () => kopiiElekton("kxe")),
     n2tanuBut("ſɭɹ ſᶘɔ ʌ ſɟᴜ j͑ʃп́ꞇ ſɭɔƴ", () => kopiiElekton("k21e"))));
   const vaku3aBut = n2tanuBut("j͑ʃ'ᴜ ſɭw ſ̀ȷᴜ", () => algluiElekton("vaku3a"));
   const l6ne3unakBut = n2tanuBut("j͐ʃэ }ʃɔ ſ̀ȷw }ʃᴜƽ", () => algluiElekton("l6ne3unak"));
@@ -2230,15 +2232,15 @@ function tlak2Kama(): void {
 
 function tlak2Raqa(el: number): void {
   const bar = barLong();
-  xekuxaEl.textContent = knak2fecajasai(Math.floor(el / bar) + 0o1, 0o0) + " j͑ʃᴜꞇ ʌ ſ͕ɭᴜ j͐ʃэ ſɭᶗ‹ɹ ʌ " + knak2fecajasai(el / HE, 0o0) + " j͑ʃᴜꞇ ʌ j͑ʃƨꞇ ֭ſɭɹ";
+  xekuxaEl.textContent = knak2fecajasai(Math.floor(el / bar) + 0o1, 0o0) + " j͑ʃᴜꞇ ʌ ֭ſɭᴜ ɭʃɜᴜ̩ ɭʃɜƽ ʌ " + knak2fecajasai(el / HE, 0o0) + " j͑ʃᴜꞇ ʌ ֭ſɭɔ ſɭɔ";
   const s = swikez.secs.find(sx => el >= sx.a && el < sx.b);
-  qaroxemaCu3uEl.textContent = s ? s.n : "ſɭɜ ʃɔ ʌ ſɭᴜ ſןᴜ ｡";
+  qaroxemaCu3uEl.textContent = s ? s.n : "֭ſɭɹ ſ͕ɭᴜƣ̋ ꞁȷ̀ɜ ı],ɔ ŋᷠᴜ";
 }
 
 function tlak2Havop2kekai(): void {
   havop2kekaiEl.textContent = knak2fecajasai(swikez.hatsal2.length, 0o0) + " j͑ʃᴜꞇ ʌ ſᶘᴜ j͐ʃɹ ʌ " + knak2fecajasai(swikez.instrs.length, 0o0) +
-    " j͑ʃᴜꞇ ʌ ɭʃɜ ſɭɔ ſȷɹ ʌ " + knak2fecajasai(swikez.haqal6kx2, 0o0) + " j͑ʃᴜꞇ ʌ ſ͕ɭᴜ j͐ʃэ ſɭᶗ‹ɹ ʌ " + knak2fecajasai(dur() / HE, 0o0) + " j͑ʃᴜꞇ ʌ j͑ʃƨꞇ ֭ſɭɹ" +
-    " · " + knak2fecajasai(swikez.grupoj.length, 0o0) + " j͑ʃᴜꞇ ʌ ſɭᴜ ɭʃɔ ʌ ſᶘᴜ j͐ʃɹ";
+    " j͑ʃᴜꞇ ʌ ſɟᴜ j͑ʃп́ꞇ ſɭɔƴ ʌ " + knak2fecajasai(swikez.haqal6kx2, 0o0) + " j͑ʃᴜꞇ ʌ ֭ſɭᴜ ɭʃɜᴜ̩ ɭʃɜƽ ʌ " + knak2fecajasai(dur() / HE, 0o0) + " j͑ʃᴜꞇ ʌ ֭ſɭɔ ſɭɔ" +
+    " · " + knak2fecajasai(swikez.grupoj.length, 0o0) + " j͑ʃᴜꞇ ʌ ֭ſɭᴜ ſᶘᴜ j͐ʃɹ";
 }
 
 function tlak2Tabo(tabo: string): void {
@@ -2357,7 +2359,7 @@ function plasiGrupon(defId: number): void {
     swikez.haqal6kx2 = Math.max(swikez.haqal6kx2, Math.ceil(fino / barLong() - 0o1/0o10000));
     sekciaStrek = null;
   });
-  statuso("ſɭᴜ ɭʃɔ ʌ ſᶘᴜ j͐ʃɹ ➕");
+  statuso("ſ̀ȷw }ʃᴜƽ ʌ ֭ſɭᴜ ſᶘᴜ j͐ʃɹ ➕");
 }
 
 function elektiGrupon(defId: number): void {
@@ -2379,7 +2381,7 @@ function forigiGrupon(defId: number): void {
       if ( n.g === defId ) { delete n.g; delete n.gi; delete n.gk; delete n.gj; delete n.gs; }
     }
   });
-  statuso("ſɭᴜ ɭʃɔ 🗑️");
+  statuso("}ʃɔ ſ̀ȷw }ʃᴜƽ ʌ ֭ſɭᴜ ſᶘᴜ j͐ʃɹ 🗑️");
 }
 
 function tlak2Hate(): void {
@@ -2397,7 +2399,7 @@ function tlak2Hate(): void {
     vahate(swikez.hatsal2, swikez.bpq, swikez.ppb, plano, swikez.grupoj, defStart, giStart);
     normaligiGrupojn();
   });
-  statuso("ſɭᴜ ɭʃɔ ʌ ſᶘᴜ j͐ʃɹ 🔄");
+  statuso("j͑ʃ'ᴜ j͑ʃᴜ ſɭᴜ ʌ ֭ſɭᴜ ſᶘᴜ j͐ʃɹ 🔄");
 }
 
 function tlak2GrupojCatsara(): void {
@@ -2413,23 +2415,23 @@ function tlak2GrupojCatsara(): void {
     nomo.type = "text";
     nomo.value = def.n;
     nomo.maxLength = 0o60;
-    nomo.title = "Edit group name";
-    nomo.setAttribute("aria-label", "Group name");
+    nomo.title = "j͑ʃ'ᴜ j͑ʃᴜ ſɭᴜ ʌ ſɭɔ˞ᴜ ſɭᴜ";
+    nomo.setAttribute("aria-label", "ſɭɔ˞ᴜ ſɭᴜ ʌ ֭ſɭᴜ ſᶘᴜ j͐ʃɹ");
     nomo.addEventListener("change", () => {
       mutigi(() => { def.n = nomo.value.trim() || def.n; });
     });
     const x2pa = document.createElement("sabosuc2w2q");
     const plasi = catsiina("📥", false);
-    plasi.title = "Place group at selection start or playhead";
-    plasi.setAttribute("aria-label", "Place group");
+    plasi.title = "ſ̀ȷw }ʃᴜƽ ʌ ֭ſɭᴜ ſᶘᴜ j͐ʃɹ";
+    plasi.setAttribute("aria-label", "ſ̀ȷw }ʃᴜƽ ʌ ֭ſɭᴜ ſᶘᴜ j͐ʃɹ");
     plasi.addEventListener("click", () => plasiGrupon(def.id));
     const elekti = catsiina("✋", false);
-    elekti.title = "Select all notes of this group";
-    elekti.setAttribute("aria-label", "Select group notes");
+    elekti.title = "j͑ʃw ſɭʞɹȝ ʌ ֭ſɭᴜ ſᶘᴜ j͐ʃɹ";
+    elekti.setAttribute("aria-label", "j͑ʃw ſɭʞɹȝ ʌ ֭ſɭᴜ ſᶘᴜ j͐ʃɹ");
     elekti.addEventListener("click", () => elektiGrupon(def.id));
     const h2l = catsiina("✕", false);
-    h2l.title = "Delete group";
-    h2l.setAttribute("aria-label", "Delete group");
+    h2l.title = "}ʃɔ ſ̀ȷw }ʃᴜƽ ʌ ֭ſɭᴜ ſᶘᴜ j͐ʃɹ";
+    h2l.setAttribute("aria-label", "}ʃɔ ſ̀ȷw }ʃᴜƽ ʌ ֭ſɭᴜ ſᶘᴜ j͐ʃɹ");
     h2l.addEventListener("click", () => forigiGrupon(def.id));
     x2pa.append(plasi, elekti, h2l);
     u.append(p, nomo, x2pa);
@@ -2484,7 +2486,7 @@ function tlak2QaroxemaCatsara(): void {
 
 function tlak2Ha1al2(): void {
   const n = hasukf2qita.size;
-  sukf2qoNombroEl.textContent = knak2fecajasai(n, 0o0) + " ꞁȷ̀ᴜꞇ ʌ ſᶘᴜ j͐ʃɹ";
+  sukf2qoNombroEl.textContent = knak2fecajasai(n, 0o0) + " j͑ʃᴜꞇ ʌ ſᶘᴜ j͐ʃɹ";
   sukf2qoVeloEl.disabled = n === 0o0;
   const idj = [ "sukf2qoTikn", "sukf2qoMaltikn", "sukf2qoOktTikn", "sukf2qoOktMaltikn",
     "sukf2qoKvantigi", "sukf2qoDuplikati", "sukf2qoH2li", "sukf2qoCresc", "sukf2qoToot" ];
@@ -2554,7 +2556,7 @@ swikezMasukf2q.addEventListener("change", () => {
   konserviPozicion();
 });
 hate2El.addEventListener("change", () => {
-  mutigi(() => { swikez.hate2 = hate2El.value.trim() || "ſɭɜ ʃɔ"; });
+  mutigi(() => { swikez.hate2 = hate2El.value.trim() || "֭ſɭɹ ſɭɔ˞ᴜ ſɭᴜ"; });
 });
 bpqEl.addEventListener("change", () => mutigi(() => {
   const sahakani = dur();
@@ -2691,7 +2693,7 @@ kfe("qaroxemaAldoni").addEventListener("click", () => {
     const a = clamp(Math.floor(vekumu() / bar) * bar, 0o0, Math.max(0o0, dur() - bar));
     const ksoz = swikez.secs.map(s => s.a).filter(x => x > a).sort((x, y) => x - y)[0o0];
     const b = ksoz ?? dur();
-    swikez.secs.push({ n: "ſɭɜ ʃɔ ʌ ſɭᴜ ſןᴜ " + knak2fecajasai(swikez.secs.length + 0o1, 0o0), a, b: Math.max(a + bar, b) });
+    swikez.secs.push({ n: "ſ͕ɭᴜƣ̋ ꞁȷ̀ɜ ı],ɔ ŋᷠᴜ " + knak2fecajasai(swikez.secs.length + 0o1, 0o0), a, b: Math.max(a + bar, b) });
     swikez.secs.sort((x, y) => x.a - y.a);
   });
 });
@@ -2754,9 +2756,9 @@ async function saviRekte(): Promise<void> {
     });
     if ( !resp.ok ) throw new Error(await resp.text());
     s2tasSavitan();
-    statuso("j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ſɭᴜ ſןᴜ ʌ j͑ʃᴜ ı],ɹƴ ✔️");
+    statuso("j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ɭl̀э j͑ʃᴜ ı],ɹƴ ✔️");
   } catch (er) {
-    statuso("ſ̀ȷᴜ ｡ npm run dev (" + er + ")");
+    statuso("ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ｡ npm run dev (" + er + ")");
   }
 }
 
@@ -2776,7 +2778,7 @@ function perInput(): Promise<string | null> {
 
 async function sargiSwikez(): Promise<void> {
   let s2banani: string | null = null;
-  let haksaka = "ſɟᴜ ｡";
+  let haksaka = "ſɟᴜ j͑ʃ'ɜ ſןɹ";
   const masukf2q = window.showOpenFilePicker;
   if ( typeof masukf2q === "function" ) {
     try {
@@ -2794,7 +2796,7 @@ async function sargiSwikez(): Promise<void> {
   if ( !s2banani ) return;
   const d = parziSwikez(s2banani);
   if ( !d ) {
-    statuso("ſɟᴜ ｡ ſɭɜ ʃɔ ʌ ſɟᴜ ｡ " + haksaka);
+    statuso("ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ｡ ſ͕ȷɜ j͑ʃ'ɔ ſȷᴜͷ̗ ʌ ſɟᴜ j͑ʃ'ɜ ſןɹ ｡ " + haksaka);
     return;
   }
   kuba.set(d.no, d);
@@ -2803,13 +2805,13 @@ async function sargiSwikez(): Promise<void> {
   }
   b6tem2Swikez(d.no, true);
   konserviPozicion();
-  statuso("ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ j͑ʃɹ ɭʃɜ j͑ʃᴜᶗ‹ " + haksaka + " ✔️");
+  statuso("ſɟɔ ſ̀ȷɔ ʌ ſɟᴜ j͑ʃ'ɜ ſןɹ " + haksaka + " ✔️");
 }
 
 async function elsendiWav(): Promise<void> {
   const but = kfe<HTMLButtonElement>("wav");
   but.disabled = true;
-  statuso("j͑ʃ'ᴜ j͑ʃᴜ ſɭᴜ ʌ WAV ...");
+  statuso("}ʃɔ ſ͕ɭɹȝ ʌ WAV ⋯");
   try {
     const sr = 0o126104;
     const D = dur() + 0o104/0o10 * HE;
@@ -2832,7 +2834,7 @@ async function elsendiWav(): Promise<void> {
       const e = tsaliiAlEg2b2(n);
       const g = off.createGain();
       g.gain.value = 0o1;
-      caswikezKanta(ctx, g, e, e.t + 0o42/0o1000 * HE);
+      caswikezKanta(ctx, g, e, e.t + 0o42/0o1000 * HE, kf2Tohtok(swikez.bpq, swikez.ppb));
       g.connect(master);
       g.connect(send);
     }
@@ -2840,7 +2842,7 @@ async function elsendiWav(): Promise<void> {
     elSxuti(wavDeBuffer(buf), "swikez-" + swikez.no + ".wav");
     statuso("}ʃɔ ſ͕ɭɹȝ ʌ WAV ✔️");
   } catch (er) {
-    statuso("WAV ｡ " + er);
+    statuso("ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ｡ WAV ｡ " + er);
   }
   but.disabled = false;
 }
@@ -2859,17 +2861,17 @@ function sef4Nombro(): string {
 kfe("swikezSef4").addEventListener("click", () => {
   const no = sef4Nombro();
   const d: SwikezVop2 = {
-    no, hate2: "j͑ʃɔ ſȷэⅎ ʌ ſɭɜ ʃɔ", titolCatlaq: null,
+    no, hate2: "j͑ʃɔ ſȷэⅎ ʌ j͑ʃп́ꞇ ſɭɔƴ", titolCatlaq: null,
     bpq: 0o40, ppb: 0o10, haqal6kx2: 0o20,
     hatsal2: [], secs: [], instrs: [ "siku", "inanga", "guiro" ], grupoj: [],
   };
-  d.secs = [ { n: "ſɭɜ ʃɔ ʌ ſɭᴜ ſןᴜ ꞙɭı", a: 0o0, b: d.haqal6kx2 * caxomani(d.bpq) * d.ppb } ];
+  d.secs = [ { n: "ſ͕ɭᴜƣ̋ ꞁȷ̀ɜ ı],ɔ ŋᷠᴜ ꞙɭı", a: 0o0, b: d.haqal6kx2 * caxomani(d.bpq) * d.ppb } ];
   havalaqaz.push({ no, hate2: d.hate2, titolCatlaq: null, instrs: [ ...d.instrs ] });
   kuba.set(no, d);
   s2tlohk2saijHaswikez.add(no);
   b6tem2Swikez(no, true);
   konserviPozicion();
-  statuso("j͑ʃɔ ſȷэⅎ ʌ ſɭɜ ʃɔ " + no + " ｡ ſᶘᴜ j͐ʃɹ ɭʃᴜ 🎼");
+  statuso("j͑ʃɔ ſȷэⅎ ʌ j͑ʃп́ꞇ ſɭɔƴ " + no + " ｡ ſɭɹʞ ʌ ſᶘᴜ j͐ʃɹ 🎼");
 });
 
 kfe("swikezDuplikati").addEventListener("click", () => {
@@ -2887,7 +2889,7 @@ kfe("swikezDuplikati").addEventListener("click", () => {
   s2tlohk2saijHaswikez.add(no);
   b6tem2Swikez(no, true);
   konserviPozicion();
-  statuso("ſɭɜ ʃɔ ʌ ſɟw ɭʃᴜ " + no + " ✔️");
+  statuso("ſןw ſɟw ɭʃᴜ ʌ j͑ʃп́ꞇ ſɭɔƴ " + no + " ✔️");
 });
 
 function joqa(): void {

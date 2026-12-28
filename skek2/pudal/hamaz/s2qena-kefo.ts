@@ -3,72 +3,54 @@
 import * as THREE from "three";
 import { vakox2qKefoHakek } from "../../p6kpu/hakox2q.js";
 import { kf2Pat6Hakek } from "./pat6-soqte.js";
-import { kf2Laz, kf2SoqCeq, kf2SoqTama } from "./soq.js";
-import type { SoqTikCa3aq } from "./soq.js";
-import { T2BANUL6DA, T2BANUSEFIH6TUNI, T2BANUL6DAH6TUNI, T2BANUJUFUH6TUNI, T2BANUSEFINI } from "./t2banu.js";
-import { kf2C2h2Ceq, kf2H6w6MusoteCeq, kf2Nascete, kf2TamasoqtesaiCeq } from "./has2cel2.js";
-import { kf2T2banu, kf2Tu5ekanit2banusai, kf2Tu5ekanit2banusaiSak, kf2Nazanu, kf2Wepo3ac2wuc2sai, kf2Lukfenu, kf2TezSakCa1ara, kf2W6qa } from "./tez.js";
+import { kf2Laz, kf2SoqCeq } from "./soq.js";
+import { SOQHUNAQSAK, kf2L6daZaz, kf2SoqHunaqCeq, kf2WopoHunaqCeq } from "./soqhunaq.js";
+import type { SoqHunaq } from "./soqhunaq.js";
+import { kf2HatamaCeq } from "./tama.js";
+import { kf2C2h2Ceq, kf2H6w6MusoteCeq, kf2C2h2TamasoqtesaiCeq, kf2Nascete, kf2TamasoqtesaiCeq } from "./has2cel2.js";
+import { kf2T2banu, kf2Tu5ekanit2banusai, kf2Tu5ekanit2banusaiSak, kf2Nazanu, kf2Wopo3ac2wuc2sai, kf2Lukfenu, kf2TezSakCa1ara, kf2W6qa, kf2Tal2te } from "./tez.js";
 
-let s2qenaHavecax2lani: {
-  wepo: THREE.BufferGeometry;
-  tez: THREE.BufferGeometry;
-  t2banu: THREE.BufferGeometry;
-  tezSakCa1ara: THREE.BufferGeometry;
-  hatu5ekanit2banusai: THREE.BufferGeometry;
-  tu5ekanit2banusaiSak: THREE.BufferGeometry;
-  laz: THREE.BufferGeometry;
-  soq: THREE.BufferGeometry;
-  tama: THREE.BufferGeometry;
-  tikCa1ara: SoqTikCa3aq[];
-  c2h2: THREE.BufferGeometry;
-  musote: THREE.BufferGeometry;
-  nascete: THREE.BufferGeometry;
-  pat6: THREE.BufferGeometry;
-  tokhaxHakek: THREE.BufferGeometry;
-  tamasoqtesai: THREE.BufferGeometry;
-} | null = null;
+type WopoKefo = Record<"wopo" | "tez" | "t2banu" | "tezSakCa1ara" | "hatu5ekanit2banusai" | "tu5ekanit2banusaiSak" | "ctaTal2te" | "ptamaTal2te", THREE.BufferGeometry>;
+type SoqKefo = Record<"laz" | "soq" | "c2h2" | "musote" | "nascete" | "pat6" | "tokhaxHakek" | "tamasoqtesai" | "c2h2Tamasoqtesai", THREE.BufferGeometry>;
+export type S2qenaKefo = WopoKefo & SoqKefo & Record<"tama" | "unga", THREE.BufferGeometry>;
 
-export function s2qenaKefoHakek(): NonNullable<typeof s2qenaHavecax2lani> {
-  if ( s2qenaHavecax2lani ) return s2qenaHavecax2lani;
+// ⟨ ᶅſɜ ſןɜ 📃 ⟩
+function kf2WopoKefo( hunaq: SoqHunaq ): WopoKefo {
+  const { tez } = hunaq, hat2banu = [ -0o1, 0o1 ].map(c2w2q => kf2T2banu(c2w2q, tez));
+  const hakek: WopoKefo = {
+    wopo: vakox2qKefoHakek([ kf2Wopo3ac2wuc2sai(), kf2Lukfenu(-0o1, tez), kf2Lukfenu(0o1, tez), kf2Nazanu(tez) ]),
+    tez: vakox2qKefoHakek([ ...hat2banu, kf2W6qa(tez) ]),
+    t2banu: vakox2qKefoHakek(hat2banu),
+    tezSakCa1ara: kf2TezSakCa1ara(tez),
+    hatu5ekanit2banusai: kf2Tu5ekanit2banusai(tez),
+    tu5ekanit2banusaiSak: kf2Tu5ekanit2banusaiSak(tez),
+    ctaTal2te: kf2Tal2te(0o1, tez),
+    ptamaTal2te: kf2Tal2te(-0o1, tez),
+  };
+  for ( const ca3aq of Object.keys(hakek) as ( keyof WopoKefo )[] ) hakek[ca3aq] = kf2WopoHunaqCeq(hakek[ca3aq], hunaq);
+  return hakek;
+}
 
-  const wepo3ac2wuc2sai = kf2Wepo3ac2wuc2sai();
+let soqKefo: SoqKefo | null = null;
+const S2QENAKEFO = new Map<string, S2qenaKefo>();
 
-  const wepoHakek: THREE.BufferGeometry[] = [ wepo3ac2wuc2sai ];
-  for ( const c2w2q of [ -0o1, 0o1 ] ) wepoHakek.push(kf2Lukfenu(c2w2q));
-
-  wepoHakek.push(kf2Nazanu());
-  const wepo = vakox2qKefoHakek(wepoHakek);
-
-  const hat3acet2banusai: THREE.BufferGeometry[] = [
-    kf2T2banu(-0o1, T2BANUSEFIH6TUNI, T2BANUL6DAH6TUNI, T2BANUJUFUH6TUNI, T2BANUSEFINI, T2BANUL6DA, -0o1/0o10),
-    kf2T2banu(0o1, T2BANUSEFIH6TUNI, T2BANUL6DAH6TUNI, T2BANUJUFUH6TUNI, T2BANUSEFINI, T2BANUL6DA, 0o1/0o10),
-  ];
-
-  const tez = vakox2qKefoHakek([ ...hat3acet2banusai, kf2W6qa() ]);
-
-  const tezSakCa1ara = kf2TezSakCa1ara();
-
-  const { pat6, tokhaxHakek } = kf2Pat6Hakek();
-
-  const hatama = kf2SoqTama();
-  s2qenaHavecax2lani = {
-
-    wepo,
-    tez,
-    t2banu: vakox2qKefoHakek(hat3acet2banusai),
-    tezSakCa1ara,
-    hatu5ekanit2banusai: kf2Tu5ekanit2banusai(),
-    tu5ekanit2banusaiSak: kf2Tu5ekanit2banusaiSak(),
+// ⟨ j͑ʃɜȝ ʌ j͑ʃɜȝ ɭʃɔ 📃 ⟩
+export function s2qenaKefoHakek( hunaq: SoqHunaq = SOQHUNAQSAK ): S2qenaKefo {
+  const kefo = S2QENAKEFO.get(hunaq.ca3aq);
+  if ( kefo ) return kefo;
+  soqKefo ??= {
     laz: kf2Laz(),
     soq: kf2SoqCeq(),
-    tama: hatama.tama,
-    tikCa1ara: hatama.tikCa1ara,
     c2h2: kf2C2h2Ceq(),
     musote: kf2H6w6MusoteCeq(),
     nascete: kf2Nascete(),
-    pat6,
-    tokhaxHakek,
+    ...kf2Pat6Hakek(),
     tamasoqtesai: kf2TamasoqtesaiCeq(),
+    c2h2Tamasoqtesai: kf2C2h2TamasoqtesaiCeq(),
   };
-  return s2qenaHavecax2lani;
+  const soq = { ...soqKefo };
+  for ( const ca3aq of Object.keys(soq) as ( keyof SoqKefo )[] ) soq[ca3aq] = kf2SoqHunaqCeq(soq[ca3aq], hunaq);
+  const kefoHakek: S2qenaKefo = { ...kf2WopoKefo(hunaq), ...soq, ...kf2HatamaCeq(hunaq, kf2L6daZaz(hunaq)) };
+  if ( hunaq.ca3aq === "" ) S2QENAKEFO.set("", kefoHakek);
+  return kefoHakek;
 }

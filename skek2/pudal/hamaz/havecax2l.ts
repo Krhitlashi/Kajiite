@@ -2,13 +2,12 @@
 
 export const MUSOTEKOZONUL6DA = 0o40;
 export const MUSOTEL6DA = 0o177/0o2;
-export const C2H2YMALKMARO = 0o45;
-export const C2H2L6DA = 0o72;
+export const C2H2YMALKMARO = 0o50;
+export const C2H2L6DA = 0o67;
 
 export const H6W6L6DA = 0o331/0o2;
-export const WEPOL6DA = 0o331/0o2;
+export const WOPOL6DA = 0o331/0o2;
 export const LAZL6DA = 0o135;
-export const H6W6KA5IK = 0o13;
 
 // ⟪ ֭ſɭᴜ }ʃɹƽ ʌ ɭʃᴜc̭ ſɟɹƽ 🦴 ⟫
 

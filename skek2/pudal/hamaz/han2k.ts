@@ -7,7 +7,7 @@ import { n2kFkabe } from "./haqoxa.js";
 export const HAN2KHATE = 0o0;
 export const HAN2KKTOP2 = 0o1;
 export const HAN2KZ23U = 0o2;
-export const HAN2KWEPO = 0o3;
+export const HAN2KWOPO = 0o3;
 export const HAN2KKNECE = 0o4;
 export const HAN2KTAFKNECE = 0o6;
 export const HAN2KZAZ = 0o10;
@@ -22,7 +22,7 @@ export type S2karanu = [ number, number ][];
 export interface CeqHax2pa {
   hakuk: N2k3[];
   vem2: number;
-  s2karanu: S2karanu;
+  s2karanu: S2karanu | ( ( l6da: number ) => S2karanu );
 }
 
 export interface CeqTlunak {
@@ -81,10 +81,11 @@ export function kf2CeqTlunak(): CeqTlunak {
       for ( const hax2pa of hahax2pa ) {
         hax2pa.hakuk.forEach(( n2k, bahaskek2 ) => {
           haxekuxa.push(...n2k);
+          const s2karanu = typeof hax2pa.s2karanu === "function" ? hax2pa.s2karanu(n2k[0o1]) : hax2pa.s2karanu;
           qan2k.push(sefiVem2(bahaskek2 / ( kol2nu - 0o1 )), hax2pa.vem2);
           for ( let kek = 0o0; kek < 0o4; kek++ ) {
-            skinIndex.push(hax2pa.s2karanu[kek]?.[0o0] ?? 0o0);
-            skinWeight.push(hax2pa.s2karanu[kek]?.[0o1] ?? 0o0);
+            skinIndex.push(s2karanu[kek]?.[0o0] ?? 0o0);
+            skinWeight.push(s2karanu[kek]?.[0o1] ?? 0o0);
           }
         });
       }

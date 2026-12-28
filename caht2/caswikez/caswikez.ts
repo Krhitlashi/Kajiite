@@ -5,10 +5,29 @@ import { iniciati, veqapahakani, nekawe, b6tem2Swikez, cutluSwikez, tsekeVeqapah
 import { kfe, vaxafaTapu } from "../cas2tas/dom.js";
 import { HE } from "../../skek2/bole/swikez/habal/tif.js";
 import { knak2fecajasai } from "../../kanta/k2fe/s2cax2l.js";
-import { knak2fe } from "../cavaswikez/s2kanta.js";
+import { HAKSAKA, knak2fe } from "../cavaswikez/s2kanta.js";
 import { caswikezKanta } from "../../skek2/bole/swikez/habal/caswikez.js";
 import { F, NYAM } from "../../skek2/bole/swikez/habal/p6zuk.js";
 import type { BoleEg2b2 } from "../../skek2/bole/swikez/habal/hahunaq.js";
+
+declare const skakefani: Record<string, Record<string, string>>;
+declare const skakefK2fe: ( ( k61e: string ) => string ) | undefined;
+
+// ⟪ j͑ʃƽᴜ ſɭɔʞ 🌐 ⟫
+const gawe = document.documentElement.lang;
+
+function skakef( ca3aq: string ): string {
+  return skakefani[gawe]?.[ca3aq] ?? skakefani.aih[ca3aq] ?? ca3aq;
+}
+
+function tboK2fe( k2fe: string ): string {
+  if ( gawe === "aih" || typeof skakefK2fe !== "function" ) return k2fe;
+  return skakefK2fe(k2fe).replaceAll("ꞙɭ", "0o");
+}
+
+function kf2Stih2( stih2: number, sahakani: number ): string {
+  return tboK2fe(`${knak2fecajasai(stih2 / HE, 0o0)} / ${knak2fecajasai(sahakani / HE, 0o0)}`) + " " + skakef("֭ſɭɔ ſɭɔ");
+}
 
 const baskuliBut = kfe<HTMLButtonElement>("baskuli");
 const nekaweBut = kfe<HTMLButtonElement>("nekawe");
@@ -44,7 +63,7 @@ function ensureAudio(): void {
 }
 
 function ksakaDeSwikez( i: number ): string {
-  return HASWIKEZ[i].title;
+  return skakef(HASWIKEZ[i].title);
 }
 
 k6reK6h6(false);
@@ -62,7 +81,7 @@ HASWIKEZ.forEach(( k, i ) => {
   hate2.textContent = ksakaDeSwikez(i);
   const meta = document.createElement("span");
   meta.className = "swikezMeta";
-  meta.textContent = `${knak2fecajasai(k.instrs.length, 0o0)} j͑ʃᴜꞇ ʌ ſɟᴜ j͑ʃп́ꞇ ſɭɔƴ · ${knak2fecajasai(k.data.dur / HE, 0o0)} ɭʃꞇʞ`;
+  meta.textContent = `${tboK2fe(knak2fecajasai(k.instrs.length, 0o0))} ${skakef("ſɟᴜ j͑ʃп́ꞇ ſɭɔƴ ɿ")} · ${tboK2fe(knak2fecajasai(k.data.dur / HE, 0o0))} ${skakef("֭ſɭɔ ſɭɔ")}`;
   b.append(no, hate2, meta);
   b.addEventListener("click", () => {
     ensureAudio();
@@ -79,22 +98,23 @@ interface BoleTsaletsa {
 }
 
 const SONPROK6H6: BoleTsaletsa[] = [
-  { ksaka: "siku", cal: { t: 0o0, i: "siku", f: F(0o100), d: 0o35/0o100, v: 0o6/0o10 } },
-  { ksaka: "ocarina", cal: { t: 0o0, i: "ocarina", f: F(0o105), d: 0o35/0o100, v: 0o6/0o10 } },
-  { ksaka: "kar7z", cal: { t: 0o0, i: "kar7z", f: 0o4425/0o40, d: 0o150/0o100, v: 0o6/0o10 } },
-  { ksaka: "kar7z · ʃɜ j͐ʃɔ", cal: { t: 0o0, i: "kar7z", f: 0o4425/0o40, d: 0o25/0o100, v: 0o6/0o10, toot: true } },
-  { ksaka: "guiro", cal: { t: 0o0, i: "guiro", f: 0o0, d: 0o100/0o100, v: 0o6/0o10, cresc: 0o1 } },
-  { ksaka: "tjurunga", cal: { t: 0o0, i: "tjurunga", f: 0o334, d: 0o6/0o10, v: 0o6/0o10 } },
-  { ksaka: "slenthem", cal: { t: 0o0, i: "slenthem", f: F(0o67), d: 0o2/0o10, v: 0o6/0o10 } },
-  { ksaka: "inanga", cal: { t: 0o0, i: "inanga", f: F(0o64), d: 0o75/0o100, v: 0o6/0o10, dur: 0o75/0o100 } },
-  { ksaka: "mbira", cal: { t: 0o0, i: "mbira", f: F(0o71), d: 0o2/0o10, v: 0o6/0o10 } },
-  { ksaka: "kiiqflak", cal: { t: 0o0, i: "kiiqflak", f: F(NYAM[0o1]), d: HE / 0o2, v: 0o6/0o10 } },
-  { ksaka: "hiwe", cal: { t: 0o0, i: "hiwe", f: F(0o71), d: 0o6/0o10, v: 0o6/0o10 } },
+  { ksaka: HAKSAKA.siku, cal: { t: 0o0, i: "siku", f: F(0o100), d: 0o35/0o100, v: 0o6/0o10 } },
+  { ksaka: HAKSAKA.ocarina, cal: { t: 0o0, i: "ocarina", f: F(0o105), d: 0o35/0o100, v: 0o6/0o10 } },
+  { ksaka: HAKSAKA.kar7z, cal: { t: 0o0, i: "kar7z", f: 0o4425/0o40, d: 0o150/0o100, v: 0o6/0o10 } },
+  { ksaka: "ɭl̀ɹ j͑ʃɹ ʌ " + HAKSAKA.kar7z, cal: { t: 0o0, i: "kar7z", f: 0o22235/0o100, d: 0o54/0o100, v: 0o6/0o10, toot: true } },
+  { ksaka: HAKSAKA.guiro, cal: { t: 0o0, i: "guiro", f: 0o0, d: 0o100/0o100, v: 0o6/0o10, cresc: 0o1 } },
+  { ksaka: HAKSAKA.h6r6k, cal: { t: 0o0, i: "h6r6k", d: 0o3, v: 0o6/0o10 } },
+  { ksaka: HAKSAKA.tjurunga, cal: { t: 0o0, i: "tjurunga", f: 0o334, d: 0o6/0o10, v: 0o6/0o10 } },
+  { ksaka: HAKSAKA.slenthem, cal: { t: 0o0, i: "slenthem", f: F(0o67), d: 0o2/0o10, v: 0o6/0o10 } },
+  { ksaka: HAKSAKA.inanga, cal: { t: 0o0, i: "inanga", f: F(0o64), d: 0o75/0o100, v: 0o6/0o10, dur: 0o75/0o100 } },
+  { ksaka: HAKSAKA.mbira, cal: { t: 0o0, i: "mbira", f: F(0o71), d: 0o2/0o10, v: 0o6/0o10 } },
+  { ksaka: HAKSAKA.kiiqflak, cal: { t: 0o0, i: "kiiqflak", f: F(NYAM[0o1]), d: HE / 0o2, v: 0o6/0o10 } },
+  { ksaka: HAKSAKA.hiwe, cal: { t: 0o0, i: "hiwe", f: F(0o71), d: 0o6/0o10, v: 0o6/0o10 } },
 ];
 
 SONPROK6H6.forEach(p => {
   const b = document.createElement("button");
-  b.textContent = p.ksaka;
+  b.textContent = skakef(p.ksaka);
   b.dataset.caswikezKanta = p.cal.i;
   b.setAttribute("aria-pressed", "false");
   b.addEventListener("click", () => {
@@ -123,9 +143,9 @@ window.addEventListener("keydown", ( cal: KeyboardEvent ) => {
   if ( !cal.repeat ) baskuliBut.click();
 });
 
-volVal.textContent = knak2fe(volumo.valueAsNumber, 0o100);
+volVal.textContent = tboK2fe(knak2fe(volumo.valueAsNumber, 0o100));
 volumo.addEventListener("input", () => {
-  volVal.textContent = knak2fe(volumo.valueAsNumber, 0o100);
+  volVal.textContent = tboK2fe(knak2fe(volumo.valueAsNumber, 0o100));
   if ( master && AC ) master.gain.setTargetAtTime(parseFloat(volumo.value), AC.currentTime, 0o1/0o40);
 });
 
@@ -139,7 +159,7 @@ vekumuEl.addEventListener("input", () => {
   trenas = true;
   const cur = cutluSwikez();
   if ( cur < 0o0 ) return;
-  seheni.textContent = `${knak2fecajasai(alSek(vekumuEl.valueAsNumber) / HE, 0o0)} / ${knak2fecajasai(HASWIKEZ[cur].data.dur / HE, 0o0)} ɭʃꞇʞ`;
+  seheni.textContent = kf2Stih2(alSek(vekumuEl.valueAsNumber), HASWIKEZ[cur].data.dur);
 });
 
 vekumuEl.addEventListener("change", () => {
@@ -168,7 +188,7 @@ function saidatigi(): void {
     if ( cur !== lastInstrSwikez ) {
       hatVop2 = k.instrs.map(i => {
         const s = document.createElement("span");
-        s.textContent = i;
+        s.textContent = skakef(HAKSAKA[i] ?? i);
         s.dataset.caswikezKanta = i;
         return { i, el: s };
       });
@@ -185,10 +205,10 @@ function saidatigi(): void {
     vekumuEl.max = String(dauxro);
     if ( !trenas ) {
       vekumuEl.value = String(Math.min(dauxro, Math.round(elapsed / HE)));
-      seheni.textContent = `${knak2fecajasai(elapsed / HE, 0o0)} / ${knak2fecajasai(k.data.dur / HE, 0o0)} ɭʃꞇʞ`;
+      seheni.textContent = kf2Stih2(elapsed, k.data.dur);
     }
     const sc = k.data.secs.find(s => elapsed >= s.a && elapsed < s.b);
-    qaroxema.textContent = sc ? sc.n : "";
+    qaroxema.textContent = sc ? skakef(sc.n) : "";
   } else {
     kxeKsaka.textContent = "—";
     if ( lastInstrSwikez !== -0o1 ) {
@@ -198,7 +218,7 @@ function saidatigi(): void {
     }
     if ( !trenas ) {
       vekumuEl.value = "0";
-      seheni.textContent = `${knak2fecajasai(0o0 / HE, 0o0)} / ${knak2fecajasai(0o0 / HE, 0o0)} ɭʃꞇʞ`;
+      seheni.textContent = kf2Stih2(0o0, 0o0);
     }
     qaroxema.textContent = "";
   }

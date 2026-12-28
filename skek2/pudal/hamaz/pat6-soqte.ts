@@ -1,6 +1,5 @@
 // ≺⧼ ſןᴜ ɭʃэ ɭʃɔ ʌ ſןᴜ ɭʃэ ʌ j͑ʃɜ ſ͕ɭƨɔ 🥾 ⧽≻
 import * as THREE from "three";
-import { p6zukaSkatolaCeqQan2k } from "../../p6kpu/hakox2q.js";
 import { n2kFkabe } from "./haqoxa.js";
 import { HAN2KKUKO1U, HAN2KTAFNASCE, HAN2KTIKPAT6, kf2CeqTlunak, s2karanuVem2, vefalVu } from "./han2k.js";
 import type { CeqHax2pa, N2k3, S2karanu } from "./han2k.js";
@@ -52,7 +51,7 @@ export function kf2Pat6Hakek(): { pat6: THREE.BufferGeometry; tokhaxHakek: THREE
     });
 
   for ( let kek = 0o0; kek < 0o2; kek++ ) {
-    const hahax2pa = Array.from({ length: 0o30 }, ( s2tona, bahaskek2 ) => kf2Hax2pa(kek, fkabeN2k(bahaskek2 / 0o2 + 0o1/0o4, 0o0)));
+    const hahax2pa = Array.from({ length: 0o30 }, ( s2tona, bahaskek2 ) => ( { ...kf2Hax2pa(kek, fkabeN2k(bahaskek2 / 0o2 + 0o1/0o4, 0o0)), vem2: bahaskek2 / 0o30 } ));
     pat6.tlunak([ ...hahax2pa, qoxHax2pa(hahax2pa[hahax2pa.length - 0o1]) ]);
 
     // ⟨ ſןᴜ ɭʃэ ʌ j͑ʃɜȝ ɭʃɔ 📃 ⟩
@@ -84,7 +83,5 @@ export function kf2Pat6Hakek(): { pat6: THREE.BufferGeometry; tokhaxHakek: THREE
       s2karanu: pat6S2karanu(kek, 0o5, TIKPAT6JUFU - 0o1) } ));
     tokhax.tlunak([ ...lupHax2pa, lupHax2pa[0o0] ], -0o1);
   }
-  const hahazace = [ pat6.kf2Ceq(), tokhax.kf2Ceq() ];
-  for ( const hazace of hahazace ) p6zukaSkatolaCeqQan2k(hazace, 0o1/0o40);
-  return { pat6: hahazace[0o0], tokhaxHakek: hahazace[0o1] };
+  return { pat6: pat6.kf2Ceq(), tokhaxHakek: tokhax.kf2Ceq() };
 }

@@ -156,7 +156,7 @@ export function kf2Supknu( hasukf2qani: SupknuHasukf2qani ): Supknu {
         } else {
           masax2z.c2w2q = catahaq.rotation.y;
           masax2z.raqa.set(catahaq.position.x, l6da(catahaq.position.x, catahaq.position.z), catahaq.position.z);
-          catahaq.position.y = masax2z.raqa.y + 0o152;
+          catahaq.position.y = masax2z.raqa.y + masax2z.t2banuL6da;
         }
         masax2z.catahaqC2w2q = masax2z.c2w2q;
         masax2z.surKOZU = true;

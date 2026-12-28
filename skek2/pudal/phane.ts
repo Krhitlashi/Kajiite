@@ -9,6 +9,7 @@ import {
 
 const KANTOK2PA = 0o600, L6DAK2PA = 0o2551;
 const KA5ARAVEM2 = 0o140;
+const PHANEPAL6 = 0o3/0o40;
 
 const SLAF: [ number, number ][] = [
   [ 0o1034, 0o350 ], [ 0o1051, 0o342 ], [ 0o1130, 0o324 ], [ 0o1224, 0o260 ], [ 0o1332, 0o226 ], [ 0o1464, 0o216 ], [ 0o1630, 0o242 ],
@@ -108,7 +109,7 @@ export function vepaqCaceme(): PudalCaceme {
     kf2QoxaC2k([ q6h6(0o226, 0o561/0o1000), q6h6(0o257, 0o0) ]), kf2HkoPukek("#486830")));
 
   return {
-    kf2Caceme: () => ( { hate2: hate2.clone(), ha3ap2: [] } ), teru: 0o0, pudal: "phane", h6kuniPlosteq: 0o1,
+    kf2Caceme: () => ( { hate2: hate2.clone(), ha3ap2: [] } ), p6zukani: PHANEPAL6, teru: 0o0, pudal: "phane", h6kuniPlosteq: 0o1,
   };
 }
 

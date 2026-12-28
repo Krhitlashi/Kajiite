@@ -146,7 +146,7 @@ export function kf2Ku3ama( vop2k2we: Ku3amaVop2k2we ): Ku3ama {
 
     pieda.kula = pieda.kulaTabe = false;
     pieda.qun2 = !masax2z.surKOZU;
-    vaxafaKatamaCatahaq(hapat6, masax2z, masax2z.raqa.y + 0o152, Math.sin(pieda.xafanitapu * 0o2) * 0o3 * vaxafa, false, raqaL6da + 0o40);
+    vaxafaKatamaCatahaq(hapat6, masax2z, masax2z.raqa.y + masax2z.t2banuL6da, Math.sin(pieda.xafanitapu * 0o2) * 0o3 * vaxafa, false, raqaL6da + 0o40);
 
     let tsiikeCamutsa: CamutsaInfo | null = null;
     let tsiikeCamutsaH6kuni = 0o160;

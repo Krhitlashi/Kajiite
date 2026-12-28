@@ -1,59 +1,74 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ı],ᴜ ſ̀ȷɔ 📃 ⧽≻
 
 import * as THREE from "three";
-import { HKOWEH2, kf2HkoG2b2Pukek } from "../hko-weh2.js";
+import { kf2HkoG2b2Pukek } from "../hko-weh2.js";
 import {
-  kf2QoxaN2k, kf2QoxaLofto, kf2QoxaK2rei, kf2QoxaWeh2Kek, type QoxaSak,
+  QOXAPAL6, HKOVESEFESTAF, kf2HkoTanek, kf2HkoTanekQan2k, kf2QoxaN2k,
+  kf2QoxaLofto, kf2QoxaSost2, type QoxaSak,
 } from "../qoxa-caceme.js";
 import { SLAF, ZACE, type K2fVop2 } from "./fkopse-vop2.js";
-import { vakox2qB6Vecax2l } from "../../p6kpu/hakox2q.js";
+import { vakox2qKefoHakek } from "../../p6kpu/hakox2q.js";
 import { vepaqHkoXa3e } from "./hko-xa3e.js";
 
 const KANTOK2PA = 0o3550, L6DAK2PA = 0o2607;
 const FKOPSEH6TUNI = 0o2200 + 0o36;
+const SAKCIBE = 0o3, TANEKCIBE = 0o6, TANEKKUFU = 0o20;
 
-const fkopseHko = kf2HkoG2b2Pukek();
+const fkopseHko = kf2HkoG2b2Pukek(true);
 
-function kf2Vop2Cibe( sak: QoxaSak[] ): QoxaSak[] {
-  return sak.filter(( _, i, a ) => i % 0o2 === 0o0 || i === a.length - 0o1);
+function kf2Vop2Cibe( sak: QoxaSak[], sakCibe: number ): QoxaSak[] {
+  return sak.map(( sakKek, sakK2fe ) => sakKek.map(( _, kekK2fe ) => {
+    if ( kekK2fe === 0o0 || sakK2fe === 0o0 || sakK2fe === sak.length - 0o1 ) return sakKek[kekK2fe];
+    let puf2 = 0o0, teru = 0o0;
+    for ( let k6taK2fe = -sakCibe; k6taK2fe <= sakCibe; k6taK2fe++ ) {
+      const taj2 = sak[sakK2fe + k6taK2fe];
+      if ( !taj2 ) continue;
+      const teruKek = sakCibe + 0o1 - Math.abs(k6taK2fe);
+      puf2 += taj2[kekK2fe] * teruKek;
+      teru += teruKek;
+    }
+    return puf2 / teru;
+  })).filter(( _, sakK2fe ) => sakK2fe % 0o2 === 0o0 || sakK2fe === sak.length - 0o1);
 }
 
-function kf2FkopseVop2Cibe( vop2: K2fVop2 ): K2fVop2 {
-  return {
-    sak: kf2Vop2Cibe(vop2.sak),
-    sost2: vop2.sost2.map(kf2Vop2Cibe),
-    cox: vop2.cox.map(kf2Vop2Cibe),
+function kf2X2paH6kuni( kanto: number, l6da: number, xaqadi: number[], p2sadi: number[] ): number {
+  const kantoK6h6 = p2sadi[0o0] - xaqadi[0o0], l6daK6h6 = p2sadi[0o1] - xaqadi[0o1];
+  const p6zukani = THREE.MathUtils.clamp(( ( kanto - xaqadi[0o0] ) * kantoK6h6 + ( l6da - xaqadi[0o1] ) * l6daK6h6 )
+    / Math.max(kantoK6h6 * kantoK6h6 + l6daK6h6 * l6daK6h6, 0o1/0o100), 0o0, 0o1);
+  return Math.hypot(kanto - xaqadi[0o0] - kantoK6h6 * p6zukani, l6da - xaqadi[0o1] - l6daK6h6 * p6zukani);
+}
+
+// ⟨ ɭʃᴜ }ʃɔƽ ʌ ſ͕ɭɜ ı],ᴜ 📃 ⟩
+function kf2TanekH6kuni( tanekCa1ara: QoxaSak[][] ): ( kanto: number, l6da: number ) => number {
+  const hatanek = tanekCa1ara.map(tanekSak => {
+    const sak = kf2Vop2Cibe(tanekSak, TANEKCIBE);
+    const hax2pa = [ ...sak.map(( [ l6da, tafaqKanto ] ) => [ tafaqKanto, l6da ]),
+      ...sak.map(( [ l6da, , p2sadiKanto ] ) => [ p2sadiKanto, l6da ]).reverse() ];
+    return { sak, hax2pa };
+  });
+  return ( kanto, l6da ) => {
+    let kof = -TANEKKUFU;
+    for ( const { sak, hax2pa } of hatanek ) {
+      const xaqadiL6da = sak[0o0][0o0], p2sadiL6da = sak[sak.length - 0o1][0o0];
+      if ( l6da < xaqadiL6da - TANEKKUFU || l6da > p2sadiL6da + TANEKKUFU ) continue;
+      const h6kuni = Math.min(...hax2pa.map(( x2pa, x2paK2fe ) =>
+        kf2X2paH6kuni(kanto, l6da, x2pa, hax2pa[( x2paK2fe + 0o1 ) % hax2pa.length])));
+      const { sost2, fkabe } = kf2QoxaSost2({ kantoK2pa: 0o0, l6daK2pa: 0o0, sak, jufu: 0o1 }, l6da);
+      const l6ha = l6da >= xaqadiL6da && l6da <= p2sadiL6da && Math.abs(kanto - sost2) <= fkabe;
+      kof = Math.max(kof, l6ha ? h6kuni : -h6kuni);
+    }
+    return kof / TANEKKUFU;
   };
 }
 
-// ⟨ j͑ʃɜ ſɭ,ᴜ j͑ʃᴜꞇ ʌ ɭʃᴜ }ʃɔƽ 📃 ⟩
-function kf2SakCet2( sak: QoxaSak[] ): QoxaSak[] {
-  const l6daSost2 = ( sak[0o0][0o0] + sak[sak.length - 0o1][0o0] ) / 0o2;
-  return sak.map(( [ l6da, tafaqKanto, p2sadiKanto ] ) => {
-    const sost2 = ( tafaqKanto + p2sadiKanto ) / 0o2, sefini = ( p2sadiKanto - tafaqKanto ) * 0o14/0o100;
-    return [ l6daSost2 + ( l6da - l6daSost2 ) * 0o5/0o10, sost2 - sefini, sost2 + sefini ];
+function kf2FkopseQoxaKek( vop2: K2fVop2, vesefestaf: number ): THREE.BufferGeometry {
+  const kekQoxa = kf2QoxaLofto({ kantoK2pa: KANTOK2PA, l6daK2pa: L6DAK2PA, sak: kf2Vop2Cibe(vop2.sak, SAKCIBE), jufu: 0o1 }, 0o40);
+  const haxekuxa = kekQoxa.getAttribute("position");
+  const sost2H6kuni = kf2TanekH6kuni(vop2.sost2), coxH6kuni = kf2TanekH6kuni(vop2.cox);
+  return kf2HkoTanekQan2k(kekQoxa, vesefestaf, kekK2fe => {
+    const kanto = haxekuxa.getX(kekK2fe) / QOXAPAL6 + KANTOK2PA, l6da = L6DAK2PA - haxekuxa.getY(kekK2fe) / QOXAPAL6;
+    return kf2HkoTanek(sost2H6kuni(kanto, l6da), coxH6kuni(kanto, l6da) * 0o2);
   });
-}
-
-function kf2FkopseQoxaKek( vop2: K2fVop2, weh2Ca1ara: readonly string[] ):
-  THREE.BufferGeometry[] {
-  const qoxa = { kantoK2pa: KANTOK2PA, l6daK2pa: L6DAK2PA, sak: vop2.sak, jufu: 0o1 };
-  const tafaqQoxa = kf2QoxaLofto(qoxa, 0o30);
-  kf2QoxaWeh2Kek(tafaqQoxa, [ weh2Ca1ara[0o0] ]);
-  const qoxaCa1ara: THREE.BufferGeometry[] = [ tafaqQoxa ];
-  for ( const kaye of [ 0o1, -0o1 ] as const ) {
-    for ( const sakCa1ara of vop2.sost2 ) {
-      const tanekKek = kf2QoxaK2rei(qoxa, sakCa1ara, weh2Ca1ara[0o1], 0o1, kaye, 0o14);
-      qoxaCa1ara.push(tanekKek.geometry);
-    }
-    for ( const sakCa1ara of vop2.cox ) {
-      const tanekKek = kf2QoxaK2rei(qoxa, sakCa1ara, weh2Ca1ara[0o2], 0o2, kaye, 0o14);
-      qoxaCa1ara.push(tanekKek.geometry);
-      const cet2Kek = kf2QoxaK2rei(qoxa, kf2SakCet2(sakCa1ara), weh2Ca1ara[0o3], 0o3, kaye, 0o10);
-      qoxaCa1ara.push(cet2Kek.geometry);
-    }
-  }
-  return qoxaCa1ara;
 }
 
 let fkopseQoxaPabokai: THREE.BufferGeometry | null = null;
@@ -62,9 +77,9 @@ export function kf2FkopseQoxa(): THREE.BufferGeometry {
   if ( fkopseQoxaPabokai ) return fkopseQoxaPabokai;
   const kf2N2k = kf2QoxaN2k(KANTOK2PA, L6DAK2PA);
   const slafL6da = kf2N2k(0o0, 0o2356).y, wuk2L6da = kf2N2k(0o0, 0o360).y;
-  const qoxa = vakox2qB6Vecax2l([
-    ...kf2FkopseQoxaKek(kf2FkopseVop2Cibe(SLAF), HKOWEH2.homa),
-    ...kf2FkopseQoxaKek(kf2FkopseVop2Cibe(ZACE), HKOWEH2.huk),
+  const qoxa = vakox2qKefoHakek([
+    kf2FkopseQoxaKek(SLAF, HKOVESEFESTAF.homa),
+    kf2FkopseQoxaKek(ZACE, HKOVESEFESTAF.huk),
   ]);
   const haxekuxa = qoxa.getAttribute("position") as THREE.BufferAttribute;
   const aFlak = new Float32Array(haxekuxa.count);

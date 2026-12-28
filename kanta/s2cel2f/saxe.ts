@@ -29,7 +29,7 @@ const ksakaEnigo = document.getElementById("cafasEnigo") as HTMLInputElement;
 const limigitaEnigo = document.getElementById("cafasLimigita") as HTMLInputElement | null;
 const ca12naKf2Nala = document.getElementById("butKf2Nala")!;
 const vulaNala = document.getElementById("nalaVula")!;
-const ca12naEliri = document.getElementById("nalaVulaEliri")!;
+const ca12naSunta = document.getElementById("nalaVulaSunta")!;
 const ca12naHaku1o = document.getElementById("butHaku1o")!;
 const ca12naGawe = document.getElementById("butKu1oGawe");
 
@@ -66,10 +66,10 @@ function k2fCa1ara(): void {
     const jaqazQun2 = document.createElement("p");
     jaqazQun2.className = "ksakatiixa";
     jaqazQun2.textContent = skakef("nalaQun2");
-    vulaNala.insertBefore(jaqazQun2, ca12naEliri);
+    vulaNala.insertBefore(jaqazQun2, ca12naSunta);
     return;
   }
-  for ( const nala of ca1araHanala ) vulaNala.insertBefore(kf2Jaqaz(nala), ca12naEliri);
+  for ( const nala of ca1araHanala ) vulaNala.insertBefore(kf2Jaqaz(nala), ca12naSunta);
 }
 
 function bokNala( nala: Nala ): void {

@@ -30,15 +30,15 @@ function tlak2Cax2l( cax2l: string ): void {
   } else if ( cax2l === "m7x" ) {
     if ( m7xTlak2ita ) return;
     m7xTlak2ita = true;
-    kf2M7xſsara(m7xVula, undefined, laqaziHunaq);
+    kf2M7xſsara(m7xVula, laqaziHunaq);
   } else if ( cax2l === "pudal" ) {
     if ( pudalTlak2ita ) return;
     pudalTlak2ita = true;
-    kf2Pudalſsara(pudalVula, undefined, laqaziHunaq);
+    kf2Pudalſsara(pudalVula, laqaziHunaq);
   } else if ( cax2l === "skek2" ) {
     if ( skek2Tlak2ita ) return;
     skek2Tlak2ita = true;
-    kf2Skek2ſsara(skek2Vula, undefined, laqaziHunaq);
+    kf2Skek2ſsara(skek2Vula, laqaziHunaq);
   } else {
     return;
   }

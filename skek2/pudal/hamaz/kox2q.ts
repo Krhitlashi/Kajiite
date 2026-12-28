@@ -55,7 +55,6 @@ export function vakox2qS2qena( s2qena: S2qena ): void {
   // ⟨ ֭ſɭᴜ }ʃɹƽ 📃 ⟩
   const han2k: THREE.Object3D[] = [
     ...s2qena.han2k.bones, s2qena.tsaqHate, ...proksiBal2.values(),
-    ...s2qena.tikTamc2k.flat().flatMap(tik => [ tik.tamc2kKozu, tik.tamc2k1, tik.tamc2k2 ]),
   ];
   const kol2nuKozunu = s2qena.han2k.bones.length;
   const hateNebereq = hate.matrixWorld.clone().invert();

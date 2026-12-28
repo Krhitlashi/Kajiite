@@ -49,9 +49,11 @@ const vepaqHunaqKsakaCsara = new Set([
   "vepaqHunaqKap2", "vepaqHunaqGeqqa", "vepaqHunaqKasafeo", "vepaqHunaqStacioxipo", "vepaqHunaqTuro", "vepaqHunaqSanktejo",
 ]);
 
+const tahalaqazKsakaCsara = new Set([ "tahalaqazSozu5i3axe" ]);
+
 function ksan2Ksaka(ca3aq: string): string | null {
   if ( tikGawe === "aih" ) return null;
-  if ( !/^(vepaqKsaka|swikez|m7xFok|m7xTla|m7xPik)\d+$/.test(ca3aq) && !pudalKsakaCsara.has(ca3aq) && !vepaqHunaqKsakaCsara.has(ca3aq) ) return null;
+  if ( !/^(vepaqKsaka|swikez|m7xFok|m7xTla|m7xPik)\d+$/.test(ca3aq) && !pudalKsakaCsara.has(ca3aq) && !vepaqHunaqKsakaCsara.has(ca3aq) && !tahalaqazKsakaCsara.has(ca3aq) ) return null;
   const aihQoxa = skakefani.aih[ca3aq];
   if ( !aihQoxa ) return null;
   const ksaka = aihQoxa
@@ -171,12 +173,12 @@ function s2tasCe3eGawe(): void {
 
 function k2reiGaweCatsara( kuba: HTMLElement ): void {
   kuba.querySelectorAll("button[data-gawe]").forEach(kek => kek.remove());
-  const eliriCatsiina = document.getElementById(kuba.id + "Eliri");
+  const suntaCatsiina = document.getElementById(kuba.id + "Sunta");
   for ( const gawe of Hagawe ) {
     const catsiina = document.createElement("button");
     catsiina.dataset.gawe = gawe;
     catsiina.textContent = GAWEKSAKA[gawe] ?? gawe.toUpperCase();
-    if ( eliriCatsiina && eliriCatsiina.parentElement === kuba ) kuba.insertBefore(catsiina, eliriCatsiina);
+    if ( suntaCatsiina && suntaCatsiina.parentElement === kuba ) kuba.insertBefore(catsiina, suntaCatsiina);
     else kuba.appendChild(catsiina);
   }
 }

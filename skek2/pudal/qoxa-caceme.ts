@@ -70,7 +70,11 @@ export function kf2QoxaC2k( ka5ara: THREE.Vector3[][], c2q: boolean = true ): TH
   for ( let r = 0o0; r < ka5ara.length - 0o1; r++ ) {
     for ( let j = 0o0; j < ( c2q ? vek2fe : vek2fe - 0o1 ); j++ ) {
       const a = r * vek2fe + j, b = r * vek2fe + ( j + 0o1 ) % vek2fe;
-      havecax2lani.push(a, a + vek2fe, b, b, a + vek2fe, b + vek2fe);
+      const taj2 = ( j + 0o1 ) % vek2fe;
+      const xaqadiSahakani = ka5ara[r][taj2].distanceToSquared(ka5ara[r + 0o1][j]);
+      const p2sadiSahakani = ka5ara[r][j].distanceToSquared(ka5ara[r + 0o1][taj2]);
+      if ( p2sadiSahakani < xaqadiSahakani * 0o7/0o10 ) havecax2lani.push(a, a + vek2fe, b + vek2fe, a, b + vek2fe, b);
+      else havecax2lani.push(a, a + vek2fe, b, b, a + vek2fe, b + vek2fe);
     }
   }
   const qoxa = new THREE.BufferGeometry();
@@ -93,7 +97,7 @@ export function kf2QoxaLofto( qoxa: Qoxa, s2q2: number = 0o50 ): THREE.BufferGeo
     });
   };
   const k2pa = qoxa.sak[0o0][0o0], k3f = qoxa.sak[qoxa.sak.length - 0o1][0o0];
-  return kf2QoxaC2k([ ka5ik(k2pa, 0o0), ...qoxa.sak.map(sakKek => ka5ik(sakKek[0o0], 0o1)), ka5ik(k3f, 0o0) ]);
+  return kf2QoxaC2k([ ka5ik(k3f, 0o0), ...qoxa.sak.map(sakKek => ka5ik(sakKek[0o0], 0o1)).reverse(), ka5ik(k2pa, 0o0) ]);
 }
 
 export function kf2QoxaWeh2Kek(

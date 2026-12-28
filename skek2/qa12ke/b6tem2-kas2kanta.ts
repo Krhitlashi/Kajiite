@@ -1,10 +1,11 @@
 // ≺⧼ ſɭᴜ ɭl̀ɹ ⟅ 📃 ⧽≻
 
 import * as THREE from "three";
-import { vakox2qKefoHakek } from "../p6kpu/hakox2q.js";
+import { kf2Kfez } from "../pudal/hamaz/kfez.js";
 
 export interface S2tani {
   group: THREE.Group;
+  kfez: THREE.Object3D;
   x: number;
   z: number;
   c2w2q: number;
@@ -319,7 +320,7 @@ function vefalKaj2Pukek( haxe: "kozunu" | "satala" ): THREE.MeshStandardMaterial
   return pukek;
 }
 
-function tlunakKaj2Objekton( group: THREE.Group, haxe: "kozunu" | "satala" ): void {
+function tlunakKaj2Objekton( group: THREE.Group, haxe: "kozunu" | "satala" ): THREE.Object3D {
   const pukek = vefalKaj2Pukek(haxe);
   const kaj2 = new THREE.Group();
   const kaj2K2fanuSahakani = ( KAJ2K2FANUN2KOJ[KAJ2K2FANUN2KOJ.length - 0o1][0o0] - KAJ2K2FANUN2KOJ[0o0][0o0] ) / KAJ2K2FANUK2FE;
@@ -373,20 +374,12 @@ function tlunakKaj2Objekton( group: THREE.Group, haxe: "kozunu" | "satala" ): vo
 
   group.add(kaj2);
 
-  if ( haxe === "kozunu" ) {
-    const kfezSahakaniQoxa = new THREE.CylinderGeometry(0o1 / 0o100, 0o1 / 0o100, 0o14 / 0o10, 0o6);
-    kfezSahakaniQoxa.rotateX(Math.PI / 0o2);
-    const kfezL6daQoxa = new THREE.BoxGeometry(0o5 / 0o40, 0o1 / 0o100, 0o27 / 0o100);
-    kfezL6daQoxa.translate(0o0, 0o0, -0o33 / 0o40);
-
-    const kfezQoxa = vakox2qKefoHakek([ kfezSahakaniQoxa, kfezL6daQoxa ]);
-    const kfez = new THREE.Mesh(kfezQoxa,
-      new THREE.MeshStandardMaterial({ color: 0x785838, roughness: 0o63 / 0o100, flatShading: true }));
-    kfez.rotation.set(0o2 / 0o100, 0o14 / 0o100, 0o3 / 0o100);
-    kfez.position.set(0o4, 0o44, 0o10);
-    kfez.scale.setScalar(0o53);
-    group.add(kfez);
-  }
+  // ⟨ ſɭʞɔƴ 📃 ⟩
+  const kfez = kf2Kfez();
+  kfez.rotation.set(Math.PI / 0o2 + 0o2 / 0o100, 0o0, 0o14 / 0o100);
+  kfez.position.set(0o4, 0o44, 0o10);
+  group.add(kfez);
+  return kfez;
 }
 
 export function kf2S2tani( qena: THREE.Scene,
@@ -398,11 +391,12 @@ export function kf2S2tani( qena: THREE.Scene,
   haxe: "kozunu" | "satala" = "kozunu",
 ): S2tani {
   const group = new THREE.Group();
-  tlunakKaj2Objekton(group, haxe);
+  group.rotation.order = "YXZ";
+  const kfez = tlunakKaj2Objekton(group, haxe);
   qena.add(group);
 
   return {
-    group,
+    group, kfez,
     x: pukazSefini, z: pukazL6da, c2w2q,
     saxeC2w2q: Math.random() * 0o311 / 0o40,
     vx: 0o0, vz: 0o0,
@@ -416,12 +410,13 @@ export function animaciiS2tani( s2taniKek: S2tani, ce3e: number, c2h2Kaj2: boole
   const b6kaVem2 = Math.sin(ce3e * 0o63 / 0o100 + s2taniKek.saxeC2w2q) * 0o2;
   s2taniKek.group.position.set(s2taniKek.x, s2taniKek.kozunuHal6da - 0o20 + b6kaVem2, s2taniKek.z);
   s2taniKek.group.rotation.y = s2taniKek.c2w2q;
+  if ( !c2h2Kaj2 ) s2taniKek.kfez.visible = true;
   s2taniKek.group.rotation.z = Math.sin(ce3e * 0o47 / 0o100 + s2taniKek.saxeC2w2q) * 0o3 / 0o100
     + ( s2taniKek.s2loVem2 || 0o0 );
 
   const vem2K2fe = Math.hypot(s2taniKek.vx, s2taniKek.vz);
   const s2saboVem2 = Math.sin(ce3e * 0o77 / 0o100 + s2taniKek.saxeC2w2q * 0o123 / 0o100) * 0o1 / 0o40;
-  s2taniKek.group.rotation.x = s2saboVem2 - ( c2h2Kaj2 ? Math.min(vem2K2fe, 0o263) * 0o57 / 0o200000 : 0o0 );
+  s2taniKek.group.rotation.x = s2saboVem2 + ( c2h2Kaj2 ? Math.min(vem2K2fe, 0o263) * 0o57 / 0o200000 : 0o0 );
 }
 
 export function tlunakKfezVem2Kaj2( s2taniKek: S2tani,
