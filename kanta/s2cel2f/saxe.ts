@@ -50,6 +50,7 @@ function kf2Jaqaz( nala: Nala ): HTMLElement {
   const ksaka = document.createElement("p");
   ksaka.textContent = laqaziKsaka(nala);
   const jaqazHate2 = document.createElement("sabosuc2w2q");
+  jaqazHate2.className = "qox2n2kucaxema";
   jaqazHate2.appendChild(ksaka);
   jaqazHate2.appendChild(kf2Ca12na("步", "ariaNalaRestauri", "eni", nala.id));
   jaqazHate2.appendChild(kf2Ca12na("多", "ariaNalaDuobligi", "duobligi", nala.id));

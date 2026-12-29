@@ -109,7 +109,7 @@ interface SoqteKfe {
 
 function kf2Cax2lHate(): HTMLElement {
   const hate = document.createElement("sabosuc2w2q");
-  hate.className = "cakaxa hasoqteca12na";
+  hate.className = "cakaxa";
   return hate;
 }
 
@@ -117,9 +117,7 @@ function vepaqSoqteKfon(): SoqteKfe {
   const kfe = document.createElement("div"), hahavula = kf2Cax2lHate(), q2qHate = kf2Cax2lHate();
   kfe.className = "hasoqte";
   const kf2Haxecsara = (): HTMLElement => {
-    const catsara = document.createElement("div");
-    catsara.className = "haxecsara";
-    return catsara;
+    return document.createElement("ariiba");
   };
   const kf2Catsiina = ( hate: HTMLElement, ku3a: () => void ): HTMLButtonElement => {
     const catsiina = document.createElement("button");

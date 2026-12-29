@@ -382,7 +382,7 @@ kf2P2t6zoVahakani();
 s2tosaxSukf2q();
 
 const VulaCax2lTlaq = "hunanu-vula-cax2l";
-const vulaKek = hakfe<HTMLButtonElement>( "#vula > button[data-vula-tabo]" );
+const vulaKek = hakfe<HTMLButtonElement>( "#vula > .cakaxa > button" );
 const vulaKubaKek = hakfe<HTMLElement>( "#vula > [data-vula-panel]" );
 let suplelaiVulaS2k61o = -0o1;
 try {

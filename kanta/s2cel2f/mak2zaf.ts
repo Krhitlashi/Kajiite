@@ -34,7 +34,7 @@ export function kf2Ksakat2xa( ksaka: string ): HTMLParagraphElement {
 
 export function kf2Vico(): HTMLElement {
   const vico = document.createElement("maxema");
-  vico.className = "sukf2qhate";
+  vico.className = "kp6teQatahaq";
   return vico;
 }
 
@@ -247,9 +247,7 @@ export function kf2VulaZegeni( hasukf2qani: VulaZegeniHasukf2qani ): VulaZegeni 
     thalaKsaka.textContent = paqKsaka(hunaq.name, hunaq.type);
     const tiparoKsaka = skakef(tiparo.labelKey);
     thalaEtikedo.textContent = tiparoKsaka;
-    thalaEtikedo.style.background = "";
-    thalaKsaka.style.background = tiparo.chip;
-    thalaKfe.style.background = "";
+    thalaKsaka.dataset.weh2 = tiparo.chip;
     thalaHavop2kekai.innerHTML = `<b>${skakef("thalaTanek")}</b> ${hunaq.havem2} · <b>${skakef("thalaT6hk2")}</b> ${hunaq.psaz ? skakef("thalaK2x2") + " (" + hunaq.psaz + ")" : skakef("thalaCeh2")}<br><b>${skakef("thalaVepaqHunaq")}</b> ${tiparoKsaka} · <b>${skakef("thalaRaqa")}</b> X${Math.round(hunaq.x)} Z${Math.round(hunaq.z)}`;
     thalaLac2.textContent = skakef(tiparo.lac2Key);
     thalaKfe.classList.add("laqazi");
@@ -258,7 +256,7 @@ export function kf2VulaZegeni( hasukf2qani: VulaZegeniHasukf2qani ): VulaZegeni 
   }
   function kobesaiThala() {
     ve3aqFal1iq(null);
-    thalaKsaka.style.background = "";
+    delete thalaKsaka.dataset.weh2;
     thalaKfe.classList.remove("laqazi");
   }
 

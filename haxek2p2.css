@@ -1,10 +1,9 @@
 /* ≺⧼ ɭʃɹ ʃᴜ ʌ ֭ſɭᴜ ı],ɔ ⟅ 📃 ⧽≻ */
 
 /* ⟪ ſɭɹʞ ʌ ᶅſɔ ⟅ 📃 ⟫ */
-body > canvas, kubapuc2qx2t2 > canvas { touch-action: none; cursor: grab; }
-body > canvas:active, kubapuc2qx2t2 > canvas:active { cursor: grabbing; }
-body > canvas { display: block; border-radius: 0; border: none; position: fixed; inset: 0; }
-kubapuc2qx2t2 > canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; border: none; border-radius: 0; }
+:where(body, kubapuc2qx2t2, cac2w2qbal2, #hunaqVulaKix2, [data-hasoqteKix2] > div) > canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; border: none; border-radius: 0; touch-action: none; cursor: grab; }
+:where(body, kubapuc2qx2t2, #hunaqVulaKix2, [data-hasoqteKix2] > div) > canvas:active { cursor: grabbing; }
+body > canvas { position: fixed; }
 
 /* ⟪ ɭʃɹ ʃᴜ ʌ j͑ʃɜ ſɭ,ᴜ ⟅ 📃 ⟫ */
 hunanu, kuba, psazDci, teruKo12x, k6liq, tsinaHakama, b6tem2 { position: fixed; inset: 0; }
@@ -25,7 +24,7 @@ k6liq.n2tase.laqazi { backdrop-filter: var(--ច្ហិនី); opacity: 1; }
 
 /* ⟪ j͑ʃɜ j͑ʃƨɹ ⟅ 🎯 ⟫ */
 body > thala:first-of-type, can2k { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); }
-can2k { z-index: 3; opacity: 0; pointer-events: none; transition: opacity var(--ព្សេត្សិព៏); writing-mode: horizontal-tb; }
+can2k { z-index: 3; opacity: 0; pointer-events: none; transition: opacity var(--ព្សេត្សិព៏); }
 can2k.laqazi { opacity: .4375; }
 can2k::before, can2k::after { content: ""; position: absolute; background: var(--ក្ព៏); border-radius: 1px; }
 can2k::before { inline-size: 7px; block-size: 2px; inset-block-start: -1px; inset-inline-start: -9.5px; box-shadow: 12px 0 0 var(--ក្ព៏); }
@@ -34,25 +33,25 @@ can2k::after { inline-size: 2px; block-size: 7px; inset-block-start: -9.5px; ins
 /* ⟪ ɭʃɹ ʃᴜ ʌ ſɭᴜc̗ ɭʃɜ ⟅ 📃 ⟫ */
 body > thala:first-of-type { z-index: 5; transition: opacity var(--ព្សេត្សិព៏), transform var(--ព្សេត្សិព៏); flex-direction: row; flex-wrap: wrap; max-inline-size: 25%; white-space: nowrap; opacity: 0; pointer-events: none; }
 body > thala:first-of-type.laqazi { opacity: 1; }
-x2pa { white-space: nowrap; opacity: 0; pointer-events: none; position: fixed; z-index: 3; left: 50%; bottom: calc(88px + var(--ព្សារ)); transform: translateX(-50%) translateY(var(--អារេង)); padding: var(--អារេង) var(--អារេងព៏); transition: opacity var(--ព្សេត្សិព៏), transform var(--ព្សេត្សិព៏); cursor: pointer; border-radius: var(--អិត្ភេចិ); }
-x2pa.laqazi { transform: translateX(-50%); opacity: 1; pointer-events: auto; }
-x2pa.n2tase { background-color: var(--តានេកខេលេ); border: var(--សាកព៏); }
+#x2pa { white-space: nowrap; opacity: 0; pointer-events: none; position: fixed; z-index: 3; left: 50%; bottom: calc(88px + var(--ព្សារ)); transform: translateX(-50%) translateY(var(--អារេង)); transition: opacity var(--ព្សេត្សិព៏), transform var(--ព្សេត្សិព៏); cursor: pointer; }
+#x2pa.laqazi { transform: translateX(-50%); opacity: 1; pointer-events: auto; }
 
 /* ⟪ ɭʃɹ ʃᴜ ʌ ɽ͑ʃ'ᴜ ſ͕ɭᴜ ⟅ 📃 ⟫ */
-kubapuc2qx2t2 { position: fixed; inset: 0; z-index: 6; display: grid; place-items: center; }
-.sozanu.laqazi { scale: 1; opacity: 1; pointer-events: auto; }
-kubapuc2qx2t2.bal2 { z-index: 7; place-items: stretch; overflow: hidden; border-radius: 0; background: var(--ច្ហិវេហិ); -webkit-backdrop-filter: var(--ច្ហិនី); backdrop-filter: var(--ច្ហិនី); }
+kubapuc2qx2t2.sozanu, thala.sozanu.n2tase.aih { inset: calc(var(--អារេងព៏) + var(--សុហ្រា)) calc(var(--អារេងព៏) + var(--ព្តាមា)) calc(var(--អារេងព៏) + var(--ព្សារ)) calc(var(--អារេងព៏) + var(--ច្តាមា)); max-height: none; }
+kubapuc2qx2t2.sozanu { display: grid; place-items: center; }
+thala.sozanu.n2tase.aih { align-self: auto; }
+.sozanu.laqazi { scale: 1; opacity: 1; visibility: visible; pointer-events: auto; }
+kubapuc2qx2t2.bal2 { overflow: hidden; }
 kubapuc2qx2t2.bal2 > thala { display: none; }
 kubapuc2qx2t2 > cac2w2qbal2 { display: none; position: absolute; z-index: 2; inset-block-start: calc(24px + var(--សុហ្រា)); inset-inline-start: calc(24px + var(--ច្តាមា)); inline-size: 84px; block-size: 84px; box-sizing: border-box; border: var(--សាកព៏); border-radius: 24px; transform: rotate(45deg); pointer-events: none; }
 kubapuc2qx2t2.bal2:not(.planedo) > cac2w2qbal2 { display: block; }
-kubapuc2qx2t2 > cac2w2qbal2 > canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; border: none; border-radius: 0; transform: rotate(-45deg); }
-kubapuc2qx2t2 > thala { position: relative; max-inline-size: 512px; max-block-size: calc(100% - 64px); overflow: auto; padding: var(--អារេងព៏); justify-content: start; }
-kubapuc2qx2t2 maxema { display: flex; justify-content: center; flex-wrap: wrap; min-inline-size: 0; }
-kubapuc2qx2t2 > button { position: absolute; z-index: 1; top: calc(var(--អារេងព៏) + var(--សុហ្រា)); writing-mode: horizontal-tb; }
-kubapuc2qx2t2 > button:first-of-type { right: calc(var(--អារេងព៏) + var(--ព្តាមា)); }
-kubapuc2qx2t2 > sabosuc2w2q { position: absolute; z-index: 1; top: calc(var(--អារេងព៏) + var(--សុហ្រា)); right: calc(var(--អារេងព៏) + var(--ព្តាមា) + 60px); inline-size: auto; display: none; gap: var(--អារេង); writing-mode: horizontal-tb; }
+cac2w2qbal2 > canvas { transform: rotate(-45deg); }
+kubapuc2qx2t2 > thala { max-inline-size: 512px; max-block-size: 100%; overflow: auto; }
+kubapuc2qx2t2 maxema { justify-content: center; flex-wrap: wrap; min-inline-size: 0; }
+kubapuc2qx2t2 > button { position: absolute; z-index: 1; top: var(--អារេង); }
+kubapuc2qx2t2 > button:first-of-type { right: var(--អារេង); }
+kubapuc2qx2t2 > sabosuc2w2q { position: absolute; z-index: 1; top: var(--អារេង); right: calc(var(--អារេង) * 2 + 56px); inline-size: auto; display: none; }
 kubapuc2qx2t2.bal2 > sabosuc2w2q { display: flex; }
-kubapuc2qx2t2 > sabosuc2w2q > button { inline-size: 52px; block-size: 52px; }
 kubapuc2qx2t2 > sabosuc2w2q:last-of-type { display: none; left: 50%; right: auto; transform: translateX(-50%); }
 kubapuc2qx2t2.bal2.planedo > sabosuc2w2q:last-of-type { display: flex; }
 kubapuc2qx2t2.bal2.planedo > sabosuc2w2q:first-of-type { display: none; }
@@ -64,62 +63,42 @@ cac2w2q span { position: absolute; top: 0; left: 50%; transform: translateX(-50%
 cac2w2q > canvas { inline-size: 100%; block-size: 100%; }
 
 /* ⟪ ɭʃɹ ʃᴜ ʌ ſɭᴜ ſןɹ ⟅ 📃 ⟫ */
-body > thala:nth-of-type(2) { position: fixed; z-index: 3; left: calc(var(--អារេងព៏) + var(--ច្តាមា)); bottom: calc(var(--អារេងព៏) + var(--ព្សារ)); inline-size: min(304px, calc(100% - 92px)); max-block-size: 44%; overflow-y: auto; padding: var(--អារេងព៏); transform: translateY(24px); opacity: 0; pointer-events: none; transition: transform var(--ព្សេត្សិព៏) cubic-bezier(.1875, .875, .25, 1), opacity var(--ព្សេត្សិព៏); }
-body > thala:nth-of-type(2).laqazi { opacity: 1; pointer-events: auto; transform: none; }
-body > thala:nth-of-type(2) > span { display: inline-block; padding: var(--អារេង); border-radius: var(--អិត្ភេចិ); }
+body > thala:nth-of-type(2) { inset: auto auto calc(var(--អារេងព៏) + var(--ព្សារ)) calc(var(--អារេងព៏) + var(--ច្តាមា)); }
 body > thala:nth-of-type(2) > .ksakap2sa { align-self: stretch; border-radius: var(--អិត្ភេចិ); }
 
 /* ⟪ ɭʃɹ ʃᴜ ʌ ſᶘꞇ ɭl̀ɔ ⟅ 📃 ⟫ */
-body > button, tsinaHakama button, kubapuc2qx2t2 > button { inline-size: 52px; block-size: 52px; }
+body > button, tsinaHakama button, kubapuc2qx2t2 > button, kubapuc2qx2t2 > sabosuc2w2q > button { inline-size: 56px; }
 body > button { position: fixed; z-index: 5; }
 body > button:first-of-type { inset-inline-end: calc(var(--អារេងព៏) + var(--ព្តាមា)); inset-block-end: calc(var(--អារេងព៏) + var(--ព្សារ)); }
 body > button:nth-of-type(2) { inset-inline-start: calc(var(--អារេងព៏) + var(--ច្តាមា)); inset-block-start: calc(var(--អារេងព៏) + var(--សុហ្រា)); }
 
 /* ⟪ ꞙɭц j͑ʃᴜꞇ ʌ ſɭᴜ ſןɹ ⟅ 📃 ⟫ */
-:is(html[lang="aih"], html[lang="ja"]) thala.sozanu { max-block-size: calc(100% - 32px); max-inline-size: calc(100% - 88px); }
-:is(html[lang="eo"], html[lang="en"], html[lang="km"]) thala.sozanu { max-inline-size: calc(100% - 32px); max-block-size: calc(100% - 88px); }
-:is(div.sozanu, thala.sozanu):not(:nth-of-type(5)) { right: calc(var(--អារេងព៏) + var(--ព្តាមា)); bottom: calc(72px + var(--ព្សារ)); }
-thala.sozanu:has(> sabosuc2w2q) { left: calc(var(--អារេងព៏) + var(--ច្តាមា)); top: calc(72px + var(--សុហ្រា)); }
-thala.sozanu.n2tase.aih { inset: 0; z-index: 12; box-sizing: border-box; width: 100%; height: 100dvh; max-inline-size: none; max-block-size: none; align-self: auto; justify-content: start; border: none; border-radius: 0; padding: calc(var(--អារេងព៏) + var(--សុហ្រា)) calc(var(--អារេងព៏) + var(--ព្តាមា)) calc(var(--អារេងព៏) + var(--ព្សារ)) calc(var(--អារេងព៏) + var(--ច្តាមា)); }
-div.sozanu { max-block-size: calc(100% - 160px); max-inline-size: calc(100% - 32px); }
-html[lang="ja"] div.sozanu { max-block-size: calc(100% - 32px); max-inline-size: calc(100% - 160px); }
-div.sozanu > thala { box-sizing: border-box; max-inline-size: 100%; max-block-size: 100%; overflow: auto; overscroll-behavior: contain; }
-div.sozanu > thala > * { flex: 0 0 auto; }
+div.sozanu:not(.er2ha) { right: calc(var(--អារេងព៏) + var(--ព្តាមា)); bottom: calc(var(--អារេងព៏) * 1.5 + 56px + var(--ព្សារ)); max-height: calc(100% - 160px); }
 thala.sozanu:has(> div) { overflow: hidden; }
 thala.sozanu:has(> div) > div:first-of-type { flex: 0 0 auto; }
-thala.sozanu:has(> div) [data-qaroxema] { flex: 1 1 auto; min-block-size: 0; overflow: auto; overscroll-behavior: contain; }
-thala.sozanu > maxema { display: grid; grid-template-columns: 1fr; align-content: stretch; }
-thala.sozanu > sabosuc2w2q > button, body > section > sabosuc2w2q > button { align-self: stretch; flex: 1 1 0; }
-thala.sozanu > sabosuc2w2q, body > section > sabosuc2w2q { box-sizing: border-box; align-self: center; flex: 0 0 auto; inline-size: 100%; block-size: auto; min-inline-size: 0; min-block-size: 0; }
-div.sozanu thala > maxema:nth-of-type(2) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-section > section, body > section > ciihii, body > section > catsara { inline-size: 100%; box-sizing: border-box; }
-section:has(> sabosuc2w2q) { display: flex; flex-direction: column; align-self: stretch; gap: var(--អារេងមិ); }
-section:has(> sabosuc2w2q) > .ksakap2sa { align-self: stretch; }
-section > section > ciihii { padding: var(--អារេង); gap: var(--អារេងមិ); }
-section > section > sabosuc2w2q { display: grid; gap: var(--អារេងមិ); grid-template-columns: repeat(2, minmax(0, 1fr)); }
-ciihii > sabosuc2w2q { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--អារេងមិ); overflow: auto; }
-label:has(> input[type="checkbox"]) { display: flex; align-items: center; gap: var(--អារេងមិ); cursor: pointer; }
-label:has(> input[type="checkbox"]) input { flex: none; inline-size: 24px; block-size: 24px; margin: 0; }
-thala > div:has(> ciihii) { display: grid; grid-template-columns: 64px 1fr; align-items: center; }
-thala > div:first-of-type > ciihii { flex-direction: row; align-items: center; }
-thala > div:first-of-type > ciihii input[type="range"] { flex: 1; min-inline-size: 0; }
-thala > div:nth-of-type(2) > ciihii { flex-direction: row; align-items: center; justify-content: center; text-align: center; }
+.cakaxa { flex: none; }
+div.sozanu > ariiba > maxema:nth-of-type(2) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+section:has(> sabosuc2w2q) { display: flex; flex-direction: column; align-self: stretch; }
+section > section > sabosuc2w2q { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+ariiba > div:has(> ciihii) { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; }
+ariiba > div:first-of-type > ciihii { flex-direction: row; align-items: center; }
+ariiba > div:first-of-type > ciihii input[type="range"] { flex: 1; min-inline-size: 0; }
+ariiba > div:nth-of-type(2) > ciihii { flex-direction: row; align-items: center; justify-content: center; }
 
 /* ⟪ ɭʃɹ ʃᴜ ʌ ſɭᴜc̗ ɭʃɜ ⟅ 📃 ⟫ */
 .hasoqte { display: contents; }
-:is(section, thala):has(> [data-hasoqteUjo]) { display: grid; justify-content: stretch; align-content: stretch; overflow: hidden; gap: var(--អារេង); grid-template: "ksaka ksaka" auto "kix2 ujo" minmax(0, 1fr) "sunta ujo" auto / minmax(0, 5fr) minmax(0, 6fr); }
+:is(section, thala):has(> [data-hasoqteUjo]) { display: grid; justify-content: stretch; align-content: stretch; overflow: hidden; grid-template: "ksaka ksaka" auto "kix2 ujo" minmax(0, 1fr) "sunta ujo" auto / minmax(0, 5fr) minmax(0, 6fr); }
 :is(html[lang="aih"], html[lang="ja"]) :is(section, thala):has(> [data-hasoqteUjo]) { grid-template: "ksaka" auto "kix2" minmax(0, 5fr) "ujo" minmax(0, 6fr) "sunta" auto / minmax(0, 1fr); }
 :is(section, thala):has(> [data-hasoqteUjo]) > :first-child { grid-area: ksaka; }
 :is(section, thala):has(> [data-hasoqteUjo]) > [data-hasoqteKix2] { grid-area: kix2; }
 :is(section, thala):has(> [data-hasoqteUjo]) > button { grid-area: sunta; }
 html[lang="aih"] input[type="range"] { --haxeKanto: to top; }
 html[lang="ja"] input[type="range"] { --haxeKanto: to bottom; }
-[data-hasoqteUjo] { grid-area: ujo; display: flex; flex-direction: column; gap: var(--អារេង); min-block-size: 0; min-inline-size: 0; }
-[data-hasoqteUjo] [data-qaroxema] { flex: 1 1 auto; min-block-size: 0; overflow: auto; overscroll-behavior: contain; }
+[data-hasoqteUjo] { grid-area: ujo; display: flex; flex-direction: column; min-block-size: 0; min-inline-size: 0; }
+:where([data-hasoqteUjo], thala.sozanu:has(> div)) [data-qaroxema] { flex: 1 1 auto; min-block-size: 0; overflow: auto; overscroll-behavior: contain; }
 @media (max-width: 640px), (max-height: 640px) {
 [data-hasoqteUjo] { overflow: auto; overscroll-behavior: contain; }
 [data-hasoqteUjo] [data-qaroxema] { flex: 0 0 auto; overflow: visible; }
-html[lang="aih"] .hasoqteca12na:has(> button:nth-of-type(7)) { display: flex; }
 }
 @media (max-aspect-ratio: 1/1) {
 :is(section, thala):has(> [data-hasoqteUjo]) { grid-template: "ksaka" auto "kix2" minmax(0, 4fr) "ujo" minmax(0, 7fr) "sunta" auto / minmax(0, 1fr); }
@@ -127,105 +106,49 @@ html[lang="aih"] .hasoqteca12na:has(> button:nth-of-type(7)) { display: flex; }
 }
 
 /* ⟪ ɭʃɹ ʃᴜ ʌ ſɭэ ֭ſɭэ ⟅ 📃 ⟫ */
-b6tem2 { z-index: 9; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: var(--អារេងព៏); transition: opacity calc(var(--ព្សេត្សិព៏) * 2); }
+b6tem2 { z-index: 9; display: flex; align-items: center; justify-content: center; gap: var(--អារេងព៏); transition: opacity calc(var(--ព្សេត្សិព៏) * 2); }
 b6tem2.l2ha { opacity: 0; pointer-events: none; backdrop-filter: none; }
 b6tem2 cab6tem2 { inline-size: min(224px, 48vh); transform: rotate(-90deg); margin-inline: calc((24px - min(224px, 48vh)) / 2); align-self: center; flex: none; }
 
 /* ⟪ ɭʃɹ ʃᴜ ʌ ſ͔ɭᴜ ᶅſɔ ⟅ 📃 ⟫ */
-html[lang="ja"] :is(div.sozanu, thala.sozanu, body > section, body > thala:first-of-type, body > thala:nth-of-type(2), x2pa, kubapuc2qx2t2 > thala, .sukf2qthala) { writing-mode: vertical-rl; }
+html[lang="ja"] :is(div.sozanu, thala.sozanu, body > section, body > thala:first-of-type, body > thala:nth-of-type(2), #x2pa, kubapuc2qx2t2 > thala, .sukf2qthala) { writing-mode: vertical-rl; }
 :is(html[lang="eo"], html[lang="en"], html[lang="km"]) :is(.aih, body > section:nth-of-type(3)) { writing-mode: horizontal-tb; }
-:is(html[lang="aih"], html[lang="ja"]) x2pa { left: auto; right: calc(var(--អារេងព៏) + var(--ព្តាមា)); top: 50%; bottom: auto; transform: translateY(-50%) translateX(var(--អារេង)); white-space: normal; max-inline-size: 75%; overflow: hidden; }
-:is(html[lang="aih"], html[lang="ja"]) x2pa.laqazi { transform: translateY(-50%); }
+:is(html[lang="aih"], html[lang="ja"]) #x2pa { left: auto; right: calc(var(--អារេងព៏) + var(--ព្តាមា)); top: 50%; bottom: auto; transform: translateY(-50%) translateX(var(--អារេង)); white-space: normal; max-inline-size: 75%; overflow: hidden; }
+:is(html[lang="aih"], html[lang="ja"]) #x2pa.laqazi { transform: translateY(-50%); }
 
 /* ⟪ ɭʃɹ ʃᴜ ʌ ſɭэ ֭ſɭэ ⟅ 📃 ⟫ */
 tsinaHakama { display: none; pointer-events: none; }
 body.ts2na tsinaHakama { display: block; }
 tsinaHakama > div:first-of-type { position: absolute; left: 0; bottom: 0; display: grid; place-items: end center; padding-bottom: var(--អារេងព៏); padding-left: var(--អារេងព៏); pointer-events: auto; touch-action: none; }
-tsinaHakama thala { inline-size: 128px; block-size: 128px; border: var(--សាកព៏២); padding: 0; }
+tsinaHakama thala { inline-size: 128px; block-size: 128px; padding: 0; }
 tsinaHakama thala.kxe { border-color: var(--ក្ព៏២); }
-tsinaHakama thala > div { position: absolute; inset: 0; margin: auto; inline-size: 44px; block-size: 44px; border-radius: var(--អិត្ភេ); background-color: var(--តានេក); border: var(--សាកព៏); pointer-events: none; }
-tsinaHakama thala.sahax > div { background-color: var(--តានេក២); }
-tsinaHakama > div:has(> button) { position: absolute; right: calc(var(--អារេងព៏) + 52px + var(--អារេង) + var(--ព្តាមា)); bottom: calc(var(--អារេងព៏) + var(--ព្សារ)); display: flex; flex-direction: column; gap: var(--អារេង); pointer-events: none; }
+tsinaHakama thala > ciihii { position: absolute; inset: 0; margin: auto; inline-size: 44px; block-size: 44px; pointer-events: none; }
+tsinaHakama thala.sahax > ciihii { background-color: var(--តានេក២); }
+tsinaHakama > div:has(> button) { position: absolute; right: calc(var(--អារេងព៏) + 56px + var(--អារេង) + var(--ព្តាមា)); bottom: calc(var(--អារេងព៏) + var(--ព្សារ)); display: flex; flex-direction: column; }
 tsinaHakama button:first-of-type { opacity: 0; pointer-events: none; transition: opacity var(--ព្សេត្សិព៏); }
 tsinaHakama button:first-of-type.laqazi { opacity: 1; pointer-events: auto; }
 tsinaHakama button { pointer-events: auto; }
 
 /* ⟪ ɭʃɹ ʃᴜ ʌ ɭʜᴜ ֭ſɭᴜȝ ⟅ 📃 ⟫ */
-f4n0 { position: fixed; z-index: 10; inset: 0; background-image: url("data:image/webp;base64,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"); background-size: cover; background-position: center; pointer-events: none; display: block; }
+f4n0 { position: fixed; z-index: 10; inset: 0; background-image: url("data:image/webp;base64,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"); background-size: cover; background-position: center; pointer-events: none; }
 body > section:first-of-type.l2ha ~ f4n0 { visibility: hidden; }
-body > section { position: fixed; inset: 0; height: 100dvh; box-sizing: border-box; display: flex; flex-flow: column; align-items: stretch; align-self: stretch; justify-content: safe center; padding: var(--អារេងព៏); overflow: auto; }
-body > section > maxema { block-size: max-content; background-color: var(--តានេកខេលេ); border: var(--សាកព៏); border-radius: var(--អិត្ភេពឺ); padding: var(--អារេងចិ); }
-body > section:first-of-type > maxema { background: none; border: none; padding: 0; }
+body > section { position: fixed; inset: 0; height: 100dvh; box-sizing: border-box; display: flex; flex-flow: column; align-items: stretch; justify-content: safe center; padding: var(--អារេងព៏); overflow: auto; }
 body > section:first-of-type { z-index: 11; pointer-events: none; backdrop-filter: none; transition: opacity var(--ព្សេត្សិព៏), visibility var(--ព្សេត្សិព៏); }
 body > section:first-of-type button { pointer-events: auto; }
 body > section:first-of-type.l2ha, body:has(> section:not(:first-of-type).laqazi) > section:first-of-type { opacity: 0; visibility: hidden; }
-html[lang="ja"] body > section:first-of-type maxema { block-size: auto; }
 body > section:not(:first-of-type) { z-index: 12; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--ព្សេត្សិព៏), visibility var(--ព្សេត្សិព៏); }
 body > section:not(:first-of-type).laqazi { opacity: 1; visibility: visible; pointer-events: auto; }
 
-maxema.sukf2qhate { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); align-content: start; gap: var(--អារេង); block-size: auto; overflow: visible; }
-.sukf2qthala { cursor: pointer; transition: transform var(--ព្សេត្សិព៏), border-color var(--ព្សេត្សិព៏); }
-.sukf2qthala:hover { transform: translateY(-4px); border-color: var(--តានេក២); }
 .sukf2qthala.nece3e { cursor: default; }
-.sukf2qthala.nece3e:hover { transform: none; }
-.sukf2qthala.sukf2qita { background-color: var(--តានេក២); border-color: var(--តានេក); border-radius: 32px; }
-.sukf2qthala.sukf2qita:not(:has(> canvas)) > ciihii { background-color: var(--តានេក២); border-radius: 24px; }
-.sukf2qthala > .ksaka:empty, .sukf2qthala > ciihii:empty { display: none; }
-.sukf2qthala[data-weh2="#68884880"] { background: #68884880; }
-.sukf2qthala[data-weh2="#68885880"] { background: #68885880; }
-.sukf2qthala[data-weh2="#78986880"] { background: #78986880; }
-.sukf2qthala[data-weh2="#78a86880"] { background: #78a86880; }
-.sukf2qthala[data-weh2="#78a88880"] { background: #78a88880; }
-.sukf2qthala[data-weh2="#78c8a880"] { background: #78c8a880; }
-.sukf2qthala[data-weh2="#78c8c880"] { background: #78c8c880; }
-.sukf2qthala[data-weh2="#88a85880"] { background: #88a85880; }
-.sukf2qthala[data-weh2="#88b8a080"] { background: #88b8a080; }
-.sukf2qthala[data-weh2="#88b8d880"] { background: #88b8d880; }
-.sukf2qthala[data-weh2="#90a8d880"] { background: #90a8d880; }
-.sukf2qthala[data-weh2="#9858b880"] { background: #9858b880; }
-.sukf2qthala[data-weh2="#98c8c880"] { background: #98c8c880; }
-.sukf2qthala[data-weh2="#a0b88880"] { background: #a0b88880; }
-.sukf2qthala[data-weh2="#a0c8c880"] { background: #a0c8c880; }
-.sukf2qthala[data-weh2="#a868c880"] { background: #a868c880; }
-.sukf2qthala[data-weh2="#a8b88880"] { background: #a8b88880; }
-.sukf2qthala[data-weh2="#a8b8c880"] { background: #a8b8c880; }
-.sukf2qthala[data-weh2="#a8d0b080"] { background: #a8d0b080; }
-.sukf2qthala[data-weh2="#b0a89880"] { background: #b0a89880; }
-.sukf2qthala[data-weh2="#b8b08880"] { background: #b8b08880; }
-.sukf2qthala[data-weh2="#b8c8a080"] { background: #b8c8a080; }
-.sukf2qthala[data-weh2="#b8c89880"] { background: #b8c89880; }
-.sukf2qthala[data-weh2="#b8e0e080"] { background: #b8e0e080; }
-.sukf2qthala[data-weh2="#c8a86880"] { background: #c8a86880; }
-.sukf2qthala[data-weh2="#c8a8c880"] { background: #c8a8c880; }
-.sukf2qthala[data-weh2="#c8b09080"] { background: #c8b09080; }
-.sukf2qthala[data-weh2="#c8b85880"] { background: #c8b85880; }
-.sukf2qthala[data-weh2="#c8b8e880"] { background: #c8b8e880; }
-.sukf2qthala[data-weh2="#c8c8c880"] { background: #c8c8c880; }
-.sukf2qthala[data-weh2="#d0c8a080"] { background: #d0c8a080; }
-.sukf2qthala[data-weh2="#d0e8e880"] { background: #d0e8e880; }
-.sukf2qthala[data-weh2="#d8e8f080"] { background: #d8e8f080; }
-.sukf2qthala[data-weh2="#d8f0e880"] { background: #d8f0e880; }
-.sukf2qthala[data-weh2="#e0c07880"] { background: #e0c07880; }
-.sukf2qthala[data-weh2="#e0d0a880"] { background: #e0d0a880; }
-.sukf2qthala[data-weh2="#e8d8e080"] { background: #e8d8e080; }
-.sukf2qthala[data-weh2="#f0f4f680"] { background: #f0f4f680; }
-.weh2kfe { inline-size: 24px; block-size: 24px; border-radius: var(--អិត្ភេមិ); border: var(--សាកព៏); align-self: center; }
+[data-weh2] { background: attr(data-weh2 type(<color>)); }
+.weh2kfe { inline-size: 24px; block-size: 24px; align-self: center; }
 [data-qaroxema] { inline-size: 100%; box-sizing: border-box; }
-.haxecsara { display: flex; flex-direction: column; gap: var(--អារេង); }
-.hasoqteca12na { box-sizing: border-box; align-self: center; flex: 0 0 auto; inline-size: 100%; block-size: auto; min-inline-size: 0; min-block-size: 0; }
-.hasoqteca12na > button { align-self: stretch; flex: 1 1 0; }
-.hasoqteca12na:has(> button:nth-of-type(7)) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
 /* ⟪ ſןэ ſɭɘw ʌ ſɭꞇ ı],ɹ 📃 ⟫ */
-[data-hasoqteKix2], section > h1.saxesukef + div { position: relative; flex: 0 0 auto; align-self: stretch; box-sizing: border-box; min-inline-size: 0; min-block-size: 0; overflow: hidden; border-radius: var(--អិត្ភេពឺ); border: var(--សាកព៏); background-color: var(--តានេកខេលេ); }
-section > h1.saxesukef + div:not([data-hasoqteKix2]) { block-size: 48dvh; }
-:is(html[lang="aih"], html[lang="ja"]) section > h1.saxesukef + div:not([data-hasoqteKix2]) { block-size: min(48vw, 80vh); }
+:is([data-hasoqteKix2], #hunaqVulaKix2) { position: relative; flex: none; min-inline-size: 0; min-block-size: 0; overflow: hidden; padding: 0; }
+#hunaqVulaKix2 { block-size: 48dvh; }
+:is(html[lang="aih"], html[lang="ja"]) #hunaqVulaKix2 { block-size: min(48vw, 80vh); }
 [data-hasoqteKix2] > div { inline-size: 100%; block-size: 100%; }
-[data-hasoqteKix2] > div > canvas, section > h1.saxesukef + div > canvas { position: absolute; inset: 0; display: block; inline-size: 100%; block-size: 100%; border: none; border-radius: 0; outline: none; touch-action: none; user-select: none; cursor: grab; }
-[data-hasoqteKix2] > div > canvas:active, section > h1.saxesukef + div > canvas:active { cursor: grabbing; }
-[data-hasoqteKix2]:focus-within, section > h1.saxesukef + div:focus-within { border-color: var(--ក្ព៏២); }
-.sukf2qhate > .sukf2qthala > span { display: grid; place-items: center; inline-size: 100%; block-size: 64px; font-size: 40px; line-height: 1; color: var(--ក្ព៏); }
-.sukf2qthala > canvas { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 17 / 24; border-radius: var(--អិត្ភេមិ); background-color: var(--តានេកខេលេ); }
-.sukf2qthala.sukf2qita > canvas { background-color: var(--តានេក២); border-radius: 16px; }
-.sukf2qthala:has(> canvas) > ciihii { background: none; border: none; padding: 0; border-radius: 0; box-shadow: none; }
+:is([data-hasoqteKix2], #hunaqVulaKix2):focus-within { border-color: var(--ក្ព៏២); }
+.sukf2qthala > canvas { inline-size: 100%; block-size: auto; aspect-ratio: 17 / 24; background-color: var(--តានេកខេលេ); }
 .sukf2qthala .lac2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }

@@ -37,7 +37,7 @@ function sukf2qi( thala: HTMLElement, ksaka: string ): void {
   if ( sukf2qitaHunaq.has(ksaka) ) sukf2qitaHunaq.delete(ksaka);
   else sukf2qitaHunaq.add(ksaka);
   const sukf2qita = sukf2qitaHunaq.has(ksaka);
-  thala.classList.toggle("sukf2qita", sukf2qita);
+  thala.classList.toggle("sukf2quthala", sukf2qita);
   thala.setAttribute("aria-pressed", String(sukf2qita));
 }
 
@@ -100,7 +100,7 @@ export function kf2Pudalsukf2qHakama(): Pudalsukf2qHakama {
       for ( const thalaVepabok of Object.values(sukf2qitaThala) ) {
         for ( const [ ksaka, thala ] of thalaVepabok ) {
           const sukf2qita = sukf2qitaHunaq.has(ksaka);
-          thala.classList.toggle("sukf2qita", sukf2qita);
+          thala.classList.toggle("sukf2quthala", sukf2qita);
           thala.setAttribute("aria-pressed", String(sukf2qita));
         }
       }

@@ -2244,7 +2244,7 @@ function tlak2Havop2kekai(): void {
 }
 
 function tlak2Tabo(tabo: string): void {
-  const paneloj = hakfe<HTMLElement>("body > thala.n2tase[data-tabo]");
+  const paneloj = hakfe<HTMLElement>("body > thala[data-tabo]");
   const ekzistas = paneloj.some(p => p.dataset.tabo === tabo);
   const elektita = ekzistas ? tabo : ( paneloj[0o0]?.dataset.tabo ?? tabo );
   for ( const b of hakfe<HTMLButtonElement>("#taboIlaro button[data-tabo]") ) {

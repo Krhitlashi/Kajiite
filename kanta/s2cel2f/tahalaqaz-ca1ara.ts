@@ -12,7 +12,7 @@ export function kf2TahalaqazCa1ara(
   laqazi: ( k2fe: number ) => void,
 ): HTMLElement {
   const catsara = document.createElement("maxema");
-  catsara.className = "sukf2qhate";
+  catsara.className = "kp6teQatahaq";
   ca1ara.forEach(( tam, k2fe ) => {
     const hax2Kfe = document.createElement("span");
     hax2Kfe.textContent = tam.hax2;
@@ -26,7 +26,7 @@ export function kf2TahalaqazCa1ara(
 export function k2reiTahalaqazSukf2qi( catsara: ParentNode, k2feTik: number ): void {
   catsara.querySelectorAll(".sukf2qthala").forEach(( thala, k2fe ) => {
     const sukf2qita = k2fe === k2feTik;
-    thala.classList.toggle("sukf2qita", sukf2qita);
+    thala.classList.toggle("sukf2quthala", sukf2qita);
     thala.setAttribute("aria-pressed", String(sukf2qita));
   });
 }

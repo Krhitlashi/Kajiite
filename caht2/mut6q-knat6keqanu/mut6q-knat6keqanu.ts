@@ -505,7 +505,7 @@ function tlak2Haskek2(){
 }
 
 const VulaCax2lTlaq = "mut6q-vula-cax2l";
-const vulaKek = hakfe<HTMLButtonElement>("#vula > button[data-vula-tabo]");
+const vulaKek = hakfe<HTMLButtonElement>("#vula > .cakaxa > button");
 const vulaKubaKek = hakfe<HTMLElement>("#vula [data-vula-panel]");
 const feziVulaKek = hakfe<HTMLButtonElement>("button[data-vula-tabo^=\"he\"]");
 function tlak2FeziVula(): void {
@@ -562,7 +562,7 @@ vulaKek.forEach((SkeK2, BaHaSkeK2) => {
     tlak2SuplelaiVula(suplelaiVulaS2k61o === BaHaSkeK2 ? -0o1 : BaHaSkeK2);
   });
 });
-hakfe<HTMLButtonElement>("#vula > thala [data-vula-tabo]").forEach(SkeK2 => {
+hakfe<HTMLButtonElement>("button[data-vula-tabo^=\"he\"]").forEach(SkeK2 => {
   const vulaKsaka = SkeK2.dataset.vulaTabo;
   const kuba = vulaKubaKek.find(kek => kek.dataset.vulaPanel === vulaKsaka);
   if ( !vulaKsaka || !kuba ) return;
