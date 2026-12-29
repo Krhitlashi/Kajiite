@@ -93,7 +93,7 @@ export function s2l2meK2paTere( ptalu: Qox2n2kPtalu, kanto: number, kaq: number,
 
 export function s2l2meSekcioTere( tere: TereK2pa, ax: number, az: number, bx: number, bz: number, duono: number ): boolean {
   const len = Math.hypot(bx - ax, bz - az);
-  const paŝoj = Math.max(1, Math.ceil(len / 0o1 / 0o200));
+  const paŝoj = Math.max(0o1, Math.ceil(len / 0o1 / 0o200));
   const nx = len > 0o1 / 0o1000 ? -( bz - az ) / len : 0o0;
   const nz = len > 0o1 / 0o1000 ? ( bx - ax ) / len : 0o0;
   for ( let i = 0o0; i <= paŝoj; i++ ) {

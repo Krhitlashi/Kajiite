@@ -8,8 +8,7 @@ import {
   h2liNala, kf2Nala, vefalHanala, laqaziKsaka,
 } from "./nala.js";
 
-import "./lafe.js";
-import { kf2Pudalsukf2qHakama } from "./pudalsukf2q.js";
+import type { Pudalsukf2qHakama } from "./pudalsukf2q.js";
 import { kf2S2k61o, pukxeiCa1araVula } from "./vula.js";
 import { sax0baGrafika } from "./grafika.js";
 import { KEV2FE } from "./kev2fe.js";
@@ -20,6 +19,29 @@ let boleK2fe: Promise<Bole> | null = null;
 function vefalBole(): Promise<Bole> {
   return boleK2fe ??= import("./bole.js").then(boleVop2 => boleVop2.bole());
 }
+
+function cemeTlohk2nik2p2( tlohk2nik2p2: unknown ): void {
+  laqaziSargxaTlohk2nik2p2(document.getElementById("b6tem2")!, tlohk2nik2p2);
+}
+
+// ⟪ ſ͕ɭɹȝ ʌ j͑ʃ'w j͐ʃᴜ ⟅ 📃 ⟫
+let lafeKom2ni: Promise<typeof import("./lafe.js")> | null = null;
+function q2qLafe(): Promise<typeof import("./lafe.js")> {
+  return lafeKom2ni ??= import("./lafe.js");
+}
+
+let pudalsukf2q: Pudalsukf2qHakama | null = null;
+async function q2qPudalsukf2q(): Promise<Pudalsukf2qHakama> {
+  const { kf2Pudalsukf2qHakama } = await import("./pudalsukf2q.js");
+  return pudalsukf2q ??= kf2Pudalsukf2qHakama();
+}
+
+function c2kZegeni( ksaka: string, zegeni: () => Promise<void> ): void {
+  document.getElementById(ksaka)?.addEventListener("click", () => { zegeni().catch(cemeTlohk2nik2p2); });
+}
+c2kZegeni("vop2vula12nanu", async () => ( await q2qLafe() ).vop2Vula.h6w6i());
+c2kZegeni("butKu1oHasoqte", async () => ( await q2qLafe() ).soqte.h6w6i());
+c2kZegeni("butPudalsukf2q", async () => ( await q2qPudalsukf2q() ).h6w6i());
 
 // ⟪ ſɭʞɔ }ʃꞇ 📃 ⟫
 const vulaSaxe = document.getElementById("saxe")!;
@@ -34,6 +56,7 @@ const ca12naHaku1o = document.getElementById("butHaku1o")!;
 const ca12naGawe = document.getElementById("butKu1oGawe");
 
 // ⟪ ſɟᴜ ſᶘɹ }ʃᴜ 📃 ⟫
+const KOM2SAHAKANI = 0o400;
 let k2feKanta = false;
 
 function kf2Ca12na( ksakaCa12na: string, ksakaAria: string, ksakaJaqaz: string, id: string ): HTMLButtonElement {
@@ -79,21 +102,17 @@ function bokNala( nala: Nala ): void {
   catsaraAktivanNala(nala.id);
   vulaSaxe.classList.add("l2ha");
   pukxeiCa1araVula();
-  import("../sax2z/kewe.js").catch(( tlohk2nik2p2: unknown ) => {
-    laqaziSargxaTlohk2nik2p2(document.getElementById("b6tem2")!, tlohk2nik2p2);
-  });
+  import("../sax2z/kewe.js").catch(cemeTlohk2nik2p2);
 }
 
 ca12naAranis.addEventListener("click", () => bokNala(certigiCxefanNala()));
-
-const pudalsukf2q = kf2Pudalsukf2qHakama();
 
 const mondVula = kf2S2k61o("nalaVula", () => {
   k2fCa1ara();
   ksakaEnigo.focus();
 });
 ca12naNala.addEventListener("click", () => {
-  pudalsukf2q.k2reiCa1ara();
+  pudalsukf2q?.k2reiCa1ara();
   mondVula.h6w6i();
 });
 
@@ -102,9 +121,9 @@ function kf2NalaEl(): void {
   kf2Nala({
     smino: ksaka || ruvaEnBazo8(hazardaRuva()),
     limigita: limigitaEnigo?.checked === true,
-    pudalsukf2q: pudalsukf2q.vefal(),
+    pudalsukf2q: pudalsukf2q?.vefal(),
   });
-  pudalsukf2q.k2reiCa1ara();
+  pudalsukf2q?.k2reiCa1ara();
   ksakaEnigo.value = "";
   k2fCa1ara();
 }
@@ -151,3 +170,12 @@ document.getElementById("butKev2fe")?.addEventListener("click", () => {
   window.location.href = ruva.toString();
 });
 if ( KEV2FE ) bokNala(certigiCxefanNala());
+else {
+  const mal2Lafe = (): void => {
+    const q2q = (): void => { q2qLafe().catch(() => { lafeKom2ni = null; }); };
+    if ( typeof requestIdleCallback === "function" ) requestIdleCallback(q2q);
+    else setTimeout(q2q, KOM2SAHAKANI);
+  };
+  if ( document.readyState === "complete" ) mal2Lafe();
+  else window.addEventListener("load", mal2Lafe, { once: true });
+}

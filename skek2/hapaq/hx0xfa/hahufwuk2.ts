@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { kf2T6g6Cac2sex } from "../../p6kpu/cac2sex/t6g6.js";
 import { kf2F2kQan2k } from "../../p6kpu/haqoxa.js";
 import { vakox2qKefoHakek } from "../../p6kpu/hakox2q.js";
-import { PATSIIL6DA, kf2K6xafQoxaKefoun, SLALL6DA } from "./cat6h6kk6xafai.js";
+import { PATSIIL6DA, kf2K6xafPukek, kf2K6xafQoxaKefoun, SLALL6DA } from "./cat6h6kk6xafai.js";
 import { kf2Falekon } from "./faleko.js";
 import { veb6qaiWeh2, veb6qaiW2d2 } from "../../p6kpu/haweh2.js";
 import { HUFWUK2TSIJE } from "../../p6kpu/so3akak.js";
@@ -88,18 +88,15 @@ export function vepaqHxeuxfoHatoxemani(qena: THREE.Scene,
   qena.add(kuhalHakek);
 
   const k6xafK2fe = k6xafRaqa.length;
-  const k6xafPukek = ( weh2: number, w2d2: number ) => new THREE.MeshBasicMaterial({
-    color: veb6qaiWeh2(weh2), toneMapped: false, transparent: true, opacity: veb6qaiW2d2(w2d2),
-    blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
   const k6xafP6sca = new THREE.InstancedMesh(
     kf2K6xafQoxaKefoun(0o35, 0o21, 0o1, 0o55/0o100, 0o14),
-    k6xafPukek(0xf86818, 0o14/0o40), k6xafK2fe);
+    kf2K6xafPukek(0xf86818, 0o14/0o40), k6xafK2fe);
   const k6xafSost2 = new THREE.InstancedMesh(
     kf2K6xafQoxaKefoun(0o23, 0o14, 0o3/0o4, 0o223/0o100, 0o14),
-    k6xafPukek(0xf8b040, 0o12/0o40), k6xafK2fe);
+    kf2K6xafPukek(0xf8b040, 0o12/0o40), k6xafK2fe);
   const k6xafLowak = new THREE.InstancedMesh(
     kf2K6xafQoxaKefoun(0o10, 0o4, 0o1/0o2, 0o243/0o40, 0o12),
-    k6xafPukek(0xf8f0d0, 0o2/0o10), k6xafK2fe);
+    kf2K6xafPukek(0xf8f0d0, 0o2/0o10), k6xafK2fe);
   k6xafP6sca.frustumCulled = false;
   k6xafSost2.frustumCulled = false;
   k6xafLowak.frustumCulled = false;
@@ -108,7 +105,7 @@ export function vepaqHxeuxfoHatoxemani(qena: THREE.Scene,
   const slalK2fe = 0o3;
   const k6xafSlal = new THREE.InstancedMesh(
     kf2K6xafQoxaKefoun(SLALL6DA, 0o11, 0o6/0o10, 0o355/0o100, 0o12),
-    k6xafPukek(0xf88828, 0o7/0o40), k6xafK2fe * slalK2fe);
+    kf2K6xafPukek(0xf88828, 0o7/0o40), k6xafK2fe * slalK2fe);
   k6xafSlal.frustumCulled = false;
 
   k6xafP6sca.instanceMatrix.setUsage(THREE.DynamicDrawUsage);

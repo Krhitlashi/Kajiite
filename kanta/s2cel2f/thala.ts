@@ -6,7 +6,7 @@ export function kf2Thala(ksaka: HTMLElement, hatC2h2: HTMLElement[], catsiinaKu3
   soq.append(...hatC2h2);
   thala.append(ksaka, soq);
   if ( sukf2qita !== undefined ) {
-    thala.classList.toggle("sukf2quthala", sukf2qita);
+    thala.classList.toggle("sukf2qu_thala", sukf2qita);
     thala.setAttribute("aria-pressed", String(sukf2qita));
   }
   if ( catsiinaKu3a ) thala.addEventListener("click", catsiinaKu3a);

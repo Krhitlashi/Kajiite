@@ -12,7 +12,7 @@ export interface Bole {
 }
 
 const BOLE_CA1ARA = "[data-sonkama]";
-const BOLE_CA1ARA2 = '[data-sonkama="bolero"],[data-sonkama="famaf"],[data-sonkama="swikez"]';
+const BOLE_CA1ARA2 = `[data-sonkama="bolero"],[data-sonkama="famaf"],[data-sonkama="swikez"]`;
 
 let boleUnu: Bole | null = null;
 

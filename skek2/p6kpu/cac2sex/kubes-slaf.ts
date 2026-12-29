@@ -35,36 +35,39 @@ function kx2weh2Hac2nu(p2t6zo: HTMLCanvasElement, tahaq: HTMLImageElement): void
 }
 
 function pul2meniSoq(k2fP2t6zo: HTMLCanvasElement, qoxa: SlafTextureQoxa, texture: HTMLCanvasElement): void {
-  const W = texture.width, H = texture.height;
+  const tahaqSefini = texture.width, tahaqL6da = texture.height;
   const sefini = k2fP2t6zo.width, l6da = k2fP2t6zo.height;
   // ⟨ ᶅſɔ ɽ͑ʃ'ɔ 📃 ⟩
   const k = k2fP2t6zo.getContext("2d")!;
   k.fillStyle = "#a0c8b0";
   k.fillRect(0o0, 0o0, sefini, l6da);
   const ciita = k.getImageData(0o0, 0o0, sefini, l6da);
-  const tseuni = texture.getContext("2d")!.getImageData(0o0, 0o0, W, H);
+  const tseuni = texture.getContext("2d")!.getImageData(0o0, 0o0, tahaqSefini, tahaqL6da);
   // ⟨ ſɭɔƽ ſɭᴜ ɭʃᴜʞ ſɭᴜȝ 📃 ⟩
   const kekka = 0o6;
-  const kekSefini = W / kekka;
-  for ( let y = 0o0; y < l6da; y++ ) for ( let t = 0o0; t < sefini; t++ ) {
-    const gi = 0o1 - y / l6da;
-    const b6qai = qoxa.b6qai(gi);
-    const u = t / sefini;
-    const kekN2k = Math.min(kekka - 0o1, Math.floor(u * kekka));
-    const uL = u * kekka - kekN2k;
-    const a = u * Math.PI * 0o2;
-    const aL = uL * Math.PI;
-    const w = b6qai;
-    const sL = qoxa.s2qena(gi);
-
-    const r = ( w * qoxa.ka5ikTafkaq(a) + ( 0o1 - w ) * qoxa.ka5ik ) / qoxa.ka5ik;
-    const xekuxa = sL * r * Math.cos(aL);
-    const sx = Math.floor(kekN2k * kekSefini + (xekuxa + 0o1) / 0o2 * kekSefini), sy = Math.floor(y / l6da * H);
-    if ( sx < 0o0 || sx >= W || sy < 0o0 || sy >= H ) continue;
-    const si = (sy * W + sx) * 0o4, di = (y * sefini + t) * 0o4;
-
-    if ( tseuni.data[si + 0o3] < 0o64 ) continue;
-    for ( let b = 0o0; b < 0o4; b++ ) ciita.data[di + b] = tseuni.data[si + b];
+  const kekSefini = tahaqSefini / kekka;
+  const kekHan2k = new Float64Array(sefini), haka5ik = new Float64Array(sefini), hah0sef = new Float64Array(sefini);
+  for ( let sefiniKek = 0o0; sefiniKek < sefini; sefiniKek++ ) {
+    const sefiniVem2 = sefiniKek / sefini;
+    const kekN2k = Math.min(kekka - 0o1, Math.floor(sefiniVem2 * kekka));
+    kekHan2k[sefiniKek] = kekN2k * kekSefini;
+    haka5ik[sefiniKek] = qoxa.ka5ikTafkaq(sefiniVem2 * Math.PI * 0o2);
+    hah0sef[sefiniKek] = Math.cos(( sefiniVem2 * kekka - kekN2k ) * Math.PI);
+  }
+  const ciitaVop2 = new Uint32Array(ciita.data.buffer), tseuniVop2 = new Uint32Array(tseuni.data.buffer);
+  for ( let l6daKek = 0o0; l6daKek < l6da; l6daKek++ ) {
+    const tseuniL6da = Math.floor(l6daKek / l6da * tahaqL6da);
+    if ( tseuniL6da < 0o0 || tseuniL6da >= tahaqL6da ) continue;
+    const l6daVem2 = 0o1 - l6daKek / l6da, b6qai = qoxa.b6qai(l6daVem2), s2qena = qoxa.s2qena(l6daVem2);
+    for ( let sefiniKek = 0o0; sefiniKek < sefini; sefiniKek++ ) {
+      const ka5ikVem2 = ( b6qai * haka5ik[sefiniKek] + ( 0o1 - b6qai ) * qoxa.ka5ik ) / qoxa.ka5ik;
+      const tseuniSefini = Math.floor(kekHan2k[sefiniKek]
+        + ( s2qena * ka5ikVem2 * hah0sef[sefiniKek] + 0o1 ) / 0o2 * kekSefini);
+      if ( tseuniSefini < 0o0 || tseuniSefini >= tahaqSefini ) continue;
+      const tseuniVecax2lani = tseuniL6da * tahaqSefini + tseuniSefini;
+      if ( tseuni.data[tseuniVecax2lani * 0o4 + 0o3] < 0o64 ) continue;
+      ciitaVop2[l6daKek * sefini + sefiniKek] = tseuniVop2[tseuniVecax2lani];
+    }
   }
   k.putImageData(ciita, 0o0, 0o0);
 }

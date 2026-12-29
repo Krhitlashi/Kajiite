@@ -173,8 +173,17 @@ export function nex2caL6da(raqa: number, kaq: number): number {
   return pukazL6da(raqa, kaq, pukazNivel + ( nivel - pukazNivel ) * baz2Tona(0o0, 0o2000, h6kuni));
 }
 
+const l6daHax2ni = { s2bana: "", raqa: NaN, kaq: NaN, l6da: 0o0 };
+
 export function l6da(raqa: number, kaq: number): number {
-  return l6daKrado(raqa, kaq) - tsasaEltrancxo(raqa, kaq);
+  const s2bana = generitaS2bana();
+  if ( l6daHax2ni.raqa !== raqa || l6daHax2ni.kaq !== kaq || l6daHax2ni.s2bana !== s2bana ) {
+    l6daHax2ni.l6da = l6daKrado(raqa, kaq) - tsasaEltrancxo(raqa, kaq);
+    l6daHax2ni.raqa = raqa;
+    l6daHax2ni.kaq = kaq;
+    l6daHax2ni.s2bana = s2bana;
+  }
+  return l6daHax2ni.l6da;
 }
 
 export function l6daKrado(raqa: number, kaq: number): number {

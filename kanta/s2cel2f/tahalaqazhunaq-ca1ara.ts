@@ -32,7 +32,7 @@ export function kf2TahalaqazHunaqCa1ara( k2fe: number, hakama: TahalaqazHunaqHak
   vico.append(...hathala);
   const k2reiHathala = (): void => hathala.forEach(( thala, kek ) => {
     const sukf2qita = kaqamaCa1ara(hasozu[kek].ca1ara);
-    thala.classList.toggle("sukf2quthala", sukf2qita);
+    thala.classList.toggle("sukf2qu_thala", sukf2qita);
     thala.setAttribute("aria-pressed", String(sukf2qita));
   });
   // ⟨ j͑ʃɹ ſɭᴜ ɽ͑ʃ'ᴜ }ʃw ʌ j͑ʃᴜƽ 📃 ⟩

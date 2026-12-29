@@ -65,28 +65,19 @@ export function kf2StuparanL6da(
   const sahakaniKvadrato = vasakaSefini * vasakaSefini + vasakaL6da * vasakaL6da;
   if ( sahakaniKvadrato <= 0o0 ) return () => tlakakL6da;
 
-  if ( psaz !== undefined ) {
-    if ( k2fe === 0o1 ) {
-      return ( pukazSefini: number, pukazL6da: number ): number => {
-        let k6h6Kek = ( ( pukazSefini - n2kSaxeSefini ) * vasakaSefini + ( pukazL6da - n2kSaxeL6da ) * vasakaL6da ) / sahakaniKvadrato;
-        k6h6Kek = Math.min(0o1, Math.max(0o0, k6h6Kek));
-        return teru * ( 0o1 - k6h6Kek ) + tlakakL6da * k6h6Kek;
-      };
-    }
+  const vecax2lK6h6Kek = ( pukazSefini: number, pukazL6da: number ): number => Math.min(0o1, Math.max(0o0,
+    ( ( pukazSefini - n2kSaxeSefini ) * vasakaSefini + ( pukazL6da - n2kSaxeL6da ) * vasakaL6da ) / sahakaniKvadrato));
 
-    const tona = ( teru - tlakakL6da ) / ( k2fe - 0o1 );
+  if ( psaz !== undefined && k2fe === 0o1 ) {
     return ( pukazSefini: number, pukazL6da: number ): number => {
-      let k6h6Kek = ( ( pukazSefini - n2kSaxeSefini ) * vasakaSefini + ( pukazL6da - n2kSaxeL6da ) * vasakaL6da ) / sahakaniKvadrato;
-      k6h6Kek = Math.min(0o1, Math.max(0o0, k6h6Kek));
-      const vem2 = Math.min(k2fe - 0o1, Math.max(0o0, Math.floor(k6h6Kek * k2fe)));
-      return teru - vem2 * tona;
+      const k6h6Kek = vecax2lK6h6Kek(pukazSefini, pukazL6da);
+      return teru * ( 0o1 - k6h6Kek ) + tlakakL6da * k6h6Kek;
     };
   }
 
+  const tona = psaz === undefined ? STUPARISERO : ( teru - tlakakL6da ) / ( k2fe - 0o1 );
   return ( pukazSefini: number, pukazL6da: number ): number => {
-    let k6h6Kek = ( ( pukazSefini - n2kSaxeSefini ) * vasakaSefini + ( pukazL6da - n2kSaxeL6da ) * vasakaL6da ) / sahakaniKvadrato;
-    k6h6Kek = Math.min(0o1, Math.max(0o0, k6h6Kek));
-    const vem2 = Math.min(k2fe - 0o1, Math.max(0o0, Math.floor(k6h6Kek * k2fe)));
-    return teru - vem2 * STUPARISERO;
+    const vem2 = Math.min(k2fe - 0o1, Math.floor(vecax2lK6h6Kek(pukazSefini, pukazL6da) * k2fe));
+    return teru - vem2 * tona;
   };
 }

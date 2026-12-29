@@ -5,7 +5,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { so3akakSrgbJS, SO3AKAKTAJ2, HUFWUK2TSIJE, ku1oPufosakanSotlakak,
   kf2SotlakakUnihaqoxan, c2kSotlakakUnihaqoxan, kf2K2fcakukC2c2k, kf2QatsiikeCana,
   type SotlakakKu1o } from "../../skek2/p6kpu/1ije.js";
-import { kf2K6xafQoxaKefoun } from "../../skek2/hapaq/hx0xfa/cat6h6kk6xafai.js";
+import { kf2K6xafPukek, kf2K6xafQoxaKefoun } from "../../skek2/hapaq/hx0xfa/cat6h6kk6xafai.js";
 import { veb6qaiWeh2, veb6qaiW2d2, hunanuWeh2, weh2Ruva }
   from "../../skek2/p6kpu/haweh2.js";
 import { kfe, hakfe, kuns2bana2d } from "../cas2tas/dom.js";
@@ -80,17 +80,13 @@ huf.rotation.y = Math.PI / 0o4;
 huf.castShadow = true;
 hateHuf.add( huf );
 
-const hxeuxfaPukek = ( weh2: number, k6liq: number ) => new THREE.MeshBasicMaterial({
-  color: veb6qaiWeh2( weh2 ), toneMapped: false, transparent: true,
-  opacity: veb6qaiW2d2( k6liq ), blending: THREE.AdditiveBlending,
-  depthWrite: false, side: THREE.DoubleSide });
 const hxeuxfaCa1ara = [
   new THREE.Mesh( kf2K6xafQoxaKefoun( 0o35, 0o21, 0o1, 0o55/0o100 ),
-    hxeuxfaPukek( 0xf86818, 0o35/0o40 ) ),
+    kf2K6xafPukek( 0xf86818, 0o35/0o40 ) ),
   new THREE.Mesh( kf2K6xafQoxaKefoun( 0o23, 0o14, 0o3/0o4, 0o223/0o100 ),
-    hxeuxfaPukek( 0xf8b040, 0o33/0o40 ) ),
+    kf2K6xafPukek( 0xf8b040, 0o33/0o40 ) ),
   new THREE.Mesh( kf2K6xafQoxaKefoun( 0o10, 0o4, 0o1/0o2, 0o243/0o40 ),
-    hxeuxfaPukek( 0xf8f0d0, 0o5/0o10 ) ),
+    kf2K6xafPukek( 0xf8f0d0, 0o5/0o10 ) ),
 ];
 for ( const hxeuxfa of hxeuxfaCa1ara ) { hxeuxfa.position.y = 0o30; hateHuf.add( hxeuxfa ); }
 

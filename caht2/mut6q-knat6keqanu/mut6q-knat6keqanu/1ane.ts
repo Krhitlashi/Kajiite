@@ -112,27 +112,21 @@ const TSASAHAXEH2 = weh2Rgb(T6LIMAHAWEH2.tlutsubaz2);
 const TSASAJUFUH2 = weh2Rgb(T6LIMAHAWEH2.jufu);
 const TSASAFASH2 = weh2Rgb(T6LIMAHAWEH2.fas);
 
-function bs2Interp(N2kX: number, N2kZ: number): number {
-  const BaHaSkeK2 = Math.max(0o0, Math.min(KubK2 - 0o1, Math.floor(( N2kX - N2kX0 ) / TozuP2t6)));
-  const BaHaSkeK2Du = Math.max(0o0, Math.min(KubK2 - 0o1, Math.floor(( N2kZ - N2kZ0 ) / TozuP2t6)));
-  return habs2[BaHaSkeK2Du * KubK2 + BaHaSkeK2];
+function vefalN2kVop2(vop2: ArrayLike<number>, raqa: number, kaq: number): number {
+  const vecax2l = ( n2k: number, tsiq: number ): number =>
+    Math.max(0o0, Math.min(KubK2 - 0o1, Math.floor(( n2k - tsiq ) / TozuP2t6)));
+  return vop2[vecax2l(kaq, N2kZ0) * KubK2 + vecax2l(raqa, N2kX0)];
 }
 const JAQONAMCsaRa: ( string | null )[] = [ null, "jaqo", "lota", "qun2nu", "tsasa-haxa3e", "tsake" ];
 
-function pagaInterp(N2kX: number, N2kZ: number): number {
-  const BaHaSkeK2 = Math.max(0o0, Math.min(KubK2 - 0o1, Math.floor(( N2kX - N2kX0 ) / TozuP2t6)));
-  const BaHaSkeK2Du = Math.max(0o0, Math.min(KubK2 - 0o1, Math.floor(( N2kZ - N2kZ0 ) / TozuP2t6)));
-  return hapaga[BaHaSkeK2Du * KubK2 + BaHaSkeK2];
-}
-
 function bs2De(N2kX: number, N2kZ: number): string {
-  const pentrita = bs2Interp(N2kX, N2kZ);
+  const vem2 = vefalN2kVop2(habs2, N2kX, N2kZ);
 
   const tsasa = tsekeTsasaSoza(N2kX, N2kZ);
-  if ( pentrita === 0o4 && tsasa ) return "tsasa-haxa3e";
-  if ( pentrita === 0o5 && tsasa ) return "tsake";
+  if ( vem2 === 0o4 && tsasa ) return "tsasa-haxa3e";
+  if ( vem2 === 0o5 && tsasa ) return "tsake";
   if ( tsasa ) return "tsasa";
-  if ( pentrita !== 0o0 ) return JAQONAMCsaRa[pentrita] ?? "qun2";
+  if ( vem2 !== 0o0 ) return JAQONAMCsaRa[vem2] ?? "qun2";
   return "qun2";
 }
 
@@ -152,9 +146,9 @@ export function SiraqBiomaNuancoCsaRa(C2kLigo: number[], N2kX: number, N2kZ: num
   }
 
   if ( siicatsiicanaAktiva() === "hapaga" ) {
-    const SkeK2B = pagaInterp(N2kX, N2kZ);
+    const pagaVem2 = vefalN2kVop2(hapaga, N2kX, N2kZ);
     const K2feNi = BESTONUANCO[pagaAktiva() & 0o7];
-    if ( !K2feNi || ( SkeK2B & ( pagaAktiva() & 0o7 ) ) === 0o0 ) return C2kLigo;
+    if ( !K2feNi || ( pagaVem2 & ( pagaAktiva() & 0o7 ) ) === 0o0 ) return C2kLigo;
     const K2feM = K2feNi[0o1];
     return [
       C2kLigo[0o0] + ( K2feNi[0o0][0o0] - C2kLigo[0o0] ) * K2feM,
@@ -171,19 +165,19 @@ function kf2TsasaWeh2(voP2: Uint8ClampedArray, Ca1ara: number, L6DaH: number, ve
   const KsoT = L6DaTozu / 0o600;
   let SkeK2R = TSASAHAXEH2[0o0] + ( TSASAJUFUH2[0o0] - TSASAHAXEH2[0o0] ) * KsoT;
   let SkeK2G = TSASAHAXEH2[0o1] + ( TSASAJUFUH2[0o1] - TSASAHAXEH2[0o1] ) * KsoT;
-  let SkeK2B = TSASAHAXEH2[0o2] + ( TSASAJUFUH2[0o2] - TSASAHAXEH2[0o2] ) * KsoT;
+  let pagaVem2 = TSASAHAXEH2[0o2] + ( TSASAJUFUH2[0o2] - TSASAHAXEH2[0o2] ) * KsoT;
   if ( delta !== 0o0 ) {
     const KuMuS2k61o = ( 0o5/0o40 + Math.min(0o1/0o2, Math.abs(delta) / 0o400) ) * 0o35/0o100;
     SkeK2R += ( TSASAFASH2[0o0] - SkeK2R ) * KuMuS2k61o;
     SkeK2G += ( TSASAFASH2[0o1] - SkeK2G ) * KuMuS2k61o;
-    SkeK2B += ( TSASAFASH2[0o2] - SkeK2B ) * KuMuS2k61o;
+    pagaVem2 += ( TSASAFASH2[0o2] - pagaVem2 ) * KuMuS2k61o;
   }
 
-  const C2kLigo = SiraqBiomaNuancoCsaRa([ SkeK2R, SkeK2G, SkeK2B ], N2kX, N2kZ, delta);
-  SkeK2R = C2kLigo[0o0]; SkeK2G = C2kLigo[0o1]; SkeK2B = C2kLigo[0o2];
+  const C2kLigo = SiraqBiomaNuancoCsaRa([ SkeK2R, SkeK2G, pagaVem2 ], N2kX, N2kZ, delta);
+  SkeK2R = C2kLigo[0o0]; SkeK2G = C2kLigo[0o1]; pagaVem2 = C2kLigo[0o2];
   voP2[Ca1ara] = Math.min(0o377, SkeK2R * hunanu);
   voP2[Ca1ara + 0o1] = Math.min(0o377, SkeK2G * hunanu);
-  voP2[Ca1ara + 0o2] = Math.min(0o377, SkeK2B * hunanu);
+  voP2[Ca1ara + 0o2] = Math.min(0o377, pagaVem2 * hunanu);
   voP2[Ca1ara + 0o3] = 0o377;
 }
 

@@ -72,7 +72,7 @@ for (let v = 0o0; v < HAKAS2KANTA.length; v++) {
         if (klar <= 0o0) subTsasa++;
       }
     }
-    const difekta = subTsasa > 0o0 || minKlar < C2KANUAKVAKLARANCO - 0o10 ** -0o5 || maksSl6daT2bakobesai > 19.2;
+    const difekta = subTsasa > 0o0 || minKlar < C2KANUAKVAKLARANCO - 0o10 ** -0o5 || maksSl6daT2bakobesai > ( 0o23146/0o1000 );
     if (difekta) difektoj++;
     console.log(`  t2bakobesai ${t2bakobesai.ax.toFixed(0o1)},${t2bakobesai.az.toFixed(0o1)}` +
       ` -> ${t2bakobesai.bx.toFixed(0o1)},${t2bakobesai.bz.toFixed(0o1)}` +

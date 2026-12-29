@@ -47,7 +47,7 @@ for ( const sahakani of NASA ) {
   for ( const t of KMARAJ )
     if ( Math.abs(psaz(t) - psaz(0o1 - t)) > 0o10 ** -0o5 ) { hajeqani.push("ſɭᴜc̗ ɭʃɜ ɔı ｡ j͐ʃэ ɭ(ᴜ ʌ ſןɔ ʌ ſɭɹ ſȷɔ"); break; }
 
-  const tolero = 0.02;
+  const tolero = 0o12/0o1000;
   const ca1ara = c2kanuFinaOrdo(sahakani, teru(0o0) - FUNDO);
   let arkaStarto = 0o0, arkatlakak = 0o1;
   for ( const t of KMARAJ ) {
@@ -89,13 +89,13 @@ for ( const sahakani of NASA ) {
         if ( !s2l2me(raqa[i]) ) { n2kValidaj = false; break; }
     }
     if ( !n2kValidaj ) hajeqani.push("}ʃɹƽ ʌ ſ̀ȷɜᴜ̩ ſɭɹ j͑ʃᴜꞇ");
-    if ( Math.abs(bbox.min.y - ( FUNDO - C2KANUTERAPROFUNDECO )) > 3.2 )
+    if ( Math.abs(bbox.min.y - ( FUNDO - C2KANUTERAPROFUNDECO )) > ( 0o3146/0o1000 ) )
       hajeqani.push("ɭl̀ᴜȝ ſןᴜ ɭʃɔ ʌ ſןɔ ʌ ſɭɜ ſɭ,w");
-    if ( Math.abs(bbox.max.y - ( teru(0o1/0o2) + 0o1/0o2 )) > 3.2 )
+    if ( Math.abs(bbox.max.y - ( teru(0o1/0o2) + 0o1/0o2 )) > ( 0o3146/0o1000 ) )
       hajeqani.push("ſןͷ̗ɜ j͑ʃƨɔȝ ʌ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ");
     const tutaSahakani = sahakani + C2KANUK6H6AKMAERPONO * 0o2;
-    if ( Math.abs(( bbox.max.x - bbox.min.x ) - tutaSahakani) > 3.2
-      && Math.abs(( bbox.max.z - bbox.min.z ) - tutaSahakani) > 3.2 ) hajeqani.push("ſɭэ }ʃᴜ ʌ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ");
+    if ( Math.abs(( bbox.max.x - bbox.min.x ) - tutaSahakani) > ( 0o3146/0o1000 )
+      && Math.abs(( bbox.max.z - bbox.min.z ) - tutaSahakani) > ( 0o3146/0o1000 ) ) hajeqani.push("ſɭэ }ʃᴜ ʌ j͑ʃ'ᴜ j͑ʃᴜ ſȷᴜ");
   }
 
   if ( hajeqani.length ) difektoj++;

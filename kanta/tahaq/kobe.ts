@@ -3,6 +3,7 @@
 import * as THREE from "three";
 import { MAHAVEM2BA, mahaH6kuni } from "./scena/haweh2.js";
 import { CAK2P2KUFU3OHENI } from "./scena/cak2p2.js";
+import { lap2lHapx01o } from "./s2k2p2ni.js";
 
 const C2TAPLOTEQ = 0o10000;
 const PLOSTEQC2TA = 0o10;
@@ -259,34 +260,51 @@ function puf2CutaPukek(xaqadi: THREE.Material, cutaPukek: THREE.Material): void 
   else kawake.push(cutaPukek);
 }
 
+function tlunakSohokPukek(sohokCsara: SohokPukek[], oxemani: THREE.Object3D): void {
+  const cakamaha = oxemani as THREE.Mesh;
+  if (cakamaha.isMesh !== true || !cakamaha.material) return;
+  const xaqadi = cakamaha.material;
+  if (Array.isArray(xaqadi)) {
+    const cutaCsara = xaqadi.map(lap2lCutaPukek);
+    cakamaha.material = cutaCsara;
+    sohokCsara.push({ cakamaha, xaqadi, cutaCsara });
+  } else {
+    const cutaPukek = lap2lCutaPukek(xaqadi);
+    cakamaha.material = cutaPukek;
+    sohokCsara.push({ cakamaha, xaqadi, cutaCsara: [ cutaPukek ] });
+  }
+}
+
+function h2lSohokPukek(sohokCsara: SohokPukek[]): void {
+  for (const sohokKek of sohokCsara) {
+    sohokKek.cakamaha.material = sohokKek.xaqadi;
+    const xaqadiCsara = Array.isArray(sohokKek.xaqadi) ? sohokKek.xaqadi : [ sohokKek.xaqadi ];
+    for (let kek = 0o0; kek < xaqadiCsara.length; kek++) puf2CutaPukek(xaqadiCsara[kek], sohokKek.cutaCsara[kek]);
+  }
+}
+
 function k2reiSohokPukekCsara(kekKobe: KekKobe): void {
   if (kekKobe.sohokPukekCsara !== null) return;
   const sohokCsara: SohokPukek[] = [];
-  kekKobe.oxemani.traverse(oxemaniKek => {
-    const cakamaha = oxemaniKek as THREE.Mesh;
-    if (cakamaha.isMesh !== true || !cakamaha.material) return;
-    const xaqadi = cakamaha.material;
-    if (Array.isArray(xaqadi)) {
-      const cutaCsara = xaqadi.map(lap2lCutaPukek);
-      cakamaha.material = cutaCsara;
-      sohokCsara.push({ cakamaha, xaqadi, cutaCsara });
-    } else {
-      const cutaPukek = lap2lCutaPukek(xaqadi);
-      cakamaha.material = cutaPukek;
-      sohokCsara.push({ cakamaha, xaqadi, cutaCsara: [ cutaPukek ] });
-    }
-  });
+  kekKobe.oxemani.traverse(oxemani => tlunakSohokPukek(sohokCsara, oxemani));
   kekKobe.sohokPukekCsara = sohokCsara;
 }
 
 function h2lSohokPukekCsara(kekKobe: KekKobe): void {
   if (kekKobe.sohokPukekCsara === null) return;
-  for (const sohokKek of kekKobe.sohokPukekCsara) {
-    sohokKek.cakamaha.material = sohokKek.xaqadi;
-    const xaqadiCsara = Array.isArray(sohokKek.xaqadi) ? sohokKek.xaqadi : [ sohokKek.xaqadi ];
-    for (let kek = 0o0; kek < xaqadiCsara.length; kek++) puf2CutaPukek(xaqadiCsara[kek], sohokKek.cutaCsara[kek]);
-  }
+  h2lSohokPukek(kekKobe.sohokPukekCsara);
   kekKobe.sohokPukekCsara = null;
+}
+
+// ⟨ ŋᷠᴜ j͐ʃɹ j͐ʃ ʌ j͑ʃɜ ֭ſɭɜƽ ꞁȷ̀ᴜꞇ ʌ ſןw ſɭɔƽ ⟅ 📃 ⟩
+export function mal2SohokPukek(sukf2q: (hapx01o: THREE.Mesh[]) => void): void {
+  const hatoxemani: THREE.Object3D[] = [];
+  hakekCatsara(kekKobe => { hatoxemani.push(kekKobe.oxemani); });
+  const hapx01o = lap2lHapx01o(hatoxemani);
+  const sohokCsara: SohokPukek[] = [];
+  for (const px01o of hapx01o) tlunakSohokPukek(sohokCsara, px01o);
+  sukf2q(hapx01o);
+  h2lSohokPukek(sohokCsara);
 }
 
 function k2reiS2saboKobe(kekKobe: KekKobe): void {
@@ -478,7 +496,9 @@ export function kaltokOxemaniC2ta(oxemani: THREE.Object3D,
   oxemani.updateMatrixWorld(true);
 
   let kaltokVek2fe = 0o0, hakek = 0o0;
-  const c2taBal2 = new Map<number, number[]>();
+  // ſɭƨᴜ j͑ʃᴜ j͐ʃ ʌ ſɭᴜc̗ ɭʃɹ ʌ j͑ʃ'ɜ ſןɹ ⟅
+  const c2taHax2ni = new Map<THREE.InstancedBufferAttribute, { c2taSefini: number;
+    c2taBal2: Map<number, number[]>; hahaxekuxa: Map<number, THREE.InstancedBufferAttribute> }>();
   for (const cakamaha of kekOxemaniVek2fe) {
     const k2fe = cakamaha.count;
     if (!cakamaha.visible || k2fe === 0o0 || cakamaha.name === "tsiicaTanek"
@@ -511,28 +531,37 @@ export function kaltokOxemaniC2ta(oxemani: THREE.Object3D,
     }
 
     // ⟨ ſɭᴜͷ̗ ɭʃɜƽ 📃 ⟩
-    c2taBal2.clear();
-    for (let kek = 0o0; kek < k2fe; kek++) {
-      const haxekuxaVem2 = kek * 0o20;
-      const ca3aq = Math.floor(raqa[haxekuxaVem2 + 0o14] / c2taSefini) * 0o100000 + Math.floor(raqa[haxekuxaVem2 + 0o16] / c2taSefini);
-      let kuba = c2taBal2.get(ca3aq);
-      if (kuba === undefined) c2taBal2.set(ca3aq, kuba = []);
-      kuba.push(kek);
+    let hax2ni = c2taHax2ni.get(cakamaha.instanceMatrix);
+    if (hax2ni === undefined || hax2ni.c2taSefini !== c2taSefini) {
+      hax2ni = { c2taSefini, c2taBal2: new Map(), hahaxekuxa: new Map() };
+      c2taHax2ni.set(cakamaha.instanceMatrix, hax2ni);
+      for (let kek = 0o0; kek < k2fe; kek++) {
+        const haxekuxaVem2 = kek * 0o20;
+        const ca3aq = Math.floor(raqa[haxekuxaVem2 + 0o14] / c2taSefini) * 0o100000 + Math.floor(raqa[haxekuxaVem2 + 0o16] / c2taSefini);
+        let kuba = hax2ni.c2taBal2.get(ca3aq);
+        if (kuba === undefined) hax2ni.c2taBal2.set(ca3aq, kuba = []);
+        kuba.push(kek);
+      }
     }
+    const { c2taBal2, hahaxekuxa } = hax2ni;
     const sozaKuba = cakamaha.parent;
     if (sozaKuba === null || c2taBal2.size < 0o2) {
       tlunakKobeKek(cakamaha, plosteq);
       continue;
     }
     const haweh2 = cakamaha.instanceColor;
-    for (const havecax2lani of c2taBal2.values()) {
+    for (const [ ca3aq, havecax2lani ] of c2taBal2) {
       const kek = new THREE.InstancedMesh(cakamaha.geometry, cakamaha.material, havecax2lani.length);
-      const kekHaxekuxa = kek.instanceMatrix.array as Float32Array;
-      for (let kek2 = 0o0; kek2 < havecax2lani.length; kek2++) {
-        kekHaxekuxa.set(raqa.subarray(havecax2lani[kek2] * 0o20, havecax2lani[kek2] * 0o20 + 0o20), kek2 * 0o20);
+      const kekHaxekuxa = hahaxekuxa.get(ca3aq);
+      if (kekHaxekuxa !== undefined) kek.instanceMatrix = kekHaxekuxa;
+      else {
+        for (let kek2 = 0o0; kek2 < havecax2lani.length; kek2++) {
+          kek.instanceMatrix.array.set(raqa.subarray(havecax2lani[kek2] * 0o20, havecax2lani[kek2] * 0o20 + 0o20), kek2 * 0o20);
+        }
+        kek.instanceMatrix.needsUpdate = true;
+        hahaxekuxa.set(ca3aq, kek.instanceMatrix);
       }
       kek.count = havecax2lani.length;
-      kek.instanceMatrix.needsUpdate = true;
       if (haweh2 !== null) {
         const kekPal6 = haweh2.itemSize;
         const weh2Haxekuxa = haweh2.array as Float32Array;

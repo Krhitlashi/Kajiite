@@ -27,7 +27,8 @@ import { l6da } from "../nala/mut6q-soza.js";
 import { kxeBal2 } from "../mut6q-havop2/bal2-s2kanta.js";
 import { kf2Kagani } from "../tahaq/scena.js";
 import type { ScenaKanta } from "../tahaq/scena/hahunaq.js";
-import { k2fVeb6kekitaKobe, k2fHakacaKobe, kaltokOxemaniC2ta } from "../tahaq/kobe.js";
+import { k2fVeb6kekitaKobe, k2fHakacaKobe, kaltokOxemaniC2ta, mal2SohokPukek } from "../tahaq/kobe.js";
+import { kom2S2k2p2ni, skakefS2k2p2ni, lap2lHapx01o } from "../tahaq/s2k2p2ni.js";
 import { kf2Vop2kekai } from "../s2cel2f/vop2kekai.js";
 import { veb6qaiQena, saxeVeb6qai } from "../../skek2/p6kpu/haweh2.js";
 import { qun2Vop2 } from "../../skek2/p6kpu/cac2sex/pukek.js";
@@ -90,17 +91,14 @@ const vop2kekai = kf2Vop2kekai(k2fcakuk, qena, catahaq);
 
 const henexo = kf2Enkonduko({
   p2t6zo, b6tem2Kfe, p2t6zoHav6w6i, b6tem2Ksaka,
-  k2fcakuk, catahaq, qena, p6zukPlosteq: plosteqKanaqanidoma,
-  skakef, k2reiVacepu,
+  k2fcakuk, catahaq, qena, skakef, k2reiVacepu,
 });
-henexo.saxe();
 
 const kaxte: UrbaKanta = await vepaqNalaKanta(qena, dioritaPukek, andezitaPukek, eniraPukek, oraPukek, henexo.k2fK2fe);
 const {
   hasap2, qakaj2Hasap2ni, knasukf2qdalai,
   hapaga, hatemek, hat6keqSak, hanpco, c2h2Kanta,
 } = kaxte;
-henexo.kol2();
 
 qena.matrixAutoUpdate = false;
 kaltokOxemaniC2ta(qena);
@@ -269,7 +267,10 @@ const bal2 = kf2Bal2({
 });
 
 // ſɭɹʞ ʌ ʃᴜ j͐ʃɹ ⟅
-await k2fcakuk.compileAsync(qena, catahaq);
+skakefS2k2p2ni(k2fcakuk, qena, catahaq, lap2lHapx01o([ qena ]));
+mal2SohokPukek(hapx01o => skakefS2k2p2ni(k2fcakuk, qena, catahaq, hapx01o));
+bal2.mal2();
+await kom2S2k2p2ni(k2fcakuk);
 henexo.vaxafa();
 await bal2.sax0ba();
 henexo.tlakak();

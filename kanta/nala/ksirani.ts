@@ -153,7 +153,7 @@ export function kf2KolizianQox2n2k(hasap2: KoliziaCirklo[], qakaj2Hasap2ni: Qaka
     return l6da;
   }
 
-  // ⟪ ſɭᴜ ∧ j͐ʃᴜ ∧ j͑ʃw ɽ͑ʃ'ɜƽ ∧ ꞁȷ̀ᴜꞇ ｡ k2feK2pa ｡ }ʃɔ ∧ ſɭᴜ ∧ ſɭᴜ ｡ ſɭᴜc̗ ɭʃɹ ｡ ſɟɔ ſןᴜȝ ｡ ſɭэ ∧ ſɟᴜ ∧ ſɭᴜ ｡ ſɭᴜ ∧ ſɟᴜ ∧ }ʃᴜ ｡ }ʃɔ ∧ ſɭᴜ ∧ ſɭᴜ ⟅ 📃 ⟫
+  // ⟪ ſɭᴜ ſɭɜ ʌ ſ͕ɭᴜ ſɭᴜ ɭl̀ɹ ⟅ 📃 ⟫
   function kf2Qakaj2nKolizionsai(raqa: number, kaq: number, y: number, qaqun2 = 0o30): { x: number; z: number } {
     let kf2Raqa = raqa, kf2Kaq = kaq;
     for ( let surokK2p2 = 0o0; surokK2p2 < 0o3; surokK2p2++ ) {

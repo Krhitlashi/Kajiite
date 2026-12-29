@@ -105,7 +105,7 @@ export function k2fVidoCsaRa(): void {
   C2kLigo.save();
   C2kLigo.shadowColor = "rgba(255,255,255,0.55)";
   C2kLigo.shadowBlur = 0o10;
-  C2kLigo.strokeStyle = weh2Css(T6LIMAHAWEH2.xana, 0.95);
+  C2kLigo.strokeStyle = weh2Css(T6LIMAHAWEH2.xana, 0o75/0o100);
   C2kLigo.lineWidth = 0o2;
   C2kLigo.lineJoin = "round";
   C2kLigo.stroke(qoxaK6h6);

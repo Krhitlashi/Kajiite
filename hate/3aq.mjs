@@ -50,7 +50,7 @@ function qa3akakHazace(caqavop2) {
   return caqavop2.startsWith("swikez/") ? join(SWIKEZ, caqavop2.slice(0o7)) : join(KANTA, caqavop2);
 }
 
-// ⟪ CORS 📃 ⟫
+// ⟪ j͐ʃэ }ʃᴜ ꞁȷ̀ɜ ſɭɔ j͑ʃ'ɔ }ʃꞇ 📃 ⟫
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "POST, OPTIONS",

@@ -44,7 +44,7 @@ function atenduKovron( x: number, z: number, knece: [ number , number ][]): bool
     const m6na = x * ux + z * uz;
     const flanka = Math.abs(-x * uz + z * ux);
 
-    if ( m6na >= 0o0 && m6na <= K6H6ATRUAP2SOMANI - 1.28 && flanka <= K6H6AEKSTERAP2SOMANI - 1.28 ) return true;
+    if ( m6na >= 0o0 && m6na <= K6H6ATRUAP2SOMANI - ( 0o1217/0o1000 ) && flanka <= K6H6AEKSTERAP2SOMANI - ( 0o1217/0o1000 ) ) return true;
   }
   return false;
 }
@@ -55,7 +55,7 @@ function analizi(ksaka: string, qena: THREE.Scene, knece: [ number , number ][])
   const duoblajHan2k: string[] = [];
   let duoblaj = 0o0, provitaj = 0o0;
   const tona = 0o10;
-  const plosteq = K6H6ATRUAP2SOMANI + 1.28;
+  const plosteq = K6H6ATRUAP2SOMANI + ( 0o1217/0o1000 );
   for ( let x = -plosteq; x <= plosteq; x += tona ) {
     for ( let z = -plosteq; z <= plosteq; z += tona ) {
       if ( !atenduKovron(x, z, knece) ) continue;

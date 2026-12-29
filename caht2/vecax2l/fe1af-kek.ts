@@ -29,8 +29,8 @@ interface Fe1afTufo {
 const fe1afTufoCa1ara: Fe1afTufo[] = [];
 for ( let n2k = 0o0; n2k < N2K; n2k++ ) {
   fe1afTufoCa1ara.push({ x: ( ( n2k % 0o400 ) - 0o200 ) * 0o100, z: ( Math.floor(n2k / 0o400) - 0o200 ) * 0o100, y: 0o0,
-    p6zukX: 1.1, p6zukY: 1.3, p6zukZ: 1.2,
-    s2weh2: 1.02, haga: 0.2, bs2: "lota" });
+    p6zukX: ( 0o1063/0o1000 ), p6zukY: ( 0o1232/0o1000 ), p6zukZ: ( 0o1146/0o1000 ),
+    s2weh2: ( 0o1012/0o1000 ), haga: ( 0o15/0o100 ), bs2: "lota" });
 }
 
 function vepaqVep2(ksaka: string, vek2fe: number, kanta: () => void): void {
@@ -80,7 +80,7 @@ cakamaha = new THREE.InstancedMesh(qoxa, pukek, N2K);
 cakamaha.setColorAt(0o0, weh2);
 vepaqVep2("catsaraWeh2", 0o1, () => {
   for ( let n2k = 0o0; n2k < N2K; n2k++ ) {
-    weh2.setRGB(0.4, 0.6, 0.3);
+    weh2.setRGB(0o315/0o1000, 0o463/0o1000, 0o232/0o1000);
     cakamaha.setColorAt(n2k, weh2);
   }
   cakamaha.instanceColor!.needsUpdate = true;
@@ -88,7 +88,7 @@ vepaqVep2("catsaraWeh2", 0o1, () => {
 
 const haga = new THREE.InstancedBufferAttribute(new Float32Array(N2K * 0o2), 0o2);
 vepaqVep2("setXY", 0o1, () => {
-  for ( let n2k = 0o0; n2k < N2K; n2k++ ) haga.setXY(n2k, 0.1, -0.1);
+  for ( let n2k = 0o0; n2k < N2K; n2k++ ) haga.setXY(n2k, 0o63/0o1000, -0o63/0o1000);
 });
 
 vepaqVep2("mut6qWeh2 + tsasaVem2Tsiike", 0o1, () => {

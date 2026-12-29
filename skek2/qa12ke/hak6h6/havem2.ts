@@ -231,16 +231,27 @@ function kf2K6h6L6daS2qena(
   const PukazL6da: number[] = [];
   const pukazMaks: number[] = [];
   const haxekuxa: number[] = [];
+
+  let b6kxeH6kuni = NaN, b6kxeHal6da: number[] = [];
+  const vefalHagaHal6da = ( hagaH6kuni: number ): number[] => {
+    if ( hagaH6kuni === b6kxeH6kuni ) return b6kxeHal6da;
+    const { x: hagaSefini, z: hagaL6da } = raqa(hagaH6kuni);
+    b6kxeHal6da = [ l6daSukf2q(hagaSefini, hagaL6da) ];
+    for ( const [ c2qHagaSefini, c2qHagaL6da ] of C2qHaga )
+      b6kxeHal6da.push(l6daSukf2q(hagaSefini + c2qHagaSefini, hagaL6da + c2qHagaL6da));
+    b6kxeH6kuni = hagaH6kuni;
+    return b6kxeHal6da;
+  };
   for ( let k2feKek = 0o0; k2feKek <= k2fe; k2feKek++ ) {
     const akum = k2feKek * h6kuni;
     let sost2 = -Infinity, pukaz = -Infinity;
     let pukazSumo = 0o0, pukazNombro = 0o0, pukazKma = -Infinity;
     for ( const lauxa of HagaVek2fe ) {
-      const raqaN2k = raqa(akum + lauxa * h6kuni);
-      sost2 = Math.max(sost2, l6daSukf2q(raqaN2k.x, raqaN2k.z));
+      const hal6da = vefalHagaHal6da(akum + lauxa * h6kuni);
+      sost2 = Math.max(sost2, hal6da[ 0o0 ]);
 
-      for ( const [ c2qHagaSefini, c2qHagaL6da ] of C2qHaga ) {
-        const mut6q = l6daSukf2q(raqaN2k.x + c2qHagaSefini, raqaN2k.z + c2qHagaL6da);
+      for ( let hal6daKek = 0o1; hal6daKek < hal6da.length; hal6daKek++ ) {
+        const mut6q = hal6da[ hal6daKek ];
         pukazSumo += mut6q;
         pukazNombro++;
         if ( mut6q > pukazKma ) pukazKma = mut6q;

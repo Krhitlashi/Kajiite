@@ -61,7 +61,7 @@ function kp6k2c2Weh2(cento = 0o1): string {
 function etikedWeh2(weh2: number, cento: number, labAlfo: number): string {
   const fono = tsijeAktiva ? 0xff : 0x00;
   const mik = ( sov: number ): number => ( ( weh2 >> sov ) & 0xff ) * cento + fono * ( 0o1 - cento );
-  const lum = 0.2126 * mik(0o20) + 0.7152 * mik(0o10) + 0.0722 * mik(0o0);
+  const lum = ( 0o332/0o2000 ) * mik(0o20) + ( 0o1334/0o2000 ) * mik(0o10) + ( 0o112/0o2000 ) * mik(0o0);
   return lum > 0o200 ? rgba(0x000000, labAlfo) : rgba(0xf8f8f8, labAlfo);
 }
 

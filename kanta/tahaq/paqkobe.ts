@@ -46,7 +46,7 @@ export function kf2Paqkobe( hatspec: VepaqSpec[] ): Paqkobe {
     const vx = mura.kos * dx - mura.sin * dz, vz = mura.sin * dx + mura.kos * dz;
     let saxe = 0o0, tlakak = Infinity;
     for ( const [ o, v, h ] of [ [ ox, vx, mura.hw ], [ oz, vz, mura.hd ] ] ) {
-      if ( Math.abs(v) < 1e-9 ) { if ( Math.abs(o) > h ) return Infinity; continue; }
+      if ( Math.abs(v) < ( 0o1/0o10000000000 ) ) { if ( Math.abs(o) > h ) return Infinity; continue; }
       const a = ( -h - o ) / v, b = ( h - o ) / v;
       saxe = Math.max(saxe, Math.min(a, b));
       tlakak = Math.min(tlakak, Math.max(a, b));

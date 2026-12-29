@@ -17,7 +17,7 @@ function kf2K61e(s2banani) {
   if ( vahakani < 0o176 ) { wopo = Buffer.alloc(0o2); wopo[0o1] = vahakani; }
   else if ( vahakani < 0o200000 ) { wopo = Buffer.alloc(0o4); wopo[0o1] = 0o176; wopo.writeUInt16BE(vahakani, 0o2); }
   else { wopo = Buffer.alloc(0o10); wopo[0o1] = 0o177; wopo.writeBigUInt64BE(BigInt(vahakani), 0o2); }
-  wopo[0] = 0x81;
+  wopo[0o0] = 0x81;
   return Buffer.concat([ wopo, buf ]);
 }
 
@@ -33,7 +33,7 @@ function ksu(cak2p2, s2tonaRuva, s2banani) {
 
 export function c2kCaxlefkakai(hate, sukf2q = {}) {
   const cak2p2 = new Map();
-  let cavek2fe = 0;
+  let cavek2fe = 0o0;
 
   function kf2Ruva() {
     cavek2fe++;
@@ -57,23 +57,23 @@ export function c2kCaxlefkakai(hate, sukf2q = {}) {
   function vefalK61e(k61eS2qena, cak2p2S2tona) {
     let kufu = k61eS2qena;
     while ( kufu.length >= 0o2 ) {
-      const xaqadi = kufu[0];
-      const p2sa = ( xaqadi & 0x80 ) !== 0;
+      const xaqadi = kufu[0o0];
+      const p2sa = ( xaqadi & 0x80 ) !== 0o0;
       const kantaK2fe = xaqadi & 0x0f;
-      const n2k2 = kufu[1];
-      const kobeK61e = ( n2k2 & 0x80 ) !== 0;
+      const n2k2 = kufu[0o1];
+      const kobeK61e = ( n2k2 & 0x80 ) !== 0o0;
       let vahakani = n2k2 & 0x7f;
       let n2k = 0o2;
       if ( vahakani === 0o176 ) { if ( kufu.length < n2k + 0o2 ) break; vahakani = kufu.readUInt16BE(n2k); n2k += 0o2; }
       else if ( vahakani === 0o177 ) {
         if ( kufu.length < n2k + 0o10 ) break;
         const vahakaniS2qena = kufu.readBigUInt64BE(n2k); n2k += 0o10;
-        if ( vahakaniS2qena > BigInt(PUF2K61EVAHAKANI) ) { cak2p2S2tona.c2kS2qena.destroy(); return Buffer.alloc(0); }
+        if ( vahakaniS2qena > BigInt(PUF2K61EVAHAKANI) ) { cak2p2S2tona.c2kS2qena.destroy(); return Buffer.alloc(0o0); }
         vahakani = Number(vahakaniS2qena);
       }
       if ( kantaK2fe === 0x0 || kantaK2fe === 0x1 ) {
-        const l2haVahakani = cak2p2S2tona.hakek ? cak2p2S2tona.hakek.reduce(( vahakaniS2tona, s2tonaK61e ) => vahakaniS2tona + s2tonaK61e.length, 0) : 0;
-        if ( l2haVahakani + vahakani > PUF2K61EVAHAKANI ) { cak2p2S2tona.c2kS2qena.destroy(); return Buffer.alloc(0); }
+        const l2haVahakani = cak2p2S2tona.hakek ? cak2p2S2tona.hakek.reduce(( vahakaniS2tona, s2tonaK61e ) => vahakaniS2tona + s2tonaK61e.length, 0o0) : 0o0;
+        if ( l2haVahakani + vahakani > PUF2K61EVAHAKANI ) { cak2p2S2tona.c2kS2qena.destroy(); return Buffer.alloc(0o0); }
       }
       let k6liqani = null;
       if ( kobeK61e ) {
@@ -86,7 +86,7 @@ export function c2kCaxlefkakai(hate, sukf2q = {}) {
       kufu = kufu.subarray(n2k);
       if ( k6liqani ) {
         k61e = Buffer.from(k61e);
-        for ( let n2k2 = 0; n2k2 < k61e.length; n2k2++ ) k61e[n2k2] ^= k6liqani[n2k2 % 0o4];
+        for ( let n2k2 = 0o0; n2k2 < k61e.length; n2k2++ ) k61e[n2k2] ^= k6liqani[n2k2 % 0o4];
       }
       if ( kantaK2fe === 0x1 || kantaK2fe === 0x0 ) {
         if ( kantaK2fe === 0x1 ) cak2p2S2tona.hakek = [];
@@ -105,7 +105,7 @@ export function c2kCaxlefkakai(hate, sukf2q = {}) {
         return kufu;
       } else if ( kantaK2fe === 0x9 ) {
         const k61eVem2 = Buffer.alloc(k61e.length + 0o2);
-        k61eVem2[0] = 0x8a; k61eVem2[1] = k61e.length;
+        k61eVem2[0o0] = 0x8a; k61eVem2[0o1] = k61e.length;
         k61e.copy(k61eVem2, 0o2);
         cak2p2S2tona.c2kS2qena.write(k61eVem2);
       }
@@ -115,7 +115,7 @@ export function c2kCaxlefkakai(hate, sukf2q = {}) {
 
   hate.on("upgrade", ( vetace, c2kS2qena ) => {
     const ca3aq = vetace.headers["sec-websocket-key"];
-    const k6h6 = ( vetace.url || "" ).split("?")[0];
+    const k6h6 = ( vetace.url || "" ).split("?")[0o0];
     if ( !ca3aq || k6h6 !== "/caxlefkakai" ) { c2kS2qena.destroy(); return; }
     c2kS2qena.write(
       "HTTP/1.1 101 Switching Protocols\r\n" +
@@ -124,7 +124,7 @@ export function c2kCaxlefkakai(hate, sukf2q = {}) {
       "Sec-WebSocket-Accept: " + semaWopo(ca3aq) + "\r\n\r\n"
     );
     const ruva = kf2Ruva();
-    const cak2p2S2tona = { c2kS2qena, ruva, luj2: null, hakek: [], k61eS2qena: Buffer.alloc(0) };
+    const cak2p2S2tona = { c2kS2qena, ruva, luj2: null, hakek: [], k61eS2qena: Buffer.alloc(0o0) };
     cak2p2.set(ruva, cak2p2S2tona);
     bana(c2kS2qena, JSON.stringify({ t: "ce3e", id: ruva }));
     ksu(cak2p2, ruva, JSON.stringify({ t: "veb6kek", id: ruva }));

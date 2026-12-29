@@ -1201,7 +1201,7 @@ function tlunakK6h6N2kCsaRa(VidKso: number, mx: number, mz: number): boolean {
       N2kPlosteq = km;
       N2kProjekCsaRa(km);
 
-      if ( kmaT < 0.2 || kmaT > 0.8 ) kmaT = (0o1/0o2);
+      if ( kmaT < ( 0o15/0o100 ) || kmaT > ( 0o63/0o100 ) ) kmaT = (0o1/0o2);
       kmaD = 0o0;
     } else {
       for ( let P2t6Kso = 0o0; P2t6Kso < z2hak; P2t6Kso++ ) N2kProjekCsaRa(P2t6Kso);

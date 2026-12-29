@@ -258,7 +258,7 @@ export function kf2Nazanu( hunaq: TezHunaq ): THREE.BufferGeometry {
   }
   for ( let bahaskek2 = 0o17; bahaskek2 >= 0o1; bahaskek2-- ) {
     const vep2N2k = vep2Ca1ara[bahaskek2];
-    vep2Ca1ara.push([ -vep2N2k[0], vep2N2k[1] ]);
+    vep2Ca1ara.push([ -vep2N2k[0o0], vep2N2k[0o1] ]);
   }
   vep2Ca1ara.reverse();
   const n2kPos = ( sefiVem2: number, l6daH: number, kof: number ): [ number, number, number ] => {

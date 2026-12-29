@@ -67,7 +67,7 @@ export const T6LIMI: Record<string, string> = {
 
 // ⟨ ſɭɔ j͑ʃ'ɔ }ʃꞇ 📃 ⟩
 
-const ksaka = process.argv[2];
+const ksaka = process.argv[0o2];
 if ( !ksaka ) {
   console.log(k2fTitolo("ſɟᴜᴜ̩ ɭʃɹ"));
   for ( const k of Object.keys(T6LIMI).sort() )

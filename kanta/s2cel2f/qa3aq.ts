@@ -565,23 +565,19 @@ export function kf2SoqteHakama( hasukf2qani: SoqteHasukf2qani = {} ): SoqteHakam
   return soqte;
 }
 
+function ce3eVula( kfe: Parameters<typeof surneq2q>[0o0], vulaKek: typeof vula, kix2Hate: HTMLElement | null ): void {
+  kofThalaKobe();
+  surneq2q(kfe);
+  vulaKek?.h6w6i();
+  if ( vulaKek?.tsekeH6w6ita() && kix2Hate ) s2qenaKix2?.h6w6i(kix2Hate);
+  k2reiVacepu();
+}
+
 const soqte: SoqteHakama = {
     vefal: () => ( { soqte: vefalHakekSoqte(tikHaba), tsaqHaxe: vefalTsaqHaxe(tikHaba.hatsaqK2fe), haba: tikHaba } ),
     vetem2i: vetem2iHasoqte,
-    h6w6i: () => {
-      kofThalaKobe();
-      surneq2q(vulaKfe);
-      vula?.h6w6i();
-      if ( vula?.tsekeH6w6ita() && vulaKix2Hate ) s2qenaKix2?.h6w6i(vulaKix2Hate);
-      k2reiVacepu();
-    },
-    h6w6iEnNala: () => {
-      kofThalaKobe();
-      surneq2q(qaroxemaKfe);
-      qaroxema?.h6w6i();
-      if ( qaroxema?.tsekeH6w6ita() && qaroxemaKix2Hate ) s2qenaKix2?.h6w6i(qaroxemaKix2Hate);
-      k2reiVacepu();
-    },
+    h6w6i: () => ce3eVula(vulaKfe, vula, vulaKix2Hate),
+    h6w6iEnNala: () => ce3eVula(qaroxemaKfe, qaroxema, qaroxemaKix2Hate),
     kobe: () => {
       kofThalaKobe();
       if ( qaroxema?.tsekeH6w6ita() ) qaroxema.kobe();

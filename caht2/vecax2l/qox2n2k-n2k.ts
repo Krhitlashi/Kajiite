@@ -59,8 +59,8 @@ for ( const k of haveb6kek ) {
   const b6qaiQafej2 = kf2Tap2Qoxa(knece);
   for ( const b of knece ) {
     for ( const f of [ -0o1, 0o0, 0o1 ] ) {
-      const px = b.ux * K6H6ATRUAP2SOMANI * 0.98 - b.uz * K6H6AEKSTERAP2SOMANI * 0.9 * f;
-      const pz = b.uz * K6H6ATRUAP2SOMANI * 0.98 + b.ux * K6H6AEKSTERAP2SOMANI * 0.9 * f;
+      const px = b.ux * K6H6ATRUAP2SOMANI * ( 0o766/0o1000 ) - b.uz * K6H6AEKSTERAP2SOMANI * ( 0o715/0o1000 ) * f;
+      const pz = b.uz * K6H6ATRUAP2SOMANI * ( 0o766/0o1000 ) + b.ux * K6H6AEKSTERAP2SOMANI * ( 0o715/0o1000 ) * f;
       if ( enaPoligono(px, pz, b6qaiQafej2.hateru) || b6qaiQafej2.havem2.some(r => enaPoligono(px, pz, r)) ) continue;
       qun2j++;
       console.log(`  ( ${k.x.toFixed(0o1)}, ${k.z.toFixed(0o1)} ) ｡ ſɭᴜc̗ ɭʃɜ ${( b.ang * 0o264 / Math.PI ).toFixed(0o0)}°`

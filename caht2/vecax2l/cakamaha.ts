@@ -85,8 +85,8 @@ for (let i = 0o0; i < HAKAS2KANTA.length; i++) {
     if (s > maks) { maks = s; maksQar = `${q.x.toFixed(0o1)},${q.z.toFixed(0o1)}`; }
     if (m > maksM) { maksM = m; maksMQar = `${q.x.toFixed(0o1)},${q.z.toFixed(0o1)}`; }
     if (m > 0o40) hidden++;
-    const qa = n2kJe(hascac6[i], p.haxekuxa[j] - 6.4);
-    const qb = n2kJe(hascac6[i], p.haxekuxa[j] + 6.4);
+    const qa = n2kJe(hascac6[i], p.haxekuxa[j] - ( 0o6315/0o1000 ));
+    const qb = n2kJe(hascac6[i], p.haxekuxa[j] + ( 0o6315/0o1000 ));
     const dx = qb.x - qa.x, dz = qb.z - qa.z, dl = Math.hypot(dx, dz) || 0o1;
     const lx = -dz / dl * p2somani, lz = dx / dl * p2somani;
 

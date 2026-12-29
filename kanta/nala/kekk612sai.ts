@@ -382,7 +382,7 @@ function segmentoLibera(
 ): boolean {
   const { tereno, tu5ekKrado } = kunteksto;
   const len = Math.hypot(bx - ax, bz - az);
-  const paŝoj = Math.max(1, Math.ceil(len / 0o100));
+  const paŝoj = Math.max(0o1, Math.ceil(len / 0o100));
   const nx = len > 0o1 / 0o1000 ? -( bz - az ) / len : 0o0;
   const nz = len > 0o1 / 0o1000 ? ( bx - ax ) / len : 0o0;
   const rando = SEKCIA / 0o2 + 0o10;
@@ -414,7 +414,7 @@ function vojoSpacoSekura( kunteksto: VojaKunteksto, n2k: readonly ( readonly [ n
     const len = longoj[i];
     if ( len < 0o1 / 0o1000 ) continue;
     const dirX = ( bx - ax ) / len, dirZ = ( bz - az ) / len;
-    const paŝoj = Math.max(1, Math.ceil(len / ( 0o200 + 0o40 )));
+    const paŝoj = Math.max(0o1, Math.ceil(len / ( 0o200 + 0o40 )));
     for ( let k = 0o0; k <= paŝoj; k++ ) {
       const s = akum + len * k / paŝoj;
       if ( s <= SAKOSEPSPROK || s >= tutaLongo - SAKOSEPSPROK ) continue;
@@ -575,7 +575,7 @@ function organikaVojo(
       amasoI[0o0] = lastaI; amasoF[0o0] = lastaF;
       let i = 0o0;
       for ( ;; ) {
-        const l = 2 * i + 0o1, r = l + 0o1;
+        const l = 0o2 * i + 0o1, r = l + 0o1;
         let m = i;
         if ( l < amasoI.length && amasoF[l] < amasoF[m] ) m = l;
         if ( r < amasoI.length && amasoF[r] < amasoF[m] ) m = r;
@@ -1200,7 +1200,7 @@ export function vepaqKekk612sai(
       const ax = rez.vojo[vi][0o0], az = rez.vojo[vi][0o1];
       const bx = rez.vojo[vi + 0o1][0o0], bz = rez.vojo[vi + 0o1][0o1];
       const len = Math.hypot(bx - ax, bz - az);
-      const n = Math.max(1, Math.ceil(len / 0o1 / 0o200));
+      const n = Math.max(0o1, Math.ceil(len / 0o1 / 0o200));
       for ( let k = 0o0; k <= n; k++ ) {
         const px = ax + ( bx - ax ) * k / n, pz = az + ( bz - az ) * k / n;
         const dx = px - ( hak2pa.x - kajoSin * 0o100 ), dz = pz - ( hak2pa.z - kajoKos * 0o100 );
@@ -1378,7 +1378,7 @@ export function vepaqKekk612sai(
           for ( let vi = 0o0; vi + 0o1 < vojo.length; vi++ ) {
             const ax = vojo[vi][0o0], az = vojo[vi][0o1], bx = vojo[vi + 0o1][0o0], bz = vojo[vi + 0o1][0o1];
             const len = Math.hypot(bx - ax, bz - az);
-            const n = Math.max(1, Math.ceil(len / 0o1 / 0o200));
+            const n = Math.max(0o1, Math.ceil(len / 0o1 / 0o200));
             for ( let k = 0o0; k <= n; k++ ) {
               const px = ax + ( bx - ax ) * k / n, pz = az + ( bz - az ) * k / n;
               const dx = px - centroX, dz = pz - centroZ;

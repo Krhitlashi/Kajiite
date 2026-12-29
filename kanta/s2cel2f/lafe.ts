@@ -9,8 +9,6 @@ import { kf2SoqteHakama } from "./qa3aq.js";
 import { kf2S2k61o } from "./vula.js";
 import { k2reiVacepu } from "./nesakf6ni.js";
 
-const vop2vula12nanu = document.getElementById("vop2vula12nanu")!;
-const ca12naSoqte = document.getElementById("butKu1oHasoqte")!;
 const paqVula = document.getElementById("paqVula")!;
 const m7xVula = document.getElementById("m7xVula")!;
 const pudalVula = document.getElementById("pudalVula")!;
@@ -50,15 +48,13 @@ function tlak2Vop2Vula(): void {
   k2reiHunaqKix2Kom2ani();
 }
 
-const vop2Vula = kf2S2k61o("vop2Vula", tlak2Vop2Vula);
+export const vop2Vula = kf2S2k61o("vop2Vula", tlak2Vop2Vula);
 ligiHavula(document.getElementById("vop2Vula")!, "paq", ( cax2l ) => {
   cax2lSukf2qita = cax2l;
   tlak2Cax2l(cax2l);
 });
-vop2vula12nanu.addEventListener("click", () => vop2Vula.h6w6i());
 
-const soqte = kf2SoqteHakama();
-ca12naSoqte.addEventListener("click", () => soqte.h6w6i());
+export const soqte = kf2SoqteHakama();
 
 // ⟪ ſ͔ɭᴜ ᶅſɔ 📃 ⟫
 

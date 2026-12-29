@@ -26,7 +26,7 @@ export function kf2TahalaqazCa1ara(
 export function k2reiTahalaqazSukf2qi( catsara: ParentNode, k2feTik: number ): void {
   catsara.querySelectorAll(".sukf2qthala").forEach(( thala, k2fe ) => {
     const sukf2qita = k2fe === k2feTik;
-    thala.classList.toggle("sukf2quthala", sukf2qita);
+    thala.classList.toggle("sukf2qu_thala", sukf2qita);
     thala.setAttribute("aria-pressed", String(sukf2qita));
   });
 }

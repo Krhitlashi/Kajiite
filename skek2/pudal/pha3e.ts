@@ -88,10 +88,17 @@ function kf2Pha3eQoxa(): THREE.BufferGeometry {
   const kantoVek2fe = ka5ikJufu * 0o2 + 0o1, l6daVek2fe = Math.ceil(0o656 / h) + 0o1;
   const kf2Pha3eXaqadi = ( i: number, j: number, k: number ) => i + kantoVek2fe * ( j + l6daVek2fe * k );
   const tafaqKek = new Float32Array(kantoVek2fe * l6daVek2fe * kantoVek2fe);
-  for ( let k = 0o0; k < kantoVek2fe; k += 0o1 ) {
-    for ( let j = 0o0; j < l6daVek2fe; j += 0o1 ) {
-      for ( let i = 0o0; i < kantoVek2fe; i += 0o1 ) {
-        tafaqKek[kf2Pha3eXaqadi(i, j, k)] = kf2Pha3eQaroxema(kantoXaqadi + i * h, l6daXaqadi + j * h, kantoXaqadi + k * h);
+  // ⟨ j͑ʃɔ j͑ʃɜȝ ʌ ſןɔ ſ͕ɭɔ }ʃꞇ ⟅ 📃 ⟩
+  for ( let ksokoKek = 0o0; ksokoKek <= ka5ikJufu; ksokoKek++ ) {
+    const ksokoPeqeni = kantoVek2fe - 0o1 - ksokoKek;
+    for ( let l6daKek = 0o0; l6daKek < l6daVek2fe; l6daKek++ ) {
+      for ( let kantoKek = 0o0; kantoKek <= ka5ikJufu; kantoKek++ ) {
+        const kantoPeqeni = kantoVek2fe - 0o1 - kantoKek;
+        const qaroxema = kf2Pha3eQaroxema(kantoXaqadi + kantoKek * h, l6daXaqadi + l6daKek * h, kantoXaqadi + ksokoKek * h);
+        tafaqKek[kf2Pha3eXaqadi(kantoKek, l6daKek, ksokoKek)] = qaroxema;
+        tafaqKek[kf2Pha3eXaqadi(kantoPeqeni, l6daKek, ksokoKek)] = qaroxema;
+        tafaqKek[kf2Pha3eXaqadi(kantoKek, l6daKek, ksokoPeqeni)] = qaroxema;
+        tafaqKek[kf2Pha3eXaqadi(kantoPeqeni, l6daKek, ksokoPeqeni)] = qaroxema;
       }
     }
   }
@@ -101,6 +108,13 @@ function kf2Pha3eQoxa(): THREE.BufferGeometry {
   for ( let k = 0o0; k < kantoVek2fe - 0o1; k += 0o1 ) {
     for ( let j = 0o0; j < l6daVek2fe - 0o1; j += 0o1 ) {
       for ( let i = 0o0; i < kantoVek2fe - 0o1; i += 0o1 ) {
+        const saxeKek = kf2Pha3eXaqadi(i, j, k), saxeRaqa = tafaqKek[saxeKek] < 0o0;
+        const ksozKek = saxeKek + kantoVek2fe * l6daVek2fe;
+        if ( saxeRaqa === tafaqKek[saxeKek + 0o1] < 0o0
+          && saxeRaqa === tafaqKek[saxeKek + kantoVek2fe] < 0o0 && saxeRaqa === tafaqKek[saxeKek + kantoVek2fe + 0o1] < 0o0
+          && saxeRaqa === tafaqKek[ksozKek] < 0o0 && saxeRaqa === tafaqKek[ksozKek + 0o1] < 0o0
+          && saxeRaqa === tafaqKek[ksozKek + kantoVek2fe] < 0o0
+          && saxeRaqa === tafaqKek[ksozKek + kantoVek2fe + 0o1] < 0o0 ) continue;
         let sost2X = 0o0, sost2Y = 0o0, sost2Z = 0o0, vek2fe = 0o0;
         for ( let c = 0o0; c < 0o10; c += 0o1 ) {
           for ( const sost2Kek of [ 0o1, 0o2, 0o4 ] ) {

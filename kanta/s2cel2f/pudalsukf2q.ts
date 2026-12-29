@@ -37,7 +37,7 @@ function sukf2qi( thala: HTMLElement, ksaka: string ): void {
   if ( sukf2qitaHunaq.has(ksaka) ) sukf2qitaHunaq.delete(ksaka);
   else sukf2qitaHunaq.add(ksaka);
   const sukf2qita = sukf2qitaHunaq.has(ksaka);
-  thala.classList.toggle("sukf2quthala", sukf2qita);
+  thala.classList.toggle("sukf2qu_thala", sukf2qita);
   thala.setAttribute("aria-pressed", String(sukf2qita));
 }
 
@@ -84,7 +84,6 @@ export function kf2Pudalsukf2qHakama(): Pudalsukf2qHakama {
     cax2lSukf2qita = cax2l as PudalMut6q;
     tlak2Cax2l(cax2lSukf2qita);
   });
-  document.getElementById("butPudalsukf2q")?.addEventListener("click", () => vula?.h6w6i());
   window.addEventListener("gaweVasaka", () => {
     tlak2itaCax2l.t6lima = false;
     tlak2itaCax2l.iikzehziisla = false;
@@ -100,7 +99,7 @@ export function kf2Pudalsukf2qHakama(): Pudalsukf2qHakama {
       for ( const thalaVepabok of Object.values(sukf2qitaThala) ) {
         for ( const [ ksaka, thala ] of thalaVepabok ) {
           const sukf2qita = sukf2qitaHunaq.has(ksaka);
-          thala.classList.toggle("sukf2quthala", sukf2qita);
+          thala.classList.toggle("sukf2qu_thala", sukf2qita);
           thala.setAttribute("aria-pressed", String(sukf2qita));
         }
       }

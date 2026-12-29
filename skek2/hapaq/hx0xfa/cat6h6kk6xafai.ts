@@ -1,6 +1,7 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ſɟᴜ ɭʃэ ֭ſɭэ ſɭƽэ ı],ᴜ ſȷᴜꞇ 📃 ⧽≻
 
 import * as THREE from "three";
+import { veb6qaiWeh2, veb6qaiW2d2 } from "../../p6kpu/haweh2.js";
 
 const K6XAFQOXA: [ number, number ][] = [
   [ 0o0/0o10, 0o0/0o10 ],
@@ -21,6 +22,12 @@ const K6XAFQOXA: [ number, number ][] = [
 export const SLALL6DA = 0o14;
 
 export const PATSIIL6DA = 0o15;
+
+export function kf2K6xafPukek( weh2: number, w2d2: number ): THREE.MeshBasicMaterial {
+  return new THREE.MeshBasicMaterial({
+    color: veb6qaiWeh2(weh2), toneMapped: false, transparent: true, opacity: veb6qaiW2d2(w2d2),
+    blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+}
 
 export function kf2K6xafQoxaKefoun( l6da: number, sefini: number, ml: number,
   tk2ni: number, has2nasce = 0o20 ): THREE.BufferGeometry {

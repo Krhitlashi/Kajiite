@@ -329,10 +329,10 @@ export function vepaqQox2n2kNalaKanta(
   const sekcioEstas = ( ax: number, az: number, bx: number, bz: number ): boolean =>
     kas2kantaHavop2ni.some(s => {
       const [ p, q ] = s.pts;
-      return ( Math.abs(p[0] - ax) < 0o1 && Math.abs(p[1] - az) < 0o1
-        && Math.abs(q[0] - bx) < 0o1 && Math.abs(q[1] - bz) < 0o1 )
-        || ( Math.abs(q[0] - ax) < 0o1 && Math.abs(q[1] - az) < 0o1
-        && Math.abs(p[0] - bx) < 0o1 && Math.abs(p[1] - bz) < 0o1 );
+      return ( Math.abs(p[0o0] - ax) < 0o1 && Math.abs(p[0o1] - az) < 0o1
+        && Math.abs(q[0o0] - bx) < 0o1 && Math.abs(q[0o1] - bz) < 0o1 )
+        || ( Math.abs(q[0o0] - ax) < 0o1 && Math.abs(q[0o1] - az) < 0o1
+        && Math.abs(p[0o0] - bx) < 0o1 && Math.abs(p[0o1] - bz) < 0o1 );
     });
   const estasKvaropo = ( gx: number, gz: number ): boolean => {
     const ew = EW.get(gz), ns = NS.get(gx);

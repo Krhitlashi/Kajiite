@@ -1,4 +1,4 @@
-// ≺⧼ ſɭэ ֭ſɭэ ʌ sekvaS2cax2l͐ʃэ ɭ(ᴜ 🛣️ ⧽≻
+// ≺⧼ j͑ʃɔ ſɭэ ֭ſɭэ ʌ j͐ʃэ ɭ(ᴜ ⟅ 🛣️ ⧽≻
 
 import { surGrid, K6H6ADIORITAP2SOMANI, K6H6AEKSTERAP2SOMANI, K6H6AKMARL6DA,
   K6H6ATERAKLINO, K6H6ATRUAP2SOMANI } from "./havecax2l.js";

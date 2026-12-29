@@ -53,7 +53,7 @@ function kf2Lam2vPukek(): Lam2vPukek {
 interface Cel2Sukf2qaniraqasai {
   hasost2cel2sai: THREE.Matrix4[]; hasost2cel2saiHaweh2: THREE.Color[];
   hasoza: THREE.Matrix4[]; hasozaHaweh2: THREE.Color[];
-  hatSlaf: THREE.Matrix4[]; hatSlafHaweh2: THREE.Color[];
+  hatSlafHaweh2: THREE.Color[];
   hatok2q: THREE.Matrix4[];
 }
 
@@ -80,7 +80,7 @@ export function vepaqQacel2(qena: THREE.Scene,
     let sukf2qaniraqasai = hasukf2qaniraqasai.get(ca3aq);
     if ( !sukf2qaniraqasai ) {
       sukf2qaniraqasai = { hasost2cel2sai: [], hasost2cel2saiHaweh2: [], hasoza: [], hasozaHaweh2: [],
-        hatSlaf: [], hatSlafHaweh2: [], hatok2q: [] };
+        hatSlafHaweh2: [], hatok2q: [] };
       hasukf2qaniraqasai.set(ca3aq, sukf2qaniraqasai);
     }
     return sukf2qaniraqasai;
@@ -123,7 +123,6 @@ export function vepaqQacel2(qena: THREE.Scene,
       raqaQoxa.compose(hafeRaqa(weh2Kek), slafTafkaqS2sabo, new THREE.Vector3(p6zukani, p6zukani, p6zukani));
       sukf2qaniraqasai.hasoza.push(raqaQoxa.clone());
       sukf2qaniraqasai.hasozaHaweh2.push(tok2qWeh2.clone());
-      sukf2qaniraqasai.hatSlaf.push(raqaQoxa.clone());
       sukf2qaniraqasai.hatSlafHaweh2.push(slafWeh2.clone());
     };
     const pabokTafkaq = Math.PI * ( 0o3 - Math.sqrt(0o5) );
@@ -174,11 +173,11 @@ export function vepaqQacel2(qena: THREE.Scene,
   const hatSost2cel2sai: THREE.InstancedMesh[] = [];
   for ( const sukf2qaniraqasai of hasukf2qaniraqasai.values() ) {
     const hasoza = new THREE.InstancedMesh(hasozaHavecax2lani.soq, hasozaPukek, sukf2qaniraqasai.hasoza.length);
-    const hatSlaf = new THREE.InstancedMesh(hasozaHavecax2lani.slafCecax2l, slafPukek, sukf2qaniraqasai.hatSlaf.length);
+    const hatSlaf = new THREE.InstancedMesh(hasozaHavecax2lani.slafCecax2l, slafPukek, sukf2qaniraqasai.hasoza.length);
+    hatSlaf.instanceMatrix = hasoza.instanceMatrix;
     for ( let tom6K2fe = 0o0; tom6K2fe < sukf2qaniraqasai.hasoza.length; tom6K2fe++ ) {
       hasoza.setMatrixAt(tom6K2fe, sukf2qaniraqasai.hasoza[tom6K2fe]);
       hasoza.setColorAt(tom6K2fe, sukf2qaniraqasai.hasozaHaweh2[tom6K2fe]);
-      hatSlaf.setMatrixAt(tom6K2fe, sukf2qaniraqasai.hatSlaf[tom6K2fe]);
       hatSlaf.setColorAt(tom6K2fe, sukf2qaniraqasai.hatSlafHaweh2[tom6K2fe]);
     }
     const hak2paHasost2cel2sai = new THREE.InstancedMesh(sost2cel2saiVecax2l, sost2cel2saiPukek, sukf2qaniraqasai.hasost2cel2sai.length);
@@ -191,7 +190,6 @@ export function vepaqQacel2(qena: THREE.Scene,
 
     hak2paHasost2cel2sai.instanceMatrix.needsUpdate = true;
     hasoza.instanceMatrix.needsUpdate = true;
-    hatSlaf.instanceMatrix.needsUpdate = true;
     hatok2q.instanceMatrix.needsUpdate = true;
     if ( hak2paHasost2cel2sai.instanceColor ) hak2paHasost2cel2sai.instanceColor.needsUpdate = true;
     if ( hasoza.instanceColor ) hasoza.instanceColor.needsUpdate = true;

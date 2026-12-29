@@ -69,20 +69,32 @@ const siraqVepabok = new Map<string, { hah6kuni: Float32Array; n2kRuvaVop2: Uint
 function tlak2H6kuniSiraq(sost2Vop2: Uint8Array, n2kRuvaVop2: Uint16Array, sefini: number, l6da: number): Float32Array {
   const tapuH6kuni = new Float32Array(sost2Vop2.length), cepuH6kuni = new Float32Array(sost2Vop2.length);
   const hah6kuni = Float32Array.from(sost2Vop2, ( sost2 ) => sost2 ? 0o0 : 0o1000);
+  const tsiikeCsara = new Int32Array(0o4);
   for ( let vek2fe = 0o0; vek2fe < 0o2; vek2fe++ ) {
     for ( const c2w2q of [ 0o1, -0o1 ] ) {
-      for ( let vecax2laniKek = 0o0; vecax2laniKek < hah6kuni.length; vecax2laniKek++ ) {
-        const vecax2lani = c2w2q > 0o0 ? vecax2laniKek : hah6kuni.length - 0o1 - vecax2laniKek;
-        const n2kSefini = vecax2lani % sefini, n2kL6da = ( vecax2lani - n2kSefini ) / sefini;
-        for ( const [ tapuKanto, cepuKanto ] of [ [ -c2w2q, 0o0 ], [ 0o0, -c2w2q ], [ -c2w2q, -c2w2q ], [ c2w2q, -c2w2q ] ] ) {
-          const tsiikeVecax2lani = ( ( n2kL6da + cepuKanto + l6da ) % l6da ) * sefini + ( n2kSefini + tapuKanto + sefini ) % sefini;
-          if ( n2kRuvaVop2[tsiikeVecax2lani] !== n2kRuvaVop2[vecax2lani] || hah6kuni[tsiikeVecax2lani] >= 0o1000 ) continue;
-          const tapuVem2 = tapuH6kuni[tsiikeVecax2lani] + tapuKanto, cepuVem2 = cepuH6kuni[tsiikeVecax2lani] + cepuKanto;
-          const h6kuni = Math.hypot(tapuVem2, cepuVem2);
-          if ( h6kuni >= hah6kuni[vecax2lani] ) continue;
-          hah6kuni[vecax2lani] = h6kuni;
-          tapuH6kuni[vecax2lani] = tapuVem2;
-          cepuH6kuni[vecax2lani] = cepuVem2;
+      const tapuCsara = [ -c2w2q, 0o0, -c2w2q, c2w2q ], cepuCsara = [ 0o0, -c2w2q, -c2w2q, -c2w2q ];
+      for ( let l6daKek = 0o0; l6daKek < l6da; l6daKek++ ) {
+        const n2kL6da = c2w2q > 0o0 ? l6daKek : l6da - 0o1 - l6daKek;
+        const saxeL6da = n2kL6da * sefini, tsiikeL6da = ( ( n2kL6da - c2w2q + l6da ) % l6da ) * sefini;
+        for ( let sefiniKek = 0o0; sefiniKek < sefini; sefiniKek++ ) {
+          const n2kSefini = c2w2q > 0o0 ? sefiniKek : sefini - 0o1 - sefiniKek;
+          const vecax2lani = saxeL6da + n2kSefini, n2kRuva = n2kRuvaVop2[vecax2lani];
+          const kziiSefini = ( n2kSefini - c2w2q + sefini ) % sefini;
+          tsiikeCsara[0o0] = saxeL6da + kziiSefini;
+          tsiikeCsara[0o1] = tsiikeL6da + n2kSefini;
+          tsiikeCsara[0o2] = tsiikeL6da + kziiSefini;
+          tsiikeCsara[0o3] = tsiikeL6da + ( n2kSefini + c2w2q + sefini ) % sefini;
+          for ( let tsiikeKek = 0o0; tsiikeKek < 0o4; tsiikeKek++ ) {
+            const tsiikeVecax2lani = tsiikeCsara[tsiikeKek];
+            if ( n2kRuvaVop2[tsiikeVecax2lani] !== n2kRuva || hah6kuni[tsiikeVecax2lani] >= 0o1000 ) continue;
+            const tapuVem2 = tapuH6kuni[tsiikeVecax2lani] + tapuCsara[tsiikeKek];
+            const cepuVem2 = cepuH6kuni[tsiikeVecax2lani] + cepuCsara[tsiikeKek];
+            const h6kuni = Math.sqrt(tapuVem2 * tapuVem2 + cepuVem2 * cepuVem2);
+            if ( h6kuni >= hah6kuni[vecax2lani] ) continue;
+            hah6kuni[vecax2lani] = h6kuni;
+            tapuH6kuni[vecax2lani] = tapuVem2;
+            cepuH6kuni[vecax2lani] = cepuVem2;
+          }
         }
       }
     }
@@ -101,6 +113,20 @@ function cibeSiraq(pukazVop2: Uint8Array, n2kRuvaVop2: Uint16Array, ruvaVem2: nu
   const sost2H6kuni = tlak2H6kuniSiraq(sost2Vop2, n2kRuvaVop2, sefini, l6da);
   return pukazH6kuni.map(( h6kuni, vecax2lani ) => sost2Vop2[vecax2lani] ? h6kuni
     : Math.max(-ka5ikKs2bu[n2kRuvaVop2[vecax2lani]], ka5ikKs2bu[n2kRuvaVop2[vecax2lani]] - sost2H6kuni[vecax2lani]));
+}
+
+// ⟨ ſɭɹʞ ʌ ɭʃᴜ ֭ſɭᴜȝ ⟅ 📃 ⟩
+function k2fTahaqVop2(kumukalasai: CanvasRenderingContext2D, tahaq: ImageData): void {
+  const { width: sefini, height: l6da } = kumukalasai.canvas;
+  if ( tahaq.width === sefini && tahaq.height === l6da ) {
+    kumukalasai.putImageData(tahaq, 0o0, 0o0);
+    return;
+  }
+  const qa5esc2 = document.createElement("canvas");
+  qa5esc2.width = tahaq.width; qa5esc2.height = tahaq.height;
+  qa5esc2.getContext("2d")!.putImageData(tahaq, 0o0, 0o0);
+  kumukalasai.drawImage(qa5esc2, 0o0, 0o0, sefini, l6da);
+  qa5esc2.width = qa5esc2.height = 0o0;
 }
 
 export function k2fSiraqTahaq(kumukalasai: CanvasRenderingContext2D,
@@ -188,33 +214,28 @@ export function k2fSiraqTahaq(kumukalasai: CanvasRenderingContext2D,
   // ⟨ ſɭɔƽ ꞁȷ̀ᴜꞇ ʌ ɭʃᴜ }ʃɔƽ 📃 ⟩
   const siraqSefini = Math.max(0o1, vepat6ni / 0o20), hah6kuniTanek = Math.max(0o3/0o2, vepat6ni / 0o14);
   const t2l2 = xe3ohk2 ? 0x707070 : hunanuWeh2(weh2Ks2bu[0o0], 0o4);
-  const tikH6kuni = ( vecax2lani: number, l6daKof: number ): number => {
-    const tsiikeVecax2lani = ( vecax2lani + l6daKof * sefini ) % vop2.hah6kuni.length;
-    return vop2.n2kRuvaVop2[tsiikeVecax2lani] === vop2.n2kRuvaVop2[vecax2lani] ? vop2.hah6kuni[tsiikeVecax2lani] : 0o0;
-  };
-  for ( let vecax2lani = 0o0; vecax2lani < vop2.hah6kuni.length; vecax2lani++ ) {
-    const weh2Siraq = weh2Ks2bu[vop2.n2kRuvaVop2[vecax2lani] % weh2Ks2bu.length];
+  const tanekHaweh2 = weh2Ks2bu.map(weh2Siraq => [ 0o0, 0o1, 0o2 ].map(vem2 =>
+    xe3ohk2 ? 0x888888 + vem2 * 0x101010 : hunanuWeh2(weh2Siraq, 0o2 - vem2)));
+  const { hah6kuni, n2kRuvaVop2 } = vop2, tahaqVop2 = tahaq.data;
+  const tanekHavem2 = new Float64Array(0o3);
+  for ( let vecax2lani = 0o0; vecax2lani < hah6kuni.length; vecax2lani++ ) {
+    const n2kRuva = n2kRuvaVop2[vecax2lani], haweh2 = tanekHaweh2[n2kRuva % weh2Ks2bu.length];
+    for ( let vem2 = 0o0; vem2 < 0o3; vem2++ ) {
+      const tsiikeVecax2lani = ( vecax2lani + vem2 * sefini ) % hah6kuni.length;
+      const h6kuni = n2kRuvaVop2[tsiikeVecax2lani] === n2kRuva ? hah6kuni[tsiikeVecax2lani] : 0o0;
+      tanekHavem2[vem2] = Math.min(0o1, Math.max(0o0, h6kuni - siraqSefini - vem2 * hah6kuniTanek + 0o1/0o2));
+    }
     for ( let weh2Vecax2lani = 0o0; weh2Vecax2lani < 0o3; weh2Vecax2lani++ ) {
       const cacajaVek2fe = ( 0o2 - weh2Vecax2lani ) * 0o10;
       let weh2Kek = ( t2l2 >> cacajaVek2fe ) & 0xff;
       for ( let vem2 = 0o0; vem2 < 0o3; vem2++ ) {
-        const tanekWeh2 = xe3ohk2 ? 0x888888 + vem2 * 0x101010 : hunanuWeh2(weh2Siraq, 0o2 - vem2);
-        const weh2Vem2 = Math.min(0o1, Math.max(0o0, tikH6kuni(vecax2lani, vem2) - siraqSefini - vem2 * hah6kuniTanek + 0o1/0o2));
-        weh2Kek += ( ( ( tanekWeh2 >> cacajaVek2fe ) & 0xff ) - weh2Kek ) * weh2Vem2;
+        weh2Kek += ( ( ( haweh2[vem2] >> cacajaVek2fe ) & 0xff ) - weh2Kek ) * tanekHavem2[vem2];
       }
-      tahaq.data[vecax2lani * 0o4 + weh2Vecax2lani] = weh2Kek;
+      tahaqVop2[vecax2lani * 0o4 + weh2Vecax2lani] = weh2Kek;
     }
-    tahaq.data[vecax2lani * 0o4 + 0o3] = 0xff;
+    tahaqVop2[vecax2lani * 0o4 + 0o3] = 0xff;
   }
-  if ( sefini !== l2haSefini || l6da !== l2haL6da ) {
-    const qa5esc2 = document.createElement("canvas");
-    qa5esc2.width = sefini; qa5esc2.height = l6da;
-    qa5esc2.getContext("2d")!.putImageData(tahaq, 0o0, 0o0);
-    kumukalasai.drawImage(qa5esc2, 0o0, 0o0, l2haSefini, l2haL6da);
-    qa5esc2.width = qa5esc2.height = 0o0;
-  } else {
-    kumukalasai.putImageData(tahaq, 0o0, 0o0);
-  }
+  k2fTahaqVop2(kumukalasai, tahaq);
 }
 
 export function kf2S2gelK6h6(sost2N2kx: number, sost2N2ky: number, ka5ik: number,
@@ -321,15 +342,7 @@ export function k2fX6miTahaq(kumukalasai: CanvasRenderingContext2D,
     }
     tahaq.data[vecax2lani * 0o4 + 0o3] = 0xff;
   }
-  if ( sefini !== l2haSefini || l6da !== l2haL6da ) {
-    const qa5esc2 = document.createElement("canvas");
-    qa5esc2.width = sefini; qa5esc2.height = l6da;
-    qa5esc2.getContext("2d")!.putImageData(tahaq, 0o0, 0o0);
-    kumukalasai.drawImage(qa5esc2, 0o0, 0o0, l2haSefini, l2haL6da);
-    qa5esc2.width = qa5esc2.height = 0o0;
-  } else {
-    kumukalasai.putImageData(tahaq, 0o0, 0o0);
-  }
+  k2fTahaqVop2(kumukalasai, tahaq);
 }
 
 kf2Veb6qaiKs2bu();
