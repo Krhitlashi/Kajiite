@@ -126,7 +126,7 @@ export function vepaqLarika(qena: THREE.Scene,
   const raqKanto = new THREE.Vector3(0o1, 0o0, 0o0);
   const s2cel2Weh2 = new THREE.Color();
   const ka5ikS2qena = kf2Sost2cel2saiKa5ik(...LARIKAKA5IK);
-  const weh2Cax2lo = [ 0xf8f0d8, 0xe8e0c8, 0xf0e8d0, 0xe0d8c0 ];
+  const weh2Csara = [ 0xf8f0d8, 0xe8e0c8, 0xf0e8d0, 0xe0d8c0 ];
 
   hatCel2.forEach(( cel2, cel2K2fe ) => {
 
@@ -158,7 +158,7 @@ export function vepaqLarika(qena: THREE.Scene,
       new THREE.Quaternion().setFromAxisAngle(cepuC2w2q, sakxoCasacakai() * Math.PI * 0o2));
     raqaQoxa.compose(kozui, hasozaTafkaqS2sabo, new THREE.Vector3(hasozaKa5ik, l6da, hasozaKa5ik));
     sukf2qaniraqasai.hasoza.push(raqaQoxa.clone());
-    sukf2qaniraqasai.hasozaHaweh2.push(kf2SakxoWeh2(sakxoCasacakai, weh2, weh2Cax2lo).clone());
+    sukf2qaniraqasai.hasozaHaweh2.push(kf2SakxoWeh2(sakxoCasacakai, weh2, weh2Csara).clone());
 
     for ( let tok2qK2fe = 0o0; tok2qK2fe < tok2qVem2; tok2qK2fe++ ) {
       const tafkaq = sakxoCasacakai() * Math.PI * 0o2;

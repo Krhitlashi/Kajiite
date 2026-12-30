@@ -6,8 +6,8 @@ export function h6w6aP2somani(vepat6: number): number {
   return H6W6AP2SOMANI * ( 0o1 - vepat6 ) * ( 0o1 - vepat6 );
 }
 
-const MUSOTECTASOST2 = 0o20;
-export function musoteCtaSost2(tafkaq: number, vepat6: number): number {
-  const musoteCtaVem2 = Math.pow(( Math.cos(tafkaq) + 0o1 ) / 0o2, 0o2);
-  return MUSOTECTASOST2 * musoteCtaVem2 * ( 0o1 - vepat6 );
+const MUSOTETERUSOST2 = 0o20;
+export function musoteTeruSost2(tafkaq: number, vepat6: number): number {
+  const musoteTeruVem2 = Math.pow(( Math.cos(tafkaq) + 0o1 ) / 0o2, 0o2);
+  return MUSOTETERUSOST2 * musoteTeruVem2 * ( 0o1 - vepat6 );
 }

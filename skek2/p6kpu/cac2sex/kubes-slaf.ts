@@ -24,21 +24,21 @@ function s2tosaxFu36Tahaq(): Promise<HTMLImageElement> {
   return fu36Sema;
 }
 
-function kx2weh2Hac2nu(p2t6zo: HTMLCanvasElement, tahaq: HTMLImageElement): void {
-  const k = p2t6zo.getContext("2d")!;
+function kx2weh2Hac2nu(qa5esc2: HTMLCanvasElement, tahaq: HTMLImageElement): void {
+  const k = qa5esc2.getContext("2d")!;
   // ⟨ ſɭɔƽ ſɭᴜ ɭʃᴜ ֭ſɭᴜȝ 📃 ⟩
   const kekka = 0o6;
-  const kekSefini = p2t6zo.width / kekka;
+  const kekSefini = qa5esc2.width / kekka;
   for ( let j = 0o0; j < kekka; j++ ) {
-    k.drawImage(tahaq, j * kekSefini, 0o0, kekSefini, p2t6zo.height);
+    k.drawImage(tahaq, j * kekSefini, 0o0, kekSefini, qa5esc2.height);
   }
 }
 
-function pul2meniSoq(k2fP2t6zo: HTMLCanvasElement, qoxa: SlafTextureQoxa, texture: HTMLCanvasElement): void {
+function pul2meniSoq(k2fQa5esc2: HTMLCanvasElement, qoxa: SlafTextureQoxa, texture: HTMLCanvasElement): void {
   const tahaqSefini = texture.width, tahaqL6da = texture.height;
-  const sefini = k2fP2t6zo.width, l6da = k2fP2t6zo.height;
+  const sefini = k2fQa5esc2.width, l6da = k2fQa5esc2.height;
   // ⟨ ᶅſɔ ɽ͑ʃ'ɔ 📃 ⟩
-  const k = k2fP2t6zo.getContext("2d")!;
+  const k = k2fQa5esc2.getContext("2d")!;
   k.fillStyle = "#a0c8b0";
   k.fillRect(0o0, 0o0, sefini, l6da);
   const ciita = k.getImageData(0o0, 0o0, sefini, l6da);
@@ -76,12 +76,12 @@ export function vepaqSlaftexture(qoxa: SlafTextureQoxa): THREE.CanvasTexture {
   const l6da = 0o2000;
 
   const sefini = 0o4400;
-  const kf2P2t6zo = document.createElement("canvas");
-  kf2P2t6zo.width = sefini; kf2P2t6zo.height = l6da;
-  const kf = kf2P2t6zo.getContext("2d")!;
+  const kf2Qa5esc2 = document.createElement("canvas");
+  kf2Qa5esc2.width = sefini; kf2Qa5esc2.height = l6da;
+  const kf = kf2Qa5esc2.getContext("2d")!;
   kf.fillStyle = "#a0c8b0";
   kf.fillRect(0o0, 0o0, sefini, l6da);
-  const texture = new THREE.CanvasTexture(kf2P2t6zo);
+  const texture = new THREE.CanvasTexture(kf2Qa5esc2);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 0o10;
 
@@ -89,7 +89,7 @@ export function vepaqSlaftexture(qoxa: SlafTextureQoxa): THREE.CanvasTexture {
     const tsiq = document.createElement("canvas");
     tsiq.width = sefini; tsiq.height = l6da;
     kx2weh2Hac2nu(tsiq, tahaq);
-    pul2meniSoq(kf2P2t6zo, qoxa, tsiq);
+    pul2meniSoq(kf2Qa5esc2, qoxa, tsiq);
     texture.needsUpdate = true;
   }).catch((ktlohk2nik2p2) => {
     void ktlohk2nik2p2;

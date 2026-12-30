@@ -15,7 +15,7 @@ export function vepaqM2m2(): Tp2kaPudal {
     if ( kekCatlaq !== "soq" ) kefo.kf2QoxaKek(kekCatlaq, kf2JufuB6qai(0o4/0o10), 0o16, ciwekPukek);
   }
   kefo.kf2QoxaKek("soq", soqJufu);
-  const [ nar2saT2banu, wopoT2banu ] = [ ...qoxa.t2banuCa1ara ]
+  const [ nar2saT2banu, wopoT2banu ] = [ ...qoxa.t2banuOxemani ]
     .sort(( t2banuXaqadi, t2banuP2sadi ) => t2banuXaqadi[0o0] - t2banuP2sadi[0o0]);
   kefo.vepaqWopoT2banu(nar2saT2banu, "soq");
   kefo.vepaqKantoT2banu(wopoT2banu, "soq", soqJufu);

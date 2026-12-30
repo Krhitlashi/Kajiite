@@ -1,7 +1,7 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ſᶘᴜ }ʃɔ 📃 ⧽≻
 
 import * as THREE from "three";
-import { kozonuL6da } from "../../../kanta/nala/mut6q-soza.js";
+import { kozunuL6da } from "../../../kanta/nala/mut6q-soza.js";
 import { katmullRom } from "../../../kanta/k2fe/fkabe.js";
 import { T6LIMAHAWEH2, mut6qQoxaWeh2, mut6qWeh2 } from "../../../skek2/p6kpu/mut6q-haweh2.js";
 import { JeL6, JeP2s, CalK2, tsekeSexiQoxa } from "./havecax2l.js";
@@ -14,7 +14,7 @@ interface KaNaC2kLigo {
   habs2: Uint8Array;
   hapaga: Uint8Array;
   KubK2: number;
-  TozuP2t6: number;
+  TozuQa5esc2: number;
   N2kX0: number;
   N2kZ0: number;
   l6daInterp: ( N2kX: number, N2kZ: number ) => number;
@@ -29,7 +29,7 @@ let hal6da: Float32Array;
 let habs2: Uint8Array;
 let hapaga: Uint8Array;
 let KubK2: number;
-let TozuP2t6: number;
+let TozuQa5esc2: number;
 let N2kX0: number;
 let N2kZ0: number;
 let l6daInterp: ( N2kX: number, N2kZ: number ) => number;
@@ -42,7 +42,7 @@ let pagaAktiva: () => number;
 
 export function catsaraTsaneCsaRa(C2kLigo: KaNaC2kLigo): void {
   hal6da = C2kLigo.hal6da; habs2 = C2kLigo.habs2; hapaga = C2kLigo.hapaga;
-  KubK2 = C2kLigo.KubK2; TozuP2t6 = C2kLigo.TozuP2t6; N2kX0 = C2kLigo.N2kX0; N2kZ0 = C2kLigo.N2kZ0;
+  KubK2 = C2kLigo.KubK2; TozuQa5esc2 = C2kLigo.TozuQa5esc2; N2kX0 = C2kLigo.N2kX0; N2kZ0 = C2kLigo.N2kZ0;
   l6daInterp = C2kLigo.l6daInterp; tsasaKavoInterp = C2kLigo.tsasaKavoInterp;
   tsasaVem2ECsaRa = C2kLigo.tsasaVem2ECsaRa; tsekeTsasa = C2kLigo.tsekeTsasa; tsasaVem2Tsiike = C2kLigo.tsasaVem2Tsiike;
   siicatsiicanaAktiva = C2kLigo.siicatsiicana; pagaAktiva = C2kLigo.paga;
@@ -52,7 +52,7 @@ export const kozunuCanvas = document.createElement("canvas");
 kozunuCanvas.width = kozunuCanvas.height = CalK2;
 const kozunuKuns2bana = kuns2bana2d(kozunuCanvas);
 const kozunuBildo = kozunuKuns2bana.createImageData(CalK2, CalK2);
-const hakozonu = new Float32Array(CalK2 * CalK2);
+const hakozunu = new Float32Array(CalK2 * CalK2);
 const haga = new Float32Array(CalK2 * CalK2);
 const DeklivoKs2buCsaRa = new Float32Array(CalK2 * CalK2);
 const DeklivoX = new Float32Array(CalK2 * CalK2);
@@ -65,7 +65,7 @@ export function pentriAntauKozunu(): void {
       const N2kX = JeP2s - ( CalN2kX + 0o1/0o2 ) * JeL6 / CalK2;
       if ( !tsekeSexiQoxa(N2kX, N2kZ) ) continue;
       const BaHaSkeK2 = CalN2kY * CalK2 + CalN2kX;
-      hakozonu[BaHaSkeK2] = kozonuL6da(kradaN2kX(N2kX), kradaN2kZ(N2kZ));
+      hakozunu[BaHaSkeK2] = kozunuL6da(kradaN2kX(N2kX), kradaN2kZ(N2kZ));
     }
   }
 }
@@ -114,7 +114,7 @@ const TSASAFASH2 = weh2Rgb(T6LIMAHAWEH2.fas);
 
 function vefalN2kVop2(vop2: ArrayLike<number>, raqa: number, kaq: number): number {
   const vecax2l = ( n2k: number, tsiq: number ): number =>
-    Math.max(0o0, Math.min(KubK2 - 0o1, Math.floor(( n2k - tsiq ) / TozuP2t6)));
+    Math.max(0o0, Math.min(KubK2 - 0o1, Math.floor(( n2k - tsiq ) / TozuQa5esc2)));
   return vop2[vecax2l(kaq, N2kZ0) * KubK2 + vecax2l(raqa, N2kX0)];
 }
 const JAQONAMCsaRa: ( string | null )[] = [ null, "jaqo", "lota", "qun2nu", "tsasa-haxa3e", "tsake" ];
@@ -159,7 +159,7 @@ export function SiraqBiomaNuancoCsaRa(C2kLigo: number[], N2kX: number, N2kZ: num
   return C2kLigo;
 }
 
-function kf2TsasaWeh2(voP2: Uint8ClampedArray, Ca1ara: number, L6DaH: number, vem2: number,
+function kf2TsasaWeh2(voP2: Uint8ClampedArray, Oxemani: number, L6DaH: number, vem2: number,
   hunanu: number, delta: number, N2kX: number, N2kZ: number): void {
   const L6DaTozu = Math.min(0o600, vem2 - L6DaH);
   const KsoT = L6DaTozu / 0o600;
@@ -175,10 +175,10 @@ function kf2TsasaWeh2(voP2: Uint8ClampedArray, Ca1ara: number, L6DaH: number, ve
 
   const C2kLigo = SiraqBiomaNuancoCsaRa([ SkeK2R, SkeK2G, pagaVem2 ], N2kX, N2kZ, delta);
   SkeK2R = C2kLigo[0o0]; SkeK2G = C2kLigo[0o1]; pagaVem2 = C2kLigo[0o2];
-  voP2[Ca1ara] = Math.min(0o377, SkeK2R * hunanu);
-  voP2[Ca1ara + 0o1] = Math.min(0o377, SkeK2G * hunanu);
-  voP2[Ca1ara + 0o2] = Math.min(0o377, pagaVem2 * hunanu);
-  voP2[Ca1ara + 0o3] = 0o377;
+  voP2[Oxemani] = Math.min(0o377, SkeK2R * hunanu);
+  voP2[Oxemani + 0o1] = Math.min(0o377, SkeK2G * hunanu);
+  voP2[Oxemani + 0o2] = Math.min(0o377, pagaVem2 * hunanu);
+  voP2[Oxemani + 0o3] = 0o377;
 }
 
 function bicubaDerivata(SkeK2P0: number, SkeK2P1: number, SkeK2P2: number, SkeK2P3: number, KsoT: number): number {
@@ -189,9 +189,9 @@ function bicubaDerivata(SkeK2P0: number, SkeK2P1: number, SkeK2P2: number, SkeK2
 
 const bakaweHaga: [ number, number, number ] = [ 0o0, 0o0, 0o0 ];
 export function l6daKunKx2CsaRa(N2kX: number, N2kZ: number, vop2?: [ number, number, number ]): [ number, number, number ] {
-  const N2kXF = ( N2kX - N2kX0 ) / TozuP2t6, N2kZF = ( N2kZ - N2kZ0 ) / TozuP2t6;
+  const N2kXF = ( N2kX - N2kX0 ) / TozuQa5esc2, N2kZF = ( N2kZ - N2kZ0 ) / TozuQa5esc2;
   const BaHaSkeK20 = Math.floor(N2kXF), BaHaSkeK2Du = Math.floor(N2kZF);
-  const Ca1ara = N2kXF - BaHaSkeK20, SkeK2V = N2kZF - BaHaSkeK2Du;
+  const Oxemani = N2kXF - BaHaSkeK20, SkeK2V = N2kZF - BaHaSkeK2Du;
   const KubK2S2k61o = KubK2 - 0o1;
   const N2kXm1 = Math.max(0o0, Math.min(KubK2S2k61o, BaHaSkeK20 - 0o1));
   const N2kXKek0 = Math.max(0o0, Math.min(KubK2S2k61o, BaHaSkeK20));
@@ -205,15 +205,15 @@ export function l6daKunKx2CsaRa(N2kX: number, N2kZ: number, vop2?: [ number, num
   const hal6daZ0Xm1 = hal6da[N2kZKek0 + N2kXm1], hal6daZ0X0 = hal6da[N2kZKek0 + N2kXKek0], hal6daZ0Xp1 = hal6da[N2kZKek0 + N2kXp1], hal6daZ0Xp2 = hal6da[N2kZKek0 + N2kXp2];
   const hal6daZp1Xm1 = hal6da[N2kZp1 + N2kXm1], hal6daZp1X0 = hal6da[N2kZp1 + N2kXKek0], hal6daZp1Xp1 = hal6da[N2kZp1 + N2kXp1], hal6daZp1Xp2 = hal6da[N2kZp1 + N2kXp2];
   const hal6daZp2Xm1 = hal6da[N2kZp2 + N2kXm1], hal6daZp2X0 = hal6da[N2kZp2 + N2kXKek0], hal6daZp2Xp1 = hal6da[N2kZp2 + N2kXp1], hal6daZp2Xp2 = hal6da[N2kZp2 + N2kXp2];
-  const katmullRomZm1 = katmullRom(hal6daZm1Xm1, hal6daZm1X0, hal6daZm1Xp1, hal6daZm1Xp2, Ca1ara), katmullRomZ0 = katmullRom(hal6daZ0Xm1, hal6daZ0X0, hal6daZ0Xp1, hal6daZ0Xp2, Ca1ara);
-  const katmullRomZp1 = katmullRom(hal6daZp1Xm1, hal6daZp1X0, hal6daZp1Xp1, hal6daZp1Xp2, Ca1ara), katmullRomZp2 = katmullRom(hal6daZp2Xm1, hal6daZp2X0, hal6daZp2Xp1, hal6daZp2Xp2, Ca1ara);
-  const vasakaZm1 = bicubaDerivata(hal6daZm1Xm1, hal6daZm1X0, hal6daZm1Xp1, hal6daZm1Xp2, Ca1ara), vasakaZ0 = bicubaDerivata(hal6daZ0Xm1, hal6daZ0X0, hal6daZ0Xp1, hal6daZ0Xp2, Ca1ara);
-  const vasakaZp1 = bicubaDerivata(hal6daZp1Xm1, hal6daZp1X0, hal6daZp1Xp1, hal6daZp1Xp2, Ca1ara), vasakaZp2 = bicubaDerivata(hal6daZp2Xm1, hal6daZp2X0, hal6daZp2Xp1, hal6daZp2Xp2, Ca1ara);
+  const katmullRomZm1 = katmullRom(hal6daZm1Xm1, hal6daZm1X0, hal6daZm1Xp1, hal6daZm1Xp2, Oxemani), katmullRomZ0 = katmullRom(hal6daZ0Xm1, hal6daZ0X0, hal6daZ0Xp1, hal6daZ0Xp2, Oxemani);
+  const katmullRomZp1 = katmullRom(hal6daZp1Xm1, hal6daZp1X0, hal6daZp1Xp1, hal6daZp1Xp2, Oxemani), katmullRomZp2 = katmullRom(hal6daZp2Xm1, hal6daZp2X0, hal6daZp2Xp1, hal6daZp2Xp2, Oxemani);
+  const vasakaZm1 = bicubaDerivata(hal6daZm1Xm1, hal6daZm1X0, hal6daZm1Xp1, hal6daZm1Xp2, Oxemani), vasakaZ0 = bicubaDerivata(hal6daZ0Xm1, hal6daZ0X0, hal6daZ0Xp1, hal6daZ0Xp2, Oxemani);
+  const vasakaZp1 = bicubaDerivata(hal6daZp1Xm1, hal6daZp1X0, hal6daZp1Xp1, hal6daZp1Xp2, Oxemani), vasakaZp2 = bicubaDerivata(hal6daZp2Xm1, hal6daZp2X0, hal6daZp2Xp1, hal6daZp2Xp2, Oxemani);
   const L6DaH = katmullRom(katmullRomZm1, katmullRomZ0, katmullRomZp1, katmullRomZp2, SkeK2V);
   const Kx2N2kX = katmullRom(vasakaZm1, vasakaZ0, vasakaZp1, vasakaZp2, SkeK2V);
   const Kx2N2kZ = bicubaDerivata(katmullRomZm1, katmullRomZ0, katmullRomZp1, katmullRomZp2, SkeK2V);
   const vop2Kek = vop2 ?? [ 0o0, 0o0, 0o0 ];
-  vop2Kek[0o0] = L6DaH; vop2Kek[0o1] = Kx2N2kX / TozuP2t6; vop2Kek[0o2] = Kx2N2kZ / TozuP2t6;
+  vop2Kek[0o0] = L6DaH; vop2Kek[0o1] = Kx2N2kX / TozuQa5esc2; vop2Kek[0o2] = Kx2N2kZ / TozuQa5esc2;
   return vop2Kek;
 }
 
@@ -267,23 +267,23 @@ export function kx2weh2(N2kX0: number, N2kY0: number, N2kX1: number, N2kY1: numb
       if ( !tsekeSexiQoxa(N2kX, N2kZ) ) continue;
       const BaHaSkeK2 = CalN2kY * CalK2 + CalN2kX;
       const kx = kradaN2kX(N2kX), kz = kradaN2kZ(N2kZ);
-      const kozui = hakozonu[BaHaSkeK2];
+      const kozui = hakozunu[BaHaSkeK2];
       const delta = l6daInterp(kx, kz);
 
       const L6DaH = kozui + delta - tsasaKavoInterp(kx, kz);
-      const Ca1ara = BaHaSkeK2 * 0o4;
+      const Oxemani = BaHaSkeK2 * 0o4;
       const hunanu = haga[BaHaSkeK2] || 0o1;
 
       const vem2 = tsasaVem2ECsaRa(kx, kz);
       if ( vem2 !== null && tsekeTsasa(kx, kz) && L6DaH < vem2 - 0o1 ) {
-        kf2TsasaWeh2(voP2, Ca1ara, L6DaH, vem2, hunanu, delta, kx, kz);
+        kf2TsasaWeh2(voP2, Oxemani, L6DaH, vem2, hunanu, delta, kx, kz);
       } else {
         const C2kLigo = SiraqBiomaNuancoCsaRa(kozuaWeh2Qoxa(L6DaH, kx, kz,
           DeklivoX[BaHaSkeK2] || 0o0, DeklivoZ[BaHaSkeK2] || 0o0, bakaweVop2), kx, kz, delta);
-        voP2[Ca1ara] = Math.min(0o377, C2kLigo[0o0] * hunanu);
-        voP2[Ca1ara + 0o1] = Math.min(0o377, C2kLigo[0o1] * hunanu);
-        voP2[Ca1ara + 0o2] = Math.min(0o377, C2kLigo[0o2] * hunanu);
-        voP2[Ca1ara + 0o3] = 0o377;
+        voP2[Oxemani] = Math.min(0o377, C2kLigo[0o0] * hunanu);
+        voP2[Oxemani + 0o1] = Math.min(0o377, C2kLigo[0o1] * hunanu);
+        voP2[Oxemani + 0o2] = Math.min(0o377, C2kLigo[0o2] * hunanu);
+        voP2[Oxemani + 0o3] = 0o377;
       }
     }
   }

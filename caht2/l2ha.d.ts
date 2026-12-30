@@ -1,7 +1,7 @@
 // ≺⧼ j͐ʃɹ ֭ſɭᴜ 📃 ⧽≻
 
 interface ImportMeta {
-  glob: ( ca1ara: string ) => Record<string, () => Promise<any>>;
+  glob: ( oxemani: string ) => Record<string, () => Promise<any>>;
 }
 
 interface Window {

@@ -92,12 +92,8 @@ function k2reiGaweSe(gawe: string): void {
   tikGawe = gawe;
   document.documentElement.lang = gawe;
 
-  if ( gawe === "aih" ) {
-    document.body.classList.remove("tapufal");
-  } else {
-    document.body.classList.remove("cepufal");
-    document.body.classList.add("tapufal");
-  }
+  document.body.classList.toggle("cepufal", gawe === "aih");
+  document.body.classList.toggle("tapufal", gawe !== "aih");
   document.querySelectorAll("[data-oskakefani]").forEach(kek => {
     const ca3aq = kek.getAttribute("data-oskakefani");
     if ( ca3aq ) {
@@ -136,7 +132,7 @@ function k2reiGaweSe(gawe: string): void {
       } catch {  }
     });
   }
-  k2reiVacepuSe();
+  k2reiVacepu();
   window.dispatchEvent(new CustomEvent("gaweVasaka"));
 }
 
@@ -148,9 +144,9 @@ function k2reiGawe(gawe: string): Promise<void> {
   return vefalGaweK2fe(gawe).then(() => { k2reiGaweSe(gawe); });
 }
 
-function k2reiVacepuSe(): void {
+export function k2reiVacepu(): void {
   if ( tikGawe !== "aih" || typeof vacepu !== "function" ) return;
-  try { vacepu("aih"); } catch {  }
+  try { vacepu("cepufal"); } catch {  }
 }
 
 export function cutluGawe(): string {
@@ -173,27 +169,27 @@ function s2tasCe3eGawe(): void {
 
 function k2reiGaweCatsara( kuba: HTMLElement ): void {
   kuba.querySelectorAll("button[data-gawe]").forEach(kek => kek.remove());
-  const suntaCatsiina = document.getElementById(kuba.id + "Sunta");
   for ( const gawe of Hagawe ) {
     const catsiina = document.createElement("button");
     catsiina.dataset.gawe = gawe;
     catsiina.textContent = GAWEKSAKA[gawe] ?? gawe.toUpperCase();
-    if ( suntaCatsiina && suntaCatsiina.parentElement === kuba ) kuba.insertBefore(catsiina, suntaCatsiina);
-    else kuba.appendChild(catsiina);
+    kuba.appendChild(catsiina);
   }
+  k2reiVacepu();
 }
 
 async function sukf2qiGawe( gawe: string, cal: () => void ): Promise<void> {
   const kant2 = gawe === tikGawe;
   await catsaraGawe(gawe);
   s2tasCe3eGawe();
-  k2reiVacepuSe();
+  k2reiVacepu();
   if ( !kant2 ) cal();
 }
 
 function sax0baGaweN2tanuon(): void {
   const vulaKuba = document.getElementById("gaweVula");
-  if ( vulaKuba ) k2reiGaweCatsara(vulaKuba);
+  const oxemaniKuba = document.getElementById("gaweOxemani");
+  if ( oxemaniKuba ) k2reiGaweCatsara(oxemaniKuba);
   gaweVula = vulaKuba ? kf2S2k61o("gaweVula", s2tasCe3eGawe) : null;
   vulaKuba?.addEventListener("click", ( cal ) => {
     const catsiina = ( cal.target as HTMLElement ).closest("button[data-gawe]") as HTMLElement | null;

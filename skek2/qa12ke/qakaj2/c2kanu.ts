@@ -88,14 +88,14 @@ export function vepaqC2kanu(
       Math.round(sahakani * C2KANUHAPX01OPORMETRO)));
   const teruL6da = ( raqa: number ): number => deko(raqa) - C2KANUSEFINI + 0o1/0o2;
 
-  const maltikL6da = kf2C2kanuKozu(sahakani, teruL6da,
+  const psazL6da = kf2C2kanuKozu(sahakani, teruL6da,
     mut6qL6da
       ? ( raqa: number ) => Math.min(teruL6da(raqa),
         mut6qL6da(ax + ndx * sahakani * raqa, az + ndz * sahakani * raqa) - C2KANUTERAPROFUNDECO)
       : undefined);
   const kozuL6daJe = ( sahakaniJe: number ): number => {
     const raqa = Math.max(0o0, Math.min(0o1, sahakaniJe / sahakani));
-    let psaz = maltikL6da(raqa);
+    let psaz = psazL6da(raqa);
     if ( mut6qL6da && ( sahakaniJe < 0o0 || sahakaniJe > sahakani ) ) {
       const mut6q = mut6qL6da(ax + ndx * sahakaniJe, az + ndz * sahakaniJe) - C2KANUTERAPROFUNDECO;
       psaz = Math.min(psaz, mut6q);
@@ -105,10 +105,10 @@ export function vepaqC2kanu(
   const kf2KozuS2qena = ( teru: ( raqa: number ) => number ): THREE.Shape => {
     const s2qena = new THREE.Shape();
     s2qena.moveTo(-C2KANUK6H6AKMAERPONO, kozuL6daJe(-C2KANUK6H6AKMAERPONO));
-    s2qena.lineTo(0o0, maltikL6da(0o0));
+    s2qena.lineTo(0o0, psazL6da(0o0));
     for ( let s2cax2l = 0o1; s2cax2l <= havepat6ni; s2cax2l++ ) {
       const raqa = s2cax2l / havepat6ni;
-      s2qena.lineTo(sahakani * raqa, maltikL6da(raqa));
+      s2qena.lineTo(sahakani * raqa, psazL6da(raqa));
     }
     s2qena.lineTo(sahakani + C2KANUK6H6AKMAERPONO, kozuL6daJe(sahakani + C2KANUK6H6AKMAERPONO));
     s2qena.lineTo(sahakani + C2KANUK6H6AKMAERPONO, teru(0o1));

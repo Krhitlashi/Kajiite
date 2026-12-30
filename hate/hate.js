@@ -29,9 +29,9 @@ const SEMAHazace = new Set([
 function s2l2meHazace( hazace ) {
   if ( !hazace.startsWith(HAZACE) ) return false;
   const kufu = hazace.slice(HAZACE.length).replace( /\\/g, "/" );
-  const hazaceCa1ara = kufu.split( "/" );
-  if ( hazaceCa1ara.some( hazacePal6 => hazacePal6 === "" || hazacePal6 === "." || hazacePal6 === ".." || hazacePal6.startsWith(".") ) ) return false;
-  const xaqadiHazace = hazaceCa1ara[0o0];
+  const hazaceOxemani = kufu.split( "/" );
+  if ( hazaceOxemani.some( hazacePal6 => hazacePal6 === "" || hazacePal6 === "." || hazacePal6 === ".." || hazacePal6.startsWith(".") ) ) return false;
+  const xaqadiHazace = hazaceOxemani[0o0];
   return SEMAHazace.has( xaqadiHazace ) || xaqadiHazace.endsWith(".ico");
 }
 

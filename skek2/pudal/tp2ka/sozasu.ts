@@ -16,7 +16,7 @@ export function vepaqSozasu(): Tp2kaPudal {
   kefo.kf2FkabeKek("nar2saKozunu", kacaJufu, 0o20);
   kefo.kf2QoxaKek("kacaWopoKoto", kacaJufu, 0o24);
   kefo.vepaqParoKaca("kacaWopoKozunu", "soq", soqJufu, kacaJufu, 0o7/0o10);
-  const [ wopoT2banu, kantoT2banu ] = qoxa.t2banuCa1ara;
+  const [ wopoT2banu, kantoT2banu ] = qoxa.t2banuOxemani;
   kefo.vepaqWopoT2banu(wopoT2banu, "soq");
   kefo.vepaqKantoT2banu(kantoT2banu, "soq", soqJufu);
 

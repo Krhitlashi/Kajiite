@@ -117,9 +117,9 @@ function linearAlSrgb(valoro: number): number {
 
 function kf2PlanedaEkvTeksto( krado: PlanedaKrado ): HTMLCanvasElement {
   const W = PLANEDOKV, H = PLANEDOKH;
-  const p2t6zo = document.createElement("canvas");
-  p2t6zo.width = W; p2t6zo.height = H;
-  const k2f2 = p2t6zo.getContext("2d")!;
+  const qa5esc2 = document.createElement("canvas");
+  qa5esc2.width = W; qa5esc2.height = H;
+  const k2f2 = qa5esc2.getContext("2d")!;
   const tahaq = k2f2.createImageData(W, H);
   const dat = tahaq.data;
   const n = krado.grandeco;
@@ -157,15 +157,15 @@ function kf2PlanedaEkvTeksto( krado: PlanedaKrado ): HTMLCanvasElement {
     }
   }
   k2f2.putImageData(tahaq, 0o0, 0o0);
-  return p2t6zo;
+  return qa5esc2;
 }
 
 function kf2PlataTeksto( ekvDat: ImageData ): HTMLCanvasElement {
   const src = ekvDat.data;
   const W = PLANEDOKV, H = PLANEDOKH;
-  const p2t6zo = document.createElement("canvas");
-  p2t6zo.width = W; p2t6zo.height = H;
-  const k2f2 = p2t6zo.getContext("2d")!;
+  const qa5esc2 = document.createElement("canvas");
+  qa5esc2.width = W; qa5esc2.height = H;
+  const k2f2 = qa5esc2.getContext("2d")!;
   const tahaq = k2f2.createImageData(W, H);
   const dat = tahaq.data;
   for ( let y = 0o0; y < H; y++ ) {
@@ -201,14 +201,14 @@ function kf2PlataTeksto( ekvDat: ImageData ): HTMLCanvasElement {
     }
   }
   k2f2.putImageData(tahaq, 0o0, 0o0);
-  return p2t6zo;
+  return qa5esc2;
 }
 
 function kf2GloboTeksto( ekvDat: ImageData, lon0: number, lat0: number ): HTMLCanvasElement {
   const S = PLANEDOGLOBO;
-  const p2t6zo = document.createElement("canvas");
-  p2t6zo.width = S; p2t6zo.height = S;
-  const k2f2 = p2t6zo.getContext("2d")!;
+  const qa5esc2 = document.createElement("canvas");
+  qa5esc2.width = S; qa5esc2.height = S;
+  const k2f2 = qa5esc2.getContext("2d")!;
   const tahaq = k2f2.createImageData(S, S);
   const dat = tahaq.data;
   const src = ekvDat.data;
@@ -250,7 +250,7 @@ function kf2GloboTeksto( ekvDat: ImageData, lon0: number, lat0: number ): HTMLCa
     }
   }
   k2f2.putImageData(tahaq, 0o0, 0o0);
-  return p2t6zo;
+  return qa5esc2;
 }
 
 export interface BAL2HASUKF2QANI {
@@ -260,7 +260,7 @@ export interface BAL2HASUKF2QANI {
   cac2w2q: HTMLElement;
   can2k: HTMLElement;
   kubapuc2qx2t2: HTMLElement;
-  kubapuc2qx2t2HatC2h2: HTMLElement;
+  kubapuc2qx2t2Kix2: HTMLElement;
   bal2Pal6: number;
   bal2Qoxa: Bal2Qoxa;
   sakOxemani: {
@@ -286,12 +286,12 @@ export interface Bal2 {
 }
 
 export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
-  const { qena, k2fcakuk, miniBal2, cac2w2q, can2k, kubapuc2qx2t2, kubapuc2qx2t2HatC2h2,
+  const { qena, k2fcakuk, miniBal2, cac2w2q, can2k, kubapuc2qx2t2, kubapuc2qx2t2Kix2,
     bal2Pal6, bal2Qoxa, skakef, k2reiVacepu } = hasukf2qani;
   const { hanpco, hat6keqSak, hapaga, hatemek } = hasukf2qani.sakOxemani;
 
   let bal2Ce3e = false;
-  let puf2Bal2P2t6zo: HTMLCanvasElement | null = null;
+  let puf2Bal2Qa5esc2: HTMLCanvasElement | null = null;
   let puf2Bal2Kuns2bana: CanvasRenderingContext2D | null = null;
   let xokafitaBal2: HTMLCanvasElement | null = null;
   let bal2Xokaf2 = false;
@@ -355,8 +355,8 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
   const MAHATSIE = "#f0f0f0";
   const MAHAHUNA = "#102020";
 
-  const cac2w2qP2t6zo = document.getElementById("kubapuc2qx2t2Cac2w2qP2t6zo") as HTMLCanvasElement | null;
-  const cac2w2qKuns2bana = cac2w2qP2t6zo?.getContext("2d") ?? null;
+  const cac2w2qQa5esc2 = document.getElementById("kubapuc2qx2t2Cac2w2qQa5esc2") as HTMLCanvasElement | null;
+  const cac2w2qKuns2bana = cac2w2qQa5esc2?.getContext("2d") ?? null;
 
   const PUF2BAL2STIH2 = 0o43/0o400;
   let tlakakaiPuf2Bal2Tif = -Infinity;
@@ -368,8 +368,8 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
   function planedaZomoMaks(): number { return planedaModo === "globo" ? 0o4 : 0o6; }
   function kaltokPlataPan(): void {
     if ( planedaModo !== "plata" ) return;
-    const sefini = puf2Bal2P2t6zo?.clientWidth || innerWidth;
-    const l6da = puf2Bal2P2t6zo?.clientHeight || innerHeight;
+    const sefini = puf2Bal2Qa5esc2?.clientWidth || innerWidth;
+    const l6da = puf2Bal2Qa5esc2?.clientHeight || innerHeight;
     const aspekto = ( 0o2 * EE_MAKSY ) / ( 0o2 * EE_MAKSX );
     const largho = Math.min(sefini * 0o56/0o64, l6da * 0o52/0o64 / aspekto) * planedaZomo;
     const alto = largho * aspekto;
@@ -563,10 +563,10 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
         haxekuxaKuba.set(haxekuxaVop2, qun2Tik);
       }
       const tahaq = new ImageData(new Uint8ClampedArray(haxekuxaKuba.buffer), xokafQoxa, xokafQoxa);
-      const p2t6zoKek = document.createElement("canvas");
-      p2t6zoKek.width = p2t6zoKek.height = xokafQoxa;
-      p2t6zoKek.getContext("2d", { willReadFrequently: true })!.putImageData(tahaq, 0o0, 0o0);
-      return p2t6zoKek;
+      const qa5esc2Kek = document.createElement("canvas");
+      qa5esc2Kek.width = qa5esc2Kek.height = xokafQoxa;
+      qa5esc2Kek.getContext("2d", { willReadFrequently: true })!.putImageData(tahaq, 0o0, 0o0);
+      return qa5esc2Kek;
     } catch ( tlohk2nik2p2 ) {
       console.warn("( ʃэ ɭʃɔ }ʃᴜ }ʃꞇ ) ſןᴜ j͐ʃэ ʌ ſɟᴜ ſȷᴜɔ˞ ʌ ꞙɭɔ ʌ ſɭ,ɔ ſ͔ɭɔ" , tlohk2nik2p2);
       return null;
@@ -576,13 +576,13 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
     }
   }
 
-  function k2fBal2Tavola(k2f2: CanvasRenderingContext2D, p2t6zoTahaq: HTMLCanvasElement, cx: number, cz: number, hw: number, hh: number, sefini: number, l6da: number): void {
+  function k2fBal2Tavola(k2f2: CanvasRenderingContext2D, qa5esc2Tahaq: HTMLCanvasElement, cx: number, cz: number, hw: number, hh: number, sefini: number, l6da: number): void {
     const xokafQoxa = bal2XokafQoxaKxe, p2somani = bal2P2somaniKxe;
     const sx = ( p2somani - ( cx + hw ) ) / ( 0o2 * p2somani ) * xokafQoxa;
     const sy = ( p2somani - ( cz + hh ) ) / ( 0o2 * p2somani ) * xokafQoxa;
     const sw = ( 0o2 * hw ) / ( 0o2 * p2somani ) * xokafQoxa;
     const sh = ( 0o2 * hh ) / ( 0o2 * p2somani ) * xokafQoxa;
-    k2f2.drawImage(p2t6zoTahaq, sx, sy, sw, sh, 0o0, 0o0, sefini, l6da);
+    k2f2.drawImage(qa5esc2Tahaq, sx, sy, sw, sh, 0o0, 0o0, sefini, l6da);
   }
 
   function nalaBal2(pukazSefini: number, pukazL6da: number, cx: number, cz: number, hw: number, hh: number, sefini: number, l6da: number): [ number, number ] {
@@ -687,14 +687,14 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
   function k2fRadar(): void {
     const k2f2 = radarKuns2bana;
     if ( !k2f2 || !xokafitaBal2 ) return;
-    const p2t6zo = miniBal2.width;
+    const qa5esc2 = miniBal2.width;
     k2f2.imageSmoothingEnabled = true;
     k2f2.imageSmoothingQuality = "high";
-    k2f2.clearRect(0o0, 0o0, p2t6zo, p2t6zo);
-    k2fBal2Tavola(k2f2, xokafitaBal2, bal2Sefini, bal2L6da, RADARP2SOMANI, RADARP2SOMANI, p2t6zo, p2t6zo);
-    k2fSakHan2k(k2f2, p2t6zo, p2t6zo, bal2Sefini, bal2L6da, RADARP2SOMANI, RADARP2SOMANI,
+    k2f2.clearRect(0o0, 0o0, qa5esc2, qa5esc2);
+    k2fBal2Tavola(k2f2, xokafitaBal2, bal2Sefini, bal2L6da, RADARP2SOMANI, RADARP2SOMANI, qa5esc2, qa5esc2);
+    k2fSakHan2k(k2f2, qa5esc2, qa5esc2, bal2Sefini, bal2L6da, RADARP2SOMANI, RADARP2SOMANI,
       { markilo: 0o22/0o10, radara: true });
-    const ludCentro = p2t6zo / 0o2;
+    const ludCentro = qa5esc2 / 0o2;
     k2f2.save();
     k2f2.translate(ludCentro, ludCentro);
     k2f2.rotate(Math.atan2(-b2d2Sefini, b2d2L6da));
@@ -709,14 +709,14 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
   }
 
   function k2fCac2w2q(nordo: string): void {
-    if ( !cac2w2qP2t6zo || !cac2w2qKuns2bana ) return;
+    if ( !cac2w2qQa5esc2 || !cac2w2qKuns2bana ) return;
     const puf2Vem2 = Math.min(0o2, Math.max(0o1, devicePixelRatio || 0o1));
-    const bazoGrandeco = cac2w2qP2t6zo.clientWidth || 0o120;
+    const bazoGrandeco = cac2w2qQa5esc2.clientWidth || 0o120;
     const grandeco = Math.round(bazoGrandeco * puf2Vem2);
     if ( grandeco <= 0o0 ) return;
-    if ( cac2w2qP2t6zo.width !== grandeco || cac2w2qP2t6zo.height !== grandeco ) {
-      cac2w2qP2t6zo.width = grandeco;
-      cac2w2qP2t6zo.height = grandeco;
+    if ( cac2w2qQa5esc2.width !== grandeco || cac2w2qQa5esc2.height !== grandeco ) {
+      cac2w2qQa5esc2.width = grandeco;
+      cac2w2qQa5esc2.height = grandeco;
     }
     const k2f2 = cac2w2qKuns2bana;
     k2f2.setTransform(puf2Vem2, 0o0, 0o0, puf2Vem2, 0o0, 0o0);
@@ -753,7 +753,7 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
     k2f2.lineWidth = 0o1;
     k2f2.strokeStyle = weh2Saxe();
     k2f2.stroke();
-    k2f2.font = "12px " + ( getComputedStyle(cac2w2qP2t6zo).fontFamily || "sans-serif" );
+    k2f2.font = "12px " + ( getComputedStyle(cac2w2qQa5esc2).fontFamily || "sans-serif" );
     k2f2.textAlign = "center";
     k2f2.textBaseline = "alphabetic";
     k2f2.lineWidth = 0o3;
@@ -867,9 +867,9 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
     const klosilo = lokalaCx.toFixed(0o1) + "|" + lokalaCz.toFixed(0o1) + "|"
       + halfH.toFixed(0o2) + "|" + W + "x" + H;
     if ( lokalaTeroKanvaso && lokalaTeroKlosilo === klosilo ) return lokalaTeroKanvaso;
-    const p2t6zo = document.createElement("canvas");
-    p2t6zo.width = W; p2t6zo.height = H;
-    const k2f2 = p2t6zo.getContext("2d");
+    const qa5esc2 = document.createElement("canvas");
+    qa5esc2.width = W; qa5esc2.height = H;
+    const k2f2 = qa5esc2.getContext("2d");
     if ( !k2f2 ) return null;
     const tahaq = k2f2.createImageData(W, H);
     const dat = tahaq.data;
@@ -922,9 +922,9 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
       }
     }
     k2f2.putImageData(tahaq, 0o0, 0o0);
-    lokalaTeroKanvaso = p2t6zo;
+    lokalaTeroKanvaso = qa5esc2;
     lokalaTeroKlosilo = klosilo;
-    return p2t6zo;
+    return qa5esc2;
   }
 
   function k2fLokalaMapo( k2f2: CanvasRenderingContext2D, sefini: number, l6da: number ): void {
@@ -1276,18 +1276,18 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
   }
 
   function k2fPuf2Bal2(): void {
-    if ( !puf2Bal2P2t6zo || !puf2Bal2Kuns2bana || ( !xokafitaBal2 && !planedaKrado ) ) return;
+    if ( !puf2Bal2Qa5esc2 || !puf2Bal2Kuns2bana || ( !xokafitaBal2 && !planedaKrado ) ) return;
     const tif = tbo(performance.now());
     if ( tif - tlakakaiPuf2Bal2Tif < PUF2BAL2STIH2 ) return;
     tlakakaiPuf2Bal2Tif = tif;
-    const p2t6zoKek = puf2Bal2P2t6zo;
+    const qa5esc2Kek = puf2Bal2Qa5esc2;
     const k2f2 = puf2Bal2Kuns2bana;
-    const sefini = p2t6zoKek.clientWidth || innerWidth;
-    const l6da = p2t6zoKek.clientHeight || innerHeight;
+    const sefini = qa5esc2Kek.clientWidth || innerWidth;
+    const l6da = qa5esc2Kek.clientHeight || innerHeight;
     const puf2Vem2 = Math.min(0o2, Math.max(0o1, devicePixelRatio || 0o1));
     const puf2Sefini = Math.round(sefini * puf2Vem2), puf2L6da = Math.round(l6da * puf2Vem2);
-    if ( p2t6zoKek.width !== puf2Sefini || p2t6zoKek.height !== puf2L6da ) {
-      p2t6zoKek.width = puf2Sefini; p2t6zoKek.height = puf2L6da;
+    if ( qa5esc2Kek.width !== puf2Sefini || qa5esc2Kek.height !== puf2L6da ) {
+      qa5esc2Kek.width = puf2Sefini; qa5esc2Kek.height = puf2L6da;
     }
     k2f2.setTransform(puf2Vem2, 0o0, 0o0, puf2Vem2, 0o0, 0o0);
     k2f2.imageSmoothingEnabled = true;
@@ -1295,7 +1295,7 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
     if ( planedaKrado ) {
       k2f2.save();
       k2f2.setTransform(0o1, 0o0, 0o0, 0o1, 0o0, 0o0);
-      k2f2.clearRect(0o0, 0o0, p2t6zoKek.width, p2t6zoKek.height);
+      k2f2.clearRect(0o0, 0o0, qa5esc2Kek.width, qa5esc2Kek.height);
       k2f2.restore();
       k2fPlanedo(k2f2, sefini, l6da);
     } else {
@@ -1399,21 +1399,21 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
       sax0ba();
       return;
     }
-    if ( !puf2Bal2P2t6zo ) {
-      const p2t6zoKek = document.createElement("canvas");
-      p2t6zoKek.id = "puf2Bal2P2t6zo";
-      p2t6zoKek.width = innerWidth;
-      p2t6zoKek.height = innerHeight;
-      puf2Bal2P2t6zo = p2t6zoKek;
-      puf2Bal2Kuns2bana = p2t6zoKek.getContext("2d");
-      if ( !puf2Bal2Kuns2bana ) { console.warn("( ʃэ ɭʃɔ }ʃᴜ }ʃꞇ ) ſןᴜ j͐ʃэ ʌ ſɟᴜ ſȷᴜɔ˞ ʌ ꞙɭɔ ʌ ſɭ,ɔ ſ͔ɭɔ ( 2D )"); puf2Bal2P2t6zo = null; return; }
-      p2t6zoKek.addEventListener("wheel", ( kekCal ) => {
+    if ( !puf2Bal2Qa5esc2 ) {
+      const qa5esc2Kek = document.createElement("canvas");
+      qa5esc2Kek.id = "puf2Bal2Qa5esc2";
+      qa5esc2Kek.width = innerWidth;
+      qa5esc2Kek.height = innerHeight;
+      puf2Bal2Qa5esc2 = qa5esc2Kek;
+      puf2Bal2Kuns2bana = qa5esc2Kek.getContext("2d");
+      if ( !puf2Bal2Kuns2bana ) { console.warn("( ʃэ ɭʃɔ }ʃᴜ }ʃꞇ ) ſןᴜ j͐ʃэ ʌ ſɟᴜ ſȷᴜɔ˞ ʌ ꞙɭɔ ʌ ſɭ,ɔ ſ͔ɭɔ ( 2D )"); puf2Bal2Qa5esc2 = null; return; }
+      qa5esc2Kek.addEventListener("wheel", ( kekCal ) => {
         kekCal.preventDefault();
         const vem2Tbo = kekCal.deltaMode === 0o1 ? kekCal.deltaY * 0o20 : kekCal.deltaY;
         if ( planedaKrado ) {
           planedaZomo = Math.max(0o1/0o2, Math.min(planedaZomoMaks(), planedaZomo * Math.exp(-vem2Tbo * 0o1/0o1000)));
           kaltokPlataPan();
-          certiLokalan(p2t6zoKek.clientWidth || innerWidth, p2t6zoKek.clientHeight || innerHeight);
+          certiLokalan(qa5esc2Kek.clientWidth || innerWidth, qa5esc2Kek.clientHeight || innerHeight);
           s2kantaPuf2Bal2();
           return;
         }
@@ -1422,7 +1422,7 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
       }, { passive: false });
       const b6teqBal2 = ( dx: number, dy: number ) => {
         if ( planedaKrado ) {
-          const w = p2t6zoKek.clientWidth || innerWidth, h = p2t6zoKek.clientHeight || innerHeight;
+          const w = qa5esc2Kek.clientWidth || innerWidth, h = qa5esc2Kek.clientHeight || innerHeight;
           certiLokalan(w, h);
           if ( lokalaAktiva ) {
             const halfH = DETALDUONO * DETALZOMO / planedaZomo;
@@ -1447,8 +1447,8 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
           s2kantaPuf2Bal2();
           return;
         }
-        const kaltokVem2 = ( 0o2 * puf2Bal2P2somani ) / ( p2t6zoKek.clientHeight || innerHeight );
-        const p6zukPlosteq = ( p2t6zoKek.clientWidth || innerWidth ) / ( p2t6zoKek.clientHeight || innerHeight );
+        const kaltokVem2 = ( 0o2 * puf2Bal2P2somani ) / ( qa5esc2Kek.clientHeight || innerHeight );
+        const p6zukPlosteq = ( qa5esc2Kek.clientWidth || innerWidth ) / ( qa5esc2Kek.clientHeight || innerHeight );
         const hw = puf2Bal2P2somani * p6zukPlosteq, hh = puf2Bal2P2somani;
         const kaltokPlosteq = ( sost2: number, p2somani: number ) => {
           const tsiike = -bal2P2somaniKxe + p2somani, puf2 = bal2P2somaniKxe - p2somani;
@@ -1458,23 +1458,23 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
         bal2PanL6da = kaltokPlosteq(bal2L6da + bal2PanL6da + dy * kaltokVem2, hh) - bal2L6da;
         s2kantaPuf2Bal2();
       };
-      ts2na(p2t6zoKek, {
+      ts2na(qa5esc2Kek, {
         ts2naB6teq: b6teqBal2,
         ts2naVekep2: ( peH6kuni, sef4 ) => {
           if ( peH6kuni <= 0o0 || sef4 <= 0o0 ) return;
           if ( planedaKrado ) {
             planedaZomo = Math.max(0o1/0o2, Math.min(planedaZomoMaks(), planedaZomo * sef4 / peH6kuni));
             kaltokPlataPan();
-            certiLokalan(p2t6zoKek.clientWidth || innerWidth, p2t6zoKek.clientHeight || innerHeight);
+            certiLokalan(qa5esc2Kek.clientWidth || innerWidth, qa5esc2Kek.clientHeight || innerHeight);
           } else {
             puf2Bal2P2somani = Math.max(AP2SOMANISAXE, Math.min(AP2SOMANIPLOSTEQ, puf2Bal2P2somani * peH6kuni / sef4));
           }
           s2kantaPuf2Bal2();
         },
       });
-      p2t6zoKek.addEventListener("dblclick", () => {
+      qa5esc2Kek.addEventListener("dblclick", () => {
         if ( planedaKrado ) {
-          const w = p2t6zoKek.clientWidth || innerWidth, h = p2t6zoKek.clientHeight || innerHeight;
+          const w = qa5esc2Kek.clientWidth || innerWidth, h = qa5esc2Kek.clientHeight || innerHeight;
           if ( planedaZomo >= DETALZOMO && lokalaAktiva ) {
             planedaZomo = 0o1;
             lokalaAktiva = false;
@@ -1509,9 +1509,9 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
         globoLon = 0o0; globoLat = 0o1/0o4;
       }
       planedaGlobo = null; planedaGloboKlosilo = "";
-      kubapuc2qx2t2.classList.add("planedo");
       const grupo = document.getElementById("kubapuc2qx2t2PlanedoSukf2q");
       if ( grupo ) {
+        k2reiPlanedo(true);
         grupo.innerHTML = "";
         const opcioj = [
           { modo: "globo" as const, simbolo: "◉", ksaka: "planedoGlobo" },
@@ -1519,7 +1519,6 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
         ];
         for ( const opcio of opcioj ) {
           const but = document.createElement("button");
-          but.className = "n2tase";
           but.textContent = opcio.simbolo;
           but.setAttribute("data-oskakefani-aria", opcio.ksaka);
           but.setAttribute("aria-label", skakef(opcio.ksaka));
@@ -1541,32 +1540,32 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
       }
     }
     s2kantaPuf2Bal2();
-    document.getElementById("kubapuc2qx2t2Ksaka")!.textContent = skakef("hate2Bal2");
-    document.getElementById("kubapuc2qx2t2Teru")!.textContent = "";
-    kubapuc2qx2t2HatC2h2.innerHTML = "";
-    kubapuc2qx2t2.appendChild(puf2Bal2P2t6zo);
-    kubapuc2qx2t2.classList.add("bal2");
+    kubapuc2qx2t2Kix2.appendChild(puf2Bal2Qa5esc2);
     bal2Ce3e = true;
     cac2w2q.setAttribute("aria-pressed", "true");
-    kubapuc2qx2t2.classList.add("laqazi");
+    kubapuc2qx2t2.classList.add("a3e");
     k2reiVacepu();
+  }
+  function k2reiPlanedo( planedo: boolean ): void {
+    for ( const [ kfeId, nece3e ] of [ [ "PlanedoSukf2q", !planedo ], [ "QoxaSukf2q", planedo ], [ "Cac2w2q", planedo ] ] as const ) {
+      const kfeKek = document.getElementById("kubapuc2qx2t2" + kfeId);
+      if ( kfeKek ) kfeKek.hidden = nece3e;
+    }
   }
   function nece3eBal2(): void {
     bal2Ce3e = false;
     lokalaAktiva = false;
     cac2w2q.setAttribute("aria-pressed", "false");
-    kubapuc2qx2t2.classList.remove("bal2");
-    kubapuc2qx2t2.classList.remove("planedo");
-    kubapuc2qx2t2.classList.remove("laqazi");
-    puf2Bal2P2t6zo?.remove();
-    puf2Bal2P2t6zo = null;
+    kubapuc2qx2t2.classList.remove("a3e");
+    k2reiPlanedo(false);
+    puf2Bal2Qa5esc2?.remove();
+    puf2Bal2Qa5esc2 = null;
     puf2Bal2Kuns2bana = null;
   }
   const kubapuc2qx2t2QoxaSukf2q = document.getElementById("kubapuc2qx2t2QoxaSukf2q");
   if ( kubapuc2qx2t2QoxaSukf2q ) {
     for ( const sukf2q of QOXASUKF2QJ ) {
       const ca12na = document.createElement("button");
-      ca12na.className = "n2tase";
       ca12na.textContent = sukf2q.kp6te;
       ca12na.setAttribute("data-oskakefani-aria", sukf2q.ksaka);
       ca12na.setAttribute("aria-label", skakef(sukf2q.ksaka));

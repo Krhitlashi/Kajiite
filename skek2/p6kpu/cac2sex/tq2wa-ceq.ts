@@ -1,6 +1,6 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ɭʃȝɹ ᶅſᴜ ʌ ſɟɔȝ 📃 ⧽≻
 
-import { kf2P2t6zoTahaq } from "./pukek.js";
+import { kf2Qa5esc2Tahaq } from "./pukek.js";
 import * as THREE from "three";
 
 interface Tq2waCeqN2k {
@@ -10,7 +10,7 @@ interface Tq2waCeqN2k {
 export function kf2Tq2waCeqCac2sex( tafkaqCeq: Tq2waCeqN2k ): THREE.CanvasTexture {
   const { sahakani, qan2kZKef, t2banuKox2q, t2banuQan2kZ } = tafkaqCeq;
   const pal6W = 0o400, pal6H = 0o1000;
-  return kf2P2t6zoTahaq(pal6W, pal6H, ( kuns2bana ) => {
+  return kf2Qa5esc2Tahaq(pal6W, pal6H, ( kuns2bana ) => {
     const ar2ha = kuns2bana.createLinearGradient(0o0, 0o0, pal6W, 0o0);
     ar2ha.addColorStop(0o0, "#90a8b0");
     ar2ha.addColorStop(0o14/0o100, "#688890");

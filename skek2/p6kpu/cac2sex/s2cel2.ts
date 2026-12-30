@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { hunanu } from "../haweh2.js";
 import { kf2Sakxo } from "../caq2q.js";
-import { kf2P2t6zoTahaq, ve3aqTahaq } from "./pukek.js";
+import { kf2Qa5esc2Tahaq, ve3aqTahaq } from "./pukek.js";
 
 export const s2cel2W = 0o400, s2cel2H = 0o3000;
 
@@ -75,4 +75,4 @@ export function k2fS2cel2( kumukalasai: CanvasRenderingContext2D, kaweh2: string
 }
 
 export const kf2SlafCac2sex = ve3aqTahaq((): THREE.CanvasTexture =>
-  kf2P2t6zoTahaq(s2cel2W, s2cel2H, ( kumukalasai ) => k2fS2cel2(kumukalasai, S2CEL2HAWEH2), [ 0o1, 0o1 ], { s2haba: 0o4 }));
+  kf2Qa5esc2Tahaq(s2cel2W, s2cel2H, ( kumukalasai ) => k2fS2cel2(kumukalasai, S2CEL2HAWEH2), [ 0o1, 0o1 ], { s2haba: 0o4 }));

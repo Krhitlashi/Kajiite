@@ -65,9 +65,9 @@ export function tamc2kHakneceElHak6h6(
   const rez = new Map<string, K6h6N2k[]>();
   const pusxu = ( ca3aq: string, n2kKek: K6h6N2k ): void => {
     if ( n2kKek[0o0] * n2kKek[0o0] + n2kKek[0o1] * n2kKek[0o1] < 0o1/0o100 ) return;
-    const ca1ara = rez.get(ca3aq);
-    if ( !ca1ara ) { rez.set(ca3aq, [ n2kKek ]); return; }
-    if ( !ca1ara.some(n2kSaxe => n2kSaxe[0o0] * n2kKek[0o0] + n2kSaxe[0o1] * n2kKek[0o1] > VEB6KEKASAMADIREKTO) ) ca1ara.push(n2kKek);
+    const oxemani = rez.get(ca3aq);
+    if ( !oxemani ) { rez.set(ca3aq, [ n2kKek ]); return; }
+    if ( !oxemani.some(n2kSaxe => n2kSaxe[0o0] * n2kKek[0o0] + n2kSaxe[0o1] * n2kKek[0o1] > VEB6KEKASAMADIREKTO) ) oxemani.push(n2kKek);
   };
   for ( const [ pukazSefini, pukazL6da ] of n2k ) {
     const ca3aq = pukazSefini + "," + pukazL6da;

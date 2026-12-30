@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { kf2QoxaK6h6, kf2K6h6Hapukek } from "./habakawe-katoma.js";
 import { tlunakXa3eK6liqC2q } from "../../pudal/xa3e/xa3e-k6liq.js";
 
-function kf2C2qKawoni(ka5ik: number, kof: number): THREE.ExtrudeGeometry {
+function kf2C2qQoxa(ka5ik: number): THREE.Shape {
   const c2q = ka5ik * 0o1/0o4, k = ka5ik - c2q;
   const qoxa = new THREE.Shape();
   qoxa.moveTo(c2q, -k);
@@ -17,6 +17,13 @@ function kf2C2qKawoni(ka5ik: number, kof: number): THREE.ExtrudeGeometry {
   qoxa.lineTo(-c2q, -k);
   qoxa.quadraticCurveTo(0o0, -ka5ik, c2q, -k);
   qoxa.closePath();
+  return qoxa;
+}
+
+// ⟨ ſɭэ ֭ſɭэ ʌ ᶅſɔ ɽ͑ʃ'ɔ 📃 ⟩
+function kf2C2qKawoni(ka5ik: number, kof: number, h6k6Ka5ik = 0o0): THREE.ExtrudeGeometry {
+  const qoxa = kf2C2qQoxa(ka5ik);
+  if ( h6k6Ka5ik > 0o0 ) qoxa.holes.push(new THREE.Path(kf2C2qQoxa(h6k6Ka5ik).getPoints(0o14).reverse()));
   return new THREE.ExtrudeGeometry(qoxa, { depth: kof, bevelEnabled: false });
 }
 
@@ -46,12 +53,9 @@ export function vepaqXalKawoniQoxa(
     const orienti = s2sabo.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 0o2, 0o0, 0o0)));
     const qox2n2k = new THREE.Matrix4().makeRotationFromQuaternion(orienti).setPosition(x, y, z);
 
-    habakaweKatoma.tlunakani(kf2C2qKawoni(0o300, 0o20), subaPukek, qox2n2k);
-
-    const bordoMatrico = qox2n2k.clone().multiply(new THREE.Matrix4().makeTranslation(0o0, 0o0, 0o20));
-    habakaweKatoma.tlunakani(kf2C2qKawoni(0o250, 0o20), subaPukek, bordoMatrico);
-
-    habakaweKatoma.tlunakani(kf2C2qKawoni(0o220, 0o20), teruPukek, bordoMatrico);
+    const kawoniP6kpu = new THREE.Matrix4().makeTranslation(0o0, 0o0, -0o20);
+    habakaweKatoma.tlunakani(kf2C2qKawoni(0o300, 0o40, 0o250), subaPukek, qox2n2k.clone().multiply(kawoniP6kpu));
+    habakaweKatoma.tlunakani(kf2C2qKawoni(0o250, 0o40), teruPukek, qox2n2k.clone().multiply(kawoniP6kpu));
   }
   habakaweKatoma.veb6kek(qena, false);
   return haqar;

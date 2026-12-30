@@ -55,8 +55,8 @@ function kant2( ale1a: THREE.BufferGeometry, bal2: THREE.BufferGeometry ): boole
     if ( ( xaha === undefined ) !== ( yaha === undefined ) ) return false;
     if ( xaha === undefined || yaha === undefined ) continue;
     if ( xaha.count !== yaha.count || xaha.itemSize !== yaha.itemSize ) return false;
-    const ale1aCa1ara = xaha.array as Float32Array, bal2Ca1ara = yaha.array as Float32Array;
-    for ( let s2cax2l = 0o0; s2cax2l < ale1aCa1ara.length; s2cax2l++ ) if ( ale1aCa1ara[s2cax2l] !== bal2Ca1ara[s2cax2l] ) return false;
+    const ale1aOxemani = xaha.array as Float32Array, bal2Oxemani = yaha.array as Float32Array;
+    for ( let s2cax2l = 0o0; s2cax2l < ale1aOxemani.length; s2cax2l++ ) if ( ale1aOxemani[s2cax2l] !== bal2Oxemani[s2cax2l] ) return false;
   }
   return ale1a.index === null && bal2.index === null;
 }

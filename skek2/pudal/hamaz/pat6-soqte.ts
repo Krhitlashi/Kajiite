@@ -1,4 +1,4 @@
-// ≺⧼ ſןᴜ ɭʃэ ɭʃɔ ʌ ſןᴜ ɭʃэ ʌ j͑ʃɜ ſ͕ɭƨɔ 🥾 ⧽≻
+// ≺⧼ ſןᴜ ɭʃэ ɭʃɔ ʌ ſןᴜ ɭʃэ ʌ j͑ʃɜȝ ɭʃɔ 🥾 ⧽≻
 import * as THREE from "three";
 import { n2kFkabe } from "./haqoxa.js";
 import { HAN2KKUKO1U, HAN2KTAFNASCE, HAN2KTIKPAT6, kf2CeqTlunak, s2karanuVem2, vefalVu } from "./han2k.js";
@@ -6,7 +6,7 @@ import type { CeqHax2pa, N2k3, S2karanu } from "./han2k.js";
 import { NASCESEFI, TIKPAT6JUFU } from "./havecax2l.js";
 import { qoxHax2pa } from "./soq.js";
 
-type Pat6Qaroxema = readonly [ hax2paKek: number, kabJufu: number, kabL6da: number, ctaJufu: number, ctaL6da: number, sefi: number ];
+type Pat6Qaroxema = readonly [ hax2paKek: number, kaqaniJufu: number, kaqaniL6da: number, teruJufu: number, teruL6da: number, sefi: number ];
 
 // ⟪ ſןᴜ ɭʃэ ɭʃɔ 🥾 ⟫
 
@@ -25,29 +25,29 @@ function pat6S2karanu( kek: number, l6da: number, jufu: number ): S2karanu {
 }
 
 // ⟨ ſןᴜ ɭʃэ ʌ }ʃɹƽ 📃 ⟩
-function pat6N2k( hax2paKek: number, tafkaq: number, h6tuni = 0o0 ): N2k3 {
-  const [ , kabJufu, kabL6da, ctaJufu, ctaL6da, sefi ] = vefalVu(PAT6QAROXEMA, hax2paKek);
-  const [ sefiVem2, ctaVem2 ] = n2kFkabe(tafkaq, 0o1, 0o1, 0o13/0o4);
-  const h6tuniL2ha = Math.hypot(ctaJufu - kabJufu, ctaL6da - kabL6da) / 0o2;
-  const vem2 = ctaVem2 * ( 0o1 + h6tuni / h6tuniL2ha );
-  return [ sefiVem2 * ( sefi + h6tuni ), ( kabL6da + ctaL6da ) / 0o2 + ( ctaL6da - kabL6da ) / 0o2 * vem2,
-    ( kabJufu + ctaJufu ) / 0o2 + ( ctaJufu - kabJufu ) / 0o2 * vem2 ];
+function pat6N2k( hax2paKek: number, tafkaq: number, h6kuni = 0o0 ): N2k3 {
+  const [ , kaqaniJufu, kaqaniL6da, teruJufu, teruL6da, sefi ] = vefalVu(PAT6QAROXEMA, hax2paKek);
+  const [ sefiVem2, teruVem2 ] = n2kFkabe(tafkaq, 0o1, 0o1, 0o13/0o4);
+  const h6kuniL2ha = Math.hypot(teruJufu - kaqaniJufu, teruL6da - kaqaniL6da) / 0o2;
+  const vem2 = teruVem2 * ( 0o1 + h6kuni / h6kuniL2ha );
+  return [ sefiVem2 * ( sefi + h6kuni ), ( kaqaniL6da + teruL6da ) / 0o2 + ( teruL6da - kaqaniL6da ) / 0o2 * vem2,
+    ( kaqaniJufu + teruJufu ) / 0o2 + ( teruJufu - kaqaniJufu ) / 0o2 * vem2 ];
 }
 
-const sefiH6tuni = ( kek: number, hakuk: N2k3[] ): N2k3[] =>
+const sefiH6kuni = ( kek: number, hakuk: N2k3[] ): N2k3[] =>
   hakuk.map(( [ sefi, l6da, jufu ] ) => [ sefi + ( kek === 0o0 ? -NASCESEFI : NASCESEFI ), l6da, jufu ]);
 
-export function kf2Pat6Hakek(): { pat6: THREE.BufferGeometry; tokhaxHakek: THREE.BufferGeometry } {
-  const pat6 = kf2CeqTlunak(), tokhax = kf2CeqTlunak();
+export function kf2Pat6Hakek(): { pat6: THREE.BufferGeometry; tokhaxesaiHakek: THREE.BufferGeometry } {
+  const pat6 = kf2CeqTlunak(), tokhaxesai = kf2CeqTlunak();
   const kf2Hax2pa = ( kek: number, hakuk: N2k3[] ): CeqHax2pa => {
     const sost2L6da = hakuk.reduce(( l2ha, n2k ) => l2ha + n2k[0o1], 0o0) / hakuk.length;
     const sost2Jufu = hakuk.reduce(( l2ha, n2k ) => l2ha + n2k[0o2], 0o0) / hakuk.length;
-    return { hakuk: sefiH6tuni(kek, hakuk), vem2: 0o0, s2karanu: pat6S2karanu(kek, sost2L6da, sost2Jufu) };
+    return { hakuk: sefiH6kuni(kek, hakuk), vem2: 0o0, s2karanu: pat6S2karanu(kek, sost2L6da, sost2Jufu) };
   };
-  const fkabeN2k = ( hax2paKek: number, h6tuni: number, l6daH6tuni = 0o0 ): N2k3[] =>
+  const fkabeN2k = ( hax2paKek: number, h6kuni: number, l6daH6kuni = 0o0 ): N2k3[] =>
     Array.from({ length: PAT6VEK2FE + 0o1 }, ( s2tona, bahaskek2 ) => {
-      const [ sefi, l6da, jufu ] = pat6N2k(hax2paKek, ( bahaskek2 % PAT6VEK2FE ) / PAT6VEK2FE * Math.PI * 0o2, h6tuni);
-      return [ sefi, l6da + l6daH6tuni, jufu ];
+      const [ sefi, l6da, jufu ] = pat6N2k(hax2paKek, ( bahaskek2 % PAT6VEK2FE ) / PAT6VEK2FE * Math.PI * 0o2, h6kuni);
+      return [ sefi, l6da + l6daH6kuni, jufu ];
     });
 
   for ( let kek = 0o0; kek < 0o2; kek++ ) {
@@ -55,12 +55,12 @@ export function kf2Pat6Hakek(): { pat6: THREE.BufferGeometry; tokhaxHakek: THREE
     pat6.tlunak([ ...hahax2pa, qoxHax2pa(hahax2pa[hahax2pa.length - 0o1]) ]);
 
     // ⟨ ſןᴜ ɭʃэ ʌ j͑ʃɜȝ ɭʃɔ 📃 ⟩
-    const LAZATLAKA: [ h6tuni: number, l6da: number ][] = [
+    const TOKHAXESAIN2K: [ h6kuni: number, l6da: number ][] = [
       [ -0o72/0o100, -0o3 ], [ -0o72/0o100, 0o1/0o4 ], [ -0o1/0o2, 0o46/0o100 ], [ 0o0, 0o52/0o100 ], [ 0o23/0o100, 0o315/0o1000 ], [ 0o35/0o100, -0o1/0o4 ], [ 0o35/0o100, -0o5/0o4 ], [ 0o23/0o100, -0o7/0o4 ], [ -0o63/0o1000, -0o2 ],
     ];
-    const lazaHakuk = LAZATLAKA.map(( [ h6tuni, l6da ] ) => kf2Hax2pa(kek, fkabeN2k(0o0, h6tuni, l6da)));
-    tokhax.tlunak(lazaHakuk);
-    pat6.tlunak([ lazaHakuk[0o0], qoxHax2pa(lazaHakuk[0o0]) ], -0o1);
+    const tokhaxesaiHakuk = TOKHAXESAIN2K.map(( [ h6kuni, l6da ] ) => kf2Hax2pa(kek, fkabeN2k(0o0, h6kuni, l6da)));
+    tokhaxesai.tlunak(tokhaxesaiHakuk);
+    pat6.tlunak([ tokhaxesaiHakuk[0o0], qoxHax2pa(tokhaxesaiHakuk[0o0]) ], -0o1);
 
     // ⟨ ſןᴜ ɭʃэ ʌ ſɭɜ ſɭ,w 📃 ⟩
     const KOZUQAROXEMA: [ jufu: number, sefi: number ][] = [
@@ -70,18 +70,18 @@ export function kf2Pat6Hakek(): { pat6: THREE.BufferGeometry; tokhaxHakek: THREE
       const [ kozuSefi, kozuL6da ] = n2kFkabe(( bahaskek2 % PAT6VEK2FE ) / PAT6VEK2FE * Math.PI * 0o2, sefi, 0o72/0o100, 0o5);
       return [ kozuSefi, 0o72/0o100 + kozuL6da, jufu ] as N2k3;
     })));
-    tokhax.tlunak([ qoxHax2pa(kozu[0o0]), ...kozu, qoxHax2pa(kozu[kozu.length - 0o1]) ]);
+    tokhaxesai.tlunak([ qoxHax2pa(kozu[0o0]), ...kozu, qoxHax2pa(kozu[kozu.length - 0o1]) ]);
 
     // ⟨ ſןᴜ ɭʃэ ʌ ſɭɔƽ 📃 ⟩
-    const LUPVEK2FE = 0o40;
-    const lupTlaka: [ number, number ][] = [ [ -0o35/0o100, -0o1/0o4 ], [ -0o315/0o1000, 0o35/0o100 ], [ 0o315/0o1000, 0o35/0o100 ], [ 0o35/0o100, -0o1/0o4 ] ];
-    const lup = lupTlaka.map(( [ sefiVem2, h6tuni ] ) => Array.from({ length: LUPVEK2FE + 0o1 }, ( s2tona, bahaskek2 ) => {
-      const [ sefi, jufu ] = n2kFkabe(( bahaskek2 % LUPVEK2FE ) / LUPVEK2FE * Math.PI * 0o2, 0o50/0o100 + sefiVem2 / 0o4, 0o135/0o100 + sefiVem2, 0o3);
-      return pat6N2k(0o35/0o4 - jufu, Math.PI / 0o2 - sefi, h6tuni);
+    const C2QVEK2FE = 0o40;
+    const c2qN2k: [ number, number ][] = [ [ -0o35/0o100, -0o1/0o4 ], [ -0o315/0o1000, 0o35/0o100 ], [ 0o315/0o1000, 0o35/0o100 ], [ 0o35/0o100, -0o1/0o4 ] ];
+    const c2qHakuk = c2qN2k.map(( [ sefiVem2, h6kuni ] ) => Array.from({ length: C2QVEK2FE + 0o1 }, ( s2tona, bahaskek2 ) => {
+      const [ sefi, jufu ] = n2kFkabe(( bahaskek2 % C2QVEK2FE ) / C2QVEK2FE * Math.PI * 0o2, 0o50/0o100 + sefiVem2 / 0o4, 0o135/0o100 + sefiVem2, 0o3);
+      return pat6N2k(0o35/0o4 - jufu, Math.PI / 0o2 - sefi, h6kuni);
     }));
-    const lupHax2pa = lup.map(( hakuk ): CeqHax2pa => ( { hakuk: sefiH6tuni(kek, hakuk), vem2: 0o0,
+    const c2qHax2pa = c2qHakuk.map(( hakuk ): CeqHax2pa => ( { hakuk: sefiH6kuni(kek, hakuk), vem2: 0o0,
       s2karanu: pat6S2karanu(kek, 0o5, TIKPAT6JUFU - 0o1) } ));
-    tokhax.tlunak([ ...lupHax2pa, lupHax2pa[0o0] ], -0o1);
+    tokhaxesai.tlunak([ ...c2qHax2pa, c2qHax2pa[0o0] ], -0o1);
   }
-  return { pat6: pat6.kf2Ceq(), tokhaxHakek: tokhax.kf2Ceq() };
+  return { pat6: pat6.kf2Ceq(), tokhaxesaiHakek: tokhaxesai.kf2Ceq() };
 }

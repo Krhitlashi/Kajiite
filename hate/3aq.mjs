@@ -9,12 +9,12 @@ const HAZACE = fileURLToPath(new URL("..", import.meta.url));
 const KANTA = join(HAZACE, "kanta");
 
 // ⟪ ſɭэ ᶗ‹ , 📃 ⟫
-const caqavop2Ca1ara = JSON.parse(await readFile(join(KANTA, "mut6q-havop2", "caqavop2-ca1ara.json"), "utf8"));
-const hacaqavop2 = caqavop2Ca1ara.k2fe;
+const caqavop2Oxemani = JSON.parse(await readFile(join(KANTA, "mut6q-havop2", "caqavop2-oxemani.json"), "utf8"));
+const hacaqavop2 = caqavop2Oxemani.k2fe;
 const k2feKsaka = Object.keys(hacaqavop2).map(caqavop2 => caqavop2.replace(/\.ts$/, ""));
 // ⟪ ſɭэ ᶗ‹ , 📃 ⟫
-const HASUKF2QANICA1ARA = {
-  "bal2.ts": caqavop2Ca1ara.ca1ara["bal2.ts"],
+const HASUKF2QANIOXEMANI = {
+  "bal2.ts": caqavop2Oxemani.oxemani["bal2.ts"],
   "kxe.ts": [ new RegExp("^export \\* from \"\\./[a-z0-9\\-]+/(" + k2feKsaka.join("|") + ")\\.js\";", "m") ],
 };
 
@@ -36,7 +36,7 @@ function caqavop2Hasukf2qani(caqavop2) {
   const k2feRuva = /^mut6q-havop2\/([a-z0-9\-]{1,40})\/([a-z0-9\-]+\.ts)$/.exec(caqavop2);
   if ( k2feRuva ) return hacaqavop2[k2feRuva[0o2]] ?? null;
   const hasozaRuva = /^mut6q-havop2\/([a-z0-9\-]+\.ts)$/.exec(caqavop2);
-  if ( hasozaRuva ) return HASUKF2QANICA1ARA[hasozaRuva[0o1]] ?? null;
+  if ( hasozaRuva ) return HASUKF2QANIOXEMANI[hasozaRuva[0o1]] ?? null;
   return null;
 }
 function s2l2meK2fe(caqavop2, k2feCa3aq) {

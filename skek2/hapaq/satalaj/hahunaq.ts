@@ -18,9 +18,9 @@ export const HAVEM2K2FE: Record<string, number> = {
 
 export interface VepaqSpec { x: number; z: number; type: string; name: string; havem2: number; w: number; d: number; b6k61oL6da: number; psaz?: number; b6k61oL6daSub?: number; rot: number; fixed?: string; h0?: number; diamond?: boolean; flugoY?: number; }
 
-const paqMaterialaStoko = new Map<string, THREE.MeshStandardMaterial>();
+const paqMaterialaTlaq = new Map<string, THREE.MeshStandardMaterial>();
 export function paqPukek(ca3aq: string, kf2: () => THREE.MeshStandardMaterial): THREE.MeshStandardMaterial {
-  let pukekVop2 = paqMaterialaStoko.get(ca3aq);
-  if ( !pukekVop2 ) { pukekVop2 = kf2(); paqMaterialaStoko.set(ca3aq, pukekVop2); }
+  let pukekVop2 = paqMaterialaTlaq.get(ca3aq);
+  if ( !pukekVop2 ) { pukekVop2 = kf2(); paqMaterialaTlaq.set(ca3aq, pukekVop2); }
   return pukekVop2;
 }

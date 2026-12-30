@@ -11,7 +11,6 @@ import {
 } from "./hunaq.js";
 import type { Hunaq, HunaqHat, PudalMut6q } from "./hunaq.js";
 import { kf2Thala, kf2KsakaSak } from "./thala.js";
-import { tsekePudal } from "./pudal.js";
 import { vefalAktivanId } from "./nala.js";
 
 export { HAPAQHAXE, HAPUDAL, m7xCatlaq } from "./hunaq.js";
@@ -52,7 +51,7 @@ export function catsaraCax2l( kfeni: HTMLElement, cax2l: string ): void {
   });
   kfeni.querySelectorAll("[data-qaroxema]").forEach(qaroxemaSak => {
     const qaroxema = qaroxemaSak as HTMLElement;
-    qaroxema.style.display = qaroxema.dataset.qaroxema === cax2l ? "" : "none";
+    qaroxema.hidden = qaroxema.dataset.qaroxema !== cax2l;
   });
   k2reiHunaqKix2Kom2ani();
 }
@@ -135,32 +134,26 @@ export function kf2Skek2ſsara(
 }
 
 export function kf2PaqHaxeſsara(
-  ca1ara: HTMLElement, ku3aThala?: ( hunaq: Hunaq ) => void,
+  oxemani: HTMLElement, ku3aThala?: ( hunaq: Hunaq ) => void,
 ): void {
-  ca1ara.innerHTML = "";
+  oxemani.innerHTML = "";
   for ( const hunaq of vefalHunaqPaq() ) {
     const thala = kf2Thala(kf2KsakaSak(skakef(hunaq.key)), [
       kf2HunaqKix2(hunaq),
       kf2Lac2Sak(hunaq.lac2Key),
     ], ku3aThala ? () => ku3aThala(hunaq) : undefined, undefined, hunaq.weh2);
-    ca1ara.appendChild(thala);
+    oxemani.appendChild(thala);
   }
 }
 
 export interface VulaZegeniHasukf2qani {
   vop212nanu: HTMLElement;
-  vop2: HTMLElement;
-  paqſsara: HTMLElement;
-  m7xſsara: HTMLElement;
-  pudalſsara: HTMLElement;
-  skek2ſsara: HTMLElement;
   thalaKfe: HTMLElement;
   thalaKsaka: HTMLElement;
   thalaEtikedo: HTMLElement;
   thalaHavop2kekai: HTMLElement;
   thalaLac2: HTMLElement;
   thalaKu3a: HTMLElement;
-  laqaziHunaq: ( hunaq: Hunaq ) => void;
   ve3aqFal1iq: ( hunaq: VepaqSpec | null ) => void;
   ku3aPaq: ( hunaq: VepaqSpec ) => void;
 }
@@ -173,19 +166,12 @@ export interface VulaZegeni {
 
 export function kf2VulaZegeni( hasukf2qani: VulaZegeniHasukf2qani ): VulaZegeni {
   const {
-    vop212nanu, vop2, paqſsara, m7xſsara, pudalſsara, skek2ſsara,
+    vop212nanu,
     thalaKfe, thalaKsaka, thalaEtikedo, thalaHavop2kekai, thalaLac2, thalaKu3a,
-    laqaziHunaq, ve3aqFal1iq, ku3aPaq,
+    ve3aqFal1iq, ku3aPaq,
   } = hasukf2qani;
 
-  let cax2lSukf2qita = "paq";
-  let paqTlak2ita = false;
-  let m7xTlak2ita = false;
-  let pudalTlak2ita = false;
-  let skek2Tlak2ita = false;
-  let pudalNalaCa3aq = "";
-
-  const vop2S2k61o: S2k61o = kf2S2k61o("vop2", tlak2Vop2, tlak2Vop212nanu);
+  const vop2S2k61o: S2k61o = kf2S2k61o("vop2", undefined, tlak2Vop212nanu);
 
   function tlak2Vop212nanu() {
     vop212nanu.setAttribute("aria-pressed", String(vop2S2k61o.tsekeH6w6ita()));
@@ -199,51 +185,8 @@ export function kf2VulaZegeni( hasukf2qani: VulaZegeniHasukf2qani ): VulaZegeni 
   }
   vop212nanu.addEventListener("click", tsiinanusabosaiVop2);
 
-  ligiHavula(vop2, "paq", ( cax2l ) => {
-    cax2lSukf2qita = cax2l;
-    tlak2Cax2l(cax2l);
-  });
-  window.addEventListener("gaweVasaka", () => {
-    paqTlak2ita = false;
-    m7xTlak2ita = false;
-    pudalTlak2ita = false;
-    skek2Tlak2ita = false;
-    if ( vop2.classList.contains("laqazi") ) tlak2Vop2();
-  });
-
-  function tlak2Cax2l( cax2l: string ) {
-    if ( cax2l === "paq" ) {
-      if ( paqTlak2ita ) return;
-      paqTlak2ita = true;
-      kf2PaqHaxeſsara(paqſsara, laqaziHunaq);
-    } else if ( cax2l === "m7x" ) {
-      if ( m7xTlak2ita ) return;
-      m7xTlak2ita = true;
-      kf2M7xſsara(m7xſsara, laqaziHunaq);
-    } else if ( cax2l === "pudal" ) {
-      const nalaCa3aq = vefalAktivanId();
-      if ( pudalTlak2ita && nalaCa3aq === pudalNalaCa3aq ) return;
-      pudalTlak2ita = true;
-      pudalNalaCa3aq = nalaCa3aq;
-      kf2Pudalſsara(pudalſsara, laqaziHunaq, tsekePudal);
-    } else if ( cax2l === "skek2" ) {
-      if ( skek2Tlak2ita ) return;
-      skek2Tlak2ita = true;
-      kf2Skek2ſsara(skek2ſsara, laqaziHunaq);
-    } else {
-      return;
-    }
-    k2reiVacepu();
-  }
-
-  function tlak2Vop2() {
-    tlak2Cax2l(cax2lSukf2qita);
-    k2reiHunaqKix2Kom2ani();
-  }
-
   function laqaziThala(hunaq: VepaqSpec, tiparo: VepaqHunaq) {
     ve3aqFal1iq(hunaq);
-    thalaKu3a.style.display = "";
     thalaKsaka.textContent = paqKsaka(hunaq.name, hunaq.type);
     const tiparoKsaka = skakef(tiparo.labelKey);
     thalaEtikedo.textContent = tiparoKsaka;

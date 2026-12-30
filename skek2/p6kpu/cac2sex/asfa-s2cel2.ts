@@ -2,7 +2,7 @@
 
 import * as THREE from "three";
 import { hunanu } from "../haweh2.js";
-import { kf2P2t6zoTahaq, ve3aqTahaq } from "./pukek.js";
+import { kf2Qa5esc2Tahaq, ve3aqTahaq } from "./pukek.js";
 
 export const T6FSLAFSEFINI = 0o400, T6FSLAFL6DA = 0o4000;
 
@@ -63,7 +63,7 @@ export function k2fSost2cel2saiTanek(kuns2bana: CanvasRenderingContext2D, weh2Kf
 }
 
 export const qumuAsfaSlafCac2sex = ve3aqTahaq((): THREE.CanvasTexture => {
-  const cac2sex = kf2P2t6zoTahaq(T6FSLAFSEFINI, T6FSLAFL6DA, ( kuns2bana ) => {
+  const cac2sex = kf2Qa5esc2Tahaq(T6FSLAFSEFINI, T6FSLAFL6DA, ( kuns2bana ) => {
     k2fSost2cel2saiTanek(kuns2bana, ( l6daP6zukani ) =>
       slafZaceWeh2(l6daP6zukani).reduce(( weh2, weh2Kek ) => weh2 * 0x100 + ( ( weh2Kek + 0x28 ) & 0xf8 ), 0o0));
   }, [ 0o1, 0o1 ], { vas2flof: THREE.RepeatWrapping });

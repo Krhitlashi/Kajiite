@@ -1,14 +1,14 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ 📃 ⧽≻
 
 import { Habal2 } from "../../../kanta/mut6q-havop2/bal2.js";
-import caqavop2Ca1ara from "../../../kanta/mut6q-havop2/caqavop2-ca1ara.json" with { type: "json" };
+import caqavop2Oxemani from "../../../kanta/mut6q-havop2/caqavop2-oxemani.json" with { type: "json" };
 import { bal2DeS2kanta, vefalQoxaSukf2q } from "../../../kanta/mut6q-havop2/bal2-s2kanta.js";
 import { QOXA, qoxaPukazN2k, h6kuniQoxa, bsej2kuqQoxa } from "../../../skek2/p6kpu/mapqoxa.js";
 import { kf2Int16, kf2K6liq, kf2Bit3 } from "../../../kanta/mut6q-havop2/3ohk2ni52sai.js";
 import { catsaraHatsiqCsaRa, catsaraSukf2qitanTsiqCsaRa, catsaraTsiqSakataCsaRa, catsaraAkvanVem2CsaRa,
   tsasaVem2Vem2, hatsiq, s2tasTsasaS2tlohk2saiCsaRa, kx2K2feTsasa } from "./1asa.js";
-import { kf2Ca1araCsaRa, catsaraSukf2qitanCa1araCsaRa, tlak2Ca1araCatsara,
-  vepaqTom6Ca1ara, ca1ara } from "./hazace.js";
+import { kf2OxemaniCsaRa, catsaraSukf2qitanOxemaniCsaRa, tlak2OxemaniCatsara,
+  vepaqTom6Oxemani, oxemani } from "./hazace.js";
 import { catsaraKaxteCsaRa, catsaraSukf2qitanKaxteCsaRa, catsaraK6h6CsaRa, catsaraQakaj2CsaRa, sukf2qiKaxteCsaRa,
   tlak2K6h6HakamaCsaRa, kx2Hateru, hakaxte, hak6h6, haqakaj2, sukf2qitaKaxte } from "./haqox2n2k.js";
 import { tlak2N2k3D } from "./p6kpu.js";
@@ -37,10 +37,10 @@ export function K2fe(skek2: number): string {
   }
   return ( K2feNi < 0o0 ? "-" : "" ) + "ꞙɭ" + Math.abs(K2feNi).toString(0o10).replace( /[0-7]/g, KsoC => KNAK2FECAJASAI[ Number( KsoC ) ] ) + "/ꞙɭıɔɔ";
 }
-export function kalTok(Ca1araA: number, SkeK2B: number): number {
-  Ca1araA = Math.abs(Ca1araA); SkeK2B = Math.abs(SkeK2B);
-  while ( SkeK2B ) { const SkeK2R = Ca1araA % SkeK2B; Ca1araA = SkeK2B; SkeK2B = SkeK2R; }
-  return Ca1araA || 0o1;
+export function kalTok(OxemaniA: number, SkeK2B: number): number {
+  OxemaniA = Math.abs(OxemaniA); SkeK2B = Math.abs(SkeK2B);
+  while ( SkeK2B ) { const SkeK2R = OxemaniA % SkeK2B; OxemaniA = SkeK2B; SkeK2B = SkeK2R; }
+  return OxemaniA || 0o1;
 }
 export function kf2K2fe(skek2: number): string {
   const K2feNi = Math.round(skek2 * 0o100);
@@ -169,37 +169,37 @@ export function parzVem2(s2banani: string): any {
     const KsoC = s2banani[BaHaSkeK2];
     if ( KsoC === "{" ) {
       BaHaSkeK2++;
-      const Ca1ara: Record<string, unknown> = {};
+      const Oxemani: Record<string, unknown> = {};
       sp();
-      if ( s2banani[BaHaSkeK2] === "}" ) { BaHaSkeK2++; return Ca1ara; }
+      if ( s2banani[BaHaSkeK2] === "}" ) { BaHaSkeK2++; return Oxemani; }
       for ( ;; ) {
         sp();
-        if ( s2banani[BaHaSkeK2] === "}" ) { BaHaSkeK2++; return Ca1ara; }
+        if ( s2banani[BaHaSkeK2] === "}" ) { BaHaSkeK2++; return Oxemani; }
         const C2kLigo = KsoCsaRa();
         sp();
         if ( s2banani[BaHaSkeK2] !== ":" ) tlohk2nik2p2();
         BaHaSkeK2++;
-        Ca1ara[C2kLigo] = skek2();
+        Oxemani[C2kLigo] = skek2();
         sp();
         const SkeK2D = s2banani[BaHaSkeK2];
         if ( SkeK2D === "," ) { BaHaSkeK2++; continue; }
-        if ( SkeK2D === "}" ) { BaHaSkeK2++; return Ca1ara; }
+        if ( SkeK2D === "}" ) { BaHaSkeK2++; return Oxemani; }
         tlohk2nik2p2();
       }
     }
     if ( KsoC === "[" ) {
       BaHaSkeK2++;
-      const Ca1araA: unknown[] = [];
+      const OxemaniA: unknown[] = [];
       sp();
-      if ( s2banani[BaHaSkeK2] === "]" ) { BaHaSkeK2++; return Ca1araA; }
+      if ( s2banani[BaHaSkeK2] === "]" ) { BaHaSkeK2++; return OxemaniA; }
       for ( ;; ) {
         sp();
-        if ( s2banani[BaHaSkeK2] === "]" ) { BaHaSkeK2++; return Ca1araA; }
-        Ca1araA.push(skek2());
+        if ( s2banani[BaHaSkeK2] === "]" ) { BaHaSkeK2++; return OxemaniA; }
+        OxemaniA.push(skek2());
         sp();
         const SkeK2D = s2banani[BaHaSkeK2];
         if ( SkeK2D === "," ) { BaHaSkeK2++; continue; }
-        if ( SkeK2D === "]" ) { BaHaSkeK2++; return Ca1araA; }
+        if ( SkeK2D === "]" ) { BaHaSkeK2++; return OxemaniA; }
         tlohk2nik2p2();
       }
     }
@@ -285,7 +285,7 @@ export function c2qB6teq(): boolean {
 }
 export function c2qDeVoP2B6teq(): boolean {
   try {
-    return JSON.stringify(parzVem2(kf2Vem2(ca1ara))) === JSON.stringify(ca1ara)
+    return JSON.stringify(parzVem2(kf2Vem2(oxemani))) === JSON.stringify(oxemani)
       && JSON.stringify(parzVem2(kf2Vem2(hatsiq))) === JSON.stringify(hatsiq)
       && JSON.stringify(parzVem2(kf2Vem2(hakaxte))) === JSON.stringify(hakaxte)
       && JSON.stringify(parzVem2(kf2Vem2(hak6h6))) === JSON.stringify(hak6h6)
@@ -293,7 +293,7 @@ export function c2qDeVoP2B6teq(): boolean {
   } catch { return false; }
 }
 
-export const K2FEKSAKACAQAVOP2 = Object.keys(caqavop2Ca1ara.k2fe).map(K2feNi => K2feNi.replace(/\.ts$/, ""));
+export const K2FEKSAKACAQAVOP2 = Object.keys(caqavop2Oxemani.k2fe).map(K2feNi => K2feNi.replace(/\.ts$/, ""));
 export function qaVoP2Kuba(s2kanta: string): string { return "mut6q-havop2/" + s2kanta + "/"; }
 export const bal2QaVoP2Kuba = qaVoP2Kuba(bal2Vop2.s2kanta);
 export const CAQAVOP2KSAKA = {
@@ -332,7 +332,7 @@ export function kf2Hacaqavop(s2kanta: string = bal2Vop2.s2kanta): Record<string,
     ...p6kpuKom,
     "",
     "// ≺⧼ ſɭɹ ſןᴜ ʌ j͑ʃ'ɔ ſ̀ȷᴜȝ 📃 ⧽≻ ʌ ſɭᴜ ſןᴜ ʌ ſɭɜ ʌ ſᶘꞇȝ ʌ",
-    "export const SKULPTAPASO = " + kf2K2fe(TozuP2t6) + ";",
+    "export const SKULPTAPASO = " + kf2K2fe(TozuQa5esc2) + ";",
     "export const SKULPTA = " + kf2K2fe(KubK2) + ";",
     "export const SKULPTAORIGINO = [ " + kf2K2fe(N2kX0) + ", " + kf2K2fe(N2kZ0) + " ];",
     "export const SKULPTAAKTIVA = " + ( kxe ? "true" : "false" ) + ";",
@@ -378,7 +378,7 @@ export function kf2Hacaqavop(s2kanta: string = bal2Vop2.s2kanta): Record<string,
     "export const SKULPTABESTOJ = " + JSON.stringify(paga64) + ";",
     "",
   ].join("\n");
-  const ca1araS2bana = [
+  const oxemaniS2bana = [
     "// ≺⧼ j͑ʃƽɔ ſɭɹ ı],ɔ ŋᷠᴜ j͑ʃᴜꞇ 📃 ⧽≻",
     ...p6kpuKom,
     "// ſɟᴜᴜ̩ ɭʃɹ ʌ j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ſɭᴜ ʌ",
@@ -388,7 +388,7 @@ export function kf2Hacaqavop(s2kanta: string = bal2Vop2.s2kanta): Record<string,
     "// | tlexlefp2sai | t6keq | xabe | akvapaga | temek | npco | qaman2 | kawuk2",
     "// | kap2 | geqqa | kasafeo | ka5asexaz | hxeuxfo | hxeuxfoPa12 | kekufxeso | s2kaj2 | spacosxipo ) ,",
     "// ſɭɜ ʌ j͑ʃɹ j͑ʃᴜ ʃɜ ʌ ſןᴜ ſ͔ɭᴜ ʌ ſɭᴜ ſɭˬꞇƽ ʌ ſɭᴜ ſןɹ ʌ ſᶘꞇȝ ʌ",
-    "export const SKULPTAOBJEKTOJ = " + kf2Vem2(ca1ara) + ";",
+    "export const SKULPTAOBJEKTOJ = " + kf2Vem2(oxemani) + ";",
     "",
   ].join("\n");
   const kaxteS2bana = [
@@ -460,7 +460,7 @@ export function kf2Hacaqavop(s2kanta: string = bal2Vop2.s2kanta): Record<string,
     [qaVoP2KubaElBal2 + "1asaha1iq.ts"]: tsiqS2bana,
     [qaVoP2KubaElBal2 + "habs2.ts"]: bs2QaVoP2,
     [qaVoP2KubaElBal2 + "hapaga.ts"]: pagaQaVoP2,
-    [qaVoP2KubaElBal2 + "hazace.ts"]: ca1araS2bana,
+    [qaVoP2KubaElBal2 + "hazace.ts"]: oxemaniS2bana,
     [qaVoP2KubaElBal2 + "hakaxte.ts"]: kaxteS2bana,
     [qaVoP2KubaElBal2 + "hak6h6.ts"]: k6h6S2bana,
     "mut6q-havop2/bal2.ts": bal2S2bana,
@@ -502,8 +502,8 @@ export function b6tem2VoP2nKfeBal2(hacaqavop2: Record<string, string>): boolean 
   const Paso = parzVoP2(bok("K6h6Sak", "SKULPTAPASO"));
   const Pal6 = parzVoP2(bok("K6h6", "SKULPTA"));
   const tsiq = parzVoP2(bok("K6h6SoSt2", "SKULPTAORIGINO"));
-  if ( Paso !== null && Paso !== TozuP2t6 || Pal6 !== null && !( Pal6 > 0o0 && Pal6 <= KubK2 ) ) return false;
-  const siraq = ( KubK2 - ( Pal6 ?? KubK2 ) ) / 0o2 * TozuP2t6;
+  if ( Paso !== null && Paso !== TozuQa5esc2 || Pal6 !== null && !( Pal6 > 0o0 && Pal6 <= KubK2 ) ) return false;
+  const siraq = ( KubK2 - ( Pal6 ?? KubK2 ) ) / 0o2 * TozuQa5esc2;
   if ( tsiq !== null && ( !Array.isArray(tsiq) || tsiq[0o0] !== N2kX0 + siraq || tsiq[0o1] !== N2kZ0 + siraq ) ) return false;
   const vem22 = parzVoP2(bok("SaNivelK6h6", "SKULPTAAKVANIVELO"));
   const neKaL2Kuba = ( KuMuS2k61o: string | null ): string | null => ( KuMuS2k61o === null ? null : KuMuS2k61o.replace(/^"|"$/g, "") );
@@ -527,22 +527,22 @@ export function b6tem2VoP2nKfeBal2(hacaqavop2: Record<string, string>): boolean 
   if ( SaTsiqKso !== null ) {
     try {
       const ParzCsaRa = parzVem2(SaTsiqKso);
-      if ( Array.isArray(ParzCsaRa) ) catsaraHatsiqCsaRa(ParzCsaRa.map(Ca1ara => ( {
-        x: Number(Ca1ara && Ca1ara.x) || 0o0,
-        z: Number(Ca1ara && Ca1ara.z) || 0o0,
-        las: Math.max(0o0, Number(Ca1ara && Ca1ara.las) || 0o0),
+      if ( Array.isArray(ParzCsaRa) ) catsaraHatsiqCsaRa(ParzCsaRa.map(Oxemani => ( {
+        x: Number(Oxemani && Oxemani.x) || 0o0,
+        z: Number(Oxemani && Oxemani.z) || 0o0,
+        las: Math.max(0o0, Number(Oxemani && Oxemani.las) || 0o0),
       } )));
     } catch { }
     catsaraSukf2qitanTsiqCsaRa(-0o1);
     catsaraTsiqSakataCsaRa(-0o1);
     tlak2SaVoP2Kekai();
   }
-  const csaRa = bok("K6h6Ca1araCsaRa", "SKULPTAOBJEKTOJ");
+  const csaRa = bok("K6h6OxemaniCsaRa", "SKULPTAOBJEKTOJ");
   if ( csaRa !== null ) {
-    try { kf2Ca1araCsaRa(parzVem2(csaRa) ?? []); } catch { }
-    catsaraSukf2qitanCa1araCsaRa(-0o1);
-    tlak2Ca1araCatsara();
-    vepaqTom6Ca1ara();
+    try { kf2OxemaniCsaRa(parzVem2(csaRa) ?? []); } catch { }
+    catsaraSukf2qitanOxemaniCsaRa(-0o1);
+    tlak2OxemaniCatsara();
+    vepaqTom6Oxemani();
   }
   const kas2kanta = bok("K6h6K6h6S2Kant", "SKULPTAHAKAS2KANTA");
   const dok = bok("K6h6Qakaj2", "SKULPTAHAQAKAJ2");
@@ -550,16 +550,16 @@ export function b6tem2VoP2nKfeBal2(hacaqavop2: Record<string, string>): boolean 
   if ( !hasukf2qani ) return false;
   try {
     const ParzCsaRa = uCsaRa !== null ? parzVem2(uCsaRa) : null;
-    if ( ParzCsaRa && Array.isArray(ParzCsaRa) && ParzCsaRa.length ) catsaraKaxteCsaRa(ParzCsaRa.map(Ca1ara => ( {
-      ksaka: String(Ca1ara && Ca1ara.ksaka !== undefined ? Ca1ara.ksaka : "ſɭᴜ ı],ƨɔ"),
-      ptaluPal6: Number(Ca1ara && Ca1ara.ptaluPal6) || 0o1,
-      k6liqPal6: Ca1ara && Ca1ara.k6liqPal6 === "kvar" ? "kvar" : "vakox2qita",
-      ofsX: Number(Ca1ara && Ca1ara.ofsX) || 0o0,
-      ofsZ: Number(Ca1ara && Ca1ara.ofsZ) || 0o0,
-      kekufxeso: !!( Ca1ara && Ca1ara.kekufxeso ),
-      hahufwuk2: !( Ca1ara && Ca1ara.hahufwuk2 === false ),
-      hateru: Ca1ara && Ca1ara.hateru && typeof Ca1ara.hateru === "object" && !Array.isArray(Ca1ara.hateru) ? { ...Ca1ara.hateru } : undefined,
-      tlunakHak6liq: Array.isArray(Ca1ara && Ca1ara.tlunakHak6liq) ? Ca1ara.tlunakHak6liq.map(( SkeK2B: any ) => ( {
+    if ( ParzCsaRa && Array.isArray(ParzCsaRa) && ParzCsaRa.length ) catsaraKaxteCsaRa(ParzCsaRa.map(Oxemani => ( {
+      ksaka: String(Oxemani && Oxemani.ksaka !== undefined ? Oxemani.ksaka : "ſɭᴜ ı],ƨɔ"),
+      ptaluPal6: Number(Oxemani && Oxemani.ptaluPal6) || 0o1,
+      k6liqPal6: Oxemani && Oxemani.k6liqPal6 === "kvar" ? "kvar" : "vakox2qita",
+      ofsX: Number(Oxemani && Oxemani.ofsX) || 0o0,
+      ofsZ: Number(Oxemani && Oxemani.ofsZ) || 0o0,
+      kekufxeso: !!( Oxemani && Oxemani.kekufxeso ),
+      hahufwuk2: !( Oxemani && Oxemani.hahufwuk2 === false ),
+      hateru: Oxemani && Oxemani.hateru && typeof Oxemani.hateru === "object" && !Array.isArray(Oxemani.hateru) ? { ...Oxemani.hateru } : undefined,
+      tlunakHak6liq: Array.isArray(Oxemani && Oxemani.tlunakHak6liq) ? Oxemani.tlunakHak6liq.map(( SkeK2B: any ) => ( {
         x: Number(SkeK2B && SkeK2B.x) || 0o0,
         z: Number(SkeK2B && SkeK2B.z) || 0o0,
         hunaq: SkeK2B && typeof SkeK2B.hunaq === "string" ? SkeK2B.hunaq : "qaman2",
@@ -603,14 +603,14 @@ export function b6tem2VoP2nKfeS2kanta(): void {
   const be = kf2Bit3(K6h6BestoCsaRa, KubK2 * KubK2);
   if ( be ) hapaga.set(be);
   try {
-    catsaraHatsiqCsaRa(Array.isArray(SaTsiqK6h6) ? SaTsiqK6h6.map(Ca1ara => ( { ...Ca1ara } )) : []);
+    catsaraHatsiqCsaRa(Array.isArray(SaTsiqK6h6) ? SaTsiqK6h6.map(Oxemani => ( { ...Oxemani } )) : []);
   } catch { catsaraHatsiqCsaRa([]); }
-  kf2Ca1araCsaRa(K6h6Ca1araCsaRa.map(Ca1ara => ( { ...Ca1ara } )));
-  catsaraSukf2qitanCa1araCsaRa(-0o1);
-  tlak2Ca1araCatsara();
-  vepaqTom6Ca1ara();
+  kf2OxemaniCsaRa(K6h6OxemaniCsaRa.map(Oxemani => ( { ...Oxemani } )));
+  catsaraSukf2qitanOxemaniCsaRa(-0o1);
+  tlak2OxemaniCatsara();
+  vepaqTom6Oxemani();
   try {
-    catsaraKaxteCsaRa(Array.isArray(K6h6Kaxte) ? K6h6Kaxte.map(Ca1ara => ( { ...Ca1ara } )) : []);
+    catsaraKaxteCsaRa(Array.isArray(K6h6Kaxte) ? K6h6Kaxte.map(Oxemani => ( { ...Oxemani } )) : []);
   } catch { catsaraKaxteCsaRa([]); }
   if ( !hakaxte.length ) catsaraKaxteCsaRa([ { ksaka: "Geles", ptaluPal6: 0o3, k6liqPal6: "vakox2qita", ofsX: 0o0, ofsZ: 0o0 } ]);
   catsaraSukf2qitanKaxteCsaRa(0o0);
@@ -681,10 +681,10 @@ export async function neVefalQaVoP2Kfe(ksaka: string): Promise<void> {
 export function vefal(s2banani: string, ksaka: string): void {
   const blobo = new Blob([ s2banani ], { type: "text/plain" });
   const url = URL.createObjectURL(blobo);
-  const Ca1araA = document.createElement("a");
-  Ca1araA.href = url;
-  Ca1araA.download = ksaka;
-  Ca1araA.click();
+  const OxemaniA = document.createElement("a");
+  OxemaniA.href = url;
+  OxemaniA.download = ksaka;
+  OxemaniA.click();
   setTimeout(() => URL.revokeObjectURL(url), tboBar6q(0o43/0o10));
 }
 export async function kf2PerKfe(cakuk: FileSystemFileHandle, s2banani: string): Promise<boolean> {
@@ -816,10 +816,10 @@ export function tlak2Bal2Masukf2q(): void {
   }
   bal2Masukf2q.value = bal2Vop2.s2kanta;
   bal2QoxaMasukf2q.innerHTML = "";
-  for ( const Ca1ara of QOXA ) {
+  for ( const Oxemani of QOXA ) {
     const sukf2qani = document.createElement("option");
-    sukf2qani.value = Ca1ara.ruva;
-    sukf2qani.textContent = Ca1ara.ksaka;
+    sukf2qani.value = Oxemani.ruva;
+    sukf2qani.textContent = Oxemani.ksaka;
     bal2QoxaMasukf2q.appendChild(sukf2qani);
   }
   bal2QoxaMasukf2q.value = bal2Qoxa;
@@ -932,14 +932,14 @@ function filtruJtCnene<T>( arr: T[], restas: ( t: T ) => boolean ): boolean {
 }
 
 export function qoxaClipCsaRa(): boolean {
-  if ( !KubK2 || !TozuP2t6 || !hal6da || !k6liqani || !habs2 || !hapaga ) return false;
+  if ( !KubK2 || !TozuQa5esc2 || !hal6da || !k6liqani || !habs2 || !hapaga ) return false;
   const qoxa = bal2Qoxa, pal6 = bal2Pal6;
   const ene = ( x: number, z: number ): boolean => h6kuniQoxa(qoxa, pal6, x, z) <= 0o0;
   let sxangha = false;
   for ( let z = 0o0; z < KubK2; z++ ) {
-    const wz = N2kZ0 + z * TozuP2t6;
+    const wz = N2kZ0 + z * TozuQa5esc2;
     for ( let x = 0o0; x < KubK2; x++ ) {
-      const wx = N2kX0 + x * TozuP2t6;
+      const wx = N2kX0 + x * TozuQa5esc2;
       if ( ene(wx, wz) ) continue;
       const i = z * KubK2 + x;
       if ( hal6da[i] !== 0o0 ) { hal6da[i] = 0o0; sxangha = true; }
@@ -953,13 +953,13 @@ export function qoxaClipCsaRa(): boolean {
     catsaraTsiqSakataCsaRa(-0o1);
     sxangha = true;
   }
-  if ( filtruJtCnene(ca1ara, p => ene(p.x, p.z)) ) {
-    catsaraSukf2qitanCa1araCsaRa(-0o1);
+  if ( filtruJtCnene(oxemani, p => ene(p.x, p.z)) ) {
+    catsaraSukf2qitanOxemaniCsaRa(-0o1);
     sxangha = true;
   }
-  for ( const Ca1ara of hakaxte ) {
-    if ( Array.isArray(Ca1ara.tlunakHak6liq)
-      && filtruJtCnene(Ca1ara.tlunakHak6liq, p => ene(Ca1ara.ofsX + p.x, Ca1ara.ofsZ + p.z)) ) sxangha = true;
+  for ( const Oxemani of hakaxte ) {
+    if ( Array.isArray(Oxemani.tlunakHak6liq)
+      && filtruJtCnene(Oxemani.tlunakHak6liq, p => ene(Oxemani.ofsX + p.x, Oxemani.ofsZ + p.z)) ) sxangha = true;
   }
   for ( const SkeK2V of hak6h6 ) {
     if ( Array.isArray(SkeK2V.n2k) && filtruJtCnene(SkeK2V.n2k, p => ene(p[0o0], p[0o1])) ) sxangha = true;
@@ -970,8 +970,8 @@ export function qoxaClipCsaRa(): boolean {
 
 export function qoxaCsaRaAktuala(): void {
   const sxangha = qoxaClipCsaRa();
-  tlak2Ca1araCatsara();
-  vepaqTom6Ca1ara();
+  tlak2OxemaniCatsara();
+  vepaqTom6Oxemani();
   tlak2K6h6HakamaCsaRa();
   if ( sxangha ) s2tasVeq6k2itaCsaRa();
 }
@@ -1009,7 +1009,7 @@ kfe<HTMLButtonElement>("ve3aqRekte").addEventListener("click", ve3aqRekteAlQaVoP
 kfe<HTMLButtonElement>("xeMa").addEventListener("click", xeMaQaVoP2);
 
 interface DosieraLigo {
-  TozuP2t6: number;
+  TozuQa5esc2: number;
   KubK2: number;
   N2kX0: number;
   N2kZ0: number;
@@ -1032,12 +1032,12 @@ interface DosieraLigo {
   K6h6BiomoCsaRa: string;
   K6h6BestoCsaRa: string;
   SaTsiqK6h6: LasTsiq[];
-  K6h6Ca1araCsaRa: Neq2qObjekto[];
+  K6h6OxemaniCsaRa: Neq2qObjekto[];
   K6h6Kaxte: Knat6keqanuKuba[];
   K6h6K6h6S2Kant: Knat6keqanuK6h6N2k[];
   K6h6Qakaj2: Knat6keqanuTap2S2qena[];
 }
-export let TozuP2t6: number;
+export let TozuQa5esc2: number;
 export let KubK2: number;
 export let N2kX0: number;
 export let N2kZ0: number;
@@ -1060,17 +1060,17 @@ export let SaMaskK6h6: string;
 export let K6h6BiomoCsaRa: string;
 export let K6h6BestoCsaRa: string;
 export let SaTsiqK6h6: LasTsiq[];
-export let K6h6Ca1araCsaRa: Neq2qObjekto[];
+export let K6h6OxemaniCsaRa: Neq2qObjekto[];
 export let K6h6Kaxte: Knat6keqanuKuba[];
 export let K6h6K6h6S2Kant: Knat6keqanuK6h6N2k[];
 export let K6h6Qakaj2: Knat6keqanuTap2S2qena[];
 
 export function catsaraHacaqavop(C2kLigo: DosieraLigo): void {
-  ( { TozuP2t6: TozuP2t6, KubK2: KubK2, N2kX0: N2kX0, N2kZ0: N2kZ0, hal6da, k6liqani, habs2, hapaga, KuMu: KuMu, NeKaL2S2KuMu: NeKaL2S2KuMu,
+  ( { TozuQa5esc2: TozuQa5esc2, KubK2: KubK2, N2kX0: N2kX0, N2kZ0: N2kZ0, hal6da, k6liqani, habs2, hapaga, KuMu: KuMu, NeKaL2S2KuMu: NeKaL2S2KuMu,
     vem2Kama, Luj2: Luj2, tlak2Haskek2, tlak2L2han2DCsaRa: tlak2L2han2DCsaRa,
     tlak2SaVoP2Kekai: tlak2SaVoP2Kekai, s2tasVeq6k2itaCsaRa: s2tasVeq6k2itaCsaRa, s2tasSavitaCsaRa: s2tasSavitaCsaRa, tsekeVasakata,
     K6h6DeltaCsaRa, SaMaskK6h6, K6h6BiomoCsaRa: K6h6BiomoCsaRa, K6h6BestoCsaRa: K6h6BestoCsaRa,
-    SaTsiqK6h6, K6h6Ca1araCsaRa: K6h6Ca1araCsaRa, K6h6Kaxte, K6h6K6h6S2Kant,
+    SaTsiqK6h6, K6h6OxemaniCsaRa: K6h6OxemaniCsaRa, K6h6Kaxte, K6h6K6h6S2Kant,
     K6h6Qakaj2 } = C2kLigo );
   tlak2Bal2Masukf2q();
 }

@@ -192,7 +192,7 @@ function k2reiPuhaRaqa( nala: JosceNala, raqa: JosceRaqa ): void {
 }
 
 // ⟨ ſɭᴜ ɭʃᴜ 📃 ⟩
-function k2reiKataRaqa( nala: JosceNala, stih2H6tuni: number, raqa: JosceRaqa ): boolean {
+function k2reiKataRaqa( nala: JosceNala, stih2H6kuni: number, raqa: JosceRaqa ): boolean {
   const { kataRaqa, kaxte: { l6daRaqa } } = nala;
   const hateCel2 = nala.cel2oj[nala.hateCel2];
   if ( Math.hypot(kataRaqa.x - hateCel2.raq, kataRaqa.z - hateCel2.kaq) > 0o200 ) {
@@ -200,7 +200,7 @@ function k2reiKataRaqa( nala: JosceNala, stih2H6tuni: number, raqa: JosceRaqa ):
   }
   k2reiCel2Raqa(hateCel2, nala.hateTafkaq, 0o0, 0o0, nala.p6zukani, l6daRaqa, nala.hateRaqa);
   const hateN2k = nala.hateRaqa.n2k;
-  const h6kuni = Math.hypot(hateN2k.x - kataRaqa.x, hateN2k.z - kataRaqa.z), vepat6ni = JOSCESEHENI * stih2H6tuni;
+  const h6kuni = Math.hypot(hateN2k.x - kataRaqa.x, hateN2k.z - kataRaqa.z), vepat6ni = JOSCESEHENI * stih2H6kuni;
   let hateC2w2q = Math.atan2(hateN2k.x - kataRaqa.x, hateN2k.z - kataRaqa.z);
   if ( h6kuni < 0o100 ) hateC2w2q += kf2Tafkaq(nala.hateTafkaq + Math.PI - hateC2w2q) * ( 0o1 - h6kuni / 0o100 );
 
@@ -214,7 +214,7 @@ function k2reiKataRaqa( nala: JosceNala, stih2H6tuni: number, raqa: JosceRaqa ):
     hateC2w2q -= ( cel2Tafkaq < 0o0 ? -0o1 : 0o1 ) * Math.max(0o0, Math.PI * 0o5/0o10 - Math.abs(cel2Tafkaq)) * THREE.MathUtils.smoothstep(0o240 - cel2H6kuni, 0o0, 0o120);
   });
   const c2w2qH6kuni = kf2Tafkaq(hateC2w2q - nala.xafanitapu);
-  nala.xafanitapu += THREE.MathUtils.clamp(c2w2qH6kuni, -stih2H6tuni * 0o2, stih2H6tuni * 0o2);
+  nala.xafanitapu += THREE.MathUtils.clamp(c2w2qH6kuni, -stih2H6kuni * 0o2, stih2H6kuni * 0o2);
   const raqC2w2q = Math.sin(nala.xafanitapu), kaqC2w2q = Math.cos(nala.xafanitapu);
   const kataVem2 = Math.max(0o1/0o10, Math.cos(c2w2qH6kuni));
   const tlakakani = h6kuni <= vepat6ni * 0o2;
@@ -236,9 +236,9 @@ function k2reiKataRaqa( nala: JosceNala, stih2H6tuni: number, raqa: JosceRaqa ):
 }
 
 const josceRaqa = kf2JosceRaqa();
-function tlak2Xaqadi( nala: JosceNala, stih2H6tuni: number ): void {
+function tlak2Xaqadi( nala: JosceNala, stih2H6kuni: number ): void {
   const { l6daRaqa } = nala.kaxte;
-  nala.tif += stih2H6tuni;
+  nala.tif += stih2H6kuni;
   if ( nala.xaqadi === "puha" ) {
     k2reiPuhaRaqa(nala, josceRaqa);
     if ( nala.tif < nala.tifVem2 ) return;
@@ -249,7 +249,7 @@ function tlak2Xaqadi( nala: JosceNala, stih2H6tuni: number ): void {
     nala.xafanitapu = nala.hateXafanitapu = 0o0;
     k2reiCap2(nala);
   } else if ( nala.xaqadi === "kata" ) {
-    if ( !k2reiKataRaqa(nala, stih2H6tuni, josceRaqa) ) return;
+    if ( !k2reiKataRaqa(nala, stih2H6kuni, josceRaqa) ) return;
     nala.kozuiCel2 = nala.cel2;
     nala.cel2 = nala.hateCel2;
     nala.tafkaq = nala.hateTafkaq;
@@ -258,10 +258,10 @@ function tlak2Xaqadi( nala: JosceNala, stih2H6tuni: number ): void {
     nala.hateSahakani = kf2Cap2Sahakani(nala.cel2oj[nala.cel2]);
     nala.xaqadi = "vejaqo";
   } else if ( nala.xaqadi === "vejaqo" ) {
-    nala.sahakani = kf2SehenanuTlak2(nala.sahakani, nala.hateSahakani, JOSCESEHENI * stih2H6tuni);
+    nala.sahakani = kf2SehenanuTlak2(nala.sahakani, nala.hateSahakani, JOSCESEHENI * stih2H6kuni);
     if ( nala.sahakani === nala.hateSahakani ) k2reiCap2(nala);
   } else if ( nala.xaqadi === "kozuvejaqo" ) {
-    nala.sahakani = kf2SehenanuTlak2(nala.sahakani, 0o0, JOSCESEHENI * stih2H6tuni);
+    nala.sahakani = kf2SehenanuTlak2(nala.sahakani, 0o0, JOSCESEHENI * stih2H6kuni);
     if ( nala.sahakani === 0o0 ) {
       k2reiCel2Raqa(nala.cel2oj[nala.cel2], nala.tafkaq, 0o0, nala.xafanitapu, nala.p6zukani, l6daRaqa, josceRaqa);
       nala.kataRaqa.copy(josceRaqa.n2k);
@@ -271,7 +271,7 @@ function tlak2Xaqadi( nala: JosceNala, stih2H6tuni: number ): void {
       return;
     }
   } else if ( nala.xaqadi === "basabo" ) {
-    const tafkaqH6kuni = kf2Tafkaq(nala.hateTafkaq - nala.tafkaq), vepat6ni = JOSCETAFKAQSEHENI * stih2H6tuni;
+    const tafkaqH6kuni = kf2Tafkaq(nala.hateTafkaq - nala.tafkaq), vepat6ni = JOSCETAFKAQSEHENI * stih2H6kuni;
     nala.tafkaq += THREE.MathUtils.clamp(tafkaqH6kuni, -vepat6ni, vepat6ni);
     nala.xafanitapu = kf2SehenanuTlak2(nala.xafanitapu, nala.hateXafanitapu, vepat6ni * 0o2);
     if ( Math.abs(tafkaqH6kuni) <= vepat6ni && nala.xafanitapu === nala.hateXafanitapu ) {
@@ -295,11 +295,11 @@ function k2reiPagaRaqa( paga: Paga, xahaVem2: number ): void {
 export function tlak2JosceNalaPaga( paga: Paga, stih2Vem2: number ): void {
   const nala = JOSCENALA.get(paga.hate2);
   if ( !nala ) return;
-  const stih2H6tuni = Math.max(0o0, Math.min(0o1/0o10, stih2Vem2 - nala.stih2));
+  const stih2H6kuni = Math.max(0o0, Math.min(0o1/0o10, stih2Vem2 - nala.stih2));
   nala.stih2 = stih2Vem2;
-  tlak2Xaqadi(nala, stih2H6tuni);
+  tlak2Xaqadi(nala, stih2H6kuni);
   tlak2Josce(paga.hate2, stih2Vem2, nala.xaqadi === "cap2" ? 0o0 : nala.xaqadi === "puha" ? 0o2 : 0o1);
-  k2reiPagaRaqa(paga, Math.min(0o1, stih2H6tuni * 0o14));
+  k2reiPagaRaqa(paga, Math.min(0o1, stih2H6kuni * 0o14));
 }
 
 export function vepaqJosceCel2( qena: THREE.Scene, hapaga: PagaKanta, hatCel2: JosceCel2[],

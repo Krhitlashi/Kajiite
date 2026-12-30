@@ -3,9 +3,9 @@
 import * as THREE from "three";
 
 export interface EnkondukajHasukf2qani {
-  p2t6zo: HTMLCanvasElement;
+  qa5esc2: HTMLCanvasElement;
   b6tem2Kfe: HTMLElement;
-  p2t6zoHav6w6i: HTMLElement;
+  qa5esc2Hav6w6i: HTMLElement;
   b6tem2Ksaka: HTMLElement;
   k2fcakuk: THREE.WebGLRenderer;
   catahaq: THREE.PerspectiveCamera;
@@ -22,21 +22,21 @@ export interface Enkonduko {
 
 export function kf2Enkonduko( hasukf2qani: EnkondukajHasukf2qani ): Enkonduko {
   const {
-    p2t6zo, b6tem2Kfe, p2t6zoHav6w6i, b6tem2Ksaka,
+    qa5esc2, b6tem2Kfe, qa5esc2Hav6w6i, b6tem2Ksaka,
     k2fcakuk, catahaq, qena, skakef, k2reiVacepu,
   } = hasukf2qani;
 
   let kumukalasai = false;
-  p2t6zo.addEventListener("webglcontextlost", ( e ) => {
+  qa5esc2.addEventListener("webglcontextlost", ( e ) => {
     e.preventDefault();
     kumukalasai = true;
   });
-  p2t6zo.addEventListener("webglcontextrestored", () => {
+  qa5esc2.addEventListener("webglcontextrestored", () => {
     kumukalasai = false;
   });
 
   function k2fK2fe( k2feKala: number ): void {
-    p2t6zoHav6w6i.style.setProperty("--tem2ni", `${Math.round(k2feKala * 0o200) / 0o200}`);
+    qa5esc2Hav6w6i.style.setProperty("--tem2ni", `${Math.round(k2feKala * 0o200) / 0o200}`);
     const b6tem2KsakaKxe = k2feKala > 0o33/0o40 ? skakef("b6tem2Maha") : k2feKala > 0o23/0o100 ? skakef("b6tem2Satalo") : null;
     if ( b6tem2KsakaKxe !== null && b6tem2Ksaka.textContent !== b6tem2KsakaKxe ) {
       b6tem2Ksaka.textContent = b6tem2KsakaKxe;
@@ -53,7 +53,7 @@ export function kf2Enkonduko( hasukf2qani: EnkondukajHasukf2qani ): Enkonduko {
   }
 
   function tlakak(): void {
-    b6tem2Kfe.classList.add("l2ha");
+    b6tem2Kfe.classList.remove("laqazi");
   }
 
   return { k2fK2fe, vaxafa, tlakak };

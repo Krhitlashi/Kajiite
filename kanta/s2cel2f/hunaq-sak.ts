@@ -12,13 +12,13 @@ export function kf2Vet6lima( ksaka: string, laqazi: () => void, nece3e = false )
   return vet6lima;
 }
 
-export function kf2HunaqSak( ksaka: string, kozonu: number, koto: number, vem2: number, kata: ( vem2: number ) => void, vetlaqi: ( vem2: number ) => void ): HTMLElement {
+export function kf2HunaqSak( ksaka: string, kozunu: number, koto: number, vem2: number, kata: ( vem2: number ) => void, vetlaqi: ( vem2: number ) => void ): HTMLElement {
   const vesefestaf = document.createElement("ciihii");
   const ksakaHate = document.createElement("label");
   const ku1o = document.createElement("input");
   ksakaHate.textContent = skakef(ksaka);
   ku1o.type = "range";
-  ku1o.min = String(kozonu);
+  ku1o.min = String(kozunu);
   ku1o.max = String(koto);
   ku1o.step = "1";
   ku1o.value = String(vem2);
@@ -31,15 +31,15 @@ export function kf2HunaqSak( ksaka: string, kozonu: number, koto: number, vem2: 
 
 // ⟪ ᶅſɔ ֭ſɭɹ 📃 ⟫
 
-export function kf2Weh2Kfe( teru: number, maltik?: number ): HTMLCanvasElement {
+export function kf2Weh2Kfe( teru: number, psaz?: number ): HTMLCanvasElement {
   const weh2Kfe = document.createElement("canvas");
-  weh2Kfe.className = "weh2kfe";
+  weh2Kfe.className = "kek";
   weh2Kfe.width = 0o30; weh2Kfe.height = 0o30;
   const kuns2bana = weh2Kfe.getContext("2d")!;
   kuns2bana.fillStyle = weh2Ruva(teru);
   kuns2bana.fillRect(0o0, 0o0, weh2Kfe.width, weh2Kfe.height);
-  if ( maltik !== undefined ) {
-    kuns2bana.fillStyle = weh2Ruva(maltik);
+  if ( psaz !== undefined ) {
+    kuns2bana.fillStyle = weh2Ruva(psaz);
     kuns2bana.beginPath();
     kuns2bana.moveTo(weh2Kfe.width, 0o0);
     kuns2bana.lineTo(weh2Kfe.width, weh2Kfe.height);

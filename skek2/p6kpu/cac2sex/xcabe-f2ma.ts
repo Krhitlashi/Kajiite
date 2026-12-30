@@ -2,7 +2,7 @@
 
 import * as THREE from "three";
 import { kf2Sakxo } from "../caq2q.js";
-import { k2fSiraq, k2fSiraqTahaq, kf2P2t6zoTahaq, kf2S2gelK6h6, ve3aqTahaq } from "./pukek.js";
+import { k2fSiraq, k2fSiraqTahaq, kf2Qa5esc2Tahaq, kf2S2gelK6h6, ve3aqTahaq } from "./pukek.js";
 
 // ⟨ ſȷɹ ŋᷠᴜ j͑ʃᴜꞇ ʌ ֭ſɭᴜ ſɭɹ ſןᴜ 📃 ⟩
 function kf2K2paTahaq(pal6: number, weh2Ks2bu: readonly number[], ruva: number, vek2fe: number): HTMLCanvasElement {
@@ -14,7 +14,7 @@ function kf2K2paTahaq(pal6: number, weh2Ks2bu: readonly number[], ruva: number, 
 
 export const kf2Kox2qSlafCac2sex = ve3aqTahaq((): THREE.CanvasTexture => {
   const pal6 = 0o1000;
-  return kf2P2t6zoTahaq(pal6, pal6, ( kuns2bana ) => {
+  return kf2Qa5esc2Tahaq(pal6, pal6, ( kuns2bana ) => {
     const sakxo = kf2Sakxo(0o5233);
     kuns2bana.drawImage(kf2K2paTahaq(pal6, [ 0x808078, 0x888880, 0x787878 ], 0o5235, 0o5), 0o0, 0o0);
     const hak2pa = [

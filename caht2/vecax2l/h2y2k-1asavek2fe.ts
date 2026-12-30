@@ -75,7 +75,7 @@ export function vek2feTsasa(
   }
 
   const havesukani = new Float32Array(N).fill(Infinity);
-  const ca1ara = new Int32Array(N).fill(-0o1);
+  const oxemani = new Int32Array(N).fill(-0o1);
   {
     const kom2 = new Kom2(N);
     for ( let id = 0o0; id < N; id++ ) {
@@ -84,14 +84,14 @@ export function vek2feTsasa(
     let cak2fe = 0o0;
     while ( kom2.sahakani > 0o0 ) {
       const [l6daNun, id] = kom2.bok();
-      if ( ca1ara[id] >= 0o0 ) continue;
-      ca1ara[id] = cak2fe++;
+      if ( oxemani[id] >= 0o0 ) continue;
+      oxemani[id] = cak2fe++;
       const i = id % n, j = ( id - i ) / n;
       for ( const [di, dj] of SIRAQPAL6 ) {
         const ni = i + di, nj = j + dj;
         if ( ni < 0o0 || nj < 0o0 || ni >= n || nj >= n ) continue;
         const nid = nj * n + ni;
-        if ( !c2h2Nala[nid] || ca1ara[nid] >= 0o0 ) continue;
+        if ( !c2h2Nala[nid] || oxemani[nid] >= 0o0 ) continue;
         const sef4 = Math.max(H[nid], l6daNun);
         if ( sef4 < havesukani[nid] ) { havesukani[nid] = sef4; kom2.tlunakani(sef4, nid); }
       }
@@ -129,7 +129,7 @@ export function vek2feTsasa(
       if ( !k6liqani[id] ) qar6xe[id] = 0o1;
       const i = id % n, j = ( id - i ) / n;
       let pana = -0o1, panaL6da = H[id];
-      let kmaFruta = -0o1, kmaFrutaOrdo = ca1ara[id];
+      let kmaFruta = -0o1, kmaFrutaOrdo = oxemani[id];
       let kmaPsazai = -0o1, kmaPsazaiInundo = Infinity, kmaPsazaiOrdo = Infinity;
       for ( const [di, dj] of SIRAQPAL6 ) {
         const ni = i + di, nj = j + dj;
@@ -139,13 +139,13 @@ export function vek2feTsasa(
         if ( tsofLas ) {
           if ( pasaVido[nid] ) continue;
           if ( havesukani[nid] < kmaPsazaiInundo
-            || ( havesukani[nid] === kmaPsazaiInundo && ca1ara[nid] < kmaPsazaiOrdo ) ) {
-            kmaPsazaiInundo = havesukani[nid]; kmaPsazaiOrdo = ca1ara[nid]; kmaPsazai = nid;
+            || ( havesukani[nid] === kmaPsazaiInundo && oxemani[nid] < kmaPsazaiOrdo ) ) {
+            kmaPsazaiInundo = havesukani[nid]; kmaPsazaiOrdo = oxemani[nid]; kmaPsazai = nid;
           }
           continue;
         }
         if ( H[nid] < panaL6da - M2M2 ) { panaL6da = H[nid]; pana = nid; }
-        if ( ca1ara[nid] >= 0o0 && ca1ara[nid] < kmaFrutaOrdo ) { kmaFrutaOrdo = ca1ara[nid]; kmaFruta = nid; }
+        if ( oxemani[nid] >= 0o0 && oxemani[nid] < kmaFrutaOrdo ) { kmaFrutaOrdo = oxemani[nid]; kmaFruta = nid; }
       }
       if ( tsofLas ) pana = kmaPsazai;
       if ( pana < 0o0 ) {

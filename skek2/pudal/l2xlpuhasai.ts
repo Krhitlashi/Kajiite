@@ -30,8 +30,8 @@ function kf2Tem2S2karanu( n2k: THREE.Vector3 ): S2karanu[] {
 // ⟨ j͐ʃᴜ ſןɔȝ ʌ ſ͕ɭɜ ı],ᴜ 📃 ⟩
 function kf2Lapeq( kaye: number ): THREE.BufferGeometry[] {
   const kanto = LAPEQN2K.kanto + 0o122/0o10000;
-  const kf2Kaye = ( n2kCa1ara: N2kKa5ik[] ): N2kKa5ik[] =>
-    n2kCa1ara.map(( [ kantoVem2, l6da, ksoko, ka5ik ] ) => [ kantoVem2 * kaye, l6da, ksoko, ka5ik ]);
+  const kf2Kaye = ( n2kOxemani: N2kKa5ik[] ): N2kKa5ik[] =>
+    n2kOxemani.map(( [ kantoVem2, l6da, ksoko, ka5ik ] ) => [ kantoVem2 * kaye, l6da, ksoko, ka5ik ]);
   const kf2Ka5ik = ( kek: number ): number => 0o102/0o10000 - kek * 0o41/0o10000;
   const hakek = [
     kf2TokQoxa(kf2Kaye([ [ 0o103/0o1000, -0o63/0o1000, 0o0, 0o244/0o10000 ], [ 0o146/0o1000, 0o0, 0o0, 0o4/0o100 ], [ 0o224/0o1000, 0o75/0o1000, 0o0, 0o315/0o10000 ], [ LAPEQN2K.kanto - 0o173/0o10000, LAPEQN2K.l6da, 0o0, 0o152/0o10000 ] ]), 0o12, 0o10, 0o3, 0o1),

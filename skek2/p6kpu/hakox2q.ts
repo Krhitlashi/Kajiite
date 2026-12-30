@@ -295,30 +295,30 @@ export function vakox2qNalaKox2qCakamaha(mavaluj2: THREE.Object3D, hazace: THREE
         : "-";
       const ca3aq = [ m.material.uuid, m.castShadow ? 0o1 : 0o0, m.receiveShadow ? 0o1 : 0o0,
         m.renderOrder, m.layers.mask, signaturo, tile ].join("|");
-      let ca1ara = hate2.get(ca3aq);
-      if ( ca1ara === undefined ) hate2.set(ca3aq, ca1ara = []);
-      ca1ara.push({ cakamaha: m, qox2n2k: qox2n2k.clone() });
+      let oxemani = hate2.get(ca3aq);
+      if ( oxemani === undefined ) hate2.set(ca3aq, oxemani = []);
+      oxemani.push({ cakamaha: m, qox2n2k: qox2n2k.clone() });
     });
   }
   let kvoz = 0o0;
-  for ( const ca1ara of hate2.values() ) {
-    if ( ca1ara.length < 0o2 && hasukf2qani.sakKek !== true ) { kvoz += ca1ara.length; continue; }
+  for ( const oxemani of hate2.values() ) {
+    if ( oxemani.length < 0o2 && hasukf2qani.sakKek !== true ) { kvoz += oxemani.length; continue; }
 
-    const xaqadi = ca1ara[0o0].cakamaha;
-    const cakamaha = new THREE.InstancedMesh(xaqadi.geometry, xaqadi.material, ca1ara.length);
-    for ( let i = 0o0; i < ca1ara.length; i++ ) cakamaha.setMatrixAt(i, ca1ara[i].qox2n2k);
+    const xaqadi = oxemani[0o0].cakamaha;
+    const cakamaha = new THREE.InstancedMesh(xaqadi.geometry, xaqadi.material, oxemani.length);
+    for ( let i = 0o0; i < oxemani.length; i++ ) cakamaha.setMatrixAt(i, oxemani[i].qox2n2k);
     cakamaha.instanceMatrix.needsUpdate = true;
     cakamaha.castShadow = xaqadi.castShadow;
     cakamaha.receiveShadow = xaqadi.receiveShadow;
     cakamaha.renderOrder = xaqadi.renderOrder;
     cakamaha.layers.mask = xaqadi.layers.mask;
     let vekant2: Record<string, unknown> | null = xaqadi.userData;
-    for ( const a of ca1ara ) if ( a.cakamaha.userData !== vekant2 ) { vekant2 = null; break; }
+    for ( const a of oxemani ) if ( a.cakamaha.userData !== vekant2 ) { vekant2 = null; break; }
     if ( vekant2 !== null ) cakamaha.userData = vekant2;
     if ( hasukf2qani.kobeNe === true ) cakamaha.userData = { kobeNe: true };
     cakamaha.name = "veb6kekita";
     mavaluj2.add(cakamaha);
-    for ( const a of ca1ara ) a.cakamaha.removeFromParent();
+    for ( const a of oxemani ) a.cakamaha.removeFromParent();
     kvoz++;
   }
   // ſɭɜ j͑ʃ'ᴜ ı],ᴜ ſȷᴜ ʌ j͑ʃƽɔ ſɭɹ ⟅

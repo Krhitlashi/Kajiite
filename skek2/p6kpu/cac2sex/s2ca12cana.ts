@@ -2,12 +2,12 @@
 
 import * as THREE from "three";
 import { veb6qaiHsl, veb6qaiRgba } from "../haweh2.js";
-import { kf2P2t6zoTahaq } from "./pukek.js";
+import { kf2Qa5esc2Tahaq } from "./pukek.js";
 
 export function kf2KombilanCac2sex(): THREE.CanvasTexture {
   const s = 0o200;
   const hax2pa = 0o14;
-  return kf2P2t6zoTahaq(s, s, ( kuns2bana ) => {
+  return kf2Qa5esc2Tahaq(s, s, ( kuns2bana ) => {
     kuns2bana.fillStyle = "rgb(8,8,16)";
     kuns2bana.fillRect(0o0, 0o0, s, s);
     for ( let i = 0o0; i < hax2pa; i++ ) {

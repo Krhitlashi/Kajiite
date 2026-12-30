@@ -1,7 +1,7 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ſᶘᴜȝ 📃 ⧽≻
 
 import * as THREE from "three";
-import { kf2P2t6zoTahaq, ve3aqTahaq } from "./pukek.js";
+import { kf2Qa5esc2Tahaq, ve3aqTahaq } from "./pukek.js";
 import { weh2Ruva } from "../haweh2.js";
 
 // ⟨ j͑ʃᴜƽ ʌ ſᶘᴜȝ 📃 ⟩
@@ -11,21 +11,21 @@ const HAN2K1AQSAK: [ weh2: number, sefini: number, sak: [ sefi: number, kozunu: 
 ];
 
 export const kf2HaranCac2sex = ve3aqTahaq((): THREE.CanvasTexture => {
-  const p2t6zoSefi = 0o400;
-  const tahaq = kf2P2t6zoTahaq(p2t6zoSefi, p2t6zoSefi, p2t6zo => {
-    p2t6zo.fillStyle = weh2Ruva(0x686868);
-    p2t6zo.fillRect(0o0, 0o0, p2t6zoSefi, p2t6zoSefi);
-    p2t6zo.fillStyle = weh2Ruva(0x989898);
-    for ( const sefi of [ 0o0, 0o200 ] ) p2t6zo.fillRect(sefi + 0o14, 0o0, 0o200 - 0o30, p2t6zoSefi);
-    p2t6zo.lineCap = "round";
+  const qa5esc2Sefi = 0o400;
+  const tahaq = kf2Qa5esc2Tahaq(qa5esc2Sefi, qa5esc2Sefi, qa5esc2 => {
+    qa5esc2.fillStyle = weh2Ruva(0x686868);
+    qa5esc2.fillRect(0o0, 0o0, qa5esc2Sefi, qa5esc2Sefi);
+    qa5esc2.fillStyle = weh2Ruva(0x989898);
+    for ( const sefi of [ 0o0, 0o200 ] ) qa5esc2.fillRect(sefi + 0o14, 0o0, 0o200 - 0o30, qa5esc2Sefi);
+    qa5esc2.lineCap = "round";
     for ( const [ weh2, sefini, hasak ] of HAN2K1AQSAK ) {
-      p2t6zo.strokeStyle = weh2Ruva(weh2);
-      p2t6zo.lineWidth = sefini;
+      qa5esc2.strokeStyle = weh2Ruva(weh2);
+      qa5esc2.lineWidth = sefini;
       for ( const [ sefi, kozunu, koto ] of hasak ) {
-        p2t6zo.beginPath();
-        p2t6zo.moveTo(sefi, kozunu);
-        p2t6zo.lineTo(sefi, koto);
-        p2t6zo.stroke();
+        qa5esc2.beginPath();
+        qa5esc2.moveTo(sefi, kozunu);
+        qa5esc2.lineTo(sefi, koto);
+        qa5esc2.stroke();
       }
     }
   }, [ 0o1, 0o1 ], { s2haba: 0o4 });

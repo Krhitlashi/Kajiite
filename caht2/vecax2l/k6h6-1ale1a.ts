@@ -34,13 +34,13 @@ hak6h6.sort(( ale1a, bal2 ) => bal2.haga - ale1a.haga);
 
 const hagaK2pa = hak6h6.filter(kanta => kanta.haga > HAGAK2PA);
 const hagaKefo = hak6h6.filter(kanta => rampaKuro(kanta.l6da) - kanta.sahakani > SAHAKANIK2PA);
-const hagaCa1ara = [ ...new Set(hak6h6.map(kanta => kanta.haga.toFixed(0o2))) ].sort();
+const hagaOxemani = [ ...new Set(hak6h6.map(kanta => kanta.haga.toFixed(0o2))) ].sort();
 const kmaknuHaga = hak6h6[0o0];
 
 console.log( `ſɭᴜc̗ ɭʃɜ ʌ ɭʃɜ }ʃᴜ ${hak6h6.length} ｡ j͑ʃɜ ſɭ,ᴜ ı],ᴜ ֭ſɭᴜ ${kobesaiVek2fe} ｡ ɭl̀ᴜ ʌ ſןw ſɭᴜƴ ʌ ɭʃɜ }ʃᴜ ${hagaK2pa.length}` +
   ` ｡ ſןw ſɭᴜƴ ɭl̀ᴜ ſןͷ̗ɜ j͑ʃƨɔȝ ${( kmaknuHaga?.haga ?? 0o0 ).toFixed(0o2)}` +
   ( kmaknuHaga ? ` @${kmaknuHaga.x.toFixed(0o1)},${kmaknuHaga.z.toFixed(0o1)}` : "" ) );
-console.log( `ſןw ſɭᴜƴ ʌ ſ̀ȷɜᴜ̩ ſɭɹ j͑ʃᴜꞇ ${hagaCa1ara.length} [ ${hagaCa1ara.slice(0o0, 0o10).join(" ")} ]` +
+console.log( `ſןw ſɭᴜƴ ʌ ſ̀ȷɜᴜ̩ ſɭɹ j͑ʃᴜꞇ ${hagaOxemani.length} [ ${hagaOxemani.slice(0o0, 0o10).join(" ")} ]` +
   ` ｡ ſɭэ }ʃᴜ ʌ ֭ſɭᴜ ſ͔ɭᴜ ʌ ſɭɹ ſᶘɔ ${STUPAF2KKURO.toFixed(0o2)}` );
 console.log( `֭ſɭᴜ ſ͔ɭᴜ ʌ ŋᷠɹ ŋᷠɹ ʌ j͑ʃɔ ſȷꞇ }ʃꞇ ${hagaKefo.length}` );
 for ( const kanta of hagaK2pa.slice(0o0, 0o10) )

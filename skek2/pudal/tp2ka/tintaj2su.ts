@@ -18,7 +18,7 @@ export function vepaqTintaj2su(): Tp2kaPudal {
       * Math.sqrt(0o1 - wopo * wopo);
   };
   kefo.kf2QoxaKek("tap2Soq", tap2Jufu, 0o120);
-  for ( const t2banu of qoxa.t2banuCa1ara ) kefo.vepaqSozaT2banu(t2banu, "tap2Soq", tap2Jufu);
+  for ( const t2banu of qoxa.t2banuOxemani ) kefo.vepaqSozaT2banu(t2banu, "tap2Soq", tap2Jufu);
 
   const w6qaKanto = kefo.kantoDeTahaq(0o2110), wopoKanto = kefo.kantoDeTahaq(0o2223);
   return kefo.kf2Pudal("tp2ka tintaj2su", ( havem2, stih2 ) => {

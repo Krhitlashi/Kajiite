@@ -1,11 +1,11 @@
 // ≺⧼ ɭʃɹ ʃᴜ ꞁȷ̀ᴜ }ʃꞇ ʌ ſɭꞇ ı],ɹ ʌ ſɭᴜ ſɭˬꞇƽ 👁️ ⧽≻
 
-export const KaNekHunaqCsaRa = [ "qox2n2k", "hak6h6", "ca1ara", "hatsiq", "hakaatse" ] as const;
+export const KaNekHunaqCsaRa = [ "qox2n2k", "hak6h6", "oxemani", "hatsiq", "hakaatse" ] as const;
 export type KaNekPudal = typeof KaNekHunaqCsaRa[ number ];
 export const KaNekSkeK2: Record<KaNekPudal, boolean> = {
   qox2n2k: true,
   hak6h6: true,
-  ca1ara: true,
+  oxemani: true,
   hatsiq: true,
   hakaatse: true,
 };
@@ -22,11 +22,11 @@ export function kobeKaxte(BaHaSkeK2: number, SkeK2: boolean): void {
   K2fVid();
 }
 export function tsekeKaxteKobe(BaHaSkeK2: number): boolean { return KoBeKaxte.has(BaHaSkeK2); }
-export function kobeKaxteCsaRa(): number[] { return [ ...KoBeKaxte ].sort(( Ca1araA, SkeK2B ) => Ca1araA - SkeK2B); }
+export function kobeKaxteCsaRa(): number[] { return [ ...KoBeKaxte ].sort(( OxemaniA, SkeK2B ) => OxemaniA - SkeK2B); }
 
-export function catsaraKobeKaxteCsaRa(ca1ara: number[]): void {
+export function catsaraKobeKaxteCsaRa(oxemani: number[]): void {
   KoBeKaxte.clear();
-  for ( const BaHaSkeK2 of ca1ara ) KoBeKaxte.add(BaHaSkeK2);
+  for ( const BaHaSkeK2 of oxemani ) KoBeKaxte.add(BaHaSkeK2);
   K2fVid();
 }
 

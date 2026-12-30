@@ -14,14 +14,14 @@ export interface TsaqSakS2k61o {
   hasak: readonly TsaqSak[];
   kek: number;
   peqe: boolean;
-  harWeh2: number;
+  tsaqWeh2: number;
 }
 
 export interface TsaqSakHakama {
   sukf2qi( kek: number ): void;
   catsara( hasak: number[][], kek: number, tlak2: TsaqSakTlak2 ): void;
   peqe( peqe: boolean ): void;
-  kix( sak: TsaqSak, weh2: number ): HTMLElement;
+  kix2( sak: TsaqSak, weh2: number ): HTMLElement;
 }
 
 const kf2Hasak = ( hasak: readonly TsaqSak[] ): number[][] => hasak.map(sak => [ ...sak ]);
@@ -55,36 +55,36 @@ const catsaraGih2 = ( sak: TsaqSak, gih2: Record<string, number> ): number[] => 
 
 interface TsaqQaroxema {
   ksaka: string;
-  hunaqCa1ara: string[];
+  hunaqOxemani: string[];
 }
 const TSAQSAKQAROXEMA: TsaqQaroxema[] = [
-  { ksaka: "tsaqRaqa", hunaqCa1ara: [ "tsaqSefi", "tsaqKozunu", "tsaqHaga", "tsaqFlak" ] },
-  { ksaka: "tsaqQoxa", hunaqCa1ara: [ "tsaqSefini", "tsaqSahakani", "tsaqPukaz", "tsaqNaxo", "tsaqKek", "tsaqTaf" ] },
-  { ksaka: "tsaqGih2", hunaqCa1ara: [ "tsaqGih2", "tsaqGih2Pal6", "tsaqGih2Kozunu" ] },
+  { ksaka: "tsaqRaqa", hunaqOxemani: [ "tsaqSefi", "tsaqKozunu", "tsaqHaga", "tsaqFlak" ] },
+  { ksaka: "tsaqQoxa", hunaqOxemani: [ "tsaqSefini", "tsaqSahakani", "tsaqPukaz", "tsaqNaxo", "tsaqKek", "tsaqTaf" ] },
+  { ksaka: "tsaqGih2", hunaqOxemani: [ "tsaqGih2", "tsaqGih2Pal6", "tsaqGih2Kozunu" ] },
 ];
-const kf2F2fQaroxema = ( ...hunaqCa1ara: string[] ): TsaqQaroxema[] => [
-  { ksaka: "tsaqRaqa", hunaqCa1ara: [ "tsaqSefi", "tsaqKozunu", "tsaqHaga" ] },
-  { ksaka: "tsaqQoxa", hunaqCa1ara: [ "tsaqF2f", ...hunaqCa1ara, "tsaqSefini", "tsaqSahakani", "tsaqPukaz", "tsaqTaf" ] },
+const kf2F2fQaroxema = ( ...hunaqOxemani: string[] ): TsaqQaroxema[] => [
+  { ksaka: "tsaqRaqa", hunaqOxemani: [ "tsaqSefi", "tsaqKozunu", "tsaqHaga" ] },
+  { ksaka: "tsaqQoxa", hunaqOxemani: [ "tsaqF2f", ...hunaqOxemani, "tsaqSefini", "tsaqSahakani", "tsaqPukaz", "tsaqTaf" ] },
 ];
 const HAQAROXEMA: Record<TsaqKsaka, TsaqQaroxema[]> = {
   tsaqSak: TSAQSAKQAROXEMA,
-  tsaqSabokHaxe: [ { ksaka: "tsaqSabokHaxe", hunaqCa1ara: [ "tsaqSabok", "tsaqPahak" ] }, ...TSAQSAKQAROXEMA ],
+  tsaqSabokHaxe: [ { ksaka: "tsaqSabokHaxe", hunaqOxemani: [ "tsaqSabok", "tsaqPahak" ] }, ...TSAQSAKQAROXEMA ],
   tsaqF2fHaxe: kf2F2fQaroxema(),
   tsaqSohokHaxe: kf2F2fQaroxema("tsaqSohok"),
 };
 
-export function kf2TsaqSakCa1ara( s2k61o: TsaqSakS2k61o, hakama: TsaqSakHakama ): HTMLElement[] {
-  const { hasak, kek, peqe, harWeh2 } = s2k61o, sak = hasak[kek], hakfe: HTMLElement[] = [];
-  const vefalWeh2 = ( vem2: number ): number => vem2 < 0o0 ? harWeh2 : vem2;
+export function kf2TsaqSakOxemani( s2k61o: TsaqSakS2k61o, hakama: TsaqSakHakama ): HTMLElement[] {
+  const { hasak, kek, peqe, tsaqWeh2 } = s2k61o, sak = hasak[kek], hakfe: HTMLElement[] = [];
+  const vefalWeh2 = ( vem2: number ): number => vem2 < 0o0 ? tsaqWeh2 : vem2;
 
-  // ⟨ j͑ʃᴜƽ ꞁȷ̀ɔ ʌ ſ͔ɭꞇ ֭ſɭɹ 📃 ⟩
+  // ⟨ j͑ʃᴜƽ ʌ ſ͔ɭꞇ ֭ſɭɹ 📃 ⟩
   const gih2Vico = kf2Vico();
   gih2Vico.append(...HAGIH2.map(( { ksaka, gih2 } ) => kf2Vet6lima(ksaka, () => hakama.catsara(hasak.map(hafe => catsaraGih2(hafe, gih2)), kek, "vetem2i"))));
   hakfe.push(kf2Ksakap2sa("tsaqGih2Qaroxema"), gih2Vico);
 
   const sakVico = kf2Vico();
   hasak.forEach(( hafe, hafeKek ) => sakVico.appendChild(kf2Thala(kf2KsakaSak(""), [
-    hakama.kix(hafe, harWeh2),
+    hakama.kix2(hafe, tsaqWeh2),
   ], () => hakama.sukf2qi(hafeKek), hafeKek === kek)));
   hakfe.push(kf2Ksakap2sa("tsaqSakQaroxema"), kf2Lac2Sak("tsaqSakLac2"), sakVico);
 
@@ -122,8 +122,8 @@ export function kf2TsaqSakCa1ara( s2k61o: TsaqSakS2k61o, hakama: TsaqSakHakama )
     hakama.catsara(tikHasak.map(tikSak => [ ...tikSak ]), kek, tlak2);
   };
   const kf2Sak = ( ca3aq: string ): HTMLElement => {
-    const vem2Kek = HATSAQSAKHUNAQ.findIndex(hunaq => hunaq.ca3aq === ca3aq), { kozonu, koto } = HATSAQSAKHUNAQ[vem2Kek];
-    return kf2HunaqSak(ca3aq, kozonu, koto, sak[vem2Kek], vem2 => catsaraVem2(vem2Kek, vem2, "kata"), vem2 => catsaraVem2(vem2Kek, vem2, "vetlaqi"));
+    const vem2Kek = HATSAQSAKHUNAQ.findIndex(hunaq => hunaq.ca3aq === ca3aq), { kozunu, koto } = HATSAQSAKHUNAQ[vem2Kek];
+    return kf2HunaqSak(ca3aq, kozunu, koto, sak[vem2Kek], vem2 => catsaraVem2(vem2Kek, vem2, "kata"), vem2 => catsaraVem2(vem2Kek, vem2, "vetlaqi"));
   };
   // ⟨ ſᶘᴜȝ ʌ ſ͔ɭꞇ ֭ſɭɹ 📃 ⟩
   const tikKsaka = vefalTsaqKsaka(sak), ksakaVico = kf2Vico();
@@ -133,7 +133,7 @@ export function kf2TsaqSakCa1ara( s2k61o: TsaqSakS2k61o, hakama: TsaqSakHakama )
     return ksakaVet6lima;
   }));
   hakfe.push(kf2Ksakat2xa("tsaqKsakaQaroxema"), ksakaVico);
-  for ( const { ksaka, hunaqCa1ara } of HAQAROXEMA[tikKsaka] ) hakfe.push(kf2Ksakat2xa(ksaka), ...hunaqCa1ara.map(kf2Sak));
+  for ( const { ksaka, hunaqOxemani } of HAQAROXEMA[tikKsaka] ) hakfe.push(kf2Ksakat2xa(ksaka), ...hunaqOxemani.map(kf2Sak));
 
   // ⟨ j͑ʃᴜƽ ʌ ᶅſɔ ֭ſɭɹ 📃 ⟩
   hakfe.push(kf2Ksakat2xa("weh2Qaroxema"));

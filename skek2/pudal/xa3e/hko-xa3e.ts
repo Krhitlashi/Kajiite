@@ -14,7 +14,7 @@ export interface HkoXa3eHasukf2qani {
   tsasaVem2Raqa: ( raq: number, kaq: number ) => number;
   s2tonaK6h6: ( raq: number, kaq: number, h6kuniM2m2: number ) => boolean;
   s2tonaPaq: ( raq: number, kaq: number, h6kuniM2m2: number ) => boolean;
-  h6tuni: number;
+  h6kuni: number;
   pal6K2pa: number;
   pal6K3f: number;
   jufuM2m2: number;
@@ -30,10 +30,10 @@ export interface HkoXa3eHasukf2qani {
 export function vepaqHkoXa3e( qena: THREE.Scene, vem2: number, hasukf2qani: HkoXa3eHasukf2qani ): void {
   const {
     qoxa, pukek, l6daRaqa, tsasaRaqa, tsasaVem2Raqa, s2tonaK6h6, s2tonaPaq,
-    h6tuni, pal6K2pa, pal6K3f, jufuM2m2, l6daK2rei, kp6tafPal6, kp6tafKa5ik,
+    h6kuni, pal6K2pa, pal6K3f, jufuM2m2, l6daK2rei, kp6tafPal6, kp6tafKa5ik,
     s2tonaK6h6Ka5ik, s2tonaPaqKa5ik, tafkaqFlak, tk2ni,
   } = hasukf2qani;
-  const jufuXaqadi = jufuM2m2 + pal6K2pa * h6tuni;
+  const jufuXaqadi = jufuM2m2 + pal6K2pa * h6kuni;
   const qaroxema = b6t2baTselobeQaroxema(0o1, true).filter(qaroxmaKek =>
     tsasaRaqa(qaroxmaKek.kanto, qaroxmaKek.ksoko)
     && tsasaVem2Raqa(qaroxmaKek.kanto, qaroxmaKek.ksoko)
@@ -54,7 +54,7 @@ export function vepaqHkoXa3e( qena: THREE.Scene, vem2: number, hasukf2qani: HkoX
     if ( !tsasaRaqa(raq, kaq) ) continue;
     if ( s2tonaK6h6(raq, kaq, s2tonaK6h6Ka5ik) || s2tonaPaq(raq, kaq, s2tonaPaqKa5ik) ) continue;
     const jufu = tsasaVem2Raqa(raq, kaq) - l6daRaqa(raq, kaq);
-    const pal6 = Math.min(pal6K3f, ( jufu - jufuM2m2 ) / h6tuni);
+    const pal6 = Math.min(pal6K3f, ( jufu - jufuM2m2 ) / h6kuni);
     if ( pal6 < pal6K2pa ) continue;
     if ( !n2kKfekoc2kai(kp6taf, raq, kaq, kp6tafKa5ik) ) continue;
     tafkaqRaqa.set(( sakxo() - 0o1/0o2 ) * tafkaqFlak, sakxo() * Math.PI * 0o2,

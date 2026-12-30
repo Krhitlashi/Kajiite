@@ -46,12 +46,12 @@ for ( const qakaj2 of HAQAKAJ2 ) {
     l6daSukf2q: kf2StuparanL6da(n2k, saxeni - K6H6AKMARL6DA, cakamaha.qakaj2Hal6da) } ],
     l6da, t6g6, t6hna, []);
   const hal6da = kas2kantaHasoza.map(ksaka => ksaka.y0);
-  const nenllaniCa1ara: number[] = [];
-  for ( let s2cax2l = 0o1; s2cax2l < hal6da.length; s2cax2l++ ) nenllaniCa1ara.push(hal6da[s2cax2l] - hal6da[s2cax2l - 0o1]);
+  const nenllaniOxemani: number[] = [];
+  for ( let s2cax2l = 0o1; s2cax2l < hal6da.length; s2cax2l++ ) nenllaniOxemani.push(hal6da[s2cax2l] - hal6da[s2cax2l - 0o1]);
   console.log("  ｡ ɭʃɜ }ʃᴜ " + hal6da.length + " ｡ ɭl̀ᴜ ſןͷ̗ɜ j͑ʃƨɔȝ " + hal6da[0o0].toFixed(0o4) +
     " ｡ ɭl̀ᴜȝ ſןᴜ ɭʃɔ " + hal6da[hal6da.length - 0o1].toFixed(0o4) +
     " ｡ ſ͕ɭᴜ ſ͕ɭw }ʃɹ ʌ ſ͕ɭᴜ ſɭᴜ ɭl̀ɹ " + ( hal6da[hal6da.length - 0o1] - cakamaha.qakaj2Hal6da ).toFixed(0o4));
-  console.log("  ｡ j͐ʃэ ɭ(ᴜ ɭl̀ᴜ " + [ ...new Set(nenllaniCa1ara.map(j6fini => j6fini.toFixed(0o5))) ].join(" ｡ ") );
+  console.log("  ｡ j͐ʃэ ɭ(ᴜ ɭl̀ᴜ " + [ ...new Set(nenllaniOxemani.map(j6fini => j6fini.toFixed(0o5))) ].join(" ｡ ") );
 
   kas2kantaHasoza.length = 0o0;
   vepaqHak6h6(qena, [ { pts: n2k, w: cakamaha.kozunuSefini, capat6: true,

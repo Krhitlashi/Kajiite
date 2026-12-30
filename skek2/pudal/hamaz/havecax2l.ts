@@ -1,8 +1,8 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ֭ſɭᴜ j͑ʃ'ɔ ſɟᴜ ı],ɹͷ̗ 📃 ⧽≻
 
-export const MUSOTEKOZONUL6DA = 0o40;
+export const MUSOTEKOZUNUL6DA = 0o40;
 export const MUSOTEL6DA = 0o177/0o2;
-export const C2H2YMALKMARO = 0o50;
+export const C2H2L6DAKOZUNU = 0o50;
 export const C2H2L6DA = 0o67;
 
 export const H6W6L6DA = 0o331/0o2;
@@ -24,4 +24,4 @@ export const KNECEL6DA = 0o126;
 export const TAFKNECEL6DA = -0o22;
 export const ZAZL6DA = -0o17;
 
-export const HL6DAGAMO = 0o1/0o20;
+export const SOQL6DANE3UNAKANI = 0o1/0o20;

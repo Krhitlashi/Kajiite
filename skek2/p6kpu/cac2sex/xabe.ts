@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { hunanu } from "../haweh2.js";
 import { kf2Sakxo } from "../caq2q.js";
-import { kf2P2t6zoTahaq, ve3aqTahaq } from "./pukek.js";
+import { kf2Qa5esc2Tahaq, ve3aqTahaq } from "./pukek.js";
 
 export interface G2boKu1o {
   weh2: number;
@@ -51,7 +51,7 @@ function kf2G2boK6h6( kek: G2boKek, c2h2H6kuni: number ): Path2D {
 }
 
 export function kf2G2boCac2sex( ku1o: G2boKu1o ): THREE.CanvasTexture {
-  return kf2P2t6zoTahaq(TAHAQSEFINI, TAHAQL6DA, ( kumukalasai ) => {
+  return kf2Qa5esc2Tahaq(TAHAQSEFINI, TAHAQL6DA, ( kumukalasai ) => {
     kumukalasai.clearRect(0o0, 0o0, TAHAQSEFINI, TAHAQL6DA);
     kumukalasai.lineCap = kumukalasai.lineJoin = "round";
     const sakxo = kf2Sakxo(ku1o.ruva), tapuSost2 = TAHAQSEFINI / 0o2;

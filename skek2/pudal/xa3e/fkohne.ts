@@ -22,9 +22,9 @@ interface FkohneWuk2 {
 }
 
 const KANTOK2PA = 0o2556, L6DAK2PA = 0o2572;
-const FKOHNEH6TUNI = 0o1600 + 0o10;
+const FKOHNEH6KUNI = 0o1600 + 0o10;
 
-const ZACECA1ARA: FkohneZace[][] = [
+const ZACEOXEMANI: FkohneZace[][] = [
   [
     [ 0o2360, 0o2350, 0o17, 0o50 ], [ 0o2364, 0o2424, 0o22, 0o36 ], [ 0o2424, 0o2452, 0o21, 0o17 ],
     [ 0o2562, 0o2462, 0o31, 0o0 ], [ 0o2722, 0o2456, 0o21, -0o17 ], [ 0o2765, 0o2430, 0o22, -0o36 ],
@@ -36,7 +36,7 @@ const ZACECA1ARA: FkohneZace[][] = [
   ],
 ];
 
-const WUK2CA1ARA: FkohneWuk2[] = [
+const WUK2OXEMANI: FkohneWuk2[] = [
   {
     ksoko: 0o50,
     sak: [
@@ -111,7 +111,7 @@ let fkohneQoxaPabokai: THREE.BufferGeometry | null = null;
 export function kf2FkohneQoxa(): THREE.BufferGeometry {
   if ( fkohneQoxaPabokai ) return fkohneQoxaPabokai;
   const kf2N2k = kf2QoxaN2k(KANTOK2PA, L6DAK2PA);
-  const qoxaCa1ara: THREE.BufferGeometry[] = [];
+  const qoxaOxemani: THREE.BufferGeometry[] = [];
 
   const kf2Tok = ( kanto: number, l6da: number, ka5ik: number, ksoko: number ): THREE.Vector4 => {
     const n2k = kf2N2k(kanto, l6da, ksoko);
@@ -119,7 +119,7 @@ export function kf2FkohneQoxa(): THREE.BufferGeometry {
   };
 
   // ⟨ ı],ᴜ ɽ͑ʃ'ᴜ 📃 ⟩
-  ZACECA1ARA.forEach(( zace, zaceK2fe ) => {
+  ZACEOXEMANI.forEach(( zace, zaceK2fe ) => {
     const sost2P6zukani = 0o54/0o100;
     const zaceQoxa = kf2HkoTok(zace.map(( [ kanto, l6da, ka5ik, ksoko ] ) => kf2Tok(kanto, l6da, ka5ik, ksoko)),
       0o24, 0o14, HKOVESEFESTAF.huk, ( tafkaq, p6zukani ) => {
@@ -129,10 +129,10 @@ export function kf2FkohneQoxa(): THREE.BufferGeometry {
         const sost2Ruva = 0o1 - sost2H6kuni - Math.abs(Math.sin(tafkaq)) * 0o14/0o10;
         return kf2HkoTanek(sost2Ruva, sost2Ruva - 0o3/0o10);
       });
-    qoxaCa1ara.push(kf2FkohneFlakVem2(zaceQoxa, 0o0));
+    qoxaOxemani.push(kf2FkohneFlakVem2(zaceQoxa, 0o0));
   });
 
-  for ( const wuk2 of WUK2CA1ARA ) {
+  for ( const wuk2 of WUK2OXEMANI ) {
     const { sak, ksoko } = wuk2;
     const k2paL6da = kf2N2k(sak[0o0][0o0], sak[0o0][0o1]).y;
     const k3fL6da = kf2N2k(sak[0o0][0o0], sak[sak.length - 0o1][0o1] - 0o132).y;
@@ -154,7 +154,7 @@ export function kf2FkohneQoxa(): THREE.BufferGeometry {
     sakN2k.push(kf2Tok(cet2Kanto, cet2L6da, 0o14, ksoko));
     const sakQoxa = kf2HkoTok(sakN2k, hamaxema.length * 0o10 + 0o10, 0o14, HKOVESEFESTAF.homa,
       kf2TokTanek(hamaxema.length * 0o2 + 0o1));
-    qoxaCa1ara.push(kf2FkohneFlak(sakQoxa, k2paL6da, k3fL6da));
+    qoxaOxemani.push(kf2FkohneFlak(sakQoxa, k2paL6da, k3fL6da));
 
     // ⟨ ɭʃɜƽ ꞁȷ̀ᴜꞇ ʌ j͑ʃʞᴜ j͑ʃᴜ 📃 ⟩
     wuk2.pata.forEach(( [ , , pataKanto, pataL6da ], pataK2fe ) => {
@@ -182,16 +182,16 @@ export function kf2FkohneQoxa(): THREE.BufferGeometry {
         const tapuVem2 = Math.sin(tokTafkaq) ** 0o2, sahakaniVem2 = ( ( p6zukani - 0o46/0o100 ) * 0o5 ) ** 0o2;
         return kf2HkoTanek(0o1 - tapuVem2 * 0o2 - sahakaniVem2, 0o1 - tapuVem2 * 0o10 - sahakaniVem2 * 0o6);
       });
-      qoxaCa1ara.push(kf2FkohneFlak(tokQoxa, k2paL6da, k3fL6da));
+      qoxaOxemani.push(kf2FkohneFlak(tokQoxa, k2paL6da, k3fL6da));
 
       const sfasaQoxa = kf2HkoTok([
         kf2SfasaTok(0o50, 0o17), kf2SfasaTok(0o50 + sahakani * 0o4/0o10, 0o21), kf2SfasaTok(0o50 + sahakani, 0o20),
       ], 0o10, 0o14, HKOVESEFESTAF.sfasa, sfasaTanek);
-      qoxaCa1ara.push(kf2FkohneFlak(sfasaQoxa, k2paL6da, k3fL6da));
+      qoxaOxemani.push(kf2FkohneFlak(sfasaQoxa, k2paL6da, k3fL6da));
     });
   }
 
-  const qoxa = vepaqHkoPukaz(vakox2qB6Vecax2l(qoxaCa1ara));
+  const qoxa = vepaqHkoPukaz(vakox2qB6Vecax2l(qoxaOxemani));
   fkohneQoxaPabokai = qoxa;
   return qoxa;
 }
@@ -220,7 +220,7 @@ export function vepaqFkohne(
   vepaqHkoXa3e(qena, vem2, {
     qoxa: kf2FkohneQoxa(), pukek: fkohneHko.pukek,
     l6daRaqa, tsasaRaqa, tsasaVem2Raqa, s2tonaK6h6, s2tonaPaq,
-    h6tuni: FKOHNEH6TUNI, pal6K2pa: 0o1/0o10, pal6K3f: 0o3/0o10, jufuM2m2: 0o100/0o5, l6daK2rei: 0o40,
+    h6kuni: FKOHNEH6KUNI, pal6K2pa: 0o1/0o10, pal6K3f: 0o3/0o10, jufuM2m2: 0o100/0o5, l6daK2rei: 0o40,
     kp6tafPal6: 0o400, kp6tafKa5ik: 0o300, s2tonaK6h6Ka5ik: 0o200, s2tonaPaqKa5ik: 0o200,
     tafkaqFlak: 0o51/0o1000, tk2ni,
   });

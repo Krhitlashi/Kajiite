@@ -226,8 +226,8 @@ export function kf2Xa3eRaqa(raqK2fe: number, kaqK2fe: number,
 export function kf2Bs2Weh2(): Map<Bs2, THREE.Color> {
   const bs2Weh2 = new Map<Bs2, THREE.Color>();
   for ( const ksaka of Object.keys(XA3EBS2WEH2) as Bs2[] ) {
-    const weh2Cax2lo = XA3EBS2WEH2[ksaka];
-    if ( weh2Cax2lo ) bs2Weh2.set(ksaka, new THREE.Color(weh2Cax2lo[0o0], weh2Cax2lo[0o1], weh2Cax2lo[0o2]));
+    const weh2Csara = XA3EBS2WEH2[ksaka];
+    if ( weh2Csara ) bs2Weh2.set(ksaka, new THREE.Color(weh2Csara[0o0], weh2Csara[0o1], weh2Csara[0o2]));
   }
   return bs2Weh2;
 }

@@ -28,12 +28,12 @@ import type { ScenaKanta, Vet6lima } from "./scena/hahunaq.js";
 
 export const KOZUNUQOXA = "kozunuQoxa";
 
-export function kf2Kagani(p2t6zo: HTMLCanvasElement, b6tem2Kuba: HTMLElement): ScenaKanta {
+export function kf2Kagani(qa5esc2: HTMLCanvasElement, b6tem2Kuba: HTMLElement): ScenaKanta {
 
   let k2fcakuk: THREE.WebGLRenderer;
   try {
 
-    k2fcakuk = new THREE.WebGLRenderer({ canvas: p2t6zo, antialias: KAK2PIKSLA, powerPreference: "high-performance" });
+    k2fcakuk = new THREE.WebGLRenderer({ canvas: qa5esc2, antialias: KAK2PIKSLA, powerPreference: "high-performance" });
   } catch {
     laqaziTlohk2nik2p2(b6tem2Kuba);
     throw new Error("( ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ) WebGL ʌ ꞙɭɔ ʌ ſɭ,ɔ ſ͔ɭɔ");

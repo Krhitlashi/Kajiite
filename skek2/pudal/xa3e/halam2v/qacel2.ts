@@ -70,9 +70,9 @@ export function vepaqQacel2(qena: THREE.Scene,
   const ka5ikS2qena = kf2Sost2cel2saiKa5ik(...LAM2VKA5IK);
   const weh2 = new THREE.Color();
 
-  const weh2Cax2loSlaf = [ 0xf0f8e8, 0xe8f0d8, 0xe0e8d0, 0xe8f0e0 ];
+  const weh2CsaraSlaf = [ 0xf0f8e8, 0xe8f0d8, 0xe0e8d0, 0xe8f0e0 ];
 
-  const weh2Cax2loSoq = [ 0xf0f8e8, 0xe8f0e0, 0xe0e8d8, 0xf8f8f0 ];
+  const weh2CsaraSoq = [ 0xf0f8e8, 0xe8f0e0, 0xe0e8d8, 0xf8f8f0 ];
 
   const hasukf2qaniraqasai = new Map<string, Cel2Sukf2qaniraqasai>();
   const sukf2qaniraqasaiRaqa = ( raq: number, kaq: number ): Cel2Sukf2qaniraqasai => {
@@ -140,8 +140,8 @@ export function vepaqQacel2(qena: THREE.Scene,
         * ( 0o1 - vem2 / 0o10 );
       const flakL6da = l6da * 0o3/0o20 * ( 0o1 - vem2 * 0o5/0o10 );
       const kf2N2k = neq2qTok2q(new THREE.Vector3(0o0, l6daTanek - l6da / 0o20, 0o0), tafkaq, ka5ikTanek, flakL6da);
-      const slafWeh2 = kf2SakxoWeh2(sakxoCasacakai, weh2, weh2Cax2loSlaf).clone();
-      const tok2qWeh2 = kf2SakxoWeh2(sakxoCasacakai, weh2, weh2Cax2loSoq).clone();
+      const slafWeh2 = kf2SakxoWeh2(sakxoCasacakai, weh2, weh2CsaraSlaf).clone();
+      const tok2qWeh2 = kf2SakxoWeh2(sakxoCasacakai, weh2, weh2CsaraSoq).clone();
       for ( let tom6K2feP2sadi = 0o0; tom6K2feP2sadi < 0o3; tom6K2feP2sadi++ ) {
         const p6zukani = 0o3/0o20 + tom6K2feP2sadi / 0o4;
         const kcakca = tom6K2feP2sadi % 0o2 === 0o0 ? 0o1 : -0o1;
@@ -157,8 +157,8 @@ export function vepaqQacel2(qena: THREE.Scene,
           slafWeh2, tok2qWeh2);
       }
     }
-    const sozaWeh2 = kf2SakxoWeh2(sakxoCasacakai, weh2, weh2Cax2loSlaf).clone();
-    const sozaTok2qWeh2 = kf2SakxoWeh2(sakxoCasacakai, weh2, weh2Cax2loSoq).clone();
+    const sozaWeh2 = kf2SakxoWeh2(sakxoCasacakai, weh2, weh2CsaraSlaf).clone();
+    const sozaTok2qWeh2 = kf2SakxoWeh2(sakxoCasacakai, weh2, weh2CsaraSoq).clone();
     for ( let tom6K2fe = 0o0; tom6K2fe < 0o6; tom6K2fe++ ) {
       const cepu = tom6K2fe % 0o2 === 0o0;
       neq2qSlaf(new THREE.Vector3(0o0,

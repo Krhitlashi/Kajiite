@@ -7,7 +7,7 @@ import { KEF3OHK2NI, k2fTitolo } from "./k61e.js";
 
 const c2tie = dirname(fileURLToPath(import.meta.url));
 
-// ⟪ ſɟᴜᴜ̩ ɭʃɹ ʌ ſɟᴜ ſᶘᴜ ɽ͑ʃ'ᴜ 📃 ⟫
+// ⟪ ſɟᴜᴜ̩ ɭʃɹ ʌ ꞁȷ̀ɜ ı],ɔ ŋᷠᴜ }ʃꞇ 📃 ⟫
 
 export const T6LIMI: Record<string, string> = {
   "1ale1a": "ſᶘᴜ j͐ʃɔ ſᶘᴜ",

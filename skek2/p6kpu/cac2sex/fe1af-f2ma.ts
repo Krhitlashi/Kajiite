@@ -2,7 +2,7 @@
 
 import * as THREE from "three";
 import { hunanu } from "../haweh2.js";
-import { k2fSiraq, kf2P2t6zoTahaq, ve3aqTahaq } from "./pukek.js";
+import { k2fSiraq, kf2Qa5esc2Tahaq, ve3aqTahaq } from "./pukek.js";
 import { k2fF2maXet7 } from "./slaf-f2ma.js";
 
 // ⟨ ſȷɹ ŋᷠᴜ j͑ʃᴜꞇ ʌ ſɟɔȝ 📃 ⟩
@@ -23,7 +23,7 @@ function k2fTokCeq(kuns2bana: CanvasRenderingContext2D, sefini: number, l6da: nu
 
 export const kf2TokF2maCac2sex = ve3aqTahaq((): THREE.CanvasTexture => {
   const pal6 = 0o400;
-  return kf2P2t6zoTahaq(pal6, pal6, ( kuns2bana ) => {
+  return kf2Qa5esc2Tahaq(pal6, pal6, ( kuns2bana ) => {
     const kekPal6 = pal6 / 0o2, tokWeh2 = 0xd0d8c0;
     kuns2bana.fillStyle = hunanu(tokWeh2, 0o4);
     kuns2bana.fillRect(0o0, 0o0, pal6, pal6);

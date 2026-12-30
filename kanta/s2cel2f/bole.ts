@@ -2,6 +2,7 @@
 
 import { tsiinanusabosaiLaqazbolesain, tsekeLaqazbolesai, tsiinanusabosaiFamaf, tsekeFamaf, autoSaxei, registriPostLaqazbolesai } from "../../skek2/bole/bole-s2t2bakano.js";
 import { veqapahakani, b6tem2Swikez, cutluSwikez, tsekeVeqapahakani } from "../../skek2/bole/swikez/cagaqi.js";
+import { k2reiVacepu } from "../gawe/baskakefani.js";
 import { HASWIKEZ } from "../../skek2/bole/swikez/s2kanta.js";
 
 export interface Bole {
@@ -11,13 +12,13 @@ export interface Bole {
   k2fCa12na(): void;
 }
 
-const BOLE_CA1ARA = "[data-sonkama]";
-const BOLE_CA1ARA2 = `[data-sonkama="bolero"],[data-sonkama="famaf"],[data-sonkama="swikez"]`;
+const BOLE_OXEMANI = "[data-sonkama]";
+const BOLE_OXEMANI2 = `[data-sonkama="bolero"],[data-sonkama="famaf"],[data-sonkama="swikez"]`;
 
 let boleUnu: Bole | null = null;
 
 function kf2Bole(): Bole {
-  const ca1ara = new Map<HTMLElement, ( okef: string ) => void>();
+  const oxemani = new Map<HTMLElement, ( okef: string ) => void>();
 
   function kf2Ca12na( ca12na: HTMLElement, kxe: boolean ): void {
     ca12na.setAttribute("aria-pressed", String(kxe));
@@ -31,8 +32,8 @@ function kf2Bole(): Bole {
     const bole2 = tsekeFamaf();
     const bole3 = cutluSwikez();
     const veqapahakani = tsekeVeqapahakani();
-    for ( const kfeni of ca1ara.keys() ) {
-      kfeni.querySelectorAll<HTMLElement>(BOLE_CA1ARA2).forEach(el => {
+    for ( const kfeni of oxemani.keys() ) {
+      kfeni.querySelectorAll<HTMLElement>(BOLE_OXEMANI2).forEach(el => {
         const okef = el.dataset.sonkama;
         if ( okef === "swikez" ) kf2Ca12na(el, parseInt(el.dataset.swikez || "0") === bole3 && veqapahakani);
         else kf2Ca12na(el, okef === "bolero" ? bole1 : bole2);
@@ -41,7 +42,7 @@ function kf2Bole(): Bole {
   }
 
   function bokKfeni( kfeni: HTMLElement, ceme?: ( okef: string ) => void ): void {
-    if ( ca1ara.has(kfeni) ) return;
+    if ( oxemani.has(kfeni) ) return;
     kfeni.querySelectorAll<HTMLElement>("[data-swikez-vico]").forEach(trakaVico => {
       for ( const swikez of HASWIKEZ.keys() ) {
         const catsiina = document.createElement("button");
@@ -51,9 +52,10 @@ function kf2Bole(): Bole {
         trakaVico.appendChild(catsiina);
       }
     });
-    ca1ara.set(kfeni, ceme ?? ( () => {} ));
+    k2reiVacepu();
+    oxemani.set(kfeni, ceme ?? ( () => {} ));
     kfeni.addEventListener("click", ( e ) => {
-      const ca12na = ( e.target as HTMLElement ).closest<HTMLElement>(BOLE_CA1ARA);
+      const ca12na = ( e.target as HTMLElement ).closest<HTMLElement>(BOLE_OXEMANI);
       if ( !ca12na || !kfeni.contains(ca12na) ) return;
       const okef = ca12na.dataset.sonkama;
       if ( okef === "bolero" ) {
@@ -67,7 +69,7 @@ function kf2Bole(): Bole {
         if ( ludantaKxe || tsekeLaqazbolesai() ) veqapahakani();
       } else return;
       k2fCa12na();
-      ca1ara.get(kfeni)?.(okef);
+      oxemani.get(kfeni)?.(okef);
     });
     k2fCa12na();
   }
@@ -81,7 +83,7 @@ export function bole(): Bole {
   registriPostLaqazbolesai(() => boleUnu!.k2fCa12na());
 
   const saxeLaqazi = ( e: Event ) => {
-    if ( ( e.target as HTMLElement ).closest(BOLE_CA1ARA) ) return;
+    if ( ( e.target as HTMLElement ).closest(BOLE_OXEMANI) ) return;
     if ( autoSaxei() ) document.removeEventListener("pointerdown", saxeLaqazi);
   };
   document.addEventListener("pointerdown", saxeLaqazi);

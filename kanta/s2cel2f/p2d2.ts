@@ -19,7 +19,7 @@ export interface P2d2Zegeni {
 }
 
 export interface P2d2Hasukf2qani {
-  p2t6zo: HTMLCanvasElement;
+  qa5esc2: HTMLCanvasElement;
   x2paKfe: HTMLElement;
   caqaxemaIix: HTMLElement;
   caqaxemaKozunu: HTMLElement;
@@ -37,7 +37,7 @@ export interface Hap2d2 {
 }
 
 export function kf2Hap2d2( hasukf2qani: P2d2Hasukf2qani ): Hap2d2 {
-  const { p2t6zo, x2paKfe, caqaxemaIix, caqaxemaKozunu, caqaxemaKfe, vet6limaKama, vet6limaPuha, masax2z, hazegeni } = hasukf2qani;
+  const { qa5esc2, x2paKfe, caqaxemaIix, caqaxemaKozunu, caqaxemaKfe, vet6limaKama, vet6limaPuha, masax2z, hazegeni } = hasukf2qani;
 
   const ca3aq: Record<string, boolean> = {};
 
@@ -77,7 +77,6 @@ export function kf2Hap2d2( hasukf2qani: P2d2Hasukf2qani ): Hap2d2 {
   const k2fCa3aq = () => { for ( const k in ca3aq ) ca3aq[k] = false; };
   window.addEventListener("blur", k2fCa3aq);
   document.addEventListener("visibilitychange", () => { if ( document.hidden ) k2fCa3aq(); });
-  document.addEventListener("pointerlockchange", () => { if ( !document.pointerLockElement ) k2fCa3aq(); });
 
   function laqaziCaqaxema(ts2naX: number, ts2naY: number) {
     const ken2q = caqaxemaKozunu.getBoundingClientRect();
@@ -104,8 +103,6 @@ export function kf2Hap2d2( hasukf2qani: P2d2Hasukf2qani ): Hap2d2 {
     mobSahax = false;
     caqaxemaKozunu.classList.remove("sahax");
     caqaxemaKfe.style.transform = "translate(0px, 0px)";
-    caqaxemaKozunu.classList.remove("kxe");
-    caqaxemaKfe.classList.remove("kxe");
   }
 
   caqaxemaIix.addEventListener("touchstart", ( e ) => {
@@ -113,8 +110,6 @@ export function kf2Hap2d2( hasukf2qani: P2d2Hasukf2qani ): Hap2d2 {
     const ts2na = e.changedTouches[0o0];
     caqaxemaId = ts2na.identifier;
     caqaxemaTik = true;
-    caqaxemaKozunu.classList.add("kxe");
-    caqaxemaKfe.classList.add("kxe");
     laqaziCaqaxema(ts2na.clientX, ts2na.clientY);
     e.preventDefault();
   }, { passive: false });
@@ -149,10 +144,10 @@ export function kf2Hap2d2( hasukf2qani: P2d2Hasukf2qani ): Hap2d2 {
     e.preventDefault();
   }, { passive: false });
 
-  ts2na(p2t6zo, {
+  ts2na(qa5esc2, {
     tseke: ( e ) => ( masax2z.supknu() === "kata" || masax2z.supknu() === "c2h2" ) && ( e.pointerType === "touch" || e.pointerType === "pen" ),
     ts2naSaxe: ( e ) => {
-      try { p2t6zo.setPointerCapture(e.pointerId); } catch {  }
+      try { qa5esc2.setPointerCapture(e.pointerId); } catch {  }
     },
     ts2naB6teq: ( b6teqX, b6teqY ) => {
       masax2z.tlunakRigardon(-b6teqX * 0o1/0o400, -b6teqY * 0o1/0o400);
@@ -163,7 +158,7 @@ export function kf2Hap2d2( hasukf2qani: P2d2Hasukf2qani ): Hap2d2 {
   });
 
   const laqaziKamaCa12na = () => {
-    vet6limaKama.classList.toggle("laqazi", x2paKfe.classList.contains("laqazi"));
+    vet6limaKama.hidden = !x2paKfe.classList.contains("laqazi");
   };
   new MutationObserver(laqaziKamaCa12na).observe(x2paKfe, { attributes: true, attributeFilter: [ "class" ] });
   laqaziKamaCa12na();
@@ -185,29 +180,20 @@ export function kf2Hap2d2( hasukf2qani: P2d2Hasukf2qani ): Hap2d2 {
   // j͑ʃᴜ ſɭᴜ ʌ ſɟɹ ᶅſɹȝ ⟅
   const tsekeKfe = () => masax2z.supknu() === "kata" || masax2z.supknu() === "c2h2";
   let kfeB6teq = false, kfeSefi = 0o0, kfeL6da = 0o0;
-  p2t6zo.addEventListener("pointerdown", ( cal ) => {
-    if ( !tsekeKfe() || masax2z.fsata() || cal.button !== 0o0 || cal.pointerType === "touch" ) return;
+  qa5esc2.addEventListener("pointerdown", ( cal ) => {
+    if ( !tsekeKfe() || cal.button !== 0o0 || cal.pointerType === "touch" ) return;
     kfeB6teq = true; kfeSefi = cal.clientX; kfeL6da = cal.clientY;
   });
   window.addEventListener("pointermove", ( cal ) => {
     if ( !kfeB6teq ) return;
-    if ( document.pointerLockElement === p2t6zo ) { kfeB6teq = false; return; }
     const sefiK6h6 = cal.clientX - kfeSefi, l6daK6h6 = cal.clientY - kfeL6da;
     kfeSefi = cal.clientX; kfeL6da = cal.clientY;
-    if ( !tsekeKfe() || masax2z.fsata() ) { kfeB6teq = false; return; }
+    if ( !tsekeKfe() ) { kfeB6teq = false; return; }
     masax2z.tlunakRigardon(-sefiK6h6 * 0o1/0o300, -l6daK6h6 * 0o1/0o300);
   });
   window.addEventListener("pointerup", () => { kfeB6teq = false; });
   window.addEventListener("pointercancel", () => { kfeB6teq = false; });
-  p2t6zo.addEventListener("click", () => {
-    if ( masax2z.supknu() === "c2h2" ) p2t6zo.requestPointerLock();
-  });
-  document.addEventListener("mousemove", ( e ) => {
-    if ( document.pointerLockElement !== p2t6zo || ( masax2z.supknu() !== "kata" && masax2z.supknu() !== "c2h2" ) ) return;
-    masax2z.tlunakRigardon(-e.movementX * 0o1/0o1000, -e.movementY * 0o1/0o1000);
-  });
-
-  p2t6zo.addEventListener("wheel", ( e ) => {
+  qa5esc2.addEventListener("wheel", ( e ) => {
     if ( ( masax2z.supknu() !== "kata" && masax2z.supknu() !== "c2h2" ) || masax2z.fsata() ) return;
     e.preventDefault();
     const vem2 = e.deltaMode === 0o2 ? e.deltaY * 0o1600 : e.deltaMode === 0o1 ? e.deltaY * 0o40 : e.deltaY * 0o3/0o4;

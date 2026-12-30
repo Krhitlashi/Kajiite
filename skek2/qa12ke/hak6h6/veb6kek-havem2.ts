@@ -52,9 +52,9 @@ export function bokQakaj2L6da(): Qakaj2L6da[] {
   return xema;
 }
 
-export function qakaj2L6daEl( ca1ara: readonly Qakaj2L6da[], x: number, z: number ): number | undefined {
+export function qakaj2L6daEl( oxemani: readonly Qakaj2L6da[], x: number, z: number ): number | undefined {
   let plosteq = 0o10, rez: number | undefined;
-  for ( const d of ca1ara ) {
+  for ( const d of oxemani ) {
     const h6kuni = Math.hypot(d.x - x, d.z - z);
     if ( h6kuni <= plosteq ) { plosteq = h6kuni; rez = d.l6da; }
   }

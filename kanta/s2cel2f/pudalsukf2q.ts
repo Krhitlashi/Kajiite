@@ -13,7 +13,7 @@ import { PUDALJ } from "./pudal.js";
 
 export interface Pudalsukf2qHakama {
   h6w6i(): void;
-  k2reiCa1ara(): void;
+  k2reiOxemani(): void;
   vefal(): string[];
 }
 
@@ -94,7 +94,7 @@ export function kf2Pudalsukf2qHakama(): Pudalsukf2qHakama {
   });
   hakama = {
     h6w6i: () => vula?.h6w6i(),
-    k2reiCa1ara: () => {
+    k2reiOxemani: () => {
       sukf2qitaHunaq = new Set<string>(PUDALJ);
       for ( const thalaVepabok of Object.values(sukf2qitaThala) ) {
         for ( const [ ksaka, thala ] of thalaVepabok ) {

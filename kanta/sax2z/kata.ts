@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { kf2KolizianQox2n2k } from "../nala/ksirani.js";
 import { l6da } from "../nala/mut6q-soza.js";
-import { xafanitapuH6tuni } from "../../skek2/pudal/hamaz.js";
+import { xafanitapuH6kuni } from "../../skek2/pudal/hamaz.js";
 import type { Masax2z } from "./masax2z.js";
 
 export type KsiraniQox2n2k = ReturnType<typeof kf2KolizianQox2n2k>;
@@ -39,11 +39,15 @@ export function kf2Vaxafa(ca3aq: Record<string, boolean>, c2w2q: number): { vaxa
   return { vaxafaSefini, vaxafaL6da, vem2Vaxafa, teruSefini, teruL6da, ptamasaiSefini, ptamasaiL6da };
 }
 
+export function k2fC2w2q(masax2z: Masax2z, c2w2qKoto: number, vem2: number): void {
+  masax2z.c2w2q += Math.atan2(Math.sin(c2w2qKoto - masax2z.c2w2q), Math.cos(c2w2qKoto - masax2z.c2w2q)) * Math.min(0o1, vem2);
+}
+
 // ⟨ ſɭᴜ ɭʃᴜ ʌ j͑ʃɔ ֭ſɭɔ }ʃꞇ 📃 ⟩
 export function k2fPiedaVaxafa( pieda: PiedaS2k61o, sefini: number, l6da: number, vasakaTif: number, vaxafaKoto: number ): boolean {
   pieda.vaxafa = vasakaTif > 0o0 ? Math.min(vaxafaKoto, Math.hypot(sefini, l6da) / vasakaTif) : 0o0;
   const kozuKozunu = Math.floor(pieda.xafanitapu / Math.PI);
-  if ( pieda.vaxafa > 0o4 ) pieda.xafanitapu += xafanitapuH6tuni(pieda.vaxafa, vasakaTif, pieda.nascePal6);
+  if ( pieda.vaxafa > 0o4 ) pieda.xafanitapu += xafanitapuH6kuni(pieda.vaxafa, vasakaTif, pieda.nascePal6);
   return Math.floor(pieda.xafanitapu / Math.PI) !== kozuKozunu;
 }
 

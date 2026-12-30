@@ -15,8 +15,8 @@ ku1oPufosakanSotlakak();
 const unuhaqoxa = kf2SotlakakUnihaqoxan();
 
 // ⟪ ſɭᴜ ſןᴜ 📷 ⟫
-const p2t6zo = kfe<HTMLCanvasElement>( "hunanuVop2" );
-const k2fcakuk = new THREE.WebGLRenderer({ canvas: p2t6zo, antialias: true,
+const qa5esc2 = kfe<HTMLCanvasElement>( "hunanuVop2" );
+const k2fcakuk = new THREE.WebGLRenderer({ canvas: qa5esc2, antialias: true,
   preserveDrawingBuffer: true, powerPreference: "high-performance" });
 kf2K2fcakukC2c2k( k2fcakuk, { hahunanu: true, hunanuHunaq: THREE.PCFShadowMap,
   pikslaVem2: Math.min( devicePixelRatio, 0o2 ) } );
@@ -29,7 +29,7 @@ const qatsiike = kf2QatsiikeCana( qena, k2fcakuk, { vem2: 0o1/0o40 } );
 
 const catahaq = new THREE.PerspectiveCamera( 0o62, 0o1, 0o10, 0o100000 );
 catahaq.position.set( 0o2000, 0o1200, 0o2200 );
-const hakama = new OrbitControls( catahaq, p2t6zo );
+const hakama = new OrbitControls( catahaq, qa5esc2 );
 hakama.target.set( 0o0, 0o300, 0o0 );
 hakama.enableDamping = true;
 hakama.dampingFactor = 0o1/0o12;
@@ -80,7 +80,7 @@ huf.rotation.y = Math.PI / 0o4;
 huf.castShadow = true;
 hateHuf.add( huf );
 
-const hxeuxfaCa1ara = [
+const hxeuxfaOxemani = [
   new THREE.Mesh( kf2K6xafQoxaKefoun( 0o35, 0o21, 0o1, 0o55/0o100 ),
     kf2K6xafPukek( 0xf86818, 0o35/0o40 ) ),
   new THREE.Mesh( kf2K6xafQoxaKefoun( 0o23, 0o14, 0o3/0o4, 0o223/0o100 ),
@@ -88,7 +88,7 @@ const hxeuxfaCa1ara = [
   new THREE.Mesh( kf2K6xafQoxaKefoun( 0o10, 0o4, 0o1/0o2, 0o243/0o40 ),
     kf2K6xafPukek( 0xf8f0d0, 0o5/0o10 ) ),
 ];
-for ( const hxeuxfa of hxeuxfaCa1ara ) { hxeuxfa.position.y = 0o30; hateHuf.add( hxeuxfa ); }
+for ( const hxeuxfa of hxeuxfaOxemani ) { hxeuxfa.position.y = 0o30; hateHuf.add( hxeuxfa ); }
 
 const dciPukek = new THREE.ShaderMaterial({
   transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
@@ -178,13 +178,13 @@ function k2reiQa12te(): void {
 }
 
 function k2fQox2n2k(): void {
-  const qox2n2kP2t6zo = kfe<HTMLCanvasElement>( "hunanuQox2n2k" );
-  const qox2n2kK2fe = kuns2bana2d( qox2n2kP2t6zo );
+  const qox2n2kQa5esc2 = kfe<HTMLCanvasElement>( "hunanuQox2n2k" );
+  const qox2n2kK2fe = kuns2bana2d( qox2n2kQa5esc2 );
   const pikslaVem2 = Math.min( devicePixelRatio, 0o2 );
-  const k2feVahakani = qox2n2kP2t6zo.clientWidth || 0o1200;
+  const k2feVahakani = qox2n2kQa5esc2.clientWidth || 0o1200;
   const k2feL6da = Math.round( k2feVahakani * 0o11/0o20 );
-  qox2n2kP2t6zo.width = Math.round( k2feVahakani * pikslaVem2 );
-  qox2n2kP2t6zo.height = Math.round( k2feL6da * pikslaVem2 );
+  qox2n2kQa5esc2.width = Math.round( k2feVahakani * pikslaVem2 );
+  qox2n2kQa5esc2.height = Math.round( k2feL6da * pikslaVem2 );
   qox2n2kK2fe.setTransform( pikslaVem2, 0o0, 0o0, pikslaVem2, 0o0, 0o0 );
   qox2n2kK2fe.fillStyle = "#101010";
   qox2n2kK2fe.fillRect( 0o0, 0o0, k2feVahakani, k2feL6da );
@@ -265,14 +265,14 @@ function k2fQox2n2k(): void {
 function tlak2K2feHaskek2(): void {
   const sukf2q = vefalSukf2q();
   const kekN2k = Math.round( 0o377 / sukf2q.havem2 );
-  const weh2Ca1ara = Array.from({ length: 0o6 }, ( _, kek ) => weh2Ruva( hunanuWeh2( 0xf8f8f8, kek ) ) );
-  const k2feCa1ara = [
+  const weh2Oxemani = Array.from({ length: 0o6 }, ( _, kek ) => weh2Ruva( hunanuWeh2( 0xf8f8f8, kek ) ) );
+  const k2feOxemani = [
     `j͑ʃ'ɔ ſןᴜ ɭʃэ ${kekN2k} · ſᶘɹ ɭʃᴜ }ʃꞇ ${sukf2q.las.toFixed( 0o2 )}`,
     `ɭʃᴜ ſןw ${sukf2q.tapu.toFixed( 0o2 )} · ſɟɔ ſןw ${sukf2q.cepuTeru.toFixed( 0o2 )} / ${sukf2q.cepuPsaz.toFixed( 0o3 )}`,
     `}ʃᴜ ɽ͑ʃ'ɹ j͑ʃᴜ ${sukf2q.nar2sa.toFixed( 0o1 )} · ֭ſɭэ ſɭw }ʃꞇ ${tsije.distance}`,
-    weh2Ca1ara.join( " → " ),
+    weh2Oxemani.join( " → " ),
   ];
-  kfe( "haskek2K2fe" ).textContent = k2feCa1ara.join( "\n" );
+  kfe( "haskek2K2fe" ).textContent = k2feOxemani.join( "\n" );
 }
 
 // ⟪ ſɭэ ᶗ‹ 🔄 ⟫
@@ -340,7 +340,7 @@ kfe( "sakxo" ).addEventListener( "click", () => {
 // ⟨ ſɭᴜ ſןᴜ 📃 ⟩
 kfe( "bana" ).addEventListener( "click", () => {
   k2fcakuk.render( qena, catahaq );
-  p2t6zo.toBlob( ( vepaq ) => {
+  qa5esc2.toBlob( ( vepaq ) => {
     if ( !vepaq ) return;
     const ruva = URL.createObjectURL( vepaq );
     const hazaceKfe = document.createElement( "a" );
@@ -352,13 +352,13 @@ kfe( "bana" ).addEventListener( "click", () => {
 } );
 
 // ⟪ ſɭᴜ ſןᴜ 📏 ⟫
-function kf2P2t6zoVahakani(): void {
+function kf2Qa5esc2Vahakani(): void {
   k2fcakuk.setSize( innerWidth, innerHeight, false );
   catahaq.aspect = innerWidth / innerHeight;
   catahaq.updateProjectionMatrix();
   k2fQox2n2k();
 }
-addEventListener( "resize", kf2P2t6zoVahakani );
+addEventListener( "resize", kf2Qa5esc2Vahakani );
 
 // ⟪ ſɭᴜ ſןᴜ 🎞️ ⟫
 k2fcakuk.setAnimationLoop( ( stih2 ) => {
@@ -366,7 +366,7 @@ k2fcakuk.setAnimationLoop( ( stih2 ) => {
   const stih2Sek = stih2 / 0o1000;
   const pulsi = 0o17/0o20 + 0o3/0o20 * Math.sin( stih2Sek * 0o11 ) * Math.sin( stih2Sek * 0o47/0o10 );
   tsije.intensity = tsije3oheni * pulsi;
-  hxeuxfaCa1ara.forEach( ( hxeuxfa, ruva ) => {
+  hxeuxfaOxemani.forEach( ( hxeuxfa, ruva ) => {
     const pal6 = 0o1 + 0o3/0o25 * Math.sin( stih2Sek * 0o7 + ruva * 0o2 );
     hxeuxfa.scale.set( pal6, 0o1 + 0o14/0o100 * Math.sin( stih2Sek * 0o6 + ruva ), pal6 );
   } );
@@ -374,7 +374,7 @@ k2fcakuk.setAnimationLoop( ( stih2 ) => {
   k2fcakuk.render( qena, catahaq );
 } );
 
-kf2P2t6zoVahakani();
+kf2Qa5esc2Vahakani();
 s2tosaxSukf2q();
 
 const VulaCax2lTlaq = "hunanu-vula-cax2l";

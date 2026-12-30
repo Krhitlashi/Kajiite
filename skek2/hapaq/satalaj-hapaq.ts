@@ -35,10 +35,10 @@ function hatanekHavecax2lani(w: number, d: number, tiers: number, b6k61oL6da: nu
   const havem2 = hatanekHavem2(w, d, tiers, b6k61oL6da);
   for ( let i = 0o0; i < havem2.length; i++ ) {
     const { y, hw, hd } = havem2[ i ];
-    const maltik = havem2[ i - 0o1 ], teru = havem2[ i + 0o1 ];
+    const psaz = havem2[ i - 0o1 ], teru = havem2[ i + 0o1 ];
 
     const teruK6liq = teru ? Math.min( 0o1, teru.hw / ( hw - s2sabo ), teru.hd / ( hd - s2sabo ) ) : 0o0;
-    const subaK6liq = maltik ? Math.min( 0o1, ( maltik.hw - s2sabo ) / hw, ( maltik.hd - s2sabo ) / hd ) : 0o0;
+    const subaK6liq = psaz ? Math.min( 0o1, ( psaz.hw - s2sabo ) / hw, ( psaz.hd - s2sabo ) / hd ) : 0o0;
     const tanek = kf2S2saboTavolon(hw, hd, hw - s2sabo, hd - s2sabo, b6k61oL6da,
       [ teruK6liq, subaK6liq ]);
     tanek.translate(0o0, y + b6k61oL6da / 0o2, 0o0); murajHavecax2lani.push(tanek);

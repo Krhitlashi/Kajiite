@@ -140,9 +140,9 @@ export function ku1oPufosakanSotlakak(): void {
 
 export function kf2SotlakakC2c2kPukek( pukek: THREE.MeshStandardMaterial,
   c2c2k: SotlakakC2c2k ): THREE.MeshStandardMaterial {
-  const haca1araKf2 = pukek.onBeforeCompile;
+  const hatoxemaniKf2 = pukek.onBeforeCompile;
   pukek.onBeforeCompile = ( glslKanta, k2fcakuk ) => {
-    haca1araKf2.call( pukek, glslKanta, k2fcakuk );
+    hatoxemaniKf2.call( pukek, glslKanta, k2fcakuk );
     glslKanta.uniforms[ SO3AKAKC2CAK.tapu ] = c2c2k.tapu;
     glslKanta.uniforms[ SO3AKAKC2CAK.cepuTeru ] = c2c2k.cepuTeru;
     glslKanta.uniforms[ SO3AKAKC2CAK.cepuPsaz ] = c2c2k.cepuPsaz;

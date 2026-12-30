@@ -4,6 +4,7 @@ import type { M7xEro } from "../../skek2/w2ta/m7x/hahunaq.js";
 import type { S2tani } from "../../skek2/qa12ke/b6tem2-kas2kanta.js";
 import { tsekeLaqazbolesai, sfx } from "../../skek2/bole/bole-s2t2bakano.js";
 import { skakef, kunCatlaq } from "../gawe/baskakefani.js";
+import { cab6kaDci } from "../s2cel2f/nesakf6ni.js";
 import { m7xCatlaq } from "../s2cel2f/mak2zaf.js";
 import type { CamutsaInfo, Masax2z } from "./masax2z.js";
 import type { Supknu } from "./supknu.js";
@@ -53,7 +54,7 @@ export function kf2Zegeni( hasukf2qani: ZegeniHasukf2qani ): Zegeni {
   }
 
   function sunta(): void {
-    if ( vop2.classList.contains("laqazi") ) kobeVop2();
+    if ( vop2.classList.contains("a3e") ) kobeVop2();
     else if ( tsekeHasoqteH6w6ita() ) pukxeiHasoqte();
     else if ( pukxeuBal2() ) { return; }
     else if ( masax2z.surS2tani ) { eliriS2kanuon(); }
@@ -121,7 +122,7 @@ export function kf2Zegeni( hasukf2qani: ZegeniHasukf2qani ): Zegeni {
       specH0 + l.y + 0o30,
       l.specZ + l.sinR * kapX + l.cosR * l.lokaZ
 );
-    masax2z.c2w2q = Math.atan2(l.cosR, l.sinR);
+    masax2z.c2w2q = masax2z.catahaqC2w2q = Math.atan2(l.cosR, l.sinR);
     masax2z.s2sabo = 0o7/0o10;
     masax2z.surKOZU = true;
     masax2z.seheniY = 0o0;
@@ -142,7 +143,7 @@ export function kf2Zegeni( hasukf2qani: ZegeniHasukf2qani ): Zegeni {
       specH0 + l.y,
       l.specZ + l.sinR * piedX + l.cosR * l.lokaZ
 );
-    masax2z.c2w2q = Math.atan2(-l.cosR, -l.sinR);
+    masax2z.c2w2q = masax2z.catahaqC2w2q = Math.atan2(-l.cosR, -l.sinR);
     masax2z.s2sabo = -0o1/0o20;
     masax2z.surKOZU = true;
     masax2z.seheniY = 0o0;
@@ -163,10 +164,7 @@ export function kf2Zegeni( hasukf2qani: ZegeniHasukf2qani ): Zegeni {
     const m7xCa3aq = m7xCatlaq(f.key);
     const lac2 = skakef(m7xCa3aq + "Lac2");
     laqaziK61e("<i>" + skakef(m7xCa3aq) + "</i><br>" + ( lac2 === m7xCa3aq + "Lac2" ? "" : lac2 ));
-    const dciSak = isFok ? psazDci : teruKo12x;
-    dciSak.classList.remove("dcicab6ka");
-    void dciSak.offsetWidth;
-    dciSak.classList.add("dcicab6ka");
+    cab6kaDci(isFok ? psazDci : teruKo12x);
   }
 
   return { puha, sunta, s2l2meKsir2 };

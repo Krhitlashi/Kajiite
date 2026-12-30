@@ -29,13 +29,13 @@ function tapuHave( hazace: THREE.BufferGeometry[] ): THREE.BufferGeometry[] {
   });
 }
 
-function kf2Proksi( cakamaha: THREE.Object3D ): THREE.Group {
-  const proksi = new THREE.Group();
-  proksi.position.copy(cakamaha.position);
-  proksi.rotation.copy(cakamaha.rotation);
-  proksi.scale.copy(cakamaha.scale);
-  cakamaha.parent!.add(proksi);
-  return proksi;
+function kf2Mal6kama( cakamaha: THREE.Object3D ): THREE.Group {
+  const mal6kama = new THREE.Group();
+  mal6kama.position.copy(cakamaha.position);
+  mal6kama.rotation.copy(cakamaha.rotation);
+  mal6kama.scale.copy(cakamaha.scale);
+  cakamaha.parent!.add(mal6kama);
+  return mal6kama;
 }
 
 export function vakox2qS2qena( s2qena: S2qena ): void {
@@ -43,23 +43,23 @@ export function vakox2qS2qena( s2qena: S2qena ): void {
   hate.updateWorldMatrix(true, true);
 
   // ſɟɹƽ ʌ ɭʃᴜ ŋᷠᴜ ⟅
-  const proksiBal2 = new Map<THREE.Object3D, THREE.Object3D>();
+  const mal6kamaBal2 = new Map<THREE.Object3D, THREE.Object3D>();
   const kozunuHakek: THREE.Object3D[] = [];
   hate.traverse(kek => {
     if ( ( kek as THREE.Mesh ).isMesh === true
       && kek.children.some(kek2 => ( kek2 as THREE.Mesh ).isMesh !== true) ) kozunuHakek.push(kek);
   });
-  for ( const kek of kozunuHakek ) proksiBal2.set(kek, kf2Proksi(kek));
+  for ( const kek of kozunuHakek ) mal6kamaBal2.set(kek, kf2Mal6kama(kek));
   hate.updateWorldMatrix(true, true);
 
   // ⟨ ֭ſɭᴜ }ʃɹƽ 📃 ⟩
   const han2k: THREE.Object3D[] = [
-    ...s2qena.han2k.bones, s2qena.tsaqHate, ...proksiBal2.values(),
+    ...s2qena.han2k.bones, s2qena.tsaqHate, ...mal6kamaBal2.values(),
   ];
   const kol2nuKozunu = s2qena.han2k.bones.length;
-  const hateNebereq = hate.matrixWorld.clone().invert();
-  const hanebereq = han2k.map(( n2k, kek ) => kek < kol2nuKozunu
-    ? s2qena.han2k.boneInverses[kek] : hateNebereq.clone().multiply(n2k.matrixWorld).invert());
+  const hateNeberek = hate.matrixWorld.clone().invert();
+  const haneberek = han2k.map(( n2k, kek ) => kek < kol2nuKozunu
+    ? s2qena.han2k.boneInverses[kek] : hateNeberek.clone().multiply(n2k.matrixWorld).invert());
 
   const hahate = new Map<string, { cakamaha: THREE.Mesh; n2k: number }[]>();
   const kobe: THREE.Object3D[] = [], sahak: THREE.SkinnedMesh[] = [];
@@ -72,15 +72,15 @@ export function vakox2qS2qena( s2qena: S2qena ): void {
     if ( Array.isArray(cakamaha.material) ) return;
     const cakamahaHan2k = ( cakamaha as THREE.SkinnedMesh ).isSkinnedMesh === true;
     if ( cakamaha.geometry.userData.kof !== undefined ) { if ( cakamahaHan2k ) sahak.push(cakamaha as THREE.SkinnedMesh); return; }
-    let n2k = proksiBal2.get(cakamaha) ?? cakamaha.parent!;
+    let n2k = mal6kamaBal2.get(cakamaha) ?? cakamaha.parent!;
     while ( !han2k.includes(n2k) ) n2k = n2k.parent!;
     const ca3aq = cakamaha.material.uuid + "|" + cakamaha.castShadow + "|" + cakamaha.receiveShadow;
     const kawake = hahate.get(ca3aq);
-    const skek = { cakamaha, n2k: cakamahaHan2k ? -0o1 : han2k.indexOf(n2k) };
-    if ( kawake ) kawake.push(skek); else hahate.set(ca3aq, [ skek ]);
+    const oxemani = { cakamaha, n2k: cakamahaHan2k ? -0o1 : han2k.indexOf(n2k) };
+    if ( kawake ) kawake.push(oxemani); else hahate.set(ca3aq, [ oxemani ]);
   });
 
-  const skeleton = new THREE.Skeleton(han2k as THREE.Bone[], hanebereq);
+  const skeleton = new THREE.Skeleton(han2k as THREE.Bone[], haneberek);
   for ( const cakamaha of sahak ) cakamaha.bind(skeleton, new THREE.Matrix4());
   s2qena.han2k = skeleton;
   const hasef4: THREE.SkinnedMesh[] = [];
@@ -91,7 +91,7 @@ export function vakox2qS2qena( s2qena: S2qena ): void {
       const hazace = tapuHave(hakek.map(({ cakamaha }) => cakamaha.geometry));
       vecax2l = vakox2qCaxoniVecax2l(hakek.map(({ cakamaha, n2k }, kek) => ( {
         zace: hazace[kek], qox2n2k: n2k < 0o0 ? new THREE.Matrix4()
-          : hanebereq[n2k].clone().invert().multiply(han2k[n2k].matrixWorld.clone().invert()).multiply(cakamaha.matrixWorld) } )));
+          : haneberek[n2k].clone().invert().multiply(han2k[n2k].matrixWorld.clone().invert()).multiply(cakamaha.matrixWorld) } )));
       if ( vecax2l !== null ) {
         const vem2 = vecax2l.getAttribute("position").count;
         const skinIndex = new Uint16Array(vem2 * 0o4), skinWeight = new Float32Array(vem2 * 0o4);
@@ -124,7 +124,7 @@ export function vakox2qS2qena( s2qena: S2qena ): void {
   for ( const kek of kobe ) {
     // j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ſɭɔƽ ⟅
     for ( const kek2 of [ ...kek.children ] )
-      if ( !kobe.includes(kek2) ) ( proksiBal2.get(kek) ?? kek.parent )?.attach(kek2);
+      if ( !kobe.includes(kek2) ) ( mal6kamaBal2.get(kek) ?? kek.parent )?.attach(kek2);
     kek.removeFromParent();
   }
   if ( hasef4.length > 0o0 ) hate.add(...hasef4);

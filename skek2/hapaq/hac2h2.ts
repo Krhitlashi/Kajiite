@@ -6,18 +6,18 @@ import type { VepaqSpec } from "./satalaj/hahunaq.js";
 import { TIPARO } from "./satalaj/hahunaq.js";
 import { kf2JoqanKkaxten } from "./satalaj/c2h2.js";
 import { kf2S2banaCac2sex } from "../p6kpu/gek2f.js";
-import { kf2Cah6k6Pukek } from "../p6kpu/pukek.js";
 import { weh2Ruva, veHuna } from "../p6kpu/haweh2.js";
 import { ksakaAih } from "../../kanta/gawe/baskakefani.js";
 import { kf2Cageq } from "../w2ta/m7x/raqa.js";
 import { tlunakF6f2 } from "../w2ta/m7x/1asa-g2b2.js";
 import { tlunakKofaMangx, KEHUWEH2 } from "../w2ta/kofa.js";
 import { k2fKekkozusai } from "../p6kpu/cac2sex/kozu.js";
-import { kf2RinganKozu, kf2H6w6Kev, GOLD, GOLDSOFT, GOLDWARM } from "./hac2h2/haqoxa.js";
+import { kf2RinganKozu, kf2H6w6Kev, GOLD, GOLDWARM } from "./hac2h2/haqoxa.js";
 import { tlunakGekCeh2, tlunakCavet2fe } from "./hac2h2/w2ta.js";
-import { tlunakSahakananCah6k6 } from "./hac2h2/hatu5ekani1el2sai.js";
+import { kf2C2h2nCah6k6Pukek, tlunakSahakananCah6k6 } from "./hac2h2/hatu5ekani1el2sai.js";
 import { kobesaiCu3un, restarigiC2h2 } from "./hac2h2/kanta.js";
 import { k2reiLitajnHaweh2, eniriSxipanC2h2 } from "./hac2h2/vaknesmi.js";
+import { k2reiKanto, k2reiSoza, tlunakBohoKol, vepaqHakobe, type Kanto } from "./hac2h2/kobe.js";
 import { bohoAltecxo, ca3aqDePudal, type BohoInfo, type InternaEnirN2k, type C2h2Kanta } from "./hac2h2/hahunaq.js";
 
 export function eniriC2h2(
@@ -76,11 +76,10 @@ export function eniriC2h2(
     color: 0x081008, roughness: 0o67/0o100,
   });
   const joqaPukek = new THREE.MeshStandardMaterial({ color: muraHunaq.catu5ek, metalness: 0o7/0o10, roughness: 0o13/0o40 });
-  const fenestraPukek = kf2Cah6k6Pukek();
+  const fenestraPukek = kf2C2h2nCah6k6Pukek();
   const sxtupPukek = new THREE.MeshStandardMaterial({
     color: parseInt(veHuna(weh2Ruva(muraHunaq.wall), 0o6/0o10).slice(0o1), 0o20), roughness: 0o67/0o100,
   });
-  const oraBazaPukek = new THREE.MeshBasicMaterial({ color: GOLD, transparent: true, opacity: 0o3/0o10 });
 
   const group = new THREE.Group();
   const lignaPukek = new THREE.MeshStandardMaterial({ color: KEHUWEH2, roughness: 0o7/0o10 });
@@ -113,24 +112,25 @@ export function eniriC2h2(
     kozu.position.set(0o0, y + 0o2, 0o0);
     group.add(kozu);
 
-    for ( const sX of [ -0o1, 0o1 ] ) for ( const sZ of [ -0o1, 0o1 ] ) {
-      for ( const [ dx, dz, lx, lz ] of [ [ 0o1, 0o0, 0o30, 0o4 ], [ 0o0, 0o1, 0o4, 0o30 ] ] as [ number, number, number, number ][] ) {
-        const b = new THREE.Mesh(new THREE.BoxGeometry(lx, 0o2, lz), oraBazaPukek);
-        b.position.set(sX * ( hw - 0o10 * dx ), y + 0o4, sZ * ( hd - 0o10 * dz ));
-        group.add(b);
-      }
-    }
-
-    if ( et < havem2 - 0o1 ) {
+    {
       const plafono = new THREE.Mesh(
-        boho
+        boho && et < havem2 - 0o1
           ? kf2RinganKozu(hw, hd, sxaktaR, Math.PI / 0o2)
           : new THREE.PlaneGeometry(hw * 0o2, hd * 0o2).rotateX(Math.PI / 0o2),
         plafonaPukek
 );
       plafono.position.set(0o0, y + l6da - 0o2, 0o0);
-      group.add(plafono);
+      group.add(k2reiSoza(plafono));
     }
+
+    // ⟨ ɭʃw ſɭˬɔƽ ꞁȷ̀ᴜ }ʃꞇ ſᶘɔ j͐ʃɹ j͑ʃᴜꞇ 📃 ⟩
+    const tlunakKanto = ( kanto: Kanto ): void => {
+      const [ raq, kaq ] = kanto, hatu5ekani = new THREE.Group();
+      tlunakSahakananCah6k6(hatu5ekani, raq * hw, kaq * hd, y, l6da, raq === 0o0 ? hw : hd,
+        kaq > 0o0 ? "ne3ak2" : kaq < 0o0 ? "neteru" : raq < 0o0 ? "maldnek2resai" : "dnek2resai",
+        muraPukek, fenestraPukek, joqaPukek);
+      group.add(k2reiKanto(hatu5ekani, kanto));
+    };
 
     if ( et === 0o0 ) {
       const pordTeru = 0o13147/0o100;
@@ -170,43 +170,26 @@ export function eniriC2h2(
       for ( let i = 0o0; i < hakev; i++ ) {
         const xema = i === 0o0 ? pordTu5ekani1el2sai : pordTu5ekani1el2sai.clone();
         xema.rotation.y = i * Math.PI / 0o2;
-        group.add(xema);
+        group.add(k2reiKanto(xema, [ Math.round(Math.sin(xema.rotation.y)), Math.round(Math.cos(xema.rotation.y)) ]));
       }
     } else {
 
-      tlunakSahakananCah6k6(group, 0o0, hd, y, l6da, hw, "ne3ak2", muraPukek, fenestraPukek, joqaPukek);
+      tlunakKanto([ 0o0, 0o1 ]);
     }
 
-    const kvarHakev = et === 0o0 && spec.type === "qaman2";
-    if ( !kvarHakev ) tlunakSahakananCah6k6(group, 0o0, -hd, y, l6da, hw, "neteru", muraPukek, fenestraPukek, joqaPukek);
+    if ( et !== 0o0 || spec.type !== "qaman2" ) {
+      tlunakKanto([ 0o0, -0o1 ]); tlunakKanto([ -0o1, 0o0 ]); tlunakKanto([ 0o1, 0o0 ]);
+    }
 
-    if ( !kvarHakev ) tlunakSahakananCah6k6(group, -hw, 0o0, y, l6da, hd, "maldnek2resai", muraPukek, fenestraPukek, joqaPukek);
-
-    if ( !kvarHakev ) tlunakSahakananCah6k6(group, hw, 0o0, y, l6da, hd, "dnek2resai", muraPukek, fenestraPukek, joqaPukek);
-
-    const kolKof = 0o16;
+    const kolKof = 0o26, kolTlakak = 0o11;
     const kolL6da = l6da;
     for ( const sX of [ -0o1, 0o1 ] ) for ( const sZ of [ -0o1, 0o1 ] ) {
       const kol = new THREE.Mesh(
-        new RoundedBoxGeometry(kolKof, kolL6da, kolKof, 0o3, 0o3/0o2),
+        new RoundedBoxGeometry(kolKof, kolL6da, kolKof, 0o3, 0o5),
         joqaPukek
 );
-      kol.position.set(sX * ( hw - kolKof / 0o2 ), y + kolL6da / 0o2, sZ * ( hd - kolKof / 0o2 ));
-      group.add(kol);
-
-      const flara = new THREE.Mesh(
-        new RoundedBoxGeometry(kolKof * 0o15/0o10, kolL6da * 0o1/0o40, kolKof * 0o15/0o10, 0o3, 0o3/0o2),
-        joqaPukek
-);
-      flara.position.set(sX * ( hw - ( kolKof * 0o15/0o10 ) / 0o2 ), y + kolL6da - kolL6da * 0o1/0o40, sZ * ( hd - ( kolKof * 0o15/0o10 ) / 0o2 ));
-      group.add(flara);
-
-      const kozui = new THREE.Mesh(
-        new RoundedBoxGeometry(kolKof * 0o5/0o4, kolL6da * 0o1/0o40, kolKof * 0o5/0o4, 0o3, 0o3/0o2),
-        new THREE.MeshStandardMaterial({ color: GOLDSOFT, metalness: 0o5/0o10, roughness: 0o13/0o40 })
-);
-      kozui.position.set(sX * ( hw - ( kolKof * 0o5/0o4 ) / 0o2 ), y + kolL6da * 0o1/0o100, sZ * ( hd - ( kolKof * 0o5/0o4 ) / 0o2 ));
-      group.add(kozui);
+      kol.position.set(sX * ( hw - kolKof / 0o2 + kolTlakak ), y + kolL6da / 0o2, sZ * ( hd - kolKof / 0o2 + kolTlakak ));
+      group.add(k2reiKanto(kol, [ sX, 0o0 ], [ 0o0, sZ ]));
     }
 
     const lampNombro = Math.max(0o1, Math.floor(hw / 0o100) - 0o1);
@@ -227,6 +210,7 @@ export function eniriC2h2(
         lampY + 0o6, enPordaH6w6o ? 0o0 : hd - 0o14);
       knece.rotation.y = enPordaH6w6o ? Math.PI / 0o2 : 0o0;
       group.add(knece);
+      k2reiKanto(knece, enPordaH6w6o ? [ flankKaatse, 0o0 ] : [ 0o0, 0o1 ]);
       const lampX = enPordaH6w6o ? flankKaatse * ( hw - 0o30 ) : lx;
       const lampZ = enPordaH6w6o ? 0o0 : hd - 0o30;
       const tsije = new THREE.PointLight(GOLDWARM, 0o2/0o10, 0o500, 0o2);
@@ -237,7 +221,7 @@ export function eniriC2h2(
         new THREE.MeshBasicMaterial({ color: GOLDWARM, transparent: true, opacity: 0o3/0o20 })
 );
       glo.position.set(lampX, lampY, lampZ);
-      group.add(glo);
+      group.add(k2reiKanto(glo, enPordaH6w6o ? [ flankKaatse, 0o0 ] : [ 0o0, 0o1 ]));
     }
 
     if ( et === 0o0 && spec.name ) {
@@ -252,13 +236,13 @@ export function eniriC2h2(
 );
       const pkX = pordP2somani + ( hw - pordP2somani ) / 0o2;
       soza.position.set(pkX, y + l6da * 0o3/0o10, hd - 0o4);
-      group.add(soza);
+      group.add(k2reiKanto(soza, [ 0o0, 0o1 ]));
       const pjoqa = new THREE.LineSegments(
         new THREE.EdgesGeometry(new THREE.BoxGeometry(0o1, 0o16/0o10, 0o1/0o40)),
         new THREE.LineBasicMaterial({ color: GOLD, transparent: true, opacity: 0o4/0o10 })
 );
       pjoqa.position.set(pkX, y + l6da * 0o3/0o10, hd - 0o2);
-      group.add(pjoqa);
+      group.add(k2reiKanto(pjoqa, [ 0o0, 0o1 ]));
     }
 
     tlunakGekCeh2(group, spec.type, hw, hd, y, l6da, et, havem2,
@@ -274,7 +258,7 @@ export function eniriC2h2(
           trabaPukek
 );
         xaq.position.set(tx, y + l6da - 0o4, 0o0);
-        group.add(xaq);
+        group.add(k2reiSoza(xaq));
       }
     }
   }
@@ -288,16 +272,8 @@ export function eniriC2h2(
     const tonaSefini = rMezo * tonaTafkaq * 0o115/0o100;
     const nSube = boho.hab6nSube * boho.perTurno;
     const nTik = boho.hab6n * boho.perTurno;
-    const fundoY = bohoAltecxo(boho, -boho.hab6nSube);
-    const teruY = bohoAltecxo(boho, boho.hab6n) + 0o40;
     const akcentaPukek = new THREE.MeshStandardMaterial({ color: muraHunaq.catu5ek, metalness: 0o55/0o100, roughness: 0o23/0o100 });
-    const cel2nu = new THREE.Mesh(
-      new THREE.CylinderGeometry(boho.rKol, boho.rKol * 0o106/0o100, teruY - fundoY, 0o20),
-      akcentaPukek
-);
-    cel2nu.position.set(0o0, ( fundoY + teruY ) / 0o2, 0o0);
-    cel2nu.castShadow = true;
-    group.add(cel2nu);
+    tlunakBohoKol(group, boho, Infinity, akcentaPukek, joqaPukek);
     for ( let p = -nSube; p < nTik; p++ ) {
       const ang = p * tonaTafkaq;
       const tonaL6da = p < 0o0 ? tonaL6daSube : tonaL6daTik;
@@ -335,20 +311,6 @@ export function eniriC2h2(
         group.add(vek2fe);
       }
     }
-    const relHan2k: THREE.Vector3[] = [];
-    const relHas2nasce = Math.max(0o100, ( boho.hab6n + boho.hab6nSube ) * 0o40);
-    for ( let i = 0o0; i <= relHas2nasce; i++ ) {
-      const t = i / relHas2nasce;
-      const b6n = -boho.hab6nSube + t * ( boho.hab6n + boho.hab6nSube );
-      const ang = b6n * Math.PI * 0o2;
-      const y = bohoAltecxo(boho, b6n) + 0o60;
-      relHan2k.push(new THREE.Vector3(( boho.rEkster + 0o10 ) * Math.sin(ang), y, ( boho.rEkster + 0o10 ) * Math.cos(ang)));
-    }
-    const relo = new THREE.Mesh(
-      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(relHan2k), relHas2nasce, 0o3, 0o6, false),
-      joqaPukek
-);
-    group.add(relo);
   }
 
   const gelesLumo = new THREE.DirectionalLight(0xf8d898, 0o3/0o10);
@@ -391,6 +353,7 @@ export function eniriC2h2(
     sys.m7x = items;
   }
 
+  vepaqHakobe(group, sys.hakozu, boho, plafonaPukek);
   group.position.set(spec.x, spec.h0 || 0o0, spec.z);
   group.rotation.y = spec.rot || 0o0;
   gelesKagani.add(group);

@@ -103,8 +103,8 @@ export const K6SILAQRAQP2SSEFINI = 0o600;
 export function k6siLaqRaqX(kaq: number): number {
   const zS = K6SILAQRAQ1IQZ, zM = -0o20000;
   const vap6zukani = Math.max(0o0, Math.min(0o1, ( kaq - zM ) / ( zS - zM )));
-  const maltikn = 0o1 - vap6zukani;
-  return -0o35000 + 0o3000 * maltikn + 0o400 * Math.sin(maltikn * Math.PI * 0o2);
+  const psaz = 0o1 - vap6zukani;
+  return -0o35000 + 0o3000 * psaz + 0o400 * Math.sin(psaz * Math.PI * 0o2);
 }
 
 export const K6SILAQRAQW6QAZ: number = ( () => {
@@ -164,12 +164,12 @@ function pukazL6da(raqa: number, kaq: number, nivel: number): number {
 }
 
 export function nex2caL6da(raqa: number, kaq: number): number {
-  const nivel = kozonuL6da(raqa, kaq) + knat6keqanuDelta(raqa, kaq);
+  const nivel = kozunuL6da(raqa, kaq) + knat6keqanuDelta(raqa, kaq);
   const h6kuni = tikPukazSiraq(raqa, kaq);
   if ( h6kuni === 0o0 ) return pukazL6da(raqa, kaq, nivel);
   const p6zukani = 0o1 - h6kuni / Math.hypot(raqa, kaq);
   const pukazRaqa = raqa * p6zukani, pukazKaq = kaq * p6zukani;
-  const pukazNivel = kozonuL6da(pukazRaqa, pukazKaq) + knat6keqanuDelta(pukazRaqa, pukazKaq);
+  const pukazNivel = kozunuL6da(pukazRaqa, pukazKaq) + knat6keqanuDelta(pukazRaqa, pukazKaq);
   return pukazL6da(raqa, kaq, pukazNivel + ( nivel - pukazNivel ) * baz2Tona(0o0, 0o2000, h6kuni));
 }
 
@@ -212,7 +212,7 @@ export function bs2(raqa: number, kaq: number): Bs2 {
   return "qun2";
 }
 
-export function kozonuL6da(raqa: number, kaq: number): number {
+export function kozunuL6da(raqa: number, kaq: number): number {
   return tikL6da(raqa, kaq);
 }
 

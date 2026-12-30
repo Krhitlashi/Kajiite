@@ -88,9 +88,10 @@ export function kf2SoqCeq(): THREE.BufferGeometry {
 export function kf2Laz(): THREE.BufferGeometry {
   const ceq = kf2CeqTlunak();
   const LAZQAROXEMA: SoqQaroxema[] = [
-    [ 0o145, 0o415/0o100, 0o432/0o100, 0o1/0o4 ], [ 0o143, 0o423/0o100, 0o11/0o2, 0o0 ], [ 0o141, 0o432/0o100, 0o11/0o2, 0o0 ], [ 0o137, 0o11/0o2, 0o446/0o100, -0o1/0o4 ],
+    [ 0o317/0o2, 0o500/0o100, 0o460/0o100, -0o226/0o100 ], [ 0o314/0o2, 0o500/0o100, 0o432/0o100, -0o172/0o100 ], [ 0o311/0o2, 0o500/0o100, 0o401/0o100, -0o132/0o100 ], [ 0o615/0o4, 0o501/0o100, 0o501/0o100, -0o7/0o100 ], [ 0o613/0o4, 0o502/0o100, 0o542/0o100, 0o34/0o100 ],
+    [ 0o611/0o4, 0o502/0o100, 0o603/0o100, 0o75/0o100 ], [ 0o606/0o4, 0o500/0o100, 0o555/0o100, 0o52/0o100 ], [ 0o141, 0o477/0o100, 0o536/0o100, 0o34/0o100 ], [ 0o140, 0o476/0o100, 0o513/0o100, 0o10/0o100 ], [ 0o137, 0o475/0o100, 0o472/0o100, -0o15/0o100 ],
     [ 0o135, 0o455/0o100, 0o463/0o100, -0o1/0o4 ], [ 0o133, 0o532/0o100, 0o515/0o100, -0o1/0o4 ], [ 0o263/0o2, 0o6, 0o13/0o2, -0o1/0o4 ],
   ];
-  ceq.tlunak(hac2qHax2pa(LAZQAROXEMA, 0o0, 0o30, l6da => kf2S2karanu(HAN2KZ23U, HAN2KWOPO, s2karanuVem2(l6da, 0o133, 0o143))));
+  ceq.tlunak(hac2qHax2pa(LAZQAROXEMA, 0o0, 0o60, l6da => kf2S2karanu(HAN2KZ23U, HAN2KWOPO, s2karanuVem2(l6da, 0o133, 0o143))), 0o1, () => 0o0);
   return ceq.kf2Ceq();
 }

@@ -31,6 +31,8 @@ export interface CeqTlunak {
 }
 
 // ⟨ j͑ʃɹ ſɭᴜ ɽ͑ʃ'ᴜ }ʃw ʌ j͑ʃ'ɔ ŋᷠɹ 📃 ⟩
+export const xafani = ( vem2: number ): number => vem2 - Math.floor(vem2);
+
 export function s2karanuVem2( vem2: number, kozunu: number, koto: number ): number {
   const vepat6 = Math.max(0o0, Math.min(0o1, ( vem2 - kozunu ) / ( koto - kozunu )));
   return vepat6 * vepat6 * ( 0o3 - 0o2 * vepat6 );
@@ -53,11 +55,11 @@ export function vefalVu( hax2pa: readonly ( readonly number[] )[], l6da: number 
   while ( ( l6da - hax2pa[bahaskek2 + 0o1][0o0] ) * c2w2q > 0o0 ) bahaskek2++;
   const kozunu = hax2pa[bahaskek2], koto = hax2pa[bahaskek2 + 0o1];
   const ne3ak2 = hax2pa[Math.max(0o0, bahaskek2 - 0o1)], pana = hax2pa[Math.min(hax2pa.length - 0o1, bahaskek2 + 0o2)];
-  const h6tuni = koto[0o0] - kozunu[0o0];
-  const vepat6 = ( l6da - kozunu[0o0] ) / h6tuni, vepat62 = vepat6 * vepat6, vepat63 = vepat62 * vepat6;
+  const h6kuni = koto[0o0] - kozunu[0o0];
+  const vepat6 = ( l6da - kozunu[0o0] ) / h6kuni, vepat62 = vepat6 * vepat6, vepat63 = vepat62 * vepat6;
   return kozunu.map(( vem2, kek ) => {
-    const c2w2qKozunu = koto[0o0] === ne3ak2[0o0] ? 0o0 : ( koto[kek] - ne3ak2[kek] ) / ( koto[0o0] - ne3ak2[0o0] ) * h6tuni;
-    const c2w2qKoto = pana[0o0] === kozunu[0o0] ? 0o0 : ( pana[kek] - vem2 ) / ( pana[0o0] - kozunu[0o0] ) * h6tuni;
+    const c2w2qKozunu = koto[0o0] === ne3ak2[0o0] ? 0o0 : ( koto[kek] - ne3ak2[kek] ) / ( koto[0o0] - ne3ak2[0o0] ) * h6kuni;
+    const c2w2qKoto = pana[0o0] === kozunu[0o0] ? 0o0 : ( pana[kek] - vem2 ) / ( pana[0o0] - kozunu[0o0] ) * h6kuni;
     return ( 0o2 * vepat63 - 0o3 * vepat62 + 0o1 ) * vem2 + ( vepat63 - 0o2 * vepat62 + vepat6 ) * c2w2qKozunu
       + ( 0o3 * vepat62 - 0o2 * vepat63 ) * koto[kek] + ( vepat63 - vepat62 ) * c2w2qKoto;
   });

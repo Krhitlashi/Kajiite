@@ -3,26 +3,26 @@
 import { skakef } from "../../gawe/baskakefani.js";
 
 function laqaziKuba( b6tem2El: HTMLElement, gekare: string[] ): void {
-  const kuba = document.createElement("div");
+  const kuba = document.createElement("thala");
   kuba.id = "sargaTlohk2nik2p2";
-  kuba.className = "sozanu er2ha a3e";
+  kuba.className = "sozanu er2ha n2tase a3e";
   kuba.setAttribute("role", "alert");
-  const hate2 = document.createElement("p");
-  hate2.className = "ksakap2sa";
+  const ksaka = document.createElement("ksaka"), hate2 = document.createElement("p"), maxema = document.createElement("maxema");
   hate2.textContent = skakef("hate2Sxargxo");
-  kuba.appendChild(hate2);
+  ksaka.appendChild(hate2);
+  kuba.append(ksaka, maxema);
   for ( const gekareKsaka of gekare ) {
     const x2pa = document.createElement("p");
     x2pa.textContent = gekareKsaka;
-    kuba.appendChild(x2pa);
+    maxema.appendChild(x2pa);
   }
   const ca12na = document.createElement("button");
   ca12na.type = "button";
   ca12na.textContent = skakef("webglReprovi");
   ca12na.addEventListener("click", () => location.reload());
-  kuba.appendChild(ca12na);
+  maxema.appendChild(ca12na);
   document.body.appendChild(kuba);
-  b6tem2El.classList.add("l2ha");
+  b6tem2El.classList.remove("laqazi");
 }
 
 export function laqaziTlohk2nik2p2( b6tem2El: HTMLElement ): void {

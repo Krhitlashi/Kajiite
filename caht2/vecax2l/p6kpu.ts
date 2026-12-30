@@ -161,11 +161,11 @@ export function kf2Vecax2lanNala( kunKradaj: boolean = true ): Vecax2laNala {
   const haksan2Haknece = tamc2kHakneceElHak6h6(k21eHaveb6kek, k21eHacaxlefkakaiHak6h6);
   for ( const k of haveb6kek ) {
     const ca3aq = k.x + "," + k.z;
-    const ca1ara = haksan2Haknece.get(ca3aq) ?? [];
+    const oxemani = haksan2Haknece.get(ca3aq) ?? [];
     for ( const d of k.c2w2qa )
-      if ( !ca1ara.some( u => u[0o0] * d[0o0] + u[0o1] * d[0o1] > 0o1 - 0o1/0o1000 ) ) ca1ara.push(d);
-    haksan2Haknece.set(ca3aq, ca1ara);
-    k.c2w2qa = ca1ara;
+      if ( !oxemani.some( u => u[0o0] * d[0o0] + u[0o1] * d[0o1] > 0o1 - 0o1/0o1000 ) ) oxemani.push(d);
+    haksan2Haknece.set(ca3aq, oxemani);
+    k.c2w2qa = oxemani;
   }
 
   const tamc2kHap2somani = new Map<string, number>(haveb6kek.map(k => [ k.x + "," + k.z, k.p2somani ]));

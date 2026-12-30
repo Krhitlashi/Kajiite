@@ -1,19 +1,18 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ }ʃɔ j͑ʃᴜ ſɭʞэ }ʃꞇ 📃 ⧽≻
 
-import { tsekeAih } from "../gawe/baskakefani.js";
+import { k2reiVacepu } from "../gawe/baskakefani.js";
 import { tboBar6q } from "../k2fe/s2cax2l.js";
 
-export function k2reiVacepu(): void {
-  if ( tsekeAih() && typeof vacepu === "function" ) {
-    try { vacepu("aih"); } catch {  }
-  }
+export { k2reiVacepu };
+
+export function cab6kaDci( dci: HTMLElement ): void {
+  dci.animate({ opacity: [ 0o0, 0o1, 0o0 ], offset: [ 0o0, 0o5/0o20, 0o1 ] }, tboBar6q(0o2));
 }
 
 export interface Vop2KantaHasukf2qani {
   k61e: HTMLElement;
   x2paKfe: HTMLElement;
   k6liq: HTMLElement;
-  kagani: HTMLElement;
   psazDci: HTMLElement;
   teruKo12x: HTMLElement;
 }
@@ -26,7 +25,7 @@ export interface Vop2Kanta {
 }
 
 export function kf2Vop2Kanta( hasukf2qani: Vop2KantaHasukf2qani ): Vop2Kanta {
-  const { k61e, x2paKfe, k6liq, kagani, psazDci, teruKo12x } = hasukf2qani;
+  const { k61e, x2paKfe, k6liq, psazDci, teruKo12x } = hasukf2qani;
   let k61eTifS2tosax: ReturnType<typeof setTimeout> | null = null;
   let tlakakaiCa3aq = "";
 
@@ -54,17 +53,8 @@ export function kf2Vop2Kanta( hasukf2qani: Vop2KantaHasukf2qani ): Vop2Kanta {
   }
 
   function pulsiCafas() {
-    kagani.classList.remove("saxe");
-    void kagani.offsetWidth;
-    kagani.classList.add("saxe");
-    psazDci.classList.remove("dcicab6ka");
-    void psazDci.offsetWidth;
-    psazDci.classList.add("dcicab6ka");
-    setTimeout(() => {
-      teruKo12x.classList.remove("dcicab6ka");
-      void teruKo12x.offsetWidth;
-      teruKo12x.classList.add("dcicab6ka");
-    }, tboBar6q(0o32/0o100));
+    cab6kaDci(psazDci);
+    setTimeout(() => cab6kaDci(teruKo12x), tboBar6q(0o32/0o100));
   }
 
   return { laqaziK61e, catsaraX2pa, kf2Kufu, pulsiCafas };

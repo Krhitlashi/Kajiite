@@ -1,14 +1,14 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ſɟэᶗ‹ 📃 ⧽≻
 import * as THREE from "three";
 import { hunanu } from "../haweh2.js";
-import { kf2P2t6zoTahaq, ve3aqTahaq } from "./pukek.js";
+import { kf2Qa5esc2Tahaq, ve3aqTahaq } from "./pukek.js";
 
 const C6XWEH2 = 0x88d0b8;
 
 // ⟨ ɭʃɜƽ ʌ ֭ſɭᴜ ɭʃᴜ }ʃɔƽ 📃 ⟩
 export const kf2MuskanCac2sex = ve3aqTahaq((): THREE.CanvasTexture => {
   const sefini = 0o200, l6da = 0o400, x6miVek2fe = 0o3;
-  return kf2P2t6zoTahaq(sefini, l6da, ( kumukalasai ) => {
+  return kf2Qa5esc2Tahaq(sefini, l6da, ( kumukalasai ) => {
     kumukalasai.fillStyle = hunanu(C6XWEH2, 0o7);
     kumukalasai.fillRect(0o0, 0o0, sefini, l6da);
     const hatanek: [ number, number ][] = [ [ 0o5, 0o7/0o10 ], [ 0o4, 0o5/0o10 ], [ 0o2, 0o3/0o10 ], [ 0o0, 0o3/0o20 ] ];

@@ -112,7 +112,7 @@ function kf2Ct2k(): THREE.BufferGeometry[] {
 // ⟨ ſןᴜ ɭʃэ ʌ ſ͕ɭɜ ı],ᴜ 📃 ⟩
 function kf2Hapat6(): THREE.BufferGeometry[] {
   return [ 0o1, -0o1 ].flatMap(kaye => {
-    const kf2Kaye = ( n2kCa1ara: N2kKa5ik[] ): N2kKa5ik[] => n2kCa1ara.map(( [ kanto, l6da, ksoko, ka5ik ] ) => [ kanto * kaye, l6da, ksoko, ka5ik ]);
+    const kf2Kaye = ( n2kOxemani: N2kKa5ik[] ): N2kKa5ik[] => n2kOxemani.map(( [ kanto, l6da, ksoko, ka5ik ] ) => [ kanto * kaye, l6da, ksoko, ka5ik ]);
     return [
       kf2TokQoxa(kf2Kaye([ [ 0o22/0o1000, -0o27/0o1000, -0o11/0o100, 0o71/0o10000 ], [ 0o213/0o10000, -0o4/0o100, -0o146/0o1000, 0o51/0o10000 ], [ 0o203/0o10000, -0o325/0o10000, -0o212/0o1000, 0o45/0o10000 ] ]), 0o12, 0o6, 0o2, 0o1),
       kf2KacaQoxa({

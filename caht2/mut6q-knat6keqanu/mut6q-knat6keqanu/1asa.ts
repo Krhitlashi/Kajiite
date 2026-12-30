@@ -1,6 +1,6 @@
 // ≺⧼ ſᶘᴜ j͑ʃᴜ 🌊 ⧽≻
 
-import { kozonuL6da } from "../../../kanta/nala/mut6q-soza.js";
+import { kozunuL6da } from "../../../kanta/nala/mut6q-soza.js";
 import { h6kuniQoxa } from "../../../skek2/p6kpu/mapqoxa.js";
 import { vek2feTsasa, tsasaJe, vem2Je, vem2Tsiike,
   px01oX2pa2 } from "../../../kanta/nala/1asa-vek2fe.js";
@@ -23,7 +23,7 @@ interface SaLigo {
   hal6da: Float32Array;
   l6daInterp: ( N2kX: number, N2kZ: number ) => number;
   KubK2: number;
-  TozuP2t6: number;
+  TozuQa5esc2: number;
   N2kX0: number;
   N2kZ0: number;
   vem2: number;
@@ -43,7 +43,7 @@ let k6liqani: Uint8Array;
 let hal6da: Float32Array;
 let l6daInterp: ( N2kX: number, N2kZ: number ) => number;
 let KubK2: number;
-let TozuP2t6: number;
+let TozuQa5esc2: number;
 let N2kX0: number;
 let N2kZ0: number;
 let Tsiq: [ number, number ] = [ 0o0, 0o0 ];
@@ -61,7 +61,7 @@ let s2tasDesegnoCsaRa: () => void;
 
 export function catsaraTsasa(C2kLigo: SaLigo): void {
   k6liqani = C2kLigo.k6liqani; hal6da = C2kLigo.hal6da; l6daInterp = C2kLigo.l6daInterp;
-  KubK2 = C2kLigo.KubK2; TozuP2t6 = C2kLigo.TozuP2t6; N2kX0 = C2kLigo.N2kX0; N2kZ0 = C2kLigo.N2kZ0;
+  KubK2 = C2kLigo.KubK2; TozuQa5esc2 = C2kLigo.TozuQa5esc2; N2kX0 = C2kLigo.N2kX0; N2kZ0 = C2kLigo.N2kZ0;
   Tsiq = [ N2kX0, N2kZ0 ];
   tsasaVem2Vem2 = C2kLigo.vem2;
   qoxa = C2kLigo.qoxa;
@@ -74,8 +74,8 @@ export function catsaraTsasa(C2kLigo: SaLigo): void {
   s2tasVeq6k2itaCsaRa = C2kLigo.s2tasVeq6k2itaCsaRa; s2tasDesegnoCsaRa = C2kLigo.s2tasDesegnoCsaRa;
 }
 
-export function catsaraHatsiqCsaRa(ca1ara: LasTsiq[]): void {
-  hatsiq = ca1ara.map(fonto => ( { ...fonto, x: kradaN2kX(fonto.x), z: kradaN2kZ(fonto.z) } ));
+export function catsaraHatsiqCsaRa(oxemani: LasTsiq[]): void {
+  hatsiq = oxemani.map(fonto => ( { ...fonto, x: kradaN2kX(fonto.x), z: kradaN2kZ(fonto.z) } ));
 }
 export function catsaraSukf2qitanTsiqCsaRa(BaHaSkeK2: number): void { sukf2qitaTsiq = BaHaSkeK2; }
 export function catsaraTsiqSakataCsaRa(BaHaSkeK2: number): void { tsiqSakata = BaHaSkeK2; }
@@ -86,29 +86,29 @@ export function s2tasTsasaS2tlohk2saiCsaRa() { tsasaS2tlohk2sai = true; }
 
 export function tsasaKavoInterp(N2kX: number, N2kZ: number): number {
   if ( !tsasaTseuni ) return 0o0;
-  return px01oX2pa2(tsasaTseuni.hah6k6, KubK2, TozuP2t6, Tsiq, kradaN2kX(N2kX), kradaN2kZ(N2kZ));
+  return px01oX2pa2(tsasaTseuni.hah6k6, KubK2, TozuQa5esc2, Tsiq, kradaN2kX(N2kX), kradaN2kZ(N2kZ));
 }
 
 export function mut6qL6da(N2kX: number, N2kZ: number): number {
   const kx = kradaN2kX(N2kX), kz = kradaN2kZ(N2kZ);
-  return kozonuL6da(kx, kz) + l6daInterp(kx, kz) - tsasaKavoInterp(kx, kz);
+  return kozunuL6da(kx, kz) + l6daInterp(kx, kz) - tsasaKavoInterp(kx, kz);
 }
 
 export function tsekeTsasa(N2kX: number, N2kZ: number): boolean {
   return !!tsasaTseuni
-    && tsasaJe(tsasaTseuni, KubK2, TozuP2t6, Tsiq, kradaN2kX(N2kX), kradaN2kZ(N2kZ));
+    && tsasaJe(tsasaTseuni, KubK2, TozuQa5esc2, Tsiq, kradaN2kX(N2kX), kradaN2kZ(N2kZ));
 }
 
 export function tsasaVem2ECsaRa(N2kX: number, N2kZ: number): number | null {
   if ( !tsasaTseuni ) return null;
-  const SkeK2V = vem2Je(tsasaTseuni, KubK2, TozuP2t6, Tsiq,
+  const SkeK2V = vem2Je(tsasaTseuni, KubK2, TozuQa5esc2, Tsiq,
     kradaN2kX(N2kX), kradaN2kZ(N2kZ), 0o1);
   return Number.isNaN(SkeK2V) ? null : SkeK2V;
 }
 
 export function tsasaVem2Tsiike(N2kX: number, N2kZ: number): number {
   if ( !tsasaTseuni ) return tsasaVem2Vem2;
-  const SkeK2V = vem2Tsiike(tsasaTseuni, KubK2, TozuP2t6, Tsiq,
+  const SkeK2V = vem2Tsiike(tsasaTseuni, KubK2, TozuQa5esc2, Tsiq,
     kradaN2kX(N2kX), kradaN2kZ(N2kZ), 0o2);
   return Number.isNaN(SkeK2V) ? tsasaVem2Vem2 : SkeK2V;
 }
@@ -133,8 +133,8 @@ export function tsekeTsasaSoza(N2kX: number, N2kZ: number): boolean {
 export function kx2K2feTsasa(): void {
   tsasaS2tlohk2sai = false;
   const [ QoxaKso, Pal6Kso ] = qoxa();
-  tsasaTseuni = vek2feTsasa(KubK2, TozuP2t6, Tsiq,
-    ( N2kX, N2kZ ) => kozonuL6da(N2kX, N2kZ) + l6daInterp(N2kX, N2kZ),
+  tsasaTseuni = vek2feTsasa(KubK2, TozuQa5esc2, Tsiq,
+    ( N2kX, N2kZ ) => kozunuL6da(N2kX, N2kZ) + l6daInterp(N2kX, N2kZ),
     ( N2kX, N2kZ ) => h6kuniQoxa(QoxaKso, Pal6Kso, N2kX, N2kZ) <= 0o0,
     hatsiq, k6liqani,
     { vem2: tsasaVem2Vem2 });
@@ -221,15 +221,15 @@ export function kx2HatsiqCsaRaKfePentrita(): { hatsiq: LasTsiq[]; Nex2caK2fe: nu
   for ( let BaHaSkeK2 = 0o0; BaHaSkeK2 < KubK2 * KubK2; BaHaSkeK2++ ) {
     if ( !k6liqani[BaHaSkeK2] ) continue;
     const BaHaSkeK2X = BaHaSkeK2 % KubK2, BaHaSkeK2Z = ( BaHaSkeK2 - BaHaSkeK2X ) / KubK2;
-    Hak2pa[BaHaSkeK2] = kozonuL6da(N2kX0 + BaHaSkeK2X * TozuP2t6, N2kZ0 + BaHaSkeK2Z * TozuP2t6) + hal6da[BaHaSkeK2];
+    Hak2pa[BaHaSkeK2] = kozunuL6da(N2kX0 + BaHaSkeK2X * TozuQa5esc2, N2kZ0 + BaHaSkeK2Z * TozuQa5esc2) + hal6da[BaHaSkeK2];
     if ( Hak2pa[BaHaSkeK2] > tsasaVem2Vem2 + 0o40 ) jufu++;
   }
   const hasef4: LasTsiq[] = [];
   let Nex2caK2fe = 0o0, ne3ak2 = -0o1, nelane = 0o0;
   const [ QoxaKso, Pal6Kso ] = qoxa();
   for ( let RipetoK2fe = 0o0; RipetoK2fe < 0o14 && nelane < 0o3; RipetoK2fe++ ) {
-    const TsasaRez = vek2feTsasa(KubK2, TozuP2t6, Tsiq,
-      ( N2kX, N2kZ ) => kozonuL6da(N2kX, N2kZ) + l6daInterp(N2kX, N2kZ),
+    const TsasaRez = vek2feTsasa(KubK2, TozuQa5esc2, Tsiq,
+      ( N2kX, N2kZ ) => kozunuL6da(N2kX, N2kZ) + l6daInterp(N2kX, N2kZ),
       ( N2kX, N2kZ ) => h6kuniQoxa(QoxaKso, Pal6Kso, N2kX, N2kZ) <= 0o0,
       hatsiq.concat(hasef4), k6liqani, { vem2: tsasaVem2Vem2 });
     const Nex2caHak2paCsaRa = [];
@@ -238,22 +238,22 @@ export function kx2HatsiqCsaRaKfePentrita(): { hatsiq: LasTsiq[]; Nex2caK2fe: nu
       if ( !k6liqani[BaHaSkeK2] ) continue;
       if ( Hak2pa[BaHaSkeK2] <= tsasaVem2Vem2 + 0o40 ) continue;
       const BaHaSkeK2X = BaHaSkeK2 % KubK2, BaHaSkeK2Z = ( BaHaSkeK2 - BaHaSkeK2X ) / KubK2;
-      const N2kX = N2kX0 + BaHaSkeK2X * TozuP2t6, N2kZ = N2kZ0 + BaHaSkeK2Z * TozuP2t6;
+      const N2kX = N2kX0 + BaHaSkeK2X * TozuQa5esc2, N2kZ = N2kZ0 + BaHaSkeK2Z * TozuQa5esc2;
       if ( h6kuniQoxa(QoxaKso, Pal6Kso, N2kX, N2kZ) > 0o0 ) continue;
-      if ( tsasaJe(TsasaRez, KubK2, TozuP2t6, Tsiq, N2kX, N2kZ) ) continue;
+      if ( tsasaJe(TsasaRez, KubK2, TozuQa5esc2, Tsiq, N2kX, N2kZ) ) continue;
       Nex2caK2fe++;
       Nex2caHak2paCsaRa.push(BaHaSkeK2);
     }
     if ( Nex2caK2fe <= 0o2 || !Nex2caHak2paCsaRa.length ) break;
-    Nex2caHak2paCsaRa.sort(( Ca1araA, SkeK2B ) => Hak2pa[SkeK2B] - Hak2pa[Ca1araA]);
+    Nex2caHak2paCsaRa.sort(( OxemaniA, SkeK2B ) => Hak2pa[SkeK2B] - Hak2pa[OxemaniA]);
     let sukf2qita = -0o1;
     for ( const BaHaSkeK2 of Nex2caHak2paCsaRa ) {
       const BaHaSkeK2X = BaHaSkeK2 % KubK2, BaHaSkeK2Z = ( BaHaSkeK2 - BaHaSkeK2X ) / KubK2;
-      const N2kXF = xahaTsiqKsoX(N2kX0 + BaHaSkeK2X * TozuP2t6), N2kZF = xahaTsiqKsoZ(N2kZ0 + BaHaSkeK2Z * TozuP2t6);
+      const N2kXF = xahaTsiqKsoX(N2kX0 + BaHaSkeK2X * TozuQa5esc2), N2kZF = xahaTsiqKsoZ(N2kZ0 + BaHaSkeK2Z * TozuQa5esc2);
       let JamC2k = false;
-      for ( const Ca1ara of hatsiq ) if ( Math.hypot(Ca1ara.x - N2kXF, Ca1ara.z - N2kZF) < 0o1400 ) { JamC2k = true; break; }
+      for ( const Oxemani of hatsiq ) if ( Math.hypot(Oxemani.x - N2kXF, Oxemani.z - N2kZF) < 0o1400 ) { JamC2k = true; break; }
       if ( JamC2k ) continue;
-      for ( const Ca1ara of hasef4 ) if ( Math.hypot(Ca1ara.x - N2kXF, Ca1ara.z - N2kZF) < 0o1400 ) { JamC2k = true; break; }
+      for ( const Oxemani of hasef4 ) if ( Math.hypot(Oxemani.x - N2kXF, Oxemani.z - N2kZF) < 0o1400 ) { JamC2k = true; break; }
       if ( JamC2k ) continue;
       sukf2qita = BaHaSkeK2;
       break;
@@ -269,14 +269,14 @@ export function kx2HatsiqCsaRaKfePentrita(): { hatsiq: LasTsiq[]; Nex2caK2fe: nu
       }
     }
     const Sukf2qita = Math.max(0o1, SiraqCsaRa / 0o5);
-    hasef4.push({ x: xahaTsiqKsoX(N2kX0 + BaHaSkeK2X * TozuP2t6), z: xahaTsiqKsoZ(N2kZ0 + BaHaSkeK2Z * TozuP2t6),
+    hasef4.push({ x: xahaTsiqKsoX(N2kX0 + BaHaSkeK2X * TozuQa5esc2), z: xahaTsiqKsoZ(N2kZ0 + BaHaSkeK2Z * TozuQa5esc2),
       las: Math.max(0o4, Math.min(0o40, Math.round(Sukf2qita * 0o6))) });
     nelane = hasef4.length > 0o1 && Nex2caK2fe >= ne3ak2 ? nelane + 0o1 : 0o0;
     ne3ak2 = Nex2caK2fe;
   }
   if ( hasef4.length ) {
     s2k61oKuMuT2f();
-    for ( const Ca1ara of hasef4 ) hatsiq.push(Ca1ara);
+    for ( const Oxemani of hasef4 ) hatsiq.push(Oxemani);
     sukf2qitaTsiq = hatsiq.length - 0o1;
     lasVem2 = hatsiq[sukf2qitaTsiq].las;
     lasKama().value = String(lasVem2);

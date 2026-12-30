@@ -74,7 +74,7 @@ export function vek2feTsasa(
   }
 
   const havesukani = new Float32Array(pal6K2pa).fill(Infinity);
-  const ca1ara = new Int32Array(pal6K2pa).fill(-0o1);
+  const oxemani = new Int32Array(pal6K2pa).fill(-0o1);
   {
     const kom2 = new Kom2(pal6K2pa);
     for ( let saxeni = 0o0; saxeni < pal6K2pa; saxeni++ ) {
@@ -84,14 +84,14 @@ export function vek2feTsasa(
     while ( kom2.sahakani > 0o0 ) {
       kom2.bok();
       const l6daNun = kom2.skek2, saxeni = kom2.vecax2lani;
-      if ( ca1ara[saxeni] >= 0o0 ) continue;
-      ca1ara[saxeni] = cak2fe++;
+      if ( oxemani[saxeni] >= 0o0 ) continue;
+      oxemani[saxeni] = cak2fe++;
       const raqa = saxeni % pal6, kaq = ( saxeni - raqa ) / pal6;
       for ( let siraqK2fe = 0o0; siraqK2fe < SIRAQPAL6; siraqK2fe++ ) {
         const raqaSiraq = raqa + SIRAQX[siraqK2fe], kaqSiraq = kaq + SIRAQZ[siraqK2fe];
         if ( raqaSiraq < 0o0 || kaqSiraq < 0o0 || raqaSiraq >= pal6 || kaqSiraq >= pal6 ) continue;
         const siraqSaxeni = kaqSiraq * pal6 + raqaSiraq;
-        if ( !c2h2Nala[siraqSaxeni] || ca1ara[siraqSaxeni] >= 0o0 ) continue;
+        if ( !c2h2Nala[siraqSaxeni] || oxemani[siraqSaxeni] >= 0o0 ) continue;
         const sef4 = Math.max(l6daHavem2[siraqSaxeni], l6daNun);
         if ( sef4 < havesukani[siraqSaxeni] ) { havesukani[siraqSaxeni] = sef4; kom2.tlunakani(sef4, siraqSaxeni); }
       }
@@ -135,7 +135,7 @@ export function vek2feTsasa(
       if ( !k6liqani[saxeni] ) qar6xe[saxeni] = 0o1;
       const raqa = saxeni % pal6, kaq = ( saxeni - raqa ) / pal6;
       let psazaiSiraq = -0o1, psazaiL6da = l6daHavem2[saxeni];
-      let kmaCa1ara = -0o1, kmaCa1araOrdo = ca1ara[saxeni];
+      let kmaOxemani = -0o1, kmaOxemaniOrdo = oxemani[saxeni];
 
       let kmaPsazai = -0o1, kmaPsazaiVesuk = Infinity, kmaPsazaiOrdo = Infinity;
       for ( let siraqK2fe = 0o0; siraqK2fe < SIRAQPAL6; siraqK2fe++ ) {
@@ -146,13 +146,13 @@ export function vek2feTsasa(
         if ( tsofLas ) {
           if ( t2baK2pa[siraqSaxeni] ) continue;
           if ( havesukani[siraqSaxeni] < kmaPsazaiVesuk
-            || ( havesukani[siraqSaxeni] === kmaPsazaiVesuk && ca1ara[siraqSaxeni] < kmaPsazaiOrdo ) ) {
-            kmaPsazaiVesuk = havesukani[siraqSaxeni]; kmaPsazaiOrdo = ca1ara[siraqSaxeni]; kmaPsazai = siraqSaxeni;
+            || ( havesukani[siraqSaxeni] === kmaPsazaiVesuk && oxemani[siraqSaxeni] < kmaPsazaiOrdo ) ) {
+            kmaPsazaiVesuk = havesukani[siraqSaxeni]; kmaPsazaiOrdo = oxemani[siraqSaxeni]; kmaPsazai = siraqSaxeni;
           }
           continue;
         }
         if ( l6daHavem2[siraqSaxeni] < psazaiL6da - M2M2 ) { psazaiL6da = l6daHavem2[siraqSaxeni]; psazaiSiraq = siraqSaxeni; }
-        if ( ca1ara[siraqSaxeni] >= 0o0 && ca1ara[siraqSaxeni] < kmaCa1araOrdo ) { kmaCa1araOrdo = ca1ara[siraqSaxeni]; kmaCa1ara = siraqSaxeni; }
+        if ( oxemani[siraqSaxeni] >= 0o0 && oxemani[siraqSaxeni] < kmaOxemaniOrdo ) { kmaOxemaniOrdo = oxemani[siraqSaxeni]; kmaOxemani = siraqSaxeni; }
       }
       if ( tsofLas ) psazaiSiraq = kmaPsazai;
       if ( psazaiSiraq < 0o0 ) {
@@ -162,7 +162,7 @@ export function vek2feTsasa(
             s2tasQoxun( l6daHavem2, k6liqani, havem2, c2h2Nala, pal6, saxeni, havesukani[saxeni], qoxuX2pa );
             qar6xe[saxeni] = 0o0;
           }
-          psazaiSiraq = kmaCa1ara;
+          psazaiSiraq = kmaOxemani;
         }
         if ( psazaiSiraq < 0o0 ) {
 
@@ -397,7 +397,7 @@ class Kom2 {
   private hatskek2: Float32Array;
   private havecax2lani: Int32Array;
   sahakani = 0o0;
-  // ⟨ ſɟᴜ ſᶘᴜ ɽ͑ʃ'ᴜ 📃 ⟩
+  // ⟨ ꞁȷ̀ɜ ı],ɔ ŋᷠᴜ }ʃꞇ 📃 ⟩
   skek2 = 0o0;
   vecax2lani = 0o0;
 

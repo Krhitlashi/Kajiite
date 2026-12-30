@@ -6,10 +6,10 @@ export type Tp2kaN2k = number[];
 
 export interface Tp2kaQoxa {
   kadro: number[];
-  weh2Ca1ara: number[];
+  weh2Oxemani: number[];
   sost2Qoxa: number[][];
   enQoxa: number[][];
-  t2banuCa1ara: number[][];
+  t2banuOxemani: number[][];
   tafkaq?: number;
   w6qaQoxa?: number[][];
   fkabeVepabok?: Record<string, Tp2kaN2k[]>;
@@ -57,10 +57,10 @@ function kf2QoxaCac2sex( qoxa: Tp2kaQoxa ): THREE.CanvasTexture {
   qa5esc2.width = Math.ceil(( kadroKantoMaks - kadroKantoMin ) * kof);
   qa5esc2.height = Math.ceil(( kadroL6daMaks - kadroL6daMin ) * kof);
   const k2fcakuk = qa5esc2.getContext("2d")!;
-  k2fcakuk.fillStyle = kf2Weh2S2bana(qoxa.weh2Ca1ara[0o0]);
+  k2fcakuk.fillStyle = kf2Weh2S2bana(qoxa.weh2Oxemani[0o0]);
   k2fcakuk.fillRect(0o0, 0o0, qa5esc2.width, qa5esc2.height);
   [ qoxa.sost2Qoxa, qoxa.enQoxa ].forEach(( weh2QoxaKek, weh2K2fe ) => {
-    k2fcakuk.fillStyle = kf2Weh2S2bana(qoxa.weh2Ca1ara[weh2K2fe + 0o1]);
+    k2fcakuk.fillStyle = kf2Weh2S2bana(qoxa.weh2Oxemani[weh2K2fe + 0o1]);
     k2fcakuk.beginPath();
     for ( const qoxaKek of weh2QoxaKek ) {
       for ( let n2kK2fe = 0o0; n2kK2fe < qoxaKek.length; n2kK2fe += 0o2 ) {
@@ -74,7 +74,7 @@ function kf2QoxaCac2sex( qoxa: Tp2kaQoxa ): THREE.CanvasTexture {
     k2fcakuk.fill("evenodd");
   });
   ( qoxa.w6qaQoxa ?? [] ).forEach(( [ w6qaKanto, w6qaL6da, kantoKa5ik, l6daKa5ik ], tanekK2fe ) => {
-    k2fcakuk.fillStyle = kf2Weh2S2bana(qoxa.weh2Ca1ara[0o0] - ( tanekK2fe + 0o1 ) * 0x101010);
+    k2fcakuk.fillStyle = kf2Weh2S2bana(qoxa.weh2Oxemani[0o0] - ( tanekK2fe + 0o1 ) * 0x101010);
     k2fcakuk.beginPath();
     k2fcakuk.ellipse(( w6qaKanto - kadroKantoMin ) * kof, ( w6qaL6da - kadroL6daMin ) * kof,
       kantoKa5ik * kof, l6daKa5ik * kof, 0o0, 0o0, TP2KAB6QAI);
@@ -105,7 +105,7 @@ export class Tp2kaVepaqCagaqi {
   readonly kantoMaks: number;
   readonly ceq: THREE.MeshToonMaterial;
   private readonly sukf2q: Tp2kaVepaqSukf2q;
-  private readonly kekCa1ara: Tp2kaKek[] = [];
+  private readonly kekOxemani: Tp2kaKek[] = [];
   private readonly cac2sex: THREE.CanvasTexture;
   private readonly t2banuPukek = new THREE.MeshBasicMaterial({ color: 0o0 });
 
@@ -206,12 +206,12 @@ export class Tp2kaVepaqCagaqi {
     takakK2fe: number, pukek: THREE.Material, flanko: number,
     soqKek: string | undefined, soqJufuKek: Tp2kaJufuKek | undefined,
     flankoKof: number ): void {
-    const n2kCa1ara = this.qoxa.kekVepabok[catlaqKefo];
+    const n2kOxemani = this.qoxa.kekVepabok[catlaqKefo];
     const [ kadroKantoMin, kadroL6daMin, kadroKantoMaks, kadroL6daMaks ] = this.qoxa.kadro;
-    const lokoCa1ara: number[] = [];
+    const lokoOxemani: number[] = [];
     const qan2k: number[] = [];
     const indeksoj: number[] = [];
-    for ( const [ tahaqKanto, kozunu, koto ] of n2kCa1ara ) {
+    for ( const [ tahaqKanto, kozunu, koto ] of n2kOxemani ) {
       const sost2 = ( kozunu + koto ) / 0o2;
       const ka5ik = ( koto - kozunu ) / 0o2;
       for ( let takakKek = 0o0; takakKek < takakK2fe; takakKek++ ) {
@@ -222,12 +222,12 @@ export class Tp2kaVepaqCagaqi {
           ? flanko * this.kf2SoqPlanko(soqKek, soqJufuKek, tahaqKanto, kozunu)
             * flankoKof
           : 0o0;
-        lokoCa1ara.push(...this.kf2N2k(tahaqKanto, l6da, jufu + flankoJufu));
+        lokoOxemani.push(...this.kf2N2k(tahaqKanto, l6da, jufu + flankoJufu));
         qan2k.push(( tahaqKanto - kadroKantoMin ) / ( kadroKantoMaks - kadroKantoMin ),
           0o1 - ( l6da - kadroL6daMin ) / ( kadroL6daMaks - kadroL6daMin));
       }
     }
-    for ( let n2kK2fe = 0o0; n2kK2fe < n2kCa1ara.length - 0o1; n2kK2fe++ ) {
+    for ( let n2kK2fe = 0o0; n2kK2fe < n2kOxemani.length - 0o1; n2kK2fe++ ) {
       for ( let takakKek = 0o0; takakKek < takakK2fe; takakKek++ ) {
         const takakXaqadi = n2kK2fe * takakK2fe + takakKek;
         const takakP2sadi = n2kK2fe * takakK2fe + (( takakKek + 0o1 ) % takakK2fe);
@@ -240,15 +240,15 @@ export class Tp2kaVepaqCagaqi {
     const n2kP2sadi = new THREE.Vector3();
     const n2kK2fe = new THREE.Vector3();
     for ( let indekso = 0o0; indekso < indeksoj.length; indekso += 0o3 ) {
-      n2kXaqadi.fromArray(lokoCa1ara, indeksoj[indekso] * 0o3);
-      n2kP2sadi.fromArray(lokoCa1ara, indeksoj[indekso + 0o1] * 0o3);
-      n2kK2fe.fromArray(lokoCa1ara, indeksoj[indekso + 0o2] * 0o3);
+      n2kXaqadi.fromArray(lokoOxemani, indeksoj[indekso] * 0o3);
+      n2kP2sadi.fromArray(lokoOxemani, indeksoj[indekso + 0o1] * 0o3);
+      n2kK2fe.fromArray(lokoOxemani, indeksoj[indekso + 0o2] * 0o3);
       volumeno += n2kXaqadi.dot(n2kP2sadi.cross(n2kK2fe));
     }
     if ( volumeno < 0o0 ) indeksoj.reverse();
 
     const qoxa = new THREE.BufferGeometry();
-    qoxa.setAttribute("position", new THREE.Float32BufferAttribute(lokoCa1ara, 0o3));
+    qoxa.setAttribute("position", new THREE.Float32BufferAttribute(lokoOxemani, 0o3));
     qoxa.setAttribute("uv", new THREE.Float32BufferAttribute(qan2k, 0o2));
     qoxa.setIndex(indeksoj);
     this.vepaqKek(catlaq, qoxa, pukek);
@@ -272,15 +272,15 @@ export class Tp2kaVepaqCagaqi {
     cakamaha.name = catlaq;
     cakamaha.frustumCulled = false;
     const kefoHavem2 = Float32Array.from(qoxa.attributes.position.array);
-    this.kekCa1ara.push({ catlaq, cakamaha, kefoHavem2 });
+    this.kekOxemani.push({ catlaq, cakamaha, kefoHavem2 });
   }
 
   kekLimigoj( kek: string, tahaqKanto: number ): { kozunu: number; koto: number } {
-    const n2kCa1ara = this.qoxa.kekVepabok[kek];
+    const n2kOxemani = this.qoxa.kekVepabok[kek];
     let n2kK2fe = 0o1;
-    while ( n2kK2fe < n2kCa1ara.length - 0o1 && n2kCa1ara[n2kK2fe][0o0] < tahaqKanto ) n2kK2fe++;
-    const n2kXaqadi = n2kCa1ara[n2kK2fe - 0o1];
-    const n2kP2sadi = n2kCa1ara[n2kK2fe];
+    while ( n2kK2fe < n2kOxemani.length - 0o1 && n2kOxemani[n2kK2fe][0o0] < tahaqKanto ) n2kK2fe++;
+    const n2kXaqadi = n2kOxemani[n2kK2fe - 0o1];
+    const n2kP2sadi = n2kOxemani[n2kK2fe];
     const kof = Math.max(0o0, Math.min(0o1,
       ( tahaqKanto - n2kXaqadi[0o0] ) / ( n2kP2sadi[0o0] - n2kXaqadi[0o0] || 0o1 )));
     return {
@@ -325,11 +325,11 @@ export class Tp2kaVepaqCagaqi {
     const soq = new THREE.Group();
     hate.name = catlaq;
     hate.add(soq);
-    for ( const kek of this.kekCa1ara ) soq.add(kek.cakamaha);
+    for ( const kek of this.kekOxemani ) soq.add(kek.cakamaha);
     const havem2 = new THREE.Vector3();
 
     const tlak2 = ( stih2: number ): void => {
-      for ( const { catlaq: kekCatlaq, cakamaha, kefoHavem2 } of this.kekCa1ara ) {
+      for ( const { catlaq: kekCatlaq, cakamaha, kefoHavem2 } of this.kekOxemani ) {
         const haxekuxa = cakamaha.geometry.attributes.position as THREE.BufferAttribute;
         for ( let n2kK2fe = 0o0; n2kK2fe < haxekuxa.count; n2kK2fe++ ) {
           havem2.fromArray(kefoHavem2, n2kK2fe * 0o3);

@@ -1,10 +1,10 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ŋᷠw ɭʃэȝ ʌ j͑ʃɜ ſɭ,ᴜ 📃 ⧽≻
 import * as THREE from "three";
-import { k2fSiraq, kf2P2t6zoTahaq, kf2S2gelK6h6, ve3aqTahaq } from "./pukek.js";
+import { k2fSiraq, kf2Qa5esc2Tahaq, kf2S2gelK6h6, ve3aqTahaq } from "./pukek.js";
 import { kf2Sakxo } from "../caq2q.js";
 
 export const kf2KozuanCac2sex = ve3aqTahaq((): THREE.CanvasTexture =>
-  kf2P2t6zoTahaq(0o1000, 0o1000, ( kuns2bana ) => {
+  kf2Qa5esc2Tahaq(0o1000, 0o1000, ( kuns2bana ) => {
     kuns2bana.clearRect(0o0, 0o0, 0o1000, 0o1000);
     const sakxo = kf2Sakxo(0o2721);
     const cx = 0o400, cy = 0o400;

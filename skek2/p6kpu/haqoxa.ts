@@ -129,13 +129,13 @@ export function sax0baPukazQan2k<G extends THREE.BufferGeometry>(qoxa: G): G {
       kl = ay >= ax && ay >= az ? ( xiix2q.getY(i) > 0o0 ? 0o1 : 0o2 )
         : ax >= az ? ( xiix2q.getX(i) > 0o0 ? 0o3 : 0o4 ) : ( xiix2q.getZ(i) > 0o0 ? 0o5 : 0o6 );
     }
-    let ca1ara = bal2.get(kl);
-    if ( !ca1ara ) bal2.set(kl, ca1ara = []);
-    ca1ara.push(i);
+    let oxemani = bal2.get(kl);
+    if ( !oxemani ) bal2.set(kl, oxemani = []);
+    oxemani.push(i);
   }
-  for ( const ca1ara of bal2.values() ) {
+  for ( const oxemani of bal2.values() ) {
     let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-    for ( const i of ca1ara ) {
+    for ( const i of oxemani ) {
       const x = uv.getX(i), y = uv.getY(i);
       if ( x < minX ) minX = x;
       if ( x > maxX ) maxX = x;
@@ -144,7 +144,7 @@ export function sax0baPukazQan2k<G extends THREE.BufferGeometry>(qoxa: G): G {
     }
     const sx = maxX - minX > 0o1/0o10000 ? maxX - minX : 0o1;
     const sy = maxY - minY > 0o1/0o10000 ? maxY - minY : 0o1;
-    for ( const i of ca1ara ) uv.setXY(i, ( uv.getX(i) - minX ) / sx, ( uv.getY(i) - minY ) / sy);
+    for ( const i of oxemani ) uv.setXY(i, ( uv.getX(i) - minX ) / sx, ( uv.getY(i) - minY ) / sy);
   }
   uv.needsUpdate = true;
   return qoxa;

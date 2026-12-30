@@ -2,7 +2,7 @@
 
 import * as THREE from "three";
 import { hunanuWeh2 } from "../haweh2.js";
-import { kf2P2t6zoTahaq } from "./pukek.js";
+import { kf2Qa5esc2Tahaq } from "./pukek.js";
 
 export const JOSCEWEH2 = {
   ceq: 0x987868,
@@ -57,13 +57,13 @@ const GEPAT6F: readonly number[][] = [
 const GEPACEPU = [ [ 0o1262, 0o1116 ], [ 0o1341, 0o1054 ], [ 0o1454, 0o1012 ], [ 0o1575, 0o760 ], [ 0o1726, 0o751 ], [ 0o2067, 0o754 ], [ 0o2227, 0o756 ], [ 0o2356, 0o753 ], [ 0o2501, 0o732 ] ];
 
 // ⟨ ı],ᴜ ֭ſɭᴜ ʌ ſןw ſɭᴜƴ 📃 ⟩
-function kf2XahaK6h6( n2kCa1ara: readonly number[] ): Path2D {
-  const k6h6 = new Path2D(), vem2 = n2kCa1ara.length;
-  k6h6.moveTo(( n2kCa1ara[vem2 - 0o2] + n2kCa1ara[0o0] ) / 0o2, ( n2kCa1ara[vem2 - 0o1] + n2kCa1ara[0o1] ) / 0o2);
+function kf2XahaK6h6( n2kOxemani: readonly number[] ): Path2D {
+  const k6h6 = new Path2D(), vem2 = n2kOxemani.length;
+  k6h6.moveTo(( n2kOxemani[vem2 - 0o2] + n2kOxemani[0o0] ) / 0o2, ( n2kOxemani[vem2 - 0o1] + n2kOxemani[0o1] ) / 0o2);
   for ( let kekK2fe = 0o0; kekK2fe < vem2; kekK2fe += 0o2 ) {
-    const kanto = n2kCa1ara[kekK2fe], l6da = n2kCa1ara[kekK2fe + 0o1];
+    const kanto = n2kOxemani[kekK2fe], l6da = n2kOxemani[kekK2fe + 0o1];
     k6h6.quadraticCurveTo(kanto, l6da,
-      ( kanto + n2kCa1ara[( kekK2fe + 0o2 ) % vem2] ) / 0o2, ( l6da + n2kCa1ara[( kekK2fe + 0o3 ) % vem2] ) / 0o2);
+      ( kanto + n2kOxemani[( kekK2fe + 0o2 ) % vem2] ) / 0o2, ( l6da + n2kOxemani[( kekK2fe + 0o3 ) % vem2] ) / 0o2);
   }
   k6h6.closePath();
   return k6h6;
@@ -111,7 +111,7 @@ export function kf2JosceCac2sex( c2h2Ruva: ( kanto: number, l6da: number ) => nu
   haxetKa5ik: readonly ( readonly [ number, number ] )[], hac2q: readonly ( readonly number[] )[] ): THREE.CanvasTexture {
   if ( josceCac2sexVop2 ) return josceCac2sexVop2;
   const { sefini, l6daVem2 } = JOSCETAHAQ;
-  josceCac2sexVop2 = kf2P2t6zoTahaq(sefini * P6ZUKANI, l6daVem2 * 0o2 * P6ZUKANI, ( kumukalasai ) => {
+  josceCac2sexVop2 = kf2Qa5esc2Tahaq(sefini * P6ZUKANI, l6daVem2 * 0o2 * P6ZUKANI, ( kumukalasai ) => {
     k2fCeq(kumukalasai, c2h2Ruva);
     kumukalasai.scale(P6ZUKANI, P6ZUKANI);
     kumukalasai.translate(-JOSCETAHAQ.kanto, -JOSCETAHAQ.l6da);
@@ -143,7 +143,7 @@ export function kf2JosceCac2sex( c2h2Ruva: ( kanto: number, l6da: number ) => nu
     kumukalasai.fillRect(JOSCETAHAQ.kanto, JOSCETAHAQ.l6da, sefini, l6daVem2);
     for ( const [ hak6h6, weh2 ] of [ [ GEPAK2FE, JOSCEWEH2.gepaK2fe ], [ GEPAT6F, JOSCEWEH2.gepaT6f ] ] as const ) {
       kumukalasai.fillStyle = kf2Weh2(weh2);
-      for ( const n2kCa1ara of hak6h6 ) kumukalasai.fill(kf2XahaK6h6(n2kCa1ara));
+      for ( const n2kOxemani of hak6h6 ) kumukalasai.fill(kf2XahaK6h6(n2kOxemani));
     }
 
     for ( const [ weh2, tapuKa5ik, cepuKa5ik ] of [ [ JOSCEWEH2.gepaK2fe, 0o37, 0o31 ], [ JOSCEWEH2.gepaT6f, 0o22, 0o15 ] ] ) {

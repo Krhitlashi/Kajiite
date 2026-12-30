@@ -1,12 +1,12 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ſȷɹ ŋᷠɹ j͑ʃɔ ı],ᴜ ſɭ,ᴜꞇ ʌ ɭʃᴜ }ʃɔƽ 📃 ⧽≻
 
 import * as THREE from "three";
-import { kf2P2t6zoTahaq } from "./pukek.js";
+import { kf2Qa5esc2Tahaq } from "./pukek.js";
 import { kf2Sakxo } from "../caq2q.js";
 
 export function kf2NebulTavolanCac2sex(): THREE.CanvasTexture {
   const nebulaP2somani = 0o400;
-  return kf2P2t6zoTahaq(nebulaP2somani, nebulaP2somani, ( kuns2bana ) => {
+  return kf2Qa5esc2Tahaq(nebulaP2somani, nebulaP2somani, ( kuns2bana ) => {
     kuns2bana.clearRect(0o0, 0o0, nebulaP2somani, nebulaP2somani);
     const sakxo = kf2Sakxo(0o3141);
     const kapsuloK2fe = 0o14;

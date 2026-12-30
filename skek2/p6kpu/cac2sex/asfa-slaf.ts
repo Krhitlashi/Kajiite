@@ -1,7 +1,7 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ꞁȷ̀ᴜ j͑ʃʞᴜ ɔ˞ͷ̗ʞ 📃 ⧽≻
 import * as THREE from "three";
 import { hunanu } from "../haweh2.js";
-import { k2fSiraq, kf2P2t6zoTahaq, ve3aqTahaq } from "./pukek.js";
+import { k2fSiraq, kf2Qa5esc2Tahaq, ve3aqTahaq } from "./pukek.js";
 
 const SLAFSOST2L6DA = 0o3/0o10;
 
@@ -64,7 +64,7 @@ function k2fHaqafej2(kuns2bana: CanvasRenderingContext2D, sefini: number, l6da: 
 export const kf2AsfanSlafCac2sex = ve3aqTahaq((): THREE.CanvasTexture => {
   const kozui = 0xa058c0;
   const sefini = 0o1000, l6da = 0o2000;
-  return kf2P2t6zoTahaq(sefini, l6da, ( kuns2bana ) => {
+  return kf2Qa5esc2Tahaq(sefini, l6da, ( kuns2bana ) => {
     kuns2bana.fillStyle = hunanu(kozui, 0o4);
     kuns2bana.fillRect(0o0, 0o0, sefini, l6da);
     k2fSiraq(kuns2bana, kf2Kxa(sefini, l6da), kozui, 0o24, 0o4);

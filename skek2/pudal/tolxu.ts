@@ -106,7 +106,7 @@ function kf2Nasce( { n2k, tafkaq }: Nasce, nasceK2fe: number ): THREE.BufferGeom
 function kf2Hakek(): THREE.BufferGeometry[] {
   const hakek: THREE.BufferGeometry[] = [];
   for ( const kaye of [ 0o1, -0o1 ] ) {
-    const kf2Kaye = ( n2kCa1ara: N2kKa5ik[] ): N2kKa5ik[] => n2kCa1ara.map(( [ kanto, l6da, ksoko, ka5ik ] ) => [ kanto * kaye, l6da, ksoko, ka5ik ]);
+    const kf2Kaye = ( n2kOxemani: N2kKa5ik[] ): N2kKa5ik[] => n2kOxemani.map(( [ kanto, l6da, ksoko, ka5ik ] ) => [ kanto * kaye, l6da, ksoko, ka5ik ]);
     hakek.push(vepaq3ap2Kek(kf2TokQoxa(kf2Kaye([ [ 0o152/0o10000, 0o61/0o10000, 0o13/0o100, 0o61/0o10000 ], [ 0o44/0o1000, 0o244/0o10000, 0o173/0o1000, 0o51/0o10000 ], [ 0o63/0o1000, 0o315/0o10000, 0o25/0o100, 0o45/0o10000 ],
       [ 0o63/0o1000, 0o51/0o10000, 0o334/0o1000, 0o41/0o10000 ], [ 0o54/0o1000, -0o27/0o1000, 0o37/0o100, 0o305/0o100000 ] ]), 0o22, 0o6, 0o1, 0o1), () => [ [ 0o1, 0o1 ] ]));
     hakek.push(vepaq3ap2Kek(kf2TokQoxa(kf2Kaye([ [ 0o152/0o10000, -0o142/0o10000, 0o115/0o1000, 0o51/0o10000 ], [ 0o27/0o1000, -0o56/0o1000, 0o134/0o1000, 0o45/0o10000 ], [ 0o244/0o10000, -0o75/0o1000, 0o1/0o4, 0o41/0o10000 ],

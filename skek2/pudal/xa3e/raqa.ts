@@ -1,5 +1,5 @@
 // ≺⧼ ſ͕ɭᴜ ʌ ɽ͑ʃ'ᴜ ſ͕ɭᴜ 📐 ⧽≻
-import type * as THREE from "three";
+import * as THREE from "three";
 import { HASOZAQAQUN2 } from "./hasoza.js";
 
 export class N2kKp6taf<Kek> {
@@ -46,6 +46,29 @@ export function jaqoHaga(l6daRaqa: ( raq: number, kaq: number ) => number, raq: 
   const l6daXaqadi = l6daRaqa(raq, kaq);
   return Math.max(Math.abs(l6daRaqa(raq + vepat6ni, kaq) - l6daXaqadi),
     Math.abs(l6daRaqa(raq, kaq + vepat6ni) - l6daXaqadi)) / vepat6ni;
+}
+
+// ⟨ }ʃɔ ʃɔ ɽ͑ʃ'ɔƽ ꞁȷ̀ᴜ }ʃꞇ ʌ j͑ʃɔ ſɭɜ ſɭ,w 📃 ⟩
+export function kf2KozuNeberek(l6daRaqa: ( raq: number, kaq: number ) => number, raq: number, kaq: number,
+  ka5ik: number, tafkaqPlosteq = Math.PI * 0o3/0o10): { l6da: number; neberek: THREE.Vector3 } | null {
+  const l6daKozunu = l6daRaqa(raq, kaq), hak2fe = 0o10;
+  const hal6da: number[] = [];
+  let raqHaga = 0o0, kaqHaga = 0o0;
+  for ( let k2feKek = 0o0; k2feKek < hak2fe; k2feKek++ ) {
+    const tafkaq = k2feKek / hak2fe * Math.PI * 0o2;
+    const l6da = l6daRaqa(raq + Math.cos(tafkaq) * ka5ik, kaq + Math.sin(tafkaq) * ka5ik) - l6daKozunu;
+    hal6da.push(l6da);
+    raqHaga += Math.cos(tafkaq) * l6da / ( ka5ik * hak2fe / 0o2 );
+    kaqHaga += Math.sin(tafkaq) * l6da / ( ka5ik * hak2fe / 0o2 );
+  }
+  const p6zukani = Math.min(0o1, Math.tan(tafkaqPlosteq) / Math.max(0o1/0o2000, Math.hypot(raqHaga, kaqHaga)));
+  raqHaga *= p6zukani; kaqHaga *= p6zukani;
+  const qun2 = Math.min(0o0, ...hal6da.map(( l6da, k2feKek ) => {
+    const tafkaq = k2feKek / hak2fe * Math.PI * 0o2;
+    return l6da - ( Math.cos(tafkaq) * raqHaga + Math.sin(tafkaq) * kaqHaga ) * ka5ik;
+  }));
+  if ( qun2 < -ka5ik / 0o2 ) return null;
+  return { l6da: l6daKozunu + qun2, neberek: new THREE.Vector3(-raqHaga, 0o1, -kaqHaga).normalize() };
 }
 
 export function sefiniP2somani(sefiniRaqa: number, kaq: number, h6w6: ( kaq: number ) => number): number {

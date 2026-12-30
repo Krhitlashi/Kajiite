@@ -1,6 +1,6 @@
 // ≺⧼ ſɟᴜ ſɭᴜ ŋᷠᴜ ֭ſɭᴜ ʌ ſɟᴜ ı],ͷ̗ɔ ſȷƽᴜ ſɭᴜꞇ 🌐 ⧽≻
 import * as THREE from "three";
-import { vepaqS2qena, kataTahalaqaz, vefalNascePal6, xafanitapuH6tuni } from "../../skek2/pudal/hamaz.js";
+import { vepaqS2qena, kataTahalaqaz, vefalNascePal6, xafanitapuH6kuni } from "../../skek2/pudal/hamaz.js";
 import type { S2qena } from "../../skek2/pudal/hamaz.js";
 import { vefalSoqte } from "../../skek2/hasoqte/hasoqte.js";
 import { catsaraHaba, hasoqteP2sa } from "../../skek2/hasoqte/soqte-vop2.js";
@@ -65,30 +65,30 @@ export function kf2Caxlefkakai(qena: THREE.Scene, k2fK61e: ( k61e: string ) => v
   let kxe = false;
   let pukxe = false;
   let c2kYa1o = "";
-  let ca1araN2k = 0o0;
+  let oxemaniN2k = 0o0;
   let s2k61oTif: S2k61o | null = null;
   let banaTif = 0o0;
   let habaCa3aq = "", habaKol2 = 0o0;
   let c2kGani: ReturnType<typeof setTimeout> | null = null;
   const hafeHate = new Map<string, HafeS2k61o>();
 
-  function vepaqURLca1ara(): string[] {
-    const ca1ara: string[] = [];
+  function vepaqURLoxemani(): string[] {
+    const oxemani: string[] = [];
     const skek2lna = new URLSearchParams(location.search).get("caxlefkakai");
     const hateSukf2q = ( window as unknown as Record<string, unknown> ).RETILOHATE;
     const ca3aq = typeof skek2lna === "string" ? skek2lna : typeof hateSukf2q === "string" ? hateSukf2q : "";
-    if ( ca3aq ) ca1ara.push(ca3aq);
-    if ( c2kYa1o && !ca1ara.includes(c2kYa1o) ) ca1ara.push(c2kYa1o);
+    if ( ca3aq ) oxemani.push(ca3aq);
+    if ( c2kYa1o && !oxemani.includes(c2kYa1o) ) oxemani.push(c2kYa1o);
     const kanta = location.protocol === "https:" ? "wss" : "ws";
     const cak2p2Ksaka = location.hostname || "localhost";
     const lokaCak2p2 = cak2p2Ksaka === "localhost" || cak2p2Ksaka === "127.0.0.1" || cak2p2Ksaka === "::1" || cak2p2Ksaka.endsWith(".local");
     if ( lokaCak2p2 ) {
-      const kevCa1ara = [ location.port ? Number(location.port) : 0o0, KEVXAQADI, KEVKOTO ];
-      for ( const kev of new Set(kevCa1ara.filter(kev => kev > 0o0)) ) ca1ara.push(`${kanta}://${cak2p2Ksaka}:${kev}/caxlefkakai`);
+      const kevOxemani = [ location.port ? Number(location.port) : 0o0, KEVXAQADI, KEVKOTO ];
+      for ( const kev of new Set(kevOxemani.filter(kev => kev > 0o0)) ) oxemani.push(`${kanta}://${cak2p2Ksaka}:${kev}/caxlefkakai`);
     } else {
-      ca1ara.push(`${kanta}://${location.host}/caxlefkakai`);
+      oxemani.push(`${kanta}://${location.host}/caxlefkakai`);
     }
-    return ca1ara;
+    return oxemani;
   }
 
   function h2liHafeHate(): void {
@@ -106,26 +106,26 @@ export function kf2Caxlefkakai(qena: THREE.Scene, k2fK61e: ( k61e: string ) => v
 
   function kf2C2k(): void {
     if ( pukxe ) return;
-    const ca1ara = vepaqURLca1ara();
-    if ( ca1araN2k >= ca1ara.length ) {
-      ca1araN2k = 0o0;
+    const oxemani = vepaqURLoxemani();
+    if ( oxemaniN2k >= oxemani.length ) {
+      oxemaniN2k = 0o0;
       ganiC2k();
       return;
     }
-    const c2kCa1ara = ca1ara[ca1araN2k];
+    const c2kOxemani = oxemani[oxemaniN2k];
     let c2kS2qena;
     try {
-      c2kS2qena = new WebSocket(c2kCa1ara);
+      c2kS2qena = new WebSocket(c2kOxemani);
     } catch {
-      ca1araN2k++;
+      oxemaniN2k++;
       ganiC2k();
       return;
     }
     c2k = c2kS2qena;
     c2kS2qena.onopen = () => {
       kxe = true;
-      c2kYa1o = c2kCa1ara;
-      ca1araN2k = 0o0;
+      c2kYa1o = c2kOxemani;
+      oxemaniN2k = 0o0;
       banaTif = 0o0;
       habaCa3aq = "";
     };
@@ -135,7 +135,7 @@ export function kf2Caxlefkakai(qena: THREE.Scene, k2fK61e: ( k61e: string ) => v
       if ( c2k !== c2kS2qena ) return;
       kxe = false;
       c2k = null;
-      ca1araN2k++;
+      oxemaniN2k++;
       h2liHafeHate();
       ganiC2k();
     };
@@ -259,9 +259,9 @@ export function kf2Caxlefkakai(qena: THREE.Scene, k2fK61e: ( k61e: string ) => v
       let tafkaqM2m2 = ( ( tafkaqVepaq - hate.rotation.y + Math.PI ) % ( Math.PI * 0o2 ) + Math.PI * 0o2 ) % ( Math.PI * 0o2 ) - Math.PI;
       hate.rotation.y += tafkaqM2m2 * slaf;
       const { tahalaqazHaxe, vejaqo, vaxafaVepaq } = hafe;
-      hafe.xafanitapu += xafanitapuH6tuni(vaxafaVepaq, deltaTif, vefalNascePal6(hafe.s2qena));
+      hafe.xafanitapu += xafanitapuH6kuni(vaxafaVepaq, deltaTif, vefalNascePal6(hafe.s2qena));
       kataTahalaqaz(hafe.s2qena, {
-        stih2H6tuni: deltaTif, stih2, vaxafa: vaxafaVepaq, xafanitapu: hafe.xafanitapu,
+        stih2H6kuni: deltaTif, stih2, vaxafa: vaxafaVepaq, xafanitapu: hafe.xafanitapu,
         qun2: tahalaqazHaxe === "qun2", l6daK6h6: tahalaqazHaxe === "qun2" ? ( hafe.y - hafe.l6daSlaf ) * SLAF : 0o0,
         kula: tahalaqazHaxe === "kula" || tahalaqazHaxe === "kulaTabe", kulaTabe: tahalaqazHaxe === "kulaTabe",
         kaj2: tahalaqazHaxe === "kaj2", vejaqo: tahalaqazHaxe === "vejaqo",

@@ -376,9 +376,9 @@ export function vepaqIntersekcajHapa12(qena: THREE.Scene,
     const eksterajHaxekuxa: [ number, number ][] = hapoligono.hatafkaq.map((tafkaq, k) =>
       [ Math.cos(tafkaq) * hapoligono.re[k], Math.sin(tafkaq) * hapoligono.re[k] ]);
 
-    const maltik = eksterajHaxekuxa.map(haxekuxaKek =>
+    const psaz = eksterajHaxekuxa.map(haxekuxaKek =>
       Math.min(tap2L6da, mut6qSukf2q(pukazSefini + haxekuxaKek[0o0], pukazL6da + haxekuxaKek[0o1])) - ANGULATSALETSALIRO);
-    const sost2Maltik = Math.min(tap2L6da - ANGULATSALETSALIRO, ...maltik);
+    const sost2Psaz = Math.min(tap2L6da - ANGULATSALETSALIRO, ...psaz);
 
     const hakekaf2: number[] = [ 0o0 ];
     for ( let vem2Kek = 0o1; vem2Kek < vem2; vem2Kek++ )
@@ -401,7 +401,7 @@ export function vepaqIntersekcajHapa12(qena: THREE.Scene,
     const n2k = ( hatafkaqKek: number, ka5ik: number, hal6da: number ): TriN2k =>
       [ pukazSefini + Math.cos(hapoligono.hatafkaq[hatafkaqKek]) * ka5ik, hal6da, pukazL6da + Math.sin(hapoligono.hatafkaq[hatafkaqKek]) * ka5ik ];
     const sost2Teru: TriN2k = [ pukazSefini, tap2L6da, pukazL6da ];
-    const sost2Kozunu: TriN2k = [ pukazSefini, sost2Maltik, pukazL6da ];
+    const sost2Kozunu: TriN2k = [ pukazSefini, sost2Psaz, pukazL6da ];
     for ( let vem2Kek = 0o0; vem2Kek < vem2; vem2Kek++ ) {
       const vem2Tlakak = ( vem2Kek + 0o1 ) % vem2;
       const arko2 = vem2Tlakak === 0o0 ? tutaArko : hakekaf2[vem2Tlakak];
@@ -418,8 +418,8 @@ export function vepaqIntersekcajHapa12(qena: THREE.Scene,
       tri(bordajHaxekuxa, bordajUV, ena, ena2, ekstera2, enaUv, ena2Uv, ekstera2Uv);
       tri(bordajHaxekuxa, bordajUV, ena, ekstera2, p6sca, enaUv, ekstera2Uv, eksteraUv);
 
-      const kozui = n2k(vem2Kek, hapoligono.re[vem2Kek], maltik[vem2Kek]);
-      const kozunu2 = n2k(vem2Tlakak, hapoligono.re[vem2Tlakak], maltik[vem2Tlakak]);
+      const kozui = n2k(vem2Kek, hapoligono.re[vem2Kek], psaz[vem2Kek]);
+      const kozunu2 = n2k(vem2Tlakak, hapoligono.re[vem2Tlakak], psaz[vem2Tlakak]);
       const ua = flanka(kozui, hakekaf2[vem2Kek]), ue = flanka(p6sca, hakekaf2[vem2Kek]),
         ue2 = flanka(ekstera2, arko2), ub2 = flanka(kozunu2, arko2);
       tri(bordajHaxekuxa, bordajUV, kozui, p6sca, ekstera2, ua, ue, ue2);

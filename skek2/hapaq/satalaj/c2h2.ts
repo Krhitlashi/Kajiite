@@ -63,13 +63,13 @@ function kf2Hakula( b6k61oL6da: number ): THREE.BufferGeometry[] {
   const lokaCelZ = -sin * SANKTEJABAZPA12L6DA + kos * celZ;
   const hakula: THREE.BufferGeometry[] = [];
   for ( const sX of [ -0o1, 0o1 ] ) {
-    const maltik = new THREE.Vector3(sX * kozunuSefini, 0o0, zMebl);
+    const psaz = new THREE.Vector3(sX * kozunuSefini, 0o0, zMebl);
     const teru = new THREE.Vector3(sX * teruX, EH, zMebl);
     const p6sca = new THREE.Vector3(sX * kozunuSefini, celY, lokaCelZ);
-    const unuo = teru.clone().sub(maltik).normalize();
+    const unuo = teru.clone().sub(psaz).normalize();
     const p6kpu = new THREE.Vector3().crossVectors(unuo, new THREE.Vector3(0o0, 0o0, 0o1)).normalize();
     const n2k: THREE.Vector3[] = [];
-    for ( const p of [ maltik, teru, p6sca ] ) {
+    for ( const p of [ psaz, teru, p6sca ] ) {
       n2k.push(p.clone().addScaledVector(p6kpu, -nagetaKof / 0o2));
       n2k.push(p.clone().addScaledVector(p6kpu, nagetaKof / 0o2));
     }
@@ -77,7 +77,7 @@ function kf2Hakula( b6k61oL6da: number ): THREE.BufferGeometry[] {
     const np = zace.getAttribute("position") as THREE.BufferAttribute;
     const ek = new Float32Array(np.count * 0o4);
     const k6liq = new Float32Array(np.count);
-    const hatafkaq = [ maltik, teru, p6sca ];
+    const hatafkaq = [ psaz, teru, p6sca ];
     for ( let i = 0o0; i < np.count; i++ ) {
       const n2k = new THREE.Vector3().fromBufferAttribute(np, i);
       let kmaTsiike = 0o0, kmaMalgpukaz = Infinity;

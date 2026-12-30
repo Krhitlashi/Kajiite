@@ -13,6 +13,8 @@ export interface KozuInfo {
   hd: number;
 
   l6da: number;
+
+  ka5ik?: number;
 }
 
 export interface BohoInfo {

@@ -1,6 +1,6 @@
 export function kf2Thala(ksaka: HTMLElement, hatC2h2: HTMLElement[], catsiinaKu3a?: () => void, sukf2qita?: boolean, weh2?: string): HTMLElement {
   const thala = document.createElement("thala");
-  thala.className = "sukf2qthala kp6teThala";
+  thala.className = "kp6teThala";
   if ( weh2 ) thala.dataset.weh2 = weh2;
   const soq = hatC2h2.some( kek => kek instanceof HTMLCanvasElement ) ? document.createDocumentFragment() : document.createElement("ciihii");
   soq.append(...hatC2h2);

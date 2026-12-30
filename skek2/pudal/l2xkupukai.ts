@@ -33,8 +33,8 @@ function kf2Hatem2(): THREE.BufferGeometry[] {
     const n2k = kf2SoqN2k(SOQ, p6zukani, tafkaq);
     return n2k.set(n2k.x * 0o7/0o10, n2k.y - 0o122/0o10000, n2k.z * 0o7/0o10);
   };
-  const kf2Qafej2 = ( n2kCa1ara: THREE.Vector3[], ka5ik: number, tanekVem2: number ): THREE.BufferGeometry =>
-    kf2HkoTanekQan2k(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(n2kCa1ara), tanekVem2, ka5ik, 0o4), 0o1, () => 0o3/0o2);
+  const kf2Qafej2 = ( n2kOxemani: THREE.Vector3[], ka5ik: number, tanekVem2: number ): THREE.BufferGeometry =>
+    kf2HkoTanekQan2k(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(n2kOxemani), tanekVem2, ka5ik, 0o4), 0o1, () => 0o3/0o2);
   const hakek: THREE.BufferGeometry[] = [];
   for ( let x2paK2fe = 0o0; x2paK2fe < X2PAVEM2; x2paK2fe++ ) {
     const tafkaq = kf2X2paTafkaq(x2paK2fe);

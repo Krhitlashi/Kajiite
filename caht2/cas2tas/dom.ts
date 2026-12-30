@@ -10,8 +10,8 @@ export function kfe<T extends HTMLElement = HTMLElement>(id: string): T {
 }
 
 // ⟨ ſɟᴜ j͑ʃɹ ɭʃᴜɔ˞ 📃 ⟩
-export function kuns2bana2d(p2t6zo: HTMLCanvasElement): CanvasRenderingContext2D {
-  const k = p2t6zo.getContext("2d");
+export function kuns2bana2d(qa5esc2: HTMLCanvasElement): CanvasRenderingContext2D {
+  const k = qa5esc2.getContext("2d");
   if ( !k ) throw new Error("( ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ) ſɭʞ ſɭᴜ ſɭןᴜ ⟅ ſɭɜ ſɭᴜ ⟅");
   return k;
 }

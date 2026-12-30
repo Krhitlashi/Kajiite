@@ -11,6 +11,6 @@ export const TLAS: MangxajxVop2[] = [
   { key: "tla1", kef: "តឡាទីវ៉ា · ទឹកឃ្មុំ", weh2K2fe: 0xe8d0a0, c2xKef: "ទឹកឃ្មុំលើជាតិអាស៊ីត · ស្លឹកមីនខាងក្រោម។" },
   { key: "tla2", kef: "តឡាទីវ៉ា · ទឹកស្ករបេធូឡាត្រជាក់", weh2K2fe: 0xc0e0e8, c2xKef: "ទឹកស្ករបេធូឡាត្រជាក់ · ជ្រលងក្នុងកែវ។" },
 ];
-export const PUSSXLEFOPIKCA1ARA: MangxajxVop2[] = [
+export const PUSSXLEFOPIKOXEMANI: MangxajxVop2[] = [
   { key: "puss0", kef: "ពូសស្លេហ្វូ · កែវមុក្តា", weh2K2fe: 0xe8e8f8, c2xKef: "ផ្ទុះត្រជាក់ជាតិទឹក ជាមួយរសជាតិផ្អែមស្រាលក្រោយបរិភោគ។" },
 ];

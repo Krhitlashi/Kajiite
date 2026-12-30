@@ -2,13 +2,13 @@
 
 import * as THREE from "three";
 import { hunanu } from "../haweh2.js";
-import { kf2P2t6zoTahaq, ve3aqTahaq } from "./pukek.js";
+import { kf2Qa5esc2Tahaq, ve3aqTahaq } from "./pukek.js";
 
 const KXAWEH2 = 0xf8f8f8;
 
 export const kf2HerbanKlinganCac2sex = ve3aqTahaq((): THREE.CanvasTexture => {
   const sefini = 0o100, l6da = 0o400, sost2 = sefini / 0o2;
-  return kf2P2t6zoTahaq(sefini, l6da, ( kumukalasai ) => {
+  return kf2Qa5esc2Tahaq(sefini, l6da, ( kumukalasai ) => {
     kumukalasai.lineCap = "round";
     kumukalasai.fillStyle = hunanu(KXAWEH2, 0o7);
     kumukalasai.fillRect(0o0, 0o0, sefini, l6da);

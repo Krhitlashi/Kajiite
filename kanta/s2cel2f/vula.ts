@@ -10,30 +10,37 @@ export interface S2k61o {
 }
 
 const s2k61oBal2 = new Map<string, S2k61o>();
-const h6w6iCa1ara = new Map<string, ( () => void )[]>();
+const h6w6iOxemani = new Map<string, ( () => void )[]>();
+const vasakaOxemani = new Map<string, ( () => void )[]>();
 let stih2Id: string | null = null;
 let tlakakaiId: string | null = null;
 
 export function kf2S2k61o( id: string, tlak2H6w6i?: () => void, tlak2Vasaka?: () => void ): S2k61o {
   const kxe = s2k61oBal2.get(id);
   if ( kxe ) {
-    if ( tlak2H6w6i ) h6w6iCa1ara.get(id)!.push(tlak2H6w6i);
+    if ( tlak2H6w6i ) h6w6iOxemani.get(id)!.push(tlak2H6w6i);
+    if ( tlak2Vasaka ) vasakaOxemani.get(id)!.push(tlak2Vasaka);
     return kxe;
   }
   const kfe = document.getElementById(id);
   if ( !kfe ) throw new Error("j͑ʃɹ ɭʃɜ }ʃᴜ ʌ }ʃɹ ɭʃᴜ }ʃw ｡ " + id);
-  h6w6iCa1ara.set(id, tlak2H6w6i ? [ tlak2H6w6i ] : []);
+  h6w6iOxemani.set(id, tlak2H6w6i ? [ tlak2H6w6i ] : []);
+  vasakaOxemani.set(id, tlak2Vasaka ? [ tlak2Vasaka ] : []);
+
+  function k2reiVasaka( h6w6ita: boolean ): void {
+    kfe!.classList.toggle("a3e", h6w6ita);
+    for ( const vasaka of vasakaOxemani.get(id)! ) vasaka();
+  }
 
   function kobe(): void {
-    if ( !kfe!.classList.contains("laqazi") ) return;
-    kfe!.classList.remove("laqazi");
+    if ( !kfe!.classList.contains("a3e") ) return;
     if ( stih2Id === id ) stih2Id = null;
-    tlak2Vasaka?.();
+    k2reiVasaka(false);
   }
 
   const s2k61o: S2k61o = {
     h6w6i(): void {
-      if ( kfe!.classList.contains("laqazi") ) return;
+      if ( kfe!.classList.contains("a3e") ) return;
       const z2hakai = stih2Id;
       if ( z2hakai && z2hakai !== id ) {
         tlakakaiId = z2hakai;
@@ -42,32 +49,27 @@ export function kf2S2k61o( id: string, tlak2H6w6i?: () => void, tlak2Vasaka?: ()
         tlakakaiId = null;
       }
       stih2Id = id;
-      kfe!.classList.add("laqazi");
-      tlak2Vasaka?.();
-      for ( const f of h6w6iCa1ara.get(id)! ) f();
+      k2reiVasaka(true);
+      for ( const f of h6w6iOxemani.get(id)! ) f();
     },
     pukxei(): void {
-      if ( !kfe!.classList.contains("laqazi") ) return;
+      if ( !kfe!.classList.contains("a3e") ) return;
       const ca12na = tlakakaiId && tlakakaiId !== id ? tlakakaiId : null;
-      kfe!.classList.remove("laqazi");
       if ( stih2Id === id ) stih2Id = null;
       tlakakaiId = null;
-      tlak2Vasaka?.();
+      k2reiVasaka(false);
       if ( ca12na ) s2k61oBal2.get(ca12na)?.h6w6i();
     },
     kobe,
-    tsekeH6w6ita: () => kfe!.classList.contains("laqazi"),
+    tsekeH6w6ita: () => kfe!.classList.contains("a3e"),
   };
   s2k61oBal2.set(id, s2k61o);
 
   document.getElementById(id + "Sunta")?.addEventListener("click", () => s2k61o.pukxei());
-  kfe.addEventListener("click", ( e ) => {
-    if ( e.target === kfe ) s2k61o.pukxei();
-  });
   return s2k61o;
 }
 
-export function pukxeiCa1araVula(): void {
+export function pukxeiOxemaniVula(): void {
   for ( const s2k61oUnu of s2k61oBal2.values() ) s2k61oUnu.kobe();
   stih2Id = null;
   tlakakaiId = null;

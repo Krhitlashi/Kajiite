@@ -1,18 +1,18 @@
-# ≺⧼ ſɟᴜᴜ̩ ɭʃɹ ʌ ſɟᴜ ſᶘᴜ ɽ͑ʃ'ᴜ 📜 ⧽≻
+# ≺⧼ ſɟᴜᴜ̩ ɭʃɹ ʌ ꞁȷ̀ɜ ı],ɔ ŋᷠᴜ }ʃꞇ 📜 ⧽≻
 
 ## ⟪ ſɭɹʞ }ʃꞇ ｡ 🛠️ ⟫
 
 ```
 node caht2/vecax2l/vepaq.mjs             # ſɭʞɹ ｡ .ts ｡ .mjs ｡ ſɭɹ ſᶘɔ
 node caht2/vecax2l/vepaq.mjs 1ale1a    # ſɭʞɹ ｡ ſɟᴜᴜ̩ ɭʃɹ ｡ ꞙɭı ｡
-node caht2/vecax2l/vecax2l.mjs              # caht2 ca1ara
+node caht2/vecax2l/vecax2l.mjs              # caht2 oxemani
 node caht2/vecax2l/vecax2l.mjs 1ale1a     # k2fni ｡ ꞙɭı ｡
 ```
 
-⋄ `vecax2l.ts` ｡ ſɟᴜᴜ̩ ɭʃɹ ʌ ſɟᴜ ſᶘᴜ ɽ͑ʃ'ᴜ ｡ `ceh2kap2.mjs` ｡ ſɭᴜ }ʃᴜȝ ｡
+⋄ `vecax2l.ts` ｡ ſɟᴜᴜ̩ ɭʃɹ ʌ ꞁȷ̀ɜ ı],ɔ ŋᷠᴜ }ʃꞇ ｡ `ceh2kap2.mjs` ｡ ſɭᴜ }ʃᴜȝ ｡
 ⋄ `k61e.ts` ｡ ſᶘɔⅎ }ʃꞇ ʌ ſɭɔʞ ｡ ſɭɹʞ }ʃꞇ ｡ `k2fStih2` ｡ `k2fKanaq` ｡ `k2fKmaNlakani` ｡ `k2fSeheni` ｡
 
-## ⟪ ſɟᴜᴜ̩ ɭʃɹ ʌ ſɟᴜ ſᶘᴜ ɽ͑ʃ'ᴜ 🗂️ ⟫
+## ⟪ ſɟᴜᴜ̩ ɭʃɹ ʌ ꞁȷ̀ɜ ı],ɔ ŋᷠᴜ }ʃꞇ 🗂️ ⟫
 
 | ksaka | j͑ʃʼɔ ſןɹ |
 | --- | --- |

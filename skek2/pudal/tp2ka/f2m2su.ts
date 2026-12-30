@@ -12,7 +12,7 @@ export function vepaqF2m2su(): Tp2kaPudal {
   for ( const kekCatlaq of Object.keys(qoxa.kekVepabok) ) {
     if ( kekCatlaq !== "soq" ) kefo.kf2QoxaKek(kekCatlaq, kf2JufuB6qai(0o46/0o100, 0o12), 0o24);
   }
-  for ( const t2banu of qoxa.t2banuCa1ara ) kefo.vepaqSozaT2banu(t2banu, "soq", soqJufu);
+  for ( const t2banu of qoxa.t2banuOxemani ) kefo.vepaqSozaT2banu(t2banu, "soq", soqJufu);
 
   return kefo.kf2Pudal("tp2ka f2m2su", ( havem2, stih2 ) => {
     const soqK2fe = kefo.soqK2fe(havem2.x);

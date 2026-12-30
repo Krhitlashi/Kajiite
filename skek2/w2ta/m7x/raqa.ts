@@ -9,8 +9,8 @@ import type { M7xEro } from "./hahunaq.js";
 
 export function kf2Cageq(
   hate: THREE.Group,
-  kantoKozonu: number,
-  ksokoKozonu: number,
+  kantoKozunu: number,
+  ksokoKozunu: number,
   kofa: { x: number; z: number }[] = []
 ): M7xEro[] {
   const hakek: M7xEro[] = [];
@@ -31,11 +31,11 @@ export function kf2Cageq(
     });
   } else {
     const cageqSost2: { haxekuxa: [ number, number, number ]; ca3aq: string }[] = [
-      { haxekuxa: [ kantoKozonu + 0o32, 0o104, ksokoKozonu - 0o250 ], ca3aq: "fok0" },
-      { haxekuxa: [ kantoKozonu + 0o110, 0o104, ksokoKozonu - 0o250 ], ca3aq: "fok2" },
-      { haxekuxa: [ kantoKozonu + 0o170, 0o104, ksokoKozonu - 0o250 ], ca3aq: "tla2" },
-      { haxekuxa: [ kantoKozonu + 0o350, 0o63, ksokoKozonu + 0o230 ], ca3aq: "fok1" },
-      { haxekuxa: [ kantoKozonu + 0o410, 0o63, ksokoKozonu + 0o230 ], ca3aq: "tla0" },
+      { haxekuxa: [ kantoKozunu + 0o32, 0o104, ksokoKozunu - 0o250 ], ca3aq: "fok0" },
+      { haxekuxa: [ kantoKozunu + 0o110, 0o104, ksokoKozunu - 0o250 ], ca3aq: "fok2" },
+      { haxekuxa: [ kantoKozunu + 0o170, 0o104, ksokoKozunu - 0o250 ], ca3aq: "tla2" },
+      { haxekuxa: [ kantoKozunu + 0o350, 0o63, ksokoKozunu + 0o230 ], ca3aq: "fok1" },
+      { haxekuxa: [ kantoKozunu + 0o410, 0o63, ksokoKozunu + 0o230 ], ca3aq: "tla0" },
     ];
     for ( const cageqHaxekuxa of cageqSost2 ) {
       const havop2 = vop2De(cageqHaxekuxa.ca3aq);

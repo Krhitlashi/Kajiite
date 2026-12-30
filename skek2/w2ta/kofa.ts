@@ -69,7 +69,7 @@ export function tlunakKofaMangx(
   const kofaCacap2baz2X2pa: [ number, number ][] = namaTlVek2fe
     ? [ [ 0o140, 0o0 ], [ -0o140, 0o0 ], [ 0o0, 0o120 ] ]
     : [ [ 0o140, 0o0 ], [ -0o140, 0o0 ], [ 0o0, 0o120 ], [ 0o0, -0o120 ] ];
-  for ( const [ kantoKozonu, ksokoKozonu ] of kofaCacap2baz2X2pa ) {
-    tlunakKofaCacap2baz2(hate2, kanto + kantoKozonu, ksoko + ksokoKozonu, l6da, kehuPukek, pukazPukek, ksokoKozonu === 0o0 ? Math.PI / 0o2 : 0o0);
+  for ( const [ kantoKozunu, ksokoKozunu ] of kofaCacap2baz2X2pa ) {
+    tlunakKofaCacap2baz2(hate2, kanto + kantoKozunu, ksoko + ksokoKozunu, l6da, kehuPukek, pukazPukek, ksokoKozunu === 0o0 ? Math.PI / 0o2 : 0o0);
   }
 }

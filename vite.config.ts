@@ -1,6 +1,7 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ j͑ʃ'ꞇ ɭʃɔ ʌ ſɟɜ }ʃʞꞇɴ 📃 ⧽≻
 
 import { defineConfig, type Plugin } from "vite";
+import { kf2HaxeK6h6 } from "./hate/haxe-k6h6";
 
 const C2KVAHAKANI = 0o5660;
 
@@ -15,7 +16,7 @@ const s2tonaHacaht2 = (): Plugin => ( {
 } );
 
 export default defineConfig({
-  plugins: [ s2tonaHacaht2() ],
+  plugins: [ kf2HaxeK6h6(), s2tonaHacaht2() ],
   build: {
     chunkSizeWarningLimit: 0o1400,
     rolldownOptions: {

@@ -17,8 +17,8 @@ export function kf2HafeRaqa(kozui: THREE.Vector3, tafkaqS2sabo: THREE.Quaternion
   return ( hafe ) => kozui.clone().add(hafe.clone().applyQuaternion(tafkaqS2sabo));
 }
 
-export function kf2SakxoWeh2(sakxoCasacakai: () => number, weh2: THREE.Color, weh2Cax2lo: number[]): THREE.Color {
-  weh2.setHex(weh2Cax2lo[( sakxoCasacakai() * weh2Cax2lo.length ) | 0o0]);
+export function kf2SakxoWeh2(sakxoCasacakai: () => number, weh2: THREE.Color, weh2Csara: number[]): THREE.Color {
+  weh2.setHex(weh2Csara[( sakxoCasacakai() * weh2Csara.length ) | 0o0]);
   weh2.offsetHSL(0o0, 0o0, ( sakxoCasacakai() - 0o4/0o10 ) * 0o1/0o10);
   return weh2;
 }

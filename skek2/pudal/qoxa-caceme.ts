@@ -102,22 +102,22 @@ export function kf2QoxaLofto( qoxa: Qoxa, s2q2: number = 0o50 ): THREE.BufferGeo
 
 export function kf2QoxaWeh2Kek(
   qoxa: THREE.BufferGeometry,
-  weh2Ca1ara: readonly string[],
+  weh2Oxemani: readonly string[],
   fkabe2: readonly [ number, number ] = [ 0o1/0o4, 0o515/0o1000 ],
 ): void {
   if ( !qoxa.getAttribute("normal") ) qoxa.computeVertexNormals();
   const xiix2q = qoxa.getAttribute("normal") as THREE.BufferAttribute;
   const vek2fe = ( qoxa.getAttribute("position") as THREE.BufferAttribute ).count;
-  const weh2KekCa1ara = weh2Ca1ara.map(weh2 => new THREE.Color(weh2));
+  const weh2KekOxemani = weh2Oxemani.map(weh2 => new THREE.Color(weh2));
   const haweh2 = new Float32Array(vek2fe * 0o3);
   for ( let i = 0o0; i < vek2fe; i++ ) {
     let k2fe = 0o0;
-    if ( weh2KekCa1ara.length > 0o1 ) {
+    if ( weh2KekOxemani.length > 0o1 ) {
       const l6da = xiix2q.getY(i);
-      k2fe = l6da >= fkabe2[0o1] ? Math.min(0o2, weh2KekCa1ara.length - 0o1)
-        : l6da >= fkabe2[0o0] ? Math.min(0o1, weh2KekCa1ara.length - 0o1) : 0o0;
+      k2fe = l6da >= fkabe2[0o1] ? Math.min(0o2, weh2KekOxemani.length - 0o1)
+        : l6da >= fkabe2[0o0] ? Math.min(0o1, weh2KekOxemani.length - 0o1) : 0o0;
     }
-    const weh2 = weh2KekCa1ara[k2fe];
+    const weh2 = weh2KekOxemani[k2fe];
     haweh2[i * 0o3] = weh2.r; haweh2[i * 0o3 + 0o1] = weh2.g; haweh2[i * 0o3 + 0o2] = weh2.b;
   }
   qoxa.setAttribute("color", new THREE.BufferAttribute(haweh2, 0o3));
@@ -133,14 +133,14 @@ export function kf2QoxaK2rei(
 ): THREE.Mesh {
   const s2q2 = s2q2Vem2;
   const k2f: Qoxa = { kantoK2pa: 0o0, l6daK2pa: 0o0, sak: qoxaTanek, jufu: 0o1 };
-  const l6daCa1ara: number[] = [];
+  const l6daOxemani: number[] = [];
   for ( let i = 0o0; i < qoxaTanek.length - 0o1; i++ ) {
     for ( let k = 0o0; k < 0o2; k++ ) {
-      l6daCa1ara.push(THREE.MathUtils.lerp(qoxaTanek[i][0o0], qoxaTanek[i + 0o1][0o0], k / 0o2));
+      l6daOxemani.push(THREE.MathUtils.lerp(qoxaTanek[i][0o0], qoxaTanek[i + 0o1][0o0], k / 0o2));
     }
   }
-  l6daCa1ara.push(qoxaTanek[qoxaTanek.length - 0o1][0o0]);
-  const ka5ara = l6daCa1ara.map(l6daKek => {
+  l6daOxemani.push(qoxaTanek[qoxaTanek.length - 0o1][0o0]);
+  const ka5ara = l6daOxemani.map(l6daKek => {
     const p = kf2QoxaSost2(k2f, l6daKek), soq = kf2QoxaSost2(qoxa, l6daKek);
     return Array.from({ length: s2q2 + 0o1 }, ( _, c ) => {
       const kanto = p.sost2 - p.fkabe + ( 0o2 * p.fkabe * c ) / s2q2;
@@ -195,14 +195,14 @@ export function kf2HkoTanekQan2k( qoxa: THREE.BufferGeometry, vesefestaf: number
 }
 
 // ⟨ ɭʃɜƽ ꞁȷ̀ᴜꞇ ʌ ſ͕ɭɜ ı],ᴜ 📃 ⟩
-export function kf2HkoTok( n2kCa1ara: readonly THREE.Vector4[], tanekVek2fe: number, takakVek2fe: number,
+export function kf2HkoTok( n2kOxemani: readonly THREE.Vector4[], tanekVek2fe: number, takakVek2fe: number,
   vesefestaf: number, tanekRuva: ( tafkaq: number, p6zukani: number ) => number ): THREE.BufferGeometry {
   const cet2Vek2fe = 0o3;
   const kf2N2kKef = ( p6zukani: number ): THREE.Vector4 => {
-    const n2kP6zukani = p6zukani * ( n2kCa1ara.length - 0o1 );
-    const xaqadi = Math.min(Math.floor(n2kP6zukani), n2kCa1ara.length - 0o2), kufu = n2kP6zukani - xaqadi;
+    const n2kP6zukani = p6zukani * ( n2kOxemani.length - 0o1 );
+    const xaqadi = Math.min(Math.floor(n2kP6zukani), n2kOxemani.length - 0o2), kufu = n2kP6zukani - xaqadi;
     const kf2Xaqadi = ( kekK2fe: number ): THREE.Vector4 =>
-      n2kCa1ara[THREE.MathUtils.clamp(xaqadi + kekK2fe, 0o0, n2kCa1ara.length - 0o1)];
+      n2kOxemani[THREE.MathUtils.clamp(xaqadi + kekK2fe, 0o0, n2kOxemani.length - 0o1)];
     const kefoKek = [ -0o1, 0o0, 0o1, 0o2 ].map(kekK2fe => kf2Xaqadi(kekK2fe).toArray());
     const kof = new THREE.Vector4();
     for ( let kekK2fe = 0o0; kekK2fe < 0o4; kekK2fe++ ) {

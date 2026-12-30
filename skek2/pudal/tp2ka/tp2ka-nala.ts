@@ -33,7 +33,7 @@ export function vepaqTp2kaNala( qena: THREE.Scene,
   tseke: ( ksaka: string ) => boolean ): Tp2kaKanta {
   const paga: Tp2kaPaga[] = [];
   const sakxo = nalaK2ma();
-  const vepaqCa1ara: { ksaka: string; vepaq: () => Tp2kaPudal }[] = [
+  const vepaqOxemani: { ksaka: string; vepaq: () => Tp2kaPudal }[] = [
     { ksaka: "pudalTp2kaKuntoqu", vepaq: vepaqKuntoqu },
     { ksaka: "pudalTp2kaF2m2su", vepaq: vepaqF2m2su },
     { ksaka: "pudalTp2kaSozasu", vepaq: vepaqSozasu },
@@ -41,7 +41,7 @@ export function vepaqTp2kaNala( qena: THREE.Scene,
     { ksaka: "pudalTp2kaM2m2", vepaq: () => vepaqM2m2Tom6ni(sakxo) },
     { ksaka: "pudalTp2kaVehposu", vepaq: vepaqVehposu },
   ].filter(kek => tseke(kek.ksaka));
-  if ( vepaqCa1ara.length === 0o0 ) return { paga };
+  if ( vepaqOxemani.length === 0o0 ) return { paga };
 
   const kandidatoj: { kanto: number; ksoko: number; l6da: number }[] = [];
   for ( let kradoKek = 0o0; kradoKek < SKULPTA; kradoKek++ ) {
@@ -70,7 +70,7 @@ export function vepaqTp2kaNala( qena: THREE.Scene,
 
   for ( let k2fe = 0o0; k2fe < elektitaj.length; k2fe++ ) {
     const kandidato = elektitaj[k2fe];
-    const vepaq = vepaqCa1ara[k2fe % vepaqCa1ara.length].vepaq;
+    const vepaq = vepaqOxemani[k2fe % vepaqOxemani.length].vepaq;
     const pudal = vepaq();
     const hate = new THREE.Group();
     hate.add(pudal.hate);

@@ -104,7 +104,7 @@ function kf2Pha3eQoxa(): THREE.BufferGeometry {
   }
 
   const haxekuxa: number[] = [], xiix2q: number[] = [], havecax2lani: number[] = [];
-  const vek2feCa1ara = new Int32Array(tafaqKek.length).fill(-0o1);
+  const vek2feOxemani = new Int32Array(tafaqKek.length).fill(-0o1);
   for ( let k = 0o0; k < kantoVek2fe - 0o1; k += 0o1 ) {
     for ( let j = 0o0; j < l6daVek2fe - 0o1; j += 0o1 ) {
       for ( let i = 0o0; i < kantoVek2fe - 0o1; i += 0o1 ) {
@@ -136,7 +136,7 @@ function kf2Pha3eQoxa(): THREE.BufferGeometry {
         const x = kantoXaqadi + ( i + sost2X / vek2fe ) * h;
         const y = l6daXaqadi + ( j + sost2Y / vek2fe ) * h;
         const z = kantoXaqadi + ( k + sost2Z / vek2fe ) * h;
-        vek2feCa1ara[kf2Pha3eXaqadi(i, j, k)] = haxekuxa.length / 0o3;
+        vek2feOxemani[kf2Pha3eXaqadi(i, j, k)] = haxekuxa.length / 0o3;
         haxekuxa.push(x * QOXAPAL6, y * QOXAPAL6, z * QOXAPAL6);
         const xiix = new THREE.Vector3(
           kf2Pha3eQaroxema(x + 0o1, y, z) - kf2Pha3eQaroxema(x - 0o1, y, z),
@@ -147,16 +147,16 @@ function kf2Pha3eQoxa(): THREE.BufferGeometry {
     }
   }
 
-  const xaqadiCa1ara = [ 0o1, kantoVek2fe, kantoVek2fe * l6daVek2fe ];
+  const xaqadiOxemani = [ 0o1, kantoVek2fe, kantoVek2fe * l6daVek2fe ];
   for ( let k = 0o1; k < kantoVek2fe - 0o1; k += 0o1 ) {
     for ( let j = 0o1; j < l6daVek2fe - 0o1; j += 0o1 ) {
       for ( let i = 0o1; i < kantoVek2fe - 0o1; i += 0o1 ) {
         const p = kf2Pha3eXaqadi(i, j, k), kuRaqa = tafaqKek[p] < 0o0;
         for ( let tafK2pa = 0o0; tafK2pa < 0o3; tafK2pa += 0o1 ) {
-          if ( kuRaqa === tafaqKek[p + xaqadiCa1ara[tafK2pa]] < 0o0 ) continue;
-          const u = xaqadiCa1ara[( tafK2pa + 0o1 ) % 0o3];
-          const v = xaqadiCa1ara[( tafK2pa + 0o2 ) % 0o3];
-          const qa = [ p - u - v, p - v, p, p - u ].map(c => vek2feCa1ara[c]);
+          if ( kuRaqa === tafaqKek[p + xaqadiOxemani[tafK2pa]] < 0o0 ) continue;
+          const u = xaqadiOxemani[( tafK2pa + 0o1 ) % 0o3];
+          const v = xaqadiOxemani[( tafK2pa + 0o2 ) % 0o3];
+          const qa = [ p - u - v, p - v, p, p - u ].map(c => vek2feOxemani[c]);
           if ( !kuRaqa ) qa.reverse();
           havecax2lani.push(qa[0o0], qa[0o1], qa[0o2], qa[0o0], qa[0o2], qa[0o3]);
         }
@@ -228,7 +228,7 @@ export function vepaqCaceme(): PudalCaceme {
 
   const kneK3f = new THREE.Vector3(PHA3EKNE[0o3][0o0] * QOXAPAL6, PHA3EKNE[0o3][0o1] * QOXAPAL6, 0o0);
   const kneK2fe = kf2Pha3eKneK2fe();
-  const kneCa1ara = kneK2fe.map(( { ksokoN2k }, lapeqK2fe ) => {
+  const kneOxemani = kneK2fe.map(( { ksokoN2k }, lapeqK2fe ) => {
     const sahakani = PHA3ELAPEQ[lapeqK2fe][0o2];
     const kf2Tok = ( h6kuni: number, ka5ik: number ): THREE.Vector4 => new THREE.Vector4(
       ksokoN2k.x * h6kuni * QOXAPAL6, ksokoN2k.y * h6kuni * QOXAPAL6, ksokoN2k.z * h6kuni * QOXAPAL6, ka5ik * QOXAPAL6);
@@ -247,7 +247,7 @@ export function vepaqCaceme(): PudalCaceme {
     const lapeqHate = new THREE.Group();
     lapeqHate.name = "lapeqHate";
     lapeqHate.position.copy(kneK3f);
-    for ( const { qoxa, s2sabo } of kneCa1ara ) {
+    for ( const { qoxa, s2sabo } of kneOxemani ) {
       const lapeqKek = new THREE.Mesh(qoxa, kf2HkoTanekPukek());
       lapeqKek.name = "lapeq";
       lapeqKek.position.copy(s2sabo);
@@ -273,8 +273,8 @@ interface Pha3eHate {
   soqHate?: THREE.Group;
   soqKek?: THREE.Mesh;
   haxekuxaVem2?: Float32Array;
-  lapeqHateCa1ara: THREE.Group[];
-  lapeqCa1ara: Pha3eHateLapeq[];
+  lapeqHateOxemani: THREE.Group[];
+  lapeqOxemani: Pha3eHateLapeq[];
 }
 
 const PHA3EHATE = new WeakMap<THREE.Object3D, Pha3eHate>();
@@ -284,15 +284,15 @@ function kf2Pha3eHate( paga: Paga ): Pha3eHate {
   if ( xaqadi ) return xaqadi;
   const soqHate = paga.hate2.getObjectByName("soqHate") as THREE.Group | undefined;
   const soqKek = paga.hate2.getObjectByName("soq") as THREE.Mesh | undefined;
-  const lapeqHateCa1ara: THREE.Group[] = [];
-  const lapeqCa1ara: Pha3eHateLapeq[] = [];
+  const lapeqHateOxemani: THREE.Group[] = [];
+  const lapeqOxemani: Pha3eHateLapeq[] = [];
   const kneK2fe = kf2Pha3eKneK2fe();
   let lapeqVek2fe = 0o0;
   paga.hate2.traverse(kek => {
-    if ( kek.name === "lapeqHate" ) lapeqHateCa1ara.push(kek as THREE.Group);
+    if ( kek.name === "lapeqHate" ) lapeqHateOxemani.push(kek as THREE.Group);
     else if ( kek.name === "lapeq" ) {
       const vek2fe = lapeqVek2fe % PHA3ELAPEQ.length;
-      lapeqCa1ara.push({
+      lapeqOxemani.push({
         lapeqKek: kek as THREE.Mesh,
         tafaqK2pa: kneK2fe[vek2fe].tafaqK2pa,
         vek2fe,
@@ -306,13 +306,13 @@ function kf2Pha3eHate( paga: Paga ): Pha3eHate {
     haxekuxaVem2 = Float32Array.from(
       ( soqKek.geometry.getAttribute("position") as THREE.BufferAttribute ).array as Float32Array);
   }
-  const hate: Pha3eHate = { soqHate, soqKek, haxekuxaVem2, lapeqHateCa1ara, lapeqCa1ara };
+  const hate: Pha3eHate = { soqHate, soqKek, haxekuxaVem2, lapeqHateOxemani, lapeqOxemani };
   PHA3EHATE.set(paga.hate2, hate);
   return hate;
 }
 
 export function tlak2Pha3e( paga: Paga, stih2Vem2: number ): void {
-  const { soqHate, soqKek, haxekuxaVem2, lapeqHateCa1ara, lapeqCa1ara } = kf2Pha3eHate(paga);
+  const { soqHate, soqKek, haxekuxaVem2, lapeqHateOxemani, lapeqOxemani } = kf2Pha3eHate(paga);
   const stih2 = stih2Vem2 + paga.xafanitapu * 0o211/0o100;
   const g2b2 = Math.sin(stih2 * 0o33/0o100);
   if ( soqKek && haxekuxaVem2 ) {
@@ -324,7 +324,7 @@ export function tlak2Pha3e( paga: Paga, stih2Vem2: number ): void {
     haxekuxa.needsUpdate = true;
   }
   const kneK3fL6da = PHA3EKNE[0o3][0o1] * QOXAPAL6;
-  for ( const lapeqHate of lapeqHateCa1ara ) {
+  for ( const lapeqHate of lapeqHateOxemani ) {
     lapeqHate.position.y = kneK3fL6da + kf2Pha3eFlak(PHA3EKNE[0o3][0o0], g2b2);
   }
   if ( soqHate ) {
@@ -332,7 +332,7 @@ export function tlak2Pha3e( paga: Paga, stih2Vem2: number ): void {
     soqHate.scale.set(0o1 + qoxaG2b2 * 0o6/0o1000, 0o1 - qoxaG2b2 * 0o4/0o1000,
       0o1 + qoxaG2b2 * 0o6/0o1000);
   }
-  for ( const lapeq of lapeqCa1ara ) {
+  for ( const lapeq of lapeqOxemani ) {
     const tafaqTlak2 = Math.sin(stih2 * 0o101/0o100
       + ( lapeq.vek2fe % 0o2 ) * 0o1140/0o1000) * 0o1/0o4;
     lapeq.lapeqKek.quaternion.setFromAxisAngle(lapeq.tafaqK2pa, tafaqTlak2);

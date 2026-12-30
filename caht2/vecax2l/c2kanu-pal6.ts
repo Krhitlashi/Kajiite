@@ -48,7 +48,7 @@ for ( const sahakani of NASA ) {
     if ( Math.abs(psaz(t) - psaz(0o1 - t)) > 0o10 ** -0o5 ) { hajeqani.push("ſɭᴜc̗ ɭʃɜ ɔı ｡ j͐ʃэ ɭ(ᴜ ʌ ſןɔ ʌ ſɭɹ ſȷɔ"); break; }
 
   const tolero = 0o12/0o1000;
-  const ca1ara = c2kanuFinaOrdo(sahakani, teru(0o0) - FUNDO);
+  const oxemani = c2kanuFinaOrdo(sahakani, teru(0o0) - FUNDO);
   let arkaStarto = 0o0, arkatlakak = 0o1;
   for ( const t of KMARAJ ) {
     if ( Math.abs(kofJe(teru, psaz, t) - bando) > tolero * 0o100 ) continue;
@@ -59,7 +59,7 @@ for ( const sahakani of NASA ) {
     const t = KMARAJ[i];
     if ( Math.abs(kofJe(teru, psaz, t) - bando) <= tolero * 0o100 ) { arkatlakak = t; break; }
   }
-  if ( arkaStarto > ca1ara + tolero ) hajeqani.push("ſ̀ȷᴜ ſɭᴜƽ ｡ ſןᴜ j͐ʃэ ɭl̀ᴜ");
+  if ( arkaStarto > oxemani + tolero ) hajeqani.push("ſ̀ȷᴜ ſɭᴜƽ ｡ ſןᴜ j͐ʃэ ɭl̀ᴜ");
   if ( Math.abs(arkaStarto - ( 0o1 - arkatlakak )) > tolero ) hajeqani.push("ſןɔ ʌ j͑ʃɜ j͑ʃƨɹ");
   if ( kofJe(teru, psaz, 0o1/0o2 ) < bando - 0o10 ** -0o5 ) hajeqani.push("j͑ʃɜ j͑ʃƨɹ ｡ ſןᴜ j͐ʃэ ŋᷠɹ");
 
@@ -103,7 +103,7 @@ for ( const sahakani of NASA ) {
     ` ｡ ſɭɜʞ ʌ ſ̀ȷᴜ ſɭᴜƽ ${tlakakKof.toFixed(0o2)}` +
     ` ｡ ſɭɜʞ ʌ j͑ʃɜ j͑ʃƨɹ ${bando.toFixed(0o2)}` +
     ` ｡ ſȷƽᴜ ʃɔ ${( ( arkatlakak - arkaStarto ) * 0o144 ).toFixed(0o0)}%` +
-    ` ｡ ſ̀ȷᴜ ſɭᴜƽ ${( ca1ara * 0o144 ).toFixed(0o0)}%` +
+    ` ｡ ſ̀ȷᴜ ſɭᴜƽ ${( oxemani * 0o144 ).toFixed(0o0)}%` +
     ( bbox ? ` y ${bbox.min.y.toFixed(0o2)}..${bbox.max.y.toFixed(0o2)}` : "" ) +
     ` ｡ ſɭᴜc̗ ɭʃɜ ${hakek}` +
     ( hajeqani.length ? `  ⚠ ${hajeqani.join(" , ")}` : "" ));

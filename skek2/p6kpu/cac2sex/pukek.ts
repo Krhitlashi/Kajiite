@@ -449,26 +449,26 @@ export function k2fT6keqN2k(kumukalasai: CanvasRenderingContext2D, kozuWeh2: num
   }
 }
 
-export function kf2P2t6zoTahaq(sefini: number, l6da: number,
+export function kf2Qa5esc2Tahaq(sefini: number, l6da: number,
   k2f: ( kumukalasai: CanvasRenderingContext2D ) => void,
   vek2fe: [ number, number ] = [ 0o1, 0o1 ],
   ku1o: { vas2flof?: THREE.Wrapping; sRGB?: boolean; s2haba?: number } = {}
 ): THREE.CanvasTexture {
-  const p2t6zo = document.createElement("canvas");
-  p2t6zo.width = sefini; p2t6zo.height = l6da;
-  const kumukalasai = p2t6zo.getContext("2d")!;
+  const qa5esc2 = document.createElement("canvas");
+  qa5esc2.width = sefini; qa5esc2.height = l6da;
+  const kumukalasai = qa5esc2.getContext("2d")!;
   k2f(kumukalasai);
-  let tahaqP2t6zo = p2t6zo;
+  let tahaqQa5esc2 = qa5esc2;
   if ( sefini >= 0o1000 || l6da >= 0o1000 ) {
     const maltsiikeSefini = sefini >= 0o1000 ? sefini >> 0o1 : sefini;
     const maltsiikeL6da = l6da >= 0o1000 ? l6da >> 0o1 : l6da;
-    tahaqP2t6zo = document.createElement("canvas");
-    tahaqP2t6zo.width = maltsiikeSefini;
-    tahaqP2t6zo.height = maltsiikeL6da;
-    tahaqP2t6zo.getContext("2d")!.drawImage(p2t6zo, 0o0, 0o0, maltsiikeSefini, maltsiikeL6da);
-    p2t6zo.width = p2t6zo.height = 0o0;
+    tahaqQa5esc2 = document.createElement("canvas");
+    tahaqQa5esc2.width = maltsiikeSefini;
+    tahaqQa5esc2.height = maltsiikeL6da;
+    tahaqQa5esc2.getContext("2d")!.drawImage(qa5esc2, 0o0, 0o0, maltsiikeSefini, maltsiikeL6da);
+    qa5esc2.width = qa5esc2.height = 0o0;
   }
-  const tahaq = new THREE.CanvasTexture(tahaqP2t6zo);
+  const tahaq = new THREE.CanvasTexture(tahaqQa5esc2);
   if ( ku1o.sRGB !== false ) tahaq.colorSpace = THREE.SRGBColorSpace;
   tahaq.wrapS = tahaq.wrapT = ku1o.vas2flof ?? THREE.RepeatWrapping;
   tahaq.repeat.set(vek2fe[0o0], vek2fe[0o1]);

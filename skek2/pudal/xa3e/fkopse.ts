@@ -11,7 +11,7 @@ import { vakox2qKefoHakek } from "../../p6kpu/hakox2q.js";
 import { vepaqHkoXa3e } from "./hko-xa3e.js";
 
 const KANTOK2PA = 0o3550, L6DAK2PA = 0o2607;
-const FKOPSEH6TUNI = 0o2200 + 0o36;
+const FKOPSEH6KUNI = 0o2200 + 0o36;
 const SAKCIBE = 0o3, TANEKCIBE = 0o6, TANEKKUFU = 0o20;
 
 const fkopseHko = kf2HkoG2b2Pukek(true);
@@ -39,8 +39,8 @@ function kf2X2paH6kuni( kanto: number, l6da: number, xaqadi: number[], p2sadi: n
 }
 
 // ⟨ ɭʃᴜ }ʃɔƽ ʌ ſ͕ɭɜ ı],ᴜ 📃 ⟩
-function kf2TanekH6kuni( tanekCa1ara: QoxaSak[][] ): ( kanto: number, l6da: number ) => number {
-  const hatanek = tanekCa1ara.map(tanekSak => {
+function kf2TanekH6kuni( tanekOxemani: QoxaSak[][] ): ( kanto: number, l6da: number ) => number {
+  const hatanek = tanekOxemani.map(tanekSak => {
     const sak = kf2Vop2Cibe(tanekSak, TANEKCIBE);
     const hax2pa = [ ...sak.map(( [ l6da, tafaqKanto ] ) => [ tafaqKanto, l6da ]),
       ...sak.map(( [ l6da, , p2sadiKanto ] ) => [ p2sadiKanto, l6da ]).reverse() ];
@@ -117,7 +117,7 @@ export function vepaqFkopse(
   vepaqHkoXa3e(qena, vem2, {
     qoxa: kf2FkopseQoxa(), pukek: fkopseHko.pukek,
     l6daRaqa, tsasaRaqa, tsasaVem2Raqa, s2tonaK6h6, s2tonaPaq,
-    h6tuni: FKOPSEH6TUNI, pal6K2pa: 0o1/0o24, pal6K3f: 0o463/0o1000, jufuM2m2: 0o100/0o5,
+    h6kuni: FKOPSEH6KUNI, pal6K2pa: 0o1/0o24, pal6K3f: 0o463/0o1000, jufuM2m2: 0o100/0o5,
     l6daK2rei: 0o40,
     kp6tafPal6: 0o400, kp6tafKa5ik: 0o300, s2tonaK6h6Ka5ik: 0o100, s2tonaPaqKa5ik: 0o100,
     tafkaqFlak: 0o37/0o1000, tk2ni,

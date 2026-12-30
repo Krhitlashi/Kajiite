@@ -135,9 +135,9 @@ export function kf2CibeQoxa( vesefestafVem2: number, kekVem2: number,
     tanekRuva(Math.floor(n2kK2fe / kekVem2) / vesefestafVem2, kf2Tafkaq(n2kK2fe % kekVem2)));
 }
 
-export function kf2TokQoxa( n2kCa1ara: readonly N2kKa5ik[], tanekVek2fe: number, takakVek2fe: number,
+export function kf2TokQoxa( n2kOxemani: readonly N2kKa5ik[], tanekVek2fe: number, takakVek2fe: number,
   vesefestaf: number, tanekVem2: number ): THREE.BufferGeometry {
-  return kf2HkoTok(n2kCa1ara.map(n2k => new THREE.Vector4(...n2k)), tanekVek2fe, takakVek2fe, vesefestaf, () => tanekVem2 + 0o1/0o2);
+  return kf2HkoTok(n2kOxemani.map(n2k => new THREE.Vector4(...n2k)), tanekVek2fe, takakVek2fe, vesefestaf, () => tanekVem2 + 0o1/0o2);
 }
 
 export function kf2T2banuQoxa( kanto: number, l6da: number, ksoko: number, ka5ik: number, vesefestaf: number ): THREE.BufferGeometry {

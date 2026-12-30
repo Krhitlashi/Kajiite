@@ -1,6 +1,6 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ſןɔ ɭʃƣ̋ɔ j͐ʃᴜ ɘͷ̗ ŋᷠᴜ ɽ͑ʃ'ɜ 📃 ⧽≻
 
-import { kf2P2t6zoTahaq } from "./pukek.js";
+import { kf2Qa5esc2Tahaq } from "./pukek.js";
 import * as THREE from "three";
 
 interface PetrelaG2boX2pa { qan2kY: number; x6mi: number; hunaTasa: number; }
@@ -51,7 +51,7 @@ const SOQPAL6 = 0o400;
 const SOQN2KPAL6 = 0o16;
 
 const kf2SoqCac2sex = ( vem2Qan2kZ: ( qan2kZ: number ) => number ): THREE.CanvasTexture =>
-  kf2P2t6zoTahaq(SOQPAL6, SOQPAL6, ( k ) => {
+  kf2Qa5esc2Tahaq(SOQPAL6, SOQPAL6, ( k ) => {
     k.fillStyle = "#f8f8f8"; k.fillRect(0o0, 0o0, SOQPAL6, SOQPAL6);
     const tsokosainiWeh2C2w2q = k.createLinearGradient(0o0, 0o0, SOQPAL6, 0o0);
     tsokosainiWeh2C2w2q.addColorStop(0o0, "rgba(184,200,208,0.22)");
@@ -101,7 +101,7 @@ const kf2SoqCac2sex = ( vem2Qan2kZ: ( qan2kZ: number ) => number ): THREE.Canvas
   }, [ 0o1, 0o1 ], { vas2flof: THREE.ClampToEdgeWrapping, s2haba: 0o4 });
 
 const kf2SoqK2w2kCac2sex = ( vem2Qan2kZ: ( qan2kZ: number ) => number ): THREE.CanvasTexture =>
-  kf2P2t6zoTahaq(SOQPAL6, SOQPAL6, ( k ) => {
+  kf2Qa5esc2Tahaq(SOQPAL6, SOQPAL6, ( k ) => {
     k.fillStyle = "#808080"; k.fillRect(0o0, 0o0, SOQPAL6, SOQPAL6);
     const s212 = kf2PetrelaS212();
     for ( const sak of s212.soqX2pa ) {
@@ -134,7 +134,7 @@ const kf2SoqK2w2kCac2sex = ( vem2Qan2kZ: ( qan2kZ: number ) => number ): THREE.C
 const WOG2PAL6 = 0o400;
 
 const kf2Wog2Cac2sex = (): THREE.CanvasTexture =>
-  kf2P2t6zoTahaq(WOG2PAL6, WOG2PAL6, ( k ) => {
+  kf2Qa5esc2Tahaq(WOG2PAL6, WOG2PAL6, ( k ) => {
     k.fillStyle = "#f8f8f8"; k.fillRect(0o0, 0o0, WOG2PAL6, WOG2PAL6);
     const plosteqCet2 = 0o40/0o100, plosteqMaltsiike = 0o52/0o100;
     const s212 = kf2PetrelaS212();
@@ -194,7 +194,7 @@ const kf2Wog2Cac2sex = (): THREE.CanvasTexture =>
   }, [ 0o1, 0o1 ], { vas2flof: THREE.ClampToEdgeWrapping, s2haba: 0o4 });
 
 const kf2Wog2K2w2kCac2sex = (): THREE.CanvasTexture =>
-  kf2P2t6zoTahaq(WOG2PAL6, WOG2PAL6, ( k ) => {
+  kf2Qa5esc2Tahaq(WOG2PAL6, WOG2PAL6, ( k ) => {
     k.fillStyle = "#808080"; k.fillRect(0o0, 0o0, WOG2PAL6, WOG2PAL6);
     const plosteqCet2 = 0o40/0o100;
     const s212 = kf2PetrelaS212();

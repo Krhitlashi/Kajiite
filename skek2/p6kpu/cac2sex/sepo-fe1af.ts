@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { hunanu } from "../haweh2.js";
 import { kf2Qafej2 } from "./asfa-slaf.js";
-import { k2fSiraq, kf2P2t6zoTahaq, ve3aqTahaq } from "./pukek.js";
+import { k2fSiraq, kf2Qa5esc2Tahaq, ve3aqTahaq } from "./pukek.js";
 
 interface S2cel2Haweh2 {
   s2cel2: number;
@@ -81,7 +81,7 @@ function k2fS2cel2S2cuk(kuns2bana: CanvasRenderingContext2D, sefini: number, l6d
 
 function kf2S2cel2Cac2sex(haweh2: S2cel2Haweh2): THREE.CanvasTexture {
   const sefini = 0o1000, l6da = 0o2000;
-  return kf2P2t6zoTahaq(sefini, l6da, ( kuns2bana ) => {
+  return kf2Qa5esc2Tahaq(sefini, l6da, ( kuns2bana ) => {
     k2fS2cel2(kuns2bana, sefini, l6da, haweh2);
     k2fS2cel2Slaf(kuns2bana, sefini, l6da, haweh2);
     k2fS2cel2Tok(kuns2bana, sefini, l6da, haweh2);

@@ -80,6 +80,21 @@ export function vepaqTu5ekani1el2saiKunPilolaTruo(
   tlunakTsiitani(bl, -( wc - r / 0o2 ), cyArk - r / 0o2);
 }
 
+// ⟨ ɭʃᴜ 📃 ⟩
+export const kf2C2h2nCah6k6Pukek = (): THREE.MeshStandardMaterial =>
+  new THREE.MeshStandardMaterial({ color: 0x283838, roughness: 0o1, metalness: 0o0, envMapIntensity: 0o0 });
+
+export function kf2C2h2nCah6k6( sefini: number, l6da: number, pukek: THREE.MeshStandardMaterial ): THREE.Mesh {
+  const cah6k6 = new THREE.Mesh(new THREE.ShapeGeometry(kf2Cawez2Qoxa(sefini, l6da), 0o100), pukek);
+  const h6h6cPukek = pukek.clone();
+  h6h6cPukek.color.offsetHSL(0o0, 0o0, 0o5/0o100);
+  const kekL6da = l6da * 0o4/0o10;
+  const h6h6cKek = new THREE.Mesh(new THREE.ShapeGeometry(kf2Cawez2Qoxa(sefini - l6da * 0o5/0o10, kekL6da), 0o100), h6h6cPukek);
+  h6h6cKek.position.set(0o0, l6da * 0o3/0o10, 0o2);
+  cah6k6.add(h6h6cKek);
+  return cah6k6;
+}
+
 export function tlunakSahakananCah6k6(
   group: THREE.Group,
   cx: number, cz: number, kozunuHal6da: number, l6da: number,
@@ -103,8 +118,7 @@ export function tlunakSahakananCah6k6(
   const aCz = neteru ? cz + ofseto : ne3ak2 ? cz - ofseto : cz;
   const kof = 0o14;
   vepaqTu5ekani1el2saiKunPilolaTruo(group, tap2Sefini, kozunuHal6da, l6da, kof, ww, hh, fenY, muraPukek, cx, cz, neteru ? 0o0 : s2sabo);
-  const fenGeo = new THREE.ShapeGeometry(kf2Cawez2Qoxa(ww, hh), 0o100);
-  const fen = new THREE.Mesh(fenGeo, fenestraPukek);
+  const fen = kf2C2h2nCah6k6(ww, hh, fenestraPukek);
   fen.position.set(aCx, fenY, aCz);
   if ( !neteru ) fen.rotation.y = s2sabo;
   group.add(fen);

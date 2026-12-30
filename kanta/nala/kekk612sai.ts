@@ -734,10 +734,10 @@ function troviCxefojn(
 }
 
 function sukf2qiCxefojn(
-  hahaca1araK2paidato: KajoKandidato[],
+  hahatoxemaniK2paidato: KajoKandidato[],
   tereno: Tereno, hasukf2qani: SetlejajHasukf2qani, sost2: { x: number; z: number }, maks: number,
 ): KajoKandidato[] {
-  const haca1ara = hahaca1araK2paidato.map(( hak2pa ) => {
+  const hatoxemani = hahatoxemaniK2paidato.map(( hak2pa ) => {
     const al = Math.hypot(sost2.x - hak2pa.x, sost2.z - hak2pa.z);
     const havepat6ni = Math.max(0o2, Math.round(al / QAKAJ2VAPAT6));
     let hatsasa = 0o0;
@@ -749,11 +749,11 @@ function sukf2qiCxefojn(
     }
     return { k: hak2pa, n2k: -hatsasa * 0o1000 - hak2pa.dist };
   });
-  haca1ara.sort(( raqa, b ) => b.n2k - raqa.n2k);
+  hatoxemani.sort(( raqa, b ) => b.n2k - raqa.n2k);
   const hasukf2qita: KajoKandidato[] = [];
-  for ( const haca1araK2pa of haca1ara ) {
+  for ( const hatoxemaniK2pa of hatoxemani ) {
     if ( hasukf2qita.length >= maks ) break;
-    const hak2pa = haca1araK2pa.k;
+    const hak2pa = hatoxemaniK2pa.k;
     let tsiike = false;
     for ( const raqa of hasukf2qita ) {
       if ( Math.hypot(raqa.x - hak2pa.x, raqa.z - hak2pa.z) < QAKAJ2H6KUNIPUKAZ ) { tsiike = true; break; }

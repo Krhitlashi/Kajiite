@@ -49,7 +49,7 @@ export function kf2N2tanun( hasukf2qani: N2tanuHasukf2qani ): N2tanu {
   const navS2k61o: S2k61o = kf2S2k61o("navH6w6i", undefined, tlak2NavCatsiina);
   function tsiinanusabosaiNaviganPopUp() {
     if ( tsekeHasoqteH6w6ita() ) { pukxeiHasoqte(); return; }
-    if ( vop2.classList.contains("laqazi") ) { kobeVop2(); return; }
+    if ( vop2.classList.contains("a3e") ) { kobeVop2(); return; }
     if ( navS2k61o.tsekeH6w6ita() ) navS2k61o.kobe(); else navS2k61o.h6w6i();
   }
   function pukxeiNaviganN2tanu() {

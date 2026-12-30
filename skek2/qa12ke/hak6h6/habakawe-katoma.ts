@@ -15,7 +15,7 @@ export interface Kas2kantaQoxaK6h6 {
 const K6H6C2TAK2FE = 0o40000;
 
 export function kf2QoxaK6h6(): Kas2kantaQoxaK6h6 {
-  const c2taHaca1ara = new Map<THREE.Material, Map<number, THREE.BufferGeometry[]>>();
+  const c2taHatoxemani = new Map<THREE.Material, Map<number, THREE.BufferGeometry[]>>();
   return {
     tlunakani(zace: THREE.BufferGeometry, pukek: THREE.Material, qox2n2k: THREE.Matrix4): void {
       if ( qox2n2k ) zace.applyMatrix4(qox2n2k);
@@ -25,18 +25,18 @@ export function kf2QoxaK6h6(): Kas2kantaQoxaK6h6 {
       const c2taSefini = Math.floor(( bokso.min.x + bokso.max.x ) * 0o1/0o2 / K6H6C2TAK2FE);
       const c2taL6da = Math.floor(( bokso.min.z + bokso.max.z ) * 0o1/0o2 / K6H6C2TAK2FE);
       const c2taCa3aq = ( c2taSefini + 0o100 ) * 0o100000 + c2taL6da + 0o100;
-      let c2taMap = c2taHaca1ara.get(pukek);
-      if ( !c2taMap ) { c2taMap = new Map(); c2taHaca1ara.set(pukek, c2taMap); }
-      let c2taCa1ara = c2taMap.get(c2taCa3aq);
-      if ( !c2taCa1ara ) { c2taCa1ara = []; c2taMap.set(c2taCa3aq, c2taCa1ara); }
-      c2taCa1ara.push(zace);
+      let c2taMap = c2taHatoxemani.get(pukek);
+      if ( !c2taMap ) { c2taMap = new Map(); c2taHatoxemani.set(pukek, c2taMap); }
+      let c2taOxemani = c2taMap.get(c2taCa3aq);
+      if ( !c2taOxemani ) { c2taOxemani = []; c2taMap.set(c2taCa3aq, c2taOxemani); }
+      c2taOxemani.push(zace);
     },
     veb6kek(qena: THREE.Scene, kf2Hunanu = false): void {
-      for ( const [ pukek, c2taMap ] of c2taHaca1ara ) {
-        for ( const ca1ara of c2taMap.values() ) {
-          if ( ca1ara.length === 0o0 ) continue;
-          const veb6kekita = mergeGeometries(ca1ara, false);
-          for ( const g of ca1ara ) g.dispose();
+      for ( const [ pukek, c2taMap ] of c2taHatoxemani ) {
+        for ( const oxemani of c2taMap.values() ) {
+          if ( oxemani.length === 0o0 ) continue;
+          const veb6kekita = mergeGeometries(oxemani, false);
+          for ( const g of oxemani ) g.dispose();
           if ( !veb6kekita ) continue;
           veb6kekita.computeBoundingBox();
           veb6kekita.computeBoundingSphere();
@@ -47,7 +47,7 @@ export function kf2QoxaK6h6(): Kas2kantaQoxaK6h6 {
           qena.add(mesh);
         }
       }
-      c2taHaca1ara.clear();
+      c2taHatoxemani.clear();
     },
   };
 }

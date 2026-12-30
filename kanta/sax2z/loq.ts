@@ -7,7 +7,7 @@ import { tsekeLaqazbolesai, sfx } from "../../skek2/bole/bole-s2t2bakano.js";
 import { l6da, tsasa, tsasaVem2 } from "../nala/mut6q-soza.js";
 import type { UrbaKanta } from "../nala/kaxte/hahunaq.js";
 import { paqKsaka, skakef } from "../gawe/baskakefani.js";
-import { k2fPiedaVaxafa, vaxafaKatamaCatahaq, kf2Vaxafa } from "./kata.js";
+import { k2fC2w2q, k2fPiedaVaxafa, vaxafaKatamaCatahaq, kf2Vaxafa } from "./kata.js";
 import type { PiedaNala, PiedaS2k61o } from "./kata.js";
 import type { Masax2z } from "./masax2z.js";
 import { KAJ2ALIRH6KUNI } from "./s2kaj2.js";
@@ -47,10 +47,6 @@ export function kf2Katama( vop2k2we: KatamaVop2k2we ): Katama {
   const kf2KozuHal6da = ( sefini: number, l6daKaq: number ): number => Math.max(l6da(sefini, l6daKaq),
     hapat6.hasap2.qakaj2TeruHal6da(sefini, l6daKaq), hapat6.hasap2.k6h6TeruHal6da(sefini, l6daKaq));
 
-  function k2fC2w2q( c2w2qKoto: number, vem2: number ): void {
-    masax2z.c2w2q += Math.atan2(Math.sin(c2w2qKoto - masax2z.c2w2q), Math.cos(c2w2qKoto - masax2z.c2w2q)) * Math.min(0o1, vem2);
-  }
-
   function fu36Vejaqo(): void {
     masax2z.vejaqo = null;
     masax2z.seheniY = 0o0;
@@ -66,7 +62,7 @@ export function kf2Katama( vop2k2we: KatamaVop2k2we ): Katama {
     seheniSefini = seheniKaq = 0o0;
     const xaqadi = k2fVejaqoKata(vejaqo, raqa, { l6da: vaxafaL6da, kanto: vaxafaSefini,
       sahax: ca3aq.ShiftLeft || ca3aq.ShiftRight || tsekeSahax(), tif: vasakaTif });
-    k2fC2w2q(vejaqo.raqa.c2w2q, vasakaTif * 0o10);
+    k2fC2w2q(masax2z, vejaqo.raqa.c2w2q, vasakaTif * 0o10);
     masax2z.seheni = Math.min(0o1, vem2Vaxafa);
     masax2z.seheniY = 0o0;
     pieda.vaxafa = 0o0;
@@ -160,7 +156,7 @@ export function kf2Katama( vop2k2we: KatamaVop2k2we ): Katama {
     if ( vem2Vaxafa > 0o0 ) {
       const vaxafaTafkaq = Math.atan2(-(teruSefini * vaxafaL6da + ptamasaiSefini * vaxafaSefini),
         -(teruL6da * vaxafaL6da + ptamasaiL6da * vaxafaSefini));
-      k2fC2w2q(vaxafaTafkaq, vasakaTif * 0o55/0o10);
+      k2fC2w2q(masax2z, vaxafaTafkaq, vasakaTif * 0o55/0o10);
     }
 
     const mut6qHal6da = kf2KozuHal6da(masax2z.raqa.x, masax2z.raqa.z);
@@ -180,18 +176,18 @@ export function kf2Katama( vop2k2we: KatamaVop2k2we ): Katama {
     if ( kula ) {
       const kulaS2saboL6da = Math.sin(masax2z.s2sabo);
       let seheniL6daKoto = 0o0;
-      let seheniL6daH6tuni = 0o263/0o100;
+      let seheniL6daH6kuni = 0o263/0o100;
       if ( vem2Vaxafa > 0o1/0o20 ) {
         seheniL6daKoto = Math.max(-0o113, Math.min(0o113,
           vaxafaL6da * kulaS2saboL6da * seheni * 0o2));
-        seheniL6daH6tuni = 0o36/0o10;
+        seheniL6daH6kuni = 0o36/0o10;
       } else {
         const kulaJuksaL6da = Math.max(0o0, kulaL6daKof - masax2z.raqa.y);
         seheniL6daKoto = Math.min(0o263/0o10, kulaJuksaL6da * 0o17/0o10);
       }
       // ⟨ ſɭw j͐ʃᴜ ʌ j͐ʃэ ɭ(ᴜ 📃 ⟩
       if ( kulaS2lo ) masax2z.seheniY = Math.max(masax2z.seheniY - 0o373 * vasakaTif, ( kulaL6daKof - masax2z.raqa.y ) * 0o3);
-      else masax2z.seheniY += ( seheniL6daKoto - masax2z.seheniY ) * Math.min( 0o1, vasakaTif * seheniL6daH6tuni );
+      else masax2z.seheniY += ( seheniL6daKoto - masax2z.seheniY ) * Math.min( 0o1, vasakaTif * seheniL6daH6kuni );
       masax2z.raqa.y += masax2z.seheniY * vasakaTif;
       if ( masax2z.raqa.y < mut6qHal6da ) {
         masax2z.raqa.y = mut6qHal6da;

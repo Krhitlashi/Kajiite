@@ -48,8 +48,8 @@ function kf2NasceN2k( nasceKanto: number ): K2fanuN2k[] {
 }
 
 // ⟨ ֭ſɭэ ſɭw }ʃꞇ ʌ ſɭɔƽ 📃 ⟩
-const kf2N2kH6kuni = ( n2kCa1ara: readonly K2fanuN2k[], takakVem2: number ): H6kuniRuva =>
-  kf2TsiiqH6kuni(kf2XahaTsiiq(n2kCa1ara.map(kf2K2fanuN2k), takakVem2));
+const kf2N2kH6kuni = ( n2kOxemani: readonly K2fanuN2k[], takakVem2: number ): H6kuniRuva =>
+  kf2TsiiqH6kuni(kf2XahaTsiiq(n2kOxemani.map(kf2K2fanuN2k), takakVem2));
 const soqH6kuni = kf2N2kH6kuni(SOQN2K, 0o2);
 const tikSaxeni: K2fanuN2k = [ 0o1060, 0o1456, 0o0, TIKKOZUIKA5IK ];
 const tezteruH6kuni = kf2N2kH6kuni(TEZTERUN2K, 0o3);
@@ -229,8 +229,8 @@ const HA3AP2: readonly Josce3ap2[] = [
   { n2k: NAR2SAN2K, tamce: -0o1, kaye: 0o0 },
   { n2k: kf2N2kVem2(TEZTERUN2K[0o0]), tamce: 0o0, kaye: 0o0 },
   { n2k: kf2N2kVem2(TEZKOZUN2K[0o0]), tamce: 0o1, kaye: 0o0 },
-  ...[ TEZKAYEN2K, ...HANASCEKANTO.map(kf2NasceN2k) ].flatMap(( n2kCa1ara, kekK2fe ) => [ -0o1, 0o1 ].map(kaye => {
-    const n2k = kf2N2kVem2(n2kCa1ara[0o0]);
+  ...[ TEZKAYEN2K, ...HANASCEKANTO.map(kf2NasceN2k) ].flatMap(( n2kOxemani, kekK2fe ) => [ -0o1, 0o1 ].map(kaye => {
+    const n2k = kf2N2kVem2(n2kOxemani[0o0]);
     n2k.z *= kaye;
     return { n2k, tamce: KAYETAMCE + kekK2fe, kaye };
   })),
@@ -314,10 +314,10 @@ export function tlak2Josce( cakamaha: THREE.Object3D, stih2Vem2: number, k2fe: n
   const kanta = JOSCEHUNAQ.get(cakamaha);
   if ( !kanta ) return;
   const { hate2, ha3ap2 } = kanta;
-  const stih2H6tuni = THREE.MathUtils.clamp(stih2Vem2 - kanta.stih2, 0o0, 0o1/0o10);
+  const stih2H6kuni = THREE.MathUtils.clamp(stih2Vem2 - kanta.stih2, 0o0, 0o1/0o10);
   kanta.stih2 = stih2Vem2;
-  kanta.kataVem2 += ( ( k2fe === 0o1 ? 0o1 : 0o0 ) - kanta.kataVem2 ) * Math.min(0o1, stih2H6tuni * 0o6);
-  kanta.puhaVem2 += ( ( k2fe === 0o2 ? 0o1 : 0o0 ) - kanta.puhaVem2 ) * Math.min(0o1, stih2H6tuni * 0o6);
+  kanta.kataVem2 += ( ( k2fe === 0o1 ? 0o1 : 0o0 ) - kanta.kataVem2 ) * Math.min(0o1, stih2H6kuni * 0o6);
+  kanta.puhaVem2 += ( ( k2fe === 0o2 ? 0o1 : 0o0 ) - kanta.puhaVem2 ) * Math.min(0o1, stih2H6kuni * 0o6);
   const { kataVem2, puhaVem2 } = kanta;
   const tabeVem2 = 0o1 - Math.max(kataVem2, puhaVem2);
   const kataXafanitapu = stih2Vem2 * JOSCEKATASEHENI;

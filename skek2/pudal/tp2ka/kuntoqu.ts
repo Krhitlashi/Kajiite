@@ -14,7 +14,7 @@ export function vepaqKuntoqu(): Tp2kaPudal {
   kefo.kf2FkabeKek("nar2sa", kf2JufuB6qai(0o3/0o10, 0o6));
   kefo.kf2QoxaKek("tusKoto", kf2JufuB6qai(0o72/0o100), 0o16);
   kefo.kf2QoxaKek("tusKozunu", kf2JufuB6qai(0o72/0o100), 0o16);
-  const [ wopoT2banu, kantoT2banu ] = qoxa.t2banuCa1ara;
+  const [ wopoT2banu, kantoT2banu ] = qoxa.t2banuOxemani;
   kefo.vepaqWopoT2banu(wopoT2banu, "soq");
   kefo.vepaqKantoT2banu(kantoT2banu, "soq", soqJufu);
 

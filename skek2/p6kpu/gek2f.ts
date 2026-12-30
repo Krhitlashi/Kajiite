@@ -109,53 +109,53 @@ export interface Gek2fHasukf2qani {
   iit2l?: string;
 }
 
-export function kf2Gek2fP2t6zon(ku1o: Gek2fHasukf2qani = {}): HTMLCanvasElement {
+export function kf2Gek2fQa5esc2(ku1o: Gek2fHasukf2qani = {}): HTMLCanvasElement {
   const o = { w: 0o300, h: 0o460, weh2: "#183828", catu5ek: "#c8a058" as string | null, ruvaKsaka: "", iit2l: "" as string | undefined, ...ku1o };
   if ( o.ruvaKsaka ) {
     ruva = ( s2banaRuva(o.ruvaKsaka) % 0xFFFF0 ) | 0o1;
   }
 
-  const p2t6zo = document.createElement("canvas");
-  p2t6zo.width = o.w;
-  p2t6zo.height = o.h;
-  const kuns2bana = p2t6zo.getContext("2d")!;
+  const qa5esc2 = document.createElement("canvas");
+  qa5esc2.width = o.w;
+  qa5esc2.height = o.h;
+  const kuns2bana = qa5esc2.getContext("2d")!;
   if ( o.iit2l ) { kuns2bana.fillStyle = o.iit2l; kuns2bana.fillRect(0o0, 0o0, o.w, o.h); }
   k2fGek2f(kuns2bana, o.w, o.h, o.weh2, o.catu5ek);
-  return p2t6zo;
+  return qa5esc2;
 }
 
 const GAWEKIIFDAKAQ = `"j͑ʃꞇȝ","ı],ᴜ }ʃᴜ","ʃɹ ı],ɔ ꞁȷ̀ɔ ꞁȷ̀ɹ ſɭˬꞇᴜ",sans-serif`;
 
 export function kf2S2banaCac2sex(s2banani: string, ku1o: Gek2fHasukf2qani = {}): THREE.CanvasTexture {
   const hakef = s2banani.split(/\s+/).filter(Boolean);
-  const p2t6zo = document.createElement("canvas");
-  p2t6zo.width = ku1o.w || 0o140;
-  p2t6zo.height = ku1o.h || 0o300;
-  const kuns2bana = p2t6zo.getContext("2d")!;
-  const cac2sex = new THREE.CanvasTexture(p2t6zo);
+  const qa5esc2 = document.createElement("canvas");
+  qa5esc2.width = ku1o.w || 0o140;
+  qa5esc2.height = ku1o.h || 0o300;
+  const kuns2bana = qa5esc2.getContext("2d")!;
+  const cac2sex = new THREE.CanvasTexture(qa5esc2);
   cac2sex.colorSpace = THREE.SRGBColorSpace;
   cac2sex.anisotropy = 0o4;
 
   const k2f = (): void => {
-    kuns2bana.clearRect(0o0, 0o0, p2t6zo.width, p2t6zo.height);
-    if ( ku1o.iit2l ) { kuns2bana.fillStyle = ku1o.iit2l; kuns2bana.fillRect(0o0, 0o0, p2t6zo.width, p2t6zo.height); }
+    kuns2bana.clearRect(0o0, 0o0, qa5esc2.width, qa5esc2.height);
+    if ( ku1o.iit2l ) { kuns2bana.fillStyle = ku1o.iit2l; kuns2bana.fillRect(0o0, 0o0, qa5esc2.width, qa5esc2.height); }
     if ( hakef.length === 0o0 ) return;
     kuns2bana.textAlign = "center";
     kuns2bana.textBaseline = "middle";
     kuns2bana.fillStyle = ku1o.weh2 || "#d8b068";
     const REF = 0o100;
     kuns2bana.font = `${REF}px ${GAWEKIIFDAKAQ}`;
-    const plosteqSefini = p2t6zo.width * 0o65/0o100;
+    const plosteqSefini = qa5esc2.width * 0o65/0o100;
     const sefini100 = Math.max(0o1, ...hakef.map(v => kuns2bana.measureText(v).width));
     const fsSefini = REF * plosteqSefini / sefini100;
-    const fsL6da = p2t6zo.height / ( 0o40/0o100 + ( hakef.length - 0o1 ) * 0o7/0o4 + 0o4/0o10 );
+    const fsL6da = qa5esc2.height / ( 0o40/0o100 + ( hakef.length - 0o1 ) * 0o7/0o4 + 0o4/0o10 );
     const fs = Math.max(0o10, Math.min(fsSefini, fsL6da));
     const x2paL6da = fs * 0o7/0o4;
-    const haca1araSost2 = p2t6zo.height / 0o2;
-    let y = haca1araSost2 + ( hakef.length - 0o1 ) * x2paL6da / 0o2;
+    const hatoxemaniSost2 = qa5esc2.height / 0o2;
+    let y = hatoxemaniSost2 + ( hakef.length - 0o1 ) * x2paL6da / 0o2;
     for ( const v of hakef ) {
       kuns2bana.font = `${fs}px ${GAWEKIIFDAKAQ}`;
-      kuns2bana.fillText(v, p2t6zo.width / 0o2, y);
+      kuns2bana.fillText(v, qa5esc2.width / 0o2, y);
       y -= x2paL6da;
     }
   };

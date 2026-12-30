@@ -1,7 +1,7 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ j͐ʃᴜ ŋᷠɹ j͑ʃ'ɔ˞ͷ̗ʞ 📃 ⧽≻
 import * as THREE from "three";
 import { hunanu } from "../haweh2.js";
-import { kf2P2t6zoTahaq, ve3aqTahaq } from "./pukek.js";
+import { kf2Qa5esc2Tahaq, ve3aqTahaq } from "./pukek.js";
 
 const SLAFSEFINI = 0o1000, SLAFL6DA = 0o600;
 const SLAFWEH2 = 0xa0b878;
@@ -20,7 +20,7 @@ function kf2SlafK6h6( pukaz: number ): Path2D {
 }
 
 export const kf2Lam2vnSlafCac2sex = ve3aqTahaq((): THREE.CanvasTexture =>
-  kf2P2t6zoTahaq(SLAFSEFINI, SLAFL6DA, ( kumukalasai ) => {
+  kf2Qa5esc2Tahaq(SLAFSEFINI, SLAFL6DA, ( kumukalasai ) => {
     const sost2 = SLAFL6DA / 0o2;
     kumukalasai.clearRect(0o0, 0o0, SLAFSEFINI, SLAFL6DA);
     kumukalasai.lineCap = "round";

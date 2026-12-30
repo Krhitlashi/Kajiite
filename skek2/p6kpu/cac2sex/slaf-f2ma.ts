@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { hunanu } from "../haweh2.js";
 import { kf2Qafej2 } from "./asfa-slaf.js";
-import { k2fSiraq, kf2P2t6zoTahaq, ve3aqTahaq } from "./pukek.js";
+import { k2fSiraq, kf2Qa5esc2Tahaq, ve3aqTahaq } from "./pukek.js";
 
 // ⟨ ſȷɹ ŋᷠᴜ j͑ʃᴜꞇ ʌ j͑ʃͷ̗ᴜʞ 📃 ⟩
 function kf2SlafKxa(sost2Raq: number, sost2L6da: number, pal6: number, tokVem2: number): Path2D {
@@ -55,7 +55,7 @@ export function k2fSlafF2ma(kuns2bana: CanvasRenderingContext2D, pal6: number,
 
 export const kf2Kox2qSlafCac2sex = ve3aqTahaq((): THREE.CanvasTexture => {
   const pal6 = 0o1000;
-  return kf2P2t6zoTahaq(pal6, pal6, ( kuns2bana ) => {
+  return kf2Qa5esc2Tahaq(pal6, pal6, ( kuns2bana ) => {
     k2fSlafF2ma(kuns2bana, pal6, [ 0xc0d0b0, 0xb0c0a0, 0xa0b890 ], 0xb87850);
   }, [ 0o1, 0o1 ], { vas2flof: THREE.ClampToEdgeWrapping });
 });

@@ -1,10 +1,12 @@
 // ≺⧼ ſɭw ſ̀ȷᴜ 📃 ⧽≻
 
+import * as THREE from "three";
 import { bohoAltecxo, type C2h2Kanta } from "../../skek2/hapaq/hac2h2/hahunaq.js";
 import type { M7xEro } from "../../skek2/w2ta/m7x/hahunaq.js";
 import { m7xCatlaq } from "../s2cel2f/mak2zaf.js";
 import { skakef } from "../gawe/baskakefani.js";
-import { k2fPiedaVaxafa, vaxafaKatamaCatahaq, kf2Vaxafa } from "./kata.js";
+import { tlak2Hakobe } from "../../skek2/hapaq/hac2h2/kobe.js";
+import { k2fC2w2q, k2fPiedaVaxafa, vaxafaKatamaCatahaq, kf2Vaxafa } from "./kata.js";
 import type { PiedaNala, PiedaS2k61o } from "./kata.js";
 import type { CamutsaInfo, Masax2z } from "./masax2z.js";
 
@@ -22,6 +24,8 @@ export interface Ku3ama {
   tona( vasakaTif: number, stih2: number ): void;
 }
 
+const CATAHAQN2K = new THREE.Vector3();
+
 export function kf2Ku3ama( vop2k2we: Ku3amaVop2k2we ): Ku3ama {
   const { masax2z, pieda, c2h2: c2h2Kanta, hapat6, ca3aq, x2paKfe: acik2Kfe, catsaraX2pa: k2fAcik2 } = vop2k2we;
 
@@ -29,15 +33,13 @@ export function kf2Ku3ama( vop2k2we: Ku3amaVop2k2we ): Ku3ama {
 
   function tona( vasakaTif: number, stih2: number ): void {
     if ( masax2z.supknu !== "c2h2" ) return;
-    // j͑ʃ'ᴜ ı],ᴜ ſȷᴜ ʌ ſɟᴜ ɭʃᴜ ֭ſɭᴜȝ ⟅
-    masax2z.catahaqC2w2q = masax2z.c2w2q;
-
     // ⟪ ſɟᴜ ɭʃᴜ ֭ſɭᴜȝ 📃 ⟫
     if ( masax2z.fsata ) {
       masax2z.celH6kuni = 0o0;
       masax2z.kameraH6kuni = 0o0;
       hapat6.catahaq.position.set(masax2z.raqa.x, masax2z.raqa.y + 0o10, masax2z.raqa.z);
-      hapat6.catahaq.rotation.set(masax2z.s2sabo, masax2z.c2w2q, 0o0);
+      hapat6.catahaq.rotation.set(masax2z.s2sabo, masax2z.catahaqC2w2q, 0o0);
+      tlak2Hakobe(c2h2Kanta.currentGroup, c2h2Kanta.hakozu, 0o0, null);
       k2fAcik2(`<span class="catlaq">E</span> ` + skakef("zeSabok"));
       acik2Kfe.classList.add("laqazi");
       return;
@@ -46,14 +48,14 @@ export function kf2Ku3ama( vop2k2we: Ku3amaVop2k2we ): Ku3ama {
     // ⟪ ſɭɜ ſɭ,w 📃 ⟫
     const sukf2qitaSpec = masax2z.sukf2qitaSpec;
     if ( !sukf2qitaSpec ) return;
-    const { vaxafaSefini, vaxafaL6da, vem2Vaxafa, teruSefini, teruL6da, ptamasaiSefini, ptamasaiL6da } = kf2Vaxafa(ca3aq, masax2z.c2w2q);
+    const { vaxafaSefini, vaxafaL6da, vem2Vaxafa, teruSefini, teruL6da, ptamasaiSefini, ptamasaiL6da } = kf2Vaxafa(ca3aq, masax2z.catahaqC2w2q);
     const seheni = 0o204;
     let sef4X = masax2z.raqa.x + ( teruSefini * vaxafaL6da + ptamasaiSefini * vaxafaSefini ) * seheni * vasakaTif;
     let sef4Z = masax2z.raqa.z + ( teruL6da * vaxafaL6da + ptamasaiL6da * vaxafaSefini ) * seheni * vasakaTif;
 
     const sukf2qitaX = sukf2qitaSpec.x, sukf2qitaZ = sukf2qitaSpec.z, sukf2qitaY = sukf2qitaSpec.flugoY ?? ( sukf2qitaSpec.h0 || 0o0 );
     const tafkaq = sukf2qitaSpec.rot || 0o0;
-    const kosTafkaq = Math.cos(tafkaq), sinTafkaq = Math.sin(tafkaq);
+    const kosTafkaq = Math.cos(tafkaq), sinTafkaq = -Math.sin(tafkaq);
     const hakozu = c2h2Kanta.hakozu;
     const boho = c2h2Kanta.boho;
     const kozuVasakaL6da = masax2z.raqa.y - sukf2qitaY;
@@ -129,6 +131,10 @@ export function kf2Ku3ama( vop2k2we: Ku3amaVop2k2we ): Ku3ama {
     masax2z.raqa.z = sef4Z;
     const vaxafa = Math.min(0o1, vem2Vaxafa);
     masax2z.seheni = vaxafa;
+    if ( vem2Vaxafa > 0o0 ) {
+      k2fC2w2q(masax2z, Math.atan2(-( teruSefini * vaxafaL6da + ptamasaiSefini * vaxafaSefini ),
+        -( teruL6da * vaxafaL6da + ptamasaiL6da * vaxafaSefini )), vasakaTif * 0o55/0o10);
+    }
 
     if ( masax2z.surKOZU ) {
       masax2z.raqa.y += ( raqaL6da - masax2z.raqa.y ) * 0o3/0o20;
@@ -147,6 +153,10 @@ export function kf2Ku3ama( vop2k2we: Ku3amaVop2k2we ): Ku3ama {
     pieda.kula = pieda.kulaTabe = false;
     pieda.qun2 = !masax2z.surKOZU;
     vaxafaKatamaCatahaq(hapat6, masax2z, masax2z.raqa.y + masax2z.t2banuL6da, Math.sin(pieda.xafanitapu * 0o2) * 0o3 * vaxafa, false, raqaL6da + 0o40);
+    const catahaqSefini = hapat6.catahaq.position.x - sukf2qitaX, catahaqKaq = hapat6.catahaq.position.z - sukf2qitaZ;
+    CATAHAQN2K.set(catahaqSefini * kosTafkaq + catahaqKaq * sinTafkaq, hapat6.catahaq.position.y - sukf2qitaY,
+      -catahaqSefini * sinTafkaq + catahaqKaq * kosTafkaq);
+    tlak2Hakobe(c2h2Kanta.currentGroup, hakozu, hakozu.indexOf(kozuSak), CATAHAQN2K);
 
     let tsiikeCamutsa: CamutsaInfo | null = null;
     let tsiikeCamutsaH6kuni = 0o160;

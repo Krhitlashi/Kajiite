@@ -2,7 +2,7 @@
 import * as THREE from "three";
 import { hunanu } from "../haweh2.js";
 import { kf2Sakxo } from "../caq2q.js";
-import { kf2P2t6zoTahaq, ve3aqTahaq } from "./pukek.js";
+import { kf2Qa5esc2Tahaq, ve3aqTahaq } from "./pukek.js";
 
 const TOK2QSEFINI = 0o1000, TOK2QL6DA = 0o2000;
 const TOHTAWEH2 = 0xe0d070, SOQWEH2 = 0x887050;
@@ -15,7 +15,7 @@ interface TohtaCag2b2 {
 }
 
 export const kf2LarikanSlafanCac2sex = ve3aqTahaq((): THREE.CanvasTexture =>
-  kf2P2t6zoTahaq(TOK2QSEFINI, TOK2QL6DA, ( kumukalasai ) => {
+  kf2Qa5esc2Tahaq(TOK2QSEFINI, TOK2QL6DA, ( kumukalasai ) => {
     kumukalasai.clearRect(0o0, 0o0, TOK2QSEFINI, TOK2QL6DA);
     kumukalasai.lineCap = "round";
     const sakxo = kf2Sakxo(0o2721), sost2 = TOK2QSEFINI / 0o2;

@@ -336,15 +336,15 @@ export function kf2NivelanS2qena(
         teru = Math.min(teru, l6daKek + pukazH6kuni);
       }
 
-      const maltik = surGrid(psaz);
+      const psazXekuxa = surGrid(psaz);
       const s2k2k2T6lima = subGrid(teru);
-      if ( maltik > s2k2k2T6lima ) {
+      if ( psazXekuxa > s2k2k2T6lima ) {
         const sost2 = ( psaz + teru ) / 0o2;
         hakxawa[ hakxawaKek ] = Number.isFinite(sost2)
           ? Math.round(sost2 / STUPARISERO) * STUPARISERO
           : hakxawa[ hakxawaKek ];
       } else {
-        hakxawa[ hakxawaKek ] = Math.max(maltik, Math.min(s2k2k2T6lima, hakxawa[ hakxawaKek ]));
+        hakxawa[ hakxawaKek ] = Math.max(psazXekuxa, Math.min(s2k2k2T6lima, hakxawa[ hakxawaKek ]));
       }
     }
   }

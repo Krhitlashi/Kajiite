@@ -63,9 +63,9 @@ function kf2Soq(): THREE.BufferGeometry {
 }
 
 // ⟨ j͑ʃɹ ſɟᴜ j͑ʃᴜ̭ᴜ }ʃᴜ ʌ }ʃɹƽ 📃 ⟩
-function kf2S2cascanaN2kCa1ara( tafkaq: number, saxeni: number, tlakak: number, kekVem2: number ): S2cascanaN2k[] {
+function kf2S2cascanaN2kOxemani( tafkaq: number, saxeni: number, tlakak: number, kekVem2: number ): S2cascanaN2k[] {
   const vepat6ni = 0o1/0o200;
-  const n2kCa1ara = Array.from({ length: kekVem2 + 0o2 }, ( _vem2, kekK2fe ) => {
+  const n2kOxemani = Array.from({ length: kekVem2 + 0o2 }, ( _vem2, kekK2fe ) => {
     const kef = THREE.MathUtils.lerp(saxeni, tlakak, ( kekK2fe - 0o1 ) / ( kekVem2 - 0o1 ));
     const c2w2q = new THREE.Vector3(Math.cos(tafkaq) * Math.sin(kef), Math.cos(kef), Math.sin(tafkaq) * Math.sin(kef));
     let h6kuni = 0o5/0o4;
@@ -74,8 +74,8 @@ function kf2S2cascanaN2kCa1ara( tafkaq: number, saxeni: number, tlakak: number, 
     }
     return c2w2q.multiplyScalar(h6kuni);
   });
-  return n2kCa1ara.slice(0o1, -0o1).map(( n2k, kekK2fe ) => {
-    const c2w2q = n2kCa1ara[kekK2fe + 0o2].clone().sub(n2kCa1ara[kekK2fe]).normalize();
+  return n2kOxemani.slice(0o1, -0o1).map(( n2k, kekK2fe ) => {
+    const c2w2q = n2kOxemani[kekK2fe + 0o2].clone().sub(n2kOxemani[kekK2fe]).normalize();
     const kf2Haga = ( kanto: number, l6da: number, ksoko: number ): number =>
       kf2SoqH6kuni(n2k.x + kanto, n2k.y + l6da, n2k.z + ksoko) - kf2SoqH6kuni(n2k.x - kanto, n2k.y - l6da, n2k.z - ksoko);
     const haneberek = new THREE.Vector3(kf2Haga(vepat6ni, 0o0, 0o0), kf2Haga(0o0, vepat6ni, 0o0), kf2Haga(0o0, 0o0, vepat6ni)).normalize();
@@ -89,7 +89,7 @@ function kf2Has2cascana(): THREE.BufferGeometry[] {
     const tafkaq = kf2X2paTafkaq(x2paK2fe), cahakani = Math.abs(Math.cos(tafkaq)) > 0o55/0o100;
     const x2paTafkaq = Math.atan2(Math.sin(tafkaq) * 0o63/0o100, Math.cos(tafkaq));
     const kekVem2 = cahakani ? 0o32 : 0o20;
-    return kf2S2cascanaN2kCa1ara(x2paTafkaq, 0o146/0o1000, cahakani ? 0o175/0o100 : 0o132/0o100, kekVem2).map(( s2cascanaN2k, kekK2fe ) => {
+    return kf2S2cascanaN2kOxemani(x2paTafkaq, 0o146/0o1000, cahakani ? 0o175/0o100 : 0o132/0o100, kekVem2).map(( s2cascanaN2k, kekK2fe ) => {
       const kek = kekK2fe / ( kekVem2 - 0o1 );
       return kf2S2cascanaKek(s2cascanaN2k, 0o213/0o10000 * ( 0o1/0o2 + Math.sin(kek * Math.PI) / 0o2 ), 0o1/0o132, kek * kekVem2 / 0o22);
     });
@@ -103,8 +103,8 @@ function kf2Hatem2(): THREE.BufferGeometry[] {
     kf2T2banuQoxa(0o0, 0o45/0o100, 0o0, 0o213/0o10000, 0o2),
   ];
   for ( const kaye of [ 0o1, -0o1 ] ) {
-    const kf2Kaye = ( n2kCa1ara: N2kKa5ik[] ): N2kKa5ik[] =>
-      n2kCa1ara.map(( [ kanto, l6da, ksoko, ka5ik ] ) => [ kanto * kaye, l6da, ksoko, ka5ik ]);
+    const kf2Kaye = ( n2kOxemani: N2kKa5ik[] ): N2kKa5ik[] =>
+      n2kOxemani.map(( [ kanto, l6da, ksoko, ka5ik ] ) => [ kanto * kaye, l6da, ksoko, ka5ik ]);
     hakek.push(kf2TokQoxa(kf2Kaye([ [ 0o173/0o10000, 0o315/0o10000, 0o0, 0o112/0o10000 ], [ 0o75/0o1000, 0o63/0o1000, 0o0, 0o122/0o10000 ], [ 0o141/0o1000, 0o37/0o1000, 0o0, 0o122/0o10000 ], [ 0o146/0o1000, -0o37/0o1000, 0o0, 0o142/0o10000 ] ]), 0o10, 0o6, 0o1, 0o1));
     for ( const ksokoKaye of [ 0o1, -0o1 ] ) {
       const hakox2q: N2kKa5ik[] = [ [ 0o44/0o1000, -0o134/0o1000, 0o44/0o1000, 0o112/0o10000 ], [ 0o103/0o1000, -0o173/0o1000, 0o63/0o1000, 0o152/0o10000 ], [ 0o141/0o1000, -0o27/0o100, 0o7/0o100, 0o163/0o10000 ],

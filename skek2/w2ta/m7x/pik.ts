@@ -1,12 +1,12 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ſןꞇƽ 📃 ⧽≻
 
 import * as THREE from "three";
-import { PUSSXLEFOPIKCA1ARA } from "./vop2.js";
+import { PUSSXLEFOPIKOXEMANI } from "./vop2.js";
 import type { M7xEro } from "./hahunaq.js";
 export function kf2C2xBaskek2Pik(kox2q: THREE.Object3D, c2xN2kVek2fe: { qan2kX: number; pal6H: number; qan2kZ: number; sahakani: number; c2xN2kL6da?: number }[]): M7xEro[] {
   const baskek2CakamahaVek2fe: M7xEro[] = [];
   if ( c2xN2kVek2fe.length === 0o0 ) return baskek2CakamahaVek2fe;
-  const vop2 = PUSSXLEFOPIKCA1ARA[0o0];
+  const vop2 = PUSSXLEFOPIKOXEMANI[0o0];
   const pikQoxa = new THREE.SphereGeometry(0o100, 0o10, 0o10);
   const s2dalk2Qoxa = new THREE.SphereGeometry(0o100, 0o10, 0o6);
   const pikPukek = new THREE.MeshStandardMaterial({

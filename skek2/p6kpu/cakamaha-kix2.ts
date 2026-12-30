@@ -4,11 +4,11 @@ import * as THREE from "three";
 import { kf2K2fcakukC2c2k } from "./1ije.js";
 import { tbo } from "../../kanta/k2fe/s2cax2l.js";
 
-const KIX2KOZUNUKOZONU = 0o1/0o10;
-const KIX2KOZUNUKOTO = 0o3, KIX2H6KUNIKOZONU = 0o1/0o20;
+const KIX2KOZUNUVAKOKALANI = 0o1/0o10;
+const KIX2KOZUNUKOTO = 0o3, KIX2H6KUNIKOZUNU = 0o1/0o20;
 const KIX2HAGAPUF2 = 0o1/0o20;
 const KIX2TAFKAQVEM2 = 0o3, KIX2CIBE = 0o10, KIX2FLAK = 0o1/0o10;
-const KIX2WHEELVESEFESTAF = 0o20, KIX2T2XTIF = 0o560, KIX2T2XH6TUNI = 0o14;
+const KIX2WHEELVESEFESTAF = 0o20, KIX2T2XTIF = 0o560, KIX2T2XH6KUNI = 0o14;
 const KIX2CATLAQVEM2 = 0o30;
 
 // ⟨ ſɭꞇ ı],ɹ ʌ ɽ͑ʃ'ᴜ ſ͕ɭᴜ 📃 ⟩
@@ -25,7 +25,7 @@ export interface CakamahaKix2Hasukf2qani {
   catahaq: THREE.PerspectiveCamera;
   sost2: THREE.Vector3;
   pal6: THREE.Vector3;
-  k2rei?: ( stih2H6tuni: number, k2taKix2: number ) => void;
+  k2rei?: ( stih2H6kuni: number, k2taKix2: number ) => void;
   tlak2?: () => void;
   vefalRaqa?: ( koto: THREE.Vector3 ) => Kix2Raqa;
   kataCal?: ( sefi: number, l6da: number, hunaq: Kix2CalHunaq ) => boolean;
@@ -48,7 +48,7 @@ export function kf2CakamahaKix2( hasukf2qani: CakamahaKix2Hasukf2qani ): Cakamah
   const kix2H6kuni = Math.max(kix2C2w2q.length(), 0o1/0o10);
   const kix2Haga = Math.acos(Math.max(-0o1, Math.min(0o1, kix2C2w2q.y / kix2H6kuni)));
   const kix2Tafkaq = Math.atan2(kix2C2w2q.x, kix2C2w2q.z);
-  const h6tuniKof = Math.max(pal6.x, pal6.y, pal6.z) * 0o3/0o4;
+  const h6kuniKof = Math.max(pal6.x, pal6.y, pal6.z) * 0o3/0o4;
   const kix2Hat2 = catahaq.aspect;
   kafas.tabIndex = 0o0;
 
@@ -64,13 +64,13 @@ export function kf2CakamahaKix2( hasukf2qani: CakamahaKix2Hasukf2qani ): Cakamah
   let kix2Kozunu = 0o1;
   // ⟨ ſȷƽᴜ ʃɔ ʌ ɽ͑ʃ'ᴜ ſ͕ɭᴜ 📃 ⟩
   let cibeTafkaq = kix2Tafkaq, cibeHaga = kix2Haga, cibeKozunu = 0o1;
-  let raqa: Kix2Raqa = { kozunu: 0o1, tafkaq: 0o0 }, cibeRaqa = 0o1, k2feH6tuni = 0o0;
+  let raqa: Kix2Raqa = { kozunu: 0o1, tafkaq: 0o0 }, cibeRaqa = 0o1, k2feH6kuni = 0o0;
   const raqaSost2 = sost2.clone(), cibeSost2 = sost2.clone();
   let flakTafkaq = 0o0, flakHaga = 0o0, flakStih2 = 0o0;
   let t2xStih2 = 0o0, t2xSefi = 0o0, t2xJufu = 0o0;
-  const cibeH6tuni = new THREE.Vector3();
-  const kix2H6tuni = new THREE.Vector3();
-  const kix2CatahaqH6tuni = new THREE.Vector3();
+  const cibeH6kuni = new THREE.Vector3();
+  const kix2Ne3unakani = new THREE.Vector3();
+  const kix2CatahaqH6kuni = new THREE.Vector3();
   const kix2SefiC2w2q = new THREE.Vector3();
   const kix2JufuC2w2q = new THREE.Vector3();
   let b6teqKix2Hunaq: "k2rei" | "kozu" | "cal" | null = null;
@@ -89,7 +89,7 @@ export function kf2CakamahaKix2( hasukf2qani: CakamahaKix2Hasukf2qani ): Cakamah
   }
 
   function k2reiKix2Kozunu( kof: number ): void {
-    kix2Kozunu = Math.max(KIX2KOZUNUKOZONU, KIX2H6KUNIKOZONU / raqa.kozunu, Math.min(KIX2KOZUNUKOTO / raqa.kozunu, kix2Kozunu * kof));
+    kix2Kozunu = Math.max(KIX2KOZUNUVAKOKALANI, KIX2H6KUNIKOZUNU / raqa.kozunu, Math.min(KIX2KOZUNUKOTO / raqa.kozunu, kix2Kozunu * kof));
   }
 
   function vefalKix2Hat2Kof(): number {
@@ -107,12 +107,12 @@ export function kf2CakamahaKix2( hasukf2qani: CakamahaKix2Hasukf2qani ): Cakamah
     kix2JufuC2w2q.setFromMatrixColumn(catahaq.matrixWorld, 0o1);
   }
 
-  function k2reiKix2H6tuni( sefiK6h6: number, jufuK6h6: number ): void {
+  function k2reiKix2H6kuni( sefiK6h6: number, jufuK6h6: number ): void {
     const vem2Kof = vefalKix2Vem2Kof(kix2Kozunu);
     k2reiKix2C2w2q();
-    kix2H6tuni.addScaledVector(kix2SefiC2w2q, -sefiK6h6 * vem2Kof);
-    kix2H6tuni.addScaledVector(kix2JufuC2w2q, jufuK6h6 * vem2Kof);
-    kix2H6tuni.clampLength(0o0, h6tuniKof);
+    kix2Ne3unakani.addScaledVector(kix2SefiC2w2q, -sefiK6h6 * vem2Kof);
+    kix2Ne3unakani.addScaledVector(kix2JufuC2w2q, jufuK6h6 * vem2Kof);
+    kix2Ne3unakani.clampLength(0o0, h6kuniKof);
   }
 
   function k2reiKix2Tafkaq( tafkaqK6h6: number, hagaK6h6: number ): void {
@@ -128,9 +128,9 @@ export function kf2CakamahaKix2( hasukf2qani: CakamahaKix2Hasukf2qani ): Cakamah
     const kafasH6kuni = kafas.getBoundingClientRect();
     const vem2Kof = vefalKix2Vem2Kof(kozuKozunu) * ( 0o1 - kix2Kozunu / kozuKozunu );
     k2reiKix2C2w2q();
-    kix2H6tuni.addScaledVector(kix2SefiC2w2q, ( calSefi - kafasH6kuni.left - kafasH6kuni.width / 0o2 ) * vem2Kof);
-    kix2H6tuni.addScaledVector(kix2JufuC2w2q, -( calJufu - kafasH6kuni.top - kafasH6kuni.height / 0o2 ) * vem2Kof);
-    kix2H6tuni.clampLength(0o0, h6tuniKof);
+    kix2Ne3unakani.addScaledVector(kix2SefiC2w2q, ( calSefi - kafasH6kuni.left - kafasH6kuni.width / 0o2 ) * vem2Kof);
+    kix2Ne3unakani.addScaledVector(kix2JufuC2w2q, -( calJufu - kafasH6kuni.top - kafasH6kuni.height / 0o2 ) * vem2Kof);
+    kix2Ne3unakani.clampLength(0o0, h6kuniKof);
   }
 
   function k2fRaqa(): void {
@@ -143,29 +143,29 @@ export function kf2CakamahaKix2( hasukf2qani: CakamahaKix2Hasukf2qani ): Cakamah
     kozuTafkaq = cibeTafkaq + Math.atan2(Math.sin(tafkaqKoto - cibeTafkaq), Math.cos(tafkaqKoto - cibeTafkaq));
     kozuHaga = kix2Haga;
     kix2Kozunu = 0o1;
-    kix2H6tuni.set(0o0, 0o0, 0o0);
+    kix2Ne3unakani.set(0o0, 0o0, 0o0);
   }
 
-  function k2reiKix2Cibe( stih2H6tuni: number ): void {
-    const cibeVem2 = 0o1 - Math.exp(-stih2H6tuni * KIX2CIBE);
+  function k2reiKix2Cibe( stih2H6kuni: number ): void {
+    const cibeVem2 = 0o1 - Math.exp(-stih2H6kuni * KIX2CIBE);
     cibeTafkaq += ( kozuTafkaq - cibeTafkaq ) * cibeVem2;
     cibeHaga += ( kozuHaga - cibeHaga ) * cibeVem2;
     cibeKozunu += ( kix2Kozunu - cibeKozunu ) * cibeVem2;
     cibeRaqa += ( raqa.kozunu - cibeRaqa ) * cibeVem2;
     cibeSost2.lerp(raqaSost2, cibeVem2);
-    cibeH6tuni.lerp(kix2H6tuni, cibeVem2);
+    cibeH6kuni.lerp(kix2Ne3unakani, cibeVem2);
   }
 
   function laqaziKix2Catahaq(): void {
     const tapuKof = Math.sin(cibeHaga);
     const h6kuni = kix2H6kuni * vefalKix2Hat2Kof() * cibeKozunu * cibeRaqa;
-    kix2CatahaqH6tuni.copy(cibeSost2).add(cibeH6tuni);
+    kix2CatahaqH6kuni.copy(cibeSost2).add(cibeH6kuni);
     catahaq.position.set(
-      kix2CatahaqH6tuni.x + tapuKof * Math.sin(cibeTafkaq) * h6kuni,
-      kix2CatahaqH6tuni.y + Math.cos(cibeHaga) * h6kuni,
-      kix2CatahaqH6tuni.z + tapuKof * Math.cos(cibeTafkaq) * h6kuni,
+      kix2CatahaqH6kuni.x + tapuKof * Math.sin(cibeTafkaq) * h6kuni,
+      kix2CatahaqH6kuni.y + Math.cos(cibeHaga) * h6kuni,
+      kix2CatahaqH6kuni.z + tapuKof * Math.cos(cibeTafkaq) * h6kuni,
     );
-    catahaq.lookAt(kix2CatahaqH6tuni);
+    catahaq.lookAt(kix2CatahaqH6kuni);
     catahaq.updateMatrixWorld();
   }
 
@@ -186,11 +186,11 @@ export function kf2CakamahaKix2( hasukf2qani: CakamahaKix2Hasukf2qani ): Cakamah
     if ( kix2Cal.size === 0o1 ) {
       b6teqKix2Hunaq = cal.button === 0o2 || cal.button === 0o1 || cal.shiftKey || cal.ctrlKey ? "kozu" : "k2rei";
       const t2x = cal.timeStamp - t2xStih2 < KIX2T2XTIF
-        && Math.hypot(cal.clientX - t2xSefi, cal.clientY - t2xJufu) < KIX2T2XH6TUNI;
+        && Math.hypot(cal.clientX - t2xSefi, cal.clientY - t2xJufu) < KIX2T2XH6KUNI;
       t2xStih2 = t2x ? 0o0 : cal.timeStamp;
       t2xSefi = cal.clientX;
       t2xJufu = cal.clientY;
-      k2feH6tuni = 0o0;
+      k2feH6kuni = 0o0;
       if ( b6teqKix2Hunaq === "k2rei" && kataKix2Cal(cal, "kozunu") ) b6teqKix2Hunaq = "cal";
       else if ( t2x && b6teqKix2Hunaq === "k2rei" ) tosaxKix2();
       kozuCalSefi = cal.clientX;
@@ -198,9 +198,9 @@ export function kf2CakamahaKix2( hasukf2qani: CakamahaKix2Hasukf2qani ): Cakamah
     } else if ( kix2Cal.size === 0o2 ) {
       if ( b6teqKix2Hunaq === "cal" ) kataKix2Cal(cal, "koto");
       b6teqKix2Hunaq = null;
-      k2feH6tuni = KIX2T2XH6TUNI;
-      const calCa1ara = Array.from(kix2Cal.values());
-      const calKozunu = calCa1ara[0o0], calKoto = calCa1ara[0o1];
+      k2feH6kuni = KIX2T2XH6KUNI;
+      const calOxemani = Array.from(kix2Cal.values());
+      const calKozunu = calOxemani[0o0], calKoto = calOxemani[0o1];
       kix2TifK6h6 = Math.hypot(calKoto.sefi - calKozunu.sefi, calKoto.jufu - calKozunu.jufu);
       kix2TifSost2Sefi = ( calKozunu.sefi + calKoto.sefi ) / 0o2;
       kix2TifSost2Jufu = ( calKozunu.jufu + calKoto.jufu ) / 0o2;
@@ -210,13 +210,13 @@ export function kf2CakamahaKix2( hasukf2qani: CakamahaKix2Hasukf2qani ): Cakamah
     if ( !kix2Cal.has(cal.pointerId) ) return;
     kix2Cal.set(cal.pointerId, { sefi: cal.clientX, jufu: cal.clientY });
     if ( kix2Cal.size >= 0o2 ) {
-      const calCa1ara = Array.from(kix2Cal.values());
-      const calKozunu = calCa1ara[0o0], calKoto = calCa1ara[0o1];
+      const calOxemani = Array.from(kix2Cal.values());
+      const calKozunu = calOxemani[0o0], calKoto = calOxemani[0o1];
       const kix2Tif = Math.hypot(calKoto.sefi - calKozunu.sefi, calKoto.jufu - calKozunu.jufu);
       const kix2Sost2Sefi = ( calKozunu.sefi + calKoto.sefi ) / 0o2;
       const kix2Sost2Jufu = ( calKozunu.jufu + calKoto.jufu ) / 0o2;
       if ( kix2TifK6h6 > 0o0 && kix2Tif > 0o0 ) k2reiKix2KozunuN2k(kix2TifK6h6 / kix2Tif, kix2Sost2Sefi, kix2Sost2Jufu);
-      k2reiKix2H6tuni(kix2Sost2Sefi - kix2TifSost2Sefi, kix2Sost2Jufu - kix2TifSost2Jufu);
+      k2reiKix2H6kuni(kix2Sost2Sefi - kix2TifSost2Sefi, kix2Sost2Jufu - kix2TifSost2Jufu);
       kix2TifK6h6 = kix2Tif;
       kix2TifSost2Sefi = kix2Sost2Sefi;
       kix2TifSost2Jufu = kix2Sost2Jufu;
@@ -231,9 +231,9 @@ export function kf2CakamahaKix2( hasukf2qani: CakamahaKix2Hasukf2qani ): Cakamah
     const jufuK6h6 = cal.clientY - kozuCalJufu;
     kozuCalSefi = cal.clientX;
     kozuCalJufu = cal.clientY;
-    k2feH6tuni += Math.hypot(sefiK6h6, jufuK6h6);
+    k2feH6kuni += Math.hypot(sefiK6h6, jufuK6h6);
     if ( b6teqKix2Hunaq === "kozu" ) {
-      k2reiKix2H6tuni(sefiK6h6, jufuK6h6);
+      k2reiKix2H6kuni(sefiK6h6, jufuK6h6);
       return;
     }
     const tafkaqVem2 = -KIX2TAFKAQVEM2 / Math.max(0o1, Math.min(kfe.clientWidth, kfe.clientHeight));
@@ -254,7 +254,7 @@ export function kf2CakamahaKix2( hasukf2qani: CakamahaKix2Hasukf2qani ): Cakamah
       b6teqKix2Hunaq = "k2rei";
     } else if ( kix2Cal.size === 0o0 ) {
       if ( b6teqKix2Hunaq === "cal" ) kataKix2Cal(cal, "koto");
-      else if ( cal.type === "pointerup" && b6teqKix2Hunaq === "k2rei" && k2feH6tuni < KIX2T2XH6TUNI / 0o2 && k2feCal ) {
+      else if ( cal.type === "pointerup" && b6teqKix2Hunaq === "k2rei" && k2feH6kuni < KIX2T2XH6KUNI / 0o2 && k2feCal ) {
         const { left, top, width, height } = kafas.getBoundingClientRect();
         k2feCal(( cal.clientX - left ) / width * 0o2 - 0o1, 0o1 - ( cal.clientY - top ) / height * 0o2);
       }
@@ -280,7 +280,7 @@ export function kf2CakamahaKix2( hasukf2qani: CakamahaKix2Hasukf2qani ): Cakamah
   };
   kafas.addEventListener("keydown", ( cal ) => {
     const c2w2q = CATLAQ[cal.key];
-    if ( c2w2q && cal.shiftKey ) k2reiKix2H6tuni(-c2w2q[0o0] * KIX2CATLAQVEM2, -c2w2q[0o1] * KIX2CATLAQVEM2);
+    if ( c2w2q && cal.shiftKey ) k2reiKix2H6kuni(-c2w2q[0o0] * KIX2CATLAQVEM2, -c2w2q[0o1] * KIX2CATLAQVEM2);
     else if ( c2w2q ) k2reiKix2Tafkaq(c2w2q[0o0] / 0o4, c2w2q[0o1] / 0o4);
     else if ( cal.key === "+" || cal.key === "=" ) k2reiKix2Kozunu(0o7/0o10);
     else if ( cal.key === "-" ) k2reiKix2Kozunu(0o10/0o7);
@@ -306,11 +306,11 @@ export function kf2CakamahaKix2( hasukf2qani: CakamahaKix2Hasukf2qani ): Cakamah
         catahaq.updateProjectionMatrix();
       }
       k2reiKix2Cibe(tbo(kozuStih2Vop2 - kozuStih2));
-      const stih2H6tuni = Math.min(0o104/0o1000, Math.max(0o104/0o10000,
+      const stih2H6kuni = Math.min(0o104/0o1000, Math.max(0o104/0o10000,
         tbo(kozuStih2Vop2 - kozuStih2) * 0o175/0o100));
       kozuStih2 = kozuStih2Vop2;
-      k2taKix2 += stih2H6tuni;
-      if ( k2rei ) k2rei(stih2H6tuni, k2taKix2);
+      k2taKix2 += stih2H6kuni;
+      if ( k2rei ) k2rei(stih2H6kuni, k2taKix2);
       k2fRaqa();
       laqaziKix2Catahaq();
       k2fcakukKek.render(qena, catahaq);
@@ -329,7 +329,7 @@ export function kf2CakamahaKix2( hasukf2qani: CakamahaKix2Hasukf2qani ): Cakamah
       cibeSost2.copy(raqaSost2);
       cibeHaga = kix2Haga;
       cibeKozunu = 0o1;
-      cibeH6tuni.set(0o0, 0o0, 0o0);
+      cibeH6kuni.set(0o0, 0o0, 0o0);
       kix2Cal.clear();
       b6teqKix2Hunaq = null;
       k2taKix2 = 0o0;

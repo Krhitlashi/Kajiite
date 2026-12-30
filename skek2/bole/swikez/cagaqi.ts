@@ -49,8 +49,8 @@ let tas2 = true;
 
 let reverbKonektita = false;
 
-function hazardaEl( ca1ara: number[] ): number {
-  return ca1ara[Math.floor(Math.random() * ca1ara.length)];
+function hazardaEl( oxemani: number[] ): number {
+  return oxemani[Math.floor(Math.random() * oxemani.length)];
 }
 
 function notSahakani( e: BoleEg2b2 ): number {

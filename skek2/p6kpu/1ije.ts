@@ -744,6 +744,10 @@ export function kf2K2fcakukC2c2k( k2fcakuk: THREE.WebGLRenderer, ku1o: K2fcakukC
             float kHunanuNeVem2 = ( ${0o1}.0 - kHunanuVem2 ) * ${0o1 / 0o2};
             vec3 kKozunuWeh2 = pukazWeh2Tanek( diffuseColor.rgb, kWereVem2,
               kHunastafVem2 + kCanaCatahaqVem2 + kHunanuNeVem2 );
+            #ifdef USE_AOMAP
+              // ⟨ ֭ſɭw }ʃᴜ ʌ ſןw ſɭᴜƴ 📃 ⟩
+              kKozunuWeh2 -= vec3( pukazS212( texture2D( aoMap, vAoMapUv ).r * ${0o377 / 0o40} - ${0o4}.0 ) * PUKAZTONA );
+            #endif
             gl_FragColor.rgb = pukazQox2n2k( clamp( kKozunuWeh2 + pukazKozunu( totalEmissiveRadiance ), vec3( ${0o0}.0 ), vec3( ${0o1}.0 ) ) );
           #endif
         #endif

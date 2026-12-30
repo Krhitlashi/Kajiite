@@ -14,12 +14,12 @@ export function xahaH6kuni( xaqadiH6kuni: number, p2sadiH6kuni: number, xahaSefi
 }
 
 // ⟨ ı],ᴜ ֭ſɭᴜ ʌ ſȷƽᴜ ʃɔ 📃 ⟩
-export function kf2XahaTsiiq( n2kCa1ara: readonly TsiiqN2k[], takakVem2: number ): TsiiqN2k[] {
+export function kf2XahaTsiiq( n2kOxemani: readonly TsiiqN2k[], takakVem2: number ): TsiiqN2k[] {
   const kof: TsiiqN2k[] = [];
-  const tlakakK2fe = n2kCa1ara.length - 0o1;
+  const tlakakK2fe = n2kOxemani.length - 0o1;
   for ( let kekK2fe = 0o0; kekK2fe < tlakakK2fe; kekK2fe++ ) {
-    const saxeni = n2kCa1ara[kekK2fe], tlakak = n2kCa1ara[kekK2fe + 0o1];
-    const kozii = n2kCa1ara[Math.max(0o0, kekK2fe - 0o1)], tawadi = n2kCa1ara[Math.min(tlakakK2fe, kekK2fe + 0o2)];
+    const saxeni = n2kOxemani[kekK2fe], tlakak = n2kOxemani[kekK2fe + 0o1];
+    const kozii = n2kOxemani[Math.max(0o0, kekK2fe - 0o1)], tawadi = n2kOxemani[Math.min(tlakakK2fe, kekK2fe + 0o2)];
     for ( let takakK2fe = 0o0; takakK2fe < takakVem2; takakK2fe++ ) {
       const kufu = takakK2fe / takakVem2;
       kof.push(saxeni.map(( saxeniVem2, kantoK2fe ) => THREE.MathUtils.lerp(saxeniVem2, tlakak[kantoK2fe], kufu)
@@ -27,22 +27,22 @@ export function kf2XahaTsiiq( n2kCa1ara: readonly TsiiqN2k[], takakVem2: number 
           + kufu * ( 0o2 * tlakak[kantoK2fe] - saxeniVem2 - tawadi[kantoK2fe] ) )) as unknown as TsiiqN2k);
     }
   }
-  kof.push(n2kCa1ara[tlakakK2fe]);
+  kof.push(n2kOxemani[tlakakK2fe]);
   return kof;
 }
 
 // ⟨ ֭ſɭэ ſɭw }ʃꞇ ʌ ſᶘɹȝ 📃 ⟩
-export function kf2TsiiqH6kuni( n2kCa1ara: readonly TsiiqN2k[] ): H6kuniRuva {
-  const hakek = n2kCa1ara.slice(0o1).map(( p2sadi, kekK2fe ) => {
-    const saxeni = n2kCa1ara[kekK2fe];
+export function kf2TsiiqH6kuni( n2kOxemani: readonly TsiiqN2k[] ): H6kuniRuva {
+  const hakek = n2kOxemani.slice(0o1).map(( p2sadi, kekK2fe ) => {
+    const saxeni = n2kOxemani[kekK2fe];
     const raqC2w2q = p2sadi[0o0] - saxeni[0o0], l6daC2w2q = p2sadi[0o1] - saxeni[0o1], kaqC2w2q = p2sadi[0o2] - saxeni[0o2];
     const sahakaniMaha = raqC2w2q * raqC2w2q + l6daC2w2q * l6daC2w2q + kaqC2w2q * kaqC2w2q;
     const ka5ikH6kuni = saxeni[0o3] - p2sadi[0o3];
     return { saxeni, ka5ikTlakak: p2sadi[0o3], raqC2w2q, l6daC2w2q, kaqC2w2q, sahakaniMaha, ka5ikH6kuni,
       hagaMaha: sahakaniMaha - ka5ikH6kuni * ka5ikH6kuni };
   });
-  const kozui = [ 0o0, 0o1, 0o2 ].map(kantoK2fe => Math.min(...n2kCa1ara.map(n2k => n2k[kantoK2fe] - n2k[0o3])));
-  const sozui = [ 0o0, 0o1, 0o2 ].map(kantoK2fe => Math.max(...n2kCa1ara.map(n2k => n2k[kantoK2fe] + n2k[0o3])));
+  const kozui = [ 0o0, 0o1, 0o2 ].map(kantoK2fe => Math.min(...n2kOxemani.map(n2k => n2k[kantoK2fe] - n2k[0o3])));
+  const sozui = [ 0o0, 0o1, 0o2 ].map(kantoK2fe => Math.max(...n2kOxemani.map(n2k => n2k[kantoK2fe] + n2k[0o3])));
   return ( raq, l6da, kaq ) => {
     const qokubaH6kuni = Math.max(kozui[0o0] - raq, raq - sozui[0o0], kozui[0o1] - l6da, l6da - sozui[0o1], kozui[0o2] - kaq, kaq - sozui[0o2]);
     if ( qokubaH6kuni > QOKUBAH6KUNI ) return qokubaH6kuni;
@@ -146,17 +146,17 @@ export function kf2H6kuniQoxa( ruva: H6kuniRuva, kozui: THREE.Vector3, sozui: TH
   }
 
   // ⟨ ֭ſɭэ ſɭw }ʃꞇ ʌ ſɭɔƽ 📃 ⟩
-  const vepat6niCa1ara = [ 0o1, raqN2k, tanekN2k ];
+  const vepat6niOxemani = [ 0o1, raqN2k, tanekN2k ];
   for ( const kekK2fe of hakek ) {
     const c2h2 = hah6kuni[kekK2fe] < 0o0;
     for ( let kantoK2fe = 0o0; kantoK2fe < 0o3; kantoK2fe++ ) {
-      const p2sadiH6kuni = hah6kuni[kekK2fe + vepat6niCa1ara[kantoK2fe]];
+      const p2sadiH6kuni = hah6kuni[kekK2fe + vepat6niOxemani[kantoK2fe]];
       if ( p2sadiH6kuni !== p2sadiH6kuni || c2h2 === p2sadiH6kuni < 0o0 ) continue;
-      const tapuVepat6ni = vepat6niCa1ara[( kantoK2fe + 0o1 ) % 0o3], cepuVepat6ni = vepat6niCa1ara[( kantoK2fe + 0o2 ) % 0o3];
-      const kox2qCa1ara = [ kekK2fe, kekK2fe - tapuVepat6ni, kekK2fe - tapuVepat6ni - cepuVepat6ni, kekK2fe - cepuVepat6ni ]
+      const tapuVepat6ni = vepat6niOxemani[( kantoK2fe + 0o1 ) % 0o3], cepuVepat6ni = vepat6niOxemani[( kantoK2fe + 0o2 ) % 0o3];
+      const kox2qOxemani = [ kekK2fe, kekK2fe - tapuVepat6ni, kekK2fe - tapuVepat6ni - cepuVepat6ni, kekK2fe - cepuVepat6ni ]
         .map(kox2qKek => kekVecax2lani.get(kox2qKek));
-      if ( kox2qCa1ara.includes(undefined) ) continue;
-      const [ xaqadi, p2sadi, t2xadi, tawadi ] = ( c2h2 ? kox2qCa1ara : kox2qCa1ara.reverse() ) as number[];
+      if ( kox2qOxemani.includes(undefined) ) continue;
+      const [ xaqadi, p2sadi, t2xadi, tawadi ] = ( c2h2 ? kox2qOxemani : kox2qOxemani.reverse() ) as number[];
       havecax2lani.push(xaqadi, p2sadi, t2xadi, xaqadi, t2xadi, tawadi);
     }
   }

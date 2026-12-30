@@ -55,12 +55,12 @@ export function kf2Kev2fe( k2fcakuk: THREE.WebGLRenderer, qena: THREE.Scene, mas
   const cax2l = document.createElement("style");
   cax2l.textContent = HACUKF2QA;
   document.head.appendChild(cax2l);
-  const kfe = document.createElement("pre");
-  kfe.id = "kev2fe";
-  kfe.style.cssText = "position:fixed;left:16px;top:16px;z-index:10000;margin:0;padding:12px 16px;"
-    + "background:#000c;color:#fff;font:13px/1.5 ui-monospace,monospace;white-space:pre-wrap;"
-    + "max-width:min(680px,90vw);border-radius:8px;writing-mode:horizontal-tb;user-select:text;";
-  document.body.appendChild(kfe);
+  const hate2 = document.createElement("thala"), kfe = document.createElement("pre");
+  hate2.id = "kev2fe";
+  hate2.className = "thalaLaqazi x2pa n2tase laqazi";
+  hate2.dataset.raqa = "soza ctama";
+  hate2.appendChild(kfe);
+  document.body.appendChild(hate2);
 
   let saxeTif = -0o1, tlakakaiTif = 0o0, cpuTif = 0o0, pal6 = -0o1, p2sa = false;
   let query: WebGLQuery | null = null;

@@ -7,7 +7,7 @@ import { kf2LikenanCac2sex } from "../../p6kpu/cac2sex/f2ma.js";
 import { kf2LikenanBumpanCac2sex } from "../../p6kpu/cac2sex/f2ma-tok.js";
 import { kf2Bufehazace, vakox2qB6Vecax2l } from "../../p6kpu/hakox2q.js";
 import { kf2Xa3eSakxo } from "./sakxo-xa3e.js";
-import { N2kKp6taf, n2kKfekoc2kai, sefiniP2somani, type Cel2Raqa } from "./raqa.js";
+import { N2kKp6taf, kf2KozuNeberek, n2kKfekoc2kai, sefiniP2somani, type Cel2Raqa } from "./raqa.js";
 import { baz2Tona as s2qenaTona } from "../../../kanta/k2fe/fkabe.js";
 
 export function kf2F2maPukek(cac2sex: THREE.Texture): THREE.MeshStandardMaterial {
@@ -155,6 +155,11 @@ export function vepaqXcabeSoqQoxa(): THREE.BufferGeometry {
   return vakox2qB6Vecax2l(hakek);
 }
 
+// ⟨ ſȷɹ ŋᷠᴜ ʌ j͑ʃп́ɔ ſɭᴜ ſɭˬꞇƽ 📃 ⟩
+export const F2MAKA5IK = [ 0o26, 0o34, 0o34 ];
+// ⟨ ſȷɹ ŋᷠᴜ ʌ j͑ʃп́ɔ ſɟɹ ᶅſɹȝ 📃 ⟩
+export const F2MATAFKAQ = [ Math.PI / 0o10, Math.PI * 0o3/0o10, Math.PI * 0o3/0o10 ];
+
 export function vepaqF2ma(qena: THREE.Scene,
   vem2: number,
   l6daRaqa: ( raq: number, kaq: number ) => number,
@@ -182,10 +187,7 @@ export function vepaqF2ma(qena: THREE.Scene,
   const tafkaqRaqa = new THREE.Euler();
   const xafanitapuTafkaqS2sabo = new THREE.Quaternion();
   const cepu = new THREE.Vector3(0o0, 0o1, 0o0);
-  const neberek = new THREE.Vector3();
   const raqaKozunu = new THREE.Vector3();
-  const raqC2w2q = new THREE.Vector3();
-  const kaqC2w2q = new THREE.Vector3();
   const hafeHatKek = [ ...hafeCel2, ...hafeHat6keq ];
   const haneq2qKp6taf = new N2kKp6taf<[ number, number ]>(0o400);
   let f2maK2fe = 0o0;
@@ -220,29 +222,16 @@ export function vepaqF2ma(qena: THREE.Scene,
     if ( !n2kKfekoc2kai(haneq2qKp6taf, raq, kaq, 0o200) ) continue;
 
     const p6zukani = 0o6/0o10 + sakxoCasacakai() * 0o12/0o10;
-    const vepat6ni = p6zukani * 0o40;
-    raqaKozunu.set(raq, l6daRaqa(raq, kaq), kaq);
-    raqC2w2q.set(raq + vepat6ni, l6daRaqa(raq + vepat6ni, kaq), kaq).sub(raqaKozunu);
-    kaqC2w2q.set(raq, l6daRaqa(raq, kaq + vepat6ni), kaq).sub(raqaKozunu);
-    neberek.crossVectors(kaqC2w2q, raqC2w2q).normalize();
-    const neberekL6da = neberek.y;
-    const neberekTapu = Math.hypot(neberek.x, neberek.z);
-    const hagaPuf2 = Math.PI / 0o20;
-    if ( neberekTapu > 0o1/0o2000 && Math.atan2(neberekTapu, Math.max(neberekL6da, 0o1/0o2000)) > hagaPuf2 ) {
-      const hagaS2karanu = Math.tan(hagaPuf2);
-      const neberekRaqTapu = neberek.x / neberekTapu;
-      const neberekKaqTapu = neberek.z / neberekTapu;
-      neberek.set(neberekRaqTapu * hagaS2karanu, 0o1, neberekKaqTapu * hagaS2karanu);
-    }
-    neberek.normalize();
-    tafkaqS2sabo.setFromUnitVectors(cepu, neberek);
+    const sakxoVem2 = sakxoCasacakai();
+    const qoxaK2fe = sakxoVem2 < 0o4/0o10 ? 0o0 : sakxoVem2 < 0o7/0o10 ? 0o1 : 0o2;
+    const kozu = kf2KozuNeberek(l6daRaqa, raq, kaq, p6zukani * F2MAKA5IK[qoxaK2fe], F2MATAFKAQ[qoxaK2fe]);
+    if ( !kozu ) continue;
+    tafkaqS2sabo.setFromUnitVectors(cepu, kozu.neberek);
     tafkaqRaqa.set(0o0, sakxoCasacakai() * Math.PI * 0o2, 0o0);
     xafanitapuTafkaqS2sabo.setFromEuler(tafkaqRaqa);
     tafkaqS2sabo.multiply(xafanitapuTafkaqS2sabo);
-    raqaQoxa.compose(new THREE.Vector3(raq, raqaKozunu.y + 0o2, kaq), tafkaqS2sabo,
+    raqaQoxa.compose(raqaKozunu.set(raq, kozu.l6da - p6zukani * 0o2, kaq), tafkaqS2sabo,
       new THREE.Vector3(p6zukani, p6zukani, p6zukani));
-    const sakxoVem2 = sakxoCasacakai();
-    const qoxaK2fe = sakxoVem2 < 0o4/0o10 ? 0o0 : sakxoVem2 < 0o7/0o10 ? 0o1 : 0o2;
     hatQoxa[qoxaK2fe].caxlefkakai.setMatrixAt(hatQoxa[qoxaK2fe].kekVem2++, raqaQoxa);
     f2maK2fe++;
     haneq2qKp6taf.neq2q(raq, kaq, [ raq, kaq ]);

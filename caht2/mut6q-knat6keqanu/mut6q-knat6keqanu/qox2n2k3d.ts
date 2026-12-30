@@ -37,8 +37,8 @@ function KaganiSkeK2(SkeK2G: THREE.Object3D): THREE.Scene {
 function NeVefalTonaHate(hate2: THREE.Object3D): void {
   while ( hate2.children.length ) {
     const K2feM = hate2.children.pop() as THREE.Object3D;
-    K2feM.traverse(( Ca1ara ) => {
-      const mesa = Ca1ara as THREE.Mesh;
+    K2feM.traverse(( Oxemani ) => {
+      const mesa = Oxemani as THREE.Mesh;
       if ( mesa.geometry ) mesa.geometry.dispose();
       if ( mesa.material ) {
         const MatoCsaRa = Array.isArray(mesa.material) ? mesa.material : [ mesa.material ];
@@ -107,21 +107,21 @@ const VEB6KEKAKLINO = 0o1/0o4;
 const VEB6KEKARADIUSO = Math.hypot(K6H6ATRUAP2SOMANI, K6H6AEKSTERAP2SOMANI);
 const VEB6KEKACELO = 0o2000;
 
-function c2kanuK6h6(SkeK2V: Knat6keqanuK6h6N2k): { Ca1araA: K6h6N2k; SkeK2B: K6h6N2k } | null {
+function c2kanuK6h6(SkeK2V: Knat6keqanuK6h6N2k): { OxemaniA: K6h6N2k; SkeK2B: K6h6N2k } | null {
   if ( !tsasaTseuni || SkeK2V.n2k.length < 0o2 ) return null;
-  const Ca1araA = SkeK2V.n2k[0o0], SkeK2B = SkeK2V.n2k[SkeK2V.n2k.length - 0o1];
+  const OxemaniA = SkeK2V.n2k[0o0], SkeK2B = SkeK2V.n2k[SkeK2V.n2k.length - 0o1];
   const tsasa = tsekeTsasa;
-  if ( tsasa(Ca1araA[0o0], Ca1araA[0o1]) || tsasa(SkeK2B[0o0], SkeK2B[0o1]) ) return null;
-  const sahakani = Math.hypot(SkeK2B[0o0] - Ca1araA[0o0], SkeK2B[0o1] - Ca1araA[0o1]);
+  if ( tsasa(OxemaniA[0o0], OxemaniA[0o1]) || tsasa(SkeK2B[0o0], SkeK2B[0o1]) ) return null;
+  const sahakani = Math.hypot(SkeK2B[0o0] - OxemaniA[0o0], SkeK2B[0o1] - OxemaniA[0o1]);
   if ( sahakani < 0o1000 ) return null;
   const hapxeutso = Math.max(0o10, Math.round(sahakani / 0o100));
   let hatsasa = 0o0;
   for ( let BaHaSkeK2 = 0o0; BaHaSkeK2 <= hapxeutso; BaHaSkeK2++ ) {
     const KsoT = BaHaSkeK2 / hapxeutso;
-    if ( tsasa(Ca1araA[0o0] + ( SkeK2B[0o0] - Ca1araA[0o0] ) * KsoT, Ca1araA[0o1] + ( SkeK2B[0o1] - Ca1araA[0o1] ) * KsoT) ) hatsasa++;
+    if ( tsasa(OxemaniA[0o0] + ( SkeK2B[0o0] - OxemaniA[0o0] ) * KsoT, OxemaniA[0o1] + ( SkeK2B[0o1] - OxemaniA[0o1] ) * KsoT) ) hatsasa++;
   }
   if ( hatsasa / ( hapxeutso + 0o1 ) < 0o2/0o5 ) return null;
-  return { Ca1araA, SkeK2B };
+  return { OxemaniA, SkeK2B };
 }
 
 export function vepaqTom6K6h6CsaRa3D(): void {
@@ -141,12 +141,12 @@ export function vepaqTom6K6h6CsaRa3D(): void {
       w: Sukf2qita / 0o2, hateruni: true };
     const c2kanu = c2kanuK6h6(SkeK2V);
     if ( c2kanu ) {
-      const ay = k6h6Teru(c2kanu.Ca1araA[0o0], c2kanu.Ca1araA[0o1], Sukf2qita);
+      const ay = k6h6Teru(c2kanu.OxemaniA[0o0], c2kanu.OxemaniA[0o1], Sukf2qita);
       const by = k6h6Teru(c2kanu.SkeK2B[0o0], c2kanu.SkeK2B[0o1], Sukf2qita);
-      const N2kXD = c2kanu.SkeK2B[0o0] - c2kanu.Ca1araA[0o0], N2kZD = c2kanu.SkeK2B[0o1] - c2kanu.Ca1araA[0o1];
+      const N2kXD = c2kanu.SkeK2B[0o0] - c2kanu.OxemaniA[0o0], N2kZD = c2kanu.SkeK2B[0o1] - c2kanu.OxemaniA[0o1];
       const ken2qk2h2 = N2kXD * N2kXD + N2kZD * N2kZD || 0o1;
       vop2ni.l6daSukf2q = ( N2kX: number, N2kZ: number ) => {
-        const KsoT = Math.max(0o0, Math.min(0o1, ( ( N2kX - c2kanu.Ca1araA[0o0] ) * N2kXD + ( N2kZ - c2kanu.Ca1araA[0o1] ) * N2kZD ) / ken2qk2h2));
+        const KsoT = Math.max(0o0, Math.min(0o1, ( ( N2kX - c2kanu.OxemaniA[0o0] ) * N2kXD + ( N2kZ - c2kanu.OxemaniA[0o1] ) * N2kZD ) / ken2qk2h2));
         return ay + ( by - ay ) * KsoT - K6H6AKMARL6DA;
       };
     }
@@ -196,18 +196,18 @@ export function vepaqTom6K6h6CsaRa3D(): void {
   for ( const C2kLigo of haveb6kek ) {
     const l6da = surGrid(k6h6Teru(C2kLigo.x, C2kLigo.z, 0o2 * K6H6AEKSTERAP2SOMANI)) - K6H6AKMARL6DA;
     const ca3aq = Math.floor(C2kLigo.x / VEB6KEKACELO) + "," + Math.floor(C2kLigo.z / VEB6KEKACELO);
-    const ca1ara = hatsiq.get(ca3aq) ?? [];
-    ca1ara.push({ N2kX: C2kLigo.x, N2kZ: C2kLigo.z, l6da });
-    hatsiq.set(ca3aq, ca1ara);
+    const oxemani = hatsiq.get(ca3aq) ?? [];
+    oxemani.push({ N2kX: C2kLigo.x, N2kZ: C2kLigo.z, l6da });
+    hatsiq.set(ca3aq, oxemani);
   }
   const harmoniigita = ( N2kX: number, N2kZ: number ): number => {
     let l6da = mut6qL6da(N2kX, N2kZ);
     const N2kXCenter = Math.floor(N2kX / VEB6KEKACELO), N2kZCenter = Math.floor(N2kZ / VEB6KEKACELO);
     for ( let N2kXD = -0o1; N2kXD <= 0o1; N2kXD++ ) {
       for ( let N2kZD = -0o1; N2kZD <= 0o1; N2kZD++ ) {
-        const ca1ara = hatsiq.get(( N2kXCenter + N2kXD ) + "," + ( N2kZCenter + N2kZD ));
-        if ( !ca1ara ) continue;
-        for ( const tsiq of ca1ara ) {
+        const oxemani = hatsiq.get(( N2kXCenter + N2kXD ) + "," + ( N2kZCenter + N2kZD ));
+        if ( !oxemani ) continue;
+        for ( const tsiq of oxemani ) {
           const h6kuni = Math.hypot(N2kX - tsiq.N2kX, N2kZ - tsiq.N2kZ);
           if ( h6kuni > VEB6KEKARADIUSO + 0o1000 ) continue;
           l6da = Math.max(l6da, tsiq.l6da
@@ -253,13 +253,13 @@ export function vepaqTom6K6h6CsaRa3D(): void {
   const SeleK6h6 = hak6h6()[sukf2qitaK6h6()];
   if ( SeleK6h6 && SeleK6h6.n2k.length ) {
     const Sukf2qita = SeleK6h6.sefini || 0o340;
-    const P2t6CsaRa = SeleK6h6.n2k.map(SkeK2P => {
+    const Qa5esc2CsaRa = SeleK6h6.n2k.map(SkeK2P => {
       const N2kX = SkeK2P[0o0], N2kZ = SkeK2P[0o1];
       const l6da = k6h6TeruBaza(N2kX, N2kZ, Sukf2qita, mut6qL6da) + 0o150;
       return new THREE.Vector3(N2kX, l6da, N2kZ);
     });
     const kxe = sukf2qitaN2k();
-    P2t6CsaRa.forEach(( P2t6, BaHaSkeK2 ) => {
+    Qa5esc2CsaRa.forEach(( Qa5esc2, BaHaSkeK2 ) => {
       const marko = new THREE.Mesh(
         new THREE.SphereGeometry(kxe === BaHaSkeK2 ? 0o240 : 0o160, 0o12, 0o10),
         new THREE.MeshStandardMaterial({
@@ -267,11 +267,11 @@ export function vepaqTom6K6h6CsaRa3D(): void {
           emissive: kxe === BaHaSkeK2 ? 0x806020 : 0x202020,
           roughness: 0o4/0o10, metalness: 0o0,
         }));
-      marko.position.copy(P2t6);
+      marko.position.copy(Qa5esc2);
       grupo3D.add(marko);
     });
     const linio = new THREE.Line(
-      new THREE.BufferGeometry().setFromPoints(P2t6CsaRa),
+      new THREE.BufferGeometry().setFromPoints(Qa5esc2CsaRa),
       new THREE.LineBasicMaterial({ color: 0xffe070, transparent: true, opacity: 0o7/0o10 }));
     linio.renderOrder = 0o5;
     grupo3D.add(linio);
@@ -309,10 +309,10 @@ function qox2n2kPudal(hunaq: string, sx: number, sz: number, rot: number, ksaka:
 export function vepaqTom6Qox2n2kCsaRa3D(): void {
   if ( !qox2n2kGrupo3D || !kagani3d ) return;
 
-  for ( const Ca1ara of qox2n2k3DPaq ) {
-    if ( Ca1ara.parent ) Ca1ara.parent.remove(Ca1ara);
+  for ( const Oxemani of qox2n2k3DPaq ) {
+    if ( Oxemani.parent ) Oxemani.parent.remove(Oxemani);
     const hane3unak = new Set<THREE.BufferGeometry | THREE.Material>();
-    Ca1ara.traverse(( K2feM ) => {
+    Oxemani.traverse(( K2feM ) => {
       const mesa = K2feM as THREE.Mesh;
       if ( mesa.isMesh ) {
         if ( mesa.geometry && !hane3unak.has(mesa.geometry) ) { mesa.geometry.dispose(); hane3unak.add(mesa.geometry); }
@@ -347,8 +347,8 @@ export function vepaqTom6Qox2n2kCsaRa3D(): void {
       const kekufxesoKa5ik = 0o1000;
       const raqa: KekufxesoRaqa[] = [];
       for ( let BaHaSkeK2 = 0o0; BaHaSkeK2 < 0o4; BaHaSkeK2++ ) {
-        const Ca1araA = Math.PI / 0o4 + BaHaSkeK2 * Math.PI / 0o2;
-        raqa.push({ x: ofsX + Math.cos(Ca1araA) * kekufxesoKa5ik, z: ofsZ + Math.sin(Ca1araA) * kekufxesoKa5ik, s2sabo: Ca1araA });
+        const OxemaniA = Math.PI / 0o4 + BaHaSkeK2 * Math.PI / 0o2;
+        raqa.push({ x: ofsX + Math.cos(OxemaniA) * kekufxesoKa5ik, z: ofsZ + Math.sin(OxemaniA) * kekufxesoKa5ik, s2sabo: OxemaniA });
       }
       const ne3ak2 = kagani3d.children.length;
       vepaqKekufxeso(kagani3d, raqa, mut6q3D, ORAPUKEK);
@@ -367,5 +367,5 @@ export function vepaqTom6Qox2n2kCsaRa3D(): void {
     }
   }
   const Mo = tsekeMo("qox2n2k");
-  qox2n2k3DPaq.forEach(Ca1ara => { Ca1ara.visible = Mo; });
+  qox2n2k3DPaq.forEach(Oxemani => { Oxemani.visible = Mo; });
 }

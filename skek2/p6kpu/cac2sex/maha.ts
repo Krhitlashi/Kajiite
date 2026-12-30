@@ -1,7 +1,7 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ŋᷠᴜ ֭ſɭᴜ 📃 ⧽≻
 
 import * as THREE from "three";
-import { kf2P2t6zoTahaq } from "./pukek.js";
+import { kf2Qa5esc2Tahaq } from "./pukek.js";
 
 function k2fKapsulo(
   kuns2bana: CanvasRenderingContext2D,
@@ -16,7 +16,7 @@ function k2fKapsulo(
 
 export function kf2NebulanCac2sex(): THREE.CanvasTexture {
   const mahaP2somani = 0o200;
-  return kf2P2t6zoTahaq(mahaP2somani, mahaP2somani, ( kuns2bana ) => {
+  return kf2Qa5esc2Tahaq(mahaP2somani, mahaP2somani, ( kuns2bana ) => {
     kuns2bana.clearRect(0o0, 0o0, mahaP2somani, mahaP2somani);
     const sost2Sefini = mahaP2somani / 0o2, sost2L6da = mahaP2somani / 0o2;
     const kapsuloCsara: [ number, number, number, number, string ][] = [
