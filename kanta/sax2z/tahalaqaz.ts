@@ -33,6 +33,10 @@ import type { PiedaNala } from "./kata.js";
 import { kf2Katama } from "./loq.js";
 import { kf2Ku3ama } from "./c2h2.js";
 import type { Kanuanto } from "./s2kaj2.js";
+import type { CsaraKsirani } from "./csara-ksirani.js";
+import type { M7xKama } from "./m7x-kama.js";
+import type { Supknu } from "./supknu.js";
+import type { Zegeni } from "./zegeni.js";
 import { veb6qaiSef4Qena } from "../../skek2/p6kpu/haweh2.js";
 import { catsaraSwikezRaqa } from "../../skek2/bole/swikez/cagaqi.js";
 import { tikHakaxte, tsekePlanedaMondo } from "../mut6q-havop2/3ohk2ni52sai.js";
@@ -60,7 +64,6 @@ function tsekeKaxte( pukazSefini: number, pukazL6da: number ): boolean {
 export interface TahalaqazHasukf2qani {
   qa5esc2: HTMLCanvasElement;
   b6tem2Kfe: HTMLElement;
-  x2paKfe: HTMLElement;
   k2fcakuk: THREE.WebGLRenderer;
   catahaq: THREE.PerspectiveCamera;
   qena: THREE.Scene;
@@ -83,7 +86,10 @@ export interface TahalaqazHasukf2qani {
   bal2Pal6: number;
   hapat6: PiedaNala;
   vefalSoqte: () => S2qenaHaba;
-  catsaraX2pa: ( htmlo: string ) => void;
+  csara: CsaraKsirani;
+  zegeni: Zegeni;
+  m7xKama: M7xKama;
+  supknu: Pick<Supknu, "ku3aPaq" | "eliriC2h2">;
   hacana: Pick<S2k6h6B2d2Hasukf2qani, "suna" | "hacana" | "sunaSprajto" | "hahamaz">;
 }
 
@@ -93,13 +99,13 @@ export interface Tahalaqaz {
 
 export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
   const {
-    qa5esc2, b6tem2Kfe, x2paKfe,
+    qa5esc2, b6tem2Kfe,
     k2fcakuk, catahaq, qena, hakama, p6zukPlosteq,
     masax2z, ca3aq, tsekeSahax,
     s2qena, bal2, caxlefkakai, vop2kekai,
     nala, kanuanto, tlak2Q21o, tlak2Sexaz, tlak2Hunanu, k2reiK2fcakuk,
     bal2Qoxa, bal2Pal6, hapat6,
-    vefalSoqte, catsaraX2pa, hacana,
+    vefalSoqte, csara, zegeni, m7xKama, supknu, hacana,
   } = hasukf2qani;
   const {
     k6siVop2, k6siNordOrienta, s2xuru, knat6keqanuTsasa, hapaga, tp2kaPaga, hatemek,
@@ -124,10 +130,10 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
   const pieda = kf2PiedanS2k61o();
   const promenanto = kf2Katama({
     masax2z, pieda, nala, hapat6, ca3aq, tsekeSahax,
-    x2paKfe, catsaraX2pa, bal2Qoxa, bal2Pal6, tboRaqa,
+    csara, zegeni, m7xKama, ku3aPaq: supknu.ku3aPaq, bal2Qoxa, bal2Pal6, tboRaqa,
   });
   const internanto = kf2Ku3ama({
-    masax2z, pieda, c2h2: c2h2Kanta, hapat6, ca3aq, x2paKfe, catsaraX2pa,
+    masax2z, pieda, c2h2: c2h2Kanta, hapat6, ca3aq, csara, zegeni, m7xKama, eliriC2h2: supknu.eliriC2h2,
   });
 
   const castih2Kanta = new THREE.Timer();

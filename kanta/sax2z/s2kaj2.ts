@@ -7,6 +7,7 @@ import { tikKozuL6da, tikKozuTsasa } from "../nala/l6da-qoxa.js";
 import { skakef } from "../gawe/baskakefani.js";
 import type { PiedaNala } from "./kata.js";
 import type { Masax2z } from "./masax2z.js";
+import type { CsaraKsirani } from "./csara-ksirani.js";
 
 export const KAJ2ALIRH6KUNI = 0o170;
 
@@ -32,8 +33,8 @@ export interface KanuajHasukf2qani {
   hat6keqSak: S2tani[];
   hapat6: PiedaNala;
   ca3aq: Record<string, boolean>;
-  x2paKfe: HTMLElement;
-  catsaraX2pa: ( htmlo: string ) => void;
+  csara: CsaraKsirani;
+  eliriS2kanuon: () => void;
 }
 
 export interface Kanuanto {
@@ -65,7 +66,7 @@ function tik12keTsasa( raqa: number, kaq: number ): { x: number; z: number } | n
 }
 
 export function kf2Kanuanton( hasukf2qani: KanuajHasukf2qani ): Kanuanto {
-  const { masax2z, hat6keqSak, hapat6, ca3aq, x2paKfe, catsaraX2pa } = hasukf2qani;
+  const { masax2z, hat6keqSak, hapat6, ca3aq, csara, eliriS2kanuon } = hasukf2qani;
   let k2teKoto: { x: number; z: number } | null = null, k2teSef4 = false;
   let kanotS2saboVem2 = 0o0;
 
@@ -210,8 +211,7 @@ export function kf2Kanuanton( hasukf2qani: KanuajHasukf2qani ): Kanuanto {
         catahaq.position.set(s2tani.x, s2tani.kozunuHal6da + 0o30 + kameraBobo, s2tani.z);
         catahaq.rotation.set(masax2z.s2sabo, kameraC2w2q, -s2tani.s2loVem2 * 0o4 / 0o10);
       }
-      catsaraX2pa(`<span class="catlaq">Esc</span> ` + skakef("kamaSunta"));
-      x2paKfe.classList.add("laqazi");
+      csara.catsara([ { ca3aq: "sunta", ksaka: skakef("kamaSunta"), ca3aqKfe: skakef("catlaqSunta"), ksir2: eliriS2kanuon } ]);
       masax2z.raqa.set(s2tani.x, 0o155/0o100, s2tani.z);
     }
 

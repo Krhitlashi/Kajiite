@@ -4,6 +4,7 @@ import { knavek2fePukobestafVem2 } from "../sax2z/cax2lstafl2sai.js";
 import type { Vet6lima } from "../tahaq/scena/hahunaq.js";
 import { kf2S2k61o } from "./vula.js";
 import type { S2k61o } from "./vula.js";
+import { tlak2Kix2, type Kix2Ca3aq } from "./kix2-12na.js";
 import { vefalKu1o, ve3aqKu1o } from "../../skek2/p6kpu/ku1o.js";
 
 export interface N2tanuHasukf2qani {
@@ -43,7 +44,7 @@ export function kf2N2tanun( hasukf2qani: N2tanuHasukf2qani ): N2tanu {
 
   function tlak2NavCatsiina() {
     const h6w6ita = navS2k61o.tsekeH6w6ita();
-    navCatsiina.textContent = h6w6ita ? "川" : "二";
+    tlak2Kix2(navCatsiina, h6w6ita ? "sunta" : "n2tanu");
     navCatsiina.setAttribute("aria-pressed", String(h6w6ita));
   }
   const navS2k61o: S2k61o = kf2S2k61o("navH6w6i", undefined, tlak2NavCatsiina);
@@ -74,7 +75,7 @@ export function kf2N2tanun( hasukf2qani: N2tanuHasukf2qani ): N2tanu {
     pukobestafVem2 = skek2;
     pukobestafKu1o.value = String(skek2);
     const hunastafLaqazi = skek2 > 0o4/0o10;
-    pukobestaf12nanu.textContent = hunastafLaqazi ? "☽" : "☀";
+    tlak2Kix2(pukobestaf12nanu, hunastafLaqazi ? "pal2" : "so12");
     pukobestaf12nanu.setAttribute("aria-pressed", String(hunastafLaqazi));
     k2reiSupknu(skek2);
   }
@@ -96,11 +97,11 @@ export function kf2N2tanun( hasukf2qani: N2tanuHasukf2qani ): N2tanu {
 
 // ⟪ ſ͕ɭɹ ſᶘɜ 📃 ⟫
 
-  const HATVET6LIMA: { s2kanta: Vet6lima; kp6te: string; ksaka: string }[] = [
-    { s2kanta: "f2m2", kp6te: "☁", ksaka: "vet6limaMaha" },
-    { s2kanta: "hata", kp6te: "☂", ksaka: "vet6limaHata" },
-    { s2kanta: "katak", kp6te: "⛈", ksaka: "vet6limaKatak" },
-    { s2kanta: "1afa", kp6te: "❄", ksaka: "vet6lima1afa" },
+  const HATVET6LIMA: { s2kanta: Vet6lima & Kix2Ca3aq; ksaka: string }[] = [
+    { s2kanta: "f2m2", ksaka: "vet6limaMaha" },
+    { s2kanta: "hata", ksaka: "vet6limaHata" },
+    { s2kanta: "katak", ksaka: "vet6limaKatak" },
+    { s2kanta: "1afa", ksaka: "vet6lima1afa" },
   ];
 
   const vetlaqitaVet6lima = vefalKu1o<string>("vet6lima", "");
@@ -108,7 +109,7 @@ export function kf2N2tanun( hasukf2qani: N2tanuHasukf2qani ): N2tanu {
   let vet6limaVecax2l = vetlaqitaVecax2l >= 0o0 ? vetlaqitaVecax2l : 0o0;
   function tlak2Vet6limaCatsiina(): void {
     const vet6lima = HATVET6LIMA[vet6limaVecax2l];
-    vet6limaSak.textContent = vet6lima.kp6te;
+    tlak2Kix2(vet6limaSak, vet6lima.s2kanta);
     vet6limaSak.setAttribute("aria-label", skakef(vet6lima.ksaka));
     vet6limaEtikedo.textContent = skakef(vet6lima.ksaka);
     k2reiVacepu();
@@ -127,7 +128,7 @@ export function kf2N2tanun( hasukf2qani: N2tanuHasukf2qani ): N2tanu {
 
   let g2zLaqazi = vefalKu1o<boolean>("g2z", true);
   function tlak2G2zCatsiina(): void {
-    g2zSak.textContent = g2zLaqazi ? "✦" : "✧";
+    tlak2Kix2(g2zSak, "g2z", !g2zLaqazi);
     g2zSak.setAttribute("aria-pressed", String(g2zLaqazi));
     g2zSak.setAttribute("aria-label", skakef("g2zKsaka"));
     k2reiG2z(g2zLaqazi);

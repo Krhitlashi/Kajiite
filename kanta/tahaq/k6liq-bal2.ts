@@ -11,6 +11,7 @@ import { mut6qWeh2, k2w2k } from "../../skek2/p6kpu/mut6q-haweh2.js";
 import { tbo } from "../k2fe/s2cax2l.js";
 import { ksan2KaxteKsaka } from "../gawe/baskakefani.js";
 import { KOZUNUQOXA } from "./scena.js";
+import { tlak2Kix2 } from "../s2cel2f/kix2-12na.js";
 import { QOXASUKF2QJ, qoxaPukazN2k, type QoxaSukf2q, type Bal2Qoxa } from "../../skek2/p6kpu/mapqoxa.js";
 import { kf2GeneritaT6lima, kf2GeneritaSetlejo, tsekePlanedaMondo, C2QPAL6, C2QTSIQ } from "../mut6q-havop2/3ohk2ni52sai.js";
 import { SKULPTAPASO, SKULPTAAKVANIVELO } from "../mut6q-havop2/kxe.js";
@@ -1602,13 +1603,13 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
         k2reiPlanedo(true);
         grupo.innerHTML = "";
         const opcioj = [
-          { modo: "globo" as const, simbolo: "◉", ksaka: "planedoGlobo" },
-          { modo: "plata" as const, simbolo: "▤", ksaka: "planedoPlata" },
+          { modo: "globo" as const, ksaka: "planedoGlobo" },
+          { modo: "plata" as const, ksaka: "planedoPlata" },
         ];
         for ( const opcio of opcioj ) {
           const but = document.createElement("button");
           but.className = "n2tase";
-          but.textContent = opcio.simbolo;
+          tlak2Kix2(but, opcio.modo);
           but.setAttribute("data-oskakefani-aria", opcio.ksaka);
           but.setAttribute("aria-label", skakef(opcio.ksaka));
           but.setAttribute("aria-pressed", String(planedaModo === opcio.modo));
@@ -1656,7 +1657,7 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
     for ( const sukf2q of QOXASUKF2QJ ) {
       const ca12na = document.createElement("button");
       ca12na.className = "n2tase";
-      ca12na.textContent = sukf2q.kp6te;
+      tlak2Kix2(ca12na, sukf2q.ruva);
       ca12na.setAttribute("data-oskakefani-aria", sukf2q.ksaka);
       ca12na.setAttribute("aria-label", skakef(sukf2q.ksaka));
       ca12na.setAttribute("aria-pressed", String(sukf2q.ruva === bal2QoxaSukf2q));

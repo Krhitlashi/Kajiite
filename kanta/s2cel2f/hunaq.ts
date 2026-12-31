@@ -14,9 +14,8 @@ import { kf2Kix2Qena, kf2Kix2H6kuni, kf2Kix2Catu5ek, KIX2SEFINI, KIX2L6DA } from
 import { vepaqPaq } from "../../skek2/hapaq/satalaj-hapaq.js";
 import { TIPARO, HAVEM2K2FE } from "../../skek2/hapaq/satalaj/hahunaq.js";
 import type { VepaqSpec } from "../../skek2/hapaq/satalaj/hahunaq.js";
-import { FOKS, TLAS } from "../../skek2/w2ta/m7x/vop2.js";
-import { kf2Ts6f6 } from "../../skek2/w2ta/m7x/16f6.js";
-import { kf2Fasw2d2 } from "../../skek2/w2ta/m7x/fasw2d2.js";
+import { M7XOXEMANI } from "../../skek2/w2ta/m7x/vop2.js";
+import { kf2M7xCakamaha } from "../../skek2/w2ta/m7x/cakamaha.js";
 import { kf2Kox2qSlafCac2sex } from "../../skek2/p6kpu/cac2sex/slaf-f2ma.js";
 import { kf2TokF2maCac2sex } from "../../skek2/p6kpu/cac2sex/fe1af-f2ma.js";
 import { kf2Kox2qSlafCac2sex as kf2XcabenLikenanCac2sex } from "../../skek2/p6kpu/cac2sex/xcabe-f2ma.js";
@@ -88,8 +87,14 @@ export interface Hunaq extends G6zVop2 {
   k2reiTahalaqazK2fe?: ( cakamaha: THREE.Object3D, k2fe: number ) => void;
 }
 
+export interface HunaqSkek2 {
+  havop2: () => [ ksaka: string, skek: string ][];
+  hazegeni: [ ksaka: string, ksir2: () => void ][];
+}
+
 export function m7xCatlaq( ksaka: string ): string {
-  return "m7x" + ksaka.charAt(0o0).toUpperCase() + ksaka.slice(0o1);
+  const m7xKsaka = ksaka.replace("puss", "pik");
+  return "m7x" + m7xKsaka.charAt(0o0).toUpperCase() + m7xKsaka.slice(0o1);
 }
 
 export const HAPAQHAXE = [ "kap2", "geqqa", "kasafeo", "ka5asexazxipo", "kawuk2", "qaman2", ];
@@ -127,26 +132,15 @@ export function vefalHunaqPaq(): Hunaq[] {
 }
 
 export function vefalHunaqM7x(): Hunaq[] {
-  const oxemani: Hunaq[] = [];
-  for ( const hunaq of FOKS ) {
-    const ksakaCatlaq = m7xCatlaq(hunaq.key);
-    oxemani.push({
+  return M7XOXEMANI.map(( vop2 ) => {
+    const ksakaCatlaq = m7xCatlaq(vop2.key);
+    return {
       key: ksakaCatlaq,
       lac2Key: ksakaCatlaq + "Lac2",
       hatHunaq: "m7x",
-      kf2Cakamaha: () => kf2Ts6f6(hunaq),
-    });
-  }
-  for ( const hunaq of TLAS ) {
-    const ksakaCatlaq = m7xCatlaq(hunaq.key);
-    oxemani.push({
-      key: ksakaCatlaq,
-      lac2Key: ksakaCatlaq + "Lac2",
-      hatHunaq: "m7x",
-      kf2Cakamaha: () => kf2Fasw2d2(hunaq),
-    });
-  }
-  return oxemani;
+      kf2Cakamaha: () => kf2M7xCakamaha(vop2),
+    };
+  });
 }
 
 function vepaqXabeCakamaha( xabePudal: number ): THREE.Object3D {
@@ -587,6 +581,31 @@ function k2reiHunaqKix2Kafas( hunaq: Hunaq, kafas: HTMLCanvasElement ): void {
   kafas.getContext("2d")!.drawImage(kadro, 0o0, 0o0);
 }
 
+// ⟨ ɭʃᴜ ֭ſɭᴜȝ ʌ j͑ʃƽɔ ſɭɹ 📃 ⟩
+const SKEK2KIX2PAL6 = 0o200;
+const SKEK2KIX2PUF2 = 0o14;
+
+export function k2reiSkek2Kix2( hunaq: Hunaq, kafas: HTMLCanvasElement ): void {
+  const kadro = document.createElement("canvas");
+  k2reiHunaqKix2Kafas(hunaq, kadro);
+  const { width: sefini, height: l6da } = kadro;
+  const weh2 = kadro.getContext("2d")!.getImageData(0o0, 0o0, sefini, l6da).data;
+  let ctama = sefini, ptama = 0o0, soza = l6da, psaz = 0o0;
+  for ( let raqaL6da = 0o0; raqaL6da < l6da; raqaL6da++ ) {
+    for ( let raqaSefini = 0o0; raqaSefini < sefini; raqaSefini++ ) {
+      if ( weh2[( raqaL6da * sefini + raqaSefini ) * 0o4 + 0o3] < 0o10 ) continue;
+      ctama = Math.min(ctama, raqaSefini); ptama = Math.max(ptama, raqaSefini + 0o1);
+      soza = Math.min(soza, raqaL6da); psaz = Math.max(psaz, raqaL6da + 0o1);
+    }
+  }
+  kafas.width = kafas.height = SKEK2KIX2PAL6;
+  if ( ptama <= ctama || psaz <= soza ) return;
+  const p6zukani = ( SKEK2KIX2PAL6 - SKEK2KIX2PUF2 * 0o2 ) / Math.max(ptama - ctama, psaz - soza);
+  const laqaziSefini = ( ptama - ctama ) * p6zukani, laqaziL6da = ( psaz - soza ) * p6zukani;
+  kafas.getContext("2d")!.drawImage(kadro, ctama, soza, ptama - ctama, psaz - soza,
+    ( SKEK2KIX2PAL6 - laqaziSefini ) / 0o2, ( SKEK2KIX2PAL6 - laqaziL6da ) / 0o2, laqaziSefini, laqaziL6da);
+}
+
 function sukf2qiHunaqKix2Kom2ani(): void {
   hunaqKix2Kom2aniTif = null;
   let k2fe = 0o0;
@@ -664,12 +683,15 @@ const hunaqVulaHat = document.getElementById("hunaqVulaHat");
 const hunaqVulaLac2 = document.getElementById("hunaqVulaLac2");
 const hunaqVulaTahalaqaz = document.getElementById("hunaqVulaTahalaqaz");
 const hunaqVulaTahalaqazKsaka = document.getElementById("hunaqVulaTahalaqazKsaka");
+const hunaqVulaSkek2Ksaka = document.getElementById("hunaqVulaSkek2Ksaka");
+const hunaqVulaSkek2 = document.getElementById("hunaqVulaSkek2");
 const hunaqVulaHahunaq = document.getElementById("hunaqVulaHahunaq");
 
 let hunaqKix2: CakamahaKix2 | null = null;
 let hunaqKix2Vop2: Hunaq | null = null;
 let hunaqKix2Cakamaha: THREE.Object3D | null = null;
 let hunaqVulaHaoxem: Hunaq[] = [];
+let hunaqVulaSkek2Kanta: HunaqSkek2 | null = null;
 let hunaqTahalaqazK2fe = 0o0;
 let hunaqTahalaqazK2ta = 0o0;
 
@@ -703,6 +725,30 @@ function k2reiHunaqTahalaqaz( hunaq: Hunaq ): void {
   }));
 }
 
+// ⟨ j͑ʃƽɔ ſɭɹ 📃 ⟩
+export function k2reiHunaqSkek2(): void {
+  const kanta = hunaqVulaSkek2Kanta;
+  if ( !hunaqVulaSkek2 || !hunaqVulaSkek2Ksaka ) return;
+  hunaqVulaSkek2.hidden = hunaqVulaSkek2Ksaka.hidden = !kanta;
+  if ( !kanta ) { hunaqVulaSkek2.replaceChildren(); return; }
+  const hasak = kanta.havop2().map(( [ ksaka, skek ] ) => {
+    const sak = document.createElement("p"), ksakaKfe = document.createElement("b");
+    ksakaKfe.textContent = skakef(ksaka);
+    sak.append(ksakaKfe, " • " + skek);
+    return sak;
+  });
+  const hazegeni = document.createElement("div");
+  hazegeni.dataset.ca12na = "";
+  hazegeni.append(...kanta.hazegeni.map(( [ ksaka, ksir2 ] ) => {
+    const zegeni = document.createElement("button");
+    zegeni.textContent = skakef(ksaka);
+    zegeni.addEventListener("click", ksir2);
+    return zegeni;
+  }));
+  hunaqVulaSkek2.replaceChildren(...hasak, ...( kanta.hazegeni.length > 0o0 ? [ hazegeni ] : [] ));
+  k2reiVacepu();
+}
+
 function k2reiHunaqHahunaq( hunaq: Hunaq ): void {
   hunaqVulaHahunaq?.replaceChildren(...hunaqVulaHaoxem.map(kek => kf2Thala(kf2KsakaSak(skakef(kek.key)), [ kf2HunaqKix2(kek) ],
     () => laqaziHunaq(kek, hunaqVulaHaoxem), kek === hunaq, kek.weh2)));
@@ -718,6 +764,7 @@ function k2reiHunaqKsaka( hunaq: Hunaq ): void {
     hunaqVulaHat.textContent = skakef(ksakaHat);
   }
   if ( hunaqVulaLac2 ) hunaqVulaLac2.textContent = skakef(hunaq.lac2Key);
+  k2reiHunaqSkek2();
   k2reiHunaqTahalaqaz(hunaq);
   k2reiHunaqHahunaq(hunaq);
   k2reiVacepu();
@@ -732,12 +779,13 @@ function kobeHunaqKix2(): void {
   hunaqKix2Cakamaha = null;
 }
 
-const hunaqVula = kf2S2k61o("hunaqVula", () => {
+export const hunaqVula = kf2S2k61o("hunaqVula", () => {
   hunaqKix2?.h6w6i();
 }, () => kobeHunaqKix2());
 
-export function laqaziHunaq( hunaq: Hunaq, hahunaq: Hunaq[], tahalaqazK2fe?: number ): void {
+export function laqaziHunaq( hunaq: Hunaq, hahunaq: Hunaq[], tahalaqazK2fe?: number, skek2Kanta: HunaqSkek2 | null = null ): void {
   kobeHunaqKix2();
+  hunaqVulaSkek2Kanta = skek2Kanta;
   hunaqVulaHaoxem = hahunaq;
   hunaqTahalaqazK2fe = tahalaqazK2fe ?? 0o0;
   hunaqTahalaqazK2ta = 0o0;

@@ -11,9 +11,12 @@ import {
 import type { Pudalsukf2qHakama } from "./pudalsukf2q.js";
 import { kf2S2k61o, pukxeiOxemaniVula } from "./vula.js";
 import { sax0baGrafika } from "./grafika.js";
+import { sax0baKix2, tlak2Kix2, type Kix2Ca3aq } from "./kix2-12na.js";
 import { KEV2FE } from "./kev2fe.js";
 import type { Bole } from "./bole.js";
 import { laqaziSargxaTlohk2nik2p2 } from "../tahaq/scena/3ohk2nik2p2.js";
+
+sax0baKix2();
 
 let boleK2fe: Promise<Bole> | null = null;
 function vefalBole(): Promise<Bole> {
@@ -59,9 +62,9 @@ const ca12naGawe = document.getElementById("butKu1oGawe");
 const KOM2SAHAKANI = 0o400;
 let k2feKanta = false;
 
-function kf2Ca12na( ksakaCa12na: string, ksakaAria: string, ksakaJaqaz: string, id: string ): HTMLButtonElement {
+function kf2Ca12na( kix2: Kix2Ca3aq, ksakaAria: string, ksakaJaqaz: string, id: string ): HTMLButtonElement {
   const ca12na = document.createElement("button");
-  ca12na.textContent = ksakaCa12na;
+  tlak2Kix2(ca12na, kix2);
   ca12na.setAttribute("aria-label", skakef(ksakaAria));
   ca12na.dataset.ksakaJaqaz = ksakaJaqaz;
   ca12na.dataset.id = id;
@@ -74,9 +77,9 @@ function kf2Jaqaz( nala: Nala ): HTMLElement {
   ksaka.textContent = laqaziKsaka(nala);
   const jaqazHate2 = document.createElement("div");
   jaqazHate2.dataset.ca12na = "";
-  jaqazHate2.appendChild(kf2Ca12na("步", "ariaNalaRestauri", "eni", nala.id));
-  jaqazHate2.appendChild(kf2Ca12na("多", "ariaNalaDuobligi", "duobligi", nala.id));
-  jaqazHate2.appendChild(kf2Ca12na("川", "ariaNalaH2li", "h2li", nala.id));
+  jaqazHate2.appendChild(kf2Ca12na("eni", "ariaNalaRestauri", "eni", nala.id));
+  jaqazHate2.appendChild(kf2Ca12na("xema", "ariaNalaDuobligi", "duobligi", nala.id));
+  jaqazHate2.appendChild(kf2Ca12na("h2li", "ariaNalaH2li", "h2li", nala.id));
   ceme.append(ksaka, jaqazHate2);
   return ceme;
 }

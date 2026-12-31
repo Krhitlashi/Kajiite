@@ -12,7 +12,12 @@ export interface P2d2Kanta {
 }
 
 export interface P2d2Zegeni {
-  kama(): void;
+  k2re(): void;
+  fu36(): void;
+  ksir2(): void;
+  tlunak( kanaqanidoma: number ): boolean;
+  sukf2q( k2fe: number ): void;
+  caq2q(): void;
   tlak2Supknu(): void;
   puha( kala?: boolean ): void;
   sunta(): void;
@@ -20,11 +25,11 @@ export interface P2d2Zegeni {
 
 export interface P2d2Hasukf2qani {
   qa5esc2: HTMLCanvasElement;
-  x2paKfe: HTMLElement;
   caqaxemaIix: HTMLElement;
   caqaxemaKozunu: HTMLElement;
   caqaxemaKfe: HTMLElement;
   vet6limaKama: HTMLElement;
+  vet6limaFu36: HTMLElement;
   vet6limaPuha: HTMLElement;
   masax2z: P2d2Kanta;
   hazegeni: P2d2Zegeni;
@@ -37,7 +42,7 @@ export interface Hap2d2 {
 }
 
 export function kf2Hap2d2( hasukf2qani: P2d2Hasukf2qani ): Hap2d2 {
-  const { qa5esc2, x2paKfe, caqaxemaIix, caqaxemaKozunu, caqaxemaKfe, vet6limaKama, vet6limaPuha, masax2z, hazegeni } = hasukf2qani;
+  const { qa5esc2, caqaxemaIix, caqaxemaKozunu, caqaxemaKfe, vet6limaKama, vet6limaFu36, vet6limaPuha, masax2z, hazegeni } = hasukf2qani;
 
   const ca3aq: Record<string, boolean> = {};
 
@@ -64,14 +69,40 @@ export function kf2Hap2d2( hasukf2qani: P2d2Hasukf2qani ): Hap2d2 {
   document.addEventListener("touchend", laqaziTs2na);
   document.addEventListener("pointerdown", tsekeTs2na);
 
+  // ⟨ ſɟɔ˞ᴜ ɽ͑ʃ'ᴜ ʌ ſɭɔ˞ꞇ ɽ͑ʃ'ᴜ }ʃꞇ 📃 ⟩
+  const TLUNAKCA3AQ: Record<string, number> = { ArrowUp: -0o1, ArrowLeft: -0o1, ArrowDown: 0o1, ArrowRight: 0o1 };
+  const tsekeGaweKfe = ( kfe: EventTarget | null ): boolean => kfe instanceof HTMLElement && kfe.matches("input, textarea, select, [contenteditable]");
+  function k2fSkek2Ca3aq( cal: KeyboardEvent ): boolean {
+    if ( cal.ctrlKey || cal.metaKey || cal.altKey || cal.repeat || tsekeGaweKfe(cal.target) ) return false;
+    if ( cal.code === "KeyI" ) { hazegeni.caq2q(); return true; }
+    if ( document.querySelector("kamakuba.a3e") ) return false;
+    const tlunakni = TLUNAKCA3AQ[cal.code];
+    if ( tlunakni !== undefined ) return !Object.keys(TLUNAKCA3AQ).some(kek => ca3aq[kek]) && hazegeni.tlunak(tlunakni);
+    if ( cal.code === "Enter" || cal.code === "NumpadEnter" ) {
+      if ( document.activeElement?.matches("button:focus-visible, a:focus-visible") ) return false;
+      hazegeni.ksir2();
+      return true;
+    }
+    if ( masax2z.supknu() === "h2se" ) return false;
+    if ( cal.code === "KeyE" ) { hazegeni.k2re(); return true; }
+    if ( cal.code === "KeyQ" ) { hazegeni.fu36(); return true; }
+    const k2fe = /^Digit([1-8])$/.exec(cal.code);
+    if ( k2fe ) hazegeni.sukf2q(Number(k2fe[0o1]) - 0o1);
+    return k2fe !== null;
+  }
+
   window.addEventListener("keydown", e => {
+    if ( k2fSkek2Ca3aq(e) ) { e.preventDefault(); return; }
     ca3aq[e.code] = !( e.code === "KeyC" && ( e.ctrlKey || e.metaKey ) );
     if ( [ "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space" ].includes(e.code) ) e.preventDefault();
-    if ( e.code === "KeyE" && !e.repeat ) hazegeni.kama();
     if ( e.code === "KeyM" && !e.repeat ) hazegeni.tlak2Supknu();
-    if ( e.code === "Escape" ) hazegeni.sunta();
     if ( e.code === "Space" ) hazegeni.puha(e.repeat);
   });
+  window.addEventListener("keydown", e => {
+    if ( e.code !== "Escape" ) return;
+    e.stopPropagation();
+    hazegeni.sunta();
+  }, true);
   window.addEventListener("keyup", e => { ca3aq[e.code] = false; });
 
   const k2fCa3aq = () => { for ( const k in ca3aq ) ca3aq[k] = false; };
@@ -157,15 +188,8 @@ export function kf2Hap2d2( hasukf2qani: P2d2Hasukf2qani ): Hap2d2 {
     },
   });
 
-  const laqaziKamaCa12na = () => {
-    vet6limaKama.hidden = !x2paKfe.classList.contains("laqazi");
-  };
-  new MutationObserver(laqaziKamaCa12na).observe(x2paKfe, { attributes: true, attributeFilter: [ "class" ] });
-  laqaziKamaCa12na();
-  vet6limaKama.addEventListener("touchstart", ( e ) => {
-    e.preventDefault();
-    hazegeni.kama();
-  });
+  vet6limaKama.addEventListener("touchstart", ( e ) => { e.preventDefault(); hazegeni.k2re(); });
+  vet6limaFu36.addEventListener("touchstart", ( e ) => { e.preventDefault(); hazegeni.fu36(); });
   vet6limaPuha.addEventListener("touchstart", ( e ) => {
     e.preventDefault();
     vet6limaPuha.setAttribute("aria-pressed", "true");

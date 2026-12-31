@@ -8,5 +8,8 @@ export interface M7xEro {
   vop2: MangxajxVop2;
   haxekuxa: THREE.Vector3;
   kob6cam2: boolean;
+  vem2?: number;
+  fu36sai?: boolean;
+  k2n2Tif?: number;
   vam2m2?: number | null;
 }

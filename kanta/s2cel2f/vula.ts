@@ -32,7 +32,9 @@ export function kf2S2k61o( id: string, tlak2H6w6i?: () => void, tlak2Vasaka?: ()
   h6w6iOxemani.set(id, tlak2H6w6i ? [ tlak2H6w6i ] : []);
   vasakaOxemani.set(id, tlak2Vasaka ? [ tlak2Vasaka ] : []);
 
+  let h6w6ni = false;
   function k2reiVasaka( h6w6ita: boolean ): void {
+    h6w6ni = h6w6ita;
     kfe!.classList.toggle("a3e", h6w6ita);
     if ( kfe!.localName === "kamakuba" ) kfe!.classList.toggle("laqazi", h6w6ita);
     for ( const vasaka of vasakaOxemani.get(id)! ) vasaka();
@@ -43,6 +45,12 @@ export function kf2S2k61o( id: string, tlak2H6w6i?: () => void, tlak2Vasaka?: ()
     if ( stih2Id === id ) stih2Id = null;
     k2reiVasaka(false);
   }
+
+  new MutationObserver(() => {
+    if ( !h6w6ni || kfe.classList.contains("a3e") ) return;
+    if ( stih2Id === id ) stih2Id = null;
+    k2reiVasaka(false);
+  }).observe(kfe, { attributes: true, attributeFilter: [ "class" ] });
 
   const s2k61o: S2k61o = {
     h6w6i(): void {

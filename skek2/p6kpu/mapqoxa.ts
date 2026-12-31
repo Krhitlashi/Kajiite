@@ -13,10 +13,10 @@ export const QOXA: { ruva: Bal2Qoxa; ksaka: string }[] = [
 
 export type QoxaSukf2q = "c2q" | "t6hk2" | "qotawa";
 
-export const QOXASUKF2QJ: { ruva: QoxaSukf2q; kp6te: string; ksaka: string }[] = [
-  { ruva: "c2q", kp6te: "●", ksaka: "qoxaC2q" },
-  { ruva: "t6hk2", kp6te: "◆", ksaka: "qoxaT6hk2" },
-  { ruva: "qotawa", kp6te: "■", ksaka: "qoxaQotawa" },
+export const QOXASUKF2QJ: { ruva: QoxaSukf2q; ksaka: string }[] = [
+  { ruva: "c2q", ksaka: "qoxaC2q" },
+  { ruva: "t6hk2", ksaka: "qoxaT6hk2" },
+  { ruva: "qotawa", ksaka: "qoxaQotawa" },
 ];
 
 export const NALAPSAZY = -0o2000;

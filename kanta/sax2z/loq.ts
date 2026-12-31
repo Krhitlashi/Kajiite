@@ -13,10 +13,22 @@ import { k2fC2w2q, k2fPiedaVaxafa, vaxafaKatamaCatahaq, kf2Vaxafa, kf2KozuTeru }
 import type { PiedaNala, PiedaS2k61o } from "./kata.js";
 import type { Masax2z } from "./masax2z.js";
 import { KAJ2ALIRH6KUNI } from "./s2kaj2.js";
+import type { CsaraKsirani } from "./csara-ksirani.js";
+import type { M7xKama } from "./m7x-kama.js";
+import type { Supknu } from "./supknu.js";
+import type { Zegeni } from "./zegeni.js";
+import type { S2tani } from "../../skek2/qa12ke/b6tem2-kas2kanta.js";
+import type { VepaqSpec } from "../../skek2/hapaq/satalaj/hahunaq.js";
+import type { M7xEro } from "../../skek2/w2ta/m7x/hahunaq.js";
 import { k2fVejaqoKata, kf2VejaqoS2k61o, kf2VejaqoSoza, type VejaqoSoza } from "./vejaqo.js";
 
 const S2K6H6VEJAQO = 0o200;
 const KANTOSOZA = 0o140;
+const KEVH6KUNI = 0o300;
+const KEVKA5IK = 0o2;
+const M7XH6KUNI = 0o250;
+
+interface KevKek { spec: VepaqSpec; tafkaq: number; h6kuni2: number }
 
 export interface KatamaVop2k2we {
   masax2z: Masax2z;
@@ -25,8 +37,10 @@ export interface KatamaVop2k2we {
   hapat6: PiedaNala;
   ca3aq: Record<string, boolean>;
   tsekeSahax: () => boolean;
-  x2paKfe: HTMLElement;
-  catsaraX2pa: ( acik2: string ) => void;
+  csara: CsaraKsirani;
+  zegeni: Zegeni;
+  m7xKama: M7xKama;
+  ku3aPaq: Supknu["ku3aPaq"];
   bal2Qoxa: Bal2Qoxa;
   bal2Pal6: number;
   tboRaqa: ( saxe: { x: number; z: number }, s2k6h6: S2k6h6Raqa ) => void;
@@ -40,7 +54,7 @@ export interface Katama {
 export function kf2Katama( vop2k2we: KatamaVop2k2we ): Katama {
   const {
     masax2z, pieda, nala, hapat6, ca3aq, tsekeSahax,
-    x2paKfe: acik2Kfe, catsaraX2pa: k2fAcik2, bal2Qoxa, bal2Pal6, tboRaqa,
+    csara, zegeni, m7xKama, ku3aPaq, bal2Qoxa, bal2Pal6, tboRaqa,
   } = vop2k2we;
   const { vepaqPudal, hat6keqSak, tlexlefp2saiBero } = nala;
 
@@ -48,6 +62,8 @@ export function kf2Katama( vop2k2we: KatamaVop2k2we ): Katama {
   let seheniSefini = 0o0, seheniKaq = 0o0;
   let kulaKata = false;
   let tahalaqazVek2fe = 0o0;
+  let hakev: KevKek[] = [];
+  let haero: M7xEro[] = [];
 
   // ⟪ j͑ʃ'ɔ ɭl̀ᴜ ſ͕ɭɜ 🧗 📃 ⟫
 
@@ -115,7 +131,7 @@ export function kf2Katama( vop2k2we: KatamaVop2k2we ): Katama {
     masax2z.vejaqoKoto = false;
     masax2z.kmaTsiikeVejaqo = null;
     vaxafaKatamaCatahaq(hapat6, masax2z, raqa.y + masax2z.t2banuL6da, 0o0);
-    acik2Kfe.classList.remove("laqazi");
+    csara.kobe();
   }
 
   function tona( vasakaTif: number, stih2: number ): void {
@@ -277,62 +293,38 @@ export function kf2Katama( vop2k2we: KatamaVop2k2we ): Katama {
 
     if ( kozu && !kula && masax2z.surKOZU && tsekeLaqazbolesai() ) sfx.step();
 
-    tahalaqazVek2fe++;
-    let tsiikeKev = masax2z.kmaTsiikeKev;
-    let tsiikeKanuo = masax2z.kmaTsiikeKanuo;
-    let tsiikeBero = masax2z.kmaTsiikeBero;
-    if ( tahalaqazVek2fe % 0o20 === 0o0 ) {
-      tsiikeKev = null;
-      let tsiikeKevH6kuni2 = 0o300 * 0o300;
-      for ( const kev of vepaqPudal ) {
-        if ( kev.x === 0o0 && kev.z === 0o0 ) {
-          for ( let tafkaqN2k = 0o0; tafkaqN2k < 0o4; tafkaqN2k++ ) {
-            const tafkaq = tafkaqN2k * Math.PI / 0o2;
-            const paqPukazSefini = kev.x + Math.sin(tafkaq) * ( kev.d / 0o2 + 0o140 );
-            const paqPukazL6da = kev.z + Math.cos(tafkaq) * ( kev.d / 0o2 + 0o140 );
-            const h6kuni2 = tikH6kuni2(paqPukazSefini, paqPukazL6da);
-            if ( h6kuni2 < tsiikeKevH6kuni2 ) { tsiikeKevH6kuni2 = h6kuni2; tsiikeKev = kev; masax2z.tikPordaTafkaq = tafkaq; }
-          }
-          continue;
-        }
-        const paqH01elu = Math.sin(kev.rot || 0o0), paqH0sef = Math.cos(kev.rot || 0o0);
-        const paqPukazSefini = kev.x + paqH01elu * ( kev.d / 0o2 + 0o140 ), paqPukazL6da = kev.z + paqH0sef * ( kev.d / 0o2 + 0o140 );
-        const h6kuni2 = tikH6kuni2(paqPukazSefini, paqPukazL6da);
-        if ( h6kuni2 < tsiikeKevH6kuni2 ) { tsiikeKevH6kuni2 = h6kuni2; tsiikeKev = kev; masax2z.tikPordaTafkaq = 0o0; }
-      }
-      masax2z.kmaTsiikeKev = tsiikeKev;
-      tsiikeBero = null;
-      let tsiikeBeroH6kuni2 = 0o250 * 0o250;
-      for ( const m7xEro of tlexlefp2saiBero ) {
-        if ( m7xEro.kob6cam2 ) continue;
-        const h6kuni2 = tikH6kuni2(m7xEro.haxekuxa.x, m7xEro.haxekuxa.z);
-        if ( h6kuni2 < tsiikeBeroH6kuni2 ) { tsiikeBeroH6kuni2 = h6kuni2; tsiikeBero = m7xEro; }
-      }
-      masax2z.kmaTsiikeBero = tsiikeBero;
-    }
-    tsiikeKanuo = null;
+    // ⟪ ſɟɔ˞ᴜ ɽ͑ʃ'ᴜ ʌ ſɭɔ˞ꞇ ɽ͑ʃ'ᴜ }ʃꞇ 📃 ⟫
+    if ( ++tahalaqazVek2fe % 0o20 === 0o0 ) tahalaqazTsiike();
+    let tsiikeKanuo: S2tani | null = null;
     let tsiikeKanuoH6kuni2 = KAJ2ALIRH6KUNI * KAJ2ALIRH6KUNI;
     for ( const kanuo of hat6keqSak ) {
       const h6kuni2 = tikH6kuni2(kanuo.x, kanuo.z);
       if ( h6kuni2 < tsiikeKanuoH6kuni2 ) { tsiikeKanuoH6kuni2 = h6kuni2; tsiikeKanuo = kanuo; }
     }
-    masax2z.kmaTsiikeKanuo = tsiikeKanuo;
-    if ( masax2z.kmaTsiikeKev ) {
-      k2fAcik2(`<span class="catlaq">E</span> ` + skakef("ku3a") + ` ` + paqKsaka(masax2z.kmaTsiikeKev.name, masax2z.kmaTsiikeKev.type));
-      acik2Kfe.classList.add("laqazi");
-    } else if ( tsiikeKanuo && !masax2z.surS2tani ) {
-      k2fAcik2(`<span class="catlaq">E</span> ` + skakef("kamaKaj2"));
-      acik2Kfe.classList.add("laqazi");
-    } else if ( tsiikeBero && !masax2z.surS2tani ) {
-      const kefc2kai = skakef("zeGeq");
-      k2fAcik2(`<span class="catlaq">E</span> ${kefc2kai} ${skakef("m7xPik0")}`);
-      acik2Kfe.classList.add("laqazi");
-    } else if ( masax2z.kmaTsiikeVejaqo ) {
-      k2fAcik2(`<span class="catlaq">${skakef("catlaqKp6Qun2sai")}</span> ${skakef("kamaVejaqo")}`);
-      acik2Kfe.classList.add("laqazi");
-    } else if ( !masax2z.surS2tani ) {
-      acik2Kfe.classList.remove("laqazi");
-    }
+    const kanuoKoto = tsiikeKanuo;
+    csara.catsara([
+      ...hakev.map(( { spec, tafkaq } ) => ( { ca3aq: `kev ${spec.x}|${spec.z}`,
+        ksaka: skakef("ku3a") + " " + paqKsaka(spec.name, spec.type), ksir2: () => ku3aPaq(spec, tafkaq) } )),
+      ...( kanuoKoto ? [ { ca3aq: "kaj2", ksaka: skakef("kamaKaj2"), ksir2: () => zegeni.kaj2(kanuoKoto) } ] : [] ),
+      ...m7xKama.kf2Haksirani(haero),
+      ...( masax2z.kmaTsiikeVejaqo ? [ { ca3aq: "vejaqo", ksaka: skakef("kamaVejaqo"), ca3aqKfe: skakef("catlaqKp6Qun2sai"), ksir2: () => zegeni.puha() } ] : [] ),
+    ]);
+  }
+
+  // ⟨ ſןᴜȝ ʌ ŋᷠɜⅎᶗ‹ 📃 ⟩
+  function tahalaqazTsiike(): void {
+    const tikKev = ( spec: VepaqSpec ): KevKek => {
+      const hatafkaq = spec.x === 0o0 && spec.z === 0o0 ? [ 0o0, 0o1, 0o2, 0o3 ].map(kek => kek * Math.PI / 0o2) : [ 0o0 ];
+      return hatafkaq.map(( tafkaq ) => {
+        const c2w2q = ( spec.rot || 0o0 ) + tafkaq, h6kuni = spec.d / 0o2 + 0o140;
+        return { spec, tafkaq, h6kuni2: tikH6kuni2(spec.x + Math.sin(c2w2q) * h6kuni, spec.z + Math.cos(c2w2q) * h6kuni) };
+      }).reduce(( xaqadi, p2sadi ) => p2sadi.h6kuni2 < xaqadi.h6kuni2 ? p2sadi : xaqadi);
+    };
+    const tikTsiike = <Kek extends { h6kuni2: number }>( hakek: Kek[], h6kuni: number ): Kek[] =>
+      hakek.filter(kek => kek.h6kuni2 < h6kuni * h6kuni).sort(( xaqadi, p2sadi ) => xaqadi.h6kuni2 - p2sadi.h6kuni2);
+    hakev = tikTsiike(vepaqPudal.map(tikKev), KEVH6KUNI).slice(0o0, KEVKA5IK);
+    haero = tikTsiike(tlexlefp2saiBero.filter(ero => !ero.kob6cam2)
+      .map(ero => ( { ero, h6kuni2: tikH6kuni2(ero.haxekuxa.x, ero.haxekuxa.z) } )), M7XH6KUNI).map(kek => kek.ero);
   }
 
   // ⟨ ʃᴜ j͑ʃᴜ ʃɜ 📃 ⟩

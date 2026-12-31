@@ -1,5 +1,39 @@
 // ≺⧼ ſᶘɹ }ʃᴜ 👆 ⧽≻
 
+import { tboBar6q } from "../k2fe/s2cax2l.js";
+
+const N2TANUTIF = 0o1;
+const N2TANUH6KUNI = 0o14;
+
+// ⟨ ſᶘɹ }ʃᴜ ʌ }ʃɹ ɭʃᴜ }ʃw 📃 ⟩
+export function kf2N2tanuTs2na( kfe: HTMLElement, laqazi: ( cal: PointerEvent | MouseEvent ) => void ): void {
+  let tif = 0o0, laqazisai = false, ts2naX = 0o0, ts2naY = 0o0;
+  const h2lTif = (): void => { window.clearTimeout(tif); };
+  kfe.addEventListener("pointerdown", ( cal ) => {
+    h2lTif();
+    laqazisai = false;
+    if ( cal.pointerType === "mouse" ) return;
+    ts2naX = cal.clientX; ts2naY = cal.clientY;
+    tif = window.setTimeout(() => { laqazisai = true; laqazi(cal); }, tboBar6q(N2TANUTIF));
+  });
+  kfe.addEventListener("pointermove", ( cal ) => {
+    if ( Math.hypot(cal.clientX - ts2naX, cal.clientY - ts2naY) > N2TANUH6KUNI ) h2lTif();
+  });
+  for ( const calKsaka of [ "pointerup", "pointercancel", "pointerleave" ] as const ) kfe.addEventListener(calKsaka, h2lTif);
+  kfe.addEventListener("contextmenu", ( cal ) => {
+    cal.preventDefault();
+    h2lTif();
+    if ( !laqazisai ) laqazi(cal);
+    laqazisai = ( cal as PointerEvent ).pointerType === "touch";
+  });
+  kfe.addEventListener("click", ( cal ) => {
+    if ( !laqazisai ) return;
+    laqazisai = false;
+    cal.preventDefault();
+    cal.stopImmediatePropagation();
+  }, true);
+}
+
 export function ts2na(kfe: HTMLElement, hazegeni: {
   tseke?: ( e: PointerEvent ) => boolean;
   ts2naSaxe?: ( e: PointerEvent ) => void;

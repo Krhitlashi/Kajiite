@@ -24,6 +24,8 @@ export interface KreaNalaHasukf2qani {
 const MONDASXLOSILO = "aranis-hanala";
 const AKTIVASXLOSILO = "aranis-kxe-nala";
 export const CXEFANO = "aranis";
+const NALAVOP2CA3AQ = "aranis-ve3aqnala ";
+export const CAQ2QKU1O = "aranis-caq2q";
 
 let aktivaNalaMemoro: { id: string; nala: Nala | null } | null = null;
 
@@ -110,7 +112,46 @@ export function certigiCxefanNala(): Nala {
   return kf2Nala({ id: CXEFANO, ca3aq: "hate2Kaxte" });
 }
 
+// ⟪ j͑ʃ'ɔ ſ̀ȷᴜȝ ꞁȷ̀ᴜꞇ ʌ }ʃᴜ j͐ʃᴜ 📃 ⟫
+
+export function tikCaq2qCa3aq( id: string ): string {
+  return "nala " + id;
+}
+
+export function vefalNalaVop2( id: string, nalaQoxa: string ): unknown {
+  try {
+    return JSON.parse(localStorage.getItem(NALAVOP2CA3AQ + id + " " + nalaQoxa) ?? "null");
+  } catch {
+    return null;
+  }
+}
+
+export function ve3aqNalaVop2( id: string, nalaQoxa: string, vop2: string ): boolean {
+  try {
+    localStorage.setItem(NALAVOP2CA3AQ + id + " " + nalaQoxa, vop2);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function k2reiNalaVop2( id: string, xemaId?: string ): void {
+  try {
+    const xaqadiCa3aq = NALAVOP2CA3AQ + id + " ";
+    for ( const ca3aq of Object.keys(localStorage).filter(kek => kek.startsWith(xaqadiCa3aq)) ) {
+      if ( xemaId === undefined ) localStorage.removeItem(ca3aq);
+      else localStorage.setItem(NALAVOP2CA3AQ + xemaId + " " + ca3aq.slice(xaqadiCa3aq.length), localStorage.getItem(ca3aq)!);
+    }
+    const hacaq2q = JSON.parse(localStorage.getItem(CAQ2QKU1O) ?? "{}") as Record<string, unknown>;
+    if ( !( tikCaq2qCa3aq(id) in hacaq2q ) ) return;
+    if ( xemaId === undefined ) delete hacaq2q[tikCaq2qCa3aq(id)];
+    else hacaq2q[tikCaq2qCa3aq(xemaId)] = hacaq2q[tikCaq2qCa3aq(id)];
+    localStorage.setItem(CAQ2QKU1O, JSON.stringify(hacaq2q));
+  } catch {}
+}
+
 export function h2liNala( id: string ): void {
+  k2reiNalaVop2(id);
   skribiHanala(vefalHanala().filter(m => m.id !== id));
   if ( vefalAktivanId() === id ) h2liAktivan();
 }
@@ -134,6 +175,7 @@ export function duobligiNala( id: string ): Nala | null {
   };
   hanala.splice(vecax2l + 0o1, 0o0, xema);
   skribiHanala(hanala);
+  k2reiNalaVop2(id, xema.id);
   return xema;
 }
 

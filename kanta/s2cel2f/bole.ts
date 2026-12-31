@@ -3,6 +3,7 @@
 import { tsiinanusabosaiLaqazbolesain, tsekeLaqazbolesai, tsiinanusabosaiFamaf, tsekeFamaf, autoSaxei, registriPostLaqazbolesai } from "../../skek2/bole/bole-s2t2bakano.js";
 import { veqapahakani, b6tem2Swikez, cutluSwikez, tsekeVeqapahakani } from "../../skek2/bole/swikez/cagaqi.js";
 import { k2reiVacepu } from "../gawe/baskakefani.js";
+import { tlak2Kix2, type Kix2Ca3aq } from "./kix2-12na.js";
 import { HASWIKEZ } from "../../skek2/bole/swikez/s2kanta.js";
 
 export interface Bole {
@@ -22,9 +23,7 @@ function kf2Bole(): Bole {
 
   function kf2Ca12na( ca12na: HTMLElement, kxe: boolean ): void {
     ca12na.setAttribute("aria-pressed", String(kxe));
-    const tikKsaka = ca12na.dataset.kp6teLaqazi;
-    const kobeKsaka = ca12na.dataset.kp6teNece3e;
-    if ( tikKsaka && kobeKsaka ) ca12na.textContent = kxe ? tikKsaka : kobeKsaka;
+    if ( ca12na.dataset.kix2 ) tlak2Kix2(ca12na, ca12na.dataset.kix2 as Kix2Ca3aq, !kxe);
   }
 
   function k2fCa12na(): void {
