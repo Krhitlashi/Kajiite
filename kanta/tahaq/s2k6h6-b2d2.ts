@@ -1,12 +1,13 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ j͑ʃɹ ſɭэ ֭ſɭэ ʌ ʃɹ ɭ(ɹ 🌍 ⧽≻
 
 import * as THREE from "three";
+import { kuqaCatahaqRaqa, kuqaLaqazisai, kuqaUnihaqoxa } from "../../skek2/p6kpu/kuqa-kozu.js";
 import { C2QTSIQ, S2K6H6PAL6, tikS2k6h6Hasost2, type S2k6h6Sost2 } from "../nala/s2k6h6.js";
 
 const S2K6H6L6DA = 0o40000;
 
 export interface S2k6h6B2d2 {
-  tlak2( plosteq: number ): readonly S2k6h6Sost2[];
+  tlak2( plosteq: number, kozuRaqa: { raqa: number; kaq: number } ): readonly S2k6h6Sost2[];
   k2f( k2fTsiike: () => void, k2reiCatahaq: ( raqa: number, kaq: number ) => void ): void;
 }
 
@@ -31,6 +32,9 @@ export function kf2S2k6h6B2d2( hasukf2qani: S2k6h6B2d2Hasukf2qani ): S2k6h6B2d2 
   const saxeRaqa = new THREE.Vector3(), saxeBasabo = new THREE.Quaternion();
   const sunaRaqa = new THREE.Vector3(), sunaSost2 = new THREE.Vector3(), sprajtoRaqa = new THREE.Vector3();
   const BASABO = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0o0, 0o1, 0o0), Math.PI);
+  const KUQARAQA = new THREE.Vector3(), C2TAVEK2FE = 0o4, C2TAKA5IK = S2K6H6PAL6 / C2TAVEK2FE;
+  const HAC2TARAQA = Array.from({ length: C2TAVEK2FE * C2TAVEK2FE }, ( hax2, kek ): [ number, number ] => [
+    C2QTSIQ[0o0] + ( kek % C2TAVEK2FE + 0o1/0o2 ) * C2TAKA5IK, C2QTSIQ[0o1] + ( Math.floor(kek / C2TAVEK2FE) + 0o1/0o2 ) * C2TAKA5IK ]);
   let hasost2: S2k6h6Sost2[] = [], hakix2: S2k6h6Sost2[] = [], kxe: S2k6h6Sost2 | null = null;
 
   const tboRaqa = ( oxemani: THREE.Vector3, saxe: THREE.Vector3, sost2: S2k6h6Sost2 | null ): void => {
@@ -82,8 +86,12 @@ export function kf2S2k6h6B2d2( hasukf2qani: S2k6h6B2d2Hasukf2qani ): S2k6h6B2d2 
     }
   };
 
-  function tlak2( plosteq: number ): readonly S2k6h6Sost2[] {
-    hasost2 = tikS2k6h6Hasost2(catahaq.position.x, catahaq.position.z, plosteq);
+  function tlak2( plosteq: number, kozuRaqa: { raqa: number; kaq: number } ): readonly S2k6h6Sost2[] {
+    const h6kuniRaqa = catahaq.position.x - kozuRaqa.raqa, h6kuniKaq = catahaq.position.z - kozuRaqa.kaq;
+    hasost2 = tikS2k6h6Hasost2(kozuRaqa.raqa, kozuRaqa.kaq, plosteq).map(( { raqa, kaq, basabo } ) => {
+      const k6ne = basabo ? -0o1 : 0o1;
+      return { raqa: raqa + h6kuniRaqa * k6ne, kaq: kaq + h6kuniKaq * k6ne, basabo };
+    });
     return hasost2;
   }
 
@@ -97,7 +105,8 @@ export function kf2S2k6h6B2d2( hasukf2qani: S2k6h6B2d2Hasukf2qani ): S2k6h6B2d2 
       if ( sost2.basabo ) catahaq.quaternion.premultiply(BASABO);
       catahaq.updateMatrixWorld();
       kuba.setFromProjectionMatrix(qox2n2k.multiplyMatrices(catahaq.projectionMatrix, catahaq.matrixWorldInverse));
-      return kuba.intersectsBox(c2ta);
+      const kuqaRaqa = KUQARAQA.copy(kuqaUnihaqoxa.value as THREE.Vector3).applyMatrix4(catahaq.matrixWorld);
+      return HAC2TARAQA.some(( [ raqa, kaq ] ) => kuqaLaqazisai(kuba, raqa, kaq, C2TAKA5IK, kuqaRaqa));
     });
     catahaq.position.copy(saxeRaqa);
     catahaq.quaternion.copy(saxeBasabo);
@@ -114,7 +123,10 @@ export function kf2S2k6h6B2d2( hasukf2qani: S2k6h6B2d2Hasukf2qani ): S2k6h6B2d2 
     // ⟨ ֭ſɭэ ſɭw }ʃꞇ ʌ ſɟɔ˞ᴜ ɽ͑ʃ'ᴜ 📃 ⟩
     const hatKxe = [ ...hakix2, null ].map(( sost2 ) => {
       tboRaqa(catahaq.position, saxeRaqa, sost2);
-      return { sost2, h6kuni: c2ta.distanceToPoint(catahaq.position) };
+      catahaq.quaternion.copy(saxeBasabo);
+      if ( sost2?.basabo ) catahaq.quaternion.premultiply(BASABO);
+      catahaq.updateMatrixWorld();
+      return { sost2, h6kuni: sost2 ? c2ta.distanceToPoint(kuqaCatahaqRaqa(catahaq, KUQARAQA.setY(0o0))) : 0o0 };
     }).sort(( xaqadi, siraq ) => siraq.h6kuni - xaqadi.h6kuni);
     try {
       for ( const [ kek, { sost2 } ] of hatKxe.entries() ) {

@@ -16,7 +16,7 @@ import { vepaqKekufxeso } from "../../../skek2/w2ta/kubes.js";
 import { kf2S2tani, S2tani } from "../../../skek2/qa12ke/b6tem2-kas2kanta.js";
 import { vepaqS2qena } from "../../../skek2/pudal/hamaz.js";
 import type { S2qena } from "../../../skek2/pudal/hamaz.js";
-import { vepaqKrasesxagxon, SXIPANIVELOJ, SXIPATIERO } from "../../../skek2/hapaq/krasesxagxa-kosmosxipo.js";
+import { vepaqKrasesxagxon, KASEXAZL6DA } from "../../../skek2/hapaq/krasesxagxa-kosmosxipo.js";
 import type { Krasesxagxo } from "../../../skek2/hapaq/krasesxagxa-kosmosxipo.js";
 import { vefalSoqte } from "../../../skek2/hasoqte/hasoqte.js";
 import type { Neq2qObjekto } from "./hahunaq.js";
@@ -68,13 +68,11 @@ export function vepaqNeq2qnHatoxemani(
       if ( !tsasaSukf2q(zace.x, zace.z) ) continue;
       hat6keqSak.push(kf2S2tani(qena, zace.x, zace.z, zace.s2sabo ?? 0o0, oraPukek,
         tsasaVem2Fn(zace.x, zace.z), zace.haxe === "satala" ? "satala" : "kozunu"));
-    } else if ( zace.pudal === "hxeuxfo" || zace.pudal === "hxeuxfoPa12" ) {
+    } else if ( zace.pudal === "hxeuxfo" || zace.pudal === "hxeuxfoPa12" || zace.pudal === "hxeuxfoC2na" || zace.pudal === "caqa1asa" ) {
     } else if ( zace.pudal === "kekufxeso" ) {
       vepaqKekufxeso(qena, [ { x: zace.x, z: zace.z, s2sabo: zace.s2sabo ?? 0o0 } ], l6daFn, oraPukek);
     } else if ( zace.pudal === "spacosxipo" ) {
-      const spacoSupraStacio = HAVEM2K2FE.ka5asexazxipo * 0o332
-        + SXIPANIVELOJ * SXIPATIERO + 0o400;
-      const spacoL6da = l6daFn(zace.x, zace.z) + spacoSupraStacio;
+      const spacoL6da = l6daFn(zace.x, zace.z) + KASEXAZL6DA;
       hatsaaf6k6k.push(vepaqKrasesxagxon(qena, zace.x, spacoL6da, zace.z, oraPukek, eniraPukek));
     } else if ( zace.pudal === "qaman2" || zace.pudal === "kawuk2" || zace.pudal === "kap2"
         || zace.pudal === "geqqa" || zace.pudal === "kasafeo" || zace.pudal === "ka5asexaz" ) {

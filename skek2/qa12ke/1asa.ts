@@ -265,7 +265,7 @@ function kf2M2m2Jufu(qan2k: number[], sefini: number, l6da: number, vepat6niKek:
   return m2m2Hac;
 }
 
-function kf2Pukek1asa(qena: THREE.Scene, k6liqita = false): THREE.ShaderMaterial {
+export function kf2Pukek1asa(qena: THREE.Scene, k6liqita = false): THREE.ShaderMaterial {
 
   const cana = qena.userData.canaajUnihaqoxa as CanaUnihaqoxa | undefined;
   const k6liqHaxekuxa = k6liqita ? "attribute vec3 aM2m2Jufu;\nattribute vec3 aCu3u;\nvarying vec3 vM2m2Jufu;\nvarying vec3 vCu3u;\n" : "";
@@ -318,7 +318,7 @@ function kf2Pukek1asa(qena: THREE.Scene, k6liqita = false): THREE.ShaderMaterial
 
         vec3 ofsetHaxekuxa = position + normal * l6daOfxeto * 64.0;
         vec4 mvPosition = modelViewMatrix * vec4(ofsetHaxekuxa, 1.0);
-        gl_Position = projectionMatrix * mvPosition;
+        gl_Position = projectionMatrix * vec4( kozuKuqa( mvPosition.xyz ), 1.0 );
         #include <fog_vertex>
       }
     `,

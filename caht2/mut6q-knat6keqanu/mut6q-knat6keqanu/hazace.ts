@@ -11,6 +11,7 @@ import { vepaqPaq } from "../../../skek2/hapaq/satalaj-hapaq.js";
 import { HAVEM2K2FE } from "../../../skek2/hapaq/satalaj/hahunaq.js";
 import { vepaqHxeuxfoHatoxemani } from "../../../skek2/hapaq/hx0xfa/hahufwuk2.js";
 import { vepaqKekufxeso } from "../../../skek2/w2ta/kubes.js";
+import { vepaqCaqa1asa } from "../../../skek2/w2ta/caqa1asa.js";
 import { vepaqKrasesxagxon } from "../../../skek2/hapaq/krasesxagxa-kosmosxipo.js";
 import { vepaqQacel2 } from "../../../skek2/pudal/xa3e/halam2v/qacel2.js";
 import { vepaqLarika } from "../../../skek2/pudal/xa3e/hataksal.js";
@@ -54,9 +55,11 @@ export const OxemaniHunaqCsaRa: Record<string, { ksaka: string; weh2: string }> 
   ka5asexaz:       { ksaka: "ſɭᴜ ſɭˬᴜ j͑ʃɔ ı],ᴜƴ 🚀",     weh2: "#c8c8c8" },
   hxeuxfo:      { ksaka: "֭ſɭwʞ ᶅſw ſɭɹ 🏮",      weh2: "#d8b068" },
   hxeuxfoPa12: { ksaka: "֭ſɭwʞ ᶅſw ſɭɹ ʌ ſɭэ ŋᷠɹ 🏮", weh2: "#b8c8c8" },
+  hxeuxfoC2na: { ksaka: "ſɟɹ }ʃᴜ ʌ ֭ſɭwʞ 🏮", weh2: "#b84050" },
+  caqa1asa:    { ksaka: "ſɟᴜ ſ͕ɭᴜ ſᶘᴜ j͑ʃᴜ ⛲", weh2: "#4888e0" },
   kekufxeso:   { ksaka: "ſɭᴜ ſןɜ ⭐",   weh2: "#60a0b8" },
   s2kaj2:        { ksaka: "ſᶘᴜ j͑ʃᴜ ｡ ſɭᴜ 🛶",      weh2: "#c8b890" },
-  spacosxipo:   { ksaka: "}ʃᴜ j͐ʃᴜ ｡ ſɟᴜ 🚀", weh2: "#d8b068" },
+  spacosxipo:   { ksaka: "ſɭᴜ j͑ʃɔ ı],ᴜƴ 🛰️", weh2: "#d8b068" },
 };
 const OxemaniBestoHunaqCsaRa = [ "Liixkupukai", "Liixcaxlefai", "Pleŭrobrakia", "Tq2wa", "Tolxu" ];
 const OxemaniHasoqteCsaRa = [ "ſɭɜ ɭʃᴜ", "ſɭэ ſ͕ɭᴜ", "ſɭᴜ ſןɜ", "ſɟᴜ ꞁȷ̀ᴜ", "ſᶘᴜ j͑ʃᴜ", "j͑ʃɹ ı],w", "ſᶘꞇ ɭl̀ɔ", "ſɭɜ ı],ᴜ", "ſɭᴜ ſןᴜ", "ſᶘᴜ j͑ʃᴜ ʌ ſɭɜ" ];
@@ -355,6 +358,10 @@ function vepaqOxemani(hate2: THREE.Object3D, Oxemani: Neq2qObjekto, hasukf2qani:
     } else {
       vepaqHxeuxfoHatoxemani(temp, [ { x: Oxemani.x, z: Oxemani.z, y: L6DaH(Oxemani.x, Oxemani.z), s2sabo: Oxemani.s2sabo ?? Math.PI / 0o4 } ], dioritaPukek(), ORAPUKEK);
     }
+  } else if ( Oxemani.pudal === "hxeuxfoC2na" ) {
+    vepaqHxeuxfoHatoxemani(temp, [ { x: Oxemani.x, z: Oxemani.z, y: L6DaH(Oxemani.x, Oxemani.z), s2sabo: Oxemani.s2sabo ?? 0o0, qoxa: "c2na" } ], dioritaPukek(), ORAPUKEK);
+  } else if ( Oxemani.pudal === "caqa1asa" ) {
+    vepaqCaqa1asa(temp, [ { x: Oxemani.x, z: Oxemani.z, s2sabo: Oxemani.s2sabo, p6zukani: KuMuS2k61o } ], L6DaH, dioritaPukek(), kf2T6hnaPukek());
   } else if ( Oxemani.pudal === "kekufxeso" ) {
     vepaqKekufxeso(temp, [ { x: Oxemani.x, z: Oxemani.z, s2sabo: Oxemani.s2sabo ?? 0o0 } ], L6DaH, ORAPUKEK);
   }
@@ -525,7 +532,7 @@ export function tlak2OxemaniS2HaCsaRa(): void {
   } else if ( KuMuS2k61o === "s2kaj2" ) {
   html += glitilo("j͑ʃɹ j͑ʃᴜ ʃɜ", "s2sabo", -0o315/0o100, 0o315/0o100, 0o1/0o20, " rad");
   html += masukf2q("ſɭᴜ ſןᴜ ɭʃᴜ", "haxe", OxemaniKanuoHaxeCsaRa);
-  } else if ( OxemaniKonstruCsaRa[KuMuS2k61o] || KuMuS2k61o === "hxeuxfo" || KuMuS2k61o === "hxeuxfoPa12" || KuMuS2k61o === "kekufxeso" ) {
+  } else if ( OxemaniKonstruCsaRa[KuMuS2k61o] || KuMuS2k61o === "hxeuxfo" || KuMuS2k61o === "hxeuxfoPa12" || KuMuS2k61o === "hxeuxfoC2na" || KuMuS2k61o === "caqa1asa" || KuMuS2k61o === "kekufxeso" ) {
   html += glitilo("j͑ʃɹ j͑ʃᴜ ʃɜ", "s2sabo", 0o0, 0o311/0o40, 0o1/0o20, " rad");
   }
   oxemaniS2HaCsaRa.innerHTML = html;

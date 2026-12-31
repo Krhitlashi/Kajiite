@@ -1,4 +1,5 @@
 // ≺⧼ ſɟᴜ ſɟɹ ᶅſɹƽ ꞁȷ̀ᴜꞇ ʌ ſɟᴜƽ ꞁȷ̀ᴜ }ʃꞇ ʌ ֭ſɭᴜ ֭ſɭw ſȷп́w ſɭɹ 🏮 ⧽≻
+import type { HxeuxfaQoxa } from "../../../skek2/hapaq/hx0xfa/hahunaq.js";
 import { VepaqSpec } from "../../../skek2/hapaq/satalaj/hahunaq.js";
 import { l6da, tsasa, tsasaVem2 } from "../mut6q-soza.js";
 import { kradaPunkto } from "../krado.js";
@@ -9,6 +10,7 @@ export interface TsijeQar {
   y: number;
   s2sabo?: number;
   grupSost2?: [ number, number ];
+  qoxa?: HxeuxfaQoxa;
 }
 
 export type LampTlunakani = ( raqa: number, kaq: number, kozunuHal6da?: number, s2sabo?: number,

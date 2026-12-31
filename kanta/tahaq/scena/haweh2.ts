@@ -4,6 +4,13 @@ import type { Vet6lima, Vet6Kcakca } from "./hahunaq.js";
 
 export const MAHAVEM2 = 0o1/0o20000;
 export const HATAVEM2 = 0o7/0o100000;
+// ⟨ ſɭᴜ j͑ʃɔ ı],ᴜƴ 🛰️ ⟩
+export const SEXAZSAXE = 0o5000;
+export const SEXAZTERU = 0o30000;
+export const SEXAZMAHA = 0o3/0o20, SEXAZMAHAKUQA = 0o1/0o2;
+export const SEXAZ1ASA = new THREE.Color(0x3880b8);
+export const SEXAZPLOSTEQ = 0o500000;
+
 export const MAHAVEM2BA = Math.min(MAHAVEM2, HATAVEM2);
 
 export function mahaH6kuni( vem2: number, kobeso = 0o3776/0o4000 ): number {

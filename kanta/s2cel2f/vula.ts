@@ -14,6 +14,11 @@ const h6w6iOxemani = new Map<string, ( () => void )[]>();
 const vasakaOxemani = new Map<string, ( () => void )[]>();
 let stih2Id: string | null = null;
 let tlakakaiId: string | null = null;
+let ca12naP2sa = false;
+
+export function k2reiRaqaSaxe( kfe: Element ): void {
+  kfe.querySelector(":scope > maxema")?.scrollTo(0o0, 0o0);
+}
 
 export function kf2S2k61o( id: string, tlak2H6w6i?: () => void, tlak2Vasaka?: () => void ): S2k61o {
   const kxe = s2k61oBal2.get(id);
@@ -29,6 +34,7 @@ export function kf2S2k61o( id: string, tlak2H6w6i?: () => void, tlak2Vasaka?: ()
 
   function k2reiVasaka( h6w6ita: boolean ): void {
     kfe!.classList.toggle("a3e", h6w6ita);
+    if ( kfe!.localName === "kamakuba" ) kfe!.classList.toggle("laqazi", h6w6ita);
     for ( const vasaka of vasakaOxemani.get(id)! ) vasaka();
   }
 
@@ -49,6 +55,7 @@ export function kf2S2k61o( id: string, tlak2H6w6i?: () => void, tlak2Vasaka?: ()
         tlakakaiId = null;
       }
       stih2Id = id;
+      if ( !ca12naP2sa ) k2reiRaqaSaxe(kfe!);
       k2reiVasaka(true);
       for ( const f of h6w6iOxemani.get(id)! ) f();
     },
@@ -58,7 +65,9 @@ export function kf2S2k61o( id: string, tlak2H6w6i?: () => void, tlak2Vasaka?: ()
       if ( stih2Id === id ) stih2Id = null;
       tlakakaiId = null;
       k2reiVasaka(false);
+      ca12naP2sa = true;
       if ( ca12na ) s2k61oBal2.get(ca12na)?.h6w6i();
+      ca12naP2sa = false;
     },
     kobe,
     tsekeH6w6ita: () => kfe!.classList.contains("a3e"),

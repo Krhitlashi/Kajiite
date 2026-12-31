@@ -2,7 +2,7 @@
 import * as THREE from "three";
 import { kf2QoxaK6h6, kf2K6h6Tanek, kf2K6h6Hapukek, type Kas2kantaQoxaK6h6 } from "./hak6h6/habakawe-katoma.js";
 import { tlunakC2qHakek, flakK6h6Qoxa, kf2FlakHavem2, P2SOMANIC2Q, type C2qKek } from "./hak6h6/hac2q.js";
-import { kf2NivelanS2qena, kf2KanaqL6daSakp6scasai,
+import { kf2NivelanS2qena, kf2KanaqL6daSakp6scasai, kf2SakL6da, F2KSAHAK,
   type K6h6Truo } from "./hak6h6/havem2.js";
 import { K6H6ABORDASEFINI, K6H6ASEFINI,
   K6H6ATRUAP2SOMANI, K6H6AKMARL6DA, STUPARISERO, surGrid } from "./hak6h6/havecax2l.js";
@@ -86,12 +86,20 @@ function h6kuniAlK6h6( n2k: readonly ( readonly [ number, number ] )[],
   return plosteq;
 }
 
+const KEKUPSAZ = [ [ 0o0, 0o0 ], [ 0o1, 0o0 ], [ -0o1, 0o0 ], [ 0o0, 0o1 ], [ 0o0, -0o1 ] ];
+
+// ⟨ ſȷɹƽ ʌ }ʃɹƽ 📃 ⟩
+function kf2F2kL6da( sahak: number ): number {
+  return Math.min(sahak, 0o600) / F2KSAHAK + Math.max(0o0, sahak - 0o600);
+}
+
 function kf2KozuL6da(
   ne1anesai: ( pukazSefini: number, pukazL6da: number ) => number,
   n2k: readonly ( readonly [ number, number ] )[],
   haveb6kek: readonly ( readonly [ number, number ] )[],
   tap2L6da: ( pukazSefini: number, pukazL6da: number ) => number,
-  p2somani: number
+  p2somani: number,
+  psazSukf2q: ( pukazSefini: number, pukazL6da: number ) => number
 ): ( pukazSefini: number, pukazL6da: number ) => number {
 
   const haqar = haveb6kek.map(([ kx, kz ]) => {
@@ -108,8 +116,10 @@ function kf2KozuL6da(
       if ( h6kuniKek > K6H6ATRUAP2SOMANI + 0o2000 ) continue;
       const tap2L6daKek = tap2L6da( haqarKek.x, haqarKek.z );
       const margxo = Math.max(0o0, h6kuniKek - K6H6ATRUAP2SOMANI);
-      psaz = Math.max(psaz, tap2L6daKek - margxo);
-      teru = Math.min(teru, tap2L6daKek + margxo);
+      psaz = Math.max(psaz, tap2L6daKek - kf2F2kL6da(margxo));
+      teru = Math.min(teru, Math.max(tap2L6daKek + kf2F2kL6da(margxo),
+        Math.min(tap2L6daKek + margxo, Math.max(...KEKUPSAZ.map(( [ raqa, kaq ] ) =>
+          psazSukf2q(pukazSefini + raqa * p2somani, pukazL6da + kaq * p2somani))) + K6H6AKMARL6DA)));
     }
 
     const tseuni = psaz <= teru
@@ -212,8 +222,10 @@ export function vepaqHak6h6(qena: THREE.Scene,
     const hasiitsii = kf2K6h6Tanek(def.w, teruPukek, bordaPukek);
     const p6scaP2somani = kf2EksteranP2somani(hasiitsii);
     const defAlt = def.xaha === true
-      ? kf2KozuL6da(krudaAlt, def.pts, haveb6kek, tap2L6daJeVeb6kek, p6scaP2somani)
+      ? kf2KozuL6da(krudaAlt, def.pts, haveb6kek, tap2L6daJeVeb6kek, p6scaP2somani,
+        ( pukazSefini, pukazL6da ) => Math.max(mut6qSukf2q(pukazSefini, pukazL6da), tsasaSukf2q?.(pukazSefini, pukazL6da) ?? -Infinity))
       : krudaAlt;
+    if ( def.xaha === true ) def.kozuL6da = defAlt;
     const defT6lima = def.mut6qSukf2q ?? psazSukf2q;
     kapoHal6da.set( def, { saxeni: null, tlakak: null } );
     const kf2K6h6Tlakak = ( saxeni: number | null, tlakakani: number | null ): void => {
@@ -308,7 +320,7 @@ export function vepaqHak6h6(qena: THREE.Scene,
         akumSahakani += sahakani2;
       }
     }
-    const hacaqasahax = s2qena ? kf2KanaqL6daSakp6scasai(s2qena, hah6k6) : [];
+    const hacaqasahax = s2qena ? kf2KanaqL6daSakp6scasai(s2qena, hah6k6, p6scaP2somani, mut6qSukf2q) : [];
 
     const flakHavem2 = kf2FlakHavem2(def.pts, haveb6kek, p6scaP2somani);
     let akum = 0o0;
@@ -332,7 +344,7 @@ export function vepaqHak6h6(qena: THREE.Scene,
 
       c2qjHakek.push({ x: cutlu[ 0o0 ], z: cutlu[ 0o1 ],
         sost2: Math.atan2(u1z - u2z, u1x - uiix), gamo: tafkaq,
-        teru: s2qena ? s2qena.l6daJe(akum)
+        teru: s2qena ? kf2SakL6da(hacaqasahax, akum) ?? s2qena.l6daJe(akum)
           : defAlt(cutlu[ 0o0 ], cutlu[ 0o1 ]) + K6H6AKMARL6DA,
         p2somani: def.w / 0o2, p6sca: p6scaP2somani });
     }
@@ -346,7 +358,7 @@ export function vepaqHak6h6(qena: THREE.Scene,
       const ndx = ( n2kTlakakSefini - n2kSaxeSefini ) / sahakani, ndz = ( n2kTlakakL6da - n2kSaxeL6da ) / sahakani;
       const flakKatoma: Kas2kantaQoxaK6h6 = { ...habakaweKatoma, tlunakani(zace, pukek, qox2n2k) {
         zace.applyMatrix4(qox2n2k);
-        flakK6h6Qoxa(zace, def.pts[ptsKek], def.pts[ptsKek + 0o1], flakHavem2[ptsKek] ?? 0o0, flakHavem2[ptsKek + 0o1] ?? 0o0);
+        flakK6h6Qoxa(zace, def.pts[ptsKek], def.pts[ptsKek + 0o1], flakHavem2[ptsKek] ?? 0o0, flakHavem2[ptsKek + 0o1] ?? 0o0, saxeni);
         habakaweKatoma.tlunakani(zace, pukek, FLAKQOX2N2K);
       } };
       for ( const [ h6kuniSaxe, h6kuniTlakak, vepaquPec ] of kf2SegmentajnHakek(n2kSaxeSefini, n2kSaxeL6da, n2kTlakakSefini, n2kTlakakL6da, sahakani, haveb6kek) ) {

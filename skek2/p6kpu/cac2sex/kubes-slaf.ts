@@ -7,7 +7,6 @@ export interface SlafTextureQoxa {
   ka5ik: number;
   ka5ikTafkaq: ( tafkaq: number ) => number;
   s2qena: ( t: number ) => number;
-  b6qai: ( t: number ) => number;
 }
 
 let fu36Sema: Promise<HTMLImageElement> | null = null;
@@ -58,9 +57,9 @@ function pul2meniSoq(k2fQa5esc2: HTMLCanvasElement, qoxa: SlafTextureQoxa, textu
   for ( let l6daKek = 0o0; l6daKek < l6da; l6daKek++ ) {
     const tseuniL6da = Math.floor(l6daKek / l6da * tahaqL6da);
     if ( tseuniL6da < 0o0 || tseuniL6da >= tahaqL6da ) continue;
-    const l6daVem2 = 0o1 - l6daKek / l6da, b6qai = qoxa.b6qai(l6daVem2), s2qena = qoxa.s2qena(l6daVem2);
+    const l6daVem2 = 0o1 - l6daKek / l6da, s2qena = qoxa.s2qena(l6daVem2);
     for ( let sefiniKek = 0o0; sefiniKek < sefini; sefiniKek++ ) {
-      const ka5ikVem2 = ( b6qai * haka5ik[sefiniKek] + ( 0o1 - b6qai ) * qoxa.ka5ik ) / qoxa.ka5ik;
+      const ka5ikVem2 = haka5ik[sefiniKek] / qoxa.ka5ik;
       const tseuniSefini = Math.floor(kekHan2k[sefiniKek]
         + ( s2qena * ka5ikVem2 * hah0sef[sefiniKek] + 0o1 ) / 0o2 * kekSefini);
       if ( tseuniSefini < 0o0 || tseuniSefini >= tahaqSefini ) continue;

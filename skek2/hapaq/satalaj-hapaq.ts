@@ -7,12 +7,13 @@ import { kf2CibeKen2qQoxa, kf2F2kQan2k, kf2Xiix2qQan2k } from "../p6kpu/haqoxa.j
 import { tlunakKofaMangx, KEHUWEH2 } from "../w2ta/kofa.js";
 import { tlunakKu3aKev } from "./satalaj/c2h2.js";
 import { tlunakPilolCah6k6, fenestraMargxeno, fenestraPukek } from "./satalaj/cah6k6.js";
-import { kf2S2saboTavolon, MURAKLINO, SANKTEJABAZPA12L6DA,
-  SANKTEJABAZPA12KROMO } from "./satalaj/haqoxa.js";
+import { kf2S2saboTavolon, MURAKLINO, SANKTEJABAZPA12KROMO } from "./satalaj/haqoxa.js";
 import { tlunakT6hk2Peqeni, tlunakKofaKukaz } from "./satalaj/hac2nu.js";
 import { tlunakTsiitani12q } from "./satalaj/cel2nu.js";
 import { paqPukek, TIPARO, type VepaqSpec } from "./satalaj/hahunaq.js";
 import { tlunakSexieanKaatse } from "./satalaj/fasw2d2.js";
+import { BAZPA12TSIITANI, kf2Bazpa12Qoxa } from "./satalaj/bazpa12.js";
+import { tlunakHas2tas } from "./satalaj/has2tas.js";
 
 export interface TavolaVem2 { y: number; hw: number; hd: number; }
 
@@ -29,7 +30,7 @@ export function hatanekHavem2(w: number, d: number, tiers: number, b6k61oL6da: n
 }
 
 const hatanekKashmemoroj = new Map<string, { hatu5ekani1el2sai: THREE.BufferGeometry; hajoqa: THREE.BufferGeometry }>();
-function hatanekHavecax2lani(w: number, d: number, tiers: number, b6k61oL6da: number): { hatu5ekani1el2sai: THREE.BufferGeometry; hajoqa: THREE.BufferGeometry } {
+function hatanekHavecax2lani(w: number, d: number, tiers: number, b6k61oL6da: number, bazpa12: boolean): { hatu5ekani1el2sai: THREE.BufferGeometry; hajoqa: THREE.BufferGeometry } {
   const s2sabo = MURAKLINO;
   const murajHavecax2lani: THREE.BufferGeometry[] = [], joqajHavecax2lani: THREE.BufferGeometry[] = [];
   const havem2 = hatanekHavem2(w, d, tiers, b6k61oL6da);
@@ -42,7 +43,7 @@ function hatanekHavecax2lani(w: number, d: number, tiers: number, b6k61oL6da: nu
     const tanek = kf2S2saboTavolon(hw, hd, hw - s2sabo, hd - s2sabo, b6k61oL6da,
       [ teruK6liq, subaK6liq ]);
     tanek.translate(0o0, y + b6k61oL6da / 0o2, 0o0); murajHavecax2lani.push(tanek);
-    for ( const sX of [ -0o1, 0o1 ] ) for ( const sZ of [ -0o1, 0o1 ] ) tlunakTsiitani12q(joqajHavecax2lani, sX * hw, sZ * hd, y, y + b6k61oL6da, sX, sZ, true, s2sabo);
+    for ( const sX of [ -0o1, 0o1 ] ) for ( const sZ of [ -0o1, 0o1 ] ) tlunakTsiitani12q(joqajHavecax2lani, sX * hw, sZ * hd, y, y + b6k61oL6da, sX, sZ, s2sabo, bazpa12 && i === 0o0 ? BAZPA12TSIITANI : undefined);
     tlunakKofaKukaz(joqajHavecax2lani, hw, hd, y, s2sabo, b6k61oL6da);
   }
   return { hatu5ekani1el2sai: vakox2qKefoHakek(murajHavecax2lani), hajoqa: vakox2qKefoHakek(joqajHavecax2lani) };
@@ -51,7 +52,7 @@ export function bokTavolajnQoxaKefoujn(typeKey: string, w: number, d: number, ti
   const ca3aq = typeKey + "|" + tiers + "|" + w + "|" + d + "|" + b6k61oL6da;
   let g = hatanekKashmemoroj.get(ca3aq);
   if ( !g ) {
-    g = hatanekHavecax2lani(w, d, tiers, b6k61oL6da);
+    g = hatanekHavecax2lani(w, d, tiers, b6k61oL6da, typeKey === "qaman2");
     hatanekKashmemoroj.set(ca3aq, g);
   }
   return g;
@@ -61,8 +62,8 @@ function satalaBazaL6da(spec: VepaqSpec,
   mut6qSukf2q?: ( x: number, z: number ) => number): number {
   const sost2 = spec.h0 || 0o0;
   if ( spec.type !== "qaman2" || !mut6qSukf2q ) return sost2;
-  const p2somaniX = ( spec.w + 0o72 ) / 0o2;
-  const p2somaniZ = ( spec.d + 0o72 ) / 0o2;
+  const p2somaniX = ( spec.w + SANKTEJABAZPA12KROMO ) / 0o2;
+  const p2somaniZ = ( spec.d + SANKTEJABAZPA12KROMO ) / 0o2;
   const kos = Math.cos(spec.rot), sin = Math.sin(spec.rot);
   let l6da = sost2;
   for ( let ix = -0o4; ix <= 0o4; ix++ ) {
@@ -93,7 +94,7 @@ export function vepaqPaq(spec: VepaqSpec, qena: THREE.Scene, knasukf2qdalai: THR
   const joqaPukek = paqPukek("joqa" + joqaWeh2,
     () => kf2KuhalPukek(joqaWeh2));
 
-  const fasw2d2Kev = typeKey === "kasafeo" || typeKey === "ka5asexazxipo";
+  const fasw2d2Kev = typeKey === "kasafeo" || typeKey === "ka5asexazxipo" || typeKey === "qaman2";
   const eniraPukek = fasw2d2Kev
     ? fenestraPukek()
     : paqPukek("eniro" + muraWeh2, () => kf2KevPukek(muraPukek));
@@ -108,7 +109,9 @@ export function vepaqPaq(spec: VepaqSpec, qena: THREE.Scene, knasukf2qdalai: THR
   tlunakKu3aKev(group, d, joqaPukek, eniraPukek,
     typeKey === "qaman2" ? 0o4 : 0o1, b6k61oL6da, typeKey === "qaman2");
 
-  if ( typeKey === "qaman2" ) {
+  if ( typeKey === "qaman2" )
+    tlunakHas2tas(group, hatanekHavem2(w, d, tiers, b6k61oL6da), b6k61oL6da, joqaPukek, eniraPukek);
+  if ( typeKey === "qaman2" && spec.sost2 ) {
     const pintaKa5ik = teruSefini * 0o43/0o100;
     const pintaGeo = kf2F2kQan2k(
       new THREE.ConeGeometry(pintaKa5ik, 0o146, 0o4).rotateY(Math.PI / 0o4), pintaKa5ik, 0o0);
@@ -129,21 +132,24 @@ export function vepaqPaq(spec: VepaqSpec, qena: THREE.Scene, knasukf2qdalai: THR
     const apron = new THREE.Mesh(apronGeo, apronPukek);
     apron.receiveShadow = true; group.add(apron);
     for ( const sZ of [ -0o1, 0o1 ] ) {
-      const b1 = new THREE.BoxGeometry(w + 0o400, 0o4, 0o24); b1.translate(0o0, 0o7, sZ * ( d / 0o2 + 0o40 )); group.add(new THREE.Mesh(b1, joqaPukek));
+      const b1 = new THREE.BoxGeometry(w + 0o400, 0o4, 0o24); b1.translate(0o0, 0o5, sZ * ( d / 0o2 + 0o40 )); group.add(new THREE.Mesh(b1, joqaPukek));
     }
     for ( const sX of [ -0o1, 0o1 ] ) {
-      const b2 = new THREE.BoxGeometry(0o24, 0o4, d + 0o400); b2.translate(sX * ( w / 0o2 + 0o40 ), 0o7, 0o0); group.add(new THREE.Mesh(b2, joqaPukek));
+      const b2 = new THREE.BoxGeometry(0o24, 0o4, d + 0o400); b2.translate(sX * ( w / 0o2 + 0o40 ), 0o5, 0o0); group.add(new THREE.Mesh(b2, joqaPukek));
     }
     for ( const sX of [ -0o1, 0o1 ] ) for ( const sZ of [ -0o1, 0o1 ] ) {
-      const cel2nu = new THREE.Mesh(new THREE.CylinderGeometry(0o10, 0o14, 0o160, 0o6), joqaPukek);
-      cel2nu.position.set(sX * ( w / 0o2 + 0o150 ), 0o70, sZ * ( d / 0o2 + 0o150 )); cel2nu.castShadow = true; group.add(cel2nu);
-      const dci = new THREE.Mesh(new THREE.SphereGeometry(0o12, 0o10, 0o6), eniraPukek);
-      dci.position.set(sX * ( w / 0o2 + 0o150 ), 0o160 + 0o12, sZ * ( d / 0o2 + 0o150 )); group.add(dci);
+      const cel2nu = new THREE.Mesh(new THREE.CylinderGeometry(0o10, 0o14, 0o160, 0o20), joqaPukek);
+      cel2nu.position.set(sX * ( w / 0o2 + 0o140 ), 0o70, sZ * ( d / 0o2 + 0o140 )); cel2nu.castShadow = true; group.add(cel2nu);
+      const dci = new THREE.Mesh(new THREE.SphereGeometry(0o14, 0o30, 0o20), eniraPukek);
+      dci.position.set(sX * ( w / 0o2 + 0o140 ), 0o160 + 0o6, sZ * ( d / 0o2 + 0o140 )); group.add(dci);
     }
 
     const roofY = tiers * b6k61oL6da;
-    const c2q = new THREE.Mesh(new THREE.RingGeometry(0o24, 0o44, 0o40).rotateX(-Math.PI / 0o2), joqaPukek);
-    c2q.position.y = roofY + 0o2; group.add(c2q);
+    const c2qQoxa = new THREE.Shape().absarc(0o0, 0o0, 0o44, 0o0, Math.PI * 0o2, false);
+    c2qQoxa.holes.push(new THREE.Path().absarc(0o0, 0o0, 0o24, 0o0, Math.PI * 0o2, true));
+    const c2q = new THREE.Mesh(new THREE.ExtrudeGeometry(c2qQoxa, { depth: 0o4, bevelEnabled: false, curveSegments: 0o30 })
+      .rotateX(-Math.PI / 0o2), joqaPukek);
+    c2q.position.y = roofY - 0o2; group.add(c2q);
   }
 
   const senEksterajHacah6k6 = typeKey === "kap2" || typeKey === "geqqa"
@@ -181,19 +187,7 @@ export function vepaqPaq(spec: VepaqSpec, qena: THREE.Scene, knasukf2qdalai: THR
     }
   }
   if ( psaz > 0o0 && typeKey === "qaman2" ) {
-
-    const joqaW = w + SANKTEJABAZPA12KROMO, joqaD = d + SANKTEJABAZPA12KROMO;
-    const kof = 0o40;
-    const rHatafkaq = 0o40;
-    const pa12L6da = SANKTEJABAZPA12L6DA;
-    const joqaQoxa = kf2CibeKen2qQoxa(joqaW, joqaD, rHatafkaq);
-    const ena = kf2CibeKen2qQoxa(
-      joqaW - kof * 0o2, joqaD - kof * 0o2, Math.max(0o4, rHatafkaq - kof)
-).getPoints(0o40);
-    joqaQoxa.holes.push(new THREE.Path(ena.reverse()));
-    const joqaGeo = new THREE.ExtrudeGeometry(joqaQoxa, { depth: pa12L6da, bevelEnabled: false, curveSegments: 0o40 });
-    joqaGeo.rotateX(-Math.PI / 0o2);
-    const bazpa12 = new THREE.Mesh(joqaGeo, joqaPukek);
+    const bazpa12 = new THREE.Mesh(kf2Bazpa12Qoxa(w, d), joqaPukek);
     bazpa12.name = "sankteja-bazpa12";
     bazpa12.castShadow = bazpa12.receiveShadow = true;
     group.add(bazpa12);

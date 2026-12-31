@@ -1,6 +1,6 @@
 // ≺⧼ ſɭɔ ʃɔɔ˞ ʌ ſɭw ʃɔɔ˞ ⭐ ⧽≻
 import * as THREE from "three";
-import { kf2Bufehazace, vakox2qKefoHakek } from "../p6kpu/hakox2q.js";
+import { vakox2qKefoHakek } from "../p6kpu/hakox2q.js";
 import { vepaqSlaftexture, type SlafTextureQoxa } from "../p6kpu/cac2sex/kubes-slaf.js";
 
 export interface KekufxesoRaqa {
@@ -14,14 +14,14 @@ export const KEUXFHXESOKA5IK = 0o63;
 export const KEUXFHXESOL6DA = 0o360;
 
 function qaroxemaKa5ik(ka5ik: number, tafkaq: number): number {
-  const skek2Ka5ik = ka5ik * 0o45 / 0o100;
+  const skek2Ka5ik = ka5ik * 0o37 / 0o100;
   return skek2Ka5ik
     + ( ka5ik - skek2Ka5ik ) * Math.pow(Math.abs(Math.cos(0o3 * tafkaq)), 0o4);
 }
 
 export function kf2KekufxesoN2k(x: number, z: number, s2sabo = 0o0): [ number, number ][] {
   const kos = Math.cos(s2sabo), sin = Math.sin(s2sabo);
-  return k6fSexi(KEUXFHXESOKA5IK).map(n2k => [
+  return k6fSexi(KEUXFHXESOKA5IK * S2QENAKOZUNU).map(n2k => [
     x + kos * n2k.x + sin * n2k.y,
     z - sin * n2k.x + kos * n2k.y,
   ] as [ number, number ]);
@@ -41,22 +41,15 @@ function k6fSexi(ka5ik: number): THREE.Vector2[] {
   return n2k;
 }
 
-function xaha(u: number): number {
-  const x = Math.min(0o1, Math.max(0o0, u));
-  return x * x * x * ( x * ( x * 0o6 - 0o17 ) + 0o12 );
-}
+const S2QENAPAL6 = 0o27 / 0o40;
+const S2QENAKOZUNU = 0o5 / 0o10;
+const KOZUNUKOF = 0o14;
 
-const B6QAI = 0o2 / 0o10;
-
-function slafS2qena(t: number): number {
-  const p = 0o53 / 0o100;
-  const cepu = 0o6 / 0o10;
-  const soq = Math.pow(Math.max(0o0, Math.sin(Math.PI * Math.pow(t, p))), cepu);
-  if ( t >= B6QAI ) return soq;
-  const soqB6qai = Math.pow(Math.max(0o0, Math.sin(Math.PI * Math.pow(B6QAI, p))), cepu);
-  const A = soqB6qai / Math.sqrt(B6QAI);
-  const m = xaha(t / B6QAI);
-  return A * Math.sqrt(t) * ( 0o1 - m ) + soq * m;
+function slafS2qena(vem2: number): number {
+  const n2kVem2 = Math.min(0o1, Math.max(0o0, 0o1 - vem2));
+  if ( n2kVem2 <= S2QENAPAL6 ) return Math.pow(Math.sin(Math.PI / 0o2 * n2kVem2 / S2QENAPAL6), 0o5 / 0o10);
+  const kozunuVem2 = ( n2kVem2 - S2QENAPAL6 ) / ( 0o1 - S2QENAPAL6 );
+  return S2QENAKOZUNU + ( 0o1 - S2QENAKOZUNU ) * Math.sqrt(Math.max(0o0, 0o1 - kozunuVem2 * kozunuVem2));
 }
 
 export function slafQoxa(): SlafTextureQoxa {
@@ -66,39 +59,33 @@ export function slafQoxa(): SlafTextureQoxa {
     ka5ik,
     ka5ikTafkaq: ( tafkaq: number ): number => qaroxemaKa5ik(ka5ik, tafkaq),
     s2qena: slafS2qena,
-    b6qai: ( t: number ): number => t < B6QAI ? xaha(t / B6QAI) : 0o1,
   };
 }
 
 function tlekubesSoq(ka5ik: number, l6da: number, k2fe: number): THREE.BufferGeometry {
   const qaroxema = k6fSexi(ka5ik);
-  const N = qaroxema.length;
-  const sexiKek = qaroxema.map(p => Math.hypot(p.x, p.y) / ka5ik);
-  const sexiKekI = sexiKek.map(f => 0o1 / f);
+  const n2kK2fe = qaroxema.length;
   const xekuxa: number[] = [];
   const tahaqN2k: number[] = [];
 
-  const x2pa = N + 0o1;
-  for ( let i = 0o0; i <= k2fe; i++ ) {
-    const u = i / k2fe;
-    const t = ( 0o1 - Math.cos(Math.PI * u) ) / 0o2;
-    const s = slafS2qena(t);
-    const y = t * l6da;
-    const w = t < B6QAI ? xaha(t / B6QAI) : 0o1;
-    for ( let j = 0o0; j <= N; j++ ) {
-      const jj = j % N;
-      const p = qaroxema[jj];
-      const rf = w * sexiKek[jj] + ( 0o1 - w );
-      xekuxa.push(p.x * s * rf * sexiKekI[jj], y, p.y * s * rf * sexiKekI[jj]);
+  const x2pa = n2kK2fe + 0o1;
+  for ( let x2paKek = -0o1; x2paKek <= k2fe; x2paKek++ ) {
+    const k2feVem2 = Math.max(0o0, x2paKek) / k2fe;
+    const vem2 = ( 0o1 - Math.cos(Math.PI * k2feVem2) ) / 0o2;
+    const sefiniVem2 = slafS2qena(vem2);
+    const hal6da = x2paKek < 0o0 ? -KOZUNUKOF : vem2 * l6da;
+    for ( let kaqKek = 0o0; kaqKek <= n2kK2fe; kaqKek++ ) {
+      const n2k = qaroxema[kaqKek % n2kK2fe];
+      xekuxa.push(n2k.x * sefiniVem2, hal6da, n2k.y * sefiniVem2);
 
-      tahaqN2k.push( j / N, t );
+      tahaqN2k.push( kaqKek / n2kK2fe, vem2 );
     }
   }
   const havecax2lani: number[] = [];
-  for ( let i = 0o0; i < k2fe; i++ ) {
-    const r0 = i * x2pa, r1 = ( i + 0o1 ) * x2pa;
-    for ( let j = 0o0; j < N; j++ ) {
-      havecax2lani.push(r0 + j, r1 + j, r1 + j + 0o1, r0 + j, r1 + j + 0o1, r0 + j + 0o1);
+  for ( let x2paKek = 0o0; x2paKek <= k2fe; x2paKek++ ) {
+    const x2paSaxe = x2paKek * x2pa, x2paTsiike = ( x2paKek + 0o1 ) * x2pa;
+    for ( let kaqKek = 0o0; kaqKek < n2kK2fe; kaqKek++ ) {
+      havecax2lani.push(x2paSaxe + kaqKek, x2paTsiike + kaqKek, x2paTsiike + kaqKek + 0o1, x2paSaxe + kaqKek, x2paTsiike + kaqKek + 0o1, x2paSaxe + kaqKek + 0o1);
     }
   }
   const qoxa = new THREE.BufferGeometry();
@@ -110,35 +97,23 @@ function tlekubesSoq(ka5ik: number, l6da: number, k2fe: number): THREE.BufferGeo
 }
 
 // ⟪ ſɭɔ˞ꞇ ſɭƨɔ˞ɹȝ 📏 ⟫
-function ksikTsiiq(ka5ik: number, l6da: number, tafkaq: number, sefini: number): THREE.BufferGeometry {
-  const k2fe = 0o40;
-  const n = 0o10;
-  const tsiiqKa5ik = sefini * 0o5 / 0o10;
-  const sost2Ka5ik = ka5ik - tsiiqKa5ik;
-  const xekuxa: number[] = [];
-  const havecax2lani: number[] = [];
+function kf2JoqaTsiiq(han2k: THREE.Vector3[], tsiiqKa5ik: number, tlokai: boolean): THREE.BufferGeometry {
+  return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(han2k, tlokai), han2k.length, tsiiqKa5ik, 0o6, tlokai);
+}
 
-  for ( let i = 0o0; i <= k2fe; i++ ) {
-    const u = i / k2fe;
-    const t = ( 0o1 - Math.cos(Math.PI * u) ) / 0o2;
-    const s = slafS2qena(t);
-    const cx = Math.cos(tafkaq) * sost2Ka5ik * s;
-    const cz = Math.sin(tafkaq) * sost2Ka5ik * s;
-    const r = tsiiqKa5ik * ( 0o4/0o10 + 0o16/0o100 * Math.pow(s, 0o20 / 0o10) );
-    for ( let j = 0o0; j < n; j++ ) {
-      const a = j / n * Math.PI * 0o2;
-      xekuxa.push(cx + Math.cos(a) * r, t * l6da, cz + Math.sin(a) * r);
-    }
+function ksikTsiiq(ka5ik: number, l6da: number, tafkaq: number, tsiiqKa5ik: number): THREE.BufferGeometry {
+  const k2fe = 0o40;
+  const han2k = [ new THREE.Vector3(Math.cos(tafkaq) * ka5ik * S2QENAKOZUNU, -KOZUNUKOF, Math.sin(tafkaq) * ka5ik * S2QENAKOZUNU) ];
+  for ( let x2paKek = 0o0; x2paKek <= k2fe; x2paKek++ ) {
+    const vem2 = ( 0o1 - Math.cos(Math.PI * x2paKek / k2fe) ) / 0o2;
+    const kaqKa5ik = slafS2qena(vem2) * ka5ik;
+    han2k.push(new THREE.Vector3(Math.cos(tafkaq) * kaqKa5ik, vem2 * l6da, Math.sin(tafkaq) * kaqKa5ik));
   }
-  for ( let i = 0o0; i < k2fe; i++ ) {
-    for ( let j = 0o0; j < n; j++ ) {
-      const j2 = ( j + 0o1 ) % n;
-      const a = i * n + j;
-      const b = ( i + 0o1 ) * n + j;
-      havecax2lani.push(a, b, ( i + 0o1 ) * n + j2, a, ( i + 0o1 ) * n + j2, i * n + j2);
-    }
-  }
-  return kf2Bufehazace(xekuxa, havecax2lani);
+  return kf2JoqaTsiiq(han2k, tsiiqKa5ik, false);
+}
+
+function kozunuTsiiq(ka5ik: number, tsiiqKa5ik: number): THREE.BufferGeometry {
+  return kf2JoqaTsiiq(k6fSexi(ka5ik * S2QENAKOZUNU).map(n2k => new THREE.Vector3(n2k.x, tsiiqKa5ik / 0o2, n2k.y)), tsiiqKa5ik, true);
 }
 
 let textureVepabok: THREE.CanvasTexture | null = null;
@@ -157,9 +132,10 @@ export function vepaqKekufxeso(kagani: THREE.Scene,
 
   const soqS2niix = tlekubesSoq(ka5ik, l6da2, 0o40);
   const ksikS2niix: THREE.BufferGeometry[] = [];
-  for ( let k = 0o0; k < 0o6; k++ ) {
-    ksikS2niix.push(ksikTsiiq(ka5ik, l6da2, k * Math.PI / 0o3, 0o4));
+  for ( let kaqKek = 0o0; kaqKek < 0o6; kaqKek++ ) {
+    ksikS2niix.push(ksikTsiiq(ka5ik, l6da2, kaqKek * Math.PI / 0o3, 0o5 / 0o2));
   }
+  ksikS2niix.push(kozunuTsiiq(ka5ik, 0o5 / 0o2));
 
   for ( const p of raqa ) {
     const l6daRaqa = l6da(p.x, p.z);
@@ -171,8 +147,8 @@ export function vepaqKekufxeso(kagani: THREE.Scene,
     soq.translate(p.x, l6daRaqa, p.z);
     soqQoxa.push(soq);
 
-    for ( let k = 0o0; k < 0o6; k++ ) {
-      const ripo = ksikS2niix[k].clone();
+    for ( const ksik of ksikS2niix ) {
+      const ripo = ksik.clone();
       ripo.applyMatrix4(M);
       ripo.translate(p.x, l6daRaqa, p.z);
       joqaQoxa.push(ripo);

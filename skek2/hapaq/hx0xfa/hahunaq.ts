@@ -2,10 +2,14 @@
 
 import * as THREE from "three";
 
+export type HxeuxfaQoxa = "c2na" | "wuk2";
+
 export interface HxeuxfaRaqa {
   x: number; z: number; y: number;
 
   s2sabo?: number;
+
+  qoxa?: HxeuxfaQoxa;
 }
 
 export interface HxeuxfaKanta {
@@ -22,5 +26,6 @@ export interface HxeuxfaKanta {
   tsijeHavecax2l: number[];
   k6xafRaqa: THREE.Vector3[];
   xafanitapu: number[];
+  tlakakaiStih2?: number;
   panaiTsije: ( n2kX: number, n2kZ: number ) => void;
 }

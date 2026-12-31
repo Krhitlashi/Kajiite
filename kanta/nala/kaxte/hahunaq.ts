@@ -6,7 +6,7 @@ import { Vop21asa } from "../../../skek2/qa12ke/1asa.js";
 import { PagaKanta, TemekKanta } from "../../../skek2/pudal/hapaga.js";
 import { M7xEro } from "../../../skek2/w2ta/m7x/hahunaq.js";
 import type { Kas2kantaDitlakak } from "../../../skek2/qa12ke/hak6h6/hahunaq.js";
-import type { Nek2resaiK6liq } from "../qox2n2k/hahunaq.js";
+import type { K6liqPal6, Nek2resaiK6liq } from "../qox2n2k/hahunaq.js";
 import { HxeuxfaKanta } from "../../../skek2/hapaq/hx0xfa/hahunaq.js";
 import { S2tani } from "../../../skek2/qa12ke/b6tem2-kas2kanta.js";
 import type { S2qena, Soqte } from "../../../skek2/pudal/hamaz.js";
@@ -50,7 +50,7 @@ export interface UrbaKanta {
 export interface Knat6keqanuKuba {
   ksaka: string;
   ptaluPal6: number;
-  k6liqPal6: "vakox2qita" | "kvar";
+  k6liqPal6: K6liqPal6;
   ofsX: number;
   ofsZ: number;
   kekufxeso?: boolean;

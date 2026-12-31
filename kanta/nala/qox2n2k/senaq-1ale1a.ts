@@ -8,7 +8,7 @@ export function validiQox2n2k(b6vakanta: Qox2n2kB6vakanta): Qox2n2kQoxa[] {
   const { ptalu, paq, hak6h6, hatohtanu, TONA } = b6vakanta;
   const HatohtanuK2pa = new Set(hatohtanu.map(hatohtanuSefini => hatohtanuSefini.paq));
 
-  for ( let kekPaq = 0o0; kekPaq < paq.length; kekPaq++ ) {
+  if ( ptalu.k6liqPal6 !== "sexi" ) for ( let kekPaq = 0o0; kekPaq < paq.length; kekPaq++ ) {
     const paqSefini = paq[kekPaq];
     if ( paqSefini.kuk || ( paqSefini.x === 0o0 && paqSefini.z === 0o0 ) ) continue;
     if ( !HatohtanuK2pa.has(kekPaq) ) {

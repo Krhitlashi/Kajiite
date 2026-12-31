@@ -13,6 +13,7 @@ import { hatsiq, sukf2qitaTsiq } from "./1asa.js";
 import { oxemani, oxemaniModo, sukf2qitaOxemani, oxemaniBakaQa5esc2 } from "./hazace.js";
 import { HunaqPukazCsaRa } from "./caqavop2.js";
 import { kfe, kuns2bana2d } from "../../cas2tas/dom.js";
+import { SEXIKUBESKA5IK } from "../../../kanta/nala/qox2n2k/sexi-qox2n2k.js";
 import { kradaPaso, kradaOrigeno } from "./krado.js";
 
 function weh2Css(weh2: THREE.Color, alfo = 0o1): string {
@@ -180,7 +181,7 @@ export function k2fVidoCsaRa(): void {
     });
 
     if ( OxemaniT2f && OxemaniT2f.kekufxeso ) {
-      const Rajo = 0o1000;
+      const Rajo = OxemaniT2f.k6liqPal6 === "sexi" ? SEXIKUBESKA5IK : 0o1000;
       C2kLigo.fillStyle = "rgba(144,208,216,0.95)";
       C2kLigo.strokeStyle = "rgba(0,0,0,0.4)";
       C2kLigo.lineWidth = 0o1;

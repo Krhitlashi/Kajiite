@@ -5,6 +5,7 @@ import { kf2S2banaCac2sex } from "../../p6kpu/gek2f.js";
 import { ksakaAih } from "../../../kanta/gawe/baskakefani.js";
 import { kf2SexieanQoxan } from "./haqoxa.js";
 import { sax0baPukazQan2k } from "../../p6kpu/haqoxa.js";
+import { kf2KuqaGlsl, kuqaUnihaqoxa } from "../../p6kpu/kuqa-kozu.js";
 import { paqPukek } from "./hahunaq.js";
 import { veb6qaiWeh2Skek, veb6qaiWeh2 } from "../../p6kpu/haweh2.js";
 
@@ -18,6 +19,7 @@ function sexieaVitro(): THREE.MeshStandardMaterial {
     }));
 }
 
+const SEXIEAKOZUNU = 0o14;
 const SEXIEAINKOTAGE = new THREE.Color(0xc0b028);
 const SEXIEAINKONOKTE = new THREE.Color(0xf0e8a0);
 const sexieaInkaWeh2 = veb6qaiWeh2Skek(new THREE.Color().copy(SEXIEAINKOTAGE));
@@ -31,14 +33,16 @@ function sexieaS2bana(bal2: THREE.Texture): THREE.ShaderMaterial {
       uBordo: { value: sexieaBordoWeh2 },
       uTeksele: { value: new THREE.Vector2(0o1 / im.width, 0o1 / im.height) },
       uKof: { value: 0o5/0o2 },
+      uKuqaSost2: kuqaUnihaqoxa,
     },
     transparent: true, depthWrite: false, toneMapped: false,
     vertexShader: `varying vec2 vUv;
+    ${kf2KuqaGlsl()}
     void main(){ vUv = uv; vec4 haxekuxa = vec4( position, 1.0 );
     #ifdef USE_INSTANCING
       haxekuxa = instanceMatrix * haxekuxa;
     #endif
-    gl_Position = projectionMatrix * modelViewMatrix * haxekuxa; }`,
+    gl_Position = projectionMatrix * vec4( kozuKuqa( ( modelViewMatrix * haxekuxa ).xyz ), 1.0 ); }`,
     fragmentShader: `precision highp float;
     uniform sampler2D uBal2; uniform vec3 uInko; uniform vec3 uBordo;
     uniform vec2 uTeksele; uniform float uKof; varying vec2 vUv;
@@ -78,14 +82,14 @@ export function tlunakSexieanKaatse(group: THREE.Group, name: string, hunaq: str
   const signaY = 0o1;
 
   const sexieaGeo = sax0baPukazQan2k(new THREE.ExtrudeGeometry(
-    kf2SexieanQoxan(0o50, 0o240, 0o20, 0o10),
+    kf2SexieanQoxan(0o50, 0o240 + SEXIEAKOZUNU, 0o20, 0o10),
     { depth: 0o12, bevelEnabled: false, curveSegments: 0o10 }));
   const sexieo = new THREE.Mesh(
     sexieaGeo,
 
     sexieaVitro()
 );
-  sexieo.position.set(w * 0o13/0o40, signaY, d / 0o2 + 0o104 - 0o5); sexieo.castShadow = false; group.add(sexieo);
+  sexieo.position.set(w * 0o13/0o40, signaY - SEXIEAKOZUNU, d / 0o2 + 0o104 - 0o5); sexieo.castShadow = false; group.add(sexieo);
 
   const faceGeo = new THREE.ShapeGeometry(kf2SexieanQoxan(0o50, 0o240, 0o20, 0o10), 0o10);
   faceGeo.computeBoundingBox();

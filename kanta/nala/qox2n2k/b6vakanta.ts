@@ -1,6 +1,7 @@
 // ≺⧼ ʃᴜ j͐ʃɹ ʌ ʃэ j͑ʃ'ᴜ ſɭᴜ }ʃƨᴜ 🗺️ ⧽≻
 
-import { kf2Qox2n2k, hunaqDeK6liq, sukf2qiQox2n2kK2pojn, s2l2meSekcioTere } from "./kxawa.js";
+import { kf2Qox2n2k, hunaqDeK6liq, sukf2qiQox2n2kK2pojn, s2l2meSekcioTere, s2l2meTerePunkto, tikSexiHak6h6 } from "./kxawa.js";
+import { kf2SexiCaqa1asa, kf2SexiHakozunu, sexiS2sabo } from "./sexi-qox2n2k.js";
 import { k2reiHatik } from "./teru.js";
 import { qox2n2kSef4 } from "./qox2n2k-sef4.js";
 import { skaniK6h6nCaxlefkakai } from "./s2t2bakano.js";
@@ -21,7 +22,7 @@ export function kf2Qox2n2kB6vakanta(ptalu: Qox2n2kPtalu, hateru?: Map<string, K2
     const cx = col * TONA, cz = row * TONA;
     if ( col === 0o0 && row === 0o0 ) {
       if ( ptalu.k6liqPal6 === "kvar" ) tlunakani(0o0, 0o0, 0o0, "qaman2", "sost2", true);
-      else tlunakani(0o0, 0o0, 0o0, hunaq, "sost2", false);
+      else tlunakani(0o0, 0o0, 0o0, hunaq, "sost2", ptalu.k6liqPal6 === "sexi" && hunaq === "ka5asexaz");
       continue;
     }
     if ( ptalu.k6liqPal6 === "kvar" ) {
@@ -36,7 +37,7 @@ export function kf2Qox2n2kB6vakanta(ptalu: Qox2n2kPtalu, hateru?: Map<string, K2
         tlunakani(cx + blx, cz + blz, rot, subHunaq ?? hunaqDeK6liq(hunaq, col, row, blx, blz), c2w2q, false);
       }
     } else {
-      tlunakani(cx, cz, 0o0, hunaq, "sost2", false);
+      tlunakani(cx, cz, ptalu.k6liqPal6 === "sexi" ? sexiS2sabo(col, row) : 0o0, hunaq, "sost2", false);
     }
   }
   if ( ptalu.k6liqPal6 === "vakox2qita" ) {
@@ -53,6 +54,14 @@ export function kf2Qox2n2kB6vakanta(ptalu: Qox2n2kPtalu, hateru?: Map<string, K2
     if ( !kak.c2k ) continue;
     const kanto = Math.round(kak.x / TONA), kaq = Math.round(kak.z / TONA);
     if ( !haKekkozusai.some(( [ lc, lr ] ) => lc === kanto && lr === kaq) ) haKekkozusai.push([ kanto, kaq, "qaman2" ]);
+  }
+
+  if ( ptalu.k6liqPal6 === "sexi" ) {
+    const tsekeN2k = ( { x: raqa, z: kaq }: { x: number; z: number } ): boolean => !tere || s2l2meTerePunkto(tere, raqa, kaq);
+    const hakozunu = ptalu.hahufwuk2 === false ? [] : kf2SexiHakozunu().filter(tsekeN2k);
+    return { ptalu, haKekkozusai, TONA, laqN2k, t2q2X, t2q2Kaq, kaqK6h6, ka5asexazZ, kukc2qLaq, paq, hak6h6: [], hatohtanu: [],
+      hak6h6Fkabe: tikSexiHak6h6(tere), hacaqa1asa: kf2SexiCaqa1asa().filter(tsekeN2k), hakozunu,
+      spurXoj: [], spurZoj: [], caxlefkakaiX: [], caxlefkakaiZ: [], hahufwuk2: hakozunu.map(kozunu => ( { x: kozunu.x, z: kozunu.z } )) };
   }
 
   const hak6h6: Qox2n2kKas2kantaS2nasce[] = [];
@@ -179,5 +188,5 @@ export function kf2Qox2n2kB6vakanta(ptalu: Qox2n2kPtalu, hateru?: Map<string, K2
     }
   }
 
-  return { ptalu, haKekkozusai, TONA, laqN2k, t2q2X, t2q2Kaq, kaqK6h6, ka5asexazZ, kukc2qLaq, paq, hak6h6, hatohtanu, spurXoj: RETOX, spurZoj: RETOZ, caxlefkakaiX: RETOX, caxlefkakaiZ: RETOZ, hahufwuk2 };
+  return { ptalu, haKekkozusai, TONA, laqN2k, t2q2X, t2q2Kaq, kaqK6h6, ka5asexazZ, kukc2qLaq, paq, hak6h6, hak6h6Fkabe: [], hacaqa1asa: [], hakozunu: [], hatohtanu, spurXoj: RETOX, spurZoj: RETOZ, caxlefkakaiX: RETOX, caxlefkakaiZ: RETOZ, hahufwuk2 };
 }

@@ -5,7 +5,9 @@ import { kf2F2kQan2k } from "../../p6kpu/haqoxa.js";
 
 export const MURAKLINO = 0o24;
 
-export const SANKTEJABAZPA12KROMO = 0o72;
+export const KEVPAL6 = 0o233, KEVTERUPAL6 = KEVPAL6 * 0o45/0o100, KEVL6DA = 0o220;
+
+export const SANKTEJABAZPA12KROMO = 0o120;
 export const SANKTEJABAZPA12L6DA = 0o10;
 
 export function rondigitaTrah6poQoxa(k6liqSefini: number, tw: number, h: number, rb: number, rt: number): THREE.Shape {
@@ -40,31 +42,19 @@ export function kf2SexieanQoxan(w: number, h: number, r1: number, r2: number): T
   return s;
 }
 
-export function diamantajHap2somani(s: number, rc = 0o4): [ number, number ][] {
-  const d = s * Math.SQRT1_2;
-  const kvar: [ number, number ][] = [ [ d, -d ], [ -d, -d ], [ -d, d ], [ d, d ] ];
-  const ARKOJ = 0o3, FLATAJ = 0o1;
-  const n2k: [ number, number ][] = [];
-  for ( let j = 0o0; j < kvar.length; j++ ) {
-    const a = kvar[j];
-    const ne3ak2 = kvar[( j + kvar.length - 0o1 ) % kvar.length];
-    const ksoz = kvar[( j + 0o1 ) % kvar.length];
-    const u = new THREE.Vector2(a[0o0] - ne3ak2[0o0], a[0o1] - ne3ak2[0o1]).normalize();
-    const v = new THREE.Vector2(ksoz[0o0] - a[0o0], ksoz[0o1] - a[0o1]).normalize();
-    const sost2 = [ a[0o0] + rc * ( v.x - u.x ), a[0o1] + rc * ( v.y - u.y) ];
-    const saxeaTafkaq = Math.atan2(-v.y, -v.x);
-    for ( let k = 0o0; k <= ARKOJ; k++ ) {
-      const tafkaq = saxeaTafkaq - k / ARKOJ * Math.PI / 0o2;
-      n2k.push([ sost2[0o0] + rc * Math.cos(tafkaq), sost2[0o1] + rc * Math.sin(tafkaq) ]);
-    }
-    const pukaz = new THREE.Vector2(ksoz[0o0] - a[0o0], ksoz[0o1] - a[0o1]);
-    const sahakani = pukaz.length() - 0o2 * rc;
-    for ( let k = 0o1; k <= FLATAJ; k++ ) {
-      n2k.push([
-        a[0o0] + v.x * rc + v.x * sahakani * k / ( FLATAJ + 0o1 ),
-        a[0o1] + v.y * rc + v.y * sahakani * k / ( FLATAJ + 0o1 ),
-      ]);
-    }
+export interface P6scaN2k { jufu: number; kaq: number; jufuXiix2q: number; kaqXiix2q: number; }
+
+export function kf2Hap2somani( ka5ik: number, cibe = 0o4 ): P6scaN2k[] {
+  const CIBEVEK2FE = 0o4;
+  const cibeSost2 = ka5ik - cibe * Math.SQRT2;
+  const han2k: P6scaN2k[] = [];
+  for ( let kobe = -0o2; kobe <= 0o2; kobe++ ) for ( let kek = 0o0; kek <= CIBEVEK2FE; kek++ ) {
+    if ( ( kobe === -0o2 && kek < CIBEVEK2FE / 0o2 ) || ( kobe === 0o2 && kek > CIBEVEK2FE / 0o2 ) ) continue;
+    const kobeTafkaq = kobe * Math.PI / 0o2;
+    const tafkaq = kobeTafkaq + ( kek / CIBEVEK2FE - 0o1/0o2 ) * Math.PI / 0o2;
+    const jufuXiix2q = Math.cos(tafkaq), kaqXiix2q = Math.sin(tafkaq);
+    han2k.push({ jufu: cibeSost2 * Math.cos(kobeTafkaq) + cibe * jufuXiix2q, kaq: cibeSost2 * Math.sin(kobeTafkaq) + cibe * kaqXiix2q,
+      jufuXiix2q, kaqXiix2q });
   }
-  return n2k;
+  return han2k;
 }

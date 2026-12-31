@@ -5,6 +5,9 @@ import { vepaqPaq } from "../../../skek2/hapaq/satalaj-hapaq.js";
 import { HAVEM2K2FE } from "../../../skek2/hapaq/satalaj/hahunaq.js";
 import { vepaqHxeuxfoHatoxemani } from "../../../skek2/hapaq/hx0xfa/hahufwuk2.js";
 import { vepaqKekufxeso } from "../../../skek2/w2ta/kubes.js";
+import { vepaqCaqa1asa } from "../../../skek2/w2ta/caqa1asa.js";
+import { vepaqSlafKawoniQoxa } from "../../../skek2/qa12ke/hak6h6/neteru-pukaz.js";
+import { SEXIKUBESKA5IK } from "../../../kanta/nala/qox2n2k/sexi-qox2n2k.js";
 import { kf2T6g6Pukek, kf2T6hnaPukek } from "../../../skek2/p6kpu/pukek.js";
 import { vepaqHak6h6 } from "../../../skek2/qa12ke/hak6h6.js";
 import { K6H6AAKVAKLARANCO, K6H6AEKSTERAP2SOMANI, K6H6AKMARL6DA,
@@ -165,6 +168,9 @@ export function vepaqTom6K6h6CsaRa3D(): void {
         : [ [ ofsX + SkeK2R.haxekuxa, ofsZ + SkeK2R.l6 ], [ ofsX + SkeK2R.haxekuxa, ofsZ + SkeK2R.sai ] ];
       VoP2CsaRa.push({ pts, w: KRADAK6H6ASEFINI, hateruni: false });
     }
+    for ( const han2k of qox2n2k.b6vakanta.hak6h6Fkabe ) {
+      VoP2CsaRa.push({ pts: han2k.map(( [ raqa, kaq ] ): K6h6N2k => [ ofsX + raqa, ofsZ + kaq ]), w: KRADAK6H6ASEFINI, hateruni: true });
+    }
     for ( const KuMuS2k61o of qox2n2k.b6vakanta.hatohtanu ) {
       VoP2CsaRa.push({ pts: [ [ ofsX + KuMuS2k61o.l6[0o0], ofsZ + KuMuS2k61o.l6[0o1] ],
         [ ofsX + KuMuS2k61o.sai[0o0], ofsZ + KuMuS2k61o.sai[0o1] ] ], w: KRADAK6H6ASEFINI, hateruni: false });
@@ -289,7 +295,7 @@ export function vepaqTom6K6h6CsaRa3D(): void {
 
 // ⟪ ſɭᴜ ſןᴜ 📐 ⟫
 
-function qox2n2kPudal(hunaq: string, sx: number, sz: number, rot: number, ksaka: string) {
+function qox2n2kPudal(hunaq: string, sx: number, sz: number, rot: number, ksaka: string, sost2: boolean) {
   const estasKa5asexaz = hunaq === "ka5asexazxipo";
   const havem2 = estasKa5asexaz ? HAVEM2K2FE.ka5asexazxipo
     : hunaq === "qaman2" ? 0o7 : hunaq === "kawuk2" ? 0o10 : 0o4;
@@ -299,7 +305,7 @@ function qox2n2kPudal(hunaq: string, sx: number, sz: number, rot: number, ksaka:
     : hunaq === "kasafeo" ? 0o332 : 0o315;
   return {
     x: sx, z: sz, type: hunaq, name: ksaka, havem2, w: 0o1000, d: 0o1000, b6k61oL6da,
-    rot, diamond: true,
+    rot, diamond: true, sost2,
     h0: mut6q3D(sx, sz),
     psaz: estasKa5asexaz ? 0o0 : havem2,
     b6k61oL6daSub: 0o246,
@@ -337,14 +343,15 @@ export function vepaqTom6Qox2n2kCsaRa3D(): void {
       const hunaq = ( SkeK2B.kuk || SkeK2B.hunaq === "ka5asexaz" ) ? "ka5asexazxipo" : SkeK2B.hunaq;
       const N2kX2 = ofsX + SkeK2B.x, N2kZ2 = ofsZ + SkeK2B.z;
       const ne3ak2 = kagani3d.children.length;
-      vepaqPaq(qox2n2kPudal(hunaq, N2kX2, N2kZ2, SkeK2B.rot, "qox2n2k" + qox2n2k.vecax2lani + "" + BaHaSkeK2),
+      vepaqPaq(qox2n2kPudal(hunaq, N2kX2, N2kZ2, SkeK2B.rot, "qox2n2k" + qox2n2k.vecax2lani + "" + BaHaSkeK2,
+        SkeK2B.x === 0o0 && SkeK2B.z === 0o0 && !SkeK2B.nek2resai),
         kagani3d, knasukf2qdalai, mut6q3D);
 
       qox2n2k3DPaq.push(...kagani3d.children.slice(ne3ak2));
     }
 
     if ( kaxte && kaxte.kekufxeso ) {
-      const kekufxesoKa5ik = 0o1000;
+      const kekufxesoKa5ik = kaxte.k6liqPal6 === "sexi" ? SEXIKUBESKA5IK : 0o1000;
       const raqa: KekufxesoRaqa[] = [];
       for ( let BaHaSkeK2 = 0o0; BaHaSkeK2 < 0o4; BaHaSkeK2++ ) {
         const OxemaniA = Math.PI / 0o4 + BaHaSkeK2 * Math.PI / 0o2;
@@ -354,6 +361,13 @@ export function vepaqTom6Qox2n2kCsaRa3D(): void {
       vepaqKekufxeso(kagani3d, raqa, mut6q3D, ORAPUKEK);
       qox2n2k3DPaq.push(...kagani3d.children.slice(ne3ak2));
     }
+
+    const saxeKek = kagani3d.children.length;
+    if ( b6vakanta.hakozunu.length ) vepaqSlafKawoniQoxa(kagani3d, b6vakanta.hakozunu.map(kozunu => ( { ...kozunu, x: ofsX + kozunu.x, z: ofsZ + kozunu.z } )),
+      mut6q3D, dioritaPukek(), kf2T6hnaPukek());
+    if ( b6vakanta.hacaqa1asa.length ) vepaqCaqa1asa(kagani3d, b6vakanta.hacaqa1asa.map(caqa1asa => ( { ...caqa1asa, x: ofsX + caqa1asa.x, z: ofsZ + caqa1asa.z } )),
+      mut6q3D, dioritaPukek(), kf2T6hnaPukek());
+    qox2n2k3DPaq.push(...kagani3d.children.slice(saxeKek));
 
     if ( kaxte && kaxte.hahufwuk2 !== false ) {
       const LumoCsaRa: HxeuxfaRaqa[] = b6vakanta.hahufwuk2.map(Ligo => ( {

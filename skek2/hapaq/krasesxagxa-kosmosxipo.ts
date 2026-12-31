@@ -1,41 +1,18 @@
-// ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ſɭƣ̋ᴜ j͑ʃɔ j͑ʃᶗ‹ᴜ ſ͔ɭᶗ‹ᴜ ƽ j͑ʃc̭ɜ j͑ʃᶗ‹ꞇ ſןɜ 📃 ⧽≻
+// ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ſɭᴜ j͑ʃɔ ı],ᴜƴ 🛰️ ⧽≻
 
 import * as THREE from "three";
 import { tlunakPilolCah6k6, fenestraMargxeno } from "./satalaj/cah6k6.js";
-import { kf2JoqanKkaxten } from "./satalaj/c2h2.js";
-import { MURAKLINO } from "./satalaj/haqoxa.js";
+import { tlunakKu3aKev } from "./satalaj/c2h2.js";
+import { KEVPAL6, MURAKLINO } from "./satalaj/haqoxa.js";
 import { bokTavolajnQoxaKefoujn, hatanekHavem2 } from "./satalaj-hapaq.js";
 import { vakox2qKefoHakek } from "../p6kpu/hakox2q.js";
-import { sax0baPukazQan2kS2qena } from "../p6kpu/haqoxa.js";
 import { kf2Cah6k6Pukek } from "../p6kpu/pukek.js";
 import { tbo } from "../../kanta/k2fe/s2cax2l.js";
 
 export const SXIPALARGO = 0o1000;
 export const SXIPATIERO = 0o315;
 export const SXIPANIVELOJ = 0o5;
-
-function rondigitaDupordaQoxa(k6liqSefini: number, tw: number, eh: number,
-  r: number): THREE.Shape {
-  const s = new THREE.Shape();
-  const hb = k6liqSefini / 0o2, ht = tw / 0o2;
-  const sl = ( hb - ht ) / eh;
-  const d = sl * r;
-  s.moveTo(-ht + r, -eh);
-  s.lineTo(ht - r, -eh);
-  s.quadraticCurveTo(ht, -eh, ht + d, -eh + r);
-  s.lineTo(hb - d, -r);
-  s.quadraticCurveTo(hb, 0o0, hb - d, r);
-  s.lineTo(ht + d, eh - r);
-  s.quadraticCurveTo(ht, eh, ht - r, eh);
-  s.lineTo(-ht + r, eh);
-  s.quadraticCurveTo(-ht, eh, -ht - d, eh - r);
-  s.lineTo(-hb + d, r);
-  s.quadraticCurveTo(-hb, 0o0, -hb + d, -r);
-  s.lineTo(-ht - d, -eh + r);
-  s.quadraticCurveTo(-ht, -eh, -ht + r, -eh);
-  s.closePath();
-  return s;
-}
+export const KASEXAZL6DA = 0o50000;
 
 export interface Krasesxagxo {
   group: THREE.Group;
@@ -71,50 +48,17 @@ export function vepaqKrasesxagxon(qena: THREE.Scene,
   group.add(hatu5ekani1el2sai);
   group.add(new THREE.Mesh(vakox2qKefoHakek([ hateru.hajoqa, subajJoqaj ]), oraPukek));
 
-  const pordaBlokaSefini = 0o233;
-  const pordaTeruSefini = pordaBlokaSefini * 0o45 / 0o100;
-  const pordaL6da = 0o220;
-  const pordQoxa = rondigitaDupordaQoxa(pordaBlokaSefini, pordaTeruSefini, pordaL6da, 0o20);
-
-  const pordKof = 0o7, pordBevelo = 0o2;
-  const pordKofTuta = pordKof + pordBevelo * 0o2;
-
-  const pordaKa5ik = hw0 - 0o1;
-
-  const CENTRARANDOL6DA = 0o11;
-  const CENTRARANDOLARGO = 0o233 + 0o5;
-  const CENTRARANDODIKECO = 0o12;
-  const sost2Ka5ik = pordaKa5ik + pordKof / 0o2 + pordBevelo / 0o2;
-  const sost2Vecax2l = new THREE.BoxGeometry(CENTRARANDOLARGO, CENTRARANDOL6DA,
-    CENTRARANDODIKECO);
-  for ( let f = 0o0; f < 0o4; f++ ) {
-    const enirejaVecax2l = new THREE.ExtrudeGeometry(pordQoxa, {
-      depth: pordKof, bevelEnabled: true, bevelSize: pordBevelo, bevelThickness: pordBevelo,
-      bevelSegments: 0o2, curveSegments: 0o20,
-    });
-
-    sax0baPukazQan2kS2qena(enirejaVecax2l, [
-      [ -pordaL6da, pordaTeruSefini ], [ 0o0, pordaBlokaSefini ],
-      [ pordaL6da, pordaTeruSefini ],
-    ]);
-    const enirejaMreto = new THREE.Mesh(enirejaVecax2l, eniraPukek);
-    enirejaMreto.rotation.y = f * Math.PI / 0o2;
-    enirejaMreto.position.set(Math.sin(f * Math.PI / 0o2) * pordaKa5ik, 0o0,
-      Math.cos(f * Math.PI / 0o2) * pordaKa5ik);
-    group.add(enirejaMreto);
-
-    const joqaKkaxte = kf2JoqanKkaxten(pordQoxa, pordKof / 0o2);
-    const ornamo = new THREE.Mesh(new THREE.TubeGeometry(joqaKkaxte, 0o200, pordKofTuta / 0o2, 0o14, true),
-      oraPukek);
-    ornamo.rotation.y = f * Math.PI / 0o2;
-    ornamo.position.set(Math.sin(f * Math.PI / 0o2) * pordaKa5ik, 0o0,
-      Math.cos(f * Math.PI / 0o2) * pordaKa5ik);
-    group.add(ornamo);
-
+  // ⟨ ſɟᴜ ɭʃw ſɭˬɔƽ ʌ ſɟɹ ֭ſɭɹ 📃 ⟩
+  for ( const k2taKev of [ 0o0, Math.PI ] ) {
+    const kevHate = new THREE.Group();
+    kevHate.rotation.x = k2taKev;
+    tlunakKu3aKev(kevHate, SXIPALARGO, oraPukek, eniraPukek, 0o4, b6k61oL6da);
+    group.add(kevHate);
+  }
+  const sost2Vecax2l = new THREE.BoxGeometry(KEVPAL6 + 0o14, 0o14, 0o20).translate(0o0, 0o0, hw0 + 0o4);
+  for ( let kek = 0o0; kek < 0o4; kek++ ) {
     const sost2 = new THREE.Mesh(sost2Vecax2l, oraPukek);
-    sost2.rotation.y = f * Math.PI / 0o2;
-    sost2.position.set(Math.sin(f * Math.PI / 0o2) * sost2Ka5ik, 0o0,
-      Math.cos(f * Math.PI / 0o2) * sost2Ka5ik);
+    sost2.rotation.y = kek * Math.PI / 0o2;
     group.add(sost2);
   }
 

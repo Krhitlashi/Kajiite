@@ -2,6 +2,30 @@
 
 import * as THREE from "three";
 
+// ⟨ j͑ʃɔ ı],ꞇ 📃 ⟩
+export function kf2SexiHan2k(ka5ik: number, sost2Ka5ik: number, cibeKa5ik: number, vek2fe: number, p6sca = 0o0): [ number, number ][] {
+  const n2kSahakani = ka5ik - cibeKa5ik, sost2Vem2 = cibeKa5ik - sost2Ka5ik;
+  const fkabeRaqa = ( n2kSahakani * n2kSahakani - sost2Vem2 * sost2Vem2 )
+    / ( 0o2 * n2kSahakani + 0o2 * Math.SQRT2 * sost2Vem2 );
+  const fkabeKa5ik = Math.SQRT2 * fkabeRaqa - sost2Ka5ik - p6sca, n2kKa5ik = cibeKa5ik + p6sca;
+  const n2kTafkaq = Math.atan2(fkabeRaqa, fkabeRaqa - n2kSahakani);
+  const fkabeSaxe = n2kTafkaq + Math.PI, fkabeTlakak = Math.PI * 0o5 / 0o2 - fkabeSaxe;
+  const han2k: [ number, number ][] = [];
+  for ( let csaraKek = 0o0; csaraKek < 0o4; csaraKek++ ) {
+    const kos = Math.round(Math.cos(csaraKek * Math.PI / 0o2)), sin = Math.round(Math.sin(csaraKek * Math.PI / 0o2));
+    const tlunakani = ( raqa: number, kaq: number ): void => { han2k.push([ kos * raqa - sin * kaq, sin * raqa + kos * kaq ]); };
+    for ( let kek = 0o0; kek < vek2fe; kek++ ) {
+      const tafkaq = n2kTafkaq * ( kek * 0o2 / vek2fe - 0o1 );
+      tlunakani(n2kSahakani + Math.cos(tafkaq) * n2kKa5ik, Math.sin(tafkaq) * n2kKa5ik);
+    }
+    for ( let kek = 0o0; kek < vek2fe; kek++ ) {
+      const tafkaq = fkabeSaxe + ( fkabeTlakak - fkabeSaxe ) * kek / vek2fe;
+      tlunakani(fkabeRaqa + Math.cos(tafkaq) * fkabeKa5ik, fkabeRaqa + Math.sin(tafkaq) * fkabeKa5ik);
+    }
+  }
+  return han2k;
+}
+
 export function kf2Cawez2Qoxa(w: number, h: number): THREE.Shape {
   const s = new THREE.Shape();
   const hw = w / 0o2, r = h / 0o2;
@@ -182,6 +206,7 @@ export function kf2F2kQan2k(qoxa: THREE.BufferGeometry,
   rB: number, rT: number, namaVek2fe = false,
   k6liqPal6: readonly [ number, number ] = [ 0o0, 0o0 ]): THREE.BufferGeometry {
   const g = qoxa.index ? qoxa.toNonIndexed() : qoxa;
+  if ( !namaVek2fe ) g.computeVertexNormals();
   const xekuxa = g.getAttribute("position") as THREE.BufferAttribute;
   const xiix2q = g.getAttribute("normal") as THREE.BufferAttribute;
   const uv = g.getAttribute("uv") as THREE.BufferAttribute;

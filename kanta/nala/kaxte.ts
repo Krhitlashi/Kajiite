@@ -57,12 +57,13 @@ import { baz2Tona } from "../k2fe/fkabe.js";
 import { fasS2tona } from "../../skek2/p6kpu/kozu-s212.js";
 import { vepaqXa3eTanek, vepaqK6h6Xa3e, XA3EKAKOVEM2 } from "../../skek2/pudal/xa3e/fe1af/fe1af.js";
 import { k6h6Teru, k6h6TeruDeVeb6kek } from "../../skek2/qa12ke/hak6h6/haqoxa.js";
+import { vepaqCaqa1asa } from "../../skek2/w2ta/caqa1asa.js";
 import { KEUXFHXESOKA5IK } from "../../skek2/w2ta/kubes.js";
 import { SANKTEJABAZPA12KROMO } from "../../skek2/hapaq/satalaj/haqoxa.js";
 import {
   K6H6AAKVAKLARANCO, K6H6ABORDASEFINI, K6H6ADIORITAP2SOMANI, K6H6AEKSTERAP2SOMANI,
   K6H6ATRUAP2SOMANI, K6H6AKMARL6DA, surGrid } from "../../skek2/qa12ke/hak6h6/havecax2l.js";
-import { vepaqXalKawoniQoxa } from "../../skek2/qa12ke/hak6h6/neteru-pukaz.js";
+import { vepaqXalKawoniQoxa, vepaqSlafKawoniQoxa } from "../../skek2/qa12ke/hak6h6/neteru-pukaz.js";
 import { vepaqQakaj2 } from "../../skek2/qa12ke/qakaj2.js";
 import { C2KANUFINAL6DA, C2KANUAKVAKLARANCO, vepaqC2kanu } from "../../skek2/qa12ke/qakaj2/c2kanu.js";
 import { kf2Qakaj2Ca1at6 } from "../../skek2/qa12ke/qakaj2/hatona.js";
@@ -129,13 +130,13 @@ export async function vepaqNalaKanta(
   const HatoxemaniK2pa = tikHatoxemani();
   const kaxteCatsara: Knat6keqanuKuba[] = HAKAXTE.length
     ? HAKAXTE
-    : [ { ksaka: "Geles", ptaluPal6: 0o3, k6liqPal6: "vakox2qita", ofsX: 0o0, ofsZ: 0o0 } ];
+    : [ { ksaka: "Geles", ptaluPal6: 0o3, k6liqPal6: "sexi", ofsX: 0o0, ofsZ: 0o0 } ];
   const generitaMondo = s2l2meKekk612sai();
   const hakaxte = kaxteCatsara.map(hakaxteKek => vepaqQox2n2kNalaKanta(qena,
     { ptaluPal6: hakaxteKek.ptaluPal6, k6liqPal6: hakaxteKek.k6liqPal6, kekufxeso: !!hakaxteKek.kekufxeso, hahufwuk2: hakaxteKek.hahufwuk2 !== false },
     [ hakaxteKek.ofsX, hakaxteKek.ofsZ ], oraPukek,
     hakaxteKek.tlunakHak6liq ?? [], nek2resaiVop2(hakaxteKek.hateru),
-    generitaMondo ? {
+    generitaMondo || hakaxteKek.k6liqPal6 === "sexi" ? {
       l6da: ( raqa, kaq ) => l6da(hakaxteKek.ofsX + raqa, hakaxteKek.ofsZ + kaq),
       vem2: ( raqa, kaq ) => tsasaVem2(hakaxteKek.ofsX + raqa, hakaxteKek.ofsZ + kaq),
       tsasa: ( raqa, kaq ) => tsasa(hakaxteKek.ofsX + raqa, hakaxteKek.ofsZ + kaq),
@@ -415,6 +416,7 @@ export async function vepaqNalaKanta(
 
     const k6h6Sefini = sost2cel2sai ? ( k6h6.c2kanuSefini ?? k6h6.sefini ) : k6h6.sefini;
     let pontaHal6da: (( raqa: number, kaq: number ) => number) | undefined;
+    const ditlakak: Kas2kantaDitlakak = { pts: n2k, w: k6h6Sefini / 0o2, hateruni: true };
     let pontaT6lima: (( raqa: number, kaq: number ) => number) | undefined;
     if ( sost2cel2sai ) {
 
@@ -426,15 +428,16 @@ export async function vepaqNalaKanta(
         pontaFinL6da, tikKozuL6da);
 
       pontaHal6da = ( raqa, kaq ) => {
-        const l6da = s2qena.l6da(raqa, kaq);
-        return ( tsekePontaTsasa(raqa, kaq) ? l6da : surGrid(l6da) ) - K6H6AKMARL6DA;
+        return s2qena.l6da(raqa, kaq) - K6H6AKMARL6DA;
       };
       pontaT6lima = ( raqa, kaq ) => s2qena.mut6q(raqa, kaq);
 
       for ( const t2bakobesai of s2qena.t2bakobesai )
-        pontaHak6h6.push({ ...t2bakobesai, w: k6h6Sefini });
+        pontaHak6h6.push({ ...t2bakobesai, w: k6h6Sefini, deko: raqa => {
+          const { ax, az, bx, bz, deko } = t2bakobesai;
+          return ditlakak.kozuL6da ? ditlakak.kozuL6da(ax + ( bx - ax ) * raqa, az + ( bz - az ) * raqa) + K6H6AKMARL6DA : deko(raqa);
+        } });
     }
-    const ditlakak: Kas2kantaDitlakak = { pts: n2k, w: k6h6Sefini / 0o2, hateruni: true };
 
     if ( pontaHal6da && pontaT6lima ) {
       ditlakak.l6daSukf2q = pontaHal6da;
@@ -483,12 +486,24 @@ export async function vepaqNalaKanta(
 
   const tsijeHaqar: TsijeQar[] = hakaxte.flatMap(hakaxteKek => hakaxteKek.tsijeHaqar);
 
+  // ⟨ ſɟᴜ ſ͕ɭᴜ ſᶘᴜ j͑ʃᴜ 📃 ⟩
+  const kozunuHaqar = hakaxte.flatMap(hakaxteKek => hakaxteKek.kozunuHaqar);
+  if ( kozunuHaqar.length ) vepaqSlafKawoniQoxa(qena, kozunuHaqar, tikKozuL6da, dioritaPukek, andezitaPukek);
+  const caqa1asaHaqar = [ ...hakaxte.flatMap(hakaxteKek => hakaxteKek.caqa1asaHaqar),
+    ...HatoxemaniK2pa.filter(zace => zace.pudal === "caqa1asa").map(zace => {
+      const [ x, z ] = generitaMondo ? [ zace.x, zace.z ] : kradaPunkto(zace.x, zace.z);
+      return { x, z, s2sabo: zace.s2sabo, p6zukani: zace.p6zukani };
+    }) ];
+  if ( caqa1asaHaqar.length ) hasap2.push(...vepaqCaqa1asa(qena, caqa1asaHaqar, tikKozuL6da, dioritaPukek, andezitaPukek));
+
   const tsijeKvantoNe3ak2Hatoxemani = tsijeHaqar.length;
   for ( const zace of HatoxemaniK2pa ) {
     const [ zaceSefini, zaceL6da ] = generitaMondo
       ? [ zace.x, zace.z ] : kradaPunkto(zace.x, zace.z);
     if ( zace.pudal === "hxeuxfo" ) {
       tsijeHaqar.push({ x: zaceSefini, z: zaceL6da, y: tikKozuL6da(zaceSefini, zaceL6da) - 0o2, s2sabo: zace.s2sabo });
+    } else if ( zace.pudal === "hxeuxfoC2na" ) {
+      tsijeHaqar.push({ x: zaceSefini, z: zaceL6da, y: tikKozuL6da(zaceSefini, zaceL6da), s2sabo: zace.s2sabo, qoxa: "c2na" });
     } else if ( zace.pudal === "hxeuxfoPa12" ) {
       vepaqXalKawoniQoxa(qena, [ [ zaceSefini, zaceL6da ] ], tikKozuL6da, dioritaPukek, andezitaPukek);
       tsijeHaqar.push({ x: zaceSefini, z: zaceL6da, y: tikKozuL6da(zaceSefini, zaceL6da) + 0o20 - 0o2, s2sabo: zace.s2sabo });
@@ -501,7 +516,7 @@ export async function vepaqNalaKanta(
   }
 
   const tsijeKanta = vepaqHxeuxfoHatoxemani(qena, tsijeHaqar, dioritaPukek, oraPukek);
-  for ( const hxeuxfo of tsijeHaqar ) hasap2.push({ x: hxeuxfo.x, z: hxeuxfo.z, r: 0o50 });
+  for ( const hxeuxfo of tsijeHaqar ) hasap2.push({ x: hxeuxfo.x, z: hxeuxfo.z, r: hxeuxfo.qoxa === "c2na" ? 0o110 : 0o50 });
   await s2pebe();
 
   const tsasaS2tona = ( raqa: number, kaq: number ) => tsasa(raqa, kaq) || tikPukazH6kuni(raqa, kaq) > 0o1000;

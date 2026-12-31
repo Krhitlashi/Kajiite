@@ -5,6 +5,7 @@ export interface Kas2kantaDitlakak {
   w: number;
   l6daSukf2q?: ( x: number, z: number ) => number;
   mut6qSukf2q?: ( x: number, z: number ) => number;
+  kozuL6da?: ( x: number, z: number ) => number;
   capat6?: boolean;
 
   xaha?: boolean;

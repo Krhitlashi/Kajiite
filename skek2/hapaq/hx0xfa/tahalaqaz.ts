@@ -12,14 +12,13 @@ const FLAMAE2 = new THREE.Euler();
 const FLAMAS = new THREE.Vector3();
 const FLAMATMP = new THREE.Vector3();
 const HX0XFAKOL2 = CAK2P2KUFU3OHENI ? 0o155 / 0o1000 : 0o55 / 0o1000;
-let tlakakaiStih2 = -Infinity;
 
 // j͑ʃɹ ɭʃɜ }ʃᴜ ʌ ſɭэ ı],ᴜʞ ⟅
 export function tahalaqazHxeuxfa(kanta: HxeuxfaKanta, stih2: number,
   n2kX = 0o0, n2kZ = 0o0, plosteq = Infinity): void {
   kanta.t6fPukek.uniforms.uTime.value = stih2;
-  if ( stih2 - tlakakaiStih2 < HX0XFAKOL2 ) return;
-  tlakakaiStih2 = stih2;
+  if ( stih2 - ( kanta.tlakakaiStih2 ?? -Infinity ) < HX0XFAKOL2 ) return;
+  kanta.tlakakaiStih2 = stih2;
   const slalK2fe = kanta.slalK2fe;
   const k6xafRaqa = kanta.k6xafRaqa;
   let k6xafVek2fe = 0o0;

@@ -42,7 +42,7 @@ export function kf2H2sPukek(qena: THREE.Scene, kobesaiH6kuni: number): THREE.Sha
         vVem2 = aVem2;
         vTanek = aTanek;
         vec4 mvPosition = viewMatrix * vec4( vRaqa, 1.0 );
-        gl_Position = projectionMatrix * mvPosition;
+        gl_Position = projectionMatrix * vec4( kozuKuqa( mvPosition.xyz ), 1.0 );
         #include <fog_vertex>
       }
     `,

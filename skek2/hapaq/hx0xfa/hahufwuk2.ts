@@ -5,7 +5,9 @@ import { kf2T6g6Cac2sex } from "../../p6kpu/cac2sex/t6g6.js";
 import { kf2F2kQan2k } from "../../p6kpu/haqoxa.js";
 import { vakox2qKefoHakek } from "../../p6kpu/hakox2q.js";
 import { PATSIIL6DA, kf2K6xafPukek, kf2K6xafQoxaKefoun, SLALL6DA } from "./cat6h6kk6xafai.js";
+import { hufslafK6xafL6da, vepaqHufslaf } from "./hufslaf.js";
 import { kf2Falekon } from "./faleko.js";
+import { kf2KuqaGlsl, kuqaUnihaqoxa } from "../../p6kpu/kuqa-kozu.js";
 import { veb6qaiWeh2, veb6qaiW2d2 } from "../../p6kpu/haweh2.js";
 import { HUFWUK2TSIJE } from "../../p6kpu/so3akak.js";
 import type { HxeuxfaRaqa, HxeuxfaKanta } from "./hahunaq.js";
@@ -34,6 +36,10 @@ export function vepaqHxeuxfoHatoxemani(qena: THREE.Scene,
 
   for ( const raqa of hxeuxfaRaqa ) {
     tlunakXa3eK6liqC2q(raqa.x, raqa.z, 0o50);
+    if ( raqa.qoxa ) {
+      k6xafRaqa.push(new THREE.Vector3(raqa.x, raqa.y + hufslafK6xafL6da(raqa.qoxa), raqa.z));
+      continue;
+    }
     const s2sabo = raqa.s2sabo ?? Math.PI / 0o4;
     const cel2nu = new THREE.CylinderGeometry(0o12, 0o26, 0o332, 0o4, 0o1);
     cel2nu.rotateY(s2sabo);
@@ -76,6 +82,8 @@ export function vepaqHxeuxfoHatoxemani(qena: THREE.Scene,
 
     k6xafRaqa.push(new THREE.Vector3(raqa.x, raqa.y + 0o332 + PATSIIL6DA * 0o2, raqa.z));
   }
+
+  vepaqHufslaf(qena, hxeuxfaRaqa);
 
   const hacel2nu = new THREE.Mesh(vakox2qKefoHakek(cel2nuHavecax2lani), hxeuxfaPukek);
   hacel2nu.castShadow = true;
@@ -152,16 +160,18 @@ export function vepaqHxeuxfoHatoxemani(qena: THREE.Scene,
       vem2: { value: veb6qaiW2d2(0o6/0o40) },
       weh2: { value: new THREE.Color(veb6qaiWeh2(0xf8b058)) },
       kanaqanidoma: { value: 0o1 },
+      uKuqaSost2: kuqaUnihaqoxa,
     },
     vertexShader: `
       attribute float xafanitapu; attribute float pal6;
       uniform float uTime, kanaqanidoma;
       varying float t6fani;
+      ${kf2KuqaGlsl()}
       void main() {
         t6fani = 0.75 + 0.25 * sin(uTime * 4.1875 + xafanitapu * 7.0);
         vec4 catahaqN2k = modelViewMatrix * vec4(position, 1.0);
         gl_PointSize = pal6 * kanaqanidoma * (10240.0 / -catahaqN2k.z);
-        gl_Position = projectionMatrix * catahaqN2k;
+        gl_Position = projectionMatrix * vec4( kozuKuqa( catahaqN2k.xyz ), 1.0 );
       }
     `,
     fragmentShader: `

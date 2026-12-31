@@ -16,6 +16,10 @@ export function kf2Cana(qena: THREE.Scene): {
     uHunastaf: { value: 0o0 },
     uStih2: { value: 0o0 },
     uG2z: { value: 0o1 },
+    uSexaz: { value: 0o0 },
+    uSexazL6da: { value: 0o0 },
+    uSexazTeru: { value: new THREE.Vector3(0o0, 0o1, 0o0) },
+    uSexazPsaz: { value: new THREE.Color(0x78a8c0) },
   };
 
   qena.userData.canaajUnihaqoxa = canaajUnihaqoxa;

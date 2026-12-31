@@ -104,6 +104,7 @@ const FKABEKA5IKM2M2 = 0o160;
 const FKABEQAQUN2 = 0o60;
 const FKABETAFKAQ = 0o1/0o10;
 const FLAKSAHAKANI = 0o200;
+const FLAKKOZU = 0o1/0o2;
 
 // ⟨ ſȷƽᴜ ʃɔ ʌ ſɭэ ֭ſɭэ 📃 ⟩
 export function kf2FkabeHan2k( han2k: readonly N2k[], haveb6kek: readonly N2k[] ): N2k[] {
@@ -322,16 +323,22 @@ export function kf2FlakHavem2( han2k: readonly N2k[], haveb6kek: readonly N2k[],
 }
 
 export function flakK6h6Qoxa( zace: THREE.BufferGeometry, saxe: readonly number[], tsiike: readonly number[],
-  saxeVem2: number, tsiikeVem2: number ): void {
+  saxeVem2: number, tsiikeVem2: number, akumSaxe: number = 0o0 ): void {
   const sahakani = Math.hypot(tsiike[ 0o0 ] - saxe[ 0o0 ], tsiike[ 0o1 ] - saxe[ 0o1 ]);
   const raqaC2w2q = ( tsiike[ 0o0 ] - saxe[ 0o0 ] ) / sahakani, kaqC2w2q = ( tsiike[ 0o1 ] - saxe[ 0o1 ] ) / sahakani;
   const flakSahakani = Math.min(sahakani, FLAKSAHAKANI);
-  const haxekuxa = zace.getAttribute("position");
+  const haxekuxa = zace.getAttribute("position"), p6kpu = zace.getAttribute("normal"), hauv = zace.getAttribute("uv");
+  const hateru = Array.from({ length: haxekuxa.count }, ( hax2, kek ) =>
+    ( haxekuxa.getX(kek) - saxe[ 0o0 ] ) * raqaC2w2q + ( haxekuxa.getZ(kek) - saxe[ 0o1 ] ) * kaqC2w2q);
+  const saxeTeru = Math.min(...hateru), z2hakTeru = Math.max(...hateru);
   for ( let kek = 0o0; kek < haxekuxa.count; kek++ ) {
     const raqa = haxekuxa.getX(kek) - saxe[ 0o0 ], kaq = haxekuxa.getZ(kek) - saxe[ 0o1 ];
-    const teru = raqa * raqaC2w2q + kaq * kaqC2w2q, kanto = kaq * raqaC2w2q - raqa * kaqC2w2q;
+    const teru = hateru[ kek ], kanto = kaq * raqaC2w2q - raqa * kaqC2w2q;
     const flak = kanto * ( saxeVem2 * Math.max(0o0, 0o1 - teru / flakSahakani)
-      - tsiikeVem2 * Math.max(0o0, 0o1 - ( sahakani - teru ) / flakSahakani) );
+      - tsiikeVem2 * Math.max(0o0, 0o1 - ( sahakani - teru ) / flakSahakani) )
+      + ( teru - saxeTeru < 0o1/0o10 ? -FLAKKOZU : z2hakTeru - teru < 0o1/0o10 ? FLAKKOZU : 0o0 );
     haxekuxa.setXYZ(kek, haxekuxa.getX(kek) + raqaC2w2q * flak, haxekuxa.getY(kek), haxekuxa.getZ(kek) + kaqC2w2q * flak);
+    if ( Math.abs(p6kpu.getY(kek)) > 0o1/0o2 ) hauv.setXY(kek, haxekuxa.getX(kek), haxekuxa.getZ(kek));
+    else hauv.setXY(kek, Math.abs(p6kpu.getX(kek) * raqaC2w2q + p6kpu.getZ(kek) * kaqC2w2q) > 0o1/0o2 ? kanto : akumSaxe + teru, haxekuxa.getY(kek));
   }
 }

@@ -1,169 +1,122 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ſɟɔ j͐ʃɹ }ʃw 📃 ⧽≻
 
 import * as THREE from "three";
-import { vakox2qKajVeldoi } from "../../p6kpu/hakox2q.js";
-import { kf2Xiix2qQan2k } from "../../p6kpu/haqoxa.js";
-import { diamantajHap2somani } from "./haqoxa.js";
+import { kf2Hap2somani } from "./haqoxa.js";
 
-export interface Pilierhajoqa {
-  tangents: THREE.Vector3[];
-  moj: THREE.Vector3[];
-  Loj: THREE.Vector3[];
-  Woj: THREE.Vector3[];
-}
+export const TSIITANI12QKA5IK = 0o16;
+export const TSIITANI12QP6SCA = 0o101/0o10;
+const TSIITANI12QKOZUNU = 0o4;
+const TSIITANI12QTERU = 0o20;
+const HOKOL6DA = 0o30, HOKOP6SCA = 0o34, HOKOVEK2FE = 0o30, HOKOK2FE = 0o1/0o20;
+const FKABEL6DA = 0o110, FKABEVEK2FE = 0o30;
 
-export function kf2Pilierhajoqan(curve: THREE.Curve<THREE.Vector3>, has2nasce: number, H: THREE.Vector3): Pilierhajoqa {
-  const tangents: THREE.Vector3[] = [], moj: THREE.Vector3[] = [], Loj: THREE.Vector3[] = [], Woj: THREE.Vector3[] = [];
-  const V = new THREE.Vector3(), ne3ak2V = new THREE.Vector3().copy(H);
-  const U = new THREE.Vector3(), ne3ak2U = new THREE.Vector3();
-  const L = new THREE.Vector3();
-  for ( let i = 0o0; i <= has2nasce; i++ ) {
-    const ta = curve.getTangentAt(i / has2nasce).normalize();
-    const m = ta;
-    V.copy(H).addScaledVector(m, -H.dot(m));
-    if ( V.lengthSq() < 0o10 ** -0o11 ) V.copy(ne3ak2V).addScaledVector(m, -ne3ak2V.dot(m));
-    if ( V.lengthSq() < 0o10 ** -0o11 ) V.copy(ne3ak2U);
-    V.normalize();
-    U.crossVectors(m, V).normalize();
-    L.addVectors(V, U).multiplyScalar(Math.SQRT1_2);
-    const W = new THREE.Vector3().crossVectors(m, L).normalize();
-    tangents.push(ta); moj.push(m); Loj.push(L.clone()); Woj.push(W);
-    ne3ak2V.copy(V); ne3ak2U.copy(U);
-  }
-  return { tangents, moj, Loj, Woj };
-}
+/* ſɟɔ j͐ʃɹ }ʃw ʌ ſןᴜȝ */
+export interface TsiitaniPsaz { l6da: number; pukaz: number; }
 
-export function kf2DiamantanSvingon(
-  curve: THREE.Curve<THREE.Vector3>, has2nasce: number, s: number, hajoqa: Pilierhajoqa,
-  talonoS0 = 0o0, finialaP6zuk = 0o1, finialaSefini = 0o1, tipSahakani = 0o0
-): THREE.BufferGeometry {
-  const hap2somani = diamantajHap2somani(s);
-  const sl6daSomani = hap2somani.length;
-  const c2q = has2nasce + 0o1;
-  const n2k = Array.from({ length: c2q }, ( _, i ) => curve.getPointAt(i / ( c2q - 0o1 )));
-  const vertoj: number[] = [];
-  const qan2k: number[] = [];
-  const poFaco = sl6daSomani / 0o4;
-  // j͑ʃɹ ɭʃɜ }ʃᴜ ʌ ſɟɹȝ ⟅
-  let c2qVek2fe = 0o0;
-  for ( let i = 0o0; i < c2q; i++ ) {
-    if ( i > 0o0 && ( i + 0o1 ) / has2nasce <= talonoS0 ) continue;
-    c2qVek2fe++;
-    let p = n2k[i];
-    if ( i === has2nasce && tipSahakani > 0o0 ) {
-      p = p.clone().addScaledVector(curve.getTangentAt(0o1).normalize(), -tipSahakani);
+interface TsiitaniX2pa { sost2: THREE.Vector2; jufu: THREE.Vector2; kaqP6zuk: number; }
+
+function kf2TsiitaniHax2pa( s2sabo: number, l6da: number, terujufu: number, psaz?: TsiitaniPsaz ): TsiitaniX2pa[] {
+  const tikN2k = ( p6sca: number, hal6da: number ): THREE.Vector2 => new THREE.Vector2(p6sca * Math.SQRT2, hal6da);
+  const tikSost2 = ( hal6da: number ): THREE.Vector2 => tikN2k(TSIITANI12QP6SCA - s2sabo * hal6da / l6da, hal6da);
+  const tikJufu = ( c2w2q: THREE.Vector2, p6zuk: number ): THREE.Vector2 => new THREE.Vector2(c2w2q.y, -c2w2q.x).multiplyScalar(p6zuk);
+  const c2w2q = tikSost2(l6da).sub(tikSost2(0o0)).normalize(), jufu = tikJufu(c2w2q, 0o1);
+  const hax2pa: TsiitaniX2pa[] = [];
+
+  if ( psaz ) {
+    const teruSost2 = tikSost2(psaz.l6da + FKABEL6DA);
+    const teruN2k = teruSost2.clone().addScaledVector(jufu, terujufu), kozunuN2k = teruSost2.clone().addScaledVector(jufu, -terujufu);
+    const psazN2k = tikN2k(psaz.pukaz, psaz.l6da - 0o1/0o2);
+    const kozunuPsaz = kozunuN2k.clone().addScaledVector(c2w2q, ( psaz.l6da - 0o1 - kozunuN2k.y ) / c2w2q.y);
+    const fkabe = new THREE.CubicBezierCurve(
+      psazN2k, new THREE.Vector2(psazN2k.x - 0o20, psaz.l6da + 0o2),
+      teruN2k.clone().addScaledVector(c2w2q, -FKABEL6DA * 0o3/0o4), teruN2k);
+    for ( let kek = 0o0; kek < FKABEVEK2FE; kek++ ) {
+      const n2k = fkabe.getPointAt(kek / FKABEVEK2FE);
+      const vem2 = ( n2k.y - psazN2k.y ) / ( teruN2k.y - psazN2k.y );
+      const bazN2k = kozunuPsaz.clone().lerp(kozunuN2k, vem2);
+      hax2pa.push({ sost2: n2k.clone().add(bazN2k).multiplyScalar(0o1/0o2),
+        jufu: n2k.sub(bazN2k).divideScalar(terujufu * 0o2), kaqP6zuk: 0o1 + ( 0o1 - vem2 ) ** 0o2 * 0o1/0o4 });
     }
-    const L = hajoqa.Loj[i], W = hajoqa.Woj[i];
+    hax2pa.push({ sost2: teruSost2, jufu, kaqP6zuk: 0o1 });
+  } else hax2pa.push({ sost2: tikSost2(-TSIITANI12QKOZUNU), jufu, kaqP6zuk: 0o1 });
 
-    const konturo = hap2somani;
-    const t = i / ( c2q - 0o1 );
-    const u = talonoS0 > 0o0 ? Math.max(0o0, Math.min(0o1, ( t - talonoS0 ) / ( 0o1 - talonoS0 ))) : 0o0;
-    const xaha = u * u * ( 0o3 - 0o2 * u );
-
-    const p6zukani = talonoS0 > 0o0 ? 0o1 - ( 0o1 - finialaP6zuk ) * xaha : 0o1;
-    const largxaP6zuk = talonoS0 > 0o0 ? 0o1 - ( 0o1 - finialaSefini ) * xaha : 0o1;
-    for ( let j = 0o0; j < konturo.length; j++ ) {
-      const [ a, c ] = konturo[j];
-      vertoj.push(
-        p.x + L.x * a * p6zukani + W.x * c * largxaP6zuk,
-        p.y + L.y * a * p6zukani + W.y * c * largxaP6zuk,
-        p.z + L.z * a * p6zukani + W.z * c * largxaP6zuk
-      );
-      qan2k.push( ( j % poFaco ) / poFaco, i / ( c2q - 0o1 ) );
-    }
+  const hokoSaxe = tikSost2(l6da - TSIITANI12QTERU), hokoK2fe = tikN2k(HOKOP6SCA - s2sabo, l6da + HOKOL6DA);
+  const hoko = new THREE.CubicBezierCurve(
+    hokoSaxe, hokoSaxe.clone().addScaledVector(c2w2q, 0o20),
+    hokoK2fe.clone().sub(tikN2k(0o14, 0o4)), hokoK2fe);
+  for ( let kek = 0o0; kek <= HOKOVEK2FE; kek++ ) {
+    const vem2 = kek / HOKOVEK2FE;
+    const p6zuk = THREE.MathUtils.lerp(0o1, HOKOK2FE, THREE.MathUtils.smoothstep(vem2, 0o0, 0o1));
+    hax2pa.push({ sost2: hoko.getPointAt(vem2), jufu: tikJufu(hoko.getTangentAt(vem2), p6zuk), kaqP6zuk: p6zuk });
   }
-  const havecax2lani: number[] = [];
-  for ( let i = 0o0; i < c2qVek2fe - 0o1; i++ ) {
-    const r0 = i * sl6daSomani, r1 = ( i + 0o1 ) * sl6daSomani;
-    for ( let j = 0o0; j < sl6daSomani; j++ ) {
-      const j2 = ( j + 0o1 ) % sl6daSomani;
-      havecax2lani.push(r0 + j, r1 + j, r1 + j2, r0 + j, r1 + j2, r0 + j2);
-    }
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(vertoj), 0o3));
-  g.setAttribute("uv", new THREE.BufferAttribute(new Float32Array(qan2k), 0o2));
-  g.setIndex(havecax2lani);
-  g.computeVertexNormals();
-  return g;
+  return hax2pa;
 }
 
-export function kf2RondigitanDiamantanKapon(
-  p: THREE.Vector3, ta: THREE.Vector3, n: THREE.Vector3, b: THREE.Vector3, s: number,
-  sahakaniP6zuk: number, largxaP6zuk: number, renversita = false
-): THREE.BufferGeometry {
-  const qoxa = new THREE.Shape();
-  const n2k = diamantajHap2somani(s);
-  const konturo = renversita ? [ ...n2k ].reverse() : n2k;
-  qoxa.moveTo(konturo[0o0][0o0] * sahakaniP6zuk, konturo[0o0][0o1] * largxaP6zuk);
-  for ( const [ a, c ] of konturo.slice(0o1) ) qoxa.lineTo(a * sahakaniP6zuk, c * largxaP6zuk);
-  qoxa.closePath();
-  const teruni = new THREE.ShapeGeometry(qoxa);
-  teruni.applyMatrix4(new THREE.Matrix4().makeBasis(n, b, ta));
-  teruni.translate(p.x, p.y, p.z);
-  return kf2Xiix2qQan2k(teruni);
-}
-
-export function tlunakTsiitani12q(geos: THREE.BufferGeometry[], cX: number, cZ: number, yB: number, yT: number, sX: number, sZ: number, upward: boolean, s2sabo = 0o0, slaf = true, p6sca = 0o101/0o10): void {
-  const out = 0o34;
-  const foraSub = 0o25/0o2;
-  const cXT = cX - sX * s2sabo, cZT = cZ - sZ * s2sabo;
-  const b6k61oL6da = yT - yB;
-
-  const kf2TalonanKkaxte = (): { curve: THREE.Curve<THREE.Vector3>; talonoS0: number } => {
-    const yA = upward ? yB : yT;
-    const yS = upward ? yT - 0o20 : yB + 0o20;
-    const yF = upward ? yT + 0o30 : yB - 0o30;
-    const linia = ( b6k61oL6da - 0o1 ) / b6k61oL6da;
-    const teruX = cX + sX * ( p6sca - s2sabo * linia );
-    const teruZ = cZ + sZ * ( p6sca - s2sabo * linia );
-    const p0 = new THREE.Vector3(cX + sX * p6sca, yA, cZ + sZ * p6sca);
-    const p1 = new THREE.Vector3(teruX, yS, teruZ);
-    const p2 = new THREE.Vector3(cXT + sX * out, yF, cZT + sZ * out);
-    const dx = p1.x - p0.x, dy = p1.y - p0.y, dz = p1.z - p0.z;
-    const c2w2q = new THREE.Vector3(dx, dy, dz).normalize();
-    const hoko = new THREE.CubicBezierCurve3(
-      p1,
-      p1.clone().addScaledVector(c2w2q, 0o14),
-      new THREE.Vector3(p2.x - sX * 0o14, p2.y + ( upward ? -0o2 : 0o2 ), p2.z - sZ * 0o14),
-      p2
-);
-    const putho = new THREE.CurvePath<THREE.Vector3>();
-
-    putho.add(new THREE.LineCurve3(p0, p1));
-    putho.add(hoko);
-    const shaftLen = p0.distanceTo(p1);
-    const tutaKkaxteSahakani = putho.getLength();
-    return { curve: putho, talonoS0: tutaKkaxteSahakani > 0o0 ? Math.min(0o7/0o10, shaftLen / tutaKkaxteSahakani) : 0o0 };
+/* ſɟɔ j͐ʃɹ }ʃw
+    @param psaz ( type = TsiitaniPsaz , optional ) - ſɟɔ j͐ʃɹ }ʃw ʌ ſןᴜȝ */
+export function tlunakTsiitani12q( geos: THREE.BufferGeometry[], cX: number, cZ: number, yB: number, yT: number,
+  sX: number, sZ: number, s2sabo = 0o0, psaz?: TsiitaniPsaz ): void {
+  const hap2somani = kf2Hap2somani(TSIITANI12QKA5IK), p6scaK2fe = hap2somani.length;
+  const terujufu = Math.max(...hap2somani.map(p6sca => p6sca.jufu));
+  const hax2pa = kf2TsiitaniHax2pa(s2sabo, yT - yB, terujufu, psaz);
+  const haxekuxa: number[] = [], haxiix2q: number[] = [], qan2k: number[] = [], havecax2lani: number[] = [];
+  const tikHaxekuxa = ( { x, y, z }: THREE.Vector3 ): [ number, number, number ] =>
+    [ sX * ( x - z ) * Math.SQRT1_2, y, sZ * ( x + z ) * Math.SQRT1_2 ];
+  const tlunakN2k = ( n2k: THREE.Vector3, xiix2q: THREE.Vector3, raqa: number, kaq: number ): void => {
+    const [ raqaN2k, l6daN2k, kaqN2k ] = tikHaxekuxa(n2k);
+    haxekuxa.push(cX + raqaN2k, yB + l6daN2k, cZ + kaqN2k);
+    haxiix2q.push(...tikHaxekuxa(xiix2q)); qan2k.push(raqa, kaq);
   };
-  const subtera = new THREE.QuadraticBezierCurve3(
-    new THREE.Vector3(cX + sX * foraSub, yT - 0o1, cZ + sZ * foraSub),
-    new THREE.Vector3(cXT + sX * foraSub, yB + 0o32, cZT + sZ * foraSub),
-    new THREE.Vector3(cXT + sX * out, yB - 0o30, cZT + sZ * out)
-);
-  const slafKek = upward || slaf ? kf2TalonanKkaxte() : null;
-  const curve = slafKek ? slafKek.curve : subtera;
-  const talonoS0 = slafKek ? slafKek.talonoS0 : 0o0;
-  const s = 0o16;
-  const H = new THREE.Vector3(sX, 0o0, sZ).normalize();
+  const tlunakCsara = ( csaraXaqa: number, csaraP2sa: number, csaraT2xa: number ): void => {
+    if ( sX * sZ > 0o0 ) havecax2lani.push(csaraXaqa, csaraP2sa, csaraT2xa);
+    else havecax2lani.push(csaraXaqa, csaraT2xa, csaraP2sa);
+  };
 
-  const SEG = 0o40;
-  const hajoqa = kf2Pilierhajoqan(curve, SEG, H);
-  const hakek: THREE.BufferGeometry[] = [];
-  if ( upward || slaf ) {
-    const finialaP6zuk = 0o1/0o10, finialaSefini = 0o1/0o10, tipSahakani = 0o1;
-    hakek.push(kf2DiamantanSvingon(curve, SEG, s, hajoqa, talonoS0, finialaP6zuk, finialaSefini, tipSahakani));
+  const han2k = hax2pa.map(( { sost2, jufu, kaqP6zuk } ) => hap2somani.map(p6sca =>
+    new THREE.Vector3(sost2.x + jufu.x * p6sca.jufu, sost2.y + jufu.y * p6sca.jufu, p6sca.kaq * kaqP6zuk)));
+  const hasahakani = [ 0o0 ];
+  for ( let kek = 0o1; kek < hax2pa.length; kek++ )
+    hasahakani.push(hasahakani[ kek - 0o1 ] + hax2pa[ kek ].sost2.distanceTo(hax2pa[ kek - 0o1 ].sost2));
 
-    const kozunuKapo = kf2RondigitanDiamantanKapon(curve.getPointAt(0o0), hajoqa.tangents[0o0], hajoqa.Loj[0o0], hajoqa.Woj[0o0], s, 0o1, 0o1);
-    const tipaSost2 = curve.getPointAt(0o1);
-    const tipaT2q2 = tipaSost2.clone().addScaledVector(hajoqa.tangents[SEG], -0o1);
-    const tlakakKapo = kf2RondigitanDiamantanKapon(tipaT2q2, hajoqa.tangents[SEG], hajoqa.Loj[SEG], hajoqa.Woj[SEG], s, finialaP6zuk, finialaSefini, true);
-    geos.push(vakox2qKajVeldoi(hakek));
-    geos.push(kozunuKapo, tlakakKapo);
-  } else {
-    hakek.push(kf2DiamantanSvingon(curve, SEG, s, hajoqa));
-    hakek.push(kf2RondigitanDiamantanKapon(curve.getPointAt(0o0), hajoqa.tangents[0o0], hajoqa.Loj[0o0], hajoqa.Woj[0o0], s, 0o1, 0o1));
-    hakek.push(kf2RondigitanDiamantanKapon(curve.getPointAt(0o1), hajoqa.tangents[SEG], hajoqa.Loj[SEG], hajoqa.Woj[SEG], s, 0o1, 0o1, true));
+  const saxeP6zuk = new THREE.Vector3(), k2feP6zuk = new THREE.Vector3(), p6scaP6zuk = new THREE.Vector3();
+  hax2pa.forEach(( { jufu, kaqP6zuk }, x2paKek ) => {
+    hap2somani.forEach(( p6sca, p6scaKek ) => {
+      const n2k = han2k[ x2paKek ][ p6scaKek ];
+      saxeP6zuk.subVectors(n2k, han2k[ Math.max(0o0, x2paKek - 0o1) ][ p6scaKek ]);
+      k2feP6zuk.subVectors(han2k[ Math.min(hax2pa.length - 0o1, x2paKek + 0o1) ][ p6scaKek ], n2k);
+      const saxeSahakani = saxeP6zuk.lengthSq(), k2feSahakani = k2feP6zuk.lengthSq();
+      if ( saxeSahakani > 0o0 && k2feSahakani > 0o0 ) saxeP6zuk.divideScalar(saxeSahakani).addScaledVector(k2feP6zuk, 0o1 / k2feSahakani);
+      else saxeP6zuk.add(k2feP6zuk);
+      p6scaP6zuk.set(-jufu.x * p6sca.kaqXiix2q, -jufu.y * p6sca.kaqXiix2q, p6sca.jufuXiix2q * kaqP6zuk);
+      tlunakN2k(n2k, saxeP6zuk.cross(p6scaP6zuk).normalize(), p6scaKek / ( p6scaK2fe - 0o1 ), hasahakani[ x2paKek ] / hasahakani[ hax2pa.length - 0o1 ]);
+    });
+  });
+
+  for ( let x2paKek = 0o1; x2paKek < hax2pa.length; x2paKek++ ) for ( let p6scaKek = 0o1; p6scaKek < p6scaK2fe; p6scaKek++ ) {
+    const saxeK2fe = ( x2paKek - 0o1 ) * p6scaK2fe + p6scaKek, k2feK2fe = saxeK2fe + p6scaK2fe;
+    if ( p6scaKek * 0o2 < p6scaK2fe ) {
+      tlunakCsara(saxeK2fe - 0o1, k2feK2fe - 0o1, k2feK2fe); tlunakCsara(saxeK2fe - 0o1, k2feK2fe, saxeK2fe);
+    } else {
+      tlunakCsara(saxeK2fe - 0o1, k2feK2fe - 0o1, saxeK2fe); tlunakCsara(k2feK2fe - 0o1, k2feK2fe, saxeK2fe);
+    }
   }
-  if ( !( upward || slaf ) ) geos.push(vakox2qKajVeldoi(hakek));
+
+  for ( const x2paKek of psaz ? [ hax2pa.length - 0o1 ] : [ 0o0, hax2pa.length - 0o1 ] ) {
+    const { sost2, jufu } = hax2pa[ x2paKek ], kozunuKek = haxekuxa.length / 0o3;
+    const xiix2q = new THREE.Vector3(-jufu.y, jufu.x, 0o0).normalize().multiplyScalar(x2paKek ? 0o1 : -0o1);
+    tlunakN2k(new THREE.Vector3(sost2.x, sost2.y, 0o0), xiix2q, 0o0, 0o0);
+    han2k[ x2paKek ].forEach(( n2k, p6scaKek ) => {
+      tlunakN2k(n2k, xiix2q, 0o0, 0o0);
+      if ( p6scaKek === 0o0 ) return;
+      if ( x2paKek ) tlunakCsara(kozunuKek, kozunuKek + p6scaKek + 0o1, kozunuKek + p6scaKek);
+      else tlunakCsara(kozunuKek, kozunuKek + p6scaKek, kozunuKek + p6scaKek + 0o1);
+    });
+  }
+
+  const qoxa = new THREE.BufferGeometry();
+  qoxa.setAttribute("position", new THREE.Float32BufferAttribute(haxekuxa, 0o3));
+  qoxa.setAttribute("normal", new THREE.Float32BufferAttribute(haxiix2q, 0o3));
+  qoxa.setAttribute("uv", new THREE.Float32BufferAttribute(qan2k, 0o2));
+  qoxa.setIndex(havecax2lani);
+  geos.push(qoxa);
 }

@@ -23,6 +23,7 @@ import { catsaraTsaqSakKek, kf2TsaqSakOxemani } from "./tsaqsak-oxemani.js";
 import type { TsaqSakTlak2 } from "./tsaqsak-oxemani.js";
 import { kf2TahalaqazHunaqOxemani } from "./tahalaqazhunaq-oxemani.js";
 import { kf2S2k61o } from "./vula.js";
+import { sax0baKix2Pal6 } from "./kix2-pal6.js";
 import type { S2k61o } from "./vula.js";
 import { kf2S2qenaKix2 } from "../../skek2/hasoqte/s2qena-kix2.js";
 import type { Kix2RaqaHunaq, S2qenaKix2 } from "../../skek2/hasoqte/s2qena-kix2.js";
@@ -601,6 +602,7 @@ export function kf2SoqteHakama( hasukf2qani: SoqteHasukf2qani = {} ): SoqteHakam
     s2qenaKix2.tahalaqaz(tikTahalaqaz);
     k2reiSoqte();
     k2reiRaqa();
+    sax0baKix2Pal6(document.querySelector<HTMLElement>("#hasoqte [data-hasoqteKix2]")!);
     vula = kf2S2k61o("hasoqte", vetem2iHasoqte, () => {
       if ( !vula?.tsekeH6w6ita() ) s2qenaKix2?.kobe();
     });

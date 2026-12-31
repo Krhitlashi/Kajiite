@@ -3,6 +3,7 @@
 import * as THREE from "three";
 import { ku1oSotlakak } from "./so3akak.js";
 import { Q21OGLSL, Q21OWEH2GLSL, q21oUnihaqoxa } from "./q21o.js";
+import { KUQAKA5IK, kf2KuqaGlsl, kuqaUnihaqoxa, tsekeKuqa } from "./kuqa-kozu.js";
 import { CAK2P2KUFU3OHENI } from "../../kanta/tahaq/scena/cak2p2.js";
 
 export { ku1oSotlakak, ku1oPufosakanSotlakak, qumuSotlakakC2c2k,
@@ -297,6 +298,10 @@ export type CanaUnihaqoxa = {
   uHunastaf: THREE.IUniform< number >;
   uStih2: THREE.IUniform< number >;
   uG2z: THREE.IUniform< number >;
+  uSexaz: THREE.IUniform< number >;
+  uSexazL6da: THREE.IUniform< number >;
+  uSexazTeru: THREE.IUniform< THREE.Vector3 >;
+  uSexazPsaz: THREE.IUniform< THREE.Color >;
 };
 
 export const CANAXAQADI0 = `precision highp float;
@@ -310,9 +315,9 @@ export const CANAKEK0 = `precision highp float;
 ${PUKAZGLSL}
 in vec3 vDir;
 out vec4 canaWeh2;
-uniform vec3 uTeru,uSost2,uPsaz,uSunaWeh2,uSunaC2w2q;
+uniform vec3 uTeru,uSost2,uPsaz,uSunaWeh2,uSunaC2w2q,uSexazPsaz,uSexazTeru;
 uniform float uHunastaf;
-uniform float uStih2,uG2z;
+uniform float uStih2,uG2z,uSexaz,uSexazL6da;
 float sexiSakxo( vec2 p ) {
   vec3 sakxoVem2 = fract( vec3( p.xyx ) * ${0o63 / 0o1000} );
   sakxoVem2 += dot( sakxoVem2, sakxoVem2.yzx + ${0o40 + 0o1 / 0o3} );
@@ -346,8 +351,22 @@ vec3 canaS212Kek( float kek ) {
   }
   return kozunu;
 }
+// ⟨ ſɭᴜ j͑ʃɔ ı],ᴜƴ ʌ ᶅſɔ ֭ſɭɹ 🛰️ ⟩
+vec3 canaSexazKek( float kek ) {
+  vec3 teru = pukazSrgb( uTeru );
+  vec3 kozunu = teru * vec3( ${0o26 / 0o100}, ${0o34 / 0o100}, ${0o54 / 0o100} );
+  vec3 sexazWeh2 = vec3( ${0o10 / 0o377}, ${0o10 / 0o377}, ${0o30 / 0o377} );
+  float vem2 = clamp( ( kek - ${0o7}.0 ) * ${0o1 / 0o7}, ${0o0}.0, ${0o1}.0 );
+  return pukazQox2n2k( vem2 < ${0o1 / 0o2} ? mix( teru, kozunu, vem2 * ${0o2}.0 ) : mix( kozunu, sexazWeh2, vem2 * ${0o2}.0 - ${0o1}.0 ) );
+}
 float canaVem2( float l6da ) {
-  return ( ${0o1}.0 - exp( -max( l6da, ${0o0}.0 ) * ${0o5 / 0o2} ) ) * ${0o10}.0;
+  float sexazL6da = uSexazL6da > ${0o0}.0
+    ? sin( min( asin( clamp( l6da, ${-0o1}.0, ${0o1}.0 ) ) + uSexazL6da, ${Math.PI / 0o2} ) ) : l6da;
+  return ( ${0o1}.0 - exp( -max( sexazL6da, ${0o0}.0 ) * ( ${0o1}.0 + uSexaz * ${0o13}.0 ) * ${0o5 / 0o2} ) ) * ${0o10}.0
+    + ( ${0o1}.0 - exp( -max( sexazL6da, ${0o0}.0 ) * uSexaz * uSexaz * uSexaz * ${0o30}.0 ) ) * ${0o10}.0;
+}
+vec3 canaWeh2Kek( float kek ) {
+  return kek < ${0o10}.0 ? canaS212Kek( kek ) : canaSexazKek( kek );
 }
 // ⟨ ſɟꞇ ʃɔ j͐ʃ ʌ ſɟᴜ }ʃᴜ j͑ʃᴜꞇ ʌ ɭʃᴜ }ʃɔƽ 📃 ⟩
 float canaKobe( float vem2, float l6da, float w2d2 ) {
@@ -357,7 +376,8 @@ float canaKobe( float vem2, float l6da, float w2d2 ) {
 vec3 canaS212Weh2( float vem2 ) {
   float tasa = clamp( fwidth( vem2 ), ${0o1 / 0o20000}, ${0o1 / 0o4} );
   float kek = floor( vem2 );
-  return mix( canaS212Kek( min( kek, ${0o7}.0 ) ), canaS212Kek( min( kek + ${0o1}.0, ${0o7}.0 ) ),
+  float teruKek = uSexaz > ${0o0}.0 ? ${0o17}.0 : ${0o7}.0;
+  return mix( canaWeh2Kek( min( kek, teruKek ) ), canaWeh2Kek( min( kek + ${0o1}.0, teruKek ) ),
     smoothstep( ${0o1}.0 - tasa * ${0o2}.0, ${0o1}.0, vem2 - kek ) );
 }
 // ⟨ ſɟꞇ ʃɔ j͐ʃ ʌ ſȷɹ ŋᷠɹ j͑ʃᴜꞇ ʌ ſ͕ɭɜ ı],ᴜ 📃 ⟩
@@ -378,6 +398,14 @@ float canaF2m2Kek( vec2 raqa, vec2 sakxo ) {
   float qoma = length( vec2( qan.x - raqaK2fe * ${0o3 / 0o4}, max( abs( qan.y - ${0o5 / 0o100} ) - ${0o1 / 0o10}, ${0o0}.0 ) ) ) - ${0o3 / 0o40};
   return pukazM2m2( pukazM2m2( saxe, qoma, ${0o3 / 0o10} ), k2fe, ${0o3 / 0o10} ) + ${0o1 / 0o40};
 }
+// ⟨ ſןᴜȝ ʌ ʃɹ ɭ(ɹ 🌍 ⟩
+vec3 canaSexazPsaz( float l6da, float tasa ) {
+  float pal6 = clamp( uSexazL6da, ${0o1 / 0o1000}, ${0o1 / 0o10} );
+  float vem2 = clamp( ${0o1}.0 + l6da / pal6, ${0o0}.0, ${0o1}.0 ) * ${0o4}.0;
+  float vem2Tasa = clamp( tasa * ${0o4}.0 / pal6, ${0o1 / 0o1000}, ${0o1 / 0o4} );
+  float kek = floor( vem2 ) + smoothstep( ${0o1}.0 - vem2Tasa * ${0o2}.0, ${0o1}.0, fract( vem2 ) );
+  return mix( pukazSrgb( uSexazPsaz ), pukazSrgb( uPsaz ), kek * ${0o7 / 0o100} );
+}
 vec3 canaF2m2Weh2( vec3 weh2, vec3 canaPukek, vec3 h6kuni, float tasa, float w2d2 ) {
   vec3 hunanuWeh2 = pukazSrgb( uSost2 );
   vec3 dciWeh2 = min( mix( pukazSrgb( uPsaz ), pukazSrgb( uSunaWeh2 ), ${0o3 / 0o10} ) + vec3( PUKAZTONA * ${0o1 / 0o2} ), vec3( ${0o1}.0 ) );
@@ -395,9 +423,10 @@ void main() {
   float suna52 = dot( d, sunaC2w2q );
   float tafkaq52 = atan( d.z, d.x );
   float hagaL6da = ( cos( tafkaq52 * ${0o3}.0 + ${0o1}.0 ) * ${0o1 / 0o100}
-    + cos( tafkaq52 * ${0o5}.0 ) * ${0o1 / 0o200} ) * ( ${0o1}.0 - abs( d.y ) );
-  float l6da52 = asin( clamp( d.y, ${-0o1}.0, ${0o1}.0 ) );
-  float canaS212Vem2 = canaVem2( d.y + hagaL6da );
+    + cos( tafkaq52 * ${0o5}.0 ) * ${0o1 / 0o200} ) * ( ${0o1}.0 - abs( d.y ) ) * ( ${0o1}.0 - uSexaz );
+  float teruL6da = dot( d, uSexazTeru );
+  float l6da52 = asin( clamp( teruL6da, ${-0o1}.0, ${0o1}.0 ) );
+  float canaS212Vem2 = canaVem2( teruL6da + hagaL6da );
   // ⟨ j͑ʃɜ ſᶘɹ j͑ʃᴜꞇ j͐ʃ ʌ ſɟᴜ }ʃᴜ j͑ʃᴜꞇ ʌ ɭʃᴜ }ʃɔƽ 📃 ⟩
   vec3 sunaTeruC2w2q = abs( sunaC2w2q.y ) < ${0o7 / 0o10}
     ? vec3( ${0o0}.0, ${0o1}.0, ${0o0}.0 ) : vec3( ${0o1}.0, ${0o0}.0, ${0o0}.0 );
@@ -409,7 +438,7 @@ void main() {
     * ( ${0o1}.0 - smoothstep( ${0o3 / 0o20}, ${0o3 / 0o4}, pow( sunaKobe.x + sunaKobe.y, ${0o4 / 0o3} ) ) ) );
   // ⟨ ſןɹ j͑ʃᴜ j͑ʃᴜꞇ j͐ʃ ʌ ſȷɹ ŋᷠɹ j͑ʃᴜꞇ ʌ ɭʃᴜ }ʃɔƽ 📃 ⟩
   float f2m2Stih2 = uStih2 * ${0o1 / 0o2000};
-  float g2zHunastaf = smoothstep( ${0o22 / 0o100}, ${0o56 / 0o100}, uHunastaf ) * uG2z;
+  float g2zHunastaf = smoothstep( ${0o22 / 0o100}, ${0o56 / 0o100}, uHunastaf ) * uG2z * ( ${0o1}.0 - uSexaz );
   vec3 f2m2H6kuni[ 3 ];
   vec2 f2m2Tasa[ 3 ];
   for ( int f2m2Sak = 0; f2m2Sak < 3; f2m2Sak++ ) {
@@ -431,7 +460,7 @@ void main() {
     float f2m2Laqazi = step( ${0o1 / 0o4}, sexiSakxo( f2m2K2fe + ${0o107}.0 ) )
       * smoothstep( ${0o1 / 0o2}, ${0o5 / 0o10}, acos( clamp( dot( f2m2C2w2q, sunaC2w2q ), ${-0o1}.0, ${0o1}.0 ) ) )
       * step( ${0o1 / 0o4}, dot( d, f2m2C2w2q ) )
-      * ( f2m2Sak == 2 ? ${0o1}.0 - g2zHunastaf : ${0o1}.0 );
+      * ( f2m2Sak == 2 ? ${0o1}.0 - g2zHunastaf : ${0o1}.0 ) * ( ${0o1}.0 - uSexaz );
     float f2m2P6sca = canaF2m2Kek( f2m2N2k, f2m2K2fe );
     f2m2H6kuni[ f2m2Sak ] = vec3( f2m2P6sca - ${0o1 / 0o20}, f2m2P6sca,
       canaF2m2Kek( f2m2N2k - vec2( ${0o0}.0, ${0o1 / 0o40} ), f2m2K2fe ) + ${0o7 / 0o200} );
@@ -473,6 +502,8 @@ void main() {
         * ( ${0o1}.0 - smoothstep( ${0o0}.0, ${0o1 / 0o2}, g2zSefini - g2zPukaz.x * g2zL6da * ${0o3 / 0o10} ) ) * ( ${0o1}.0 - smoothstep( ${0o7 / 0o10}, ${0o11 / 0o10}, abs( g2zVem2Raqa ) ) ) );
     }
   }
+  float sexazL6da = l6da52 + uSexazL6da;
+  float sexazPsaz = uSexazL6da > ${0o0}.0 ? ${0o1}.0 - smoothstep( -tasa52, tasa52, sexazL6da ) : ${0o0}.0;
   vec3 weh2 = canaS212Weh2( canaS212Vem2 );
   vec3 canaPukek = weh2;
 // ⟨ ꞙɭэ j͑ʃᴜꞇ ʌ ſᶘɹ ſɭᴜ ⟅ 📃 ⟩
@@ -487,7 +518,7 @@ void main() {
   }
 // ⟨ ꞙɭɩ j͑ʃᴜꞇ ʌ ſᶘɹ ſɭᴜ ⟅ 📃 ⟩
 // ⟨ ꞙɭꞟ j͑ʃᴜꞇ ʌ ſᶘɹ ſɭᴜ ⟅ 📃 ⟩
-  float sexiHunastaf = smoothstep( ${0o3 / 0o10}, ${0o7 / 0o10}, uHunastaf );
+  float sexiHunastaf = max( smoothstep( ${0o3 / 0o10}, ${0o7 / 0o10}, uHunastaf ), smoothstep( ${0o1 / 0o4}, ${0o6 / 0o10}, uSexaz ) );
   if ( sexiHunastaf > ${0o0}.0 ) {
     vec3 sexiAbs = abs( d );
     vec2 sexiUv;
@@ -508,9 +539,9 @@ void main() {
     vec2 sexiKozunu = ( vec2( sexiSakxo( sexiK2fe + ${0o21}.0 ),
       sexiSakxo( sexiK2fe + ${0o43}.0 ) ) - ${0o1 / 0o2} ) * ${0o1 / 0o2};
     float sexiKa5ik = ${0o1 / 0o20} + sexiSakxo( sexiK2fe + ${0o65}.0 ) * ${0o1 / 0o20};
-    float sexiLaqazi = step( ${0o17 / 0o20}, sexiSakxo( sexiK2fe ) );
+    float sexiLaqazi = step( ${0o17 / 0o20} - uSexaz * ${0o3 / 0o20}, sexiSakxo( sexiK2fe ) );
     float sexiW2d2 = sexiQoxa( ( sexiRaqa - sexiKozunu ) / sexiKa5ik, ${0o1 / 0o10} ) * sexiLaqazi;
-    float sexiTeru = smoothstep( ${-0o1 / 0o40}, ${0o3 / 0o40}, d.y );
+    float sexiTeru = mix( smoothstep( ${-0o1 / 0o40}, ${0o3 / 0o40}, d.y ), smoothstep( ${0o13}.0, ${0o16}.0, canaS212Vem2 ), uSexaz );
     float sexiL2haVem2 = sexiW2d2 * sexiHunastaf * sexiTeru;
     float sexiHunanu = floor( sexiSakxo( sexiK2fe + ${0o107}.0 ) * ${0o3}.0 );
     vec3 sexiWeh2 = pukazWeh2( vec3( ${0o50 / 0o100}, ${0o60 / 0o100}, ${0o1}.0 ), sexiHunanu );
@@ -530,7 +561,8 @@ void main() {
 // ⟨ ſᶘɹ ſɭᴜ j͑ʃᴜꞇ ʌ ŋᷠᴜ ֭ſɭᴜ ⟅ 📃 ⟩
   for ( int f2m2Sak = 0; f2m2Sak < 3; f2m2Sak++ )
     weh2 = canaF2m2Weh2( weh2, canaPukek, f2m2H6kuni[ f2m2Sak ], f2m2Tasa[ f2m2Sak ].x, f2m2Tasa[ f2m2Sak ].y );
-  canaWeh2 = vec4( pukazQox2n2k( clamp( weh2, vec3( ${0o0}.0 ), vec3( ${0o1}.0 ) ) ), ${0o1}.0 );
+  weh2 = pukazQox2n2k( clamp( weh2, vec3( ${0o0}.0 ), vec3( ${0o1}.0 ) ) );
+  canaWeh2 = vec4( mix( weh2, canaSexazPsaz( sexazL6da, tasa52 ), sexazPsaz ), ${0o1}.0 );
 }`;
 
 export function kf2CanaPukek(
@@ -590,6 +622,7 @@ export interface K2fcakukC2c2k {
   hunanuHunaq?: THREE.ShadowMapType;
   sunaPuf2Vem2?: number;
   pikslaVem2?: number;
+  h2sPlosteq?: number;
 }
 
 export function kf2K2fcakukC2c2k( k2fcakuk: THREE.WebGLRenderer, ku1o: K2fcakukC2c2k = {} ): void {
@@ -637,13 +670,42 @@ export function kf2K2fcakukC2c2k( k2fcakuk: THREE.WebGLRenderer, ku1o: K2fcakukC
     THREE.ShaderChunk.uv_pars_fragment += "\nvarying vec2 vPukazUv;\nvarying vec3 vPukazPoz;\nvarying vec3 vPukazBary;\nvarying vec3 vPukazFlanko;\n";
   }
   if ( !THREE.ShaderChunk.fog_vertex.includes( "h2sL6da" ) ) {
+    THREE.ShaderChunk.fog_pars_vertex += `
+      #if defined( USE_FOG )
+        ${kf2KuqaGlsl()}
+      #endif
+    `;
+    if ( tsekeKuqa() ) {
+      const kuqaRaqa = ( glsl: string ): string => glsl.replace("gl_Position = projectionMatrix * mvPosition;", `
+        #if defined( USE_FOG )
+          gl_Position = projectionMatrix * vec4( kozuKuqa( mvPosition.xyz ), 1.0 );
+        #else
+          gl_Position = projectionMatrix * mvPosition;
+        #endif
+      `);
+      THREE.ShaderChunk.project_vertex = kuqaRaqa(THREE.ShaderChunk.project_vertex);
+      THREE.ShaderLib.sprite.vertexShader = kuqaRaqa(THREE.ShaderLib.sprite.vertexShader);
+      for ( const uniforms of [ THREE.UniformsLib.fog, ...Object.values(THREE.ShaderLib).map(pukek => pukek.uniforms) ] )
+        ( uniforms as Record<string, THREE.IUniform> ).uKuqaSost2 = kuqaUnihaqoxa;
+    }
     // ⟨ ֭ſɭɹɔ˞ ʌ j͐ʃэ ɭ(ᴜ 📃 ⟩
     THREE.ShaderChunk.fog_vertex += `
       #if defined( USE_FOG ) && defined( FOG_EXP2 )
-        vec2 h2sL6da = clamp( ( vec2( cameraPosition.y ) + vec2( 0.0, dot( mvPosition.xyz, viewMatrix[ 1 ].xyz ) ) - vec2( ${H2STERU}.0 ) ) * ${0o1 / H2SL6DA}, ${-0o1 / 0o2}, ${0o10}.0 );
+        vec2 h2sL6da = vec2( cameraPosition.y ) + vec2( 0.0, dot( mvPosition.xyz, viewMatrix[ 1 ].xyz ) );
+        float h2sL6daXaqa = h2sL6da.y;
+        ${tsekeKuqa() ? `if ( !isOrthographic ) {
+          vFogDepth = kozuKuqaH2s( kozuKuqa( mvPosition.xyz ) );
+          h2sL6da.x = length( uKuqaSost2 - viewMatrix[ 1 ].xyz * ${KUQAKA5IK}.0 ) - ${KUQAKA5IK}.0;
+        }` : ""}
+        h2sL6da = clamp( ( h2sL6da - vec2( ${H2STERU}.0 ) ) * ${0o1 / H2SL6DA}, ${-0o1 / 0o2}, ${0o10}.0 );
         float h2sH6kuni = h2sL6da.y - h2sL6da.x;
         h2sH6kuni = abs( h2sH6kuni ) < ${0o1 / 0o100} ? ${0o1 / 0o100} : h2sH6kuni;
         vFogDepth *= ${0o5 / 0o10} + ${0o5 / 0o10} * exp( -h2sL6da.x ) * ( 1.0 - exp( -h2sH6kuni ) ) / h2sH6kuni;
+        ${ku1o.h2sPlosteq && tsekeKuqa() ? `if ( !isOrthographic ) {
+          float h2sPlosteq = max( ${ku1o.h2sPlosteq}.0, kozuKuqaPlosteq() );
+          vFogDepth *= 1.0 + ${0o4}.0 * ( 1.0 - smoothstep( ${ku1o.h2sPlosteq / 0o4}.0, ${ku1o.h2sPlosteq}.0, kozuKuqaPlosteq() ) ) * smoothstep( h2sPlosteq * ${0o6 / 0o10}, h2sPlosteq, kozuKuqaH6kuni( kozuKuqa( mvPosition.xyz ) ) )
+            * ( 1.0 - smoothstep( ${0o10000}.0, ${0o20000}.0, h2sL6daXaqa ) );
+        }` : ""}
       #endif
     `;
   }

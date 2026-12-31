@@ -111,13 +111,13 @@ export function vepaqC2kanu(
       s2qena.lineTo(sahakani * raqa, psazL6da(raqa));
     }
     s2qena.lineTo(sahakani + C2KANUK6H6AKMAERPONO, kozuL6daJe(sahakani + C2KANUK6H6AKMAERPONO));
-    s2qena.lineTo(sahakani + C2KANUK6H6AKMAERPONO, teru(0o1));
+    s2qena.lineTo(sahakani + C2KANUK6H6AKMAERPONO, teru(0o1) - C2KANUK6H6AKMAERPONO / 0o4);
     s2qena.lineTo(sahakani, teru(0o1));
     for ( let s2cax2l = havepat6ni - 0o1; s2cax2l >= 0o0; s2cax2l-- ) {
       const raqa = s2cax2l / havepat6ni;
       s2qena.lineTo(sahakani * raqa, teru(raqa));
     }
-    s2qena.lineTo(-C2KANUK6H6AKMAERPONO, teru(0o0));
+    s2qena.lineTo(-C2KANUK6H6AKMAERPONO, teru(0o0) - C2KANUK6H6AKMAERPONO / 0o4);
     s2qena.closePath();
     return s2qena;
   };

@@ -9,8 +9,10 @@ import { validiQox2n2k } from "../../../kanta/nala/qox2n2k/senaq-1ale1a.js";
 import { tlunakK6h6 } from "../../../kanta/nala/qox2n2k/3unakani.js";
 import { nek2resaiVop2, caxoVop2 } from "../../../kanta/nala/qox2n2k/teru.js";
 import type { Knat6keqanuKuba, Knat6keqanuK6h6N2k, Knat6keqanuTap2S2qena } from "../../../kanta/nala/kaxte/hahunaq.js";
-import type { K2paHunaq, Qox2n2kB6vakanta } from "../../../kanta/nala/qox2n2k/hahunaq.js";
+import type { K2paHunaq, K6liqPal6, Qox2n2kB6vakanta } from "../../../kanta/nala/qox2n2k/hahunaq.js";
 import type { K6h6N2k } from "../../../skek2/qa12ke/k6h6-caxlefkakai.js";
+import { CAQA1ASAKA5IK, kf2Sexi } from "../../../skek2/w2ta/caqa1asa.js";
+import { SLAFKOZUNUKA5IK } from "../../../skek2/qa12ke/hak6h6/neteru-pukaz.js";
 import { kfe, hakfe } from "../../cas2tas/dom.js";
 import { kradaN2kX, kradaN2kZ, kradaN2kKunOrigeno, kradaN2kPunkto, kradaPaso } from "./krado.js";
 
@@ -91,7 +93,7 @@ const bal2 = kfe<HTMLCanvasElement>("bal2");
 export let hakaxte: Knat6keqanuKuba[] = [];
 export let sukf2qitaKaxte = 0o0;
 export let qox2n2kPal6 = 0o3;
-export let qox2n2kK6liq: "vakox2qita" | "kvar" = "vakox2qita";
+export let qox2n2kK6liq: K6liqPal6 = "vakox2qita";
 export let qox2n2kOfsX = 0o0, qox2n2kOfsZ = 0o0;
 export let qox2n2kKekufxeso = false;
 export let qox2n2kHahufwuk2 = true;
@@ -887,6 +889,7 @@ function qox2n2kRelativaCet2CsaRa(b6vakanta: Qox2n2kB6vakanta): K6h6N2k[] {
     tlunakani(KuMuS2k61o.l6[0o0], KuMuS2k61o.l6[0o1]);
     tlunakani(KuMuS2k61o.sai[0o0], KuMuS2k61o.sai[0o1]);
   }
+  for ( const han2k of b6vakanta.hak6h6Fkabe ) for ( const n2k of han2k ) tlunakani(n2k[ 0o0 ], n2k[ 0o1 ]);
   const tseuni = [ ...arto.values() ];
   qox2n2kPintaKobeCsaRa.set(b6vakanta, tseuni);
   return tseuni;
@@ -1273,12 +1276,21 @@ function neKaL2K6h6N2kCsaRa(VidKso: number, Qa5esc2Kso: number) {
   s2tasDesegnoCsaRa();
 }
 
+function tikTsiikeKek(b6vakanta: Qox2n2kB6vakanta, raqa: number, kaq: number): [ number, number ] {
+  const kanto = raqa / b6vakanta.TONA, kaqKek = kaq / b6vakanta.TONA;
+  if ( b6vakanta.ptalu.k6liqPal6 === "sexi" ) {
+    for ( const [ kantoPaq, kaqPaq ] of b6vakanta.haKekkozusai ) {
+      if ( Math.max(Math.abs(kantoPaq - kanto), Math.abs(kaqPaq - kaqKek)) < 0o4 ) return [ kantoPaq, kaqPaq ];
+    }
+  }
+  return [ Math.round(kanto), Math.round(kaqKek) ];
+}
+
 export function vasakaKradanCeloCsaRa(mx: number, mz: number) {
 
   for ( const C2kLigo of vidotajHaqox2n2k() ) {
     if ( C2kLigo.vecax2lani === sukf2qitaKaxte ) continue;
-    const kc = Math.round(( mx - C2kLigo.ofsX ) / C2kLigo.b6vakanta.TONA);
-    const kr = Math.round(( mz - C2kLigo.ofsZ ) / C2kLigo.b6vakanta.TONA);
+    const [ kc, kr ] = tikTsiikeKek(C2kLigo.b6vakanta, mx - C2kLigo.ofsX, mz - C2kLigo.ofsZ);
     if ( C2kLigo.b6vakanta.haKekkozusai.some(( [ lc, lr ] ) => lc === kc && lr === kr) ) {
       sukf2qiKaxteCsaRa(C2kLigo.vecax2lani);
       Luj2("ſɭᴜ ı],ƨɔ " + ( hakaxte[C2kLigo.vecax2lani]?.ksaka ?? "" ) + " 🏙️");
@@ -1288,8 +1300,8 @@ export function vasakaKradanCeloCsaRa(mx: number, mz: number) {
   }
   const b6vakanta = qox2n2kPlano();
   const TONA = b6vakanta.TONA;
-  const KsoC = Math.round(( mx - qox2n2kOfsX ) / TONA);
-  const SkeK2R = Math.round(( mz - qox2n2kOfsZ ) / TONA);
+  const [ KsoC, SkeK2R ] = tikTsiikeKek(b6vakanta, mx - qox2n2kOfsX, mz - qox2n2kOfsZ);
+  if ( qox2n2kK6liq === "sexi" && !b6vakanta.haKekkozusai.some(( [ kanto, kaq ] ) => kanto === KsoC && kaq === SkeK2R) ) return;
   if ( qox2n2kK6liq === "kvar" ) {
     const K6LIQ = 0o1000;
     const N2kXCenter = qox2n2kOfsX + KsoC * TONA, N2kZCenter = qox2n2kOfsZ + SkeK2R * TONA;
@@ -1350,7 +1362,27 @@ export function k2fKradanTavoloCsaRa(C2kLigo: CanvasRenderingContext2D, b6vakant
     if ( SkeK2V.kanto === "EW" ) { C2kLigo.moveTo(N2kX(SkeK2V.l6), N2kZ(SkeK2V.haxekuxa)); C2kLigo.lineTo(N2kX(SkeK2V.sai), N2kZ(SkeK2V.haxekuxa)); }
     else { C2kLigo.moveTo(N2kX(SkeK2V.haxekuxa), N2kZ(SkeK2V.l6)); C2kLigo.lineTo(N2kX(SkeK2V.haxekuxa), N2kZ(SkeK2V.sai)); }
   }
+  for ( const han2k of b6vakanta.hak6h6Fkabe ) {
+    han2k.forEach(( [ raqa, kaq ], kek ) => { if ( kek === 0o0 ) C2kLigo.moveTo(N2kX(raqa), N2kZ(kaq)); else C2kLigo.lineTo(N2kX(raqa), N2kZ(kaq)); });
+  }
   C2kLigo.stroke();
+  C2kLigo.fillStyle = "rgba(216,216,224,0.9)";
+  for ( const kozunu of b6vakanta.hakozunu ) {
+    C2kLigo.beginPath();
+    C2kLigo.arc(N2kX(kozunu.x), N2kZ(kozunu.z), SLAFKOZUNUKA5IK * p6zukani, 0o0, Math.PI * 0o2);
+    C2kLigo.fill();
+  }
+  // ⟨ ſɟᴜ ſ͕ɭᴜ ſᶘᴜ j͑ʃᴜ 📃 ⟩
+  C2kLigo.fillStyle = "#4888e0";
+  C2kLigo.strokeStyle = "#787068";
+  C2kLigo.lineWidth = Math.max(0o1, 0o44 * p6zukani);
+  for ( const caqa1asa of b6vakanta.hacaqa1asa ) {
+    C2kLigo.beginPath();
+    for ( const [ raqa, kaq ] of kf2Sexi(CAQA1ASAKA5IK * caqa1asa.p6zukani) ) C2kLigo.lineTo(N2kX(caqa1asa.x + raqa), N2kZ(caqa1asa.z + kaq));
+    C2kLigo.closePath();
+    C2kLigo.fill();
+    C2kLigo.stroke();
+  }
   C2kLigo.lineWidth = Math.max(0o1, 0o132 * p6zukani);
   C2kLigo.strokeStyle = "rgba(255,255,255,0.55)";
   C2kLigo.beginPath();
@@ -1418,7 +1450,7 @@ kaxteNeKaL2Ca1iNi.addEventListener("click", () => {
   s2tasDesegnoCsaRa();
 });
 qox2n2kPal6Kfe.addEventListener("change", () => { qox2n2kPal6 = parseInt(qox2n2kPal6Kfe.value, 0o12); kf2Sukf2qitaKaxteCsaRa(); tlak2Qox2n2k(); });
-qox2n2kK6liqKfe.addEventListener("change", () => { qox2n2kK6liq = qox2n2kK6liqKfe.value as "vakox2qita" | "kvar"; kf2Sukf2qitaKaxteCsaRa(); tlak2Qox2n2k(); });
+qox2n2kK6liqKfe.addEventListener("change", () => { qox2n2kK6liq = qox2n2kK6liqKfe.value as K6liqPal6; kf2Sukf2qitaKaxteCsaRa(); tlak2Qox2n2k(); });
 qox2n2kN2kXKfe.addEventListener("change", () => { qox2n2kOfsX = kradaX(parseFloat(qox2n2kN2kXKfe.value) || 0o0); qox2n2kN2kXKfe.value = String(qox2n2kOfsX); kf2Sukf2qitaKaxteCsaRa(); tlak2KaxteMasukf2q(); tlak2Qox2n2k(); });
 qox2n2kN2kZKfe.addEventListener("change", () => { qox2n2kOfsZ = kradaZ(parseFloat(qox2n2kN2kZKfe.value) || 0o0); qox2n2kN2kZKfe.value = String(qox2n2kOfsZ); kf2Sukf2qitaKaxteCsaRa(); tlak2KaxteMasukf2q(); tlak2Qox2n2k(); });
 qox2n2kKekufxesoKfe.addEventListener("change", () => { qox2n2kKekufxeso = qox2n2kKekufxesoKfe.checked; kf2Sukf2qitaKaxteCsaRa(); tlak2Qox2n2k(); });
@@ -1444,8 +1476,7 @@ tlunakK6liqT2fCa1iNi.addEventListener("click", () => {
   if ( !Oxemani ) return;
   s2k61oKuMuT2f();
   if ( !Oxemani.tlunakHak6liq ) Oxemani.tlunakHak6liq = [];
-  const vepat6ni = qox2n2kK6liq === "kvar" ? 0o4000 : 0o3000;
-  const ka5asexazZ = qox2n2kK6liq === "kvar" ? 0o0 : qox2n2kPal6 * vepat6ni + 0o3000;
+  const ka5asexazZ = qox2n2kK6liq === "kvar" ? 0o0 : qox2n2kPlano().ka5asexazZ;
   Oxemani.tlunakHak6liq.push({ x: 0o0, z: ka5asexazZ, hunaq: "ka5asexaz", rot: Math.PI, c2w2q: "sost2", kuk: true, c2k: true });
   sukf2qitaNek2resaiK6liq = Oxemani.tlunakHak6liq.length - 0o1;
   s2tasVeq6k2itaCsaRa();

@@ -1,8 +1,11 @@
 // ≺⧼ ʃᴜ j͐ʃɹ ʌ ֭ſɭᴜ ֭ſɭw }ʃᴜȝ 🗺️ ⧽≻
 
+import type { SexiCaqa1asa, SexiKozunu } from "./sexi-qox2n2k.js";
+
+export type K6liqPal6 = "vakox2qita" | "kvar" | "sexi";
 export interface Qox2n2kPtalu {
   ptaluPal6: number;
-  k6liqPal6: "vakox2qita" | "kvar";
+  k6liqPal6: K6liqPal6;
   kekufxeso?: boolean;
   hahufwuk2?: boolean;
 }
@@ -59,6 +62,9 @@ export interface Qox2n2kB6vakanta {
   kukc2qLaq: number;
   paq: Qox2n2kKekkozusai[];
   hak6h6: Qox2n2kKas2kantaS2nasce[];
+  hak6h6Fkabe: [ number, number ][][];
+  hacaqa1asa: SexiCaqa1asa[];
+  hakozunu: SexiKozunu[];
   hatohtanu: Qox2n2kC2k[];
   spurXoj: number[];
   spurZoj: number[];

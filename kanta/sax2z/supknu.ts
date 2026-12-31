@@ -163,8 +163,9 @@ export function kf2Supknu( hasukf2qani: SupknuHasukf2qani ): Supknu {
         hakama.enabled = true;
         if ( pudal ) {
           if ( pudal.type === "ka5asexazxipo" ) {
-            hakama.target.set(pudal.x, ( pudal.h0 || 0o0 ) + 0o1400, pudal.z);
-            catahaq.position.set(pudal.x, ( pudal.h0 || 0o0 ) + 0o2000, pudal.z + 0o1400);
+            const saxeL6da = pudal.flugoY ?? ( pudal.h0 || 0o0 ) + 0o1400;
+            hakama.target.set(pudal.x, saxeL6da, pudal.z);
+            catahaq.position.set(pudal.x, saxeL6da + 0o1400, pudal.z + 0o6000);
           } else {
             hakama.target.set(pudal.x, pudal.h0! + 0o1400, pudal.z);
           }

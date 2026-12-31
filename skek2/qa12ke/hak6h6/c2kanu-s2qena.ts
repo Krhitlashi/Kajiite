@@ -19,6 +19,8 @@ export interface C2kanuS2qena {
 
 const PONTAMINIMUMO = 0o200;
 
+const C2KANUF2K = 0o3/0o20;
+
 const PONTAAKVAARKECO = 0o400;
 
 export const PONTABORDAMARĜENO = 0o400;
@@ -161,6 +163,15 @@ export function vepaqPontanS2qena(
       k6h6Vem2[ qaqun2Kek ] = siraq + arkeĉo * Math.sin(Math.PI * qapahak) * Math.sin(Math.PI * qapahak);
     }
   }
+
+  // ⟨ ſȷɹƽ ʌ }ʃɹƽ 📃 ⟩
+  const vepat6 = l2ha / hapxeutso, saxeL6da = k6h6Vem2[ 0o0 ], z2hakL6da = k6h6Vem2[ hapxeutso ];
+  const kozuKek = ( kek: number, siraq: number ): void => {
+    const plosteq = Math.min(saxeL6da + kek * vepat6, z2hakL6da + ( hapxeutso - kek ) * vepat6);
+    k6h6Vem2[ kek ] = Math.max(k6h6Vem2[ kek ], Math.min(plosteq, siraq - vepat6 * C2KANUF2K));
+  };
+  for ( let kek = 0o1; kek < hapxeutso; kek++ ) kozuKek(kek, k6h6Vem2[ kek - 0o1 ]);
+  for ( let kek = hapxeutso - 0o1; kek > 0o0; kek-- ) kozuKek(kek, k6h6Vem2[ kek + 0o1 ]);
 
   const n2kTsiike = ( pukazSefini: number, pukazL6da: number ): number => {
     let kmaXobe = Infinity, akumTsiike = 0o0;

@@ -202,9 +202,7 @@ export function vepaqXalKozu(n2kSaxeSefini: number, n2kSaxeL6da: number, n2kTlak
   for ( let stepsKek = 0o0; stepsKek <= steps; stepsKek++ ) {
     const akum = sahakani * stepsKek / steps;
     const px = n2kSaxeSefini + ndx * akum, pz = n2kSaxeL6da + ndz * akum;
-    const hateru = Math.max(
-      l6daSukf2q(px - latSefini, pz - latL6da), l6daSukf2q(px + latSefini, pz + latL6da))
-      + 0o1 + kofBaza;
+    const hateru = l6daSukf2q(px, pz) + 0o1 + kofBaza;
     const m2m2 = Math.min(
       mut6qSukf2q(px - latSefini, pz - latL6da), mut6qSukf2q(px, pz), mut6qSukf2q(px + latSefini, pz + latL6da));
     hapxeutso.push({ akum, hateru, psaz: Math.min(hateru - kofBaza, m2m2 - PSAZSALIRO) });

@@ -17,6 +17,7 @@ import { SKULPTAPASO, SKULPTAAKVANIVELO } from "../mut6q-havop2/kxe.js";
 import type { PlanedaKrado } from "../nala/csararuvasai.js";
 import type { GeneritaSetlejo } from "../nala/kekk612sai.js";
 import { kf2Qox2n2kB6vakanta } from "../nala/qox2n2k/b6vakanta.js";
+import { nek2resaiVop2 } from "../nala/qox2n2k/teru.js";
 import { l6da as nalaL6da, tikTsiikeNala, tsasa as nalaTsasa, tsasaVem2 as nalaTsasaVem2, kf2Akva,
   SKULPTA, SKULPTAORIGINO } from "../nala/mut6q-soza.js";
 import { px01oX2pa2 } from "../nala/1asa-vek2fe.js";
@@ -75,11 +76,15 @@ function kf2LokulajnTrajtojn( setlejo: GeneritaSetlejo ): LokalaTrajtoj {
     const b6vakanta = kf2Qox2n2kB6vakanta(
       { ptaluPal6: kaxte.ptaluPal6, k6liqPal6: kaxte.k6liqPal6,
         kekufxeso: !!kaxte.kekufxeso, hahufwuk2: kaxte.hahufwuk2 !== false },
-      undefined, kaxte.tlunakHak6liq ?? [], lokaTere);
+      nek2resaiVop2(kaxte.hateru), kaxte.tlunakHak6liq ?? [], lokaTere);
     for ( const kak of b6vakanta.paq ) {
       paqoj.push({ x: kaxte.ofsX + kak.x, z: kaxte.ofsZ + kak.z,
         w: 0o1000, d: 0o1000, rot: kak.rot, speco: kak.hunaq, kuk: kak.kuk });
     }
+    for ( const han2k of b6vakanta.hak6h6Fkabe ) {
+      vojoj.push({ n2k: han2k.map(( [ raqa, kaq ] ): [ number, number ] => [ kaxte.ofsX + raqa, kaxte.ofsZ + kaq ]), w: 0o340, kajo: false });
+    }
+    for ( const kozunu of b6vakanta.hakozunu ) lampoj.push({ x: kaxte.ofsX + kozunu.x, z: kaxte.ofsZ + kozunu.z });
     for ( const seg of b6vakanta.hak6h6 ) {
       const n2k: [ number, number ][] = seg.kanto === "EW"
         ? [ [ kaxte.ofsX + seg.l6, kaxte.ofsZ + seg.haxekuxa ], [ kaxte.ofsX + seg.sai, kaxte.ofsZ + seg.haxekuxa ] ]
@@ -104,7 +109,7 @@ function kf2LokulajnTrajtojn( setlejo: GeneritaSetlejo ): LokalaTrajtoj {
     if ( zace.pudal === "kap2" || zace.pudal === "geqqa" || zace.pudal === "kasafeo" ) {
       paqoj.push({ x: zace.x, z: zace.z, w: 0o1000, d: 0o1000,
         rot: zace.s2sabo ?? 0o0, speco: zace.pudal, kuk: false });
-    } else if ( zace.pudal === "hxeuxfoPa12" || zace.pudal === "hxeuxfo" ) {
+    } else if ( zace.pudal === "hxeuxfoPa12" || zace.pudal === "hxeuxfo" || zace.pudal === "hxeuxfoC2na" ) {
       lampoj.push({ x: zace.x, z: zace.z });
     } else if ( zace.pudal === "s2kaj2" ) {
       sipetoj.push({ x: zace.x, z: zace.z, rot: zace.s2sabo ?? 0o0 });

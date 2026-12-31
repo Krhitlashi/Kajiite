@@ -43,6 +43,7 @@ const bal2Pal6 = bal2Havop2.pal6;
 import type { UrbaKanta } from "../nala/kaxte/hahunaq.js";
 import { vepaqNalaKanta } from "../nala/kaxte.js";
 import { skakef, kunCatlaq, paqKsaka } from "../gawe/baskakefani.js";
+import { kuqaHaxes2waz } from "../../skek2/p6kpu/kuqa-kozu.js";
 import { tsekeLaqazbolesai, sfx } from "../../skek2/bole/bole-s2t2bakano.js";
 
 const qa5esc2 = document.getElementById("kagani") as HTMLCanvasElement;
@@ -79,7 +80,7 @@ const { laqaziK61e, catsaraX2pa, kf2Kufu, pulsiCafas } = kf2Vop2Kanta({ k61e, x2
 const { b6tem2K2fe } = kf2B6tem2({ qa5esc2Hav6w6i, b6tem2Kfe });
 
 const scena: ScenaKanta = kf2Kagani(qa5esc2, b6tem2Kfe);
-const { k2fcakuk, catahaq, qena, dioritaPukek, andezitaPukek, eniraPukek, oraPukek, k2reiSupknu, k2reiVet6lima, k2reiG2z, tlak2Q21o, tlak2Hunanu, k2reiK2fcakuk, plosteqKanaqanidoma } = scena;
+const { k2fcakuk, catahaq, qena, dioritaPukek, andezitaPukek, eniraPukek, oraPukek, k2reiSupknu, k2reiVet6lima, k2reiG2z, tlak2Q21o, tlak2Sexaz, tlak2Hunanu, k2reiK2fcakuk, plosteqKanaqanidoma } = scena;
 
 ( window as unknown as { kagani?: typeof qena; catahaq?: typeof catahaq } ).kagani = qena;
 ( window as unknown as { kagani?: typeof qena; catahaq?: typeof catahaq } ).catahaq = catahaq;
@@ -121,7 +122,7 @@ hakama.enableDamping = true;
 hakama.dampingFactor = 0o5/0o100;
 hakama.maxPolarAngle = Math.PI * 0o37/0o100;
 hakama.minDistance = 0o1000;
-hakama.maxDistance = 0o33000;
+hakama.maxDistance = 0o100000;
 hakama.update();
 ( window as unknown as { hakama?: typeof hakama } ).hakama = hakama;
 
@@ -207,7 +208,7 @@ qa5esc2.addEventListener("click", ( cal ) => {
   if ( masax2z.supknu !== "h2se" ) return;
   const c2w2qVem2 = new THREE.Vector2(( cal.clientX / innerWidth ) * 0o2 - 0o1, -( cal.clientY / innerHeight ) * 0o2 + 0o1);
   caboleRehaxe.setFromCamera(c2w2qVem2, catahaq);
-  const haxes2waz = caboleRehaxe.intersectObjects(knasukf2qdalai);
+  const haxes2waz = kuqaHaxes2waz(caboleRehaxe, knasukf2qdalai, hakama.target);
   if ( haxes2waz.length > 0o0 ) {
     const vop2 = haxes2waz[0o0].object.userData;
     if ( vop2 && vop2.spec ) laqaziThala(vop2.spec, vop2.buildingType);
@@ -277,7 +278,7 @@ const { tahalaqaz } = kf2Tahalaqaz({
   masax2z, ca3aq, tsekeSahax,
   s2qena, bal2, caxlefkakai, vop2kekai,
   nala: kaxte,
-  tlak2Q21o, tlak2Hunanu, k2reiK2fcakuk, bal2Qoxa, bal2Pal6,
+  tlak2Q21o, tlak2Sexaz, tlak2Hunanu, k2reiK2fcakuk, bal2Qoxa, bal2Pal6,
   hapat6, kanuanto,
   vefalSoqte: () => soqte.vefal(),
   catsaraX2pa,
