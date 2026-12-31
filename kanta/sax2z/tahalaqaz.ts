@@ -9,16 +9,18 @@ import { tahalaqazKrasesxagxa } from "../../skek2/hapaq/krasesxagxa-kosmosxipo.j
 import { tlak2Hapaga, tlak2Hatemek } from "../../skek2/pudal/hapaga.js";
 import { tlak2Tp2kaNala } from "../../skek2/pudal/tp2ka/tp2ka-nala.js";
 import { kataKaj2, kataMah2ksaba, kataTahalaqaz, vefalNascePal6, vefalT2banuL6da } from "../../skek2/pudal/hamaz.js";
-import { tlak2Fe1af } from "../../skek2/pudal/xa3e/fe1af/g2b2.js";
+import { tlak2Fe1af, k2reiFe1afCatahaq } from "../../skek2/pudal/xa3e/fe1af/g2b2.js";
 import { tlak2Fkohne } from "../../skek2/pudal/xa3e/fkohne.js";
 import { tlak2Fkopse } from "../../skek2/pudal/xa3e/fkopse.js";
 import type { S2qena } from "../../skek2/pudal/hamaz.js";
 import type { Bal2Qoxa } from "../../skek2/p6kpu/mapqoxa.js";
-import { l6da } from "../nala/mut6q-soza.js";
+import { l6da, tikTsiikeNala } from "../nala/mut6q-soza.js";
 import type { UrbaKanta } from "../nala/kaxte/hahunaq.js";
 import { KEV2FE, kf2Kev2fe } from "../s2cel2f/kev2fe.js";
 import { tlak2Kobe, kobeKant2, PLOSTEQ3AKAK } from "../tahaq/kobe.js";
 import { kf2PaqkobeKanta } from "../tahaq/paqkobe.js";
+import { kf2S2k6h6B2d2, type S2k6h6B2d2Hasukf2qani } from "../tahaq/s2k6h6-b2d2.js";
+import { tboS2k6h6, type S2k6h6Raqa } from "../nala/s2k6h6.js";
 import type { VepaqSpec } from "../../skek2/hapaq/satalaj/hahunaq.js";
 import type { Bal2 } from "../tahaq/k6liq-bal2.js";
 import type { Vop2kekai } from "../s2cel2f/vop2kekai.js";
@@ -33,7 +35,7 @@ import { kf2Ku3ama } from "./c2h2.js";
 import type { Kanuanto } from "./s2kaj2.js";
 import { veb6qaiSef4Qena } from "../../skek2/p6kpu/haweh2.js";
 import { catsaraSwikezRaqa } from "../../skek2/bole/swikez/cagaqi.js";
-import { tikHakaxte } from "../mut6q-havop2/3ohk2ni52sai.js";
+import { tikHakaxte, tsekePlanedaMondo } from "../mut6q-havop2/3ohk2ni52sai.js";
 import { HEKE, tbo } from "../k2fe/s2cax2l.js";
 import { kf2Catu5ek3oheni } from "../tahaq/3ohk2ni52sai.js";
 import { SAPSE1IKUFU, L2HASAPSE1I, P6ZUKPUF2 } from "../tahaq/scena/cak2p2.js";
@@ -79,6 +81,7 @@ export interface TahalaqazHasukf2qani {
   hapat6: PiedaNala;
   vefalSoqte: () => S2qenaHaba;
   catsaraX2pa: ( htmlo: string ) => void;
+  hacana: Pick<S2k6h6B2d2Hasukf2qani, "suna" | "hacana" | "sunaSprajto" | "hahamaz">;
 }
 
 export interface Tahalaqaz {
@@ -93,7 +96,7 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
     s2qena, bal2, caxlefkakai, vop2kekai,
     nala, kanuanto, tlak2Q21o, tlak2Hunanu, k2reiK2fcakuk,
     bal2Qoxa, bal2Pal6, hapat6,
-    vefalSoqte, catsaraX2pa,
+    vefalSoqte, catsaraX2pa, hacana,
   } = hasukf2qani;
   const {
     k6siVop2, k6siNordOrienta, s2xuru, knat6keqanuTsasa, hapaga, tp2kaPaga, hatemek,
@@ -118,7 +121,7 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
   const pieda = kf2PiedanS2k61o();
   const promenanto = kf2Katama({
     masax2z, pieda, nala, hapat6, ca3aq, tsekeSahax,
-    x2paKfe, catsaraX2pa, bal2Qoxa, bal2Pal6,
+    x2paKfe, catsaraX2pa, bal2Qoxa, bal2Pal6, tboRaqa,
   });
   const internanto = kf2Ku3ama({
     masax2z, pieda, c2h2: c2h2Kanta, hapat6, ca3aq, x2paKfe, catsaraX2pa,
@@ -139,6 +142,7 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
       ...hapaga.hapaga.map(({ hate2 }) => ( { hate: hate2, l6da: 0o0, ka5ik: 0o200 } )),
     ]);
   vop2kekai.paqkobe = paqkobe;
+  const s2k6h6B2d2 = tsekePlanedaMondo() ? kf2S2k6h6B2d2({ k2fcakuk, qena, catahaq, ...hacana }) : null;
   const LAQAZIKUBA = new THREE.Frustum();
   const LAQAZIQOX2N2K = new THREE.Matrix4();
   const LAQAZIKUQA = new THREE.Sphere();
@@ -238,6 +242,31 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
     s2tosax();
   });
 
+  // ⟨ ɽ͑ʃ'ᴜ ſ͕ɭᴜ ʌ j͑ʃɹ ſɭэ ֭ſɭэ 📃 ⟩
+  function tboMasax2z(): void {
+    if ( !s2k6h6B2d2 || masax2z.supknu === "c2h2" || masax2z.vejaqo ) return;
+    const saxe = masax2z.supknu === "h2se" ? hakama.target : masax2z.surS2tani ?? masax2z.raqa;
+    const s2k6h6 = tboS2k6h6(saxe.x, saxe.z);
+    if ( s2k6h6.raqa !== saxe.x || s2k6h6.kaq !== saxe.z ) tboRaqa(saxe, s2k6h6);
+  }
+
+  function tboRaqa( saxe: { x: number; z: number }, s2k6h6: S2k6h6Raqa ): void {
+    const s2tani = masax2z.surS2tani, saxeRaqa = saxe.x, saxeKaq = saxe.z;
+    const k6ne = s2k6h6.basabo ? -0o1 : 0o1;
+    const hac2w2q = new Set<{ x: number; z: number }>([ masax2z.raqa, hakama.target, catahaq.position ]);
+    if ( s2tani ) hac2w2q.add(s2tani);
+    for ( const oxemani of hac2w2q ) {
+      oxemani.x = s2k6h6.raqa + ( oxemani.x - saxeRaqa ) * k6ne;
+      oxemani.z = s2k6h6.kaq + ( oxemani.z - saxeKaq ) * k6ne;
+    }
+    hunanuN2k = -0o1;
+    if ( !s2k6h6.basabo ) return;
+    masax2z.c2w2q += Math.PI;
+    masax2z.catahaqC2w2q += Math.PI;
+    promenanto.basabo();
+    if ( s2tani ) { s2tani.c2w2q += Math.PI; s2tani.vx = -s2tani.vx; s2tani.vz = -s2tani.vz; }
+  }
+
   let swikezTif = 0o0;
   function k2fCafas(): void {
     castih2Kanta.update();
@@ -268,6 +297,7 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
     if ( xipo ) tahalaqazKrasesxagxa(xipo, stih2, false);
 
 // ⟪ ſɭᴜ ſןᴜ 📃 ⟫
+    tboMasax2z();
     promenanto.tona(deltaTif, stih2);
     internanto.tona(deltaTif, stih2);
     kanuanto.tona(deltaTif, stih2);
@@ -297,21 +327,24 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
       const VAHAKANI2PUF2 = ( 0o1/0o200 ) * ( 0o1/0o200 );
       for ( const hat6keq of hanpco ) {
         if ( !hat6keq.hate.visible ) continue;
-        const h6kuniSefini = masax2z.raqa.x - hat6keq.hate.position.x;
-        const h6kuniL6da = masax2z.raqa.z - hat6keq.hate.position.z;
+        const { x: hateRaqa, z: hateKaq } = hat6keq.hate.position;
+        const tsiike = tikTsiikeNala(hateRaqa, hateKaq, masax2z.raqa.x, masax2z.raqa.z), k6ne = tsiike.basabo ? -0o1 : 0o1;
+        const h6kuniSefini = masax2z.raqa.x - tsiike.raqa;
+        const h6kuniL6da = masax2z.raqa.z - tsiike.kaq;
         const vahakani2 = h6kuniSefini * h6kuniSefini + h6kuniL6da * h6kuniL6da;
         if ( vahakani2 >= HAT6KEQVAH2PLOSTEQ || vahakani2 <= VAHAKANI2PUF2 ) continue;
         const vahakani = Math.sqrt(vahakani2);
         const puf2 = ( 0o70 - vahakani ) * 0o1/0o2 / vahakani;
         masax2z.raqa.x += h6kuniSefini * puf2;
         masax2z.raqa.z += h6kuniL6da * puf2;
-        hat6keq.hate.position.x -= h6kuniSefini * puf2;
-        hat6keq.hate.position.z -= h6kuniL6da * puf2;
+        hat6keq.hate.position.x -= h6kuniSefini * puf2 * k6ne;
+        hat6keq.hate.position.z -= h6kuniL6da * puf2 * k6ne;
       }
       for ( const hapaq of hapaga.hapaga ) {
         if ( !hapaq.hate2.visible ) continue;
-        const h6kuniSefini = masax2z.raqa.x - hapaq.hate2.position.x;
-        const h6kuniL6da = masax2z.raqa.z - hapaq.hate2.position.z;
+        const tsiike = tikTsiikeNala(hapaq.hate2.position.x, hapaq.hate2.position.z, masax2z.raqa.x, masax2z.raqa.z);
+        const h6kuniSefini = masax2z.raqa.x - tsiike.raqa;
+        const h6kuniL6da = masax2z.raqa.z - tsiike.kaq;
         const vahakani2 = h6kuniSefini * h6kuniSefini + h6kuniL6da * h6kuniL6da;
         if ( vahakani2 >= HAPAGAVAH2PLOSTEQ || vahakani2 <= VAHAKANI2PUF2 ) continue;
         const vahakani = Math.sqrt(vahakani2);
@@ -367,9 +400,10 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
     }
     tsijeKanta.panaiTsije(hakaxteSefini, hakaxteL6da);
 
+    const hasost2 = masax2z.supknu === "c2h2" ? [] : s2k6h6B2d2?.tlak2(PLOSTEQ3AKAK) ?? [];
     if ( masax2z.supknu !== "c2h2" ) {
       const kameraSefini = catahaq.position.x, kameraL6da = catahaq.position.z;
-      tlak2Fe1af(stih2, kameraSefini, kameraL6da, lap2lHerbaHamasurok(kameraSefini, kameraL6da));
+      tlak2Fe1af(stih2, kameraSefini, kameraL6da, lap2lHerbaHamasurok(kameraSefini, kameraL6da), hasost2);
     }
     if ( bal2.tsekeSax0ba() ) {
       if ( bal2.tsekeCe3e() ) {
@@ -383,7 +417,7 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
     if ( masax2z.supknu === "h2se" ) {
       const tahalaqazSefini = ( ca3aq.KeyD ? 0o1 : 0o0 ) - ( ca3aq.KeyA ? 0o1 : 0o0 );
       const tahalaqazL6da = ( ca3aq.KeyS ? 0o1 : 0o0 ) - ( ca3aq.KeyW ? 0o1 : 0o0 );
-      const tahalaqazHal6da = ( ca3aq.KeyE ? 0o1 : 0o0 ) - ( ca3aq.KeyQ ? 0o1 : 0o0 );
+      const tahalaqazHal6da = ( ca3aq.Space ? 0o1 : 0o0 ) - ( ca3aq.KeyC ? 0o1 : 0o0 );
       if ( tahalaqazSefini || tahalaqazL6da || tahalaqazHal6da ) {
         const kameraC2w2q = HAKAMAC2W2Q;
         catahaq.getWorldDirection(kameraC2w2q);
@@ -401,12 +435,16 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
     }
 
 // ⟪ ſɭᴜ ſןᴜ 📃 ⟫
-    if ( masax2z.supknu !== "c2h2" ) tlak2Kobe(catahaq.position.x, catahaq.position.z, deltaTif);
+    if ( masax2z.supknu !== "c2h2" ) tlak2Kobe(catahaq.position.x, catahaq.position.z, deltaTif, hasost2);
 
     veb6qaiSef4Qena(qena);
 
     paqkobe.tona(catahaq.position, masax2z.supknu !== "c2h2");
-    if ( kev2fe?.tsekeQena() ?? true ) paqkobe.k2f(() => k2fcakuk.render(qena, catahaq));
+    if ( kev2fe?.tsekeQena() ?? true ) {
+      const k2fQena = (): void => paqkobe.k2f(() => k2fcakuk.render(qena, catahaq));
+      if ( s2k6h6B2d2 && hasost2.length > 0o0 ) s2k6h6B2d2.k2f(k2fQena, k2reiFe1afCatahaq);
+      else k2fQena();
+    }
     kev2fe?.koto();
     vop2kekai.k3ak2(_3oheni);
   }

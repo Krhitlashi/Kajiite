@@ -9,17 +9,26 @@ import { skakefS2k2p2ni, lap2lHapx01o } from "./s2k2p2ni.js";
 import { CAK2P2KUFU3OHENI } from "./scena/cak2p2.js";
 import { mut6qWeh2, k2w2k } from "../../skek2/p6kpu/mut6q-haweh2.js";
 import { tbo } from "../k2fe/s2cax2l.js";
+import { ksan2KaxteKsaka } from "../gawe/baskakefani.js";
 import { KOZUNUQOXA } from "./scena.js";
 import { QOXASUKF2QJ, qoxaPukazN2k, type QoxaSukf2q, type Bal2Qoxa } from "../../skek2/p6kpu/mapqoxa.js";
-import { kf2GeneritaT6lima, kf2GeneritaSetlejo, C2QPAL6, C2QTSIQ } from "../mut6q-havop2/3ohk2ni52sai.js";
+import { kf2GeneritaT6lima, kf2GeneritaSetlejo, tsekePlanedaMondo, C2QPAL6, C2QTSIQ } from "../mut6q-havop2/3ohk2ni52sai.js";
 import { SKULPTAPASO, SKULPTAAKVANIVELO } from "../mut6q-havop2/kxe.js";
 import type { PlanedaKrado } from "../nala/csararuvasai.js";
 import type { GeneritaSetlejo } from "../nala/kekk612sai.js";
 import { kf2Qox2n2kB6vakanta } from "../nala/qox2n2k/b6vakanta.js";
-import { l6da as nalaL6da, tsasa as nalaTsasa, tsasaVem2 as nalaTsasaVem2 } from "../nala/mut6q-soza.js";
+import { l6da as nalaL6da, tikTsiikeNala, tsasa as nalaTsasa, tsasaVem2 as nalaTsasaVem2, kf2Akva,
+  SKULPTA, SKULPTAORIGINO } from "../nala/mut6q-soza.js";
+import { px01oX2pa2 } from "../nala/1asa-vek2fe.js";
+import { bikubaPx01o } from "../k2fe/fkabe.js";
+import { mut6qBs2Weh2 } from "../../skek2/p6kpu/bs2-haweh2.js";
+import { hunanuWeh2, tsijeWeh2, veb6qaiRgba, weh2Ruva } from "../../skek2/p6kpu/haweh2.js";
+import { XANAWEH2 } from "../../skek2/p6kpu/q21o.js";
+import { S2K6H6PAL6, S2K6H6SOST2, BASABOSEFINI, tboS2k6h6, tikS2k6h6Hasost2 } from "../nala/s2k6h6.js";
+import type { S2k6h6Sost2 } from "../nala/s2k6h6.js";
 
-const PLANEDOKV = 0o2000;
-const PLANEDOKH = 0o1000;
+const PLANEDOKV = 0o4000;
+const PLANEDOKH = 0o2000;
 const PLANEDOGLOBO = 0o2000;
 const EE_A1 = 0o12561561250/0o10000000000;
 const EE_A2 = -0o514153470/0o10000000000;
@@ -103,58 +112,111 @@ function kf2LokulajnTrajtojn( setlejo: GeneritaSetlejo ): LokalaTrajtoj {
   }
   return { paqoj, vojoj, lampoj, sipetoj, nomoj };
 }
-function mahaF2m2( pukazSefini: number, pukazL6da: number ): number {
-  const unua = k2w2k(pukazSefini, pukazL6da);
-  const dua = k2w2k(pukazSefini * 0o2 + 0o17, pukazL6da * 0o2 + 0o31);
-  const tria = k2w2k(pukazSefini * 0o4 + 0o41, pukazL6da * 0o4 + 0o13);
-  return unua * 0o1/0o2 + dua * 0o3/0o10 + tria * 0o2/0o10;
-}
-
 function linearAlSrgb(valoro: number): number {
   const x = Math.max(0o0, Math.min(0o1, valoro));
   return Math.round(( x <= ( 0o146456/0o100000000 ) ? x * ( 0o14727024/0o1000000 ) : ( 0o1034122/0o1000000 ) * Math.pow(x, 0o1 / ( 0o14/0o5 )) - ( 0o34122/0o1000000 ) ) * 0o377);
 }
 
+// ⟨ ᶅſɔ ֭ſɭɹ ʌ ſᶘᴜ j͑ʃᴜ 📃 ⟩
+const BAL2TSASAWEH2 = 0x98c8e0;
+const BAL2HATSASA: readonly ( readonly [ jufu: number, hunanuKek: number ] )[] = [
+  [ 0o0, 0o0 ], [ 0o60, 0o2 ], [ 0o300, 0o4 ], [ 0o700, 0o6 ], [ 0o1400, 0o7 ], [ 0o2200, 0o10 ],
+];
+const BAL2K6SIWEH2 = hunanuWeh2(BAL2TSASAWEH2, 0o3);
+const BAL2XALWEH2 = hunanuWeh2(BAL2TSASAWEH2, 0o11);
+const BAL2FASWEH2 = 0xc8b898;
+const BAL2JAQO = 0o2700;
+
+function tikTsasaWeh2( jufu: number ): number {
+  let hunanuKek = 0o0;
+  for ( const [ jufuKek, hunanuN2k ] of BAL2HATSASA ) if ( jufu >= jufuKek ) hunanuKek = hunanuN2k;
+  return hunanuWeh2(BAL2TSASAWEH2, hunanuKek);
+}
+
+// ⟨ ſɟᴜ }ʃᴜ ʌ ſɭɜ ſɭ,w 📃 ⟩
+function tikHagaWeh2( weh2: number, haga: number, l6daKek: number ): number {
+  const tsijeKek = Math.round(Math.max(-0o1, Math.min(0o1, haga * 0o3/0o2)) * 0o3 + Math.min(0o4, l6daKek / 0o400) * 0o1/0o4);
+  return tsijeKek < 0o0 ? hunanuWeh2(weh2, -tsijeKek) : tsijeWeh2(weh2, tsijeKek);
+}
+
+// ⟨ ſɟɔ ɭʃɹ ʌ ı],ᴜ }ʃᴜ 📃 ⟩
+function tikXanaWeh2( weh2: number, kaq: number, l6daKek: number ): number {
+  const pukazKaq = Math.min(0o1, Math.abs(kaq - S2K6H6SOST2) / ( S2K6H6PAL6 / 0o2 ));
+  const xana = l6daKek + Math.max(0o0, pukazKaq - 0o5/0o10) * 0o14000;
+  if ( xana <= BAL2JAQO + 0o400 ) return weh2;
+  return xana > BAL2JAQO + 0o1000 ? XANAWEH2 : hunanuWeh2(XANAWEH2, 0o3);
+}
+
+// ⟨ ᶅſɔ ֭ſɭɹ ʌ ŋᷠw ɭʃэȝ 📃 ⟩
+function kf2PlanedaHaweh2( krado: PlanedaKrado ): Float32Array {
+  const { grandeco: pal6, l6da: hal6da, vem2 } = krado;
+  const haweh2 = new Float32Array(pal6 * pal6 * 0o3);
+  const weh2 = new THREE.Color();
+  for ( let kek = 0o0; kek < pal6 * pal6; kek++ ) {
+    const raqa = C2QTSIQ[0o0] + ( kek % pal6 ) * SKULPTAPASO, kaq = C2QTSIQ[0o1] + Math.floor(kek / pal6) * SKULPTAPASO;
+    const l6daKek = Math.max(vem2 + 0o140, hal6da[kek]);
+    mut6qWeh2(weh2, l6daKek, raqa, kaq, 0o0, () => vem2);
+    mut6qBs2Weh2(weh2, l6daKek, raqa, kaq, 0o0, vem2);
+    haweh2.set([ linearAlSrgb(weh2.r), linearAlSrgb(weh2.g), linearAlSrgb(weh2.b) ], kek * 0o3);
+  }
+  return haweh2;
+}
+
+/* ʃᴜ j͐ʃɹ j͑ʃᴜꞇ ʌ j͑ʃɹ ſɭэ ֭ſɭэ
+@returns ʃᴜ j͐ʃɹ */
 function kf2PlanedaEkvTeksto( krado: PlanedaKrado ): HTMLCanvasElement {
-  const W = PLANEDOKV, H = PLANEDOKH;
+  const sefiniPal6 = PLANEDOKV, l6daPal6 = PLANEDOKH;
   const qa5esc2 = document.createElement("canvas");
-  qa5esc2.width = W; qa5esc2.height = H;
+  qa5esc2.width = sefiniPal6; qa5esc2.height = l6daPal6;
   const k2f2 = qa5esc2.getContext("2d")!;
-  const tahaq = k2f2.createImageData(W, H);
-  const dat = tahaq.data;
-  const n = krado.grandeco;
-  const hal = krado.l6da;
-  const x0 = C2QTSIQ[0o0], z0 = C2QTSIQ[0o1];
-  const vepat6ni = SKULPTAPASO;
-  const akvaNivelo = (): number => krado.vem2;
-  const koloro = new THREE.Color();
-  for ( let y = 0o0; y < H; y++ ) {
-    const fy = 0o1 - ( y + 0o1/0o2 ) / H;
-    const fz = fy * ( n - 0o1 );
-    const j0 = Math.max(0o0, Math.min(n - 0o1, Math.floor(fz)));
-    const j1 = Math.min(n - 0o1, j0 + 0o1);
-    const wz = fz - j0;
-    for ( let x = 0o0; x < W; x++ ) {
-      const fx = ( x + 0o1/0o2 ) / W * n;
-      const fi = Math.floor(fx);
-      const i0 = (( fi % n ) + n ) % n;
-      const i1 = ( i0 + 0o1 ) % n;
-      const wx = fx - fi;
-      const h00 = hal[j0 * n + i0], h10 = hal[j0 * n + i1];
-      const h01 = hal[j1 * n + i0], h11 = hal[j1 * n + i1];
-      const h = ( h00 * ( 0o1 - wx ) + h10 * wx ) * ( 0o1 - wz )
-        + ( h01 * ( 0o1 - wx ) + h11 * wx ) * wz;
-      const dhdx = (( h10 - h00 ) * ( 0o1 - wz ) + ( h11 - h01 ) * wz ) / vepat6ni;
-      const dhdz = (( h01 - h00 ) * ( 0o1 - wx ) + ( h11 - h10 ) * wx ) / vepat6ni;
-      const xw = x0 + ( i0 + wx ) * vepat6ni;
-      const zw = z0 + ( j0 + wz ) * vepat6ni;
-      mut6qWeh2(koloro, h, xw, zw, Math.hypot(dhdx, dhdz), akvaNivelo);
-      const o = ( y * W + x ) * 0o4;
-      dat[o] = linearAlSrgb(koloro.r);
-      dat[o + 0o1] = linearAlSrgb(koloro.g);
-      dat[o + 0o2] = linearAlSrgb(koloro.b);
-      dat[o + 0o3] = 0o377;
+  const tahaq = k2f2.createImageData(sefiniPal6, l6daPal6);
+  const pal6 = krado.grandeco, haweh2 = kf2PlanedaHaweh2(krado), vem2 = krado.vem2;
+  const akva = kf2Akva();
+
+  // ⟨ ſɭɜ ſɭ,w ʌ ſᶘᴜ j͑ʃᴜ 📃 ⟩
+  const hal6da = new Float32Array(sefiniPal6 * l6daPal6), hak6si = new Uint8Array(sefiniPal6 * l6daPal6);
+  for ( let kek = 0o0; kek < hal6da.length; kek++ ) {
+    const sefini = kek % sefiniPal6, kaq = ( kek - sefini ) / sefiniPal6;
+    const sefiniN2k = ( sefini + 0o1/0o2 ) / sefiniPal6 * ( pal6 - 0o1 ), kaqN2k = ( 0o1 - ( kaq + 0o1/0o2 ) / l6daPal6 ) * ( pal6 - 0o1 );
+    hal6da[kek] = bikubaPx01o(krado.l6da, pal6, sefiniN2k, kaqN2k)
+      + ( k2w2k(sefiniN2k * 0o3/0o2, kaqN2k * 0o3/0o2) - 0o1/0o2 ) * 0o60;
+    if ( !akva ) continue;
+    const raqa = C2QTSIQ[0o0] + sefiniN2k * SKULPTAPASO, kaqRaqa = C2QTSIQ[0o1] + kaqN2k * SKULPTAPASO;
+    hak6si[kek] = px01oX2pa2(akva.k6liqani, SKULPTA, SKULPTAPASO, SKULPTAORIGINO, raqa, kaqRaqa) > 0o3/0o10 ? 0o1 : 0o0;
+  }
+
+  const vepat6ni = ( pal6 - 0o1 ) * SKULPTAPASO / sefiniPal6;
+  for ( let kek = 0o0; kek < hal6da.length; kek++ ) {
+    const sefini = kek % sefiniPal6, kaq = ( kek - sefini ) / sefiniPal6;
+    const tikL6da = ( siraqSefini: number, siraqKaq: number ): number =>
+      hal6da[Math.max(0o0, Math.min(l6daPal6 - 0o1, kaq + siraqKaq)) * sefiniPal6 + ( sefini + siraqSefini + sefiniPal6 ) % sefiniPal6];
+    const l6daKek = hal6da[kek];
+    const were = k2w2k(sefini / 0o30, kaq / 0o30) - 0o1/0o2;
+    const sefiniN2k = ( sefini + 0o1/0o2 ) / sefiniPal6 * ( pal6 - 0o1 ), kaqN2k = ( 0o1 - ( kaq + 0o1/0o2 ) / l6daPal6 ) * ( pal6 - 0o1 );
+    // ⟨ ſᶘᴜ j͑ʃᴜ 📃 ⟩
+    let weh2 = tikTsasaWeh2(vem2 - l6daKek + were * 0o60);
+    if ( l6daKek >= vem2 ) {
+      // ⟨ ŋᷠw ɭʃэȝ 📃 ⟩
+      const raqaWere = sefiniN2k + were * 0o3/0o2, kaqWere = kaqN2k + ( k2w2k(sefini / 0o30 + 0o37, kaq / 0o30 + 0o13) - 0o1/0o2 ) * 0o3/0o2;
+      const saxeSefini = Math.floor(raqaWere), saxeKaq = Math.max(0o0, Math.min(pal6 - 0o2, Math.floor(kaqWere)));
+      const sefiniW2d2 = raqaWere - saxeSefini, kaqW2d2 = Math.max(0o0, Math.min(0o1, kaqWere - saxeKaq));
+      const tikWeh2 = ( kanal: number ): number => {
+        const tik = ( siraqSefini: number, siraqKaq: number ): number =>
+          haweh2[( ( saxeKaq + siraqKaq ) * pal6 + ( saxeSefini + siraqSefini + pal6 - 0o1 ) % ( pal6 - 0o1 ) ) * 0o3 + kanal];
+        return ( tik(0o0, 0o0) * ( 0o1 - sefiniW2d2 ) + tik(0o1, 0o0) * sefiniW2d2 ) * ( 0o1 - kaqW2d2 )
+          + ( tik(0o0, 0o1) * ( 0o1 - sefiniW2d2 ) + tik(0o1, 0o1) * sefiniW2d2 ) * kaqW2d2;
+      };
+      weh2 = ( tikWeh2(0o0) << 0o20 ) | ( tikWeh2(0o1) << 0o10 ) | tikWeh2(0o2);
+      weh2 = tikXanaWeh2(weh2, C2QTSIQ[0o1] + kaqN2k * SKULPTAPASO, l6daKek - vem2 + were * 0o400);
+      const haga = ( tikL6da(0o2, 0o2) - tikL6da(-0o2, -0o2) ) / ( vepat6ni * 0o5 );
+      weh2 = tikHagaWeh2(weh2, haga, l6daKek - vem2);
+      if ( hak6si[kek] ) weh2 = BAL2K6SIWEH2;
+      else if ( l6daKek < vem2 + 0o60 ) weh2 = BAL2FASWEH2;
     }
+    // ⟨ ı],ᴜͷ̗ ꞁȷ̀ᴜꞇ 📃 ⟩
+    const teruSef4 = l6daKek >= vem2;
+    if ( [ [ 0o1, 0o0 ], [ 0o0, 0o1 ] ].some(([ siraqSefini, siraqKaq ]) => tikL6da(siraqSefini, siraqKaq) >= vem2 !== teruSef4) ) weh2 = BAL2XALWEH2;
+    tahaq.data.set([ weh2 >> 0o20, ( weh2 >> 0o10 ) & 0o377, weh2 & 0o377, 0o377 ], kek * 0o4);
   }
   k2f2.putImageData(tahaq, 0o0, 0o0);
   return qa5esc2;
@@ -242,11 +304,16 @@ function kf2GloboTeksto( ekvDat: ImageData, lon0: number, lat0: number ): HTMLCa
       const w00 = ( 0o1 - fu ) * ( 0o1 - fv ), w10 = fu * ( 0o1 - fv );
       const w01 = ( 0o1 - fu ) * fv, w11 = fu * fv;
       const o = ( y * S + x ) * 0o4;
-      for ( let k = 0o0; k < 0o3; k++ ) {
-        dat[o + k] = Math.round(src[ia + k] * w00 + src[ib + k] * w10
-          + src[ic + k] * w01 + src[id + k] * w11);
+      // ⟨ ſɟᴜ }ʃᴜ ʌ j͑ʃɹ ſɭэ ֭ſɭэ 📃 ⟩
+      const so12 = nz * 0o6/0o10 + ny * 0o4/0o10 - nx * 0o4/0o10;
+      const so12N2k = so12 * 0o6, so12Cel2nu = Math.floor(so12N2k);
+      const hunanuKek = ( 0o4 - so12Cel2nu - Math.min(0o1, ( so12N2k - so12Cel2nu ) * 0o14) ) * 0x10;
+      const cana = Math.min(0o7/0o10, Math.max(0o0, Math.ceil(( rad - 0o13/0o20 ) * 0o14)) * 0o1/0o10);
+      for ( let kanal = 0o0; kanal < 0o3; kanal++ ) {
+        const weh2Kek = src[ia + kanal] * w00 + src[ib + kanal] * w10 + src[ic + kanal] * w01 + src[id + kanal] * w11 - hunanuKek;
+        dat[o + kanal] = Math.round(weh2Kek + ( ( ( BAL2TSASAWEH2 >> ( 0o20 - kanal * 0o10 ) ) & 0o377 ) - weh2Kek ) * cana);
       }
-      dat[o + 0o3] = 0o377;
+      dat[o + 0o3] = Math.round(0o377 * Math.min(0o1, ( 0o1 - Math.sqrt(rad) ) * S / 0o2));
     }
   }
   k2f2.putImageData(tahaq, 0o0, 0o0);
@@ -260,7 +327,6 @@ export interface BAL2HASUKF2QANI {
   cac2w2q: HTMLElement;
   can2k: HTMLElement;
   kubapuc2qx2t2: HTMLElement;
-  kubapuc2qx2t2Kix2: HTMLElement;
   bal2Pal6: number;
   bal2Qoxa: Bal2Qoxa;
   sakOxemani: {
@@ -286,7 +352,7 @@ export interface Bal2 {
 }
 
 export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
-  const { qena, k2fcakuk, miniBal2, cac2w2q, can2k, kubapuc2qx2t2, kubapuc2qx2t2Kix2,
+  const { qena, k2fcakuk, miniBal2, cac2w2q, can2k, kubapuc2qx2t2,
     bal2Pal6, bal2Qoxa, skakef, k2reiVacepu } = hasukf2qani;
   const { hanpco, hat6keqSak, hapaga, hatemek } = hasukf2qani.sakOxemani;
 
@@ -534,6 +600,29 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
     }
   }
 
+  // ⟨ ʃᴜ j͐ʃɹ ʌ j͑ʃɹ ſɭэ ֭ſɭэ 📃 ⟩
+  function kf2S2k6h6Cac2sex( cac2sex: HTMLCanvasElement ): HTMLCanvasElement {
+    if ( !tsekePlanedaMondo() ) return cac2sex;
+    const teru = document.createElement("canvas");
+    teru.width = teru.height = cac2sex.width;
+    const k2f2 = teru.getContext("2d", { willReadFrequently: true })!;
+    k2f2.drawImage(cac2sex, 0o0, 0o0);
+    const p6zukani = cac2sex.width / ( 0o2 * bal2P2somaniKxe );
+    const tlakakKaq = C2QTSIQ[0o1] + S2K6H6PAL6;
+    const tikSaxe = ( n2k: number ): number => Math.ceil(( bal2P2somaniKxe - n2k - S2K6H6PAL6 ) * p6zukani);
+    const saxe = tikSaxe(C2QTSIQ[0o0]), saxeKaq = tikSaxe(C2QTSIQ[0o1]), pal6 = Math.floor(S2K6H6PAL6 * p6zukani) - 0o1;
+    for ( const basaboKaq of [ null, C2QTSIQ[0o1], tlakakKaq ] ) {
+      for ( let k6ne = -0o2; k6ne <= 0o2; k6ne++ ) {
+        const siraq = k6ne * S2K6H6PAL6;
+        if ( basaboKaq !== null ) k2f2.setTransform(-0o1, 0o0, 0o0, -0o1,
+          Math.round(( 0o2 * bal2P2somaniKxe - BASABOSEFINI - siraq ) * p6zukani), Math.round(( bal2P2somaniKxe - basaboKaq ) * 0o2 * p6zukani));
+        else k2f2.setTransform(0o1, 0o0, 0o0, 0o1, -Math.round(siraq * p6zukani), 0o0);
+        k2f2.drawImage(cac2sex, saxe, saxeKaq, pal6, pal6, saxe - 0o1, saxeKaq - 0o1, pal6 + 0o3, pal6 + 0o3);
+      }
+    }
+    return teru;
+  }
+
   async function k2fBal2Cac2sex(): Promise<HTMLCanvasElement | null> {
     const xokafQoxa = BAL2XOKAFQOXA;
     bal2P2somaniKxe = BAL2XOKAFP2SOMANI;
@@ -566,7 +655,7 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
       const qa5esc2Kek = document.createElement("canvas");
       qa5esc2Kek.width = qa5esc2Kek.height = xokafQoxa;
       qa5esc2Kek.getContext("2d", { willReadFrequently: true })!.putImageData(tahaq, 0o0, 0o0);
-      return qa5esc2Kek;
+      return kf2S2k6h6Cac2sex(qa5esc2Kek);
     } catch ( tlohk2nik2p2 ) {
       console.warn("( ʃэ ɭʃɔ }ʃᴜ }ʃꞇ ) ſןᴜ j͐ʃэ ʌ ſɟᴜ ſȷᴜɔ˞ ʌ ꞙɭɔ ʌ ſɭ,ɔ ſ͔ɭɔ" , tlohk2nik2p2);
       return null;
@@ -644,6 +733,10 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
     const pukazSefini = sost2Sefini + raqaSefini, pukazL6da = sost2L6da + raqaL6da;
     const pukazPlosteqSefini = sefini + 0o4, pukazPlosteqL6da = l6da + 0o4;
     const baza = Math.max(0o14/0o10, Math.min(0o3, p6zukSefini * 0o200)) * markilo;
+    const tikMapo = ( raqa: number, kaq: number ): [ number, number ] => {
+      const tsiike = tikTsiikeNala(raqa, kaq, sost2Sefini, sost2L6da);
+      return [ ( pukazSefini - tsiike.raqa ) * p6zukSefini, ( pukazL6da - tsiike.kaq ) * p6zukL6da ];
+    };
     const enMapo = ( x: number, y: number ): boolean =>
       x >= -0o4 && x <= pukazPlosteqSefini && y >= -0o4 && y <= pukazPlosteqL6da;
     k2f2.lineWidth = Math.max(0o1, markilo);
@@ -652,7 +745,7 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
     k2f2.fillStyle = weh2Saxe();
     if ( radara || p6zukSefini >= 0o1/0o40 ) {
       for ( const kmoKek of hat6keqSak ) {
-        const x = ( pukazSefini - kmoKek.x ) * p6zukSefini, y = ( pukazL6da - kmoKek.z ) * p6zukL6da;
+        const [ x, y ] = tikMapo(kmoKek.x, kmoKek.z);
         if ( !enMapo(x, y) ) continue;
         k2f2.beginPath();
         k2f2.arc(x, y, baza * 0o7/0o10, 0o0, Math.PI * 0o2);
@@ -662,7 +755,7 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
     if ( radara || p6zukSefini >= 0o7/0o500 ) {
       for ( const kaj2Kek of hapaga.hapaga ) {
         const raqaKek = kaj2Kek.hate2.position;
-        const x = ( pukazSefini - raqaKek.x ) * p6zukSefini, y = ( pukazL6da - raqaKek.z ) * p6zukL6da;
+        const [ x, y ] = tikMapo(raqaKek.x, raqaKek.z);
         if ( !enMapo(x, y) ) continue;
         const r = baza;
         k2f2.beginPath();
@@ -674,7 +767,7 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
     if ( radara || p6zukSefini >= 0o7/0o400 ) {
       for ( const kekPal6 of hanpco ) {
         const raqaKek = kekPal6.hate.position;
-        const x = ( pukazSefini - raqaKek.x ) * p6zukSefini, y = ( pukazL6da - raqaKek.z ) * p6zukL6da;
+        const [ x, y ] = tikMapo(raqaKek.x, raqaKek.z);
         if ( !enMapo(x, y) ) continue;
         k2f2.beginPath();
         k2f2.arc(x, y, baza * 0o7/0o10, 0o0, Math.PI * 0o2);
@@ -877,48 +970,28 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
     const hal = planedaKrado.l6da;
     const x0 = C2QTSIQ[0o0], z0 = C2QTSIQ[0o1], paso = SKULPTAPASO;
     const rawH = ( wx: number, wz: number ): number => {
-      const fx = Math.max(0o0, Math.min(n - 0o1, ( wx - x0 ) / paso));
-      const fz = Math.max(0o0, Math.min(n - 0o1, ( wz - z0 ) / paso));
-      const i0 = Math.max(0o0, Math.min(n - 0o2, Math.floor(fx)));
-      const j0 = Math.max(0o0, Math.min(n - 0o2, Math.floor(fz)));
-      const tx = Math.max(0o0, Math.min(0o1, fx - i0));
-      const tz = Math.max(0o0, Math.min(0o1, fz - j0));
-      const a = hal[j0 * n + i0], b = hal[j0 * n + i0 + 0o1];
-      const c = hal[( j0 + 0o1 ) * n + i0], d = hal[( j0 + 0o1 ) * n + i0 + 0o1];
-      return a + ( b - a ) * tx + ( c - a ) * tz + ( a - b - c + d ) * tx * tz;
+      const s2k6h6 = tboS2k6h6(wx, wz);
+      return bikubaPx01o(hal, n, ( s2k6h6.raqa - x0 ) / paso, ( s2k6h6.kaq - z0 ) / paso);
     };
     const koloro = new THREE.Color();
     for ( let py = 0o0; py < H; py++ ) {
       const wz = lokalaCz + halfH - ( py + 0o1/0o2 ) / H * ( 0o2 * halfH );
       for ( let px = 0o0; px < W; px++ ) {
         const wx = lokalaCx - halfW + ( px + 0o1/0o2 ) / W * ( 0o2 * halfW );
-        const h = rawH(wx, wz);
-        const hx = rawH(wx + 0o200, wz), hz = rawH(wx, wz + 0o200);
-        const dhdx = ( hx - h ) / 0o200, dhdz = ( hz - h ) / 0o200;
-        let r: number, g: number, b: number;
-        if ( nalaTsasa(wx, wz) ) {
-          const v = nalaTsasaVem2(wx, wz);
-          const pasto = Math.max(0o0, ( Number.isFinite(v) ? v : SKULPTAAKVANIVELO ) - nalaL6da(wx, wz));
-          const t = Math.min(0o1, pasto / 0o1400);
-          const ondo = ( mahaF2m2(wx / 0o2400, wz / 0o2400) - 0o1/0o2 ) * 0o14;
-          r = 0o144 + ( 0o36 - 0o144 ) * t + ondo;
-          g = 0o240 + ( 0o110 - 0o240 ) * t + ondo;
-          b = 0o272 + ( 0o154 - 0o272 ) * t + ondo;
+        const { raqa, kaq } = tboS2k6h6(wx, wz);
+        let weh2: number;
+        if ( nalaTsasa(raqa, kaq) ) {
+          const vem2 = nalaTsasaVem2(raqa, kaq);
+          weh2 = tikTsasaWeh2(( Number.isFinite(vem2) ? vem2 : SKULPTAAKVANIVELO ) - nalaL6da(raqa, kaq));
         } else {
-          mut6qWeh2(koloro, h, wx, wz, Math.hypot(dhdx, dhdz));
-          const inv = 0o1 / Math.sqrt(dhdx * dhdx + 0o1 + dhdz * dhdz);
-          const dot = ( 0o4/0o5 + dhdx * 0o1/0o2 - dhdz * 0o1/0o2 ) * inv;
-          const lumo = Math.max(0o56/0o100, Math.min(0o134/0o100,
-            0o62/0o100 + dot * 0o56/0o100));
-          r = linearAlSrgb(koloro.r * lumo);
-          g = linearAlSrgb(koloro.g * lumo);
-          b = linearAlSrgb(koloro.b * lumo);
+          const l6daKek = rawH(wx, wz);
+          mut6qWeh2(koloro, l6daKek, raqa, kaq, 0o0);
+          mut6qBs2Weh2(koloro, l6daKek, raqa, kaq, 0o0, SKULPTAAKVANIVELO);
+          weh2 = ( linearAlSrgb(koloro.r) << 0o20 ) | ( linearAlSrgb(koloro.g) << 0o10 ) | linearAlSrgb(koloro.b);
+          weh2 = tikXanaWeh2(weh2, kaq, l6daKek - SKULPTAAKVANIVELO);
+          weh2 = tikHagaWeh2(weh2, ( rawH(wx + 0o200, wz - 0o200) - rawH(wx - 0o200, wz + 0o200) ) / 0o500, l6daKek - SKULPTAAKVANIVELO);
         }
-        const o = ( py * W + px ) * 0o4;
-        dat[o] = Math.max(0o0, Math.min(0o377, Math.round(r)));
-        dat[o + 0o1] = Math.max(0o0, Math.min(0o377, Math.round(g)));
-        dat[o + 0o2] = Math.max(0o0, Math.min(0o377, Math.round(b)));
-        dat[o + 0o3] = 0o377;
+        dat.set([ weh2 >> 0o20, ( weh2 >> 0o10 ) & 0o377, weh2 & 0o377, 0o377 ], ( py * W + px ) * 0o4);
       }
     }
     k2f2.putImageData(tahaq, 0o0, 0o0);
@@ -932,17 +1005,19 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
     const halfH = DETALDUONO * DETALZOMO / planedaZomo;
     const halfW = halfH * ( sefini / Math.max(0o1, l6da));
     const ux = sefini / ( 0o2 * halfW );
-    const ekranX = ( wx: number ): number => ( wx - lokalaCx + halfW ) * ux;
-    const ekranY = ( wz: number ): number => ( lokalaCz - wz + halfH ) * ux;
+    let sost2: S2k6h6Sost2 = { raqa: lokalaCx, kaq: lokalaCz, basabo: false };
+    const hasost2 = [ sost2, ...tikS2k6h6Hasost2(lokalaCx, lokalaCz, Math.hypot(halfW, halfH) + 0o1000) ];
+    const ekranX = ( wx: number ): number => ( ( wx - sost2.raqa ) * ( sost2.basabo ? -0o1 : 0o1 ) + halfW ) * ux;
+    const ekranY = ( wz: number ): number => ( ( sost2.kaq - wz ) * ( sost2.basabo ? -0o1 : 0o1 ) + halfH ) * ux;
     const tero = kf2LokalaTeroKanvaso(sefini, l6da, halfW, halfH);
-    k2f2.fillStyle = "#3a6d88";
+    k2f2.fillStyle = weh2Ruva(BAL2K6SIWEH2);
     k2f2.fillRect(0o0, 0o0, sefini, l6da);
     if ( tero ) k2f2.drawImage(tero, 0o0, 0o0, sefini, l6da);
     const enEkrano = ( wx: number, wz: number, margho: number ): boolean => {
       const sx = ekranX(wx), sy = ekranY(wz);
       return sx > -margho && sx < sefini + margho && sy > -margho && sy < l6da + margho;
     };
-    const desegnuVojojn = ( vojo: LokalaVojo, koloro: string, bordo: string ): void => {
+    const desegnuVojojn = ( vojo: LokalaVojo, koloro: number, hunanuKek: number ): void => {
       if ( !vojo.n2k.length ) return;
       let videbla = false;
       for ( const p of vojo.n2k ) if ( enEkrano(p[0o0], p[0o1], 0o60) ) { videbla = true; break; }
@@ -954,26 +1029,27 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
       }
       k2f2.lineJoin = "round";
       k2f2.lineCap = "round";
-      k2f2.strokeStyle = bordo;
+      k2f2.strokeStyle = weh2Ruva(hunanuWeh2(koloro, hunanuKek));
       k2f2.lineWidth = Math.max(0o2, vojo.w * ux + 0o15/0o10);
       k2f2.stroke();
-      k2f2.strokeStyle = koloro;
+      k2f2.strokeStyle = weh2Ruva(koloro);
       k2f2.lineWidth = Math.max(0o14/0o10, vojo.w * ux);
       k2f2.stroke();
     };
-    const koloroDeSpeco = ( speco: string, kuk: boolean ): [ string, string ] => {
-      if ( kuk ) return [ "#596670", "#3c474f" ];
-      if ( speco === "kap2" ) return [ "#b45e44", "#7a3d2c" ];
-      if ( speco === "geqqa" ) return [ "#9d5a46", "#6a3a2d" ];
-      if ( speco === "kasafeo" ) return [ "#c18c52", "#7f5a30" ];
-      if ( speco === "kawuk2" ) return [ "#7e8b94", "#4f5b63" ];
-      if ( speco === "ka5asexaz" || speco === "ka5asexazxipo" ) return [ "#727f89", "#465058" ];
-      return [ "#b8ae97", "#7d7562" ];
+    const koloroDeSpeco = ( speco: string, kuk: boolean ): number => {
+      if ( kuk ) return 0x586870;
+      if ( speco === "kap2" ) return 0xb86048;
+      if ( speco === "geqqa" ) return 0xa05848;
+      if ( speco === "kasafeo" ) return 0xc08850;
+      if ( speco === "kawuk2" ) return 0x788890;
+      if ( speco === "ka5asexaz" || speco === "ka5asexazxipo" ) return 0x708088;
+      return 0xb8a898;
     };
     const desegnuPragon = ( paqo: LokalaPaqo ): void => {
       const duono = Math.max(paqo.w, paqo.d) / 0o2;
       if ( !enEkrano(paqo.x, paqo.z, duono * ux + 0o20) ) return;
-      const [ koloro, bordo ] = koloroDeSpeco(paqo.speco, paqo.kuk);
+      const weh2 = koloroDeSpeco(paqo.speco, paqo.kuk);
+      const koloro = weh2Ruva(weh2), bordo = weh2Ruva(hunanuWeh2(weh2, 0o4));
       const px = ekranX(paqo.x), py = ekranY(paqo.z);
       const w = paqo.w * ux, d = paqo.d * ux;
       k2f2.save();
@@ -994,21 +1070,21 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
         k2f2.fill();
       } else {
         k2f2.fillStyle = koloro;
-        k2f2.strokeStyle = "#3c372d";
+        k2f2.strokeStyle = weh2Ruva(hunanuWeh2(weh2, 0o10));
         k2f2.lineWidth = Math.max(0o1, ux * 0o12);
         k2f2.fillRect(-w / 0o2, -d / 0o2, w, d);
         k2f2.strokeRect(-w / 0o2, -d / 0o2, w, d);
         if ( paqo.speco !== "qaman2" ) {
           k2f2.fillStyle = bordo;
           k2f2.fillRect(-w * 0o32/0o100, -d * 0o32/0o100, w * 0o64/0o100, d * 0o64/0o100);
-          k2f2.strokeStyle = "rgba(255,244,220,0.35)";
+          k2f2.strokeStyle = veb6qaiRgba(0xffffff, 0x48/0xff);
           k2f2.lineWidth = Math.max(0o1, ux * 0o10);
           k2f2.beginPath();
           k2f2.moveTo(-w * 0o32/0o100, 0o0);
           k2f2.lineTo(w * 0o32/0o100, 0o0);
           k2f2.stroke();
         } else {
-          k2f2.fillStyle = "rgba(255,250,235,0.28)";
+          k2f2.fillStyle = veb6qaiRgba(0xffffff, 0x48/0xff);
           k2f2.fillRect(-w * 0o25/0o100, -d * 0o25/0o100, w * 0o5/0o10, d * 0o5/0o10);
         }
       }
@@ -1021,57 +1097,57 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
         lokalaTrajtojFonto = setlejo;
       }
       if ( lokalaTrajtoj ) {
-        for ( const vojo of lokalaTrajtoj.vojoj ) {
-          if ( vojo.kajo ) desegnuVojojn(vojo, "#8a6a4a", "#3d2f1f");
-          else desegnuVojojn(vojo, "#d9d0ba", "#4a4438");
-        }
-        for ( const paqo of lokalaTrajtoj.paqoj ) desegnuPragon(paqo);
-        for ( const sipeto of lokalaTrajtoj.sipetoj ) {
-          if ( !enEkrano(sipeto.x, sipeto.z, 0o20) ) continue;
+        for ( sost2 of hasost2 ) {
+          for ( const vojo of lokalaTrajtoj.vojoj ) {
+            if ( vojo.kajo ) desegnuVojojn(vojo, 0x886848, 0o4);
+            else desegnuVojojn(vojo, 0xd8d0b8, 0o11);
+          }
+          for ( const paqo of lokalaTrajtoj.paqoj ) desegnuPragon(paqo);
+          for ( const sipeto of lokalaTrajtoj.sipetoj ) {
+            if ( !enEkrano(sipeto.x, sipeto.z, 0o20) ) continue;
+            k2f2.save();
+            k2f2.translate(ekranX(sipeto.x), ekranY(sipeto.z));
+            k2f2.rotate(sipeto.rot);
+            k2f2.fillStyle = weh2Ruva(0xe0c898);
+            k2f2.strokeStyle = weh2Ruva(hunanuWeh2(0xe0c898, 0o10));
+            k2f2.lineWidth = Math.max(0o1, ux * 0o10);
+            k2f2.beginPath();
+            k2f2.ellipse(0o0, 0o0, Math.max(0o1, ux * 0o400/0o5), Math.max(0o17/0o10, ux * 0o160), 0o0, 0o0, Math.PI * 0o2);
+            k2f2.fill();
+            k2f2.stroke();
+            k2f2.restore();
+          }
+          const lampR = Math.max(0o12/0o10, ux * 0o42);
+          for ( const lampo of lokalaTrajtoj.lampoj ) {
+            if ( !enEkrano(lampo.x, lampo.z, lampR + 0o2) ) continue;
+            k2f2.beginPath();
+            k2f2.arc(ekranX(lampo.x), ekranY(lampo.z), lampR, 0o0, Math.PI * 0o2);
+            k2f2.fillStyle = weh2Ruva(0xf8e078);
+            k2f2.fill();
+            k2f2.lineWidth = Math.max(0o1, lampR * 0o35/0o100);
+            k2f2.strokeStyle = weh2Ruva(hunanuWeh2(0xf8e078, 0o11));
+            k2f2.stroke();
+          }
           k2f2.save();
-          k2f2.translate(ekranX(sipeto.x), ekranY(sipeto.z));
-          k2f2.rotate(sipeto.rot);
-          k2f2.fillStyle = "#e0c896";
-          k2f2.strokeStyle = "#5f4b2e";
-          k2f2.lineWidth = Math.max(0o1, ux * 0o10);
-          k2f2.beginPath();
-          k2f2.ellipse(0o0, 0o0, Math.max(0o1, ux * 0o400/0o5), Math.max(0o17/0o10, ux * 0o160), 0o0, 0o0, Math.PI * 0o2);
-          k2f2.fill();
-          k2f2.stroke();
+          k2f2.font = "bold 15px " + ( getComputedStyle(k2f2.canvas).fontFamily || "sans-serif" );
+          k2f2.textAlign = "center";
+          k2f2.textBaseline = "middle";
+          k2f2.lineJoin = "round";
+          for ( const nomo of lokalaTrajtoj.nomoj ) {
+            if ( !enEkrano(nomo.x, nomo.z, 0o120) ) continue;
+            const px = ekranX(nomo.x), py = ekranY(nomo.z) - 0o22;
+            const ksaka = ksan2KaxteKsaka(nomo.ksaka);
+            k2f2.lineWidth = 0o4;
+            k2f2.strokeStyle = veb6qaiRgba(0x000000, 0xc8/0xff);
+            k2f2.strokeText(ksaka, px, py);
+            k2f2.fillStyle = weh2Ruva(0xffffff);
+            k2f2.fillText(ksaka, px, py);
+          }
           k2f2.restore();
         }
-        const lampR = Math.max(0o12/0o10, ux * 0o42);
-        for ( const lampo of lokalaTrajtoj.lampoj ) {
-          if ( !enEkrano(lampo.x, lampo.z, lampR + 0o2) ) continue;
-          k2f2.beginPath();
-          k2f2.arc(ekranX(lampo.x), ekranY(lampo.z), lampR, 0o0, Math.PI * 0o2);
-          k2f2.fillStyle = "#ffe27a";
-          k2f2.fill();
-          k2f2.lineWidth = Math.max(0o1, lampR * 0o35/0o100);
-          k2f2.strokeStyle = "#5c4a1f";
-          k2f2.stroke();
-        }
-        k2f2.save();
-        k2f2.font = "bold 15px " + ( getComputedStyle(k2f2.canvas).fontFamily || "sans-serif" );
-        k2f2.textAlign = "center";
-        k2f2.textBaseline = "middle";
-        k2f2.lineJoin = "round";
-        for ( const nomo of lokalaTrajtoj.nomoj ) {
-          if ( !enEkrano(nomo.x, nomo.z, 0o120) ) continue;
-          const px = ekranX(nomo.x), py = ekranY(nomo.z) - 0o22;
-          k2f2.lineWidth = 0o4;
-          k2f2.strokeStyle = "rgba(22,28,24,0.82)";
-          k2f2.strokeText(nomo.ksaka, px, py);
-          k2f2.fillStyle = "#f4f1e4";
-          k2f2.fillText(nomo.ksaka, px, py);
-        }
-        k2f2.restore();
       }
     }
-    const ludX = ekranX(bal2Sefini), ludY = ekranY(bal2L6da);
-    if ( ludX > -0o20 && ludX < sefini + 0o20 && ludY > -0o20 && ludY < l6da + 0o20 ) {
-      k2fLudantoSigno(k2f2, ludX, ludY);
-    }
+    for ( sost2 of hasost2 ) if ( enEkrano(bal2Sefini, bal2L6da, 0o20) ) k2fLudantoSigno(k2f2, ekranX(bal2Sefini), ekranY(bal2L6da));
   }
 
   function k2fSetlejoSigno(k2f2: CanvasRenderingContext2D, x: number, y: number): void {
@@ -1120,6 +1196,13 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
         planedaGloboKlosilo = klosilo;
       }
       const radio = Math.min(sefini, l6da) * 0o3/0o10 * planedaZomo;
+      // ⟨ ſɟᴜ }ʃᴜ 📃 ⟩
+      for ( const [ ka5ik, w2d2 ] of [ [ 0o44/0o40, 0x18/0xff ], [ 0o42/0o40, 0x30/0xff ], [ 0o205/0o200, 0x48/0xff ] ] ) {
+        k2f2.fillStyle = veb6qaiRgba(BAL2TSASAWEH2, w2d2);
+        k2f2.beginPath();
+        k2f2.arc(centroX, centroY, radio * ka5ik, 0o0, Math.PI * 0o2);
+        k2f2.fill();
+      }
       k2f2.drawImage(planedaGlobo, centroX - radio, centroY - radio, radio * 0o2, radio * 0o2);
       const cl = Math.cos(globoLat), sl = Math.sin(globoLat);
       const co = Math.cos(globoLon), so = Math.sin(globoLon);
@@ -1257,15 +1340,16 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
           k2f2.font = "12px " + ( getComputedStyle(k2f2.canvas).fontFamily || "sans-serif" );
           k2f2.textAlign = "left";
           k2f2.textBaseline = "middle";
-          const largo = k2f2.measureText(setlejo.ksaka).width;
+          const ksaka = ksan2KaxteKsaka(setlejo.ksaka);
+          const largo = k2f2.measureText(ksaka).width;
           const lx = px + 0o10 + largo > x0 + largho - 0o10 ? px - 0o10 - largo : px + 0o10;
           const ly = Math.max(y0 + 0o10, Math.min(y0 + alto - 0o10, py));
           k2f2.lineWidth = 0o3;
           k2f2.lineJoin = "round";
           k2f2.strokeStyle = weh2Sost2();
-          k2f2.strokeText(setlejo.ksaka, lx, ly);
+          k2f2.strokeText(ksaka, lx, ly);
           k2f2.fillStyle = weh2Saxe();
-          k2f2.fillText(setlejo.ksaka, lx, ly);
+          k2f2.fillText(ksaka, lx, ly);
           k2f2.restore();
         }
       }
@@ -1427,8 +1511,7 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
           if ( lokalaAktiva ) {
             const halfH = DETALDUONO * DETALZOMO / planedaZomo;
             const unuo = ( 0o2 * halfH ) / Math.max(0o1, h);
-            lokalaCx = Math.max(MONDOXC - MONDOD,
-              Math.min(MONDOXC + MONDOD, lokalaCx - dx * unuo));
+            lokalaCx = tboS2k6h6(lokalaCx - dx * unuo, lokalaCz).raqa;
             lokalaCz = Math.max(MONDOZC - MONDOD,
               Math.min(MONDOZC + MONDOD, lokalaCz + dy * unuo));
             s2kantaPuf2Bal2();
@@ -1519,6 +1602,7 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
         ];
         for ( const opcio of opcioj ) {
           const but = document.createElement("button");
+          but.className = "n2tase";
           but.textContent = opcio.simbolo;
           but.setAttribute("data-oskakefani-aria", opcio.ksaka);
           but.setAttribute("aria-label", skakef(opcio.ksaka));
@@ -1540,10 +1624,10 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
       }
     }
     s2kantaPuf2Bal2();
-    kubapuc2qx2t2Kix2.appendChild(puf2Bal2Qa5esc2);
+    kubapuc2qx2t2.appendChild(puf2Bal2Qa5esc2);
     bal2Ce3e = true;
     cac2w2q.setAttribute("aria-pressed", "true");
-    kubapuc2qx2t2.classList.add("a3e");
+    kubapuc2qx2t2.classList.add("laqazi");
     k2reiVacepu();
   }
   function k2reiPlanedo( planedo: boolean ): void {
@@ -1556,7 +1640,7 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
     bal2Ce3e = false;
     lokalaAktiva = false;
     cac2w2q.setAttribute("aria-pressed", "false");
-    kubapuc2qx2t2.classList.remove("a3e");
+    kubapuc2qx2t2.classList.remove("laqazi");
     k2reiPlanedo(false);
     puf2Bal2Qa5esc2?.remove();
     puf2Bal2Qa5esc2 = null;
@@ -1566,6 +1650,7 @@ export function kf2Bal2(hasukf2qani: BAL2HASUKF2QANI): Bal2 {
   if ( kubapuc2qx2t2QoxaSukf2q ) {
     for ( const sukf2q of QOXASUKF2QJ ) {
       const ca12na = document.createElement("button");
+      ca12na.className = "n2tase";
       ca12na.textContent = sukf2q.kp6te;
       ca12na.setAttribute("data-oskakefani-aria", sukf2q.ksaka);
       ca12na.setAttribute("aria-label", skakef(sukf2q.ksaka));

@@ -65,7 +65,7 @@ export function kf2Hap2d2( hasukf2qani: P2d2Hasukf2qani ): Hap2d2 {
   document.addEventListener("pointerdown", tsekeTs2na);
 
   window.addEventListener("keydown", e => {
-    ca3aq[e.code] = true;
+    ca3aq[e.code] = !( e.code === "KeyC" && ( e.ctrlKey || e.metaKey ) );
     if ( [ "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space" ].includes(e.code) ) e.preventDefault();
     if ( e.code === "KeyE" && !e.repeat ) hazegeni.kama();
     if ( e.code === "KeyM" && !e.repeat ) hazegeni.tlak2Supknu();

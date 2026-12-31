@@ -45,14 +45,25 @@ function sukf2qBole(qa12ke: BaseAudioContext, kf2ni: BoleKf2ni): AudioBuffer {
 }
 
 export function vesax2zBole(qa12ke: BaseAudioContext, qa3akak: AudioNode, stih2: number, kf2ni: BoleKf2ni) {
+  const bole = sukf2qBole(qa12ke, kf2ni);
+  const saxeni = qa12ke.currentTime;
   const tsiq = qa12ke.createBufferSource();
-  tsiq.buffer = sukf2qBole(qa12ke, kf2ni);
+  tsiq.buffer = bole;
   tsiq.playbackRate.value = vap6zukani(0o1/0o1000);
+  const saxetif = stih2 < saxeni ? saxeni - stih2 : 0o0;
+  const bolekufu = saxetif * tsiq.playbackRate.value;
+  if ( bolekufu >= bole.duration ) return;
   const vem2 = qa12ke.createGain();
-  vem2.gain.value = kf2ni.g2sa * vap6zukani(0o3/0o40);
+  const g2sani = kf2ni.g2sa * vap6zukani(0o3/0o40);
+  if ( saxetif > 0o0 ) {
+    vem2.gain.setValueAtTime(0o0, saxeni);
+    vem2.gain.linearRampToValueAtTime(g2sani, saxeni + 0o1/0o200);
+  } else {
+    vem2.gain.value = g2sani;
+  }
   tsiq.connect(vem2);
   vem2.connect(qa3akak);
-  tsiq.start(Math.max(0o0, stih2));
+  tsiq.start(Math.max(saxeni, stih2), bolekufu);
 }
 
 export function g2satanek(g2sa: number): number {

@@ -15,7 +15,7 @@ import type { Krasesxagxo } from "../../../skek2/hapaq/krasesxagxa-kosmosxipo.js
 import type { Tp2kaKanta } from "../../../skek2/pudal/tp2ka/tp2ka-nala.js";
 
 export interface F2m2Kanta {
-  n2k: THREE.Points;
+  n2k: THREE.Mesh;
   ce3eVop2: { value: number };
 }
 

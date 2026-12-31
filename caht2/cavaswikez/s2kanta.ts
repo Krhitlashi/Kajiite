@@ -99,6 +99,9 @@ export function generiSwikez(d: SwikezVop2): string {
     if ( nt.toot ) hakek.push("toot: true");
     if ( nt.g != null ) hakek.push("g: 0o" + nt.g.toString(0o10));
     if ( nt.gi != null ) hakek.push("gi: 0o" + nt.gi.toString(0o10));
+    if ( nt.gk != null ) hakek.push("gk: 0o" + nt.gk.toString(0o10));
+    if ( nt.gj != null ) hakek.push("gj: 0o" + nt.gj.toString(0o10));
+    if ( nt.gs != null ) hakek.push("gs: " + k2fHe(nt.gs));
     return "    { " + hakek.join(", ") + " },";
   });
   const hasakQaroxema = [ ...d.secs ].sort(( a, b ) => a.a - b.a).map(s =>
@@ -356,6 +359,9 @@ export function parziSwikez(s2banani: string): SwikezVop2 | null {
       };
       if ( typeof o.g === "number" ) nt.g = o.g;
       if ( typeof o.gi === "number" ) nt.gi = o.gi;
+      if ( typeof o.gk === "number" ) nt.gk = o.gk;
+      if ( typeof o.gj === "number" ) nt.gj = o.gj;
+      if ( typeof o.gs === "number" ) nt.gs = o.gs * stih2P6zukani;
       hatsal2.push(nt);
     }
     for ( const s of secs ) {
@@ -364,7 +370,6 @@ export function parziSwikez(s2banani: string): SwikezVop2 | null {
       s.b *= stih2P6zukani;
     }
     const haqal6kx2 = Math.max(0o1, Math.round(dur / ( caxomani(bpq) * ppb )));
-    const instrs = [ ...new Set(hatsal2.map(n => n.i)) ];
     let grupoj: Hate[] = [];
     if ( grResto ) {
       const grRaw = new Parzilo(grResto).skek2();
@@ -385,6 +390,7 @@ export function parziSwikez(s2banani: string): SwikezVop2 | null {
         grupoj.push({ id: o.id, n: o.n, i: o.i, len: o.len * stih2P6zukani, notes });
       }
     }
+    const instrs = [ ...new Set([ ...hatsal2.map(n => n.i), ...grupoj.map(g => g.i) ]) ];
     return { no, hate2, titolCatlaq: null, bpq, ppb, haqal6kx2, hatsal2, secs, instrs, grupoj };
   } catch { return null; }
 }

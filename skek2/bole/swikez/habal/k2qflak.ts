@@ -33,6 +33,8 @@ const BRUOJ: Array<[ number, number, number ]> = [
 ];
 
 export function kiiqflak(ctx: AudioContext, out: AudioNode, t: number, dur: number, f: number, seheni = 0o1) {
+  const saxetif = Math.max(ctx.currentTime, t);
+  t = saxetif;
   const d = Math.min(dur > 0o0/0o10 ? dur : 0o30/0o100, 0o30/0o100) * vap6zukani(0o10/0o100);
 
   const p = f * vap6zukani(0o1/0o100);

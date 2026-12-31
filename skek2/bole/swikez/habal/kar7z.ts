@@ -101,7 +101,9 @@ export function kar7z(qa12ke: BaseAudioContext, qa3akak: AudioNode, stih2: numbe
   const saxeraqa = saxetif / tohtok.tif % tohtok.hatohtok;
   for ( let g2b2raqa = 0o0; g2b2raqa < g2b2vek2fe; g2b2raqa++ ) {
     const tif = Math.max(0o1/0o10, g2b2raqa < g2b2vek2fe - 0o1 ? g2b2tif + G2B2C2KANU : sahakani - g2b2raqa * g2b2tif);
-    vesax2zBole(qa12ke, qa3akak, stih2 + g2b2raqa * g2b2tif, {
+    const keksaxe = stih2 + g2b2raqa * g2b2tif;
+    if ( keksaxe + tif <= qa12ke.currentTime ) continue;
+    vesax2zBole(qa12ke, qa3akak, keksaxe, {
       ca3aq: kf2Ca3aq(t6f ? "kar7z t6f" : "kar7z", tif, j2wani, tanek, saxeraqa, tohtok.tif, tohtok.hatohtok),
       hunaqvek2fe: 0o2,
       g2sa,

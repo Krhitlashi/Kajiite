@@ -69,14 +69,15 @@ export function ligiHavula( kfeni: HTMLElement, saxeaCax2l: string, tlak2Cax2l?:
 
 export function kf2M7xſsara(
   m7xſsara: HTMLElement,
-  ku3aThala?: ( hunaq: Hunaq ) => void,
+  ku3aThala?: ( hunaq: Hunaq, hahunaq: Hunaq[] ) => void,
 ): void {
   m7xſsara.innerHTML = "";
-  for ( const hunaq of vefalHunaqM7x() ) {
+  const hahunaq = vefalHunaqM7x();
+  for ( const hunaq of hahunaq ) {
     const thala = kf2Thala(kf2KsakaSak(skakef(hunaq.key)), [
       kf2HunaqKix2(hunaq),
       kf2Lac2Sak(hunaq.lac2Key),
-    ], () => ku3aThala?.(hunaq));
+    ], () => ku3aThala?.(hunaq, hahunaq));
     m7xſsara.appendChild(thala);
   }
 }
@@ -93,7 +94,7 @@ const PUDALMUT6QOJ: [ PudalMut6q, string ][] = [
 
 export function kf2Pudalſsara(
   pudalſsara: HTMLElement,
-  ku3aThala?: ( hunaq: Hunaq ) => void,
+  ku3aThala?: ( hunaq: Hunaq, hahunaq: Hunaq[] ) => void,
   pudalHate?: ( ksaka: string ) => boolean,
 ): void {
   pudalſsara.innerHTML = "";
@@ -111,7 +112,7 @@ export function kf2Pudalſsara(
         const thala = kf2Thala(kf2KsakaSak(skakef(hunaq.key)), [
           kf2HunaqKix2(hunaq),
           kf2Lac2Sak(hunaq.lac2Key),
-        ], () => ku3aThala?.(hunaq), undefined, hunaq.weh2);
+        ], () => ku3aThala?.(hunaq, hatHunaqoj), undefined, hunaq.weh2);
         vico.appendChild(thala);
       }
       pudalſsara.appendChild(vico);
@@ -121,27 +122,29 @@ export function kf2Pudalſsara(
 
 export function kf2Skek2ſsara(
   skek2ſsara: HTMLElement,
-  ku3aThala?: ( hunaq: Hunaq ) => void,
+  ku3aThala?: ( hunaq: Hunaq, hahunaq: Hunaq[] ) => void,
 ): void {
   skek2ſsara.innerHTML = "";
-  for ( const hunaq of vefalHunaqSkek2() ) {
+  const hahunaq = vefalHunaqSkek2();
+  for ( const hunaq of hahunaq ) {
     const thala = kf2Thala(kf2KsakaSak(skakef(hunaq.key)), [
       kf2HunaqKix2(hunaq),
       kf2Lac2Sak(hunaq.lac2Key),
-    ], () => ku3aThala?.(hunaq), undefined, hunaq.weh2);
+    ], () => ku3aThala?.(hunaq, hahunaq), undefined, hunaq.weh2);
     skek2ſsara.appendChild(thala);
   }
 }
 
 export function kf2PaqHaxeſsara(
-  oxemani: HTMLElement, ku3aThala?: ( hunaq: Hunaq ) => void,
+  oxemani: HTMLElement, ku3aThala?: ( hunaq: Hunaq, hahunaq: Hunaq[] ) => void,
 ): void {
   oxemani.innerHTML = "";
-  for ( const hunaq of vefalHunaqPaq() ) {
+  const hahunaq = vefalHunaqPaq();
+  for ( const hunaq of hahunaq ) {
     const thala = kf2Thala(kf2KsakaSak(skakef(hunaq.key)), [
       kf2HunaqKix2(hunaq),
       kf2Lac2Sak(hunaq.lac2Key),
-    ], ku3aThala ? () => ku3aThala(hunaq) : undefined, undefined, hunaq.weh2);
+    ], ku3aThala ? () => ku3aThala(hunaq, hahunaq) : undefined, undefined, hunaq.weh2);
     oxemani.appendChild(thala);
   }
 }

@@ -2,7 +2,8 @@
 import * as THREE from "three";
 import { S2CEL2KAKOVEM2, kf2KavalErbanCac2sex } from "../../p6kpu/cac2sex/sepo-fe1af.js";
 import { kf2Bufehazace, vakox2qB6Vecax2l } from "../../p6kpu/hakox2q.js";
-import { bs2, type Bs2 } from "../../../kanta/nala/mut6q-soza.js";
+import { bs2, tsasaVem2 as nalaTsasaVem2, tsekeC2h2Nala, type Bs2 } from "../../../kanta/nala/mut6q-soza.js";
+import { sakxoNalaRaqa } from "./raqa.js";
 import { kf2Xa3eSakxo } from "./sakxo-xa3e.js";
 import { veb6qaiWeh2Skek } from "../../p6kpu/haweh2.js";
 
@@ -167,7 +168,7 @@ function neq2qCetkuCake(qena: THREE.Scene,
   let cakamahaK2fe = 0o0;
   let vatsel2ni = 0o0;
 
-  while ( cakamahaK2fe < vem2 && vatsel2ni++ < 0o10000 ) {
+  while ( cakamahaK2fe < vem2 && vatsel2ni++ < 0o40000 ) {
     const xa3eHafeRaqa = xa3eRaqa(sakxoCasacakai);
     if ( !xa3eHafeRaqa ) continue;
     const raq = xa3eHafeRaqa.raq, kaq = xa3eHafeRaqa.kaq;
@@ -198,6 +199,13 @@ export function vepaqCetku(qena: THREE.Scene,
 ): void {
   neq2qCetkuCake(qena, vem2, l6daRaqa, 0o26511, vepaqCetkuQoxaKefou(),
     kf2KavalErbanCac2sex(false), 0xf0f8e8, 0o14/0o10, 0o30/0o10, ( sakxo ) => {
+      const nalaRaqa = sakxoNalaRaqa(sakxo);
+      if ( nalaRaqa ) {
+        const { raq, kaq } = nalaRaqa, teru = l6daRaqa(raq, kaq) - nalaTsasaVem2(raq, kaq);
+        if ( teru < -0o40 || teru > 0o100 || !tsekeC2h2Nala(raq, kaq) ) return null;
+        if ( hatBs2 && !hatBs2.includes(bs2(raq, kaq)) ) return null;
+        return s2tonaPaq(raq, kaq, 0o3) || s2tonaK6h6(raq, kaq, 0o200) ? null : nalaRaqa;
+      }
       const tafkaq = sakxo() * Math.PI * 0o2;
       const ka5ik = 0o2000 + 0o17700 * Math.sqrt(sakxo());
       const raq = Math.sin(tafkaq) * ka5ik;

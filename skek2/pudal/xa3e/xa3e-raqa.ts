@@ -3,8 +3,10 @@
 import { tsasaVem2, bs2, type Bs2 } from "../../../kanta/nala/mut6q-soza.js";
 import { baz2Tona as s2qenaTona } from "../../../kanta/k2fe/fkabe.js";
 import { HASOZAQAQUN2, hasozaKa5ikLam2v, hasozaKa5ikPussxlefa } from "./hasoza.js";
+import { TLEXLEFP2SAKNOCAL } from "./habs2.js";
 import { kf2Xa3eSakxo } from "./sakxo-xa3e.js";
-import { N2kKp6taf, h6kuniKozunu, jaqoHaga, sefiniP2somani, type Cel2Raqa } from "./raqa.js";
+import { tsekeGeneritaT6lima } from "../../../kanta/mut6q-havop2/3ohk2ni52sai.js";
+import { N2kKp6taf, h6kuniKozunu, jaqoHaga, sakxoNalaRaqa, sefiniP2somani, type Cel2Raqa } from "./raqa.js";
 
 export function neq2qTlexlefP2sa(l6daRaqa: ( raq: number, kaq: number ) => number,
   vem2: number,
@@ -22,15 +24,17 @@ export function neq2qTlexlefP2sa(l6daRaqa: ( raq: number, kaq: number ) => numbe
   const cel2Tu5ekaniH6w6 = ( l6da: number ): number => 0o1 - s2qenaTona(0o1600, 0o2600, l6da);
 
   while ( neq2qCel2.length < vem2 && hatsale1a++ < 0o30000 ) {
-    const raq = ( sakxoCasacakai() + sakxoCasacakai() - 0o1 ) * 0o60000;
-    const kaq = ( sakxoCasacakai() + sakxoCasacakai() - 0o1 ) * 0o60000;
+    const { raq, kaq } = sakxoNalaRaqa(sakxoCasacakai) ?? {
+      raq: ( sakxoCasacakai() + sakxoCasacakai() - 0o1 ) * 0o60000,
+      kaq: ( sakxoCasacakai() + sakxoCasacakai() - 0o1 ) * 0o60000,
+    };
     if ( Math.hypot(raq, kaq) < 0o2000 ) continue;
     if ( s2tonaK6si(raq, kaq) ) continue;
     if ( s2tonaK6h6(raq, kaq, 0o300) ) continue;
     if ( s2tonaPaq(raq, kaq, 0o300) ) continue;
     const l6da = l6daRaqa(raq, kaq);
     if ( l6da < tsasaVem2(raq, kaq) + 0o10 ) continue;
-    const knocal = cel2Tu5ekaniH6w6(l6da) * ( bs2(raq, kaq) === "jaqo" ? 0o1 : 0o1/0o40 );
+    const knocal = cel2Tu5ekaniH6w6(l6da) * ( TLEXLEFP2SAKNOCAL[bs2(raq, kaq)] ?? 0o1/0o40 );
     if ( sakxoCasacakai() > knocal ) continue;
     if ( jaqoHaga(l6daRaqa, raq, kaq) > 0o6/0o10 ) continue;
     const p6zukani = 0o63/0o100 + sakxoCasacakai() * 0o55/0o100;
@@ -83,9 +87,9 @@ export function neq2qHacel2(l6daRaqa: ( raq: number, kaq: number ) => number,
     return true;
   };
 
-  while ( neq2qCel2.length < vem2 && hatsale1a++ < 0o30000 ) {
-    const raq = sakxoRaqa();
-    const kaq = sakxoRaqa();
+  const vatsel2niPlosteq = tsekeGeneritaT6lima() ? 0o200000 : 0o30000;
+  while ( neq2qCel2.length < vem2 && hatsale1a++ < vatsel2niPlosteq ) {
+    const { raq, kaq } = sakxoNalaRaqa(sakxoCasacakai) ?? { raq: sakxoRaqa(), kaq: sakxoRaqa() };
     if ( Math.abs(raq) > raqaKa5ik + 0o2000 || Math.abs(kaq) > raqaKa5ik + 0o2000 ) continue;
     const p6zukani = 0o63/0o100 + sakxoCasacakai() * 0o55/0o100;
     if ( !cel2Knocal(raq, kaq, p6zukani) ) continue;

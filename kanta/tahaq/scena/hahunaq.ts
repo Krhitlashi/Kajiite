@@ -35,4 +35,5 @@ export interface ScenaKanta {
   tlak2Hunanu: ( x: number, z: number ) => boolean;
   k2reiK2fcakuk: () => void;
   plosteqKanaqanidoma: number;
+  hacavah2s: THREE.Object3D[];
 }

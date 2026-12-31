@@ -2,6 +2,7 @@
 
 import * as THREE from "three";
 import { ku1oSotlakak } from "./so3akak.js";
+import { Q21OGLSL, Q21OWEH2GLSL, q21oUnihaqoxa } from "./q21o.js";
 import { CAK2P2KUFU3OHENI } from "../../kanta/tahaq/scena/cak2p2.js";
 
 export { ku1oSotlakak, ku1oPufosakanSotlakak, qumuSotlakakC2c2k,
@@ -9,6 +10,10 @@ export { ku1oSotlakak, ku1oPufosakanSotlakak, qumuSotlakakC2c2k,
   so3akakSrgbJS, "kf2SotlakakUnihaqoxan", "c2kSotlakakUnihaqoxan", "SO3AKAKKSAKAJ" } from "./so3akak.js";
 export type { Hufwuk2Tsije, SotlakakKu1o, SotlakakEsxaq, SotlakakC2c2k, SotlakakUnihaqoxa }
   from "./so3akak.js";
+
+// ⟨ ֭ſɭɹɔ˞ ʌ j͐ʃэ ɭ(ᴜ 📃 ⟩
+const H2STERU = -0o440;
+const H2SL6DA = 0o4000;
 
 export const PUKAZGLSL = `
 const float PUKAZTONA = ${0o20 / 0o377};
@@ -595,11 +600,17 @@ export function kf2K2fcakukC2c2k( k2fcakuk: THREE.WebGLRenderer, ku1o: K2fcakukC
     THREE.ShaderChunk.uv_pars_vertex += `
       varying vec2 vPukazUv;
       varying vec3 vPukazPoz;
-      #ifndef USE_UV1
-        attribute vec2 uv1;
+      #ifdef XA3ETOWO
+        #define uv1 vec2( 0.0 )
+        #define aPukazK6liq 0.0
+        #define aPukazPuf2 vec4( 0.0 )
+      #else
+        #ifndef USE_UV1
+          attribute vec2 uv1;
+        #endif
+        attribute float aPukazK6liq;
+        attribute vec4 aPukazPuf2;
       #endif
-      attribute float aPukazK6liq;
-      attribute vec4 aPukazPuf2;
       varying vec3 vPukazBary;
       varying vec3 vPukazFlanko;
     `;
@@ -625,9 +636,22 @@ export function kf2K2fcakukC2c2k( k2fcakuk: THREE.WebGLRenderer, ku1o: K2fcakukC
     `;
     THREE.ShaderChunk.uv_pars_fragment += "\nvarying vec2 vPukazUv;\nvarying vec3 vPukazPoz;\nvarying vec3 vPukazBary;\nvarying vec3 vPukazFlanko;\n";
   }
+  if ( !THREE.ShaderChunk.fog_vertex.includes( "h2sL6da" ) ) {
+    // ⟨ ֭ſɭɹɔ˞ ʌ j͐ʃэ ɭ(ᴜ 📃 ⟩
+    THREE.ShaderChunk.fog_vertex += `
+      #if defined( USE_FOG ) && defined( FOG_EXP2 )
+        vec2 h2sL6da = clamp( ( vec2( cameraPosition.y ) + vec2( 0.0, dot( mvPosition.xyz, viewMatrix[ 1 ].xyz ) ) - vec2( ${H2STERU}.0 ) ) * ${0o1 / H2SL6DA}, ${-0o1 / 0o2}, ${0o10}.0 );
+        float h2sH6kuni = h2sL6da.y - h2sL6da.x;
+        h2sH6kuni = abs( h2sH6kuni ) < ${0o1 / 0o100} ? ${0o1 / 0o100} : h2sH6kuni;
+        vFogDepth *= ${0o5 / 0o10} + ${0o5 / 0o10} * exp( -h2sL6da.x ) * ( 1.0 - exp( -h2sH6kuni ) ) / h2sH6kuni;
+      #endif
+    `;
+  }
   if ( !THREE.ShaderChunk.color_pars_fragment.includes( "pukazWere" ) ) {
 
-    THREE.ShaderChunk.color_pars_fragment = PUKAZGLSL + THREE.ShaderChunk.color_pars_fragment;
+    THREE.ShaderChunk.color_pars_fragment = `${PUKAZGLSL}\n#ifdef STANDARD\n${Q21OGLSL}\n#endif\n${THREE.ShaderChunk.color_pars_fragment}`;
+    // ⟨ ſ͕ɭɹ ſᶘɜ 📃 ⟩
+    ( THREE.ShaderLib.physical.uniforms as Record<string, THREE.IUniform> ).uKozuQ21o = q21oUnihaqoxa;
   }
   if ( !THREE.ShaderChunk.colorspace_fragment.includes( "pukazWere" ) ) {
     const pukazPukekKobe = "!( ( defined( STANDARD ) || defined( PHONG ) || defined( LAMBERT ) || defined( TOON ) || defined( BASIC ) || defined( MATCAP ) ) && !defined( USE_SHEEN ) && !defined( USE_CLEARCOAT ) && !defined( USE_TRANSMISSION ) )";
@@ -750,6 +774,7 @@ export function kf2K2fcakukC2c2k( k2fcakuk: THREE.WebGLRenderer, ku1o: K2fcakukC
             #endif
             gl_FragColor.rgb = pukazQox2n2k( clamp( kKozunuWeh2 + pukazKozunu( totalEmissiveRadiance ), vec3( ${0o0}.0 ), vec3( ${0o1}.0 ) ) );
           #endif
+          ${Q21OWEH2GLSL}
         #endif
       #endif
     `;

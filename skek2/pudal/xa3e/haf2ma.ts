@@ -7,7 +7,7 @@ import { kf2LikenanCac2sex } from "../../p6kpu/cac2sex/f2ma.js";
 import { kf2LikenanBumpanCac2sex } from "../../p6kpu/cac2sex/f2ma-tok.js";
 import { kf2Bufehazace, vakox2qB6Vecax2l } from "../../p6kpu/hakox2q.js";
 import { kf2Xa3eSakxo } from "./sakxo-xa3e.js";
-import { N2kKp6taf, kf2KozuNeberek, n2kKfekoc2kai, sefiniP2somani, type Cel2Raqa } from "./raqa.js";
+import { N2kKp6taf, kf2KozuNeberek, n2kKfekoc2kai, sakxoNalaRaqa, sefiniP2somani, type Cel2Raqa } from "./raqa.js";
 import { baz2Tona as s2qenaTona } from "../../../kanta/k2fe/fkabe.js";
 
 export function kf2F2maPukek(cac2sex: THREE.Texture): THREE.MeshStandardMaterial {
@@ -210,10 +210,11 @@ export function vepaqF2ma(qena: THREE.Scene,
       raq = kek.raq + Math.sin(tafkaq) * sakxoKa5ik;
       kaq = kek.kaq + Math.cos(tafkaq) * sakxoKa5ik;
     } else {
-      const tafkaq = sakxoCasacakai() * Math.PI * 0o2;
-      const ka5ik = 0o2000 + 0o16000 * Math.sqrt(sakxoCasacakai());
-      raq = Math.cos(tafkaq) * ka5ik;
-      kaq = Math.sin(tafkaq) * ka5ik;
+      const nalaRaqa = sakxoNalaRaqa(sakxoCasacakai);
+      const tafkaq = nalaRaqa ? 0o0 : sakxoCasacakai() * Math.PI * 0o2;
+      const ka5ik = nalaRaqa ? 0o0 : 0o2000 + 0o16000 * Math.sqrt(sakxoCasacakai());
+      raq = nalaRaqa?.raq ?? Math.cos(tafkaq) * ka5ik;
+      kaq = nalaRaqa?.kaq ?? Math.sin(tafkaq) * ka5ik;
     }
     if ( s2tonaK6si(raq, kaq) || s2tonaK6h6(raq, kaq, 0o200) ) continue;
     if ( s2tonaPaq && s2tonaPaq(raq, kaq, 0o200) ) continue;

@@ -2,231 +2,140 @@
 
 import * as THREE from "three";
 import { PUKAZGLSL } from "../../../skek2/p6kpu/1ije.js";
+import { KAGANIPAL6, kozuHunastafUnihaqoxa } from "../../../skek2/p6kpu/kozu-s212.js";
+import { XANAWEH2 } from "../../../skek2/p6kpu/q21o.js";
 import { veb6qaiW2d2 } from "../../../skek2/p6kpu/haweh2.js";
 
-export function kf2Q21oBaskek2(qena: THREE.Scene): {
-  hata: THREE.Points;
-  xana: THREE.Points;
-  katak: THREE.Points;
-} {
-  function kf2N2kOxemani(zace: THREE.BufferGeometry, pukek: THREE.ShaderMaterial): THREE.Points {
-    const n2k = new THREE.Points(zace, pukek);
-    n2k.frustumCulled = false;
-    n2k.visible = false;
-    qena.add(n2k);
-    return n2k;
-  }
+interface Baskek2Hunaq {
+  vem2: number;
+  weh2: number;
+  hunanuKek: number;
+  seheni: number;
+  g2b2: number;
+  sefini: number;
+  l6da: number;
+  basabo: number;
+  w2d2: number;
+  qoxa: string;
+}
 
-  function kf2Baskek2Haxekuxa(vem2: number, p2somaniX: number, p2somaniY: number, p2somaniZ: number): { haxekuxa: Float32Array; hatk2ni: Float32Array } {
-    const haxekuxa = new Float32Array(vem2 * 0o3);
-    const hatk2ni = new Float32Array(vem2);
-    for ( let kek = 0o0; kek < vem2; kek++ ) {
-      haxekuxa[kek * 0o3] = ( Math.random() * 0o2 - 0o1 ) * p2somaniX;
-      haxekuxa[kek * 0o3 + 0o1] = ( Math.random() * 0o2 - 0o1 ) * p2somaniY;
-      haxekuxa[kek * 0o3 + 0o2] = ( Math.random() * 0o2 - 0o1 ) * p2somaniZ;
-      hatk2ni[kek] = Math.random();
-    }
-    return { haxekuxa, hatk2ni };
-  }
+const tseliGlsl = ( tseli: number ): string => tseli.toFixed(0o10);
 
-  // ⟪ ֭ſɭᴜ ɭʃᴜ 📃 ⟫
-  function kf2Hata(): THREE.Points {
-    const vem2 = 0o4000;
-    const haxekuxa = new Float32Array(vem2 * 0o3);
-    const hatk2ni = new Float32Array(vem2);
-    const seheni = new Float32Array(vem2);
-    const hasahakani = new Float32Array(vem2);
-    const sohok = new Float32Array(vem2);
-    for ( let kek = 0o0; kek < vem2; kek++ ) {
-      const saxeX = ( Math.random() * 0o2 - 0o1 ) * 0o20000;
-      const saxeZ = ( Math.random() * 0o2 - 0o1 ) * 0o20000;
-      haxekuxa[kek * 0o3] = saxeX;
-      haxekuxa[kek * 0o3 + 0o1] = ( Math.random() * 0o2 - 0o1 ) * 0o14000;
-      haxekuxa[kek * 0o3 + 0o2] = saxeZ;
-      hatk2ni[kek] = Math.random();
-      seheni[kek] = 0o46 + Math.random() * 0o14;
-      hasahakani[kek] = 0o13/0o10 + Math.random() * 0o14/0o10;
-      const h6kuni = Math.hypot(saxeX, saxeZ);
-      sohok[kek] = Math.min(0o1, Math.max(0o1/0o20, 0o1 - ( h6kuni - 0o3000 ) / 0o21000));
-    }
-    const zace = new THREE.BufferGeometry();
-    zace.setAttribute("position", new THREE.BufferAttribute(haxekuxa, 0o3));
-    zace.setAttribute("aHatk2ni", new THREE.BufferAttribute(hatk2ni, 0o1));
-    zace.setAttribute("aSeheni", new THREE.BufferAttribute(seheni, 0o1));
-    zace.setAttribute("aSahakani", new THREE.BufferAttribute(hasahakani, 0o1));
-    zace.setAttribute("aSohok", new THREE.BufferAttribute(sohok, 0o1));
-    const pukek = new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false, blending: THREE.NormalBlending, fog: false,
-      uniforms: {
-        uStih2: { value: 0o0 },
-        uWeh2: { value: new THREE.Color(0xa8c0d8) },
-        uVem2: { value: veb6qaiW2d2(0o7/0o10) },
-        uSefini: { value: 0o1/0o20 },
-        uTafkaq: { value: 0o2/0o10 },
-        uP6zuk: { value: 0o1000 },
-      },
-      vertexShader: `
-        uniform float uStih2;
-        uniform float uP6zuk;
-        attribute float aHatk2ni;
-        attribute float aSeheni;
-        attribute float aSahakani;
-        attribute float aSohok;
-        varying float vHatk2ni;
-        varying float vSohok;
-        varying float vPal6;
-        void main() {
-          vHatk2ni = aHatk2ni;
-          vSohok = aSohok;
-          vec4 haxekuxaKozu = modelMatrix * vec4(position, 1.0);
-          float hatk2niTafkaq = aHatk2ni * 6.28318;
-          float so3akak = uStih2 * aSeheni;
-          haxekuxaKozu.x -= sin(so3akak * 0.00078125 + hatk2niTafkaq) * 1664.0;
-          haxekuxaKozu.y = -7168.0 + mod(haxekuxaKozu.y + 7168.0 - so3akak, 13312.0);
-          vec4 haxekuxaCatahaq = viewMatrix * haxekuxaKozu;
-          // ſɟɹ ɭʃᴜ ʌ ꞙɭı ʌ ꞙɭı ⟅ ſɭэ ֭ſɭэ ʌ ꞙɭı ʌ ꞙɭı
-          // ſɭᴜ ſɭw j͐ʃᴜ ʌ j͑ʃɜ ſɭ,ᴜ ⟅
-          float n2kPal6 = aSahakani * uP6zuk / -haxekuxaCatahaq.z;
-          gl_PointSize = clamp(n2kPal6, 5.0, 48.0);
-          vPal6 = gl_PointSize;
-          gl_Position = projectionMatrix * haxekuxaCatahaq;
-        }
-      `,
-      fragmentShader: `${PUKAZGLSL}
-        uniform vec3 uWeh2;
-        uniform float uVem2;
-        uniform float uSefini;
-        uniform float uTafkaq;
-        varying float vHatk2ni;
-        varying float vSohok;
-        varying float vPal6;
-        void main() {
-          vec2 sah1ina = gl_PointCoord - vec2(0.5);
-          float h0sefTafkaq = cos(uTafkaq), h01eluTafkaq = sin(uTafkaq);
-          sah1ina = mat2(h0sefTafkaq, -h01eluTafkaq, h01eluTafkaq, h0sefTafkaq) * sah1ina;
-          float xaka = uSefini;
-          vec2 haxekuxaSahakani = vec2(abs(sah1ina.x), abs(sah1ina.y) - (0.5 - xaka));
-          float tak2 = length(max(haxekuxaSahakani, 0.0)) + min(max(haxekuxaSahakani.x, haxekuxaSahakani.y), 0.0) - xaka;
-          float xaha = 1.5 / vPal6;
-          float a = 1.0 - smoothstep(-xaha, xaha, tak2);
-          if (a < 0.01) discard;
-          // ſᶘꞇ ɭl̀ɔ ʌ j͑ʃᴜ ʌ ꞙɭı ʌ ꞙɭı ⟅
-          float c2h2 = 1.0 - smoothstep(-xaha, xaha, tak2 + xaka * 0.625);
-          vec3 weh2 = mix(pukazWeh2(uWeh2, -1.0), pukazWeh2(uWeh2, -3.0), c2h2);
-          float w2d2 = floor(vSohok * (0.7 + 0.3 * vHatk2ni) * 4.0 + 2.0) / 4.0;
-          gl_FragColor = vec4(weh2, a * uVem2 * min(w2d2, 1.0));
-        }
-      `,
-    });
-    return kf2N2kOxemani(zace, pukek);
-  }
+export const tsasaL6daUnihaqoxa = { value: 0o0 };
 
-  function kf2Xana(): THREE.Points {
-    const vem2 = 0o1000;
-    const { haxekuxa, hatk2ni } = kf2Baskek2Haxekuxa(vem2, 0o20000, 0o14000, 0o20000);
-    const zace = new THREE.BufferGeometry();
-    zace.setAttribute("position", new THREE.BufferAttribute(haxekuxa, 0o3));
-    zace.setAttribute("aHatk2ni", new THREE.BufferAttribute(hatk2ni, 0o1));
-    const pukek = new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false, blending: THREE.NormalBlending, fog: false,
-      uniforms: {
-        uStih2: { value: 0o0 },
-        uWeh2: { value: new THREE.Color(0xf0f8f8) },
-        uVem2: { value: 0o10/0o10 },
-        uPal6: { value: 0o7 },
-      },
-      vertexShader: `
-        uniform float uStih2;
-        uniform float uPal6;
-        attribute float aHatk2ni;
-        varying float vHatk2ni;
-        void main() {
-          vHatk2ni = aHatk2ni;
-          vec4 haxekuxaKozu = modelMatrix * vec4(position, 1.0);
-          float hatk2niTafkaq = aHatk2ni * 6.28318;
-          haxekuxaKozu.x += sin(uStih2 * 0.328125 + hatk2niTafkaq) * 256.0;
-          haxekuxaKozu.z += cos(uStih2 * 0.234375 + hatk2niTafkaq * 1.3) * 256.0;
-          float so3akak = uStih2 * (60.0 + aHatk2ni * 60.0);
-          haxekuxaKozu.y = -7168.0 + mod(haxekuxaKozu.y + 7168.0 - so3akak, 13312.0);
-          vec4 haxekuxaCatahaq = viewMatrix * haxekuxaKozu;
-          float n2kPal6 = uPal6 * (6400.0 / -haxekuxaCatahaq.z) * (0.6 + 0.5 * sin(hatk2niTafkaq));
-          gl_PointSize = min(n2kPal6, 50.0);
-          gl_Position = projectionMatrix * haxekuxaCatahaq;
-        }
-      `,
-      fragmentShader: `${PUKAZGLSL}
-        uniform vec3 uWeh2;
-        uniform float uVem2;
-        varying float vHatk2ni;
-        void main() {
-          vec2 sah1ina = gl_PointCoord - vec2(0.5);
-          float tak2 = length(sah1ina) * 2.0;
-          float a = 1.0 - pukazHaga(tak2, 0.875);
-          float c2h2 = 1.0 - pukazHaga(tak2, 0.5);
-          if (a < 0.01) discard;
-          vec3 weh2 = mix(pukazWeh2(uWeh2, 1.0 + step(0.5, vHatk2ni)), pukazWeh2(uWeh2, 0.0), c2h2);
-          gl_FragColor = vec4(weh2, a * uVem2);
-        }
-      `,
-    });
-    return kf2N2kOxemani(zace, pukek);
-  }
+const BASKEK2PAL6 = 0o4000;
+const BASKEK2L6DA = 0o3000;
 
-  // ⟪ ſɭᴜ ɭʃᴜƽ 📃 ⟫
-  function kf2Katak(): THREE.Points {
-    const vem2 = 0o1170;
-    const { haxekuxa, hatk2ni } = kf2Baskek2Haxekuxa(vem2, 0o16000, 0o14000, 0o16000);
-    const zace = new THREE.BufferGeometry();
-    zace.setAttribute("position", new THREE.BufferAttribute(haxekuxa, 0o3));
-    zace.setAttribute("aHatk2ni", new THREE.BufferAttribute(hatk2ni, 0o1));
-    const pukek = new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false, blending: THREE.NormalBlending, fog: false,
-      uniforms: {
-        uStih2: { value: 0o0 },
-        uWeh2: { value: new THREE.Color(0xd8e8f0) },
-        uVem2: { value: 0o10/0o10 },
-        uPal6: { value: 0o14 },
-      },
-      vertexShader: `
-        uniform float uStih2;
-        uniform float uPal6;
-        attribute float aHatk2ni;
-        varying float vHatk2ni;
-        void main() {
-          vHatk2ni = aHatk2ni;
-          vec4 haxekuxaKozu = modelMatrix * vec4(position, 1.0);
-          float hatk2niTafkaq = aHatk2ni * 6.28318;
-          float so3akak = uStih2 * (1648.0 + aHatk2ni * 744.0);
-          haxekuxaKozu.x -= sin(so3akak * 0.00078125 + hatk2niTafkaq) * 1536.0;
-          haxekuxaKozu.x += sin(uStih2 * 6.0625 + hatk2niTafkaq) * 38.4;
-          haxekuxaKozu.y = -7168.0 + mod(haxekuxaKozu.y + 7168.0 - so3akak, 13312.0);
-          vec4 haxekuxaCatahaq = viewMatrix * haxekuxaKozu;
-          float n2kPal6 = uPal6 * (6400.0 / -haxekuxaCatahaq.z) * (0.55 + 0.6 * vHatk2ni);
-          gl_PointSize = min(n2kPal6, 40.0);
-          gl_Position = projectionMatrix * haxekuxaCatahaq;
-        }
-      `,
-      fragmentShader: `${PUKAZGLSL}
-        uniform vec3 uWeh2;
-        uniform float uVem2;
-        varying float vHatk2ni;
-        void main() {
-          vec2 sah1ina = gl_PointCoord - vec2(0.5);
-          float tak2 = length(sah1ina) * 2.0;
-          float a = 1.0 - pukazHaga(tak2, 0.625);
-          float c2h2 = 1.0 - pukazHaga(tak2, 0.375);
-          if (a < 0.02) discard;
-          vec3 weh2 = mix(pukazWeh2(uWeh2, 1.0 + step(0.5, vHatk2ni)), pukazWeh2(uWeh2, -1.0), c2h2);
-          gl_FragColor = vec4(weh2, a * uVem2);
-        }
-      `,
-    });
-    return kf2N2kOxemani(zace, pukek);
-  }
+// ⟪ ſ͕ɭɹ ſᶘɜ 📃 ⟫
+function kf2Baskek2(qena: THREE.Scene, hunaq: Baskek2Hunaq): THREE.Mesh {
+  const zace = new THREE.InstancedBufferGeometry();
+  zace.setAttribute("position", new THREE.Float32BufferAttribute([ -0o1, -0o1, 0o0, 0o1, -0o1, 0o0, 0o1, 0o1, 0o0, -0o1, 0o1, 0o0 ], 0o3));
+  zace.setIndex([ 0o0, 0o1, 0o2, 0o0, 0o2, 0o3 ]);
+  zace.setAttribute("aRaqa", new THREE.InstancedBufferAttribute(
+    Float32Array.from({ length: hunaq.vem2 * 0o4 }, () => Math.random()), 0o4));
+  zace.instanceCount = hunaq.vem2;
+  const pukek = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, fog: false, side: THREE.DoubleSide,
+    uniforms: {
+      uStih2: { value: 0o0 },
+      uTsasaL6da: tsasaL6daUnihaqoxa,
+      uKozuXal: kozuHunastafUnihaqoxa.xal,
+      uKozuTsasa: kozuHunastafUnihaqoxa.tsasa,
+      uWeh2: { value: new THREE.Color(hunaq.weh2) },
+      uW2d2: { value: veb6qaiW2d2(hunaq.w2d2) },
+    },
+    vertexShader: `
+      uniform float uStih2;
+      uniform float uTsasaL6da;
+      uniform sampler2D uKozuXal;
+      uniform sampler2D uKozuTsasa;
+      attribute vec4 aRaqa;
+      varying vec2 vQan2k;
+      varying float vW2d2;
+      varying float vHatk2ni;
+      void main() {
+        vec3 pal6 = vec3( ${BASKEK2PAL6}.0, ${BASKEK2L6DA}.0, ${BASKEK2PAL6}.0 );
+        float seheni = ${hunaq.seheni}.0 * ( ${0o3 / 0o4} + aRaqa.w * ${0o1 / 0o2} );
+        vec3 las = vec3( ${hunaq.g2b2}.0, -seheni, ${tseliGlsl(hunaq.g2b2 / 0o2)} );
+        vec3 raqa = aRaqa.xyz * pal6 + las * uStih2;
+        ${hunaq.basabo > 0o0 ? `raqa.xz += vec2( sin( uStih2 * ${0o3 / 0o4} + aRaqa.w * ${0o60}.0 ), cos( uStih2 * ${0o5 / 0o10} + aRaqa.x * ${0o60}.0 ) ) * ${0o30}.0;` : ""}
+        raqa = mod( raqa - cameraPosition, pal6 ) - pal6 * ${0o1 / 0o2};
+        float h6kuni = length( raqa );
+        // ⟨ ſ͔ɭɹ ʃɹ 📃 ⟩
+        vec3 vidoC2w2q = raqa / max( h6kuni, 1.0 );
+        vec3 sozaC2w2q = ${hunaq.basabo > 0o0 ? "vec3( viewMatrix[ 0 ].y, viewMatrix[ 1 ].y, viewMatrix[ 2 ].y )" : "normalize( las )"};
+        vec3 tsiikeC2w2q = normalize( cross( sozaC2w2q, vidoC2w2q ) );
+        ${hunaq.basabo > 0o0 ? "sozaC2w2q = normalize( cross( vidoC2w2q, tsiikeC2w2q ) );" : ""}
+        float tafkaq = ${tseliGlsl(hunaq.basabo)} * uStih2 * ( aRaqa.w - ${0o1 / 0o2} ) + aRaqa.y * ${0o6}.0 * ${hunaq.basabo > 0o0 ? 1 : 0}.0;
+        vec2 qan = mat2( cos( tafkaq ), sin( tafkaq ), -sin( tafkaq ), cos( tafkaq ) ) * position.xy;
+        float p6zukani = ${0o3 / 0o4} + aRaqa.w * ${0o1 / 0o2};
+        float sefini = max( ${tseliGlsl(hunaq.sefini)} * p6zukani, h6kuni * ${0o1 / 0o1400} );
+        raqa += tsiikeC2w2q * ( qan.x * sefini ) + sozaC2w2q * ( qan.y * max( ${tseliGlsl(hunaq.l6da)} * p6zukani, sefini ) );
+        vQan2k = position.xy;
+        vHatk2ni = aRaqa.w;
+        vW2d2 = smoothstep( ${0o60}.0, ${0o200}.0, h6kuni ) * ( 1.0 - smoothstep( ${BASKEK2PAL6 / 0o4}.0, ${BASKEK2PAL6 / 0o2}.0, h6kuni ) );
+        vec2 qanKozu = ( raqa.xz + cameraPosition.xz ) * ${0o1 / KAGANIPAL6} + ${0o1 / 0o2};
+        float l6daTsasa = texture2D( uKozuXal, qanKozu ).z < 0.0 ? max( uTsasaL6da, texture2D( uKozuTsasa, qanKozu ).x ) : uTsasaL6da;
+        vW2d2 *= step( l6daTsasa, raqa.y + cameraPosition.y );
+        gl_Position = projectionMatrix * viewMatrix * vec4( raqa + cameraPosition, 1.0 );
+      }
+    `,
+    fragmentShader: `${PUKAZGLSL}
+      uniform vec3 uWeh2;
+      uniform float uW2d2;
+      varying vec2 vQan2k;
+      varying float vW2d2;
+      varying float vHatk2ni;
+      void main() {
+        float h6kuni = 0.0, sost2H6kuni = 0.0;
+        ${hunaq.qoxa}
+        float w2d2 = pukazHaga( h6kuni, 0.0 );
+        if ( w2d2 < ${0o1 / 0o100} ) discard;
+        vec3 weh2 = pukazKozunu( uWeh2 ) - PUKAZTONA * pukazS212( clamp( ${0o1 / 0o2} - sost2H6kuni * ${hunaq.hunanuKek * 0o3}.0, 0.0, ${hunaq.hunanuKek}.0 ) );
+        gl_FragColor = vec4( weh2, w2d2 * vW2d2 * uW2d2 );
+      }
+    `,
+  });
+  const cakamaha = new THREE.Mesh(zace, pukek);
+  cakamaha.frustumCulled = false;
+  cakamaha.visible = false;
+  cakamaha.renderOrder = 0o4;
+  qena.add(cakamaha);
+  return cakamaha;
+}
 
-  const hata = kf2Hata();
-  const xana = kf2Xana();
-  const katak = kf2Katak();
-
+export function kf2Q21oBaskek2(qena: THREE.Scene): { hata: THREE.Mesh; xana: THREE.Mesh; katak: THREE.Mesh } {
+  // ⟨ ֭ſɭᴜ ɭʃᴜ 📃 ⟩
+  const hata = kf2Baskek2(qena, {
+    vem2: 0o6000, weh2: 0xd8e8f0, hunanuKek: 0o5, seheni: 0o500, g2b2: 0o40,
+    sefini: 0o7/0o4, l6da: 0o26, basabo: 0o0, w2d2: 0o5/0o10,
+    // ⟨ ı],ɔ ſɭᴜȝ ʌ ֭ſɭᴜ ɭʃᴜ 📃 ⟩
+    qoxa: `float pal6 = ( vQan2k.y + 1.0 ) * ${0o1 / 0o2};
+        float sefini = mix( ${0o1 / 0o10}, 1.0, pal6 * pal6 ) * sqrt( clamp( ( 1.0 - pal6 ) * ${0o10}.0, 0.0, 1.0 ) );
+        h6kuni = sefini - abs( vQan2k.x );
+        sost2H6kuni = pukazM2m2( sefini * ${0o5 / 0o10} - abs( vQan2k.x + ${0o1 / 0o10} ), ( pal6 - ${0o3 / 0o10} ) * ${0o3 / 0o2}, ${0o3 / 0o10} );`,
+  });
+  // ⟨ ı],ᴜ }ʃᴜ 📃 ⟩
+  const xana = kf2Baskek2(qena, {
+    vem2: 0o4000, weh2: XANAWEH2, hunanuKek: 0o4, seheni: 0o60, g2b2: 0o14,
+    sefini: 0o7, l6da: 0o7, basabo: 0o1, w2d2: 0o7/0o10,
+    qoxa: `float ka5ik = length( vQan2k );
+        float tafkaq = abs( mod( atan( vQan2k.y, vQan2k.x ), ${Math.PI / 0o3} ) - ${Math.PI / 0o6} );
+        vec2 kek = ka5ik * vec2( cos( tafkaq ), sin( tafkaq ) );
+        float qoxaP2sa = mix( ${0o3 / 0o4}, ${0o7 / 0o10}, step( ${0o1 / 0o2}, vHatk2ni ) );
+        float xana3a = pukazM2m2( ${0o1 / 0o11} - kek.y, qoxaP2sa - kek.x, ${0o1 / 0o10} );
+        float xanaSlaf = pukazM2m2( ${0o1 / 0o13} - abs( kek.x - ${0o1 / 0o2} - kek.y * ${0o5 / 0o10} ), ${0o11 / 0o40} - kek.y, ${0o1 / 0o14} );
+        float xanaSost2 = mix( ${0o1 / 0o4}, ${0o3 / 0o10}, vHatk2ni ) - kek.x;
+        h6kuni = -pukazM2m2( pukazM2m2( -xana3a, -xanaSlaf, ${0o1 / 0o40} ), -xanaSost2, ${0o1 / 0o40} );
+        sost2H6kuni = pukazM2m2( h6kuni - ${0o1 / 0o30}, ${0o7 / 0o10} - length( vQan2k - vec2( ${-0o1 / 0o4}, ${0o1 / 0o4} ) ), ${0o1 / 0o4} );`,
+  });
+  // ⟨ ſɭᴜ ɭʃᴜƽ 📃 ⟩
+  const katak = kf2Baskek2(qena, {
+    vem2: 0o2000, weh2: XANAWEH2, hunanuKek: 0o5, seheni: 0o1000, g2b2: 0o20,
+    sefini: 0o5, l6da: 0o6, basabo: 0o4, w2d2: 0o7/0o10,
+    qoxa: `vec2 kek = sqrt( vQan2k * vQan2k + ${0o1 / 0o20} );
+        h6kuni = pukazM2m2( ${0o7 / 0o10} - kek.x, ${0o7 / 0o10} - kek.x * ${0o1 / 0o2} - kek.y * ${0o7 / 0o10}, ${0o1 / 0o4} );
+        sost2H6kuni = pukazM2m2( h6kuni - ${0o1 / 0o10}, ${0o5 / 0o10} - length( vQan2k - vec2( ${-0o1 / 0o4}, ${0o1 / 0o4} ) ), ${0o3 / 0o10} );`,
+  });
   return { hata, xana, katak };
 }

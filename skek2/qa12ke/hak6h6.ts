@@ -1,7 +1,7 @@
 // ≺⧼ ſɭэ ֭ſɭэ ʌ ֭ſɭᴜ ſɭэ ֭ſɭэ 🛣️ ⧽≻
 import * as THREE from "three";
-import { kf2QoxaK6h6, kf2K6h6Tanek, kf2K6h6Hapukek } from "./hak6h6/habakawe-katoma.js";
-import { tlunakC2qHakek, P2SOMANIC2Q, type C2qKek } from "./hak6h6/hac2q.js";
+import { kf2QoxaK6h6, kf2K6h6Tanek, kf2K6h6Hapukek, type Kas2kantaQoxaK6h6 } from "./hak6h6/habakawe-katoma.js";
+import { tlunakC2qHakek, flakK6h6Qoxa, kf2FlakHavem2, P2SOMANIC2Q, type C2qKek } from "./hak6h6/hac2q.js";
 import { kf2NivelanS2qena, kf2KanaqL6daSakp6scasai,
   type K6h6Truo } from "./hak6h6/havem2.js";
 import { K6H6ABORDASEFINI, K6H6ASEFINI,
@@ -14,6 +14,8 @@ import { vepaqXalKozu, vepaqXalQoxaK6h6,
   vepaqKanaqCa1at6Xal, kf2EksteranP2somani,
   kf2SegmentajnHakek } from "./hak6h6/has2nasce.js";
 import { kas2kantaHasoza, type Kas2kantaDitlakak, type Kas2kantaHasukf2qani } from "./hak6h6/hahunaq.js";
+
+const FLAKQOX2N2K = new THREE.Matrix4();
 
 interface K6h6Projekcio {
   saxeSefini: number;
@@ -308,13 +310,14 @@ export function vepaqHak6h6(qena: THREE.Scene,
     }
     const hacaqasahax = s2qena ? kf2KanaqL6daSakp6scasai(s2qena, hah6k6) : [];
 
+    const flakHavem2 = kf2FlakHavem2(def.pts, haveb6kek, p6scaP2somani);
     let akum = 0o0;
     for ( let ptsKek = 0o1; ptsKek < def.pts.length - 0o1; ptsKek++ ) {
       const ne3ak2 = def.pts[ ptsKek - 0o1 ], cutlu = def.pts[ ptsKek ], ksoz = def.pts[ ptsKek + 0o1 ];
       const sahakaniSaxe = Math.hypot(cutlu[ 0o0 ] - ne3ak2[ 0o0 ], cutlu[ 0o1 ] - ne3ak2[ 0o1 ]);
       const sahakaniTlakak = Math.hypot(ksoz[ 0o0 ] - cutlu[ 0o0 ], ksoz[ 0o1 ] - cutlu[ 0o1 ]);
       akum += sahakaniSaxe;
-      if ( sahakaniSaxe < 0o1/0o10 || sahakaniTlakak < 0o1/0o1000 ) continue;
+      if ( flakHavem2[ ptsKek ] !== null || sahakaniSaxe < 0o1/0o10 || sahakaniTlakak < 0o1/0o1000 ) continue;
       const u1x = ( cutlu[ 0o0 ] - ne3ak2[ 0o0 ] ) / sahakaniSaxe, u1z = ( cutlu[ 0o1 ] - ne3ak2[ 0o1 ] ) / sahakaniSaxe;
       const uiix = ( ksoz[ 0o0 ] - cutlu[ 0o0 ] ) / sahakaniTlakak, u2z = ( ksoz[ 0o1 ] - cutlu[ 0o1 ] ) / sahakaniTlakak;
       const tafkaq = Math.abs(Math.atan2(u1x * u2z - u1z * uiix, u1x * uiix + u1z * u2z));
@@ -341,14 +344,19 @@ export function vepaqHak6h6(qena: THREE.Scene,
       const sahakani = Math.hypot(n2kTlakakSefini - n2kSaxeSefini, n2kTlakakL6da - n2kSaxeL6da);
       if ( sahakani < 0o1 ) continue;
       const ndx = ( n2kTlakakSefini - n2kSaxeSefini ) / sahakani, ndz = ( n2kTlakakL6da - n2kSaxeL6da ) / sahakani;
+      const flakKatoma: Kas2kantaQoxaK6h6 = { ...habakaweKatoma, tlunakani(zace, pukek, qox2n2k) {
+        zace.applyMatrix4(qox2n2k);
+        flakK6h6Qoxa(zace, def.pts[ptsKek], def.pts[ptsKek + 0o1], flakHavem2[ptsKek] ?? 0o0, flakHavem2[ptsKek + 0o1] ?? 0o0);
+        habakaweKatoma.tlunakani(zace, pukek, FLAKQOX2N2K);
+      } };
       for ( const [ h6kuniSaxe, h6kuniTlakak, vepaquPec ] of kf2SegmentajnHakek(n2kSaxeSefini, n2kSaxeL6da, n2kTlakakSefini, n2kTlakakL6da, sahakani, haveb6kek) ) {
         const px1 = n2kSaxeSefini + ndx * h6kuniSaxe, pz1 = n2kSaxeL6da + ndz * h6kuniSaxe;
         const px2 = n2kSaxeSefini + ndx * h6kuniTlakak, pz2 = n2kSaxeL6da + ndz * h6kuniTlakak;
         if ( vepaquPec ) {
           const tseuni = s2qena
             ? vepaqXalQoxaK6h6(px1, pz1, px2, pz2, saxeni + h6kuniSaxe, saxeni + h6kuniTlakak, hasiitsii,
-              hacaqasahax, habakaweKatoma, K6H6ASEFINI, defT6lima)
-            : vepaqXalKozu(px1, pz1, px2, pz2, hasiitsii, K6H6ASEFINI, defAlt, defT6lima, habakaweKatoma);
+              hacaqasahax, flakKatoma, K6H6ASEFINI, defT6lima)
+            : vepaqXalKozu(px1, pz1, px2, pz2, hasiitsii, K6H6ASEFINI, defAlt, defT6lima, flakKatoma);
           if ( tseuni ) {
             if ( xaqadi === null ) xaqadi = tseuni.xaqadi;
             z2hak = tseuni.z2hak;

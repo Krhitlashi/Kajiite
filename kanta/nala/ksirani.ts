@@ -1,5 +1,8 @@
 // ≺⧼ ſᶘɹ }ʃᴜ }ʃꞇ ʌ ſ͕ɭɜᶗ‹ ꞁȷ̀ɹ }ʃɹƽ ʌ j͑ʃɹ ſɟɔ j͐ʃɹ ʌ j͑ʃᴜ ſןɹ 🧱 ⧽≻
-import { kas2kantaHasoza } from "../../skek2/qa12ke/hak6h6/hahunaq.js";
+import { kas2kantaHasoza as kozuiKas2kantaHasoza } from "../../skek2/qa12ke/hak6h6/hahunaq.js";
+import type { Kas2kantaTikxo } from "../../skek2/qa12ke/hak6h6/hahunaq.js";
+import { tsekePlanedaMondo } from "../mut6q-havop2/3ohk2ni52sai.js";
+import { tikS2k6h6Hasost2 } from "./s2k6h6.js";
 import type { Cel2Raqa } from "../../skek2/pudal/xa3e/raqa.js";
 
 export type VejaqoCel2 = Required<Pick<Cel2Raqa, "raq" | "kaq" | "l6da" | "xa3eL6da" | "cepuC2w2q" | "ka5ikS2qena">>;
@@ -8,7 +11,36 @@ export interface KoliziaCirklo { x: number; z: number; r: number; cel2?: VejaqoC
 
 export interface Qakaj2Platqoxa { x: number; z: number; w: number; d: number; rot: number; y: number; }
 
-export function kf2KolizianQox2n2k(hasap2: KoliziaCirklo[], qakaj2Hasap2ni: Qakaj2Platqoxa[]) {
+const S2K6H6PLOSTEQ = 0o2000;
+
+// ⟨ ſɭɔ }ʃɹȝ ʌ ſᶘɹ }ʃᴜ }ʃꞇ ʌ j͑ʃɹ ſɭэ ֭ſɭэ 📃 ⟩
+function kf2S2k6h6Hasap2<T>( hasap2: readonly T[], tikRaqa: ( sap2: T ) => [ raqa: number, kaq: number, pal6: number ],
+  tboSap2: ( sap2: T, tbo: ( raqa: number, kaq: number ) => [ number, number ], basabo: boolean ) => T ): T[] {
+  const teruHasap2 = [ ...hasap2 ];
+  if ( !tsekePlanedaMondo() ) return teruHasap2;
+  for ( const sap2 of hasap2 ) {
+    const [ raqa, kaq, pal6 ] = tikRaqa(sap2);
+    for ( const sost2 of tikS2k6h6Hasost2(raqa, kaq, S2K6H6PLOSTEQ + pal6) ) {
+      const k6ne = sost2.basabo ? -0o1 : 0o1;
+      teruHasap2.push(tboSap2(sap2, ( raqaN2k, kaqN2k ) =>
+        [ sost2.raqa + ( raqaN2k - raqa ) * k6ne, sost2.kaq + ( kaqN2k - kaq ) * k6ne ], sost2.basabo));
+    }
+  }
+  return teruHasap2;
+}
+
+export function kf2KolizianQox2n2k(kozuiHasap2: KoliziaCirklo[], kozuiQakaj2Hasap2ni: Qakaj2Platqoxa[]) {
+
+  const hasap2 = kf2S2k6h6Hasap2<KoliziaCirklo>(kozuiHasap2, ( { x, z, r } ) => [ x, z, r ],
+    ( { x, z, r }, tbo ) => { const [ raqa, kaq ] = tbo(x, z); return { x: raqa, z: kaq, r }; });
+  const qakaj2Hasap2ni = kf2S2k6h6Hasap2(kozuiQakaj2Hasap2ni, ( { x, z, w, d } ) => [ x, z, ( w + d ) / 0o2 ],
+    ( qakaj2, tbo ) => { const [ raqa, kaq ] = tbo(qakaj2.x, qakaj2.z); return { ...qakaj2, x: raqa, z: kaq }; });
+  const kas2kantaHasoza = kf2S2k6h6Hasap2<Kas2kantaTikxo>(kozuiKas2kantaHasoza,
+    ( { x1, z1, x2, z2, p2somani } ) => [ ( x1 + x2 ) / 0o2, ( z1 + z2 ) / 0o2, Math.hypot(x2 - x1, z2 - z1) / 0o2 + p2somani ],
+    ( k6h6, tbo ) => {
+      const [ saxeRaqa, saxeKaq ] = tbo(k6h6.x1, k6h6.z1), [ sefini, kaq ] = tbo(k6h6.x2, k6h6.z2);
+      return { ...k6h6, x1: saxeRaqa, z1: saxeKaq, x2: sefini, z2: kaq };
+    });
 
   const QOX2N2KK2PAPAL6 = 0o2000;
   const qox2n2kCa3aq = ( cx: number, cz: number ): number => ( cx + 0o10000 ) * 0o20000 + cz + 0o10000;

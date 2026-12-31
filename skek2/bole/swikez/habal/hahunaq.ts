@@ -11,6 +11,9 @@ export interface BoleEg2b2 {
   toot?: boolean;
   g?: number;
   gi?: number;
+  gk?: number;
+  gj?: number;
+  gs?: number;
 }
 
 export interface HateCal {

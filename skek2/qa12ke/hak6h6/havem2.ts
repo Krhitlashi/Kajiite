@@ -108,12 +108,12 @@ function kf2HakxawaL6da( hakxawa: readonly number[], h6kuni: number ): number[] 
       }
     } else if ( hakxawa[ hakxawaKek ] <= vem2 - STUPARISERO && hakxawaKek - tlakakaiStupo >= Ca1at6H6kuni ) {
 
-      let hateru = 0o0, vem2 = 0o0;
+      let hateru = 0o0, konfirmoVem2 = 0o0;
       for ( let konfirmoKek = hakxawaKek + 0o1; konfirmoKek <= Math.min(hakxawa.length - 0o1, hakxawaKek + konfirmo); konfirmoKek++ ) {
-        vem2++;
+        konfirmoVem2++;
         if ( hakxawa[ konfirmoKek ] > vem2 - STUPARISERO ) hateru++;
       }
-      if ( hateru * 0o2 <= vem2 ) {
+      if ( hateru * 0o2 <= konfirmoVem2 ) {
         vem2 = Math.max(hakxawa[ hakxawaKek ], vem2 - STUPARISERO);
         tlakakaiStupo = hakxawaKek;
       }

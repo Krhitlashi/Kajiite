@@ -16,6 +16,7 @@ import { SKULPTAOBJEKTOJ, SKULPTAHAKAXTE, SKULPTAHAKAS2KANTA,
 import type { Knat6keqanuKuba, Knat6keqanuK6h6N2k, Knat6keqanuTap2S2qena,
   Neq2qObjekto } from "../nala/kaxte/hahunaq.js";
 import type { LasTsiq } from "../nala/1asa-vek2fe.js";
+import { C2QPAL6, C2QTSIQ, C2QSIRAQ, kf2S2k6h6Vop2 } from "../nala/s2k6h6.js";
 import { kradaN2k, kradaN2kX, kradaN2kZ } from "../nala/krado.js";
 
 export function kf2Int16(ne1anesai: string): Int16Array | null {
@@ -39,18 +40,7 @@ export function kf2K6liq(ne1anesai: string, vem2: number): Uint8Array | null {
   } catch { return null; }
 }
 
-// ⟨ ſɟɹȝ ꞁȷ̀ᴜꞇ ʌ ŋᷠw ɭʃэȝ 📃 ⟩
-export const C2QPAL6 = 0o300;
-export const C2QTSIQ: [ number, number ] = [ -0o60000, -0o60000 ];
-
-const C2QSIRAQ = ( SKULPTA - C2QPAL6 ) / 0o2;
-
-function kf2C2qVop2(hac2w2q: Uint8Array): Uint8Array {
-  if ( hac2w2q.length === SKULPTA * SKULPTA ) return hac2w2q;
-  const tik = ( kek: number ): number => Math.max(0o0, Math.min(C2QPAL6 - 0o1, kek - C2QSIRAQ));
-  return Uint8Array.from({ length: SKULPTA * SKULPTA }, ( _, kek ) =>
-    hac2w2q[tik(Math.floor(kek / SKULPTA)) * C2QPAL6 + tik(kek % SKULPTA)]);
-}
+export { C2QPAL6, C2QTSIQ } from "../nala/s2k6h6.js";
 
 interface GeneritaVop2 {
   s2bana: string;
@@ -87,25 +77,21 @@ function kf2GeneritaVop2(): GeneritaVop2 {
   let t6lima: GeneritaT6lima | null = null;
   const centro = C2QTSIQ[0o0] + ( C2QPAL6 - 0o1 ) * SKULPTAPASO / 0o2;
   const duono = ( C2QPAL6 - 0o1 ) * SKULPTAPASO / 0o2;
-  const randoPukaz = ( x: number, z: number ): number =>
-    Math.hypot(x, z) - 0o56000;
   const enQoxa = limigita
     ? ( x: number, z: number ): boolean => bsej2kuqQoxa(bal2.qoxa, bal2.pal6, x, z)
-    : ( x: number, z: number ): boolean => randoPukaz(x, z) <= 0o0;
+    : (): boolean => true;
   const pukazDeQoxa = limigita
     ? ( x: number, z: number ): number => h6kuniQoxa(bal2.qoxa, bal2.pal6, x, z)
-    : randoPukaz;
-  const proksimeDeRando = limigita
-    ? ( x: number, z: number ): boolean =>
-      Math.max(Math.abs(x - centro), Math.abs(z - centro)) >= duono - 0o12000
-    : ( x: number, z: number ): boolean => Math.hypot(x, z) >= 0o60000 - 0o12000;
+    : (): number => -0o60000;
+  const proksimeDeRando = ( x: number, z: number ): boolean =>
+    Math.max(Math.abs(x - centro), Math.abs(z - centro)) >= duono - 0o12000;
   if ( s2bana !== "" ) {
     t6lima = vepaqNalaKozu(
       ruvaDeS2bana(s2bana), limigita ? SKULPTA : C2QPAL6, SKULPTAPASO,
       limigita ? SKULPTAORIGINO as [ number, number ] : C2QTSIQ, SKULPTAAKVANIVELO,
       enQoxa, limigita ? C2QSIRAQ : null);
-    t6lima = { ...t6lima, tsasaMasko: kf2C2qVop2(t6lima.tsasaMasko),
-      habs2: kf2C2qVop2(t6lima.habs2), hapaga: kf2C2qVop2(t6lima.hapaga) };
+    if ( !limigita ) t6lima = { ...t6lima, tsasaMasko: kf2S2k6h6Vop2(t6lima.tsasaMasko),
+      habs2: kf2S2k6h6Vop2(t6lima.habs2), hapaga: kf2S2k6h6Vop2(t6lima.hapaga) };
   }
   const setlejo = t6lima ? vepaqKekk612sai(t6lima.ruva, t6lima, {
     vem2: SKULPTAAKVANIVELO,
@@ -198,6 +184,31 @@ export function tikHak6h6(): Knat6keqanuK6h6N2k[] {
     ...k6h6,
     n2k: k6h6.n2k.map(n2k => [ kradaN2kX(n2k[0o0]), kradaN2kZ(n2k[0o1]) ] as [ number, number ]),
   } ));
+}
+
+/* ɽ͑ʃ'ᴜ ſ͕ɭᴜ ʌ j͑ʃᴜ ı],ɔ
+@returns ɽ͑ʃ'ᴜ ſ͕ɭᴜ */
+export function tikSaxeRaqa(): { raqa: number; kaq: number; c2w2q: number } | null {
+  const t6lima = kf2GeneritaT6lima();
+  if ( !t6lima ) return null;
+  const kaxte = tikHakaxte()[0o0];
+  const sost2Raqa = kaxte?.ofsX ?? 0o0, sost2Kaq = kaxte?.ofsZ ?? 0o0;
+  const xobe = ( raqa: number, kaq: number ): boolean =>
+    tikL6da(raqa, kaq) > SKULPTAAKVANIVELO + 0o40;
+  let koto: { raqa: number; kaq: number; h6kuni: number } | null = null;
+  for ( const k6h6 of tikHak6h6() ) {
+    for ( const [ raqa, kaq ] of k6h6.n2k ) {
+      const h6kuni = Math.abs(Math.hypot(raqa - sost2Raqa, kaq - sost2Kaq) - 0o6000);
+      if ( xobe(raqa, kaq) && ( !koto || h6kuni < koto.h6kuni ) ) koto = { raqa, kaq, h6kuni };
+    }
+  }
+  for ( let kek = 0o0; !koto && kek < 0o4000; kek++ ) {
+    const tafkaq = kek * 0o5/0o2, h6kuni = Math.sqrt(kek) * 0o1000;
+    const raqa = sost2Raqa + Math.cos(tafkaq) * h6kuni, kaq = sost2Kaq + Math.sin(tafkaq) * h6kuni;
+    if ( xobe(raqa, kaq) ) koto = { raqa, kaq, h6kuni };
+  }
+  if ( !koto ) return null;
+  return { raqa: koto.raqa, kaq: koto.kaq, c2w2q: Math.atan2(koto.raqa - sost2Raqa, koto.kaq - sost2Kaq) };
 }
 
 export function tikHaqakaj2(): Knat6keqanuTap2S2qena[] {

@@ -62,6 +62,7 @@ export function matricoPor(dx: number, dz: number, x: number, y: number, z: numb
 }
 
 export const ANGULATSALETSALIRO = 0o20;
+export const PSAZSALIRO = 0o60;
 
 export interface Kas2kantaSiitsii {
   sefini: number;

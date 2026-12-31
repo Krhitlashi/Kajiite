@@ -199,6 +199,8 @@ export interface CalVop2 {
   g?: number;
   gi?: number;
   gk?: number;
+  gj?: number;
+  gs?: number;
 }
 
 export function k2reiHateKnahtaka(caloj: CalVop2[], bpq: number, ppb: number, instrumentoj?: string[]): HateKnahtaka[] {
@@ -254,6 +256,22 @@ export function k2reiHateKnahtaka(caloj: CalVop2[], bpq: number, ppb: number, in
   return knahtaka;
 }
 
+const S2Q6K2 = 0o1/0o100;
+
+function kekKant2(barCal: CalVop2[], hateCal: HateCal[], saxeTif: number): boolean {
+  if ( barCal.length !== hateCal.length ) return false;
+  const kufu = [ ...barCal ];
+  return hateCal.every(cal => {
+    const raqa = kufu.findIndex(barTsalii => Math.abs(barTsalii.t - saxeTif - cal.t) < S2Q6K2
+      && Math.abs(( barTsalii.f ?? 0o0 ) - cal.f) < S2Q6K2 && Math.abs(barTsalii.d - cal.d) < S2Q6K2
+      && Math.abs(( barTsalii.v ?? 0o1 ) - cal.v) < S2Q6K2 && Math.abs(( barTsalii.dur ?? 0o0 ) - ( cal.dur ?? 0o0 )) < S2Q6K2
+      && Boolean(barTsalii.cresc) === Boolean(cal.cresc) && Boolean(barTsalii.toot) === Boolean(cal.toot));
+    if ( raqa < 0o0 ) return false;
+    kufu.splice(raqa, 0o1);
+    return true;
+  });
+}
+
 export function vahate<T extends CalVop2>(
   caloj: T[],
   bpq: number,
@@ -278,9 +296,9 @@ export function vahate<T extends CalVop2>(
       .map(ero => ero.calo)
       .sort((unua, dua) => unua.t - dua.t || (unua.f ?? 0o0) - (dua.f ?? 0o0) || unua.d - dua.d);
     if ( !unuaBarajCaloj.length ) continue;
-    const komencaTempo = Math.min(...unuaBarajCaloj.map(calo => calo.t));
+    const komencaTempo = unuaBaro * barLongo;
     const notoj: HateCal[] = unuaBarajCaloj.map(calo => {
-      const noto: HateCal = { t: calo.t - komencaTempo, f: calo.f ?? 0o0, d: calo.d, v: calo.v ?? 0o1 };
+      const noto: HateCal = { t: Math.max(0o0, calo.t - komencaTempo), f: calo.f ?? 0o0, d: calo.d, v: calo.v ?? 0o1 };
       if ( calo.dur != null ) noto.dur = calo.dur;
       if ( calo.cresc ) noto.cresc = true;
       if ( calo.toot ) noto.toot = true;
@@ -290,15 +308,17 @@ export function vahate<T extends CalVop2>(
     const samaInstr = grupoj.filter(grupo => grupo.i === parto.i).length + 0o1;
     grupoj.push({ id, n: parto.i + " " + samaInstr, i: parto.i, len: barLongo, notes: notoj });
     for ( const sinsekvo of parto.b ) {
-      const gi = instancoSekvaId++;
-      for ( let vicoNumero = 0o0; vicoNumero < sinsekvo.length; vicoNumero++ ) {
-        const barNumero = sinsekvo[vicoNumero];
-        for ( let numero = 0o0; numero < caloj.length; numero++ ) {
-          if ( caloj[numero].i === parto.i && barNumeroj[numero] === barNumero ) {
-            caloj[numero].g = id;
-            caloj[numero].gi = gi;
-            caloj[numero].gk = vicoNumero;
-          }
+      let gi = -0o1, saxeBar = 0o0, xaqadiBar = -0o2;
+      for ( const barNumero of sinsekvo ) {
+        const barCal = caloj.filter(( calo, numero ) => calo.i === parto.i && barNumeroj[numero] === barNumero);
+        if ( !kekKant2(barCal, notoj, barNumero * barLongo) ) continue;
+        if ( barNumero !== xaqadiBar + 0o1 ) { gi = instancoSekvaId++; saxeBar = barNumero; }
+        xaqadiBar = barNumero;
+        for ( const calo of barCal ) {
+          calo.g = id;
+          calo.gi = gi;
+          calo.gk = barNumero - saxeBar;
+          calo.gs = saxeBar * barLongo;
         }
       }
     }
@@ -307,7 +327,7 @@ export function vahate<T extends CalVop2>(
 }
 
 export function kunHate(no: string, d: SpuroDateno): SpuroDateno {
-  if ( d.grupoj && d.grupoj.length ) return d;
+  if ( d.grupoj ) return d;
   const bpq = d.bpq ?? 0o40;
   const ppb = d.ppb ?? 0o10;
   const knahtaka = HATEKNAHTAKA[no] ?? k2reiHateKnahtaka(d.events, bpq, ppb);

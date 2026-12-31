@@ -11,6 +11,7 @@ export interface TereK2pa {
   vem2: ( raqa: number, kaq: number ) => number;
   tsasa?: ( raqa: number, kaq: number ) => boolean;
   enQoxa?: ( raqa: number, kaq: number ) => boolean;
+  hagaPlosteq?: number;
 }
 export type K2paHunaq = "kap2" | "kawuk2" | "geqqa" | "kasafeo" | "qaman2" | "ka5asexaz";
 export type Qox2n2kK2pa = [ number, number, K2paHunaq ];

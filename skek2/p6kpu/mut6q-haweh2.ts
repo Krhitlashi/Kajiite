@@ -97,18 +97,18 @@ function qacepu01(vem2Kek: number): number {
 }
 
 export const FE1AFKEKHAWEH2: readonly THREE.Color[] = [
-  new THREE.Color(0x487868),
-  new THREE.Color(0x588878),
-  new THREE.Color(0x689888),
-  new THREE.Color(0x78a888),
-  new THREE.Color(0x88b090),
-  new THREE.Color(0x98b888),
-  new THREE.Color(0xa8c088),
-  new THREE.Color(0xb8c080),
-  new THREE.Color(0xc8c878),
+  new THREE.Color(0x487838),
+  new THREE.Color(0x508038),
+  new THREE.Color(0x588840),
+  new THREE.Color(0x689848),
+  new THREE.Color(0x78a050),
+  new THREE.Color(0x88a858),
+  new THREE.Color(0x90b058),
+  new THREE.Color(0x98b860),
+  new THREE.Color(0xa0c068),
 ];
 
-export const NEX2CAFE1AFKEK = new THREE.Color(0xd8c870);
+export const NEX2CAFE1AFKEK = new THREE.Color(0xb0c878);
 
 function fe1afKekVecax2l(sakxo: () => number): number {
   return Math.min(FE1AFKEKHAWEH2.length - 0o1,

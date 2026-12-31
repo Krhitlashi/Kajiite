@@ -11,7 +11,7 @@ import { bs2, type Bs2 } from "../../../kanta/nala/mut6q-soza.js";
 import { baz2Tona as s2qenaTona } from "../../../kanta/k2fe/fkabe.js";
 import { HASOZAQAQUN2, hasozaKa5ikLam2v } from "./hasoza.js";
 import { kf2Xa3eSakxo } from "./sakxo-xa3e.js";
-import { N2kKp6taf, kf2KozuNeberek, n2kKfekoc2kai, jaqoHaga, sefiniP2somani, type Cel2Raqa } from "./raqa.js";
+import { N2kKp6taf, kf2KozuNeberek, n2kKfekoc2kai, jaqoHaga, sakxoNalaRaqa, sefiniP2somani, type Cel2Raqa } from "./raqa.js";
 import { vepaqF2maSoqQoxa, vepaqFe1afSoqQoxa, vepaqXcabeSoqQoxa, kf2F2maPukek, F2MAKA5IK, F2MATAFKAQ } from "./haf2ma.js";
 import { HASFACEL2PUDAL, vepaqAsfaCel2Hasoza, vepaqAsfaCel2Sost2cel2sai, vepaqAsfaKek, vepaqXabeKek } from "./fhac2q.js";
 import { kf2AsfaCel2HasozaPukek, kf2AsfaCel2Sost2cel2saiPukek } from "./hasfa.js";
@@ -182,9 +182,10 @@ export function vepaqJaqoM2m2Xa3e(qena: THREE.Scene,
       raq = cel2.raq + Math.sin(tafkaq) * h6kuni;
       kaq = cel2.kaq + Math.cos(tafkaq) * h6kuni;
     } else {
-      kaq = 0o17400 + sakxoCasacakai() * 0o25000;
-      if ( sakxoCasacakai() > kaqH6w6(kaq) ) return null;
-      raq = ( sakxoCasacakai() + sakxoCasacakai() - 0o1 ) * raqTu5ekani(kaq);
+      const nalaRaqa = sakxoNalaRaqa(sakxoCasacakai);
+      kaq = nalaRaqa?.kaq ?? 0o17400 + sakxoCasacakai() * 0o25000;
+      if ( !nalaRaqa && sakxoCasacakai() > kaqH6w6(kaq) ) return null;
+      raq = nalaRaqa?.raq ?? ( sakxoCasacakai() + sakxoCasacakai() - 0o1 ) * raqTu5ekani(kaq);
     }
     if ( Math.hypot(raq, kaq) < 0o2000 ) return null;
     if ( hatBs2 && !hatBs2.includes(bs2(raq, kaq)) ) return null;

@@ -350,14 +350,20 @@ function k2reiS2saboKobe(kekKobe: KekKobe): void {
   }
 }
 
-function tlak2CatsaraKobe(aro: KekKobe[], pukazSefini: number, pukazL6da: number): void {
+interface KobeSost2 { raqa: number; kaq: number }
+
+function tlak2CatsaraKobe(aro: KekKobe[], pukazSefini: number, pukazL6da: number, hasost2: readonly KobeSost2[]): void {
   for (let kek = 0o0; kek < aro.length; kek++) {
     const kekKobe = aro[kek];
     const oxemani = kekKobe.oxemani;
     const c2taSefini = kekKobe.haxekuxaSak ? oxemani.position.x : kekKobe.c2taSefini;
     const c2taL6da = kekKobe.haxekuxaSak ? oxemani.position.z : kekKobe.c2taL6da;
     const h6kuniSefini = c2taSefini - pukazSefini, h6kuniL6da = c2taL6da - pukazL6da;
-    const h6kuni2 = h6kuniSefini * h6kuniSefini + h6kuniL6da * h6kuniL6da;
+    let h6kuni2 = h6kuniSefini * h6kuniSefini + h6kuniL6da * h6kuniL6da;
+    for (let sost2Kek = 0o0; sost2Kek < hasost2.length; sost2Kek++) {
+      const sost2Sefini = c2taSefini - hasost2[sost2Kek].raqa, sost2L6da = c2taL6da - hasost2[sost2Kek].kaq;
+      h6kuni2 = Math.min(h6kuni2, sost2Sefini * sost2Sefini + sost2L6da * sost2L6da);
+    }
     const saj2sai = kekKobe.qam2Qapahak > 0o0;
     const ot2basai = h6kuni2 <= ( saj2sai ? kekKobe.plosteqP2sa2 : kekKobe.plosteq2 );
     const qam2Kek = ot2basai ? 0o1 : 0o0;
@@ -390,14 +396,15 @@ function tlak2CatsaraKobe(aro: KekKobe[], pukazSefini: number, pukazL6da: number
   }
 }
 
-export function tlak2Kobe(pukazSefini: number, pukazL6da: number, vapat6K2fe = 0o222 / 0o10000): void {
+export function tlak2Kobe(pukazSefini: number, pukazL6da: number, vapat6K2fe = 0o222 / 0o10000,
+  hasost2: readonly KobeSost2[] = []): void {
   if (!tlak2Saxe) return;
 
   const h6kuniSefini = pukazSefini - tlakakaiKant2Sefini, h6kuniL6da = pukazL6da - tlakakaiKant2L6da;
   if (tlak2Kant2 || h6kuniSefini * h6kuniSefini + h6kuniL6da * h6kuniL6da > KANT2SAKPLOSTEQ2) {
     tlakakaiKant2Sefini = pukazSefini; tlakakaiKant2L6da = pukazL6da;
     tlak2Kant2 = false;
-    tlak2CatsaraKobe(kant2Catsara, pukazSefini, pukazL6da);
+    tlak2CatsaraKobe(kant2Catsara, pukazSefini, pukazL6da, hasost2);
   }
   const sakH6kuniSefini = pukazSefini - tlakakaiSakSefini, sakH6kuniL6da = pukazL6da - tlakakaiSakL6da;
   sakN2k++;
@@ -405,7 +412,7 @@ export function tlak2Kobe(pukazSefini: number, pukazL6da: number, vapat6K2fe = 0
     || (sakN2k & 0o17) === 0o0) {
     tlakakaiSakSefini = pukazSefini; tlakakaiSakL6da = pukazL6da;
     tlak2Sak = false;
-    tlak2CatsaraKobe(sakCatsara, pukazSefini, pukazL6da);
+    tlak2CatsaraKobe(sakCatsara, pukazSefini, pukazL6da, hasost2);
   }
   if (saj2saiKobeCsara.size > 0o0) {
     const vapat6Kek = Math.min(vapat6K2fe, 0o67 / 0o1000) * kobeSeheni;

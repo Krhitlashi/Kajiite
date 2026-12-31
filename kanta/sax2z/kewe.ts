@@ -25,14 +25,16 @@ import type { PiedaNala } from "./kata.js";
 import { kf2Zegeni } from "./zegeni.js";
 
 import { kf2KolizianQox2n2k } from "../nala/ksirani.js";
-import { l6da } from "../nala/mut6q-soza.js";
+import { tikKozuL6da } from "../nala/l6da-qoxa.js";
 import { kxeBal2 } from "../mut6q-havop2/bal2-s2kanta.js";
+import { tikSaxeRaqa } from "../mut6q-havop2/3ohk2ni52sai.js";
 import { kf2Kagani } from "../tahaq/scena.js";
 import type { ScenaKanta } from "../tahaq/scena/hahunaq.js";
 import { k2fVeb6kekitaKobe, k2fHakacaKobe, kaltokOxemaniC2ta, mal2SohokPukek } from "../tahaq/kobe.js";
 import { kom2S2k2p2ni, skakefS2k2p2ni, lap2lHapx01o } from "../tahaq/s2k2p2ni.js";
 import { kf2Vop2kekai } from "../s2cel2f/vop2kekai.js";
 import { veb6qaiQena, saxeVeb6qai } from "../../skek2/p6kpu/haweh2.js";
+import { kf2Q21oKobesai } from "../../skek2/p6kpu/q21o.js";
 import { qun2Vop2 } from "../../skek2/p6kpu/cac2sex/pukek.js";
 
 const bal2Havop2 = kxeBal2();
@@ -105,6 +107,7 @@ k2fHakacaKobe({ hanpco, hat6keqSak, hapaga: hapaga.hapaga, hatemek: hatemek.hate
 const s2qena: S2qena = vepaqS2qena(HASOQTE[0o0], "c2na1aq", 0o1);
 s2qena.hate.visible = false;
 qena.add(s2qena.hate);
+for ( const { hate } of [ s2qena, ...hanpco ] ) kf2Q21oKobesai(hate);
 
 veb6qaiQena(qena);
 
@@ -124,13 +127,13 @@ hakama.update();
 
 const masax2z = kf2Ludanton();
 
-const { ku3aPaq, eliriC2h2, tlak2Supknu } = kf2Supknu({
+const { ku3aPaq, eliriC2h2, tlak2Supknu, saxeKata } = kf2Supknu({
   masax2z,
   qa5esc2, ca12naSupknu, thalaKfe, x2paKfe,
   qena, catahaq, hakama, c2h2Kanta, s2qena, caxlefkakai,
   cana: scena.cana,
   hatsije: { hemiTsije: scena.hemiTsije, suna: scena.suna, sunaSprajto: scena.sunaSprajto },
-  l6da, sfx, tsekeLaqazbolesai, skakef, paqKsaka, k2reiVacepu,
+  l6da: tikKozuL6da, sfx, tsekeLaqazbolesai, skakef, paqKsaka, k2reiVacepu,
   b6tem2K2fe, laqaziK61e, pulsiCafas, kf2Kufu,
   tlak2Qox2n2k,
   vefalSoqte: () => soqte.vefal(),
@@ -224,6 +227,7 @@ const HELPAJHAVESEFESTAF: [ string, string ][] = [
   [ "kamaSahax", "catlaqSahax" ],
   [ "kamaPuha", "catlaqKp6Qun2sai" ],
   [ "kamaVejaqo", "catlaqKp6Qun2sai" ],
+  [ "kamaKula", "catlaqKula" ],
   [ "kamaKu3a", "catlaqKu3a" ],
   [ "kamaBal2", "catlaqBal2" ],
   [ "kamaSunta", "catlaqSunta" ],
@@ -247,7 +251,7 @@ const kanuanto = kf2Kanuanton({
 });
 
 const bal2 = kf2Bal2({
-  qena, k2fcakuk, kubapuc2qx2t2, kubapuc2qx2t2Kix2: document.getElementById("kubapuc2qx2t2Kix2")!, bal2Pal6, bal2Qoxa,
+  qena, k2fcakuk, kubapuc2qx2t2, bal2Pal6, bal2Qoxa,
   miniBal2: document.getElementById("miniBal2Qa5esc2") as HTMLCanvasElement,
   cac2w2q: document.getElementById("cac2w2q")!,
   can2k: document.getElementById("can2k")!,
@@ -277,7 +281,11 @@ const { tahalaqaz } = kf2Tahalaqaz({
   hapat6, kanuanto,
   vefalSoqte: () => soqte.vefal(),
   catsaraX2pa,
+  hacana: { suna: scena.suna, hacana: [ scena.cana ], sunaSprajto: scena.sunaSprajto, hahamaz: [ ...scena.hacavah2s, s2qena.hate ] },
 });
+
+const saxeRaqa = tikSaxeRaqa();
+if ( saxeRaqa ) saxeKata(saxeRaqa.raqa, saxeRaqa.kaq, saxeRaqa.c2w2q);
 
 tahalaqaz();
 

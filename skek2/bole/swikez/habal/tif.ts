@@ -31,7 +31,7 @@ function tboHatsal2<Cal extends BoleEg2b2 | HateCal>( hatsal2: Cal[] ): Cal[] {
 export function tboSwikez( swikez: SpuroDateno ): SpuroDateno {
   return {
     ...swikez,
-    events: tboHatsal2(swikez.events),
+    events: tboHatsal2(swikez.events).map(cal => cal.gs === undefined ? cal : { ...cal, gs: cal.gs * HE }),
     dur: swikez.dur * HE,
     grupoj: swikez.grupoj?.map(hate => ({ ...hate, len: hate.len * HE, notes: tboHatsal2(hate.notes) })),
     secs: swikez.secs.map(qaroxema => ({ ...qaroxema, a: qaroxema.a * HE, b: qaroxema.b * HE })),

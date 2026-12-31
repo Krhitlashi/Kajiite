@@ -1,16 +1,16 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ŋᷠw ɭʃэȝ ʌ j͑ʃɜ ſɭ,ᴜ 📃 ⧽≻
 
-import { knat6keqanuDelta, knat6keqanuBs2, tikL6da, tikTsasahatsiq,
+import { kf2GeneritaT6lima, knat6keqanuDelta, knat6keqanuBs2, tikL6da, tikTsasahatsiq,
   tikAkvaMasko, tsekeGeneritaT6lima, generitaS2bana, tsekePlanedaMondo } from "../mut6q-havop2/3ohk2ni52sai.js";
 import { SKULPTAAKVANIVELO,
   SKULPTAAKTIVA, SKULPTA, SKULPTAORIGINO, SKULPTAPASO } from "../mut6q-havop2/kxe.js";
-import { ka5ikH6kuni } from "../../skek2/p6kpu/mapqoxa.js";
-import { kxeBal2 } from "../mut6q-havop2/bal2-s2kanta.js";
-import { vek2feTsasa, tsasaJe, vem2Je, vem2Tsiike, px01oBikuba,
+import { kf2TsasaMut6q, tikPukazMut6q, tikPukazM2m2, tikPukazL6da } from "./tsasa-mut6q.js";
+import { px01oX2pa2, tsasaJe, vem2Je, vem2Tsiike, px01oBikuba,
   plosteqDeTsasa, LasKek2 } from "./1asa-vek2fe.js";
 import { baz2Tona } from "../k2fe/fkabe.js";
 import { kradaN2k } from "./krado.js";
-import { BIOMO1ASA1EQAI } from "./csararuvasai.js";
+import { k2w2k } from "../../skek2/p6kpu/mut6q-haweh2.js";
+import { C2QTSIQ, S2K6H6PAL6, tikTsiikeS2k6h6, type S2k6h6Raqa } from "./s2k6h6.js";
 
 export function k6siZ(raqa: number): number { return 0o1400 * Math.sin(raqa / 0o10000) - 0o16000; }
 
@@ -130,37 +130,28 @@ export function tsekeEnLaqRaqK6si(raqa: number, kaq: number): boolean {
 }
 
 // ⟪ ʃᴜ j͐ʃɹ j͑ʃᴜꞇ ʌ ſןw ſɭᴜƴ 📃 ⟫
-const TAFKAQVEM2 = 0o20000;
-const PUKAZSEFINI = 0o1400;
-let pukazVop2: { s2bana: string; haka5ik: Float32Array; m2m2: number } | null = null;
-
-function kf2PukazVop2(): { haka5ik: Float32Array; m2m2: number } {
-  const s2bana = generitaS2bana();
-  if ( pukazVop2 && pukazVop2.s2bana === s2bana ) return pukazVop2;
-  const bal2 = kxeBal2(), sferaMondo = tsekePlanedaMondo();
-  const haka5ik = Float32Array.from({ length: TAFKAQVEM2 + 0o1 }, ( _, kek ) => sferaMondo ? 0o60000
-    : ka5ikH6kuni(bal2.qoxa, bal2.pal6, ( kek / TAFKAQVEM2 * 0o2 - 0o1 ) * Math.PI));
-  pukazVop2 = { s2bana, haka5ik, m2m2: haka5ik.reduce(( saxe, k2fe ) => Math.min(saxe, k2fe)) };
-  return pukazVop2;
+export function tikPukazH6kuni(raqa: number, kaq: number): number {
+  return tsekePlanedaMondo() ? -0o60000 : tikPukazMut6q(raqa, kaq);
 }
 
-export function tikPukazH6kuni(raqa: number, kaq: number): number {
-  const { haka5ik } = kf2PukazVop2();
-  return Math.hypot(raqa, kaq) - haka5ik[Math.round(( Math.atan2(kaq, raqa) / Math.PI + 0o1 ) / 0o2 * TAFKAQVEM2)];
+export function tsekeC2h2Nala( raqa: number, kaq: number, qaqun2 = 0o0 ): boolean {
+  if ( !tsekePlanedaMondo() ) return true;
+  return [ raqa - C2QTSIQ[0o0], kaq - C2QTSIQ[0o1] ].every(( h6kuni ) => h6kuni >= -qaqun2 && h6kuni <= S2K6H6PAL6 + qaqun2);
+}
+
+// ⟨ ɽ͑ʃ'ᴜ ſ͕ɭᴜ ʌ ſᶘɹ ſɭɔ 📃 ⟩
+export function tikTsiikeNala( raqa: number, kaq: number, sost2Raqa: number, sost2Kaq: number ): S2k6h6Raqa {
+  return tsekePlanedaMondo() ? tikTsiikeS2k6h6(raqa, kaq, sost2Raqa, sost2Kaq) : { raqa, kaq, basabo: false };
 }
 
 function tikPukazSiraq(raqa: number, kaq: number): number {
-  if ( tsekePlanedaMondo() || Math.hypot(raqa, kaq) < kf2PukazVop2().m2m2 ) return 0o0;
+  if ( tsekePlanedaMondo() || Math.hypot(raqa, kaq) < tikPukazM2m2() ) return 0o0;
   const h6kuni = tikPukazH6kuni(raqa, kaq);
   return h6kuni > 0o0 ? h6kuni + 0o400 : 0o0;
 }
 
-// ⟨ ſןw ſɭᴜƴ ꞁȷ̀ᴜꞇ ʌ ſɭɜ ſɭ,w 📃 ⟩
 function pukazL6da(raqa: number, kaq: number, nivel: number): number {
-  const plosteq = SKULPTAAKVANIVELO + 0o100;
-  if ( nivel >= plosteq || tsekePlanedaMondo() ) return nivel;
-  if ( Math.hypot(raqa, kaq) < kf2PukazVop2().m2m2 - PUKAZSEFINI ) return nivel;
-  return nivel + ( plosteq - nivel ) * baz2Tona(-PUKAZSEFINI, -0o200, tikPukazH6kuni(raqa, kaq));
+  return tsekePlanedaMondo() ? nivel : tikPukazL6da(raqa, kaq, nivel);
 }
 
 export function nex2caL6da(raqa: number, kaq: number): number {
@@ -193,23 +184,39 @@ export function l6daKrado(raqa: number, kaq: number): number {
     : kradaN2k(nivel, 0o100, 0o0);
 }
 
-export type Bs2 = "tsasa" | "lota" | "qun2nu" | "jaqo" | "tsasa-haxa3e" | "tsake" | "qun2" | "iikzehziisla";
+export type Bs2 = "tsasa" | "lota" | "qun2nu" | "jaqo" | "tsasa-haxa3e" | "tsake" | "qun2" | "iikzehziisla"
+  | "qacacu" | "qah21asa" | "c2s2z" | "gewe";
 
 export function tsasa(raqa: number, kaq: number): boolean {
   return skulptitaTsasa(raqa, kaq);
 }
 
+const TSASABS2: Bs2[] = [ "tsasa", "tsasa", "tsasa", "tsasa", "tsasa-haxa3e", "tsake", "iikzehziisla" ];
+const KOZUBS2: ( Bs2 | null )[] = [ "qun2", "jaqo", "lota", "qun2nu", null, null, null, "qacacu", "qah21asa", "c2s2z", "gewe" ];
+const BS2XETOH2 = 0o300;
+
+// ⟨ ŋᷠw ɭʃэȝ ʌ ſ͕ɭɜ ı],ᴜ 📃 ⟩
+function kozuBs2( raqa: number, kaq: number, pentrita: number ): Bs2 {
+  const saxe = KOZUBS2[pentrita];
+  if ( saxe ) return saxe;
+  if ( !tsekeGeneritaT6lima() ) return "qacacu";
+  for ( let kek = 0o0; kek < 0o20; kek++ ) {
+    const tafkaq = kek * Math.PI / 0o4, h6kuni = kek < 0o10 ? SKULPTAPASO : SKULPTAPASO * 0o2;
+    const tsiike = KOZUBS2[knat6keqanuBs2(raqa + Math.cos(tafkaq) * h6kuni, kaq + Math.sin(tafkaq) * h6kuni)];
+    if ( tsiike ) return tsiike;
+  }
+  return "qun2nu";
+}
+
 export function bs2(raqa: number, kaq: number): Bs2 {
   const h6kuni = tikPukazSiraq(raqa, kaq), p6zukani = h6kuni === 0o0 ? 0o1 : 0o1 - h6kuni / Math.hypot(raqa, kaq);
-  const pentrita = knat6keqanuBs2(raqa * p6zukani, kaq * p6zukani);
-  if ( pentrita === BIOMO1ASA1EQAI ) return "iikzehziisla";
-  if ( pentrita === 0o4 && tsasa(raqa, kaq) ) return "tsasa-haxa3e";
-  if ( pentrita === 0o5 && tsasa(raqa, kaq) ) return "tsake";
-  if ( tsasa(raqa, kaq) ) return "tsasa";
-  if ( pentrita === 0o1 ) return "jaqo";
-  if ( pentrita === 0o2 ) return "lota";
-  if ( pentrita === 0o3 ) return "qun2nu";
-  return "qun2";
+  let sefini = raqa * p6zukani, kaqN2k = kaq * p6zukani;
+  if ( tsekeGeneritaT6lima() ) {
+    sefini += SKULPTAPASO / 0o2 + ( k2w2k(raqa / 0o600, kaq / 0o600) - 0o1/0o2 ) * BS2XETOH2 * 0o2;
+    kaqN2k += SKULPTAPASO / 0o2 + ( k2w2k(raqa / 0o600 + 0o33, kaq / 0o600 - 0o17) - 0o1/0o2 ) * BS2XETOH2 * 0o2;
+  }
+  const pentrita = knat6keqanuBs2(sefini, kaqN2k);
+  return tsasa(raqa, kaq) ? TSASABS2[pentrita] ?? "tsasa" : kozuBs2(sefini, kaqN2k, pentrita);
 }
 
 export function kozunuL6da(raqa: number, kaq: number): number {
@@ -221,22 +228,21 @@ export { SKULPTAPASO, SKULPTAAKTIVA } from "../mut6q-havop2/kxe.js";
 export { SKULPTAAKVANIVELO } from "../mut6q-havop2/kxe.js";
 export { SKULPTA, SKULPTAORIGINO } from "../mut6q-havop2/kxe.js";
 
+// ⟨ ſɭɜ ſɭ,w ʌ ſᶘᴜ j͑ʃᴜ 📃 ⟩
+function kunTsasaHal6da<T>( kata: () => T ): T {
+  const qox2n2k = kf2GeneritaT6lima()?.qox2n2k;
+  if ( !qox2n2k?.tsasaHal6da ) return kata();
+  const kozuHal6da = qox2n2k.hal6da.slice();
+  qox2n2k.hal6da.set(qox2n2k.tsasaHal6da);
+  try { return kata(); } finally { qox2n2k.hal6da.set(kozuHal6da); }
+}
+
 let akvaVop2: { s2bana: string; akva: LasKek2 | null } | null = null;
 export function kf2Akva(): LasKek2 | null {
   const s2bana = generitaS2bana();
   if ( akvaVop2 && akvaVop2.s2bana === s2bana ) return akvaVop2.akva;
-  let akva: LasKek2 | null = null;
-  if ( SKULPTAAKTIVA ) {
-    akva = vek2feTsasa(
-      SKULPTA, SKULPTAPASO, SKULPTAORIGINO as [number, number],
-      nex2caL6da,
-      tsekePlanedaMondo()
-        ? ( raqa, kaq ) => Math.min(raqa, kaq) >= -0o60000 && Math.max(raqa, kaq) < 0o60000
-        : ( raqa, kaq ) => tikPukazH6kuni(raqa, kaq) <= 0o0,
-      tikTsasahatsiq(), tikAkvaMasko(),
-
-      { vem2: SKULPTAAKVANIVELO, tsofLas: tsekeGeneritaT6lima() } );
-  }
+  const akva = tsekePlanedaMondo() || SKULPTAAKTIVA
+    ? kunTsasaHal6da(() => kf2TsasaMut6q(nex2caL6da, tikTsasahatsiq(), tikAkvaMasko(), tsekePlanedaMondo(), tsekeGeneritaT6lima())) : null;
   akvaVop2 = { s2bana, akva };
   return akva;
 }
@@ -246,6 +252,14 @@ export function tsasaEltrancxo(raqa: number, kaq: number): number {
   if ( !akva ) return 0o0;
 
   return px01oBikuba(akva.hah6k6, SKULPTA, SKULPTAPASO, SKULPTAORIGINO, raqa, kaq);
+}
+
+// ⟨ ſɟw ſ̀ȷw 📃 ⟩
+export function tikCu3u(raqa: number, kaq: number): { sefini: number; kaq: number } {
+  const akva = kf2Akva();
+  if ( !akva ) return { sefini: 0o0, kaq: 0o0 };
+  const tik = ( hac2w2q: Float32Array ): number => px01oX2pa2(hac2w2q, SKULPTA, SKULPTAPASO, SKULPTAORIGINO, raqa, kaq);
+  return { sefini: tik(akva.hasefiniLas), kaq: tik(akva.hakaqLas) };
 }
 
 export function skulptitaTsasa(raqa: number, kaq: number): boolean {
@@ -276,5 +290,7 @@ export function tsasaVem2Tsiike(raqa: number, kaq: number): number {
 export function knat6keqanuAkvaHaplosteq(): { x0: number; z0: number; x1: number; z1: number } | null {
   const akva = kf2Akva();
   if ( !akva ) return null;
+  if ( tsekePlanedaMondo() ) return { x0: C2QTSIQ[0o0], z0: C2QTSIQ[0o1],
+    x1: C2QTSIQ[0o0] + S2K6H6PAL6, z1: C2QTSIQ[0o1] + S2K6H6PAL6 };
   return plosteqDeTsasa(akva, SKULPTA, SKULPTAPASO, SKULPTAORIGINO);
 }

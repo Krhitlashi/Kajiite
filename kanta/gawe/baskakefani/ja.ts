@@ -26,6 +26,8 @@ export const JA: Record<string, string> = {
   "kamaPuha": "ジャンプ",
   "kamaVejaqo": "登る",
   "catlaqKp6Qun2sai": "Space",
+  "kamaKula": "泳いで上下に動く",
+  "catlaqKula": "Space / C",
   "kamaKu3a": "建物に入る",
   "catlaqKu3a": "E",
   "kamaBal2": "地図",

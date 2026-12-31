@@ -138,12 +138,11 @@ function vepaqSoqteKfon(): SoqteKfe {
     return cax2lHate;
   });
   const hacatsara = Object.fromEntries(HACAX2L.map(( { cax2l } ) => {
-    const qaroxemaHate = document.createElement("maxema"), catsara = kf2Haxecsara();
-    qaroxemaHate.dataset.qaroxema = cax2l;
-    qaroxemaHate.appendChild(catsara);
+    const catsara = kf2Haxecsara();
+    catsara.dataset.qaroxema = cax2l;
     return [ cax2l, catsara ];
   }));
-  kfe.append(hahavula, ...hahacax2l, ...Object.values(hacatsara).map(catsara => catsara.parentElement!), q2qHate);
+  kfe.append(hahavula, ...hahacax2l, ...Object.values(hacatsara), q2qHate);
   return { kfe, hahavula, hahacax2l, hacatsara, tsaqSakCatsara: kf2Haxecsara(), q2qHate };
 }
 
@@ -155,7 +154,7 @@ function k2reiCax2l( { hahavula, hahacax2l, hacatsara }: SoqteKfe ): void {
     hahacax2l[kek].hidden = !vulaP2sa;
     hacax2l.forEach(( { cax2l }, cax2lKek ) => hahacax2l[kek].children[cax2lKek].setAttribute("aria-pressed", String(cax2l === tikCax2l)));
   });
-  for ( const [ cax2l, catsara ] of Object.entries(hacatsara) ) catsara.parentElement!.hidden = cax2l !== tikCax2l;
+  for ( const [ cax2l, catsara ] of Object.entries(hacatsara) ) catsara.hidden = cax2l !== tikCax2l;
 }
 
 function sukf2qiCax2l( cax2l: Cax2l ): void {

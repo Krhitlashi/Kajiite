@@ -19,14 +19,16 @@ const enQoxa = ( x: number, z: number ) => bsej2kuqQoxa(bal2.qoxa, bal2.pal6, x,
 const hatsiq = tikTsasahatsiq();
 const hatk2ni = tikAkvaMasko();
 
-function kf2Vek2fe( vepaqKanta: "h2y2k" | "sef4" ): LasKek2 {
+type Vek2feKek2 = Omit<LasKek2, "hasefiniLas" | "hakaqLas">;
+
+function kf2Vek2fe( vepaqKanta: "h2y2k" | "sef4" ): Vek2feKek2 {
   const vek2feTsasa = vepaqKanta === "h2y2k" ? vek2feTsasaH2y2k : vek2feTsasaSef4;
   return vek2feTsasa(SKULPTA, SKULPTAPASO, SKULPTAORIGINO as [number, number],
     nex2caL6da, enQoxa, hatsiq, hatk2ni,
     { vem2: SKULPTAAKVANIVELO, tsofLas: true });
 }
 
-function s2l2meKek2( ale1a: LasKek2, bal2: LasKek2 ): boolean {
+function s2l2meKek2( ale1a: Vek2feKek2, bal2: Vek2feKek2 ): boolean {
   const s2l2meCa3aq = ( ca3aqA: Float32Array | Uint8Array, ca3aqB: Float32Array | Uint8Array ): boolean => {
     if ( ca3aqA.length !== ca3aqB.length ) return false;
     for ( let ruva = 0o0; ruva < ca3aqA.length; ruva++ ) if ( ca3aqA[ruva] !== ca3aqB[ruva] ) return false;

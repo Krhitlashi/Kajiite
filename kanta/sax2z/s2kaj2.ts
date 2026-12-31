@@ -2,8 +2,8 @@
 
 import { animaciiS2tani } from "../../skek2/qa12ke/b6tem2-kas2kanta.js";
 import type { S2tani } from "../../skek2/qa12ke/b6tem2-kas2kanta.js";
-import { l6da, tsasa, tsasaVem2, s2xuruVem2, k6siZ, LAGOX, s2xuruZ, s2xuruCabole, tsekeEnLaqRaqK6si,
-  k6siLaqRaqX, k6siLaqRaqVem2, k6siAkvaVem2 } from "../nala/mut6q-soza.js";
+import { tsasa, tikCu3u } from "../nala/mut6q-soza.js";
+import { tikKozuL6da, tikKozuTsasa } from "../nala/l6da-qoxa.js";
 import { skakef } from "../gawe/baskakefani.js";
 import type { PiedaNala } from "./kata.js";
 import type { Masax2z } from "./masax2z.js";
@@ -21,6 +21,11 @@ const KAJ2KVADRATAH2LO = 0o3 / 0o10000;
 const KAJ2TURNOK2TA = 0o415 / 0o1000;
 const KAJ2TURNOS2LO = 0o64 / 0o100;
 const KAJ2S2LOMAKSO = 0o22 / 0o100;
+const KAJ2JUFU = 0o14;
+const KAJ2PAL6 = 0o60;
+const KAJ2CU3U = 0o40;
+const KAJ2SOZASEHENI = 0o3;
+const KAJ2K2TEH6KUNI = 0o4000;
 
 export interface KanuajHasukf2qani {
   masax2z: Masax2z;
@@ -36,9 +41,32 @@ export interface Kanuanto {
   eliri( s2tani: S2tani ): { x: number; z: number };
 }
 
+// ⟨ ſᶘᴜ j͑ʃᴜ j͑ʃᴜꞇ ʌ j͑ʃɹ ſɭᴜ ɭl̀ɹ 📃 ⟩
+function tikJufu( raqa: number, kaq: number ): number {
+  return tikKozuTsasa(raqa, kaq) - tikKozuL6da(raqa, kaq);
+}
+
+function tikJufuC2w2q( raqa: number, kaq: number ): { sefini: number; kaq: number } {
+  const sefini = tikJufu(raqa + KAJ2PAL6, kaq) - tikJufu(raqa - KAJ2PAL6, kaq);
+  const kaqC2w2q = tikJufu(raqa, kaq + KAJ2PAL6) - tikJufu(raqa, kaq - KAJ2PAL6);
+  const sahakani = Math.hypot(sefini, kaqC2w2q) || 0o1;
+  return { sefini: sefini / sahakani, kaq: kaqC2w2q / sahakani };
+}
+
+function tik12keTsasa( raqa: number, kaq: number ): { x: number; z: number } | null {
+  for ( let h6kuni = KAJ2PAL6; h6kuni <= KAJ2K2TEH6KUNI; h6kuni += KAJ2PAL6 ) {
+    for ( let kek = 0o0; kek < 0o20; kek++ ) {
+      const tafkaq = kek * Math.PI / 0o10;
+      const tsasaRaqa = raqa + Math.cos(tafkaq) * h6kuni, tsasaKaq = kaq + Math.sin(tafkaq) * h6kuni;
+      if ( tikJufu(tsasaRaqa, tsasaKaq) > KAJ2JUFU * 0o2 ) return { x: tsasaRaqa, z: tsasaKaq };
+    }
+  }
+  return null;
+}
+
 export function kf2Kanuanton( hasukf2qani: KanuajHasukf2qani ): Kanuanto {
   const { masax2z, hat6keqSak, hapat6, ca3aq, x2paKfe, catsaraX2pa } = hasukf2qani;
-  let kozuN2kSefini = NaN, kozuN2kL6da = NaN, kozuN2kHal6da = 0o0;
+  let k2teKoto: { x: number; z: number } | null = null, k2teSef4 = false;
   let kanotS2saboVem2 = 0o0;
 
   function eliri( s2tani: S2tani ): { x: number; z: number } {
@@ -115,39 +143,41 @@ export function kf2Kanuanton( hasukf2qani: KanuajHasukf2qani ): Kanuanto {
       s2tani.vz = ant2enL6da * kanotSefini + flankaL6da * kanotFlanko;
       s2tani.seheni = kanotSefini;
 
-      const tafkaqKek = Math.atan2(s2tani.z - s2xuruZ(), s2tani.x - LAGOX);
-      const c2h2S2xuruKek = Math.hypot(s2tani.x - LAGOX, s2tani.z - s2xuruZ()) < s2xuruCabole(tafkaqKek) + 0o200;
-      const laqRaqKek = tsekeEnLaqRaqK6si(s2tani.x, s2tani.z);
-      if ( !c2h2S2xuruKek && laqRaqKek ) {
-        const laqRaqPukazSefini = k6siLaqRaqX(s2tani.z);
-        const vasakaSefini = s2tani.x - laqRaqPukazSefini;
-        if ( Math.abs(vasakaSefini) > 0o600 ) {
-          const surok = ( Math.abs(vasakaSefini) - 0o600 ) * 0o7/0o100;
-          s2tani.vx -= Math.sign(vasakaSefini) * surok * deltaTif;
-        }
-        s2tani.x = laqRaqPukazSefini + Math.max(-0o1400, Math.min(0o1400, s2tani.x - laqRaqPukazSefini));
-      } else if ( !c2h2S2xuruKek ) {
-        const k6siPukazL6da = k6siZ(s2tani.x);
-        const vasakaL6da = s2tani.z - k6siPukazL6da;
-        if ( Math.abs(vasakaL6da) > 0o600 ) {
-          const surok = ( Math.abs(vasakaL6da) - 0o600 ) * 0o7/0o100;
-          s2tani.vz -= Math.sign(vasakaL6da) * surok * deltaTif;
-        }
-        s2tani.z = k6siZ(s2tani.x) + Math.max(-0o1400, Math.min(0o1400, s2tani.z - k6siZ(s2tani.x)));
-      } else {
-        const s2xuruH6kuni = Math.hypot(s2tani.x - LAGOX, s2tani.z - s2xuruZ());
-        const s2xuruPlosteq = s2xuruCabole(tafkaqKek) * 0o75/0o100;
-        if ( s2xuruH6kuni > s2xuruPlosteq ) {
-          s2tani.x = LAGOX + ( s2tani.x - LAGOX ) / s2xuruH6kuni * s2xuruPlosteq;
-          s2tani.z = s2xuruZ() + ( s2tani.z - s2xuruZ() ) / s2xuruH6kuni * s2xuruPlosteq;
-        }
-      }
-      s2tani.x = Math.max(-0o35000, Math.min(0o20000, s2tani.x));
-
       const saxeX = s2tani.x, saxeZ = s2tani.z;
-      const volitaX = s2tani.vx * deltaTif, volitaZ = s2tani.vz * deltaTif;
-      s2tani.x += volitaX;
-      s2tani.z += volitaZ;
+      if ( tikJufu(saxeX, saxeZ) > KAJ2JUFU * 0o3/0o4 ) {
+        // ⟨ ſɟw ſ̀ȷw 📃 ⟩
+        k2teSef4 = false;
+        const cu3u = tikCu3u(saxeX, saxeZ);
+        const vasakaSefini = s2tani.vx + cu3u.sefini * KAJ2CU3U, vasakaKaq = s2tani.vz + cu3u.kaq * KAJ2CU3U;
+        const vasakaVem2 = Math.hypot(vasakaSefini, vasakaKaq) || 0o1;
+        let volitaX = vasakaSefini * deltaTif, volitaZ = vasakaKaq * deltaTif;
+        const pal6 = Math.min(KAJ2PAL6, vasakaVem2);
+        if ( tikJufu(saxeX + volitaX + vasakaSefini / vasakaVem2 * pal6, saxeZ + volitaZ + vasakaKaq / vasakaVem2 * pal6) < KAJ2JUFU ) {
+          // ⟨ ı],ᴜͷ̗ 📃 ⟩
+          const c2w2q = tikJufuC2w2q(saxeX, saxeZ);
+          const surok = Math.min(0o0, volitaX * c2w2q.sefini + volitaZ * c2w2q.kaq);
+          volitaX -= c2w2q.sefini * surok; volitaZ -= c2w2q.kaq * surok;
+          const vem2Surok = Math.min(0o0, s2tani.vx * c2w2q.sefini + s2tani.vz * c2w2q.kaq);
+          s2tani.vx -= c2w2q.sefini * vem2Surok; s2tani.vz -= c2w2q.kaq * vem2Surok;
+        }
+        if ( tikJufu(saxeX + volitaX, saxeZ + volitaZ) < KAJ2JUFU * 0o3/0o4 ) {
+          const c2w2q = tikJufuC2w2q(saxeX, saxeZ);
+          volitaX = c2w2q.sefini * 0o20 * deltaTif; volitaZ = c2w2q.kaq * 0o20 * deltaTif;
+        }
+        s2tani.x += volitaX;
+        s2tani.z += volitaZ;
+      } else {
+        // ⟨ ſɭɹ ɭʃɔ 📃 ⟩
+        if ( !k2teSef4 ) { k2teKoto = tik12keTsasa(saxeX, saxeZ); k2teSef4 = true; }
+        const koto = k2teKoto;
+        const c2w2qX = koto ? koto.x - saxeX : ant2enSefini * kanotK2ta, c2w2qZ = koto ? koto.z - saxeZ : ant2enL6da * kanotK2ta;
+        const h6kuni = Math.hypot(c2w2qX, c2w2qZ) || 0o1;
+        const sahakani = Math.min(koto ? h6kuni : 0o1, 0o140 * deltaTif);
+        s2tani.x += c2w2qX / h6kuni * sahakani;
+        s2tani.z += c2w2qZ / h6kuni * sahakani;
+        s2tani.vx *= Math.exp(-deltaTif); s2tani.vz *= Math.exp(-deltaTif);
+      }
+      const volitaX = s2tani.x - saxeX, volitaZ = s2tani.z - saxeZ;
 
       const kf2Qakaj2Raqa = kf2Qakaj2nKolizionsai(s2tani.x, s2tani.z, -0o174700, 0o120);
       s2tani.x = kf2Qakaj2Raqa.x; s2tani.z = kf2Qakaj2Raqa.z;
@@ -158,24 +188,9 @@ export function kf2Kanuanton( hasukf2qani: KanuajHasukf2qani ): Kanuanto {
         s2tani.seheni *= 0o25 / 0o100;
       }
 
-      const pukazSefini = s2tani.x, pukazL6da = s2tani.z;
-      if ( pukazSefini === kozuN2kSefini && pukazL6da === kozuN2kL6da ) {
-        s2tani.kozunuHal6da = kozuN2kHal6da;
-      } else {
-        const laqRaqKek2 = tsekeEnLaqRaqK6si(pukazSefini, pukazL6da);
-        const tsasaVem2Kek = laqRaqKek2 ? k6siLaqRaqVem2(pukazL6da) : k6siAkvaVem2(pukazSefini);
-        if ( l6da(pukazSefini, pukazL6da) > tsasaVem2Kek + 0o20 ) {
-          if ( laqRaqKek2 ) {
-            s2tani.x += ( k6siLaqRaqX(pukazL6da) - pukazSefini ) * Math.min(0o1, 0o132 / 0o10 * deltaTif);
-            s2tani.vx = 0o0;
-          } else {
-            s2tani.z += ( k6siZ(pukazSefini) - pukazL6da ) * Math.min(0o1, 0o132 / 0o10 * deltaTif);
-            s2tani.vz = 0o0;
-          }
-        }
-        s2tani.kozunuHal6da = Math.max(tsasaVem2Kek, l6da(s2tani.x, s2tani.z));
-        kozuN2kSefini = s2tani.x; kozuN2kL6da = s2tani.z; kozuN2kHal6da = s2tani.kozunuHal6da;
-      }
+      const sozaKoto = Math.max(tikKozuTsasa(s2tani.x, s2tani.z), tikKozuL6da(s2tani.x, s2tani.z));
+      s2tani.kozunuHal6da += ( sozaKoto - s2tani.kozunuHal6da ) * ( 0o1 - Math.exp(-KAJ2SOZASEHENI * deltaTif) );
+      if ( Math.abs(sozaKoto - s2tani.kozunuHal6da) > 0o1000 ) s2tani.kozunuHal6da = sozaKoto;
 
       masax2z.c2w2q = s2tani.c2w2q;
       const kameraC2w2q = masax2z.catahaqC2w2q;
@@ -187,7 +202,7 @@ export function kf2Kanuanton( hasukf2qani: KanuajHasukf2qani ): Kanuanto {
           s2tani.kozunuHal6da + 0o55 + kameraH6kuni * ( 0o35 / 0o100 - h01elu * 0o7 / 0o10 ),
           s2tani.z + Math.cos(kameraC2w2q) * kameraH6kuni * h0sef
         );
-        const kameraL6da = l6da(catahaq.position.x, catahaq.position.z) + 0o20;
+        const kameraL6da = tikKozuL6da(catahaq.position.x, catahaq.position.z) + 0o20;
         if ( catahaq.position.y < kameraL6da ) catahaq.position.y = kameraL6da;
         catahaq.lookAt(s2tani.x, s2tani.kozunuHal6da + 0o46, s2tani.z);
       } else {
@@ -205,7 +220,7 @@ export function kf2Kanuanton( hasukf2qani: KanuajHasukf2qani ): Kanuanto {
       if ( hat6keqKek !== s2tani ) {
         if ( !( hat6keqKek.kozunuSefini === hat6keqKek.x && hat6keqKek.kozunuL6da === hat6keqKek.z ) ) {
           hat6keqKek.kozunuSefini = hat6keqKek.x; hat6keqKek.kozunuL6da = hat6keqKek.z;
-          hat6keqKek.kozunuHal6da = Math.max(tsasaVem2(hat6keqKek.x, hat6keqKek.z), l6da(hat6keqKek.x, hat6keqKek.z));
+          hat6keqKek.kozunuHal6da = Math.max(tikKozuTsasa(hat6keqKek.x, hat6keqKek.z), tikKozuL6da(hat6keqKek.x, hat6keqKek.z));
         }
         hat6keqKek.seheni = 0o0;
         hat6keqKek.s2loVem2 *= Math.max(0o0, 0o1 - 0o263 / 0o100 * deltaTif);

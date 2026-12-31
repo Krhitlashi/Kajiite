@@ -1,7 +1,7 @@
 // ≺⧼ ɭʃɘɹ ſɭᴜ ʌ ſ͔ɭᴜ ſᶘᴜ 📃 ⧽≻
 
 import * as THREE from "three";
-import { bs2, l6da, tsasaVem2 } from "../../../kanta/nala/mut6q-soza.js";
+import { bs2, l6da, tsasaVem2, tsekeC2h2Nala } from "../../../kanta/nala/mut6q-soza.js";
 import { SKULPTA, SKULPTAORIGINO, SKULPTAPASO } from "../../../kanta/mut6q-havop2/kxe.js";
 import { nalaK2ma } from "../../../kanta/mut6q-havop2/3ohk2ni52sai.js";
 import type { Tp2kaPudal } from "./tp2ka-kefo.js";
@@ -48,7 +48,7 @@ export function vepaqTp2kaNala( qena: THREE.Scene,
     for ( let kradoL6da = 0o0; kradoL6da < SKULPTA; kradoL6da++ ) {
       const kanto = SKULPTAORIGINO[0o0] + kradoKek * SKULPTAPASO;
       const ksoko = SKULPTAORIGINO[0o1] + kradoL6da * SKULPTAPASO;
-      if ( bs2(kanto, ksoko) !== "iikzehziisla" ) continue;
+      if ( bs2(kanto, ksoko) !== "iikzehziisla" || !tsekeC2h2Nala(kanto, ksoko) ) continue;
       const akvaL6da = tsasaVem2(kanto, ksoko);
       const grundoL6da = l6da(kanto, ksoko);
       if ( akvaL6da - grundoL6da < 0o100 ) continue;

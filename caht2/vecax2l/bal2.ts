@@ -83,7 +83,6 @@ function kf2Fikston( catsaraKagani?: ( qena: THREE.Scene ) => void ): {
     cac2w2q,
     can2k: kfe<HTMLElement>(),
     kubapuc2qx2t2: kfe<HTMLElement>(),
-    kubapuc2qx2t2Kix2: kfe<HTMLElement>(),
     bal2Pal6: 0o10000,
     bal2Qoxa: "t6hk2",
     sakOxemani: {

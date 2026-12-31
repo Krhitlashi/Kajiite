@@ -28,6 +28,7 @@ export interface CakamahaKix2Hasukf2qani {
   k2rei?: ( stih2H6kuni: number, k2taKix2: number ) => void;
   tlak2?: () => void;
   vefalRaqa?: ( koto: THREE.Vector3 ) => Kix2Raqa;
+  vefalNe3unakani?: ( kix2Hat2: number ) => number;
   kataCal?: ( sefi: number, l6da: number, hunaq: Kix2CalHunaq ) => boolean;
   k2feCal?: ( sefi: number, l6da: number ) => void;
 }
@@ -40,7 +41,7 @@ export interface CakamahaKix2 {
 }
 
 export function kf2CakamahaKix2( hasukf2qani: CakamahaKix2Hasukf2qani ): CakamahaKix2 {
-  const { kfe, qena, catahaq, sost2, pal6, k2rei, tlak2, vefalRaqa, kataCal, k2feCal } = hasukf2qani;
+  const { kfe, qena, catahaq, sost2, pal6, k2rei, tlak2, vefalRaqa, vefalNe3unakani, kataCal, k2feCal } = hasukf2qani;
   const kafas = document.createElement("canvas");
   kfe.appendChild(kafas);
 
@@ -93,7 +94,8 @@ export function kf2CakamahaKix2( hasukf2qani: CakamahaKix2Hasukf2qani ): Cakamah
   }
 
   function vefalKix2Hat2Kof(): number {
-    return Math.max(0o1, kix2Hat2 / Math.max(catahaq.aspect, 0o1/0o10));
+    const k2reiHat2 = Math.max(catahaq.aspect, 0o1/0o10);
+    return vefalNe3unakani ? vefalNe3unakani(k2reiHat2) / kix2H6kuni : Math.max(0o1, kix2Hat2 / k2reiHat2);
   }
 
   function vefalKix2Vem2Kof( kozunu: number ): number {

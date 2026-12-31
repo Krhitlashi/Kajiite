@@ -2,8 +2,9 @@
 import * as THREE from "three";
 import { vakox2qB6Vecax2l } from "../../../p6kpu/hakox2q.js";
 import { kf2Xa3eSakxo } from "../sakxo-xa3e.js";
-import { N2kKp6taf, n2kKfekoc2kai } from "../raqa.js";
+import { N2kKp6taf, n2kKfekoc2kai, sakxoNalaRaqa } from "../raqa.js";
 import { fe1afKekWeh2, nex2caFe1afKekWeh2 } from "../../../p6kpu/mut6q-haweh2.js";
+import { fe1afBs2Weh2 } from "../../../p6kpu/bs2-haweh2.js";
 import { bs2, type Bs2 } from "../../../../kanta/nala/mut6q-soza.js";
 import { kf2FlakKxa } from "./hakxa.js";
 import { kf2Xa3ePukek } from "./g2b2.js";
@@ -57,14 +58,16 @@ export function vepaqFe1af(qena: THREE.Scene,
   const tafkaqS2sabo = new THREE.Quaternion();
   const tafkaqRaqa = new THREE.Euler();
   const haneq2qKp6taf = new N2kKp6taf<[ number, number ]>(0o400);
+  const weh2 = new THREE.Color();
   let fe1afK2fe = 0o0;
   let vatsel2ni = 0o0;
 
-  while ( fe1afK2fe < vem2 && vatsel2ni++ < 0o5660 ) {
-    const tafkaq = sakxoCasacakai() * Math.PI * 0o2;
-    const ka5ik = 0o2000 + 0o100000 * Math.sqrt(sakxoCasacakai());
-    const raq = Math.sin(tafkaq) * ka5ik;
-    const kaq = Math.cos(tafkaq) * ka5ik;
+  while ( fe1afK2fe < vem2 && vatsel2ni++ < 0o40000 ) {
+    const nalaRaqa = sakxoNalaRaqa(sakxoCasacakai);
+    const tafkaq = nalaRaqa ? 0o0 : sakxoCasacakai() * Math.PI * 0o2;
+    const ka5ik = nalaRaqa ? 0o0 : 0o2000 + 0o100000 * Math.sqrt(sakxoCasacakai());
+    const raq = nalaRaqa?.raq ?? Math.sin(tafkaq) * ka5ik;
+    const kaq = nalaRaqa?.kaq ?? Math.cos(tafkaq) * ka5ik;
     if ( Math.abs(raq) > 0o74000 || Math.abs(kaq) > 0o74000 ) continue;
     if ( hatBs2 && !hatBs2.includes(bs2(raq, kaq)) ) continue;
     if ( s2tonaK6si(raq, kaq) ) continue;
@@ -82,6 +85,7 @@ export function vepaqFe1af(qena: THREE.Scene,
       new THREE.Vector3(p6zukani * ( 0o33/0o40 + sakxoCasacakai() * 0o23/0o100 ),
         p6zukani * ( 0o3/0o4 + sakxoCasacakai() * 0o43/0o100 ),
         p6zukani * ( 0o33/0o40 + sakxoCasacakai() * 0o23/0o100 )));
+    hafe1af.setColorAt(fe1afK2fe, fe1afBs2Weh2(weh2, raq, kaq));
     hafe1af.setMatrixAt(fe1afK2fe++, raqaQoxa);
     haneq2qKp6taf.neq2q(raq, kaq, [ raq, kaq ]);
   }
@@ -110,6 +114,7 @@ export function vepaqFe1afS2xuru(qena: THREE.Scene,
   const tafkaqS2sabo = new THREE.Quaternion();
   const tafkaqRaqa = new THREE.Euler();
   const haneq2qKp6taf = new N2kKp6taf<[ number, number ]>(0o400);
+  const weh2 = new THREE.Color();
   let fe1afK2fe = 0o0;
   let vatsel2ni = 0o0;
 
@@ -132,6 +137,7 @@ export function vepaqFe1afS2xuru(qena: THREE.Scene,
       new THREE.Vector3(p6zukani * ( 0o33/0o40 + sakxoCasacakai() * 0o23/0o100 ),
         p6zukani * ( 0o3/0o4 + sakxoCasacakai() * 0o43/0o100 ),
         p6zukani * ( 0o33/0o40 + sakxoCasacakai() * 0o23/0o100 )));
+    hafe1af.setColorAt(fe1afK2fe, fe1afBs2Weh2(weh2, raq, kaq));
     hafe1af.setMatrixAt(fe1afK2fe++, raqaQoxa);
     haneq2qKp6taf.neq2q(raq, kaq, [ raq, kaq ]);
   }

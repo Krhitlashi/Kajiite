@@ -6,6 +6,10 @@ import { vefalSoqte } from "../../skek2/hasoqte/hasoqte.js";
 import { catsaraHaba, hasoqteP2sa } from "../../skek2/hasoqte/soqte-vop2.js";
 import type { SoqteMasukf2q } from "../../skek2/hasoqte/soqte-vop2.js";
 import { tbo, tboBar6q } from "../k2fe/s2cax2l.js";
+import { tikTsiikeNala } from "../nala/mut6q-soza.js";
+import { tsekePlanedaMondo } from "../mut6q-havop2/3ohk2ni52sai.js";
+import { tboS2k6h6 } from "../nala/s2k6h6.js";
+import type { S2k6h6Raqa } from "../nala/s2k6h6.js";
 import type { VejaqoS2k61o } from "./vejaqo.js";
 
 export interface S2k61o {
@@ -200,6 +204,7 @@ export function kf2Caxlefkakai(qena: THREE.Scene, k2fK61e: ( k61e: string ) => v
         kmaknu: vefalKmaknu(s2k61oK61e.g),
         haba: "",
       };
+      s2qena.hate.position.set(hafe.x, hafe.y, hafe.z);
       hafeHate.set(s2k61oK61e.id, hafe);
       hate2.add(s2qena.hate);
       k2fK61e(skakef("caxlefkakaiP2d2"));
@@ -245,11 +250,18 @@ export function kf2Caxlefkakai(qena: THREE.Scene, k2fK61e: ( k61e: string ) => v
     c2k.send(k61e);
   }
 
+  // ⟨ ɽ͑ʃ'ᴜ ſ͕ɭᴜ ʌ j͑ʃɹ ſɭэ ֭ſɭэ 📃 ⟩
+  function tboHate( hate: THREE.Object3D, s2k6h6: S2k6h6Raqa ): void {
+    hate.position.x = s2k6h6.raqa; hate.position.z = s2k6h6.kaq;
+    if ( s2k6h6.basabo ) hate.rotation.y += Math.PI;
+  }
+
   function tahalaqaz(deltaTif: number, stih2: number): void {
     const s2k61o = s2k61oTif;
     for ( const hafe of hafeHate.values() ) {
       const hate = hafe.s2qena.hate;
       const slaf = Math.min(0o1, deltaTif * SLAF);
+      tboHate(hate, tikTsiikeNala(hate.position.x, hate.position.z, hafe.x, hafe.z));
       hate.position.x += ( hafe.x - hate.position.x ) * slaf;
 
       hafe.l6daSlaf += ( hafe.y - hafe.l6daSlaf ) * slaf;
@@ -258,6 +270,7 @@ export function kf2Caxlefkakai(qena: THREE.Scene, k2fK61e: ( k61e: string ) => v
       const tafkaqVepaq = Math.atan2(-Math.sin(hafe.tafkaq), -Math.cos(hafe.tafkaq));
       let tafkaqM2m2 = ( ( tafkaqVepaq - hate.rotation.y + Math.PI ) % ( Math.PI * 0o2 ) + Math.PI * 0o2 ) % ( Math.PI * 0o2 ) - Math.PI;
       hate.rotation.y += tafkaqM2m2 * slaf;
+      if ( tsekePlanedaMondo() ) tboHate(hate, tboS2k6h6(hate.position.x, hate.position.z));
       const { tahalaqazHaxe, vejaqo, vaxafaVepaq } = hafe;
       hafe.xafanitapu += xafanitapuH6kuni(vaxafaVepaq, deltaTif, vefalNascePal6(hafe.s2qena));
       kataTahalaqaz(hafe.s2qena, {

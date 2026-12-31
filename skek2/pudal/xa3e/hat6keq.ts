@@ -4,9 +4,9 @@ import * as THREE from "three";
 import { kf2RokenCac2sex } from "../../p6kpu/cac2sex/t6keq.js";
 import { kf2RokenBumpanCac2sex } from "../../p6kpu/cac2sex/t6keq-tok.js";
 import { kf2Xa3eSakxo } from "./sakxo-xa3e.js";
-import { jaqoHaga, sefiniP2somani, type Cel2Raqa } from "./raqa.js";
+import { jaqoHaga, sakxoNalaRaqa, sefiniP2somani, type Cel2Raqa } from "./raqa.js";
 import { bs2, tsasa, tsasaVem2, SKULPTA as SKULPTAVEM2, SKULPTAPASO,
-  SKULPTAORIGINO, type Bs2 } from "../../../kanta/nala/mut6q-soza.js";
+  SKULPTAORIGINO, tsekeC2h2Nala, type Bs2 } from "../../../kanta/nala/mut6q-soza.js";
 import { baz2Tona as s2qenaTona } from "../../../kanta/k2fe/fkabe.js";
 import { tlunakXa3eK6liqC2q } from "./xa3e-k6liq.js";
 
@@ -81,12 +81,13 @@ export function vepaqJaqoHat6keq(qena: THREE.Scene,
   const hat6keqKnocal = ( l6da: number ): number => s2qenaTona(0o1600, 0o3000, l6da);
 
   while ( hat6keqK2fe < vem2 && vatsel2ni++ < 0o10000 ) {
-    const kaq = kaqXaqadi + sakxoCasacakai() * kaqH6kuni;
-    if ( sakxoCasacakai() > kaqH6w6(kaq) ) continue;
-    const raq = raqKozunu + ( sakxoCasacakai() + sakxoCasacakai() - 0o1 ) * raqTu5ekani(kaq);
+    const nalaRaqa = sakxoNalaRaqa(sakxoCasacakai);
+    const kaq = nalaRaqa?.kaq ?? kaqXaqadi + sakxoCasacakai() * kaqH6kuni;
+    if ( !nalaRaqa && sakxoCasacakai() > kaqH6w6(kaq) ) continue;
+    const raq = nalaRaqa?.raq ?? raqKozunu + ( sakxoCasacakai() + sakxoCasacakai() - 0o1 ) * raqTu5ekani(kaq);
     if ( Math.hypot(raq, kaq) < 0o11000 ) continue;
     if ( hatBs2 && !hatBs2.includes(bs2(raq, kaq)) ) continue;
-    if ( sakxoCasacakai() > hat6keqKnocal(l6daRaqa(raq, kaq)) ) continue;
+    if ( !nalaRaqa && sakxoCasacakai() > hat6keqKnocal(l6daRaqa(raq, kaq)) ) continue;
     if ( s2tonaK6si(raq, kaq) || s2tonaK6h6(raq, kaq, 0o200) ) continue;
     if ( s2tonaPaq && s2tonaPaq(raq, kaq, 0o200) ) continue;
     if ( jaqoHaga(l6daRaqa, raq, kaq) > 0o1 ) continue;
@@ -173,14 +174,15 @@ export function vepaqSoqHat6keq(qena: THREE.Scene,
   const weh2Csara = [ 0x88a090, 0x98a898, 0x88a090, 0xa8b890, 0xb8c8a0, 0x98a898 ];
   const neq2qHat6keq: Cel2Raqa[] = [];
 
-  for ( let tom6K2fe = 0o0; tom6K2fe < vem2; tom6K2fe++ ) {
-    let raq: number, kaq: number;
-    const tafkaq = sakxoCasacakai() * Math.PI * 0o2;
-    const sakxoKa5ik = 0o2200 + sakxoCasacakai() * 0o16000;
-    raq = Math.sin(tafkaq) * sakxoKa5ik;
-    kaq = Math.cos(tafkaq) * sakxoKa5ik;
+  let tom6K2fe = 0o0;
+  for ( let vatsel2ni = 0o0; tom6K2fe < vem2 && vatsel2ni < 0o40000; vatsel2ni++ ) {
+    const nalaRaqa = sakxoNalaRaqa(sakxoCasacakai);
+    const tafkaq = nalaRaqa ? 0o0 : sakxoCasacakai() * Math.PI * 0o2;
+    const sakxoKa5ik = nalaRaqa ? 0o0 : 0o2200 + sakxoCasacakai() * 0o16000;
+    const raq = nalaRaqa?.raq ?? Math.sin(tafkaq) * sakxoKa5ik;
+    const kaq = nalaRaqa?.kaq ?? Math.cos(tafkaq) * sakxoKa5ik;
     if ( s2tonaK6si(raq, kaq) || s2tonaK6h6(raq, kaq, 0o200)
-      || ( s2tonaPaq && s2tonaPaq(raq, kaq, 0o100) ) ) { tom6K2fe--; continue; }
+      || ( s2tonaPaq && s2tonaPaq(raq, kaq, 0o100) ) ) continue;
 
     const p6zukL6da = 0o40 + sakxoCasacakai() * 0o40;
     tafkaqRaqa.set(sakxoCasacakai() * 0o15/0o40, sakxoCasacakai() * Math.PI * 0o2, sakxoCasacakai() * 0o15/0o40);
@@ -192,11 +194,12 @@ export function vepaqSoqHat6keq(qena: THREE.Scene,
         p6zukL6da * 0o7/0o1000,
         p6zukL6da * ( 0o35/0o4000 + sakxoCasacakai() * 0o15/0o4000 )));
     hat6keq.setMatrixAt(tom6K2fe, raqaQoxa);
-    hat6keq.setColorAt(tom6K2fe, weh2.setHex(weh2Csara[( sakxoCasacakai() * weh2Csara.length ) | 0o0]));
+    hat6keq.setColorAt(tom6K2fe++, weh2.setHex(weh2Csara[( sakxoCasacakai() * weh2Csara.length ) | 0o0]));
     neq2qHat6keq.push({ raq, kaq, l6da: l6da, p6zukani: p6zukL6da });
     tlunakXa3eK6liqC2q(raq, kaq, Math.min(0o100, p6zukL6da * 0o11/0o10));
   }
 
+  hat6keq.count = tom6K2fe;
   hat6keq.instanceMatrix.needsUpdate = true;
   if ( hat6keq.instanceColor ) hat6keq.instanceColor.needsUpdate = true;
 
@@ -233,7 +236,7 @@ export function vepaqTu5ekaniHat6keq(qena: THREE.Scene,
     for ( let raqK2fe = 0o0; raqK2fe < SKULPTAVEM2; raqK2fe++ ) {
       const raq = SKULPTAORIGINO[0o0] + ( raqK2fe + 0o1/0o2 ) * h6kuni;
       const kaq = SKULPTAORIGINO[0o1] + ( kaqK2fe + 0o1/0o2 ) * h6kuni;
-      if ( tsasa(raq, kaq) ) continue;
+      if ( tsasa(raq, kaq) || !tsekeC2h2Nala(raq, kaq) ) continue;
 
       if ( !( tsasa(raq + h6kuni, kaq) || tsasa(raq - h6kuni, kaq)
         || tsasa(raq, kaq + h6kuni) || tsasa(raq, kaq - h6kuni) ) ) continue;

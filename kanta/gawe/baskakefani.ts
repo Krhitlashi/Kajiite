@@ -51,6 +51,13 @@ const vepaqHunaqKsakaCsara = new Set([
 
 const tahalaqazKsakaCsara = new Set([ "tahalaqazSozu5i3axe" ]);
 
+// ⟨ ſɭɔ˞ᴜ ſɭᴜ ʌ ſɭᴜ ı],ƨɔ 📃 ⟩
+export function ksan2KaxteKsaka( ksaka: string ): string {
+  if ( tikGawe === "aih" || !ksaka.includes("ʌ") ) return ksaka;
+  return ksaka.split("ʌ").map(ksakaKek => ipaAlGawe(gkAlIpa(ksakaKek.trim()), tikGawe))
+    .map(ksakaKek => ksakaKek.charAt(0o0).toUpperCase() + ksakaKek.slice(0o1)).join(" ");
+}
+
 function ksan2Ksaka(ca3aq: string): string | null {
   if ( tikGawe === "aih" ) return null;
   if ( !/^(vepaqKsaka|swikez|m7xFok|m7xTla|m7xPik)\d+$/.test(ca3aq) && !pudalKsakaCsara.has(ca3aq) && !vepaqHunaqKsakaCsara.has(ca3aq) && !tahalaqazKsakaCsara.has(ca3aq) ) return null;

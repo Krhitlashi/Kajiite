@@ -1,7 +1,7 @@
 // ≺⧼ ſɭэ ֭ſɭэ ʌ ֭ſɭᴜ ſןᴜ ſᶘɹ 🛣️ ⧽≻
 
 import * as THREE from "three";
-import { ANGULATSALETSALIRO, kf2QoxaK6h6, kf2K6h6Hapukek } from "./habakawe-katoma.js";
+import { ANGULATSALETSALIRO, PSAZSALIRO, kf2QoxaK6h6, kf2K6h6Hapukek } from "./habakawe-katoma.js";
 import { kf2Tap2Vem2, tamc2kBrakHal6da, k6h6TeruDeVeb6kek,
   type Tap2Vem2 } from "./haqoxa.js";
 import { tamc2kHavem2 } from "./veb6kek-havem2.js";
@@ -376,8 +376,17 @@ export function vepaqIntersekcajHapa12(qena: THREE.Scene,
     const eksterajHaxekuxa: [ number, number ][] = hapoligono.hatafkaq.map((tafkaq, k) =>
       [ Math.cos(tafkaq) * hapoligono.re[k], Math.sin(tafkaq) * hapoligono.re[k] ]);
 
-    const psaz = eksterajHaxekuxa.map(haxekuxaKek =>
-      Math.min(tap2L6da, mut6qSukf2q(pukazSefini + haxekuxaKek[0o0], pukazL6da + haxekuxaKek[0o1])) - ANGULATSALETSALIRO);
+    // ⟨ ſןɔ˞ᴜƴ ʌ ſɭэ ֭ſɭэ 📃 ⟩
+    const hakozu = eksterajHaxekuxa.map(( haxekuxaKek, k ) => {
+      const tsiike = eksterajHaxekuxa[( k + 0o1 ) % vem2];
+      return [ 0o0, 0o1, 0o2, 0o3 ].map(kek => mut6qSukf2q(pukazSefini + haxekuxaKek[0o0] + ( tsiike[0o0] - haxekuxaKek[0o0] ) * kek / 0o4,
+        pukazL6da + haxekuxaKek[0o1] + ( tsiike[0o1] - haxekuxaKek[0o1] ) * kek / 0o4)).filter(Number.isFinite);
+    });
+    const kozuPsaz = Math.min(...hakozu.flat());
+    const psaz = hakozu.map(( kozu, k ) => {
+      const kozuKek = Math.min(...kozu, ...hakozu[( k + vem2 - 0o1 ) % vem2]);
+      return Math.min(tap2L6da - ANGULATSALETSALIRO, ( Number.isFinite(kozuKek) ? kozuKek : kozuPsaz ) - PSAZSALIRO);
+    });
     const sost2Psaz = Math.min(tap2L6da - ANGULATSALETSALIRO, ...psaz);
 
     const hakekaf2: number[] = [ 0o0 ];
@@ -425,7 +434,7 @@ export function vepaqIntersekcajHapa12(qena: THREE.Scene,
       tri(bordajHaxekuxa, bordajUV, kozui, p6sca, ekstera2, ua, ue, ue2);
       tri(bordajHaxekuxa, bordajUV, kozui, ekstera2, kozunu2, ua, ue2, ub2);
 
-      tri(teruHaxekuxa, teruUV, sost2Kozunu, kozui, kozunu2,
+      tri(bordajHaxekuxa, bordajUV, sost2Kozunu, kozui, kozunu2,
         b6vakanta(sost2Kozunu), b6vakanta(kozui), b6vakanta(kozunu2));
     }
 

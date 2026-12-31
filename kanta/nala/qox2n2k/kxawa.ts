@@ -5,6 +5,7 @@ import { qox2n2kSef4 } from "./qox2n2k-sef4.js";
 const K2PATEREDISTANCO = 0o1/0o10;
 const K2PATEREDIFERENCO = 0o400;
 const K2PATERERANDO = 0o200;
+const K6H6HAGAPLOSTEQ = 0o300;
 export function kf2Qox2n2k(ptalu: Qox2n2kPtalu): Qox2n2kK2pa[] {
   const pal6 = ptalu.ptaluPal6;
   const haKekkozusai: Qox2n2kK2pa[] = [];
@@ -58,7 +59,7 @@ function s2l2meDomaro( tere: TereK2pa, cx: number, cz: number, duono: number ): 
     if ( h < kma ) kma = h;
     if ( h > kmaMaks ) kmaMaks = h;
   }
-  return kmaMaks - kma <= K2PATEREDIFERENCO;
+  return kmaMaks - kma <= ( tere.hagaPlosteq ?? K2PATEREDIFERENCO );
 }
 
 export function s2l2meK2paTere( ptalu: Qox2n2kPtalu, kanto: number, kaq: number, tere: TereK2pa ): boolean {
@@ -103,6 +104,8 @@ export function s2l2meSekcioTere( tere: TereK2pa, ax: number, az: number, bx: nu
     if ( duono > 0o0 ) {
       if ( !s2l2meTerePunkto(tere, raqa + nx * duono, kaq + nz * duono) ) return false;
       if ( !s2l2meTerePunkto(tere, raqa - nx * duono, kaq - nz * duono) ) return false;
+      const hal6da = [ -duono, 0o0, duono ].map(k6ne => tere.l6da(raqa + nx * k6ne, kaq + nz * k6ne));
+      if ( Math.max(...hal6da) - Math.min(...hal6da) > K6H6HAGAPLOSTEQ ) return false;
     }
   }
   return true;

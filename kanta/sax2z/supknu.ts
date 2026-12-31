@@ -46,6 +46,7 @@ export interface Supknu {
   ku3aPaq( spec: VepaqSpec, kevTafkaq?: number ): void;
   eliriC2h2(): void;
   tlak2Supknu(): void;
+  saxeKata( raqa: number, kaq: number, c2w2q: number ): void;
 }
 
 export function kf2Supknu( hasukf2qani: SupknuHasukf2qani ): Supknu {
@@ -205,6 +206,18 @@ export function kf2Supknu( hasukf2qani: SupknuHasukf2qani ): Supknu {
       catahaq.position.copy(masax2z.raqa).add(new THREE.Vector3(0o0, 0o400, 0o1400));
     }
   }
+  // ⟨ j͑ʃᴜƨɜ ʌ ſɭᴜ ɭʃᴜ 📃 ⟩
+  function saxeKata( raqa: number, kaq: number, c2w2q: number ): void {
+    masax2z.supknu = "kata";
+    hakama.enabled = false;
+    masax2z.c2w2q = masax2z.catahaqC2w2q = c2w2q;
+    masax2z.celH6kuni = 0o440;
+    masax2z.raqa.set(raqa, l6da(raqa, kaq), kaq);
+    masax2z.surKOZU = true;
+    catahaq.position.set(raqa, masax2z.raqa.y + masax2z.t2banuL6da, kaq);
+    tlak2RezimanCatsiina();
+    tlak2Qox2n2k();
+  }
   ca12naSupknu.addEventListener("click", () => {
     tlak2Supknu();
     const pudal = masax2z.sukf2qitaSpec;
@@ -215,5 +228,5 @@ export function kf2Supknu( hasukf2qani: SupknuHasukf2qani ): Supknu {
   });
   tlak2RezimanCatsiina();
 
-  return { ku3aPaq, eliriC2h2, tlak2Supknu };
+  return { ku3aPaq, eliriC2h2, tlak2Supknu, saxeKata };
 }

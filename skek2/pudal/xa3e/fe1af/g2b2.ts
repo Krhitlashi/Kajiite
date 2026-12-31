@@ -2,10 +2,12 @@
 
 import * as THREE from "three";
 import { kf2HerbanKlinganCac2sex } from "../../../p6kpu/cac2sex/kxa-fe1af.js";
-import { KOZUS212GLSL, kozuHunastafUnihaqoxa } from "../../../p6kpu/kozu-s212.js";
+import { KOZUS212GLSL, KOZUXALGLSL, kozuHunastafUnihaqoxa, KAGANIPAL6 } from "../../../p6kpu/kozu-s212.js";
+import { skek2Unihaqoxa, SKEK2SAXE } from "../../../../kanta/nala/skek2-raqa.js";
 
 export const XA3EHAMASUROKVEM2 = 0o4;
 const XA3EHAMASUROKKA5IK = 0o130;
+const XA3ESKEK2KOZUNU = 0o4, XA3ESKEK2KOTO = 0o30, XA3ESKEK2KOBE = 0o200;
 
 interface TsiicaG2b2 {
   uStih2: THREE.IUniform;
@@ -36,7 +38,11 @@ export interface TsiicaTanek {
 }
 export const hatTsiicaTanek: TsiicaTanek[] = [];
 
-const XA3ETANEKP2SA = 0o300;
+const XA3ETANEKP2SA = 0o200;
+const XA3ETANEKSAXEP2SA = 0o140;
+// ɭʃɜ ᶅſɜ ʌ ſȷɔ ſᶘᴜʞ ⟅
+export const XA3ETOWOCAX2L = [ "tsiicaSefiniTowo", "tsiicaTsiikeTowo", "tsiicaSost2Towo", "tsiicaSost2SefiniTowo" ] as const;
+export const XA3ETOWOPLOSTEQ = 0o100;
 // j͑ʃ'ᴜ ı],ᴜ ſȷᴜ ʌ ſɟᴜ ɭʃᴜ ֭ſɭᴜȝ ⟅
 const XA3ETANEKVEPAT6 = 0o100;
 
@@ -52,6 +58,7 @@ export interface TsiicaPukekHasukf2qani {
   slafCax2l?: boolean;
   qoxaCax2l?: boolean;
   kozuBando?: boolean;
+  towoH6kuni?: readonly number[];
   l6da?: number;
   b6ke?: number;
   surok?: number;
@@ -78,8 +85,10 @@ export function kf2Xa3ePukek(plosteq = 0o12000,
   });
   if ( hasukf2qani?.slafCax2l ) pukek.defines = { ...pukek.defines, XA3ESLAFCAX2L: "" };
   if ( hasukf2qani?.qoxaCax2l ) pukek.defines = { ...pukek.defines, XA3EQOXACAX2L: "" };
-  const kozuBando = hasukf2qani?.kozuBando === true;
-  pukek.customProgramCacheKey = () => `xa3e${kozuBando ? "-kozu" : ""}${hasukf2qani?.slafCax2l ? "-slaf" : ""}${hasukf2qani?.qoxaCax2l ? "-qoxa" : ""}`;
+  const kozuBando = hasukf2qani?.kozuBando === true, towoH6kuni = hasukf2qani?.towoH6kuni;
+  if ( towoH6kuni ) pukek.defines = { ...pukek.defines, XA3ETOWO: "" };
+  const kf2Towo = ( p6zukani: number ): string => `vec4( ${towoH6kuni!.map(h6kuni => ( h6kuni * p6zukani ).toFixed(0o1)).join(", ")} )`;
+  pukek.customProgramCacheKey = () => `xa3e${kozuBando ? "-kozu" : ""}${hasukf2qani?.slafCax2l ? "-slaf" : ""}${hasukf2qani?.qoxaCax2l ? "-qoxa" : ""}${towoH6kuni ? "-towo" : ""}`;
   pukek.onBeforeCompile = ( s2k2p2ni ) => {
     s2k2p2ni.uniforms.uTsiicaStih2 = uStih2;
     s2k2p2ni.uniforms.uTsiicaCatahaq = uCatahaq;
@@ -91,6 +100,9 @@ export function kf2Xa3ePukek(plosteq = 0o12000,
     if ( kozuBando ) {
       s2k2p2ni.uniforms.uKozuHunastaf = kozuHunastafUnihaqoxa.hunastaf;
       s2k2p2ni.uniforms.uKozuXal = kozuHunastafUnihaqoxa.xal;
+      s2k2p2ni.uniforms.uKozuS2k6h6 = kozuHunastafUnihaqoxa.s2k6h6;
+      s2k2p2ni.uniforms.uSkek2H6kuni = skek2Unihaqoxa.h6kuni;
+      s2k2p2ni.uniforms.uSkek2Raqa = skek2Unihaqoxa.raqa;
     }
     s2k2p2ni.vertexShader = s2k2p2ni.vertexShader.replace(
       "#include <common>",
@@ -108,10 +120,32 @@ export function kf2Xa3ePukek(plosteq = 0o12000,
       #ifdef XA3EQOXACAX2L
         attribute vec3 tsiicaQoxaCax2l;
       #endif
-      ${kozuBando ? "varying vec3 vKozuRaqa;\nvarying float vKozuHunanu;" : ""}`
+      ${towoH6kuni ? `attribute vec4 tsiicaSefiniTowo;
+      attribute vec4 tsiicaTsiikeTowo;
+      attribute vec4 tsiicaSost2Towo;
+      attribute vec2 tsiicaSost2SefiniTowo;` : ""}
+      ${kozuBando ? `uniform sampler2D uSkek2H6kuni;\nuniform vec4 uSkek2Raqa;\nuniform vec4 uKozuS2k6h6;\nvarying vec3 vKozuRaqa;\nvarying float vKozuHunanu;\nvarying vec3 vTsiicaKaye;\n${KOZUXALGLSL}` : ""}`
     ).replace(
       "#include <begin_vertex>",
       `#include <begin_vertex>
+      ${kozuBando ? `vec3 tsiicaKata = vec3( transformed.x, 0.0, transformed.z );
+      ${towoH6kuni ? `tsiicaKata.xz -= tsiicaSefiniTowo.xy * ${XA3ETOWOPLOSTEQ}.0;` : ""}
+      #ifdef USE_INSTANCING
+        tsiicaKata = ( instanceMatrix * vec4( tsiicaKata, 1.0 ) ).xyz;
+      #endif
+      tsiicaKata = ( modelMatrix * vec4( tsiicaKata, 1.0 ) ).xyz;` : ""}
+      ${towoH6kuni ? `{
+        // ⟨ ɭʃɜ ᶅſɜ ʌ ſȷɔ ſᶘᴜʞ ⟅ 📃 ⟩
+        vec4 towoVem2 = smoothstep( ${kf2Towo(0o5/0o10)}, ${kf2Towo(0o1)},
+          vec4( distance( ( modelMatrix * instanceMatrix[ 3 ] ).xz, uTsiicaCatahaq ) ) );
+        float towoKobe = tsiicaTsiikeTowo.w * ${XA3ETOWOPLOSTEQ}.0;
+        float towoSefini = 1.0 + dot( towoVem2, vec4( ${0o1/0o10}, ${0o1/0o4}, ${0o5/0o10}, ${0o3/0o2} ) );
+        towoSefini *= towoKobe < ${0o1/0o2} ? 1.0 - towoVem2.y : towoKobe < ${0o3/0o2} ? 1.0 - towoVem2.z : towoKobe < ${0o5/0o2} ? 1.0 - towoVem2.w : 1.0;
+        vec2 towoKaye = tsiicaSefiniTowo.xy + tsiicaSefiniTowo.zw * towoVem2.x + tsiicaSost2SefiniTowo * towoVem2.y;
+        vec3 towoRaqa = tsiicaTsiikeTowo.xyz * towoVem2.x + tsiicaSost2Towo.xyz * towoVem2.y;
+        towoRaqa.xz += towoKaye * towoSefini - tsiicaSefiniTowo.xy;
+        transformed += towoRaqa * ${XA3ETOWOPLOSTEQ}.0;
+      }` : ""}
       {
         // ⟨ ſȷɔ ſᶘᴜʞ 📃 ⟩
         vec3 tsiicaN2k = transformed;
@@ -127,6 +161,25 @@ export function kf2Xa3ePukek(plosteq = 0o12000,
         float tsiicaH6w6 = 1.0 - smoothstep( uTsiicaTu5ekani * ${0o60 / 0o100}, uTsiicaTu5ekani, tsiicaH6kuni );
         // ⟨ ſȷƽᴜ ʃɔ 📃 ⟩
         if ( tsiicaH6w6 > 0.0 ) {
+          ${kozuBando ? `// ⟨ ſȷᴜɔ˞ ꞁȷ̀ᴜꞇ 📃 ⟩
+          float tsiicaXal = texture2D( uKozuXal, tsiicaKozunu.xz * ${0o1 / KAGANIPAL6} + ${0o1 / 0o2} ).z;
+          if ( tsiicaXal < ${0o2000}.0 ) {
+            vec2 tsiicaQan = tsiicaKata.xz * ${0o1 / 0o100};
+            float tsiicaFas = kozuXal( tsiicaQan ).z * ${0o1 / 0o100} - ${0o1}.0 - kozuWere( tsiicaQan * ${0o1 / 0o30} + ${0o11}.0 ) * ${0o10}.0
+              - ( kozuWere( tsiicaQan * ${0o1 / 0o7} ) - ${0o1 / 0o2} ) * ${0o3 / 0o2};
+            transformed.y *= smoothstep( ${-0o1 / 0o4}, ${0o5 / 0o4}, tsiicaFas );
+            transformed.y -= ( 1.0 - smoothstep( ${-0o1 / 0o2}, 0.0, tsiicaFas ) ) * ${XA3ESKEK2KOBE}.0;
+          }
+          // ⟨ ʃᴜ j͐ʃɹ j͑ʃᴜꞇ ʌ j͑ʃƽɔ ſɭɹ 📃 ⟩
+          float tsiicaSkek2 = texture2D( uSkek2H6kuni, ( tsiicaKata.xz - uSkek2Raqa.xy ) * uSkek2Raqa.z ).r * uSkek2Raqa.w - ${SKEK2SAXE} * uSkek2Raqa.w;
+          // ⟨ j͑ʃɹ ſɭэ ֭ſɭэ 📃 ⟩
+          if ( uKozuS2k6h6.z > 0.0 ) {
+            vec2 tsiicaPukaz = uKozuS2k6h6.z * ${0o1 / 0o2} - abs( tsiicaKata.xz - uKozuS2k6h6.xy - uKozuS2k6h6.z * ${0o1 / 0o2} );
+            tsiicaSkek2 = min( tsiicaSkek2, min( tsiicaPukaz.x, tsiicaPukaz.y ) + ${XA3ESKEK2KOTO}.0 );
+          }
+          transformed.y *= smoothstep( ${XA3ESKEK2KOZUNU}.0, ${XA3ESKEK2KOTO}.0, tsiicaSkek2 ) * tsiicaH6w6;
+          transformed.y -= ( 1.0 - smoothstep( 0.0, ${0o1 / 0o4}, tsiicaH6w6 ) ) * ${XA3ESKEK2KOBE}.0;
+          transformed.y -= ( 1.0 - smoothstep( ${-XA3ESKEK2KOZUNU}.0, ${XA3ESKEK2KOZUNU}.0, tsiicaSkek2 ) ) * ${XA3ESKEK2KOBE}.0;` : ""}
           float tsiicaK6liq = clamp( transformed.y / uTsiicaL6da, 0.0, 1.0 );
           #ifdef XA3ESLAFCAX2L
             transformed.y += dot( tsiicaSlafCax2l, transformed.xz );
@@ -165,13 +218,15 @@ export function kf2Xa3ePukek(plosteq = 0o12000,
             }
           #endif
         }
-        transformed *= tsiicaH6w6;
+        transformed *= ${kozuBando ? "sign( tsiicaH6w6 )" : "tsiicaH6w6"};
         ${kozuBando ? `vec4 kozuRaqa4 = vec4( transformed, 1.0 );
         #ifdef USE_INSTANCING
           kozuRaqa4 = instanceMatrix * kozuRaqa4;
         #endif
         vKozuRaqa = ( modelMatrix * kozuRaqa4 ).xyz;
-        vKozuHunanu = 0.0;` : ""}
+        vKozuHunanu = 0.0;
+        // ⟨ ɭʃᴜ j͐ʃ ʌ ſȷɔ ſᶘᴜʞ 📃 ⟩
+        vTsiicaKaye = mat3( instanceMatrix ) * vec3( -tsiicaSefiniTowo.y, 0.0, tsiicaSefiniTowo.x ) * ( uv.x - ${0o1 / 0o2} );` : ""}
       }`
     );
 
@@ -184,12 +239,17 @@ export function kf2Xa3ePukek(plosteq = 0o12000,
         uniform float uKozuHunastaf;
         varying vec3 vKozuRaqa;
         varying float vKozuHunanu;
+        varying vec3 vTsiicaKaye;
         float kKozuS212 = 0.0;
         ${KOZUS212GLSL}`
       ).replace(
         "#include <map_fragment>",
         `#include <map_fragment>
         kKozuS212 = kozuS212( vKozuRaqa );`
+      ).replace(
+        "#include <normal_fragment_begin>",
+        `#include <normal_fragment_begin>
+        normal = normalize( mat3( viewMatrix ) * ( vec3( 0.0, 1.0, 0.0 ) + vTsiicaKaye / max( length( vTsiicaKaye ), ${0o1 / 0o1000000} ) ) );`
       );
     }
   };
@@ -197,8 +257,13 @@ export function kf2Xa3ePukek(plosteq = 0o12000,
   return pukek;
 }
 
+// ⟨ ɽ͑ʃ'ᴜ ſ͕ɭᴜ ʌ ɭʃᴜ ֭ſɭᴜȝ 📃 ⟩
+export function k2reiFe1afCatahaq(raq: number, kaq: number): void {
+  for ( const g2b2 of hatTsiicaG2b2 ) ( g2b2.uCatahaq.value as THREE.Vector2 ).set(raq, kaq);
+}
+
 export function tlak2Fe1af(stih2: number, raq: number, kaq: number,
-  hasurok?: readonly TsiicaHamasurok[]): void {
+  hasurok?: readonly TsiicaHamasurok[], hasost2: readonly { raqa: number; kaq: number }[] = []): void {
   const vem2 = hasurok === undefined ? 0o0 : Math.min(hasurok.length, XA3EHAMASUROKVEM2);
   for ( let tom6K2fe = 0o0; tom6K2fe < hatTsiicaG2b2.length; tom6K2fe++ ) {
     const g2b2 = hatTsiicaG2b2[tom6K2fe];
@@ -222,7 +287,8 @@ export function tlak2Fe1af(stih2: number, raq: number, kaq: number,
   for ( let tom6K2fe = 0o0; tom6K2fe < hatTsiicaTanek.length; tom6K2fe++ ) {
     const tanek = hatTsiicaTanek[tom6K2fe];
     const raqH6kuni = tanek.raqKozunu - raq, kaqH6kuni = tanek.kaqKxa - kaq;
-    const h6kuniKcakca = raqH6kuni * raqH6kuni + kaqH6kuni * kaqH6kuni;
+    let h6kuniKcakca = raqH6kuni * raqH6kuni + kaqH6kuni * kaqH6kuni;
+    for ( const sost2 of hasost2 ) h6kuniKcakca = Math.min(h6kuniKcakca, ( tanek.raqKozunu - sost2.raqa ) ** 0o2 + ( tanek.kaqKxa - sost2.kaq ) ** 0o2);
     // j͑ʃɹ ɭʃɜ }ʃᴜ ʌ ſȷɔ ſᶘᴜʞ ⟅
     const plosteq = tanek.plosteq + tanek.ka5ik + 0o2 * XA3ETANEKVEPAT6;
     if ( h6kuniKcakca > plosteq * plosteq ) {
@@ -234,7 +300,7 @@ export function tlak2Fe1af(stih2: number, raq: number, kaq: number,
     let tanekKxe = 0o0;
     for ( let kek = 0o0; kek < tanek.hatanekH6kuni.length; kek++ ) {
       const h6kuni = tanek.hatanekH6kuni[kek] + tanek.ka5ik
-        + ( tanek.tanekKxe > kek ? -XA3ETANEKP2SA : XA3ETANEKP2SA );
+        + ( tanek.tanekKxe > kek ? XA3ETANEKSAXEP2SA : XA3ETANEKP2SA );
       if ( h6kuniKcakca > h6kuni * h6kuni ) tanekKxe = kek + 0o1;
     }
     if ( tanekKxe !== tanek.tanekKxe ) {

@@ -1,5 +1,6 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ſɭ,ɔ ſ͔ɭɔ }ʃꞇ 📃 ⧽≻
 
+import { tikTsiikeNala } from "../nala/mut6q-soza.js";
 import type { M7xEro } from "../../skek2/w2ta/m7x/hahunaq.js";
 import type { S2tani } from "../../skek2/qa12ke/b6tem2-kas2kanta.js";
 import { tsekeLaqazbolesai, sfx } from "../../skek2/bole/bole-s2t2bakano.js";
@@ -93,9 +94,10 @@ export function kf2Zegeni( hasukf2qani: ZegeniHasukf2qani ): Zegeni {
     }
     let kmaTsiike: S2tani | null = null;
     let kaj2H6kuni = KAJ2ALIRH6KUNI;
-    for ( const c of hat6keqSak ) {
-      const d = Math.hypot(c.x - masax2z.raqa.x, c.z - masax2z.raqa.z);
-      if ( d < kaj2H6kuni ) { kaj2H6kuni = d; kmaTsiike = c; }
+    for ( const kaj2Kek of hat6keqSak ) {
+      const tsiike = tikTsiikeNala(kaj2Kek.x, kaj2Kek.z, masax2z.raqa.x, masax2z.raqa.z);
+      const h6kuni = Math.hypot(tsiike.raqa - masax2z.raqa.x, tsiike.kaq - masax2z.raqa.z);
+      if ( h6kuni < kaj2H6kuni ) { kaj2H6kuni = h6kuni; kmaTsiike = kaj2Kek; }
     }
     if ( kmaTsiike ) {
       masax2z.surS2tani = kmaTsiike;

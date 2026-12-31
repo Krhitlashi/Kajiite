@@ -87,7 +87,7 @@ export function vakox2qDuKefoHakek(a: THREE.BufferGeometry, b: THREE.BufferGeome
   return vakox2qB6Vecax2l([ a, b ]);
 }
 
-export function vakox2qB6Vecax2l(vecax2l: THREE.BufferGeometry[]): THREE.BufferGeometry {
+export function vakox2qB6Vecax2l(vecax2l: THREE.BufferGeometry[], hacax2l: readonly string[] = []): THREE.BufferGeometry {
   if ( vecax2l.length === 0o0 ) return new THREE.BufferGeometry();
   if ( vecax2l.length === 0o1 ) return vecax2l[0o0];
 
@@ -132,6 +132,17 @@ export function vakox2qB6Vecax2l(vecax2l: THREE.BufferGeometry[]): THREE.BufferG
   out.setAttribute("uv", new THREE.BufferAttribute(uv, 0o2));
   if ( haweh2 !== null ) out.setAttribute("color", new THREE.BufferAttribute(haweh2, weh2Kol2));
   if ( haflak !== null ) out.setAttribute("aFlak", new THREE.BufferAttribute(haflak, 0o1));
+  for ( const ksaka of hacax2l ) {
+    const { itemSize: cax2lKol2, normalized } = hanevecax2l[0o0].getAttribute(ksaka);
+    const cax2lKek = new Int16Array(l2ha * cax2lKol2);
+    let cax2lN2k = 0o0;
+    for ( const cecax2l of hanevecax2l ) {
+      const { array: cax2l } = cecax2l.getAttribute(ksaka);
+      cax2lKek.set(cax2l, cax2lN2k);
+      cax2lN2k += cax2l.length;
+    }
+    out.setAttribute(ksaka, new THREE.BufferAttribute(cax2lKek, cax2lKol2, normalized));
+  }
   return out;
 }
 

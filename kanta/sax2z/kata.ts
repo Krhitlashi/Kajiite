@@ -2,7 +2,7 @@
 
 import * as THREE from "three";
 import { kf2KolizianQox2n2k } from "../nala/ksirani.js";
-import { l6da } from "../nala/mut6q-soza.js";
+import { tikKozuL6da, tsekeKozuTsasa } from "../nala/l6da-qoxa.js";
 import { xafanitapuH6kuni } from "../../skek2/pudal/hamaz.js";
 import type { Masax2z } from "./masax2z.js";
 
@@ -11,6 +11,19 @@ export type KsiraniQox2n2k = ReturnType<typeof kf2KolizianQox2n2k>;
 export interface PiedaNala {
   catahaq: THREE.PerspectiveCamera;
   hasap2: KsiraniQox2n2k;
+}
+
+const SOZAL6DA = 0o100;
+const CAK6LIQL6DA = 0o270;
+
+export interface KozuTeru { hal6da: number; cak6liq: number }
+
+// ⟨ ſɭɜ ſɭ,w ʌ j͐ʃэ ɭ(ᴜ 📃 ⟩
+export function kf2KozuTeru( hasap2: KsiraniQox2n2k, raqa: number, kaq: number, l6da: number ): KozuTeru {
+  const kozuL6da = Math.max(tikKozuL6da(raqa, kaq), hasap2.qakaj2TeruHal6da(raqa, kaq));
+  const k6h6L6da = hasap2.k6h6TeruHal6da(raqa, kaq);
+  if ( k6h6L6da > l6da + SOZAL6DA && k6h6L6da > kozuL6da + CAK6LIQL6DA && tsekeKozuTsasa(raqa, kaq) ) return { hal6da: kozuL6da, cak6liq: k6h6L6da };
+  return { hal6da: Math.max(kozuL6da, k6h6L6da), cak6liq: Infinity };
 }
 
 export interface PiedaS2k61o {
@@ -66,8 +79,8 @@ export function vaxafaKatamaCatahaq(piedaNala: PiedaNala, masax2z: Masax2z, t2ba
     masax2z.raqa.z + Math.cos(masax2z.catahaqC2w2q) * kameraH6kuni * kosTafkaq
   );
   if ( k2ta ) {
-    const { qakaj2TeruHal6da, k6h6TeruHal6da, kf2Kolizionsai } = hasap2;
-    const mut6qY = Math.max(l6da(catahaq.position.x, catahaq.position.z), qakaj2TeruHal6da(catahaq.position.x, catahaq.position.z), k6h6TeruHal6da(catahaq.position.x, catahaq.position.z));
+    const { kf2Kolizionsai } = hasap2;
+    const mut6qY = kf2KozuTeru(hasap2, catahaq.position.x, catahaq.position.z, masax2z.raqa.y).hal6da;
     if ( catahaq.position.y < mut6qY + 0o40 ) catahaq.position.y = mut6qY + 0o40;
     const koliziaRaqa = kf2Kolizionsai(catahaq.position.x, catahaq.position.z);
     catahaq.position.x = koliziaRaqa.x;

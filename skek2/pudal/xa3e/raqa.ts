@@ -1,6 +1,8 @@
 // ≺⧼ ſ͕ɭᴜ ʌ ɽ͑ʃ'ᴜ ſ͕ɭᴜ 📐 ⧽≻
 import * as THREE from "three";
 import { HASOZAQAQUN2 } from "./hasoza.js";
+import { tsekeGeneritaT6lima, tsekePlanedaMondo } from "../../../kanta/mut6q-havop2/3ohk2ni52sai.js";
+import { C2QTSIQ, S2K6H6PAL6 } from "../../../kanta/nala/s2k6h6.js";
 
 export class N2kKp6taf<Kek> {
   private haKekkozusai = new Map<number, Kek[]>();
@@ -83,6 +85,14 @@ export interface Cel2Raqa {
   ka5ikS2qena?: ( l6daP6zukani: number ) => number;
 }
 
+/* ſɟᴜ ɽ͑ʃ'ᴜ ſ͕ɭᴜ ʌ ŋᷠw ɭʃэȝ
+@returns ɽ͑ʃ'ᴜ ſ͕ɭᴜ */
+export function sakxoNalaRaqa( sakxoCasacakai: () => number ): { raq: number; kaq: number } | null {
+  if ( !tsekeGeneritaT6lima() ) return null;
+  const pal6 = tsekePlanedaMondo() ? S2K6H6PAL6 : 0o140000;
+  return { raq: C2QTSIQ[0o0] + sakxoCasacakai() * pal6, kaq: C2QTSIQ[0o1] + sakxoCasacakai() * pal6 };
+}
+
 export interface C23u { raq: number; kaq: number; ka5ik: number; }
 
 export function kf2C23uK6h6(vem2: number, raqaKa5ik: number,
@@ -91,6 +101,7 @@ export function kf2C23uK6h6(vem2: number, raqaKa5ik: number,
 ): C23u[] {
   const hatC23u: C23u[] = [];
   let hatsale1a = 0o0;
+  if ( tsekeGeneritaT6lima() ) vem2 *= 0o4;
   while ( hatC23u.length < vem2 && hatsale1a++ < 0o10000 ) {
     const tafkaq = sakxoCasacakai() * Math.PI * 0o2;
     const ka5ik = 0o4000 + ( raqaKa5ik - 0o4000 ) * Math.sqrt(sakxoCasacakai());
