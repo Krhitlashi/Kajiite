@@ -82,6 +82,14 @@ export const AIH: Record<string, string> = {
   // ⟪ ſɭэ ſᶘɔ 📃 ⟫
   "caxlefkakaiP2d2": "ſɭw ſ̀ȷᴜ ʌ ⺓ ʌ ŋᷠᴜ ɽ͑ʃ'ɔ ɽ͑ʃ'ɹ ⟅",
   "caxlefkakaiSunta": "j͑ʃwc̗ ɭʃᴜ ʌ ⺓ ʌ ŋᷠᴜ ɽ͑ʃ'ɔ ɽ͑ʃ'ɹ ⟅",
+  "gaqiz": "ſ͔ɭᴜ ſ͕ɭꞇƴ",
+  "gaqizKsaka": "ſɭɔ˞ᴜ ſɭᴜ",
+  "gaqizVem2": "ŋᷠᴜ j͑ʃᴜ ı],ɹƴ",
+  "gaqizKoc2k": "ſɭɜ ſɟɹƽ",
+  "fane": "ſȷᴜ }ʃɔ",
+  "faneXema": "ı],ɔ ŋᷠᴜ ʌ ſȷᴜ }ʃɔ ⟅",
+  "gaqizP2d2": "ſɭw ſ̀ȷᴜ ʌ ⺓ ʌ % ⟅",
+  "gaqizSunta": "j͑ʃwc̗ ɭʃᴜ ʌ ⺓ ʌ % ⟅",
 
   // ⟪ ŋᷠɜⅎᶗ‹ 📃 ⟫
   "m7xFok0": "ı],ꞇƽ ꞁȷ̀ᴜꞇ ʌ ſȷɜƽ v ſȷɹ ŋᷠᴜ j͑ʃᴜꞇ",

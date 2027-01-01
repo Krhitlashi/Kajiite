@@ -13,6 +13,7 @@ import { kf2S2k61o, pukxeiOxemaniVula } from "./vula.js";
 import { sax0baGrafika } from "./grafika.js";
 import { sax0baKix2, tlak2Kix2, type Kix2Ca3aq } from "./kix2-12na.js";
 import { KEV2FE } from "./kev2fe.js";
+import { vefalFane } from "./fane.js";
 import type { Bole } from "./bole.js";
 import { laqaziSargxaTlohk2nik2p2 } from "../tahaq/scena/3ohk2nik2p2.js";
 
@@ -170,7 +171,8 @@ document.getElementById("butKev2fe")?.addEventListener("click", () => {
   ruva.searchParams.set("bench", "1");
   window.location.href = ruva.toString();
 });
-if ( KEV2FE ) bokNala(certigiCxefanNala());
+const faneNala = KEV2FE ? certigiCxefanNala() : vefalFane();
+if ( faneNala ) bokNala(faneNala);
 else {
   const mal2Lafe = (): void => {
     const q2q = (): void => { q2qLafe().catch(() => { lafeKom2ni = null; }); };

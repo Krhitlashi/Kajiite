@@ -75,6 +75,14 @@ export const JA: Record<string, string> = {
 
   "caxlefkakaiP2d2": "誰かが加わりました。",
   "caxlefkakaiSunta": "誰かが去りました。",
+  "gaqiz": "マルチプレイ",
+  "gaqizKsaka": "あなたの名前",
+  "gaqizVem2": "プレイヤー",
+  "gaqizKoc2k": "未接続",
+  "fane": "招待リンクをコピー",
+  "faneXema": "招待リンクをコピーしました。",
+  "gaqizP2d2": "% が加わりました。",
+  "gaqizSunta": "% が去りました。",
 
   "m7xFok0": "フォクウマスア • シク",
   "m7xFok1": "フォクウマスア • ンアトウワ",

@@ -29,11 +29,12 @@ import { kf2CsaraKsirani } from "./csara-ksirani.js";
 import { kf2M7xKama } from "./m7x-kama.js";
 import { kf2Caq2qteKanta } from "../s2cel2f/caq2qte.js";
 import { hunaqVula } from "../s2cel2f/hunaq.js";
+import { sax0baGaqiz } from "../s2cel2f/gaqiz.js";
 
 import { kf2KolizianQox2n2k } from "../nala/ksirani.js";
 import { tikKozuL6da } from "../nala/l6da-qoxa.js";
 import { kxeBal2 } from "../mut6q-havop2/bal2-s2kanta.js";
-import { tikSaxeRaqa } from "../mut6q-havop2/3ohk2ni52sai.js";
+import { generitaS2bana, tikSaxeRaqa } from "../mut6q-havop2/3ohk2ni52sai.js";
 import { kf2Kagani } from "../tahaq/scena.js";
 import type { ScenaKanta } from "../tahaq/scena/hahunaq.js";
 import { k2fVeb6kekitaKobe, k2fHakacaKobe, kaltokOxemaniC2ta, mal2SohokPukek } from "../tahaq/kobe.js";
@@ -121,7 +122,8 @@ veb6qaiQena(qena);
 
 saxeVeb6qai();
 
-const caxlefkakai = kf2Caxlefkakai(qena, laqaziK61e, skakef);
+const caxlefkakai = kf2Caxlefkakai(qena, laqaziK61e, skakef, generitaS2bana() + "|" + bal2Qoxa);
+sax0baGaqiz(caxlefkakai, laqaziK61e);
 
 const hakama = new OrbitControls(catahaq, k2fcakuk.domElement);
 hakama.target.set(0o0, 0o200, 0o0);

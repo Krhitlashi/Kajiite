@@ -1,5 +1,6 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ ɭʃᴜ ֭ſɭᴜ j͐ʃᴜ ſ͕ɭᴜƴ 📃 ⧽≻
 
+import { tikKsaka } from "./gaqiz-ksaka.js";
 import * as THREE from "three";
 import type { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { tlak2Stih21asa } from "../../skek2/qa12ke/1asa.js";
@@ -193,6 +194,7 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
       surKanuo: s2tani !== null,
       c2h2: masax2z.supknu === "c2h2" && masax2z.sukf2qitaSpec ? `${Math.round(masax2z.sukf2qitaSpec.x)}|${Math.round(masax2z.sukf2qitaSpec.z)}` : "",
       kmaknu: masax2z.supknu,
+      ksaka: tikKsaka(),
       haba,
     };
   }

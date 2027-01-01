@@ -75,6 +75,14 @@ export const EN: Record<string, string> = {
 
   "caxlefkakaiP2d2": "Someone joined.",
   "caxlefkakaiSunta": "Someone left.",
+  "gaqiz": "Multiplayer",
+  "gaqizKsaka": "Your name",
+  "gaqizVem2": "Players",
+  "gaqizKoc2k": "Not connected",
+  "fane": "Copy invite link",
+  "faneXema": "Invite link copied.",
+  "gaqizP2d2": "% joined.",
+  "gaqizSunta": "% left.",
 
   "m7xPik0": "Shlef Piisu berry",
   "m7xFok0Lac2": "Lichen bread with duck baozi.",

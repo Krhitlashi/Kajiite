@@ -11,6 +11,7 @@ import { tsekePlanedaMondo } from "../mut6q-havop2/3ohk2ni52sai.js";
 import { tboS2k6h6 } from "../nala/s2k6h6.js";
 import type { S2k6h6Raqa } from "../nala/s2k6h6.js";
 import type { VejaqoS2k61o } from "./vejaqo.js";
+import { h2liKsakaTahaq, kf2KsakaTahaq, kobeHtml, vefalKsaka } from "./gaqiz-ksaka.js";
 
 export interface S2k61o {
   x: number;
@@ -24,12 +25,15 @@ export interface S2k61o {
   vejaqo: VejaqoS2k61o | null;
   surKanuo: boolean;
   c2h2: string;
+  ksaka: string;
   kmaknu: "kata" | "c2h2" | "h2se";
   haba: Readonly<SoqteMasukf2q>;
 }
 
 export interface Caxlefkakai {
   kxe: boolean;
+  haksaka: () => string[];
+  registriVasaka: ( vasaka: () => void ) => void;
   hate2: THREE.Group;
   sendi: ( vepaq: () => S2k61o ) => void;
   tahalaqaz: ( deltaTif: number, stih2: number ) => void;
@@ -58,9 +62,11 @@ interface HafeS2k61o {
   c2h2: string;
   kmaknu: "kata" | "c2h2" | "h2se";
   haba: string;
+  ksaka: string;
+  ksakaTahaq: THREE.Sprite | null;
 }
 
-export function kf2Caxlefkakai(qena: THREE.Scene, k2fK61e: ( k61e: string ) => void, skakef: ( ca3aq: string ) => string): Caxlefkakai {
+export function kf2Caxlefkakai(qena: THREE.Scene, k2fK61e: ( k61e: string ) => void, skakef: ( ca3aq: string ) => string, nalaCa3aq: string): Caxlefkakai {
   const hate2 = new THREE.Group();
   hate2.name = "caxlefkakai";
   qena.add(hate2);
@@ -75,6 +81,8 @@ export function kf2Caxlefkakai(qena: THREE.Scene, k2fK61e: ( k61e: string ) => v
   let habaCa3aq = "", habaKol2 = 0o0;
   let c2kGani: ReturnType<typeof setTimeout> | null = null;
   const hafeHate = new Map<string, HafeS2k61o>();
+  const vasakaOxemani: ( () => void )[] = [];
+  const vasaka = (): void => { for ( const kek of vasakaOxemani ) kek(); };
 
   function vepaqURLoxemani(): string[] {
     const oxemani: string[] = [];
@@ -96,8 +104,12 @@ export function kf2Caxlefkakai(qena: THREE.Scene, k2fK61e: ( k61e: string ) => v
   }
 
   function h2liHafeHate(): void {
-    for ( const hafe of hafeHate.values() ) hate2.remove(hafe.s2qena.hate);
+    for ( const hafe of hafeHate.values() ) {
+      k2reiKsaka(hafe, "");
+      hate2.remove(hafe.s2qena.hate);
+    }
     hafeHate.clear();
+    vasaka();
   }
 
   function ganiC2k(): void {
@@ -119,7 +131,9 @@ export function kf2Caxlefkakai(qena: THREE.Scene, k2fK61e: ( k61e: string ) => v
     const c2kOxemani = oxemani[oxemaniN2k];
     let c2kS2qena;
     try {
-      c2kS2qena = new WebSocket(c2kOxemani);
+      const ruva = new URL(c2kOxemani);
+      ruva.searchParams.set("nala", nalaCa3aq);
+      c2kS2qena = new WebSocket(ruva);
     } catch {
       oxemaniN2k++;
       ganiC2k();
@@ -132,6 +146,7 @@ export function kf2Caxlefkakai(qena: THREE.Scene, k2fK61e: ( k61e: string ) => v
       oxemaniN2k = 0o0;
       banaTif = 0o0;
       habaCa3aq = "";
+      vasaka();
     };
     c2kS2qena.onmessage = ( s2banani ) => vekoh6K61e(String(s2banani.data));
     c2kS2qena.onerror = () => { try { c2kS2qena.close(); } catch { /** j͑ʃɹ ɭʃɜ }ʃᴜ ʌ ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ſɭɹ ſןɹ ⟅ */ } };
@@ -155,10 +170,28 @@ export function kf2Caxlefkakai(qena: THREE.Scene, k2fK61e: ( k61e: string ) => v
       const hafe = hafeHate.get(k61e.id);
       if ( hafe ) {
         hafeHate.delete(k61e.id);
+        k2fKsakaK61e("Sunta", hafe.ksaka);
+        k2reiKsaka(hafe, "");
         hate2.remove(hafe.s2qena.hate);
-        k2fK61e(skakef("caxlefkakaiSunta"));
+        vasaka();
       }
     }
+  }
+
+  // k2fK61e ʌ innerHTML
+  function k2fKsakaK61e( ca3aq: "P2d2" | "Sunta", ksaka: string ): void {
+    k2fK61e(ksaka ? skakef("gaqiz" + ca3aq).replace("%", () => kobeHtml(ksaka)) : skakef("caxlefkakai" + ca3aq));
+  }
+
+  function k2reiKsaka( hafe: HafeS2k61o, ksaka: string ): void {
+    if ( ksaka === hafe.ksaka ) return;
+    hafe.ksaka = ksaka;
+    if ( hafe.ksakaTahaq ) {
+      hafe.s2qena.hate.remove(hafe.ksakaTahaq);
+      h2liKsakaTahaq(hafe.ksakaTahaq);
+    }
+    hafe.ksakaTahaq = ksaka ? kf2KsakaTahaq(ksaka) : null;
+    if ( hafe.ksakaTahaq ) hafe.s2qena.hate.add(hafe.ksakaTahaq);
   }
 
   function vefalKmaknu(kmaknuK61e: any): "kata" | "c2h2" | "h2se" {
@@ -203,12 +236,17 @@ export function kf2Caxlefkakai(qena: THREE.Scene, k2fK61e: ( k61e: string ) => v
         c2h2: s2k61oK61e.i || "",
         kmaknu: vefalKmaknu(s2k61oK61e.g),
         haba: "",
+        ksaka: "",
+        ksakaTahaq: null,
       };
       s2qena.hate.position.set(hafe.x, hafe.y, hafe.z);
       hafeHate.set(s2k61oK61e.id, hafe);
       hate2.add(s2qena.hate);
-      k2fK61e(skakef("caxlefkakaiP2d2"));
+      if ( s2k61oK61e.ne3ak2 !== true ) k2fKsakaK61e("P2d2", vefalKsaka(s2k61oK61e.k));
+      vasaka();
     }
+    const ksaka = vefalKsaka(s2k61oK61e.k);
+    if ( ksaka !== hafe.ksaka ) { k2reiKsaka(hafe, ksaka); vasaka(); }
     k2fHaba(hafe, s2k61oK61e);
     hafe.tafkaq = s2k61oK61e.r ?? hafe.tafkaq;
     hafe.x = s2k61oK61e.x; hafe.y = s2k61oK61e.y; hafe.z = s2k61oK61e.z;
@@ -240,6 +278,7 @@ export function kf2Caxlefkakai(qena: THREE.Scene, k2fK61e: ( k61e: string ) => v
       n: HATAHALAQAZHAXE.indexOf(tsekeTahalaqazHaxe(s2k61o)),
       j: vejaqo ? [ vejaqo.l6da, vejaqo.pukaz, vejaqo.raqa.ka5ik, ...vejaqo.raqa.s2sabo ].map(qoxa) : undefined,
       i: s2k61o.c2h2,
+      k: s2k61o.ksaka || undefined,
       g: s2k61o.kmaknu === "c2h2" ? "i" : s2k61o.kmaknu === "h2se" ? "o" : "w",
       v: haba.soqteK2fe,
       h: haba.hatsaqK2fe,
@@ -295,5 +334,10 @@ export function kf2Caxlefkakai(qena: THREE.Scene, k2fK61e: ( k61e: string ) => v
 
   kf2C2k();
 
-  return { get kxe() { return kxe; }, hate2, sendi, tahalaqaz, kobe };
+  return {
+    get kxe() { return kxe; },
+    haksaka: () => [ ...hafeHate.values() ].map(hafe => hafe.ksaka),
+    registriVasaka: kek => { vasakaOxemani.push(kek); },
+    hate2, sendi, tahalaqaz, kobe,
+  };
 }

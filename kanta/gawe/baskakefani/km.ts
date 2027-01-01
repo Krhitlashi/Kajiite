@@ -75,6 +75,14 @@ export const KM: Record<string, string> = {
 
   "caxlefkakaiP2d2": "នរណាម្នាក់បានចូលរួម។",
   "caxlefkakaiSunta": "នរណាម្នាក់បានចាកចេញ។",
+  "gaqiz": "អ្នកលេងច្រើន",
+  "gaqizKsaka": "ឈ្មោះរបស់អ្នក",
+  "gaqizVem2": "អ្នកលេង",
+  "gaqizKoc2k": "មិនបានភ្ជាប់",
+  "fane": "ចម្លងតំណអញ្ជើញ",
+  "faneXema": "បានចម្លងតំណអញ្ជើញ។",
+  "gaqizP2d2": "% បានចូលរួម។",
+  "gaqizSunta": "% បានចាកចេញ។",
 
   "m7xFok0": "ផុកិមាសឺ • ឆីក",
   "m7xFok1": "ផុកិមាសឺ • ងាតិវា",

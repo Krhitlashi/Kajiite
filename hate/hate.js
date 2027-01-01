@@ -1,5 +1,6 @@
 // ≺⧼ ſɭᴜ ſןᴜ , ſɭэ ɭʃᴜ 🖧 ⧽≻
 import { createServer } from "http";
+import { existsSync } from "fs";
 import { readFile } from "fs/promises";
 import { join, extname, normalize } from "path";
 import { fileURLToPath } from "url";
@@ -18,11 +19,14 @@ const MIMEP2SA = {
   ".png":  "image/png",
   ".svg":  "image/svg+xml",
   ".map":  "application/json",
+  ".webp": "image/webp",
+  ".jpg":  "image/jpeg",
+  ".ico":  "image/x-icon",
 };
 
 // ⟪ ſɭэ ɭʃᴜ , ſɭэ ɭʃᴜ , ⟅ ſɭᴜ ſןᴜ , ſɭэ ɭʃᴜ , 📃 ⟫
 const SEMAHazace = new Set([
-  "index.html", "haxek2p2.css", "tahaq.png", "tahaq.webp",
+  "index.html", "haxek2p2.css", "tahaq.png", "tahaq.webp", "f4n0.webp",
   "kanta", "skek2", "caht2", "dist",
 ]);
 
@@ -36,9 +40,13 @@ function s2l2meHazace( hazace ) {
 }
 
 const hate = createServer(async (vetace, vepaq) => {
-  let vetaceRuva = ( vetace.url === "/" ? "/index.html" : vetace.url ).split("?")[0o0];
+  let vetaceRuva;
+  try { vetaceRuva = decodeURIComponent(vetace.url.split("?")[0o0]); } catch { vepaq.writeHead(0o620); vepaq.end(); return; }
+  if ( vetaceRuva === "/" ) vetaceRuva = "/index.html";
 
-  const hazace = normalize(join(HAZACE, vetaceRuva.replace(/^\//, "")));
+  const vop2Ruva = vetaceRuva.replace(/^\//, "");
+  const distHazace = normalize(join(HAZACE, "dist", vop2Ruva));
+  const hazace = s2l2meHazace(distHazace) && existsSync(distHazace) ? distHazace : normalize(join(HAZACE, vop2Ruva));
   if ( !s2l2meHazace(hazace) ) { vepaq.writeHead(0o623); vepaq.end("ſןɔ ʌ ɭʃэ ɽ͑ʃ'ɔ ⟅"); return; }
   try {
     const k2feHavop2 = await readFile(hazace);

@@ -75,6 +75,14 @@ export const EO: Record<string, string> = {
 
   "caxlefkakaiP2d2": "Iu aliĝis.",
   "caxlefkakaiSunta": "Iu foriris.",
+  "gaqiz": "Plurludanta",
+  "gaqizKsaka": "Via nomo",
+  "gaqizVem2": "Ludantoj",
+  "gaqizKoc2k": "Ne konektita",
+  "fane": "Kopii invitligilon",
+  "faneXema": "Invitligilo kopiita.",
+  "gaqizP2d2": "% aliĝis.",
+  "gaqizSunta": "% foriris.",
 
   "m7xPik0": "Pusŝlefo-bero",
   "m7xFok0Lac2": "Pano el likeno kun anasa baozi.",
