@@ -23,7 +23,7 @@ import { TAHALAQAZHUNAQSAK } from "./hamaz/tahalaqaz-hunaq.js";
 import type { TahalaqazHunaq } from "./hamaz/tahalaqaz-hunaq.js";
 import type { TahalaqazS2k61o } from "./hamaz/tahalaqaz.js";
 
-export { kataTahalaqaz, kataKaj2, kataH6kuni, vefalNascePal6, xafanitapuH6kuni, VEJAQOH6KUNI, VEJAQOJUFU, VEJAQOPUKAZL6DA, vejaqoPukazH6kuni } from "./hamaz/tahalaqaz.js";
+export { kataTahalaqaz, kataKaj2, kataH6kuni, saxeGeq, vefalNascePal6, xafanitapuH6kuni, VEJAQOH6KUNI, VEJAQOJUFU, VEJAQOPUKAZL6DA, vejaqoPukazH6kuni } from "./hamaz/tahalaqaz.js";
 export type { TahalaqazHaku1o } from "./hamaz/tahalaqaz.js";
 
 const N2K1AQVEK2FE = 0o20;

@@ -61,7 +61,7 @@ export const OxemaniHunaqCsaRa: Record<string, { ksaka: string; weh2: string }> 
   s2kaj2:        { ksaka: "ſᶘᴜ j͑ʃᴜ ｡ ſɭᴜ 🛶",      weh2: "#c8b890" },
   spacosxipo:   { ksaka: "ſɭᴜ j͑ʃɔ ı],ᴜƴ 🛰️", weh2: "#d8b068" },
 };
-const OxemaniBestoHunaqCsaRa = [ "Liixkupukai", "Liixcaxlefai", "Pleŭrobrakia", "Tq2wa", "Tolxu" ];
+const OxemaniBestoHunaqCsaRa = [ "Liixkupukai", "Liixcaxlefai", "Pleŭrobrakia", "Tq2wa", "Tolxu", "Phane", "Pha3e", "Liixkozusai", "Tbohu", "Tq2wak6sisai" ];
 const OxemaniHasoqteCsaRa = [ "ſɭɜ ɭʃᴜ", "ſɭэ ſ͕ɭᴜ", "ſɭᴜ ſןɜ", "ſɟᴜ ꞁȷ̀ᴜ", "ſᶘᴜ j͑ʃᴜ", "j͑ʃɹ ı],w", "ſᶘꞇ ɭl̀ɔ", "ſɭɜ ı],ᴜ", "ſɭᴜ ſןᴜ", "ſᶘᴜ j͑ʃᴜ ʌ ſɭɜ" ];
 const OxemaniKanuoHaxeCsaRa = [ "ſɭɜ ſɭᴜ", "ſɭᴜ ſןɜ" ];
 

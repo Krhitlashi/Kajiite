@@ -17,6 +17,7 @@ import { vepaqCakeQoxaKefou, vepaqCetkuQoxaKefou } from "../pudal/xa3e/ha1ake.js
 import { vepaqXa3eQoxaKefou } from "../pudal/xa3e/fe1af/fe1af-kek.js";
 import { kf2Xa3ePukek } from "../pudal/xa3e/fe1af/g2b2.js";
 import { vepaqHac6xS2ks7Qoxa } from "../pudal/xa3e/hac6x.js";
+import { kf2P61uPukek, vepaqP61uQoxa } from "../pudal/xa3e/hap61u.js";
 import { kf2F2maPukek, vepaqF2maSoqQoxa, vepaqFe1afSoqQoxa, vepaqXcabeSoqQoxa } from "../pudal/xa3e/haf2ma.js";
 
 export interface K2n2niKek { cecax2l: THREE.BufferGeometry; pukek: THREE.Material; }
@@ -108,6 +109,7 @@ const HAK2N2NI: Record<string, [ vepaqKek: () => K2n2niKek[], kozunu: number, ko
   pudalC6x: [ () => [ { cecax2l: vepaqHac6xS2ks7Qoxa(), pukek: new THREE.MeshStandardMaterial({ map: kf2MuskanCac2sex(), roughness: 0o1 }) } ], 0o30, 0o60 ],
   pudalF2mafe1afai: [ () => [ { cecax2l: vepaqFe1afSoqQoxa(), pukek: kf2F2maPukek(kf2TokF2maCac2sex()) } ], 0o7/0o10, 0o14/0o10 ],
   "pudalF2manl'asai": [ () => [ { cecax2l: vepaqF2maSoqQoxa(), pukek: kf2F2maPukek(kf2FolisanLikenanCac2sex()) } ], 0o7/0o10, 0o14/0o10 ],
+  pudalP61uf2masai: [ () => [ { cecax2l: vepaqP61uQoxa(), pukek: kf2P61uPukek() } ], 0o3/0o10, 0o7/0o10 ],
   pudalF2mac6xai: [ () => [ { cecax2l: vepaqXcabeSoqQoxa(), pukek: kf2F2maPukek(kf2XcabenLikenanCac2sex()) } ], 0o7/0o10, 0o14/0o10 ],
 };
 

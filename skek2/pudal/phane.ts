@@ -2,6 +2,7 @@
 
 import * as THREE from "three";
 import type { Paga, PudalCaceme } from "./pudal-hahunaq.js";
+import { tlak2GeqSoq } from "./sap2kakai.js";
 import { HKOWEH2, kf2HkoPukek, kf2HkoTanekPukek } from "./hko-weh2.js";
 import {
   QOXAPAL6, HKOVESEFESTAF, kf2HkoTanek, kf2HkoTanekQan2k, kf2QoxaC2k, kf2QoxaCibe, kf2QoxaSost2,
@@ -113,4 +114,6 @@ export function vepaqCaceme(): PudalCaceme {
   };
 }
 
-export function tlak2Phane( _paga: Paga, _stih2Vem2: number ): void {}
+export function tlak2Phane( paga: Paga, _stih2Vem2: number ): void {
+  tlak2GeqSoq(paga);
+}

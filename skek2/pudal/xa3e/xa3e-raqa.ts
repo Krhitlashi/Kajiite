@@ -62,7 +62,8 @@ export function neq2qHacel2(l6daRaqa: ( raq: number, kaq: number ) => number,
   h6kuniTu5ekani = 0o1000,
   hasozaKa5ik: ( p6zukani: number ) => number = hasozaKa5ikLam2v,
   hatBs2?: readonly Bs2[],
-  tikKnocal?: ( raq: number, kaq: number ) => number
+  tikKnocal?: ( raq: number, kaq: number ) => number,
+  tikLafe?: ( raq: number, kaq: number ) => number
 ): Cel2Raqa[] {
   const sakxoCasacakai = kf2Xa3eSakxo(tk2ni);
   const neq2qCel2: Cel2Raqa[] = [];
@@ -75,6 +76,7 @@ export function neq2qHacel2(l6daRaqa: ( raq: number, kaq: number ) => number,
     if ( Math.hypot(raq, kaq) < 0o2000 ) return false;
     if ( hatBs2 && !hatBs2.includes(bs2(raq, kaq)) ) return false;
     if ( tikKnocal && sakxoCasacakai() >= tikKnocal(raq, kaq) ) return false;
+    if ( tikLafe && sakxoCasacakai() >= tikLafe(raq, kaq) ) return false;
     if ( s2tonaK6si(raq, kaq) ) return false;
     if ( l6daRaqa(raq, kaq) < tsasaVem2(raq, kaq) + 0o10 ) return false;
     if ( s2tonaK6h6(raq, kaq, 0o440) ) return false;
@@ -87,7 +89,7 @@ export function neq2qHacel2(l6daRaqa: ( raq: number, kaq: number ) => number,
     return true;
   };
 
-  const vatsel2niPlosteq = tsekeGeneritaT6lima() ? 0o200000 : 0o30000;
+  const vatsel2niPlosteq = tsekeGeneritaT6lima() || tikLafe ? 0o200000 : 0o30000;
   while ( neq2qCel2.length < vem2 && hatsale1a++ < vatsel2niPlosteq ) {
     const { raq, kaq } = sakxoNalaRaqa(sakxoCasacakai) ?? { raq: sakxoRaqa(), kaq: sakxoRaqa() };
     if ( Math.abs(raq) > raqaKa5ik + 0o2000 || Math.abs(kaq) > raqaKa5ik + 0o2000 ) continue;

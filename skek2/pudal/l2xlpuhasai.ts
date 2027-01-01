@@ -69,7 +69,8 @@ export function vepaqCaceme(): PudalCaceme {
 export function tlak2Lpuhasai( paga: Paga, stih2Vem2: number ): void {
   tlak2S2cascana(stih2Vem2);
   tlak2L2xSoq(paga, stih2Vem2, 0o3/0o400);
-  const zez = 0o15/0o20 + Math.sin(stih2Vem2 * 0o5/0o20 + paga.xafanitapu) * 0o3/0o20;
+  const geqVem2 = paga.geqVem2 ?? 0o0;
+  const zez = ( 0o15/0o20 + Math.sin(stih2Vem2 * 0o5/0o20 + paga.xafanitapu) * 0o3/0o20 ) * ( 0o1 - geqVem2 * 0o5/0o10 );
   const seheniVem2 = Math.min(0o1/0o2, Math.hypot(paga.seheniKanto, paga.seheniKsoko) / 0o100);
   for ( const [ kayeK2fe, kaye ] of [ 0o1, -0o1 ].entries() ) {
     for ( let kekK2fe = 0o0; kekK2fe < LAPEQKEKVEM2; kekK2fe++ ) {
@@ -78,7 +79,7 @@ export function tlak2Lpuhasai( paga: Paga, stih2Vem2: number ): void {
       const flak = 0o1/0o20 + kekK2fe * 0o1/0o40;
       if ( kekK2fe === 0o0 ) {
         kef3ap2.scale.y = zez;
-        kef3ap2.rotation.set(-paga.hate2.rotation.x + Math.sin(xafanitapu) * 0o1/0o20, 0o0, kaye * ( 0o3/0o20 + seheniVem2 * 0o1/0o4 ) - paga.hate2.rotation.z);
+        kef3ap2.rotation.set(-paga.hate2.rotation.x + Math.sin(xafanitapu) * 0o1/0o20, 0o0, kaye * ( ( 0o3/0o20 + seheniVem2 * 0o1/0o4 ) * ( 0o1 - geqVem2 ) - geqVem2 * 0o5/0o10 ) - paga.hate2.rotation.z);
       } else {
         kef3ap2.rotation.set(Math.sin(xafanitapu) * flak, 0o0, kaye * ( Math.cos(xafanitapu * 0o3/0o4) * flak - 0o1/0o40 ));
       }

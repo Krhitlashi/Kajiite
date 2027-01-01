@@ -188,6 +188,7 @@ export function tlak2Tolxu( paga: Paga, stih2Vem2: number, stih2: number ): void
   paga.hate2.rotation.set(0o0, paga.c2w2q, 0o0);
   k2reiHanasce(paga.ha3ap2, tolxu.vepat6, kf2Vem2(paga.k6taVem2), kf2Vem2(paga.b6), stih2Vem2 + paga.xafanitapu);
   const ct2kXafanitapu = stih2Vem2 * 0o1/0o2 + paga.xafanitapu * 0o2;
-  paga.ha3ap2[0o1].rotation.set(0o1/0o20 + Math.sin(ct2kXafanitapu) * 0o1/0o10, Math.sin(ct2kXafanitapu * 0o3/0o4) * 0o1/0o10, 0o0);
+  const geqVem2 = paga.geqVem2 ?? 0o0;
+  paga.ha3ap2[0o1].rotation.set(0o1/0o20 + Math.sin(ct2kXafanitapu) * 0o1/0o10 + geqVem2 * ( 0o3/0o20 + Math.sin(stih2Vem2 * 0o3/0o2) / 0o10 ), Math.sin(ct2kXafanitapu * 0o3/0o4) * 0o1/0o10, 0o0);
   paga.ha3ap2[0o2].rotation.x = Math.sin(ct2kXafanitapu * 0o5/0o4) * 0o1/0o10;
 }

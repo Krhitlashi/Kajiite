@@ -62,7 +62,7 @@ const HACAX2LVEM2 = 0o400;
 const TSIIKEH6KUNI = 0o20;
 const FU36KA5IK = 0o40;
 const FU36CAF2KP6ZUK = 0o1/0o4;
-const KOLINI = /^(slaf|tok2q|pudalF2ma|pudalC6x)/;
+const KOLINI = /^(slaf|tok2q|pudalF2ma|pudalP61u|pudalC6x)/;
 
 const QOXA = new THREE.Matrix4(), HETAQOXA = new THREE.Matrix4().makeScale(0o0, 0o0, 0o0);
 const N2K = new THREE.Vector3(), P6ZUKANI = new THREE.Vector3(), TAFKAQ = new THREE.Quaternion(), SOST2 = new THREE.Vector3();

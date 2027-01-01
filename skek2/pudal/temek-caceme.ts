@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { kf2HkoTanek, kf2QoxaCibe, type QoxaSak } from "./qoxa-caceme.js";
 import { kf2CerukTanek, kf2Cet2Ka5ik, kf2CibeQoxa, kf2KacaQoxa, kf2SakVem2, kf2T2banuQoxa, kf2TamceS2karanu, kf2TokQoxa,
   vakox2q3ap2Kek, vepaq3ap2Hate, vepaq3ap2Kek, type Hate3ap2, type Kef3ap2, type N2kKa5ik, type S2karanuRuva } from "./3ap2-qoxa.js";
-import { kf2TanekPukek, kf2TanekTahaq, TEMEKWEH2 } from "./tanek-haweh2.js";
+import { kf2TanekPukek, kf2TanekTahaq, TEMEKQACEL2SAIWEH2, TEMEKWEH2, type TanekVesefestaf } from "./tanek-haweh2.js";
 
 // ⟨ j͑ʃɜȝ ʌ j͑ʃᴜƽ 📃 ⟩
 const HASAK: QoxaSak[] = kf2QoxaCibe([
@@ -130,17 +130,61 @@ function kf2Hapat6(): THREE.BufferGeometry[] {
   }));
 }
 
-let temekKekVop2: { qoxa: THREE.BufferGeometry; pukek: THREE.Material } | null = null;
+// ⟨ ſɟɔ j͐ʃɹ ʌ j͑ʃɔ ɭʃɔ ŋᷠɔƽ 📃 ⟩
+export type TemekPudal = "temek" | "temekqacel2sai";
+const QACEL2SAI = { tsog2: 0o3/0o4, tsog2Ksoko: 0o1/0o10, nar2sa: -0o15/0o100, nar2saPal6: 0o7/0o4 };
 
-export function vepaqTemekCaceme(): Hate3ap2 {
-  temekKekVop2 ??= {
+function kf2Qacel2saiN2k( n2k: THREE.Vector3 ): THREE.Vector3 {
+  const { tsog2, tsog2Ksoko, nar2sa, nar2saPal6 } = QACEL2SAI;
+  if ( n2k.z < nar2sa ) return n2k.setZ(nar2sa + ( n2k.z - nar2sa ) * nar2saPal6);
+  const tsog2H6kuni = Math.max(0o0, Math.abs(n2k.x) - TOHTE);
+  return n2k.set(Math.sign(n2k.x) * ( Math.abs(n2k.x) - tsog2H6kuni * ( 0o1 - tsog2 ) ), n2k.y,
+    n2k.z * ( 0o1 + THREE.MathUtils.smoothstep(tsog2H6kuni, 0o0, 0o1/0o10) * tsog2Ksoko ));
+}
+
+function kf2Qacel2saiQoxa( qoxa: THREE.BufferGeometry ): THREE.BufferGeometry {
+  const haxekuxa = qoxa.getAttribute("position"), n2k = new THREE.Vector3();
+  for ( let n2kK2fe = 0o0; n2kK2fe < haxekuxa.count; n2kK2fe++ ) {
+    kf2Qacel2saiN2k(n2k.fromBufferAttribute(haxekuxa, n2kK2fe));
+    haxekuxa.setXYZ(n2kK2fe, n2k.x, n2k.y, n2k.z);
+  }
+  return qoxa;
+}
+
+function kf2Qacel2sai3ap2(): Kef3ap2[] {
+  const haxaqadi: THREE.Vector3[] = [], hap2sadi: THREE.Vector3[] = [];
+  return HAKEF3AP2.map(( { n2k, hat }, k2fe3ap2 ) => {
+    haxaqadi[k2fe3ap2] = new THREE.Vector3(...n2k);
+    if ( hat !== undefined ) haxaqadi[k2fe3ap2].add(haxaqadi[hat]);
+    hap2sadi[k2fe3ap2] = kf2Qacel2saiN2k(haxaqadi[k2fe3ap2].clone());
+    const sost2 = hap2sadi[k2fe3ap2].clone();
+    if ( hat !== undefined ) sost2.sub(hap2sadi[hat]);
+    return { n2k: [ sost2.x, sost2.y, sost2.z ], hat };
+  });
+}
+
+interface TemekKekVop2 { qoxa: THREE.BufferGeometry; pukek: THREE.Material; hakef3ap2: readonly Kef3ap2[]; }
+const HATEMEKKEKVOP2 = new Map<TemekPudal, TemekKekVop2>();
+
+function kf2TemekKekVop2( pudal: TemekPudal ): TemekKekVop2 {
+  const qacel2sai = pudal === "temekqacel2sai";
+  const haweh2: readonly TanekVesefestaf[] = qacel2sai ? TEMEKQACEL2SAIWEH2 : TEMEKWEH2;
+  const temekKekVop2 = {
+    hakef3ap2: qacel2sai ? kf2Qacel2sai3ap2() : HAKEF3AP2,
     qoxa: vakox2q3ap2Kek([
       vepaq3ap2Kek(kf2CibeQoxa(0o70, 0o40, kf2SoqN2k, 0o0, ( p6zukani, tafkaq ) => kf2SoqTanek(kf2SoqN2k(p6zukani, tafkaq))), kf2SoqS2karanu),
       kf2Tsog2(0o1), kf2Tsog2(-0o1), kf2Nar2sa(), ...kf2Ct2k(), ...kf2Hapat6(),
     ]),
-    pukek: kf2TanekPukek(kf2TanekTahaq(TEMEKWEH2)),
+    pukek: kf2TanekPukek(kf2TanekTahaq(haweh2)),
   };
-  const caceme = vepaq3ap2Hate(HAKEF3AP2, [ temekKekVop2 ]);
+  if ( qacel2sai ) kf2Qacel2saiQoxa(temekKekVop2.qoxa);
+  HATEMEKKEKVOP2.set(pudal, temekKekVop2);
+  return temekKekVop2;
+}
+
+export function vepaqTemekCaceme( pudal: TemekPudal = "temek" ): Hate3ap2 {
+  const temekKekVop2 = HATEMEKKEKVOP2.get(pudal) ?? kf2TemekKekVop2(pudal);
+  const caceme = vepaq3ap2Hate(temekKekVop2.hakef3ap2, [ temekKekVop2 ]);
   k2reiTsog2(caceme.ha3ap2, 0o1/0o10, 0o0, 0o0);
   return caceme;
 }

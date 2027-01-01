@@ -298,7 +298,7 @@ export function tlak2JosceNalaPaga( paga: Paga, stih2Vem2: number ): void {
   const stih2H6kuni = Math.max(0o0, Math.min(0o1/0o10, stih2Vem2 - nala.stih2));
   nala.stih2 = stih2Vem2;
   tlak2Xaqadi(nala, stih2H6kuni);
-  tlak2Josce(paga.hate2, stih2Vem2, nala.xaqadi === "cap2" ? 0o0 : nala.xaqadi === "puha" ? 0o2 : 0o1);
+  tlak2Josce(paga.hate2, stih2Vem2, nala.xaqadi === "cap2" ? ( nala.tif > 0o1 && nala.tif < nala.tifVem2 - 0o1 ? 0o3 : 0o0 ) : nala.xaqadi === "puha" ? 0o2 : 0o1);
   k2reiPagaRaqa(paga, Math.min(0o1, stih2H6kuni * 0o14));
 }
 

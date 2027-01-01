@@ -7,6 +7,7 @@ import { SOQHUNAQSAK } from "./soqhunaq.js";
 import type { SoqHavecax2l } from "./soqhunaq.js";
 import { vefalVu, s2karanuVem2, xafani } from "./han2k.js";
 import { HAKULA, vefalPabokN2k, type KulaQaroxema } from "./kula-qaroxema.js";
+import { TAMAL6DA, TAMAPAL6 } from "./tama.js";
 import { KFEZTAMA, kf2Kfez } from "./kfez.js";
 import { HUNAQKNECEB6KA, HUNAQKNECEJUFU, HUNAQKNECESEFINI, HUNAQKTOP2B6KA, HUNAQKTOP2KE1E, HUNAQKTOP2L6DA, HUNAQKULA, HUNAQNASCEL6DA, HUNAQPAT6SEFINI, HUNAQSACA, HUNAQTAFKNECEFLAK, HUNAQWOPOKE1E,
   TAHALAQAZHUNAQKOTO, TAHALAQAZKULA, TAHALAQAZKULATABE, TAHALAQAZQUN2, TAHALAQAZTABE, TAHALAQAZVEJAQO, vefalKataHunaq } from "./tahalaqaz-hunaq.js";
@@ -30,6 +31,15 @@ export interface TahalaqazHaku1o {
   vejaqoKa5ik?: number;
   vejaqoS2sabo?: readonly [ number, number ];
   s2xuru?: boolean;
+}
+
+export interface GeqS2k61o {
+  kox2q: THREE.Object3D;
+  kap2: THREE.Vector3;
+  pal6: number;
+  kek: number;
+  tla: boolean;
+  stih2: number;
 }
 
 export interface TahalaqazS2k61o {
@@ -63,6 +73,10 @@ export interface TahalaqazS2k61o {
   kfezKanto: number;
   kfezKantoVem2: number;
   w6qa: number;
+  geq: GeqS2k61o | null;
+  geqVem2: number;
+  geqWopo: number;
+  geqW6qa: number;
 }
 
 // ⟨ ŋᷠᴜƴ ʌ }ʃɹƽ 📃 ⟩
@@ -85,6 +99,7 @@ export function kf2TahalaqazS2k61o(): TahalaqazS2k61o {
     raqaKozunu: new THREE.Vector3(), raqaH6kuni: new THREE.Vector3(), raqaC2w2q: 0o0, raqaStih2: 0o1, raqaCa3aq: false,
     vejaqoL6da: 0o0, vejaqoPukaz: 0o0, vejaqoKa5ik: VEJAQOKA5IK, vejaqoS2sabo: [ 0o0, 0o0 ],
     kfezXafanitapu: 0o0, kfezVem2: 0o0, kfezKanto: 0o1, kfezKantoVem2: 0o1, w6qa: 0o0,
+    geq: null, geqVem2: 0o0, geqWopo: 0o0, geqW6qa: 0o0,
   };
 }
 
@@ -187,7 +202,7 @@ function k2fNasceFlak( puvecet2: Float32Array, kek: number, sefi: number, l6da: 
   puvecet2[saxeni + TIKPAT6] = tikTafkaq;
 }
 
-function k2fKneceFlak( puvecet2: Float32Array, kek: number, sefi: number, l6da: number, jufu: number, basabo: number ): void {
+function k2fKneceFlak( puvecet2: Float32Array, kek: number, sefi: number, l6da: number, jufu: number, basabo: number, tamaH6kuni = 0o0 ): void {
   const saxeni = c2w2qSaxeni(kek), c2w2q = kek === 0o0 ? -0o1 : 0o1;
   FLAKKTOP2.setFromEuler(FLAKTAFKAQ.set(puvecet2[KTOP2TAFKAQ], puvecet2[KTOP2TAFKAQ + 0o1], puvecet2[KTOP2TAFKAQ + 0o2]));
   FLAKZ23U.setFromEuler(FLAKTAFKAQ.set(puvecet2[Z23U], puvecet2[Z23U + 0o1], puvecet2[Z23U + 0o2]));
@@ -196,7 +211,7 @@ function k2fKneceFlak( puvecet2: Float32Array, kek: number, sefi: number, l6da: 
   FLAKSOST2.applyQuaternion(FLAKKTOP2);
   FLAKN2K.set(sefi - puvecet2[KTOP2], l6da - soqHave.sasay - puvecet2[KTOP2 + 0o1], jufu - puvecet2[KTOP2 + 0o2]).sub(FLAKSOST2)
     .applyQuaternion(FLAKKTOP2.multiply(FLAKZ23U).invert());
-  k2fFlak(puvecet2, saxeni + KNECE, saxeni + TAFKNECE, FLAKN2K, basabo, soqHave.tafknecel6da, soqHave.zazl6da, -0o1);
+  k2fFlak(puvecet2, saxeni + KNECE, saxeni + TAFKNECE, FLAKN2K, basabo, soqHave.tafknecel6da, soqHave.zazl6da - tamaH6kuni, -0o1);
 }
 
 // ⟪ ɭʃᴜ̩ᴜ j͐ʃȝᴜ ʌ j͑ʃɹ ſɭᴜ ɽ͑ʃ'ᴜ }ʃw 📃 ⟫
@@ -610,6 +625,93 @@ function k2fVejaqo( puvecet2: Float32Array, stih2: number, l6da: number, pukaz: 
   }
 }
 
+// ⟪ ɭʃᴜ̩ᴜ j͐ʃȝᴜ ʌ j͑ʃɔ ſ͔ɭɔȝ 🍽️ ⟫
+
+const GEP2KA5IK = 0o4, GEP2STIH2 = 0o2, TLASTIH2 = 0o6, GEQSAXESTIH2 = 0o1/0o2;
+const GEQBASABO = -0o30/0o100, GEQTAMAH6KUNI = 0o14, GEQPAL6 = 0o1/0o2, W6QAL6DA = 0o10, W6QAJUFU = 0o10;
+const GEQW6QA = new THREE.Vector3(), GEQTAFKAQ = new THREE.Quaternion(), GEQC2W2Q = new THREE.Quaternion(), GEQTAMA = new THREE.Vector3();
+const GEQNEBEREQ = new THREE.Matrix4(), GEQKOZUNUNEBEREQ = new THREE.Matrix4(), GEQPAL6N2K = new THREE.Vector3(), GEQHATAMA: ( THREE.Object3D | null )[] = [];
+
+const tikGeqKoto = ( geq: GeqS2k61o ): number => geq.tla ? TLASTIH2 : GEP2KA5IK * GEP2STIH2;
+
+function koziGeq( s2k61o: TahalaqazS2k61o ): void {
+  s2k61o.geq?.kox2q.removeFromParent();
+  s2k61o.geq?.kox2q.traverse(( kek ) => { ( kek as THREE.Mesh ).geometry?.dispose(); });
+  s2k61o.geq = null;
+}
+
+// ⟨ ſןᴜ j͐ʃэ ʌ j͑ʃɔ ſ͔ɭɔȝ 📃 ⟩
+export function saxeGeq( { tahalaqazS2k61o: s2k61o, hatamaHate }: Pick<S2qena, "tahalaqazS2k61o" | "hatamaHate">, kox2q: THREE.Object3D, tla: boolean, kek: number ): void {
+  koziGeq(s2k61o);
+  const kap2 = new THREE.Box3().setFromObject(kox2q).getCenter(new THREE.Vector3());
+  s2k61o.geq = { kox2q, kap2, pal6: 0o1, kek, tla, stih2: 0o0 };
+  kox2q.matrixAutoUpdate = false;
+  hatamaHate[kek].add(kox2q);
+}
+
+// ⟨ ſןw ſɭᴜƴ ʌ j͑ʃɔ ᶅſэ ſ͕ɭᴜ 📃 ⟩
+function tikW6qaRaqa( puvecet2: Float32Array, wopoPal6: number ): THREE.Vector3 {
+  const tikTafkaq = ( saxeni: number ): THREE.Quaternion => GEQTAFKAQ.setFromEuler(FLAKTAFKAQ.set(puvecet2[saxeni], puvecet2[saxeni + 0o1], puvecet2[saxeni + 0o2]));
+  GEQW6QA.set(0o0, W6QAL6DA * wopoPal6, W6QAJUFU * wopoPal6).applyQuaternion(tikTafkaq(WOPO));
+  GEQW6QA.y += soqHave.lazl6da - soqHave.z23ul6da;
+  GEQW6QA.applyQuaternion(tikTafkaq(Z23U));
+  GEQW6QA.y += soqHave.z23ul6da - soqHave.sasay;
+  GEQW6QA.applyQuaternion(tikTafkaq(KTOP2TAFKAQ));
+  GEQW6QA.x += puvecet2[KTOP2];
+  GEQW6QA.y += soqHave.sasay + puvecet2[KTOP2 + 0o1];
+  GEQW6QA.z += puvecet2[KTOP2 + 0o2];
+  return GEQW6QA;
+}
+
+// ⟨ ɭʃᴜ ŋᷠᴜ ʌ j͑ʃɔ ſ͔ɭɔȝ 📃 ⟩
+function k2fGeq( s2qena: S2qena, puvecet2: Float32Array, tif: number, kapVem2: number ): void {
+  const { tahalaqazS2k61o: s2k61o } = s2qena, { geq } = s2k61o;
+  s2k61o.geqVem2 = s2k61o.geqWopo = s2k61o.geqW6qa = 0o0;
+  if ( !geq ) return;
+  geq.stih2 += tif;
+  const koto = tikGeqKoto(geq);
+  if ( geq.stih2 >= koto || kapVem2 < 0o1/0o4 ) { koziGeq(s2k61o); return; }
+  const geqVem2 = s2karanuVem2(geq.stih2, 0o0, GEQSAXESTIH2) * ( 0o1 - s2karanuVem2(geq.stih2, koto - 0o3/0o4, koto) ) * kapVem2;
+  const gep2 = Math.floor(geq.stih2 / GEP2STIH2), vepat6 = xafani(geq.stih2 / GEP2STIH2), TERU = 0o34/0o100;
+  const w6qaVem2 = geq.tla ? s2karanuVem2(geq.stih2, 0o1/0o4, 0o5/0o4) * ( 0o1 - s2karanuVem2(geq.stih2, koto - 0o3/0o2, koto - 0o1/0o2) )
+    : s2karanuVem2(vepat6, 0o4/0o100, 0o26/0o100) * ( 0o1 - s2karanuVem2(vepat6, 0o40/0o100, 0o64/0o100) );
+  geq.pal6 = geq.tla ? 0o1 : 0o1 - ( gep2 + ( vepat6 > TERU ? 0o1 : 0o0 ) ) / GEP2KA5IK;
+  s2k61o.geqVem2 = geqVem2;
+  s2k61o.geqWopo = w6qaVem2 * ( geq.tla ? -0o24/0o100 : 0o10/0o100 );
+  const c6m2 = geq.stih2 > GEP2STIH2 * TERU ? Math.abs(Math.sin(geq.stih2 * 0o6)) * 0o14/0o100 * ( 0o1 - w6qaVem2 ) : 0o0;
+  s2k61o.geqW6qa = geqVem2 * ( geq.tla ? w6qaVem2 * 0o14/0o100 : Math.max(c6m2, s2karanuVem2(vepat6, 0o12/0o100, 0o26/0o100) * ( 0o1 - s2karanuVem2(vepat6, TERU, 0o44/0o100) ) * 0o50/0o100) );
+
+  puvecet2[WOPO] += s2k61o.geqWopo * geqVem2;
+  for ( const kek of [ WOPO + 0o1, WOPO + 0o2 ] ) puvecet2[kek] *= 0o1 - geqVem2 * 0o3/0o4;
+  PUVECET2HAFE.set(puvecet2);
+  const { kek } = geq, c2w2q = kek === 0o0 ? -0o1 : 0o1, saxeni = c2w2qSaxeni(kek), kap2Vem2 = 0o1 - w6qaVem2;
+  const w6qa = tikW6qaRaqa(puvecet2, s2qena.soqHunaq.wopoPal6);
+  k2fKneceFlak(PUVECET2HAFE, kek, w6qa.x + c2w2q * ( 0o1 + 0o7 * kap2Vem2 ), w6qa.y - ( geq.tla ? 0o3 : 0o4 ) - 0o24 * kap2Vem2, w6qa.z + ( geq.tla ? 0o3 : 0o5 ) + 0o6 * kap2Vem2,
+    c2w2q * GEQBASABO, GEQTAMAH6KUNI);
+  for ( const zaz of [ ZAZ, ZAZ + 0o1, ZAZ + 0o2 ] ) PUVECET2HAFE[saxeni + zaz] = 0o0;
+  PUVECET2HAFE[saxeni + TIKFLAK] = 0o3/0o2;
+  for ( let n2k = saxeni; n2k < saxeni + NASCE; n2k++ ) puvecet2[n2k] += ( PUVECET2HAFE[n2k] - puvecet2[n2k] ) * geqVem2;
+}
+
+// ⟨ ſןw ſɭᴜƴ ʌ j͑ʃɔ ŋᷠɜⅎᶗ‹ 📃 ⟩
+function k2fGeqRaqa( s2qena: S2qena ): void {
+  const { tahalaqazS2k61o: { geq, geqVem2, geqWopo }, hatamaHate } = s2qena;
+  for ( const hate of hatamaHate ) for ( const kek of hate.children ) if ( kek.userData.tama === true ) kek.visible = geq === null || hatamaHate[geq.kek] !== hate;
+  if ( !geq ) return;
+  const pal6 = GEQPAL6 * geq.pal6 * s2karanuVem2(geqVem2, 0o0, 0o1/0o2);
+  geq.kox2q.visible = pal6 > 0o1/0o100;
+  if ( !geq.kox2q.visible ) return;
+  GEQHATAMA.length = 0o0;
+  for ( let kek: THREE.Object3D | null = hatamaHate[geq.kek]; kek && kek !== s2qena.hate; kek = kek.parent ) GEQHATAMA.unshift(kek);
+  GEQKOZUNUNEBEREQ.identity();
+  for ( const kek of GEQHATAMA ) { kek!.updateMatrix(); GEQKOZUNUNEBEREQ.multiply(kek!.matrix); }
+  GEQTAMA.set(0o0, -( GEQTAMAH6KUNI + TAMAL6DA ) / TAMAPAL6, 0o0).applyMatrix4(GEQKOZUNUNEBEREQ);
+  GEQC2W2Q.setFromAxisAngle(KFEZSAK, geq.tla ? geqWopo * 0o3 : 0o0);
+  GEQNEBEREQ.compose(GEQTAMA, GEQC2W2Q, GEQPAL6N2K.setScalar(pal6));
+  geq.kox2q.matrix.makeTranslation(-geq.kap2.x, -geq.kap2.y, -geq.kap2.z).premultiply(GEQNEBEREQ).premultiply(GEQKOZUNUNEBEREQ.invert());
+  geq.kox2q.matrixWorldNeedsUpdate = true;
+}
+
 // ⟪ j͑ʃ'ᴜ ı],ᴜ ſȷᴜ 📃 ⟫
 
 const PUVECET2HAFE = new Float32Array(PUVECET2KOL2), PUVECET2KOTO = new Float32Array(PUVECET2KOL2);
@@ -655,7 +757,7 @@ function k2fW6qa( s2qena: S2qena, stih2H6kuni: number, stih2: number, kulaVem2: 
   const { tahalaqazS2k61o: s2k61o } = s2qena;
   const vaxafaVem2 = s2karanuVem2(s2k61o.vaxafa, 0o300, 0o450) * ( 0o1 - kulaVem2 ), wopoTafkaq = Math.abs(s2k61o.puvecet2[WOPO + 0o1]);
   const kapVem2 = 0o1/0o2 + Math.sin(stih2 * 0o6) / 0o2;
-  const koto = Math.max(s2qena.w6qaVesefi, vaxafaVem2 * ( 0o10/0o100 + kapVem2 * 0o14/0o100 ), vejaqoVem2 * kapVem2 * 0o10/0o100,
+  const koto = Math.max(s2qena.w6qaVesefi, s2k61o.geqW6qa, vaxafaVem2 * ( 0o10/0o100 + kapVem2 * 0o14/0o100 ), vejaqoVem2 * kapVem2 * 0o10/0o100,
     kulaVem2 * s2karanuVem2(wopoTafkaq, 0o20/0o100, 0o50/0o100) * 0o40/0o100);
   s2k61o.w6qa += ( koto - s2k61o.w6qa ) * ( 0o1 - Math.exp(-stih2H6kuni * 0o14) );
   for ( const cakamaha of [ s2qena.wopo, s2qena.w6qa, s2qena.m2f ] ) if ( cakamaha.morphTargetInfluences ) cakamaha.morphTargetInfluences[0o0] = s2k61o.w6qa;
@@ -790,6 +892,7 @@ export function kataTahalaqaz( s2qena: S2qena, haku1o: TahalaqazHaku1o ): void {
     }
     k2fVakox2q(PUVECET2KOTO, PUVECET2HAFE, vejaqoVem2);
   }
+  k2fGeq(s2qena, PUVECET2KOTO, tif, ( 0o1 - kulaVem2 ) * ( 0o1 - kaj2Vem2 ) * ( 0o1 - vejaqoVem2 ));
   puvecet2.set(PUVECET2KOTO);
   k2fKfezRaqa(s2qena, kaj2Vem2);
 
@@ -810,6 +913,7 @@ export function kataTahalaqaz( s2qena: S2qena, haku1o: TahalaqazHaku1o ): void {
     s2qena.hatikpat6[kek].rotation.x = puvecet2[saxeni + TIKPAT6];
     k2fTikFlak(s2qena, kek, puvecet2[saxeni + TIKFLAK], stih2);
   }
+  k2fGeqRaqa(s2qena);
   k2fFata(s2qena, tif);
   k2fW6qa(s2qena, tif, stih2, kulaVem2, vejaqoVem2);
 

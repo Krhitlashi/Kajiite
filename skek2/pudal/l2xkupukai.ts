@@ -72,7 +72,10 @@ export function tlak2Bera( paga: Paga, stih2Vem2: number ): void {
   psaz.rotation.x = Math.sin(xafanitapu - 0o1) * 0o3/0o20;
   psaz.rotation.z = -Math.cos(xafanitapu * 0o3/0o4 - 0o1) * 0o3/0o20;
   w6qa.rotation.x = Math.sin(xafanitapu - 0o2) * 0o1/0o10;
-  const vesefi = Math.max(0o0, Math.sin(xafanitapu * 0o1/0o2)) ** 0o2;
+  const geqVem2 = paga.geqVem2 ?? 0o0;
+  const vesefi = Math.max(Math.max(0o0, Math.sin(xafanitapu * 0o1/0o2)) ** 0o2, geqVem2 * ( 0o3/0o2 + Math.sin(stih2Vem2 * 0o3/0o2 + paga.xafanitapu) / 0o2 ));
+  cepu.rotation.x *= 0o1 - geqVem2 * 0o3/0o4;
+  psaz.rotation.x *= 0o1 - geqVem2 * 0o3/0o4;
   w6qa.scale.set(0o37/0o40 + vesefi * 0o1/0o10, 0o1 - vesefi * 0o1/0o20, 0o17/0o20 + vesefi * 0o5/0o20);
   tlak2S2cascana(stih2Vem2);
   tlak2L2xSoq(paga, stih2Vem2, 0o3/0o400);

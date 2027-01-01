@@ -2,6 +2,7 @@
 
 import * as THREE from "three";
 import type { Hate3ap2 } from "./3ap2-qoxa.js";
+import type { Sap2kakai } from "./sap2kakai.js";
 
 export interface Paga {
   hate2: THREE.Group;
@@ -21,6 +22,11 @@ export interface Paga {
   seheniKsoko: number;
   k6taVem2: number;
   pudal: string;
+  sap2kakai?: Sap2kakai;
+  geqVem2?: number;
+  geqakai?: THREE.Object3D;
+  masaVem2?: number;
+  p6zukaniVem2?: number;
 }
 
 export interface PagaKanta {

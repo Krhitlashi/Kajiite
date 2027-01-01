@@ -42,6 +42,7 @@ export const QA12KEOXEMANI: MangxajxVop2[] = [
   { key: "pudalF2mafe1afai", h6poni: "tebe" },
   { key: "pudalF2manl'asai", h6poni: "tebe" },
   { key: "pudalF2mac6xai", h6poni: "tebe" },
+  { key: "pudalP61uf2masai", h6poni: "tebe" },
 ];
 
 export const CAQ2QOXEMANI: MangxajxVop2[] = [ ...M7XOXEMANI, ...QA12KEOXEMANI ];

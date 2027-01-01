@@ -8,7 +8,9 @@ import { tlak2C2h2 } from "../../skek2/hapaq/hac2h2.js";
 import { tahalaqazKrasesxagxa } from "../../skek2/hapaq/krasesxagxa-kosmosxipo.js";
 import { tlak2Hapaga, tlak2Hatemek } from "../../skek2/pudal/hapaga.js";
 import { tlak2Tp2kaNala } from "../../skek2/pudal/tp2ka/tp2ka-nala.js";
-import { kataKaj2, kataMah2ksaba, kataTahalaqaz, vefalNascePal6, vefalT2banuL6da } from "../../skek2/pudal/hamaz.js";
+import { kataKaj2, kataMah2ksaba, kataTahalaqaz, saxeGeq, vefalNascePal6, vefalT2banuL6da } from "../../skek2/pudal/hamaz.js";
+import { kf2M7xCakamaha } from "../../skek2/w2ta/m7x/cakamaha.js";
+import { M7XOXEMANI } from "../../skek2/w2ta/m7x/vop2.js";
 import { tlak2Fe1af, k2reiFe1afCatahaq } from "../../skek2/pudal/xa3e/fe1af/g2b2.js";
 import { tlak2Fkohne } from "../../skek2/pudal/xa3e/fkohne.js";
 import { tlak2Fkopse } from "../../skek2/pudal/xa3e/fkopse.js";
@@ -333,6 +335,13 @@ export function kf2Tahalaqaz( hasukf2qani: TahalaqazHasukf2qani ): Tahalaqaz {
       const laqazi = ( raqa.distanceToSquared(catahaq.position) < LAQAZITSIIKE2
         || kuqaLaqazisai(LAQAZIKUBA, raqa.x, raqa.z, 0o1000, masax2z.supknu === "h2se" ? hakama.target : catahaq.position) )
         && ( hat6keq.hate.userData.paqkobe !== true || raqa.distanceToSquared(catahaq.position) < LAQAZITSIIKE2 );
+      // ⟨ ſ͔ɭɔȝ ʌ j͑ʃɔ ֭ſɭᴜ ŋᷠᴜƴ 📃 ⟩
+      if ( laqazi && hat6keq.kol2 <= deltaTif && Math.random() < 0o1/0o4 ) {
+        const vop2 = M7XOXEMANI[Math.floor(Math.random() * M7XOXEMANI.length)];
+        saxeGeq(hat6keq, kf2M7xCakamaha(vop2), vop2.key.startsWith("tla"), 0o0);
+        hat6keq.natakatomasai.copy(raqa);
+        hat6keq.kol2 = 0o12;
+      }
       kataMah2ksaba(hat6keq, deltaTif, stih2, ( sefini, kaq ) => l6da(sefini, kaq) + tikKozuVasaka(sefini, kaq), hapat6.hasap2.k6h6TeruHal6da, laqazi,
         raqa.distanceToSquared(catahaq.position) < S2XURUTSIIKE2);
     }

@@ -37,12 +37,15 @@ import { hasozaKa5ikLarika,
   hasozaKa5ikHxsxaksxlefa } from "../../skek2/pudal/xa3e/hasoza.js";
 import { QACEL2KNOCAL, HATAKSALKNOCAL, TLEXLEFKNOCAL, QACACUBS2, HAT6KEQBS2, PSAZBS2, kf2Bs2Knocal,
   type Bs2Knocal, LOTABS2, QUN2NUBS2,
-  JAQOBS2, TSAKEBS2 } from "../../skek2/pudal/xa3e/habs2.js";
+  JAQOBS2, TSAKEBS2, kf2TsasaKnocal, QACEL2TSASA, HATAKSALTSASA, TLEXLEFTSASA, P61UTSASA,
+  type Cel2Lafe, type TsasaKnocal } from "../../skek2/pudal/xa3e/habs2.js";
 import { neq2qHacel2, neq2qJaqoHacel2,
   neq2qTlexlefP2sa, neq2qHacel2S2xuru } from "../../skek2/pudal/xa3e/xa3e-raqa.js";
 import { N2kKp6taf } from "../../skek2/pudal/xa3e/raqa.js";
 import type { Cel2Raqa } from "../../skek2/pudal/xa3e/raqa.js";
 import type { KoliziaCirklo } from "./ksirani.js";
+import { kf2TsasaH6kuni } from "./tsasa-h6kuni.js";
+import { vepaqHap61u } from "../../skek2/pudal/xa3e/hap61u.js";
 import { vepaqF2ma,
   vepaqSost2cel2saiF2ma } from "../../skek2/pudal/xa3e/haf2ma.js";
 import { vepaqHac6xKtuha } from "../../skek2/pudal/xa3e/hac6x.js";
@@ -675,12 +678,14 @@ export async function vepaqNalaKanta(
   const nalaBs2 = ( hatBs2: readonly Bs2[] ): readonly Bs2[] | undefined => tsekeNala ? undefined : hatBs2;
   const nalaKnocal = ( hatKnocal: Bs2Knocal, were: number ): ( ( raq: number, kaq: number ) => number ) | undefined =>
     tsekeNala ? kf2Bs2Knocal(hatKnocal, were, l6da) : undefined;
+  const tikTsasaH6kuni = kf2TsasaH6kuni();
+  const mut6qLafe = ( tsasaKnocal: TsasaKnocal ): Cel2Lafe | undefined => tsekeNala ? undefined : kf2TsasaKnocal(tsasaKnocal, tikTsasaH6kuni);
   const saxeCel2 = neq2qHacel2(l6da, tikCel2Vem2(0o1400, 0o2000), 0o60000, nalaS2tona, k6h6Tsiike, paqTsiike,
-    0o53104, [], 0o1000, undefined, nalaBs2(LOTABS2), nalaKnocal(QACEL2KNOCAL, 0o13));
+    0o53104, [], 0o1000, undefined, nalaBs2(LOTABS2), nalaKnocal(QACEL2KNOCAL, 0o13), mut6qLafe(QACEL2TSASA));
   const saxeHataksal = neq2qHacel2(l6da, tikCel2Vem2(0o700, 0o1400), 0o60000, nalaS2tona, k6h6Tsiike, paqTsiike,
-    0o53114, saxeCel2, 0o1000, hasozaKa5ikLarika, nalaBs2(LOTABS2), nalaKnocal(HATAKSALKNOCAL, 0o27));
+    0o53114, saxeCel2, 0o1000, hasozaKa5ikLarika, nalaBs2(LOTABS2), nalaKnocal(HATAKSALKNOCAL, 0o27), mut6qLafe(HATAKSALTSASA));
   const saxeTlexlef = neq2qHacel2(l6da, tikCel2Vem2(0o400, 0o600), 0o60000, nalaS2tona, k6h6Tsiike, paqTsiike,
-    0o62445, [ ...saxeCel2, ...saxeHataksal ], 0o1000, hasozaKa5ikHxsxaksxlefa, nalaBs2(LOTABS2), nalaKnocal(TLEXLEFKNOCAL, 0o41));
+    0o62445, [ ...saxeCel2, ...saxeHataksal ], 0o1000, hasozaKa5ikHxsxaksxlefa, nalaBs2(LOTABS2), nalaKnocal(TLEXLEFKNOCAL, 0o41), mut6qLafe(TLEXLEFTSASA));
 
   // ⟨ ſןw ſɭᴜƴ ꞁȷ̀ᴜꞇ ʌ ſ͕ɭᴜ ſɟɔ j͐ʃɹ 📃 ⟩
   const pukazKnocal = ( raqa: number, kaq: number ): number => {
@@ -742,6 +747,12 @@ export async function vepaqNalaKanta(
     vepaqF2ma(qena, tikCel2Vem2(0o200, 0o400), tikKozuL6da, [ ...cel2, ...hataksal, ...tlexlefhxakai ], TsiikeT6keq,
       tikKozuTsasaS2tona, k6h6Tsiike, false, paqTsiike);
   }
+
+  if ( tsekePudal("pudalP61uf2masai") ) {
+    neq2qSkek2(() => vepaqHap61u(qena, tikCel2Vem2(0o140, 0o200), tikKozuL6da, [ ...cel2, ...hataksal, ...tlexlefhxakai ],
+      tikKozuTsasaS2tona, k6h6Tsiike, paqTsiike, kf2TsasaKnocal(P61UTSASA, tikTsasaH6kuni)));
+  }
+  await kokala();
 
   if ( tsekePudal("pudalFe1af") ) {
     vepaqFe1af(qena, 0o1170, tikKozuL6da, nalaS2tona, k6h6Tsiike, paqTsiike, LOTABS2);
@@ -881,7 +892,7 @@ export async function vepaqNalaKanta(
   await s2pebe();
 
   // ⟪ ſȷɔ ſᶘᴜʞ ʌ ɭʃэ ſɭɔȝ 📃 ⟫
-  const hapaga = vepaqHapaga(qena, tikCel2Vem2(0o30, 0o60), k6siZ, k6siAkvaVem2,
+  const hapaga = vepaqHapaga(qena, tikCel2Vem2(0o110, 0o140), k6siZ, k6siAkvaVem2,
     { kanto: LAGOX, ksoko: s2xuruZ(), ka5ikVem2: LAGORZ, vem2: s2xuruVem2() },
     ( ksaka: string ) => tsekePudal(ksaka));
   const tp2kaPaga: Tp2kaKanta = tsekeGeneritaT6lima()
@@ -928,8 +939,7 @@ export async function vepaqNalaKanta(
   }
 
   // ⟪ ŋᷠᴜ ֭ſɭᴜ ʌ }ʃɹƽ 📃 ⟫
-  const hatemek: TemekKanta = tsekePudal("pudalNeĝotemek")
-    ? vepaqHatemek(qena, 0o20, l6da) : { hatemek: [], l6da };
+  const hatemek: TemekKanta = vepaqHatemek(qena, 0o14, l6da, hapaga, ( ksaka: string ) => tsekePudal(ksaka));
   await s2pebe();
 
   const SOQTEHAT: Soqte[] = HASOQTE;

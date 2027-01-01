@@ -2,7 +2,7 @@
 
 import * as THREE from "three";
 import type { C2h2Kanta } from "../../skek2/hapaq/hac2h2/hahunaq.js";
-import type { S2qena } from "../../skek2/pudal/hamaz.js";
+import { saxeGeq, type S2qena } from "../../skek2/pudal/hamaz.js";
 import { kf2M7xCakamaha } from "../../skek2/w2ta/m7x/cakamaha.js";
 import { ca3aqDePudal } from "../../skek2/hapaq/hac2h2/hahunaq.js";
 import type { VepaqSpec } from "../../skek2/hapaq/satalaj/hahunaq.js";
@@ -118,6 +118,7 @@ export function kf2M7xKama( hasukf2qani: M7xKamaHasukf2qani ): M7xKama {
     const lac2Ca3aq = m7xCatlaq(vop2.key) + "Lac2", lac2 = skakef(lac2Ca3aq);
     laqaziK61e("<i>" + tikKsaka(vop2) + "</i><br>" + ( lac2 === lac2Ca3aq ? "" : lac2 ));
     cab6kaDci(tla ? teruKo12x : psazDci);
+    saxeGeq(s2qena, kf2M7xCakamaha(vop2), tla, caq2q.tikSukf2qita() < CAQ2QTETAMA ? 0o1 : 0o0);
   }
 
   function geqEro( ero: M7xEro ): void {
@@ -329,6 +330,7 @@ export function kf2M7xKama( hasukf2qani: M7xKamaHasukf2qani ): M7xKama {
     tamaKox2q?.traverse(( kek ) => { ( kek as THREE.Mesh ).geometry?.dispose(); });
     tamaKox2q = vop2 ? kf2M7xCakamaha(vop2) : null;
     if ( !tamaKox2q ) return;
+    tamaKox2q.userData.tama = true;
     tamaKox2q.scale.setScalar(TAMAP6ZUK);
     tamaKox2q.position.y = TAMAL6DA;
     s2qena.hatamaHate[ctama ? 0o1 : 0o0].add(tamaKox2q);

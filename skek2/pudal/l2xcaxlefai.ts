@@ -134,15 +134,15 @@ export function vepaqCaceme(): PudalCaceme {
 
 // ⟨ j͐ʃɹ ı],ᴜ̭ᴜ ı],ͷ̗ɔ ſȷᴜꞇ ʌ ɭʃᴜ ֭ſɭᴜ j͐ʃᴜ ſ͕ɭᴜƴ 📃 ⟩
 export function tlak2Mnemiopsa( paga: Paga, stih2Vem2: number ): void {
-  const xafanitapu = stih2Vem2 * 0o3/0o4 + paga.xafanitapu;
+  const xafanitapu = stih2Vem2 * 0o3/0o4 + paga.xafanitapu, geqVem2 = paga.geqVem2 ?? 0o0;
   for ( const [ kekK2fe, kaye ] of [ 0o1, -0o1 ].entries() ) {
     const l6ksabosai = paga.ha3ap2[0o1 + kekK2fe];
-    l6ksabosai.rotation.z = kaye * ( 0o1/0o20 + Math.sin(xafanitapu) * 0o3/0o20 );
+    l6ksabosai.rotation.z = kaye * ( 0o1/0o20 + Math.sin(xafanitapu) * 0o3/0o20 + geqVem2 * ( Math.sin(stih2Vem2 * 0o3/0o2 + paga.xafanitapu) * 0o3/0o20 + 0o1/0o20 ) );
     l6ksabosai.rotation.y = Math.sin(xafanitapu * 0o1/0o2 + 0o1) * 0o1/0o20;
   }
   for ( let lukfenuK2fe = 0o0; lukfenuK2fe < 0o4; lukfenuK2fe++ ) {
     const lukfenu = paga.ha3ap2[0o3 + lukfenuK2fe], lukfenuXafanitapu = stih2Vem2 * 0o2 + paga.xafanitapu + lukfenuK2fe * 0o3/0o2;
-    lukfenu.rotation.x = Math.sin(lukfenuXafanitapu) * 0o3/0o20;
+    lukfenu.rotation.x = Math.sin(lukfenuXafanitapu) * ( 0o3/0o20 + geqVem2 * 0o3/0o20 );
     lukfenu.rotation.z = Math.cos(lukfenuXafanitapu) * 0o1/0o10;
   }
   tlak2S2cascana(stih2Vem2);

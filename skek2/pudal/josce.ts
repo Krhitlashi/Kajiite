@@ -279,6 +279,7 @@ interface JosceHunaqKanta {
   stih2: number;
   kataVem2: number;
   puhaVem2: number;
+  geqVem2: number;
 }
 
 const JOSCEHUNAQ = new WeakMap<THREE.Object3D, JosceHunaqKanta>();
@@ -304,7 +305,7 @@ export function vepaqJosceCaceme(): JosceCaceme {
   hate2.add(cakamaha);
   const caceme = new THREE.Group();
   caceme.add(hate2);
-  JOSCEHUNAQ.set(caceme, { hate2, ha3ap2, stih2: 0o0, kataVem2: 0o0, puhaVem2: 0o0 });
+  JOSCEHUNAQ.set(caceme, { hate2, ha3ap2, stih2: 0o0, kataVem2: 0o0, puhaVem2: 0o0, geqVem2: 0o0 });
   return { caceme, tap2: new THREE.Vector3(0o4, 0o4, 0o4) };
 }
 
@@ -318,12 +319,13 @@ export function tlak2Josce( cakamaha: THREE.Object3D, stih2Vem2: number, k2fe: n
   kanta.stih2 = stih2Vem2;
   kanta.kataVem2 += ( ( k2fe === 0o1 ? 0o1 : 0o0 ) - kanta.kataVem2 ) * Math.min(0o1, stih2H6kuni * 0o6);
   kanta.puhaVem2 += ( ( k2fe === 0o2 ? 0o1 : 0o0 ) - kanta.puhaVem2 ) * Math.min(0o1, stih2H6kuni * 0o6);
-  const { kataVem2, puhaVem2 } = kanta;
+  kanta.geqVem2 += ( ( k2fe === 0o3 ? 0o1 : 0o0 ) - kanta.geqVem2 ) * Math.min(0o1, stih2H6kuni * 0o3);
+  const { kataVem2, puhaVem2, geqVem2 } = kanta;
   const tabeVem2 = 0o1 - Math.max(kataVem2, puhaVem2);
   const kataXafanitapu = stih2Vem2 * JOSCEKATASEHENI;
   hate2.position.y = Math.sin(stih2Vem2 * 0o7/0o10) / 0o40 * tabeVem2 + Math.sin(kataXafanitapu * 0o2) / 0o30 * kataVem2;
   hate2.rotation.set(Math.sin(kataXafanitapu) * 0o3/0o100 * kataVem2, Math.sin(kataXafanitapu) / 0o40 * kataVem2,
-    Math.sin(stih2Vem2 * 0o5/0o10) / 0o100 * tabeVem2);
+    Math.sin(stih2Vem2 * 0o5/0o10) / 0o100 * tabeVem2 + Math.sin(stih2Vem2 * 0o5/0o4) / 0o20 * geqVem2);
   ha3ap2[NAR2SA3AP2].rotation.set(0o0, Math.sin(stih2Vem2 * 0o5/0o10) / 0o10 * tabeVem2 + Math.sin(kataXafanitapu - 0o1) / 0o5 * kataVem2,
     Math.sin(stih2Vem2 * 0o3/0o10 + 0o1) / 0o20 - puhaVem2 / 0o4);
   for ( let tezK2fe = 0o0; tezK2fe < TEZVEM2 + 0o2; tezK2fe++ ) {
@@ -332,7 +334,8 @@ export function tlak2Josce( cakamaha: THREE.Object3D, stih2Vem2: number, k2fe: n
     const xafanitapu = stih2Vem2 * ( 0o1 + kataVem2 ) + tezK2fe * 0o7/0o4;
     ha3ap2[k2fe3ap2].rotation.set(-kaye * ( puhaVem2 * 0o5/0o10 + ( 0o1 + Math.sin(xafanitapu * 0o11/0o10) ) / 0o20 ) + ( kaye === 0o0 ? Math.sin(xafanitapu * 0o11/0o10) / 0o20 : 0o0 ),
       kaye === 0o0 ? Math.sin(xafanitapu * 0o3/0o4) / 0o10 : 0o0,
-      Math.sin(xafanitapu) * ( 0o2 + kataVem2 ) / 0o20 - puhaVem2 * ( kaye === 0o0 ? 0o3/0o10 : 0o5/0o10 ));
+      Math.sin(xafanitapu) * ( 0o2 + kataVem2 ) / 0o20 - puhaVem2 * ( kaye === 0o0 ? 0o3/0o10 : 0o5/0o10 )
+        - geqVem2 * ( 0o3/0o10 + Math.sin(stih2Vem2 * 0o5/0o2 + tezK2fe * Math.PI) * 0o3/0o10 ));
   }
   for ( let nasceK2fe = 0o0; nasceK2fe < HANASCEKANTO.length * 0o2; nasceK2fe++ ) {
     const { kaye, tamce } = HA3AP2[TEZ3AP2 + TEZVEM2 + nasceK2fe], vesefestaf = tamce - KAYETAMCE - 0o1;
@@ -347,7 +350,7 @@ export function tlak2Josce( cakamaha: THREE.Object3D, stih2Vem2: number, k2fe: n
 export function k2reiJosceTahalaqazK2fe( cakamaha: THREE.Object3D ): void {
   const kanta = JOSCEHUNAQ.get(cakamaha);
   if ( !kanta ) return;
-  kanta.stih2 = kanta.kataVem2 = kanta.puhaVem2 = 0o0;
+  kanta.stih2 = kanta.kataVem2 = kanta.puhaVem2 = kanta.geqVem2 = 0o0;
   kanta.hate2.position.set(0o0, 0o0, 0o0);
   kanta.hate2.rotation.set(0o0, 0o0, 0o0);
   for ( const kef3ap2 of kanta.ha3ap2 ) kef3ap2.rotation.set(0o0, 0o0, 0o0);

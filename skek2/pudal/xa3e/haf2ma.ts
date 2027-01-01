@@ -9,6 +9,8 @@ import { kf2Bufehazace, vakox2qB6Vecax2l } from "../../p6kpu/hakox2q.js";
 import { kf2Xa3eSakxo } from "./sakxo-xa3e.js";
 import { N2kKp6taf, kf2KozuNeberek, n2kKfekoc2kai, sakxoNalaRaqa, sefiniP2somani, type Cel2Raqa } from "./raqa.js";
 import { baz2Tona as s2qenaTona } from "../../../kanta/k2fe/fkabe.js";
+import { bs2 } from "../../../kanta/nala/mut6q-soza.js";
+import { JAQOBS2, LOTABS2 } from "./habs2.js";
 
 export function kf2F2maPukek(cac2sex: THREE.Texture): THREE.MeshStandardMaterial {
   return new THREE.MeshStandardMaterial({ map: cac2sex, alphaTest: 0o1/0o2, side: THREE.DoubleSide, roughness: 0o1 });
@@ -160,6 +162,17 @@ export const F2MAKA5IK = [ 0o26, 0o34, 0o34 ];
 // ⟨ ſȷɹ ŋᷠᴜ ʌ j͑ʃп́ɔ ſɟɹ ᶅſɹȝ 📃 ⟩
 export const F2MATAFKAQ = [ Math.PI / 0o10, Math.PI * 0o3/0o10, Math.PI * 0o3/0o10 ];
 
+// ⟨ ŋᷠw ɭʃэȝ ʌ ſȷɹ ŋᷠᴜ 📃 ⟩
+const LOTAF2MA: readonly [ number, number ] = [ 0o2/0o10, 0o7/0o10 ];
+const JAQOF2MA: readonly [ number, number ] = [ 0o3/0o10, 0o4/0o10 ];
+const QUN2NUF2MA: readonly [ number, number ] = [ 0o5/0o10, 0o6/0o10 ];
+
+export function kf2F2maK2fe( sakxoVem2: number, raq: number, kaq: number ): number {
+  const saxeniBs2 = bs2(raq, kaq);
+  const [ fe1af, slaf ] = LOTABS2.includes(saxeniBs2) ? LOTAF2MA : JAQOBS2.includes(saxeniBs2) ? JAQOF2MA : QUN2NUF2MA;
+  return sakxoVem2 < fe1af ? 0o0 : sakxoVem2 < slaf ? 0o1 : 0o2;
+}
+
 export function vepaqF2ma(qena: THREE.Scene,
   vem2: number,
   l6daRaqa: ( raq: number, kaq: number ) => number,
@@ -225,7 +238,7 @@ export function vepaqF2ma(qena: THREE.Scene,
 
     const p6zukani = 0o6/0o10 + sakxoCasacakai() * 0o12/0o10;
     const sakxoVem2 = sakxoCasacakai();
-    const qoxaK2fe = sakxoVem2 < 0o4/0o10 ? 0o0 : sakxoVem2 < 0o7/0o10 ? 0o1 : 0o2;
+    const qoxaK2fe = kf2F2maK2fe(sakxoVem2, raq, kaq);
     const kozu = kf2KozuNeberek(l6daRaqa, raq, kaq, p6zukani * F2MAKA5IK[qoxaK2fe], F2MATAFKAQ[qoxaK2fe]);
     if ( !kozu ) continue;
     tafkaqS2sabo.setFromUnitVectors(cepu, kozu.neberek);

@@ -12,7 +12,7 @@ import { baz2Tona as s2qenaTona } from "../../../kanta/k2fe/fkabe.js";
 import { HASOZAQAQUN2, hasozaKa5ikLam2v } from "./hasoza.js";
 import { kf2Xa3eSakxo } from "./sakxo-xa3e.js";
 import { N2kKp6taf, kf2KozuNeberek, n2kKfekoc2kai, jaqoHaga, sakxoNalaRaqa, sefiniP2somani, type Cel2Raqa } from "./raqa.js";
-import { vepaqF2maSoqQoxa, vepaqFe1afSoqQoxa, vepaqXcabeSoqQoxa, kf2F2maPukek, F2MAKA5IK, F2MATAFKAQ } from "./haf2ma.js";
+import { vepaqF2maSoqQoxa, vepaqFe1afSoqQoxa, vepaqXcabeSoqQoxa, kf2F2maPukek, F2MAKA5IK, kf2F2maK2fe, F2MATAFKAQ } from "./haf2ma.js";
 import { HASFACEL2PUDAL, vepaqAsfaCel2Hasoza, vepaqAsfaCel2Sost2cel2sai, vepaqAsfaKek, vepaqXabeKek } from "./fhac2q.js";
 import { kf2AsfaCel2HasozaPukek, kf2AsfaCel2Sost2cel2saiPukek } from "./hasfa.js";
 import { vepaqXa3eQoxaKefou } from "./fe1af/fe1af-kek.js";
@@ -135,7 +135,7 @@ function neq2qM2m2Xa3e(qena: THREE.Scene,
     } else {
       const p6zukani = 0o6/0o10 + sakxoCasacakai() * 0o12/0o10;
       const sakxoVem2 = sakxoCasacakai();
-      const qoxaK2fe = sakxoVem2 < 0o4/0o10 ? 0o0 : sakxoVem2 < 0o7/0o10 ? 0o1 : 0o2;
+      const qoxaK2fe = kf2F2maK2fe(sakxoVem2, raq, kaq);
       const kozu = kf2KozuNeberek(l6daRaqa, raq, kaq, p6zukani * F2MAKA5IK[qoxaK2fe], F2MATAFKAQ[qoxaK2fe]);
       if ( !kozu ) continue;
       tafkaqS2sabo.setFromUnitVectors(cepu, kozu.neberek);
