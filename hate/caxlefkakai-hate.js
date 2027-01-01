@@ -6,6 +6,7 @@ const HEKEBAR6Q = 0o104373066732 / 0o40000000000 / 0o1750;
 const C2KSTIH2 = 0o55 / HEKEBAR6Q;
 const PUF2K61EVAHAKANI = 0o400000;
 const PUF2NALAVAHAKANI = 0o400;
+const PUF2VET6LIMAVAHAKANI = 0o20;
 
 function semaWopo(ca3aq) {
   return createHash("sha1").update(ca3aq + GUID).digest("base64");
@@ -34,6 +35,7 @@ function ksu(cak2p2, s2tona, s2banani) {
 
 export function c2kCaxlefkakai(hate, sukf2q = {}) {
   const cak2p2 = new Map();
+  const hanala = new Map();
   let cavek2fe = 0o0;
 
   function kf2Ruva() {
@@ -53,7 +55,20 @@ export function c2kCaxlefkakai(hate, sukf2q = {}) {
       const vepaq = { ...k61e, t: "s2k61o", id: cak2p2S2tona.ruva, ne3ak2: undefined };
       cak2p2S2tona.luj2 = { ...vepaq, l: k61e.l ?? cak2p2S2tona.luj2?.l };
       ksu(cak2p2, cak2p2S2tona, JSON.stringify(vepaq));
+    } else if ( k61e && k61e.t === "nala" && Number.isFinite(k61e.p) && k61e.p >= 0o0 && k61e.p <= 0o1
+      && typeof k61e.v === "string" && k61e.v.length <= PUF2VET6LIMAVAHAKANI ) {
+      const nalaVop2 = { p: k61e.p, v: k61e.v };
+      hanala.set(cak2p2S2tona.nala, nalaVop2);
+      ksu(cak2p2, cak2p2S2tona, JSON.stringify({ t: "nala", ...nalaVop2 }));
     }
+  }
+
+  function sunta(cak2p2S2tona) {
+    const { ruva, nala } = cak2p2S2tona;
+    if ( !cak2p2.delete(ruva) ) return;
+    if ( ![ ...cak2p2.values() ].some(s2tona => s2tona.nala === nala) ) hanala.delete(nala);
+    ksu(cak2p2, cak2p2S2tona, JSON.stringify({ t: "sunta", id: ruva }));
+    if ( sukf2q.sunta ) sukf2q.sunta(ruva, cak2p2.size);
   }
 
   function vefalK61e(k61eS2qena, cak2p2S2tona) {
@@ -101,9 +116,7 @@ export function c2kCaxlefkakai(hate, sukf2q = {}) {
       } else if ( kantaK2fe === 0x8 ) {
         try { cak2p2S2tona.c2kS2qena.write(Buffer.from([ 0x88, 0x00 ])); } catch {}
         cak2p2S2tona.c2kS2qena.end();
-        cak2p2.delete(cak2p2S2tona.ruva);
-        ksu(cak2p2, cak2p2S2tona, JSON.stringify({ t: "sunta", id: cak2p2S2tona.ruva }));
-        if ( sukf2q.sunta ) sukf2q.sunta(cak2p2S2tona.ruva, cak2p2.size);
+        sunta(cak2p2S2tona);
         return kufu;
       } else if ( kantaK2fe === 0x9 ) {
         const k61eVem2 = Buffer.alloc(k61e.length + 0o2);
@@ -129,7 +142,7 @@ export function c2kCaxlefkakai(hate, sukf2q = {}) {
     const nala = ( new URLSearchParams(skek2lna).get("nala") ?? "" ).slice(0o0, PUF2NALAVAHAKANI);
     const cak2p2S2tona = { c2kS2qena, ruva, nala, kxe: true, luj2: null, hakek: [], k61eS2qena: Buffer.alloc(0o0) };
     cak2p2.set(ruva, cak2p2S2tona);
-    bana(c2kS2qena, JSON.stringify({ t: "ce3e", id: ruva }));
+    bana(c2kS2qena, JSON.stringify({ t: "ce3e", id: ruva, nala: hanala.get(nala) }));
     for ( const s2tona of cak2p2.values() ) {
       if ( s2tona !== cak2p2S2tona && s2tona.nala === nala && s2tona.luj2 ) bana(c2kS2qena, JSON.stringify({ ...s2tona.luj2, ne3ak2: true }));
     }
@@ -141,12 +154,7 @@ export function c2kCaxlefkakai(hate, sukf2q = {}) {
       cak2p2S2tona.k61eS2qena = Buffer.concat([ cak2p2S2tona.k61eS2qena, k61e ]);
       cak2p2S2tona.k61eS2qena = vefalK61e(cak2p2S2tona.k61eS2qena, cak2p2S2tona);
     });
-    c2kS2qena.on("close", () => {
-      if ( !cak2p2.has(ruva) ) return;
-      cak2p2.delete(ruva);
-      ksu(cak2p2, cak2p2S2tona, JSON.stringify({ t: "sunta", id: ruva }));
-      if ( sukf2q.sunta ) sukf2q.sunta(ruva, cak2p2.size);
-    });
+    c2kS2qena.on("close", () => sunta(cak2p2S2tona));
     c2kS2qena.on("error", () => { try { c2kS2qena.destroy(); } catch {} });
   });
 

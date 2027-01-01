@@ -179,8 +179,9 @@ const n2tanu = kf2N2tanun({
   tsekeHasoqteH6w6ita: () => soqte.tsekeH6w6ita(), vop2,
   pukxeiHasoqte: () => soqte.kobe(), kobeVop2,
   skakef, k2reiVacepu,
-  k2reiSupknu, k2reiVet6lima,
+  k2reiSupknu, k2reiVet6lima, sendiNala: caxlefkakai.sendiNala,
 });
+caxlefkakai.registriNala(n2tanu.gaqizNala);
 const { pukxeiNaviganN2tanu, tsiinanusabosaiNaviganPopUp } = n2tanu;
 
 const caq2q = kf2Caq2q(vefalAktivanId());

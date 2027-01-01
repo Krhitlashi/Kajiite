@@ -2,6 +2,7 @@
 
 import { knavek2fePukobestafVem2 } from "../sax2z/cax2lstafl2sai.js";
 import type { Vet6lima } from "../tahaq/scena/hahunaq.js";
+import type { GaqizNala } from "../sax2z/caxlefkakai.js";
 import { kf2S2k61o } from "./vula.js";
 import type { S2k61o } from "./vula.js";
 import { tlak2Kix2, type Kix2Ca3aq } from "./kix2-12na.js";
@@ -27,9 +28,11 @@ export interface N2tanuHasukf2qani {
   k2reiSupknu: ( skek2: number ) => void;
   k2reiVet6lima: ( vet6lima: Vet6lima ) => void;
   k2reiG2z: ( laqazi: boolean ) => void;
+  sendiNala: () => void;
 }
 
 export interface N2tanu {
+  gaqizNala: GaqizNala;
   pukxeiNaviganN2tanu: () => void;
   tsiinanusabosaiNaviganPopUp: () => void;
 }
@@ -39,7 +42,7 @@ export function kf2N2tanun( hasukf2qani: N2tanuHasukf2qani ): N2tanu {
     navH6w6i, navCatsiina, pukobestaf12nanu, pukobestafKu1o,
     vet6limaSak, vet6limaEtikedo, vetlaqiEliriKfe, tsekeHasoqteH6w6ita, vop2,
     pukxeiHasoqte, kobeVop2, skakef, k2reiVacepu, k2reiSupknu, k2reiVet6lima,
-    g2zSak, k2reiG2z, vetlaqiEliri,
+    g2zSak, k2reiG2z, vetlaqiEliri, sendiNala,
   } = hasukf2qani;
 
   function tlak2NavCatsiina() {
@@ -82,11 +85,13 @@ export function kf2N2tanun( hasukf2qani: N2tanuHasukf2qani ): N2tanu {
   pukobestaf12nanu.addEventListener("click", () => {
     k2reiPukobestafVem2(pukobestafVem2 > 0o4/0o10 ? 0o0 : 0o1);
     ve3aqKu1o("pukobestaf", pukobestafVem2);
+    sendiNala();
     pukxeiNaviganN2tanu();
   });
   pukobestafKu1o.addEventListener("input", () => {
     k2reiPukobestafVem2(parseFloat(pukobestafKu1o.value) || 0o0);
     ve3aqKu1o("pukobestaf", pukobestafVem2);
+    sendiNala();
   });
   const vetlaqitaPukobestaf = vefalKu1o("pukobestaf", -0o1);
   k2reiPukobestafVem2(
@@ -119,10 +124,22 @@ export function kf2N2tanun( hasukf2qani: N2tanuHasukf2qani ): N2tanu {
     vet6limaVecax2l = ( vet6limaVecax2l + 0o1 ) % HATVET6LIMA.length;
     tlak2Vet6limaCatsiina();
     ve3aqKu1o("vet6lima", HATVET6LIMA[vet6limaVecax2l].s2kanta);
+    sendiNala();
     pukxeiNaviganN2tanu();
   });
   window.addEventListener("gaweVasaka", tlak2Vet6limaCatsiina);
   tlak2Vet6limaCatsiina();
+
+  const gaqizNala: GaqizNala = {
+    tik: () => ( { pukobestaf: pukobestafVem2, vet6lima: HATVET6LIMA[vet6limaVecax2l].s2kanta } ),
+    tlak2( { pukobestaf, vet6lima } ) {
+      k2reiPukobestafVem2(pukobestaf);
+      const vecax2l = HATVET6LIMA.findIndex(kek => kek.s2kanta === vet6lima);
+      if ( vecax2l < 0o0 || vecax2l === vet6limaVecax2l ) return;
+      vet6limaVecax2l = vecax2l;
+      tlak2Vet6limaCatsiina();
+    },
+  };
 
   // ⟪ ſ͔ɭɹƴ 📃 ⟫
 
@@ -144,5 +161,5 @@ export function kf2N2tanun( hasukf2qani: N2tanuHasukf2qani ): N2tanu {
 
   vetlaqiEliriKfe.addEventListener("click", () => vetlaqiEliri());
 
-  return { pukxeiNaviganN2tanu, tsiinanusabosaiNaviganPopUp };
+  return { pukxeiNaviganN2tanu, tsiinanusabosaiNaviganPopUp, gaqizNala };
 }

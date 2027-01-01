@@ -30,11 +30,20 @@ export interface S2k61o {
   haba: Readonly<SoqteMasukf2q>;
 }
 
+export interface GaqizNalaVop2 { pukobestaf: number; vet6lima: string; }
+
+export interface GaqizNala {
+  tik: () => GaqizNalaVop2;
+  tlak2: ( vop2: GaqizNalaVop2 ) => void;
+}
+
 export interface Caxlefkakai {
   kxe: boolean;
   haksaka: () => string[];
   tikPukaz: ( raqa: number, kaq: number ) => number;
   registriVasaka: ( vasaka: () => void ) => void;
+  registriNala: ( nala: GaqizNala ) => void;
+  sendiNala: () => void;
   hate2: THREE.Group;
   sendi: ( vepaq: () => S2k61o ) => void;
   tahalaqaz: ( deltaTif: number, stih2: number ) => void;
@@ -83,6 +92,7 @@ export function kf2Caxlefkakai(qena: THREE.Scene, k2fK61e: ( k61e: string ) => v
   let c2kGani: ReturnType<typeof setTimeout> | null = null;
   const hafeHate = new Map<string, HafeS2k61o>();
   const vasakaOxemani: ( () => void )[] = [];
+  let gaqizNala: GaqizNala | null = null;
   const vasaka = (): void => { for ( const kek of vasakaOxemani ) kek(); };
 
   function vepaqURLoxemani(): string[] {
@@ -164,8 +174,11 @@ export function kf2Caxlefkakai(qena: THREE.Scene, k2fK61e: ( k61e: string ) => v
   function vekoh6K61e(s2banani: string): void {
     let k61e: Record<string, any>;
     try { k61e = JSON.parse(s2banani); } catch { return; }
+    if ( k61e?.t === "nala" ) { vefalNala(k61e); return; }
     if ( !k61e || typeof k61e.id !== "string" ) return;
-    if ( k61e.t === "s2k61o" ) {
+    if ( k61e.t === "ce3e" ) {
+      if ( k61e.nala ) vefalNala(k61e.nala); else sendiNala();
+    } else if ( k61e.t === "s2k61o" ) {
       qumuS2k61o(k61e);
     } else if ( k61e.t === "sunta" ) {
       const hafe = hafeHate.get(k61e.id);
@@ -177,6 +190,17 @@ export function kf2Caxlefkakai(qena: THREE.Scene, k2fK61e: ( k61e: string ) => v
         vasaka();
       }
     }
+  }
+
+  function sendiNala(): void {
+    if ( !kxe || !c2k || !gaqizNala ) return;
+    const { pukobestaf, vet6lima } = gaqizNala.tik();
+    c2k.send(JSON.stringify({ t: "nala", p: pukobestaf, v: vet6lima }));
+  }
+
+  function vefalNala( nalaVop2: any ): void {
+    if ( !Number.isFinite(nalaVop2.p) || nalaVop2.p < 0o0 || nalaVop2.p > 0o1 || typeof nalaVop2.v !== "string" ) return;
+    gaqizNala?.tlak2({ pukobestaf: nalaVop2.p, vet6lima: nalaVop2.v });
   }
 
   // k2fK61e ʌ innerHTML
@@ -348,6 +372,8 @@ export function kf2Caxlefkakai(qena: THREE.Scene, k2fK61e: ( k61e: string ) => v
       return pukaz;
     },
     registriVasaka: kek => { vasakaOxemani.push(kek); },
+    registriNala: kek => { gaqizNala = kek; },
+    sendiNala,
     hate2, sendi, tahalaqaz, kobe,
   };
 }
