@@ -2,6 +2,7 @@
 import * as THREE from "three";
 import { tsasaVem2, tsasaVem2Tsiike, tikPukazH6kuni, SKULPTAPASO, SKULPTAORIGINO, SKULPTAAKVANIVELO } from "../nala/mut6q-soza.js";
 import { l6daQoxa, teruTsasa, tikTsasaQoxa, k2reiKozuL6da, k2flakTezeL6da, tikTezeL6da, kf2XalKagani, KEKVEK2FE } from "../nala/l6da-qoxa.js";
+import { k2reiTsafKozu } from "../nala/1af-kozu.js";
 import { baz2Tona } from "../k2fe/fkabe.js";
 import { C2QTSIQ, S2K6H6PAL6, S2K6H6SOST2, BASABOSEFINI } from "../nala/s2k6h6.js";
 import { mut6qBs2Weh2 } from "../../skek2/p6kpu/bs2-haweh2.js";
@@ -720,12 +721,14 @@ export function kf2Kagani(qa5esc2: HTMLCanvasElement, b6tem2Kuba: HTMLElement): 
       else havecax2lani.push(n2kSaxe, n2kSost2, n2kK2fe, n2kSost2, n2kTlakak, n2kK2fe);
     };
     const c2taHavecax2lani: number[][] = Array.from({ length: c2taK2pa * c2taK2pa }, () => []);
+    const hac2taSaxe = new Int32Array(hac2taKek.length).fill(-0o1), hakozu: THREE.Mesh[] = [];
     for ( let c2ta = 0o0; c2ta < hac2taKek.length; c2ta++ ) {
       const sefini = c2ta % c2taVek2fe, kaq = Math.floor(c2ta / c2taVek2fe);
       const [ pukazSefini, pukazL6da ] = tikRaqa(sefini + 0o1/0o2, kaq + 0o1/0o2);
       if ( Math.min(sefini, kaq) < qaqun2 || Math.max(sefini, kaq) >= c2taVek2fe - qaqun2
         || tikPukazH6kuni(pukazSefini, pukazL6da) > 0o3000 ) continue;
       const havecax2lani = c2taHavecax2lani[Math.floor(kaq * c2taK2pa / c2taVek2fe) * c2taK2pa + Math.floor(sefini * c2taK2pa / c2taVek2fe)];
+      hac2taSaxe[c2ta] = havecax2lani.length;
       if ( !hac2taKek[c2ta] ) { kf2C2ta(havecax2lani, sefini * kekVek2fe, kaq * kekVek2fe, kekVek2fe); continue; }
       for ( let kek = 0o0; kek < kekVek2fe * kekVek2fe; kek++ ) {
         kf2C2ta(havecax2lani, sefini * kekVek2fe + kek % kekVek2fe, kaq * kekVek2fe + Math.floor(kek / kekVek2fe), 0o1);
@@ -775,7 +778,9 @@ export function kf2Kagani(qa5esc2: HTMLCanvasElement, b6tem2Kuba: HTMLElement): 
       kozuCakamaha.receiveShadow = true;
       kozuCakamaha.userData.kozuC2ta = true;
       qena.add(kozuCakamaha);
+      hakozu.push(kozuCakamaha);
     }
+    k2reiTsafKozu({ qena, vek2fe: c2taVek2fe, vepat6ni, xaqadi, kos: t6hk2Rotacio ? rotCos : 0o1, sin: t6hk2Rotacio ? rotSin : 0o0, c2taK2pa, hac2taKek, hac2taSaxe, hakozu });
 
     const q2fbaz2Cac2sex = kf2KozuanCac2sex();
 
@@ -810,6 +815,7 @@ export function kf2Kagani(qa5esc2: HTMLCanvasElement, b6tem2Kuba: HTMLElement): 
     if ( q2fbaz2Havecax2lani.length > 0o0 ) {
       const q2fbaz2Cakamaha = new THREE.Mesh(vakox2qB6Vecax2l(q2fbaz2Havecax2lani), q2fbaz2Pukek);
       for ( const kekVecax2l of q2fbaz2Havecax2lani ) kekVecax2l.dispose();
+      q2fbaz2Cakamaha.userData.kozuHasoza = true;
       qena.add(q2fbaz2Cakamaha);
     }
 

@@ -10,7 +10,7 @@ import type { MangxajxVop2 } from "./vop2.js";
 export function kf2Ts6f6(f: MangxajxVop2): THREE.Group {
   const g = new THREE.Group();
   const ceta = qumuVecabokPukek("ceta:" + f.weh2K2fe,
-    () => new THREE.MeshStandardMaterial({ color: f.weh2K2fe, roughness: 0o52/0o100, map: ts6f6Cac2sex() }));
+    () => new THREE.MeshStandardMaterial({ color: f.weh2K2fe!, roughness: 0o52/0o100, map: ts6f6Cac2sex() }));
   const caq2q = qumuVecabokPukek("caq2q",
     () => new THREE.MeshStandardMaterial({ color: 0xb89860, roughness: 0o63/0o100, map: caq2qCac2sex() }));
 

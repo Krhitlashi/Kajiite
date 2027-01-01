@@ -7,13 +7,14 @@ import { kf2M7xCakamaha } from "../../skek2/w2ta/m7x/cakamaha.js";
 import { ca3aqDePudal } from "../../skek2/hapaq/hac2h2/hahunaq.js";
 import type { VepaqSpec } from "../../skek2/hapaq/satalaj/hahunaq.js";
 import type { M7xEro } from "../../skek2/w2ta/m7x/hahunaq.js";
-import { M7XOXEMANI, type MangxajxVop2 } from "../../skek2/w2ta/m7x/vop2.js";
+import { CAQ2QOXEMANI, tsekeQa12ke, type MangxajxVop2 } from "../../skek2/w2ta/m7x/vop2.js";
+import { tsekeKozuKsaka } from "../../skek2/w2ta/k2n2ni.js";
 import { tsekeLaqazbolesai, sfx } from "../../skek2/bole/bole-s2t2bakano.js";
-import { skakef } from "../gawe/baskakefani.js";
+import { kunOxemani, skakef } from "../gawe/baskakefani.js";
 import { tbo } from "../k2fe/s2cax2l.js";
 import { tikTsiikeNala } from "../nala/mut6q-soza.js";
 import { tikKozuTsasa, tsekeKozuTsasa } from "../nala/l6da-qoxa.js";
-import { hunaqVula, k2reiHunaqSkek2, laqaziHunaq, m7xCatlaq, vefalHunaqM7x, type HunaqSkek2 } from "../s2cel2f/hunaq.js";
+import { hunaqVula, k2reiHunaqSkek2, laqaziHunaq, m7xCatlaq, vefalHunaqCaq2q, type HunaqSkek2 } from "../s2cel2f/hunaq.js";
 import { cab6kaDci, knakVem2 } from "../s2cel2f/nesakf6ni.js";
 import { CAQ2QTETAMA, tikTanekKa5ik, type Caq2q } from "./caq2q.js";
 import type { KsiraniKek } from "./csara-ksirani.js";
@@ -22,6 +23,7 @@ import type { Masax2z } from "./masax2z.js";
 
 const H6PONIKSAKA = { h6po: "h6poniH6po", sost2: "h6poniSost2", tebe: "h6poniTebe" } as const;
 const FU36H6KUNI = 0o60;
+const FU36KOZUH6KUNI = 0o140;
 const FU36KAJ2H6KUNI = 0o200;
 const FU36TANEKH6KUNI = 0o40;
 const FU36KANTO = 0o30;
@@ -33,6 +35,9 @@ const PIKTIF = 0o10000;
 
 export type Fu36ni = [ ksaka: string, vem2: number, sefini: number, l6da: number, kaq: number ];
 export type K2n2ni = [ raqaCa3aq: string, vem2: number, tif: number ];
+
+export interface Fu36Raqani { raqa: THREE.Vector3; sakxo: number; }
+type Fu36Qa12ke = ( ksaka: string, raqa: THREE.Vector3, vem2: number, sakxo?: number ) => number;
 
 export interface M7xVop2 {
   hafu36: Fu36ni[];
@@ -64,13 +69,17 @@ export interface M7xKama {
   laqaziCaq2qte( k2fe: number ): void;
   tikVop2(): M7xVop2;
   vefalVop2( vop2: M7xVop2 ): void;
+  tsekeFu36(): boolean;
+  tikTeruRaqa( vop2: MangxajxVop2 ): THREE.Vector3;
+  registriFu36( fu36: Fu36Qa12ke, tikFu36Raqa: () => Fu36Raqani | null ): void;
   vefalC2h2(): void;
   ve3aqC2h2(): void;
 }
 
 export function kf2M7xKama( hasukf2qani: M7xKamaHasukf2qani ): M7xKama {
   const { masax2z, c2h2Kanta, hapat6, qena, haero, caq2q, s2qena, laqaziK61e, psazDci, teruKo12x } = hasukf2qani;
-  const hahunaq = vefalHunaqM7x();
+  const hahunaq = vefalHunaqCaq2q();
+  let fu36Qa12ke: Fu36Qa12ke = () => 0o0, tikFu36Raqa: () => Fu36Raqani | null = () => null;
 
   const tikKsaka = ( vop2: MangxajxVop2 ): string => skakef(m7xCatlaq(vop2.key));
   const tikVem2 = ( ero: M7xEro ): number => ero.vem2 ?? 0o1;
@@ -153,11 +162,11 @@ export function kf2M7xKama( hasukf2qani: M7xKamaHasukf2qani ): M7xKama {
     return raqa;
   }
 
-  function tikKataRaqa( c2w2q: number ): THREE.Vector3 {
+  function tikKataRaqa( c2w2q: number, saxeH6kuni = FU36H6KUNI, tsasa = true ): THREE.Vector3 {
     const { surS2tani, raqa } = masax2z, { hasap2 } = hapat6;
-    const h6kuni = surS2tani ? FU36KAJ2H6KUNI : FU36H6KUNI, raqaL6da = surS2tani ? surS2tani.kozunuHal6da : raqa.y;
+    const h6kuni = surS2tani ? FU36KAJ2H6KUNI : saxeH6kuni, raqaL6da = surS2tani ? surS2tani.kozunuHal6da : raqa.y;
     const tikL6da = ( sefini: number, kaq: number ): number => Math.max(kf2KozuTeru(hasap2, sefini, kaq, raqaL6da).hal6da,
-      tsekeKozuTsasa(sefini, kaq) ? tikKozuTsasa(sefini, kaq) : -Infinity);
+      tsasa && tsekeKozuTsasa(sefini, kaq) ? tikKozuTsasa(sefini, kaq) : -Infinity);
     const { x: sefini, z: kaq } = hasap2.kf2Kolizionsai(raqa.x - Math.sin(c2w2q) * h6kuni, raqa.z - Math.cos(c2w2q) * h6kuni);
     const l6da = tikL6da(sefini, kaq);
     if ( l6da <= raqaL6da + FU36SOZA ) return new THREE.Vector3(sefini, l6da, kaq);
@@ -171,14 +180,25 @@ export function kf2M7xKama( hasukf2qani: M7xKamaHasukf2qani ): M7xKama {
     ( c2h2 ? c2h2Kanta.m7x : haero ).push({ kox2q, key: vop2.key, vop2, haxekuxa: raqa, kob6cam2: false, vem2, fu36sai: true });
   }
 
-  function fu36( k2fe = caq2q.tikSukf2qita(), vem2 = 0o1 ): void {
+  function tikTeruRaqa( vop2: MangxajxVop2 ): THREE.Vector3 {
+    const c2w2q = masax2z.kameraH6kuni > 0o4 ? masax2z.c2w2q : masax2z.catahaqC2w2q;
+    if ( masax2z.supknu === "c2h2" ) return tikC2h2Raqa(c2w2q);
+    return tsekeQa12ke(vop2) ? tikKataRaqa(c2w2q, tsekeKozuKsaka(vop2.key) ? FU36KOZUH6KUNI : FU36H6KUNI, false) : tikKataRaqa(c2w2q);
+  }
+
+  function fu36( k2fe = caq2q.tikSukf2qita(), vem2 = 0o1, raqani: Fu36Raqani | null = null ): void {
     const kek = caq2q.tikCaq2qte(k2fe);
     if ( !kek || !tsekeFu36() ) return;
-    const { vop2 } = kek, h2lni = caq2q.h2l(k2fe, vem2);
+    const { vop2 } = kek, c2h2 = masax2z.supknu === "c2h2", oxemani = c2h2 ? c2h2Kanta.m7x : haero;
+    const raqa = raqani?.raqa ?? tikTeruRaqa(vop2);
+    if ( !c2h2 && tsekeQa12ke(vop2) ) {
+      const fu36Vem2 = fu36Qa12ke(vop2.key, raqa, Math.min(vem2, kek.vem2), raqani?.sakxo);
+      if ( fu36Vem2 > 0o0 && tsekeLaqazbolesai() ) sfx.step();
+      caq2q.h2l(k2fe, fu36Vem2);
+      return;
+    }
+    const h2lni = caq2q.h2l(k2fe, vem2);
     if ( tsekeLaqazbolesai() ) sfx.step();
-    const c2h2 = masax2z.supknu === "c2h2", oxemani = c2h2 ? c2h2Kanta.m7x : haero;
-    const c2w2q = masax2z.kameraH6kuni > 0o4 ? masax2z.c2w2q : masax2z.catahaqC2w2q;
-    const raqa = c2h2 ? tikC2h2Raqa(c2w2q) : tikKataRaqa(c2w2q);
     const tanek = oxemani.find(( ero ) => {
       if ( !ero.fu36sai || ero.kob6cam2 || ero.vop2 !== vop2 || tikVem2(ero) + h2lni > tikTanekKa5ik(vop2) ) return false;
       if ( c2h2 ) return ero.haxekuxa.distanceTo(raqa) < FU36TANEKH6KUNI;
@@ -191,6 +211,7 @@ export function kf2M7xKama( hasukf2qani: M7xKamaHasukf2qani ): M7xKama {
 
   function k2re( k2fe = caq2q.tikSukf2qita() ): void {
     const kek = caq2q.tikCaq2qte(k2fe);
+    if ( kek && tsekeQa12ke(kek.vop2) ) { fu36(k2fe, 0o1, tikFu36Raqa()); return; }
     if ( !kek || caq2q.h2l(k2fe, 0o1) === 0o0 ) return;
     geqVop2(kek.vop2);
   }
@@ -203,7 +224,7 @@ export function kf2M7xKama( hasukf2qani: M7xKamaHasukf2qani ): M7xKama {
     .map(ero => [ ero.vop2.key, tikVem2(ero), ...ero.haxekuxa.toArray().map(kek => Math.round(kek * 0o10) / 0o10) as [ number, number, number ] ]);
   function vefalHafu36( hafu36: Fu36ni[], c2h2: boolean ): void {
     for ( const [ ksaka, vem2, ...raqa ] of hafu36 ) {
-      const vop2 = M7XOXEMANI.find(kek => kek.key === ksaka);
+      const vop2 = CAQ2QOXEMANI.find(kek => kek.key === ksaka);
       if ( vop2 && vem2 > 0o0 && raqa.every(Number.isFinite) ) kf2Fu36sai(vop2, Math.min(vem2, tikTanekKa5ik(vop2)), new THREE.Vector3(...raqa), c2h2);
     }
   }
@@ -262,7 +283,7 @@ export function kf2M7xKama( hasukf2qani: M7xKamaHasukf2qani ): M7xKama {
   function laqaziEro( ero: M7xEro ): void {
     laqaziVop2(ero.vop2, () => ero.kob6cam2 ? 0o0 : tikVem2(ero), [
       [ "zeK2n2", () => k2n2Ero(ero) ],
-      [ "zeGeq", () => geqEro(ero) ],
+      ...( tsekeQa12ke(ero.vop2) ? [] : [ [ "zeGeq", () => geqEro(ero) ] ] as HunaqSkek2["hazegeni"] ),
     ]);
   }
 
@@ -274,7 +295,7 @@ export function kf2M7xKama( hasukf2qani: M7xKamaHasukf2qani ): M7xKama {
       return kek?.vop2 === vop2 ? kek.vem2 : 0o0;
     };
     laqaziVop2(vop2, tikVem2Kek, [
-      [ "zeK2re", () => k2re(k2fe) ],
+      ...( tsekeQa12ke(vop2) ? [] : [ [ "zeK2re", () => k2re(k2fe) ] ] as HunaqSkek2["hazegeni"] ),
       ...( tsekeFu36() ? [
         [ "zeFu36", () => fu36(k2fe) ],
         [ "zeFu36K21e", () => fu36(k2fe, tikVem2Kek()) ],
@@ -290,9 +311,9 @@ export function kf2M7xKama( hasukf2qani: M7xKamaHasukf2qani ): M7xKama {
     return hahunaqEro.flatMap(( ero, k2fe ) => {
       const ksaka = tikKsaka(ero.vop2), laqaziN2tanu = (): void => laqaziEro(ero);
       const k2n2 = { ca3aq: "k2n2 " + ero.vop2.key, laqaziN2tanu, ksir2: () => k2n2Ero(ero),
-        ksaka: skakef("zeK2n2") + " " + ksaka + ( tikVem2(ero) > 0o1 ? " • " + knakVem2(tikVem2(ero)) : "" ) };
-      if ( k2fe > 0o0 ) return [ k2n2 ];
-      return [ k2n2, { ca3aq: "geq " + ero.vop2.key, ksaka: skakef("zeGeq") + ( hahunaqEro.length > 0o1 ? " " + ksaka : "" ), laqaziN2tanu, ksir2: () => geqEro(ero) } ];
+        ksaka: kunOxemani("zeK2n2", ksaka) + ( tikVem2(ero) > 0o1 ? " • " + knakVem2(tikVem2(ero)) : "" ) };
+      if ( k2fe > 0o0 || tsekeQa12ke(ero.vop2) ) return [ k2n2 ];
+      return [ k2n2, { ca3aq: "geq " + ero.vop2.key, ksaka: hahunaqEro.length > 0o1 ? kunOxemani("zeGeq", ksaka) : skakef("zeGeq"), laqaziN2tanu, ksir2: () => geqEro(ero) } ];
     });
   }
 
@@ -315,5 +336,6 @@ export function kf2M7xKama( hasukf2qani: M7xKamaHasukf2qani ): M7xKama {
   caq2q.registriVasaka(k2reiTama);
   k2reiTama();
 
-  return { kf2Haksirani, k2re, fu36, laqaziCaq2qte, tikVop2, vefalVop2, vefalC2h2, ve3aqC2h2 };
+  return { kf2Haksirani, k2re, fu36, laqaziCaq2qte, tikVop2, vefalVop2, tsekeFu36, tikTeruRaqa,
+    registriFu36: ( fu36Ksir2, tikRaqa ) => { fu36Qa12ke = fu36Ksir2; tikFu36Raqa = tikRaqa; }, vefalC2h2, ve3aqC2h2 };
 }

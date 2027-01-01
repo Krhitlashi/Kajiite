@@ -86,6 +86,14 @@ export function kunCatlaq( s2banani: string, ca3aq: string, jufu = false ): stri
   return skakef(s2banani) + " • " + ( jufu ? `<b>${qaksaka}</b>` : qaksaka );
 }
 
+// ⟨ ſɭɹ }ʃɹ ʌ ſ͕ɭᴜ ſᶘɜʞ 📃 ⟩
+export function kunOxemani( zeKsaka: string, oxemani: string ): string {
+  const s2bana = skakef(zeKsaka + "Qoxa");
+  const falkefai = tikGawe === "aih" && /^[^ʌ]*(ꞁȷ̀ᴜꞇ|j͑ʃᴜꞇ) ʌ /.test(oxemani)
+    ? s2bana.replace(/(.) ʌ \{\}/u, ( kek, koto ) => koto + ( /[ꞇɹɔᴜwɜэⅎ]/.test(koto) ? " j͐ʃ" : " ꞁȷ̀ᴜͷ̗" ) + " ʌ {}") : s2bana;
+  return falkefai.replace("{}", () => oxemani);
+}
+
 export function paqKsaka(ca3aq: string, hunaq = ca3aq): string {
   if ( skakefani[tikGawe]?.[ca3aq] || ( tikGawe !== "aih" && ksan2Ksaka(ca3aq) ) ) return skakef(ca3aq);
   return skakef(TIPARO[hunaq]?.labelKey ?? ca3aq);

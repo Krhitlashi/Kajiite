@@ -989,6 +989,9 @@ export async function vepaqNalaKanta(
     kas2kantaHapx01o, haqotawaHamaxema,    k6siVop2, k6siNordOrienta, s2xuru, knat6keqanuTsasa, hapaga, tp2kaPaga,
     hatemek, tsijeKanta,
     f2m2Kanta, hat6keqSak, tlexlefp2saiBero, hanpco, c2h2Kanta, xipo, kas2kantaHavop2ni: k21eHavop2ni, kas2kantaP2somaniSefini: ( p2somaniKek: number ) => 0o70,
+    paqTsiike: ( raqa, kaq, surok ) => paqBordoW2d2(raqa, kaq, surok) < surok,
+    k6h6Tsiike: ( raqa, kaq, surok ) => k6h6W2d2(raqa, kaq, surok + K6H6AEKSTERAP2SOMANI) < surok || kekufxesoW2d2(raqa, kaq, surok) < surok
+      || hxeuxfoPa12Haqar.some(zace => Math.hypot(raqa - zace.x, kaq - zace.z) < surok + 0o300),
     MAH2KSABARAKAQA: HATOXEMANIRAQA, SOQTEHAT,
   };
 }

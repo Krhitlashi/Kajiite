@@ -173,12 +173,13 @@ export function vepaqF2ma(qena: THREE.Scene,
   const sakxoCasacakai = kf2Xa3eSakxo(0o72331);
 
   const hatQoxa = [
-    { cecax2l: vepaqFe1afSoqQoxa(), cac2sex: kf2TokF2maCac2sex() },
-    { cecax2l: vepaqF2maSoqQoxa(), cac2sex: kf2FolisanLikenanCac2sex() },
-    { cecax2l: vepaqXcabeSoqQoxa(), cac2sex: kf2XcabenLikenanCac2sex() },
+    { cecax2l: vepaqFe1afSoqQoxa(), cac2sex: kf2TokF2maCac2sex(), k2n2: "pudalF2mafe1afai" },
+    { cecax2l: vepaqF2maSoqQoxa(), cac2sex: kf2FolisanLikenanCac2sex(), k2n2: "pudalF2manl'asai" },
+    { cecax2l: vepaqXcabeSoqQoxa(), cac2sex: kf2XcabenLikenanCac2sex(), k2n2: "pudalF2mac6xai" },
   ].map(( qoxaKek ) => {
     const caxlefkakai = new THREE.InstancedMesh(qoxaKek.cecax2l,
       kf2F2maPukek(qoxaKek.cac2sex), vem2);
+    caxlefkakai.userData.k2n2 = qoxaKek.k2n2;
     return { caxlefkakai, kekVem2: 0o0 };
   });
 

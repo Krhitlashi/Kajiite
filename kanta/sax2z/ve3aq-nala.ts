@@ -11,6 +11,7 @@ import { ve3aqNalaVop2, vefalNalaVop2 } from "../s2cel2f/nala.js";
 import type { Caq2q } from "./caq2q.js";
 import { tikPudalCa3aq, type M7xKama, type M7xVop2 } from "./m7x-kama.js";
 import type { Masax2z } from "./masax2z.js";
+import type { K2n2niNalaVop2, S2hac2 } from "./s2hac2.js";
 import type { Supknu } from "./supknu.js";
 
 const VE3AQTIF = 0o100;
@@ -19,7 +20,7 @@ const TAFKAQKEK = 0o10000;
 
 type Haxekuxa = [ number, number, number ];
 
-interface NalaVop2 extends M7xVop2 {
+interface NalaVop2 extends M7xVop2, K2n2niNalaVop2 {
   supknu: Masax2z["supknu"];
   ne3ak2Supknu: Masax2z["ne3ak2Supknu"];
   raqa: Haxekuxa;
@@ -47,6 +48,7 @@ export interface Ve3aqNalaHasukf2qani {
   hat6keqSak: S2tani[];
   supknu: Pick<Supknu, "ku3aPaq" | "saxeKata" | "tikKevRaqa">;
   m7xKama: M7xKama;
+  s2hac2: S2hac2;
   caq2q: Caq2q;
   laqaziK61e: ( k61eCa3aq: string ) => void;
   ve3aqSak: HTMLElement;
@@ -68,7 +70,7 @@ function tsekeNalaVop2( vetlaqita: unknown ): vetlaqita is NalaVop2 {
   return [ "h2se", "kata", "c2h2" ].includes(vop2.supknu ?? "")
     && [ vop2.raqa, vop2.hakama, vop2.catahaq ].every(kek => tsekeHaknak(kek, 0o3))
     && [ vop2.c2w2q, vop2.catahaqC2w2q, vop2.s2sabo, vop2.celH6kuni, vop2.tikPordaTafkaq, vop2.surS2tani, vop2.sukf2qita ].every(Number.isFinite)
-    && [ vop2.hakaj2, vop2.hafu36, vop2.hafu36C2h2, vop2.hapik ].every(kek => Array.isArray(kek) && kek.every(Array.isArray))
+    && [ vop2.hakaj2, vop2.hafu36, vop2.hafu36C2h2, vop2.hapik, vop2.hakozu ?? [], vop2.hah2lni ?? [], vop2.hak2n2ni ?? [] ].every(kek => Array.isArray(kek) && kek.every(Array.isArray))
     && vop2.hakaj2!.every(kek => tsekeHaknak(kek, 0o3))
     && vop2.hafu36C2h2!.every(( [ , hafu36 ] ) => Array.isArray(hafu36) && hafu36.every(Array.isArray));
 }
@@ -76,7 +78,7 @@ function tsekeNalaVop2( vetlaqita: unknown ): vetlaqita is NalaVop2 {
 export function kf2Ve3aqNala( hasukf2qani: Ve3aqNalaHasukf2qani ): Ve3aqNala {
   const {
     nalaId, nalaQoxa, masax2z, hakama, catahaq, l6da, vepaqPudal, hat6keqSak,
-    supknu, m7xKama, caq2q, laqaziK61e, ve3aqSak,
+    supknu, m7xKama, s2hac2, caq2q, laqaziK61e, ve3aqSak,
   } = hasukf2qani;
   let saxeni = false, kozunuVop2 = "";
 
@@ -97,6 +99,7 @@ export function kf2Ve3aqNala( hasukf2qani: Ve3aqNalaHasukf2qani ): Ve3aqNala {
       hakaj2: hat6keqSak.map(kek => [ knakRaqa(kek.x), knakRaqa(kek.z), knakTafkaq(kek.c2w2q) ]),
       sukf2qita: caq2q.tikSukf2qita(),
       ...m7xKama.tikVop2(),
+      ...s2hac2.tikVop2(),
     };
   }
 
@@ -146,6 +149,7 @@ export function kf2Ve3aqNala( hasukf2qani: Ve3aqNalaHasukf2qani ): Ve3aqNala {
       [ kek.x, kek.z, kek.c2w2q ] = vop2.hakaj2[k2fe];
       kek.group.position.set(kek.x, kek.group.position.y, kek.z);
     });
+    s2hac2.vefalVop2(vop2);
     m7xKama.vefalVop2(vop2);
     caq2q.sukf2q(vop2.sukf2qita);
     hakama.target.set(...vop2.hakama);

@@ -67,7 +67,7 @@ interface LarikaPukek {
   tok2qCecax2l: THREE.BufferGeometry;
 }
 let larikaPukek: LarikaPukek | null = null;
-function kf2LarikaPukek(): LarikaPukek {
+export function kf2LarikaPukek(): LarikaPukek {
   if ( larikaPukek ) return larikaPukek;
   const larikaCac2sex = kf2LarikanS2cel2nCac2sex();
   const larikaK2w2kBacac2sex = kf2LarikanS2cel2nBumpanCac2sex();
@@ -209,6 +209,7 @@ export function vepaqLarika(qena: THREE.Scene,
     slafTok2q.instanceMatrix.needsUpdate = true;
     slafTok2q.castShadow = true;
     hatok2q.name = "larikaTok2q";
+    hatok2q.userData.k2n2 = "cel2Larika";
     hak2paHasost2cel2sai.instanceMatrix.needsUpdate = true;
     hasoza.instanceMatrix.needsUpdate = true;
     hatok2q.instanceMatrix.needsUpdate = true;

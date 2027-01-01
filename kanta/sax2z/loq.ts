@@ -8,7 +8,7 @@ import { tikTsiikeNala } from "../nala/mut6q-soza.js";
 import { tikKozuTsasa, tsekeKozuTsasa } from "../nala/l6da-qoxa.js";
 import { tikS2k6h6Hasost2, type S2k6h6Raqa, type S2k6h6Sost2 } from "../nala/s2k6h6.js";
 import type { UrbaKanta } from "../nala/kaxte/hahunaq.js";
-import { paqKsaka, skakef } from "../gawe/baskakefani.js";
+import { kunOxemani, paqKsaka, skakef } from "../gawe/baskakefani.js";
 import { k2fC2w2q, k2fPiedaVaxafa, vaxafaKatamaCatahaq, kf2Vaxafa, kf2KozuTeru } from "./kata.js";
 import type { PiedaNala, PiedaS2k61o } from "./kata.js";
 import type { Masax2z } from "./masax2z.js";
@@ -19,6 +19,7 @@ import type { Supknu } from "./supknu.js";
 import type { Zegeni } from "./zegeni.js";
 import type { S2tani } from "../../skek2/qa12ke/b6tem2-kas2kanta.js";
 import type { VepaqSpec } from "../../skek2/hapaq/satalaj/hahunaq.js";
+import type { S2hac2 } from "./s2hac2.js";
 import type { M7xEro } from "../../skek2/w2ta/m7x/hahunaq.js";
 import { k2fVejaqoKata, kf2VejaqoS2k61o, kf2VejaqoSoza, type VejaqoSoza } from "./vejaqo.js";
 
@@ -40,6 +41,7 @@ export interface KatamaVop2k2we {
   csara: CsaraKsirani;
   zegeni: Zegeni;
   m7xKama: M7xKama;
+  s2hac2: S2hac2;
   ku3aPaq: Supknu["ku3aPaq"];
   bal2Qoxa: Bal2Qoxa;
   bal2Pal6: number;
@@ -54,7 +56,7 @@ export interface Katama {
 export function kf2Katama( vop2k2we: KatamaVop2k2we ): Katama {
   const {
     masax2z, pieda, nala, hapat6, ca3aq, tsekeSahax,
-    csara, zegeni, m7xKama, ku3aPaq, bal2Qoxa, bal2Pal6, tboRaqa,
+    csara, zegeni, m7xKama, s2hac2, ku3aPaq, bal2Qoxa, bal2Pal6, tboRaqa,
   } = vop2k2we;
   const { vepaqPudal, hat6keqSak, tlexlefp2saiBero } = nala;
 
@@ -301,10 +303,10 @@ export function kf2Katama( vop2k2we: KatamaVop2k2we ): Katama {
       const h6kuni2 = tikH6kuni2(kanuo.x, kanuo.z);
       if ( h6kuni2 < tsiikeKanuoH6kuni2 ) { tsiikeKanuoH6kuni2 = h6kuni2; tsiikeKanuo = kanuo; }
     }
-    const kanuoKoto = tsiikeKanuo;
-    csara.catsara([
+    const kanuoKoto = tsiikeKanuo, haksirani = s2hac2.kf2Haksirani();
+    csara.catsara(haksirani.length > 0o0 ? haksirani : [
       ...hakev.map(( { spec, tafkaq } ) => ( { ca3aq: `kev ${spec.x}|${spec.z}`,
-        ksaka: skakef("ku3a") + " " + paqKsaka(spec.name, spec.type), ksir2: () => ku3aPaq(spec, tafkaq) } )),
+        ksaka: kunOxemani("ku3a", paqKsaka(spec.name, spec.type)), ksir2: () => ku3aPaq(spec, tafkaq) } )),
       ...( kanuoKoto ? [ { ca3aq: "kaj2", ksaka: skakef("kamaKaj2"), ksir2: () => zegeni.kaj2(kanuoKoto) } ] : [] ),
       ...m7xKama.kf2Haksirani(haero),
       ...( masax2z.kmaTsiikeVejaqo ? [ { ca3aq: "vejaqo", ksaka: skakef("kamaVejaqo"), ca3aqKfe: skakef("catlaqKp6Qun2sai"), ksir2: () => zegeni.puha() } ] : [] ),

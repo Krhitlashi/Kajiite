@@ -3,6 +3,7 @@
 import { bikubaPx01o, baz2Tona } from "../k2fe/fkabe.js";
 import { XALKAGANI, KAGANIPAL6 } from "../../skek2/p6kpu/kozu-s212.js";
 import { SKULPTAAKVANIVELO, SKULPTA, SKULPTAORIGINO, SKULPTAPASO } from "../mut6q-havop2/kxe.js";
+import { tikKozuVasaka } from "./kozu-vasaka.js";
 import { l6da, nex2caL6da, tsasa, tsasaEltrancxo, tsasaVem2, kf2Akva } from "./mut6q-soza.js";
 import type { LasKek2 } from "./1asa-vek2fe.js";
 import type { Kas2kantaTikxo } from "../../skek2/qa12ke/hak6h6/hahunaq.js";
@@ -275,7 +276,7 @@ function kf2KozuSost2( raqa: number, kaq: number, hac2w2qKek: "hal6da" | "hahaga
 
 // ⟨ ſɭɜ ſɭ,w ʌ j͐ʃэ ɭ(ᴜ 📃 ⟩
 export function tikKozuL6da(raqa: number, kaq: number): number {
-  return kf2KozuSost2(raqa, kaq, "hal6da") ?? tikSaxeL6da(raqa, kaq) - tikKozuPsaz(raqa, kaq) + tikKozuPsaz(raqa, kaq, "haTezePsaz");
+  return ( kf2KozuSost2(raqa, kaq, "hal6da") ?? tikSaxeL6da(raqa, kaq) - tikKozuPsaz(raqa, kaq) + tikKozuPsaz(raqa, kaq, "haTezePsaz") ) + tikKozuVasaka(raqa, kaq);
 }
 
 export function tikKozuHaga(raqa: number, kaq: number): number {

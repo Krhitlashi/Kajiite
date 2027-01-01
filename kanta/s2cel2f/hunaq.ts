@@ -14,7 +14,7 @@ import { kf2Kix2Qena, kf2Kix2H6kuni, kf2Kix2Catu5ek, KIX2SEFINI, KIX2L6DA } from
 import { vepaqPaq } from "../../skek2/hapaq/satalaj-hapaq.js";
 import { TIPARO, HAVEM2K2FE } from "../../skek2/hapaq/satalaj/hahunaq.js";
 import type { VepaqSpec } from "../../skek2/hapaq/satalaj/hahunaq.js";
-import { M7XOXEMANI } from "../../skek2/w2ta/m7x/vop2.js";
+import { M7XOXEMANI, QA12KEOXEMANI, tikQa12keCa3aq } from "../../skek2/w2ta/m7x/vop2.js";
 import { kf2M7xCakamaha } from "../../skek2/w2ta/m7x/cakamaha.js";
 import { kf2Kox2qSlafCac2sex } from "../../skek2/p6kpu/cac2sex/slaf-f2ma.js";
 import { kf2TokF2maCac2sex } from "../../skek2/p6kpu/cac2sex/fe1af-f2ma.js";
@@ -93,6 +93,8 @@ export interface HunaqSkek2 {
 }
 
 export function m7xCatlaq( ksaka: string ): string {
+  const qa12keCa3aq = tikQa12keCa3aq(ksaka);
+  if ( qa12keCa3aq ) return qa12keCa3aq;
   const m7xKsaka = ksaka.replace("puss", "pik");
   return "m7x" + m7xKsaka.charAt(0o0).toUpperCase() + m7xKsaka.slice(0o1);
 }
@@ -403,6 +405,18 @@ export function vefalHunaqPudal(): Hunaq[] {
   return HAPUDAL;
 }
 
+// ⟨ ſ͕ɭᴜ ſᶘɜʞ ʌ ſɭꞇ ı],ɹ 📃 ⟩
+export const HAQA12KE: Hunaq[] = QA12KEOXEMANI.filter(vop2 => !vop2.key.startsWith("pudal")).map(vop2 => ( {
+  key: m7xCatlaq(vop2.key),
+  lac2Key: m7xCatlaq(vop2.key) + "Lac2",
+  hatHunaq: "xa3e",
+  kf2Cakamaha: () => kf2M7xCakamaha(vop2),
+} ));
+
+export function vefalHunaqCaq2q(): Hunaq[] {
+  return [ ...vefalHunaqM7x(), ...HAQA12KE, ...HAPUDAL.filter(kek => QA12KEOXEMANI.some(vop2 => vop2.key === kek.key)) ];
+}
+
 interface Kaj2Hunaq {
   s2qena: S2qena;
   s2tani: S2tani;
@@ -543,7 +557,7 @@ export const HASKek2: Hunaq[] = HASKek2WEH2.map(( [ ksaka, kf2, weh2 ] ) => {
 });
 
 export function vefalHunaqSkek2(): Hunaq[] {
-  return HASKek2;
+  return [ ...HASKek2, ...HAQA12KE ];
 }
 
 function kf2HunaqKix2Kadro( hunaq: Hunaq ): HTMLCanvasElement {

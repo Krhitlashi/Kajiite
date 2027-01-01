@@ -152,6 +152,7 @@ function neq2qCetkuCake(qena: THREE.Scene,
   tk2ni: number,
   cecax2l: THREE.BufferGeometry,
   cac2sex: THREE.CanvasTexture,
+  k2n2: string,
   weh2K2fe: number,
   l6daM2m2: number,
   l6daPuf2: number,
@@ -186,6 +187,7 @@ function neq2qCetkuCake(qena: THREE.Scene,
   hatCetkuCake.count = cakamahaK2fe;
   hatCetkuCake.instanceMatrix.needsUpdate = true;
   if ( hatCetkuCake.instanceColor ) hatCetkuCake.instanceColor.needsUpdate = true;
+  hatCetkuCake.userData.k2n2 = k2n2;
   qena.add(hatCetkuCake);
 }
 
@@ -198,7 +200,7 @@ export function vepaqCetku(qena: THREE.Scene,
   hatBs2?: readonly Bs2[]
 ): void {
   neq2qCetkuCake(qena, vem2, l6daRaqa, 0o26511, vepaqCetkuQoxaKefou(),
-    kf2KavalErbanCac2sex(false), 0xf0f8e8, 0o14/0o10, 0o30/0o10, ( sakxo ) => {
+    kf2KavalErbanCac2sex(false), "pudalCetkuo", 0xf0f8e8, 0o14/0o10, 0o30/0o10, ( sakxo ) => {
       const nalaRaqa = sakxoNalaRaqa(sakxo);
       if ( nalaRaqa ) {
         const { raq, kaq } = nalaRaqa, teru = l6daRaqa(raq, kaq) - nalaTsasaVem2(raq, kaq);
@@ -231,7 +233,7 @@ export function vepaqCake(qena: THREE.Scene,
   hatBs2?: readonly Bs2[]
 ): void {
   neq2qCetkuCake(qena, vem2, l6daRaqa, tk2ni, vepaqCakeQoxaKefou(),
-    kf2KavalErbanCac2sex(true), 0xe8f8e0, 0o12/0o10, 0o24/0o10, ( sakxo ) => {
+    kf2KavalErbanCac2sex(true), "pudalCakeo", 0xe8f8e0, 0o12/0o10, 0o24/0o10, ( sakxo ) => {
       const tafkaq = sakxo() * Math.PI * 0o2;
       const ka5ik = tu5ekaniKa5ik(tafkaq) + sakxo() * 0o1000;
       const raq = raqKozunu + Math.cos(tafkaq) * ka5ik;

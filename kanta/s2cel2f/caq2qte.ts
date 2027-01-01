@@ -4,7 +4,7 @@ import type { MangxajxVop2 } from "../../skek2/w2ta/m7x/vop2.js";
 import { skakef } from "../gawe/baskakefani.js";
 import { CAQ2QTEHAMA, CAQ2QTETAMA, CAQ2QTEVEM2, type Caq2q } from "../sax2z/caq2q.js";
 import { kf2N2tanuTs2na } from "./12na.js";
-import { k2reiSkek2Kix2, m7xCatlaq, vefalHunaqM7x } from "./hunaq.js";
+import { k2reiSkek2Kix2, m7xCatlaq, vefalHunaqCaq2q } from "./hunaq.js";
 import { k2reiVacepu, knakVem2 } from "./nesakf6ni.js";
 import { kf2Skek2Sak, type Skek2SakVop2 } from "./skek2-sak.js";
 import { kf2KsakaSak, kf2Thala } from "./thala.js";
@@ -36,7 +36,7 @@ function vefalKix2( vop2: MangxajxVop2 ): HTMLCanvasElement {
   let kix2 = kix2Bal2.get(vop2.key);
   if ( !kix2 ) {
     kix2 = document.createElement("canvas");
-    k2reiSkek2Kix2(vefalHunaqM7x().find(hunaq => hunaq.key === m7xCatlaq(vop2.key))!, kix2);
+    k2reiSkek2Kix2(vefalHunaqCaq2q().find(hunaq => hunaq.key === m7xCatlaq(vop2.key))!, kix2);
     kix2Bal2.set(vop2.key, kix2);
     kix2Cavop2Bal2.set(vop2.key, kix2.toDataURL());
   }

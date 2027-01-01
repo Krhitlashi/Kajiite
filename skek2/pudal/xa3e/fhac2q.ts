@@ -27,12 +27,13 @@ export interface AsfaCel2Pudal {
 }
 
 const HAS2NASCE = 0o10;
+export const HASOZAVECAX2LANI = HAS2NASCE * 0o2 * 0o6;
 const GAFATAFKAQ = Math.PI * ( 0o3 - Math.sqrt(0o5) );
 
 const kf2Knasa = ( kozui: number, tlakak: number, p6zukani: number ): number => kozui + ( tlakak - kozui ) * p6zukani;
 
 // ⟨ ſȷͷ̗ᴜƽ ʌ ֭ſɭᴜ j͑ʃɜ ſɭ,ᴜ 📃 ⟩
-function vepaqFlakHasoza( pudal: HasozaPudal, tafkaq: number, p6zukaniPabok: number, sakxo: () => number ): THREE.BufferGeometry {
+export function vepaqFlakHasoza( pudal: HasozaPudal, tafkaq: number, p6zukaniPabok: number, sakxo: () => number ): THREE.BufferGeometry {
   const haxekuxa: number[] = [], qan2k: number[] = [], havecax2lani: number[] = [];
   const l6da = pudal.l6da * kf2Knasa(0o1, pudal.psazaiP6zukani, p6zukaniPabok) * ( 0o7/0o10 + sakxo() / 0o4 );
   const sefini = pudal.sefini * kf2Knasa(0o1, ( 0o1 + pudal.psazaiP6zukani ) / 0o2, p6zukaniPabok) / 0o2;

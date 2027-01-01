@@ -43,6 +43,8 @@ export interface UrbaKanta {
   xipo: Krasesxagxo | null;
   kas2kantaHavop2ni: Kas2kantaDitlakak[];
   kas2kantaP2somaniSefini: ( g: number ) => number;
+  paqTsiike: ( raqa: number, kaq: number, surok: number ) => boolean;
+  k6h6Tsiike: ( raqa: number, kaq: number, surok: number ) => boolean;
   MAH2KSABARAKAQA: [ number, number ][];
   SOQTEHAT: Soqte[];
 }

@@ -1,6 +1,6 @@
 // ≺⧼ ſɟᴜ ſ͕ɭɹȝ 🎒 ⧽≻
 
-import { M7XOXEMANI, TANEKKA5IK, type MangxajxVop2 } from "../../skek2/w2ta/m7x/vop2.js";
+import { CAQ2QOXEMANI, TANEKKA5IK, type MangxajxVop2 } from "../../skek2/w2ta/m7x/vop2.js";
 import { kf2Ku1o } from "../../skek2/p6kpu/ku1o.js";
 import { CAQ2QKU1O, tikCaq2qCa3aq } from "../s2cel2f/nala.js";
 
@@ -41,7 +41,7 @@ export function kf2Caq2q( nalaId: string ): Caq2q {
       for ( const kek of vetlaqita ) {
         if ( !Array.isArray(kek) ) continue;
         const [ k2fe, ksaka, vem2 ] = kek as [ unknown, unknown, unknown ];
-        const vop2 = M7XOXEMANI.find(m7x => m7x.key === ksaka);
+        const vop2 = CAQ2QOXEMANI.find(m7x => m7x.key === ksaka);
         if ( !vop2 || !Number.isInteger(k2fe) || !( ( k2fe as number ) in hacaq2qte ) || !Number.isInteger(vem2) || ( vem2 as number ) < 0o1 ) continue;
         hacaq2qte[k2fe as number] = { vop2, vem2: Math.min(vem2 as number, tikTanekKa5ik(vop2)) };
       }
