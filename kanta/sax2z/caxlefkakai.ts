@@ -33,6 +33,7 @@ export interface S2k61o {
 export interface Caxlefkakai {
   kxe: boolean;
   haksaka: () => string[];
+  tikPukaz: ( raqa: number, kaq: number ) => number;
   registriVasaka: ( vasaka: () => void ) => void;
   hate2: THREE.Group;
   sendi: ( vepaq: () => S2k61o ) => void;
@@ -337,6 +338,15 @@ export function kf2Caxlefkakai(qena: THREE.Scene, k2fK61e: ( k61e: string ) => v
   return {
     get kxe() { return kxe; },
     haksaka: () => [ ...hafeHate.values() ].map(hafe => hafe.ksaka),
+    tikPukaz: ( raqa, kaq ) => {
+      let pukaz = Infinity;
+      for ( const hafe of hafeHate.values() ) {
+        if ( hafe.kmaknu !== "kata" ) continue;
+        const tsiike = tikTsiikeNala(hafe.x, hafe.z, raqa, kaq);
+        pukaz = Math.min(pukaz, Math.hypot(tsiike.raqa - raqa, tsiike.kaq - kaq));
+      }
+      return pukaz;
+    },
     registriVasaka: kek => { vasakaOxemani.push(kek); },
     hate2, sendi, tahalaqaz, kobe,
   };

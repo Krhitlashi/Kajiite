@@ -141,6 +141,11 @@ const supknuKanta = kf2Supknu({
   masax2z,
   qa5esc2, ca12naSupknu, thalaKfe,
   qena, catahaq, hakama, c2h2Kanta, s2qena, caxlefkakai,
+  tsekeRaqa: ( raqa, kaq, saxeRaqa, saxeKaq ) => {
+    const kozu = koliziaQox2n2k.kf2Kolizionsai(raqa, kaq);
+    return kozu.x === raqa && kozu.z === kaq && !koliziaQox2n2k.enQakaj2(raqa, kaq, 0o40)
+      && Math.abs(tikKozuL6da(raqa, kaq) - tikKozuL6da(saxeRaqa, saxeKaq)) < 0o100;
+  },
   cana: scena.cana,
   hatsije: { hemiTsije: scena.hemiTsije, suna: scena.suna, sunaSprajto: scena.sunaSprajto },
   l6da: tikKozuL6da, sfx, tsekeLaqazbolesai, skakef, paqKsaka, k2reiVacepu,

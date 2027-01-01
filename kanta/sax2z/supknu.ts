@@ -9,6 +9,7 @@ import type { S2qena } from "../../skek2/pudal/hamaz.js";
 import type { S2qenaHaba } from "../s2cel2f/qa3aq.js";
 import type { Masax2z } from "./masax2z.js";
 import type { Caxlefkakai } from "./caxlefkakai.js";
+import { tikGaqizRaqa, type GaqizRaqaHasukf2qani } from "./gaqiz-raqa.js";
 
 export interface SupknuHasukf2qani {
   qa5esc2: HTMLCanvasElement;
@@ -20,6 +21,7 @@ export interface SupknuHasukf2qani {
   c2h2Kanta: C2h2Kanta;
   s2qena: S2qena;
   caxlefkakai: Caxlefkakai;
+  tsekeRaqa: GaqizRaqaHasukf2qani["tsekeRaqa"];
   masax2z: Masax2z;
   cana: THREE.Object3D;
   hatsije: {
@@ -54,7 +56,7 @@ export interface Supknu {
 export function kf2Supknu( hasukf2qani: SupknuHasukf2qani ): Supknu {
   const {
     qa5esc2, ca12naSupknu, thalaKfe,
-    qena, catahaq, hakama, c2h2Kanta, s2qena, caxlefkakai, masax2z,
+    qena, catahaq, hakama, c2h2Kanta, s2qena, caxlefkakai, tsekeRaqa, masax2z,
     cana, hatsije, l6da,
     sfx, tsekeLaqazbolesai, skakef, paqKsaka, k2reiVacepu,
     b6tem2K2fe, laqaziK61e, pulsiCafas, kf2Kufu,
@@ -204,7 +206,8 @@ export function kf2Supknu( hasukf2qani: SupknuHasukf2qani ): Supknu {
       masax2z.c2w2q = Math.atan2(catahaq.position.x - hakama.target.x, catahaq.position.z - hakama.target.z);
       masax2z.catahaqC2w2q = masax2z.c2w2q;
       if ( masax2z.celH6kuni < 0o100 ) masax2z.celH6kuni = 0o440;
-      masax2z.raqa.set(catahaq.position.x, l6da(catahaq.position.x, catahaq.position.z), catahaq.position.z);
+      const { raqa, kaq } = tikGaqizRaqa({ tikPukaz: caxlefkakai.tikPukaz, tsekeRaqa }, catahaq.position.x, catahaq.position.z, masax2z.c2w2q);
+      masax2z.raqa.set(raqa, l6da(raqa, kaq), kaq);
       masax2z.surKOZU = true;
     } else {
       hakama.enabled = true;
@@ -213,7 +216,8 @@ export function kf2Supknu( hasukf2qani: SupknuHasukf2qani ): Supknu {
     }
   }
   // ⟨ j͑ʃᴜƨɜ ʌ ſɭᴜ ɭʃᴜ 📃 ⟩
-  function saxeKata( raqa: number, kaq: number, c2w2q: number ): void {
+  function saxeKata( saxeRaqa: number, saxeKaq: number, c2w2q: number ): void {
+    const { raqa, kaq } = tikGaqizRaqa({ tikPukaz: caxlefkakai.tikPukaz, tsekeRaqa }, saxeRaqa, saxeKaq, c2w2q);
     masax2z.supknu = "kata";
     hakama.enabled = false;
     masax2z.c2w2q = masax2z.catahaqC2w2q = c2w2q;
