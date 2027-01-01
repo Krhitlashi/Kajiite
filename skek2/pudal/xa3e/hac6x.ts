@@ -116,5 +116,6 @@ export function vepaqHac6xKtuha(qena: THREE.Scene,
 
   hac6x.count = hac6xK2fe;
   hac6x.instanceMatrix.needsUpdate = true;
+  hac6x.userData.k2n2 = "pudalC6x";
   qena.add(hac6x);
 }

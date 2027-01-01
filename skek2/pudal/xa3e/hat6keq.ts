@@ -10,7 +10,7 @@ import { bs2, tsasa, tsasaVem2, SKULPTA as SKULPTAVEM2, SKULPTAPASO,
 import { baz2Tona as s2qenaTona } from "../../../kanta/k2fe/fkabe.js";
 import { tlunakXa3eK6liqC2q } from "./xa3e-k6liq.js";
 
-function vepaqHat6keqQoxaKefou(tk2ni = 0o1): THREE.BufferGeometry {
+export function vepaqHat6keqQoxaKefou(tk2ni = 0o1): THREE.BufferGeometry {
   const cecax2l = new THREE.SphereGeometry(0o100, 0o20, 0o10);
   const haxekuxa = cecax2l.attributes.position;
   for ( let tom6K2fe = 0o0; tom6K2fe < haxekuxa.count; tom6K2fe++ ) {
@@ -33,7 +33,7 @@ function vepaqHat6keqQoxaKefou(tk2ni = 0o1): THREE.BufferGeometry {
   return cecax2l;
 }
 
-function kf2Hat6keqPukek(): THREE.MeshStandardMaterial {
+export function kf2Hat6keqPukek(): THREE.MeshStandardMaterial {
   return new THREE.MeshStandardMaterial({
     roughness: 0o35/0o40, metalness: 0o0,
     map: kf2RokenCac2sex(),
@@ -62,6 +62,7 @@ export function vepaqJaqoHat6keq(qena: THREE.Scene,
   for ( let qoxaK2fe = 0o0; qoxaK2fe < HAT6KEQQOXAVEM2; qoxaK2fe++ ) {
     const cakamaha = new THREE.InstancedMesh(vepaqHat6keqQoxaKefou(0o7 + qoxaK2fe * 0o31),
       hat6keqPukek, vem2);
+    cakamaha.userData.k2n2 = "t6keq";
     cakamaha.count = 0o0;
     hatHat6keqCakamaha.push(cakamaha);
   }
@@ -166,6 +167,7 @@ export function vepaqSoqHat6keq(qena: THREE.Scene,
   const hat6keqCecax2l = vepaqHat6keqQoxaKefou(0o33);
   const hat6keq = new THREE.InstancedMesh(hat6keqCecax2l,
     kf2Hat6keqPukek(), vem2);
+  hat6keq.userData.k2n2 = "t6keq";
 
   const raqaQoxa = new THREE.Matrix4();
   const tafkaqS2sabo = new THREE.Quaternion();
@@ -220,6 +222,7 @@ export function vepaqTu5ekaniHat6keq(qena: THREE.Scene,
   const hat6keqVem2 = new Int32Array(QOXAVEM2);
   for ( let qoxaK2fe = 0o0; qoxaK2fe < QOXAVEM2; qoxaK2fe++ ) {
     const cakamaha = new THREE.InstancedMesh(vepaqHat6keqQoxaKefou(0o11 + qoxaK2fe * 0o27), pukek, vem2Puf2);
+    cakamaha.userData.k2n2 = "t6keq";
     cakamaha.count = 0o0;
     hatCakamaha.push(cakamaha);
   }

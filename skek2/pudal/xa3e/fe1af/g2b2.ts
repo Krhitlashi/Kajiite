@@ -4,6 +4,7 @@ import * as THREE from "three";
 import { kf2HerbanKlinganCac2sex } from "../../../p6kpu/cac2sex/kxa-fe1af.js";
 import { KOZUS212GLSL, KOZUXALGLSL, kozuHunastafUnihaqoxa, KAGANIPAL6 } from "../../../p6kpu/kozu-s212.js";
 import { skek2Unihaqoxa, SKEK2SAXE } from "../../../../kanta/nala/skek2-raqa.js";
+import { kozuVasakaUnihaqoxa } from "../../../../kanta/nala/kozu-vasaka.js";
 
 export const XA3EHAMASUROKVEM2 = 0o4;
 const XA3EHAMASUROKKA5IK = 0o130;
@@ -103,6 +104,8 @@ export function kf2Xa3ePukek(plosteq = 0o12000,
       s2k2p2ni.uniforms.uKozuS2k6h6 = kozuHunastafUnihaqoxa.s2k6h6;
       s2k2p2ni.uniforms.uSkek2H6kuni = skek2Unihaqoxa.h6kuni;
       s2k2p2ni.uniforms.uSkek2Raqa = skek2Unihaqoxa.raqa;
+      s2k2p2ni.uniforms.uKozuVasaka = kozuVasakaUnihaqoxa.cac2sex;
+      s2k2p2ni.uniforms.uKozuVasakaQoxa = kozuVasakaUnihaqoxa.qoxa;
     }
     s2k2p2ni.vertexShader = s2k2p2ni.vertexShader.replace(
       "#include <common>",
@@ -124,7 +127,7 @@ export function kf2Xa3ePukek(plosteq = 0o12000,
       attribute vec4 tsiicaTsiikeTowo;
       attribute vec4 tsiicaSost2Towo;
       attribute vec2 tsiicaSost2SefiniTowo;` : ""}
-      ${kozuBando ? `uniform sampler2D uSkek2H6kuni;\nuniform vec4 uSkek2Raqa;\nuniform vec4 uKozuS2k6h6;\nvarying vec3 vKozuRaqa;\nvarying float vKozuHunanu;\nvarying vec3 vTsiicaKaye;\n${KOZUXALGLSL}` : ""}`
+      ${kozuBando ? `uniform sampler2D uSkek2H6kuni;\nuniform vec4 uSkek2Raqa;\nuniform highp sampler2D uKozuVasaka;\nuniform mat3 uKozuVasakaQoxa;\nuniform vec4 uKozuS2k6h6;\nvarying vec3 vKozuRaqa;\nvarying float vKozuHunanu;\nvarying vec3 vTsiicaKaye;\n${KOZUXALGLSL}` : ""}`
     ).replace(
       "#include <begin_vertex>",
       `#include <begin_vertex>
@@ -179,8 +182,15 @@ export function kf2Xa3ePukek(plosteq = 0o12000,
           }
           transformed.y *= smoothstep( ${XA3ESKEK2KOZUNU}.0, ${XA3ESKEK2KOTO}.0, tsiicaSkek2 ) * tsiicaH6w6;
           transformed.y -= ( 1.0 - smoothstep( 0.0, ${0o1 / 0o4}, tsiicaH6w6 ) ) * ${XA3ESKEK2KOBE}.0;
-          transformed.y -= ( 1.0 - smoothstep( ${-XA3ESKEK2KOZUNU}.0, ${XA3ESKEK2KOZUNU}.0, tsiicaSkek2 ) ) * ${XA3ESKEK2KOBE}.0;` : ""}
+          transformed.y -= ( 1.0 - smoothstep( ${-XA3ESKEK2KOZUNU}.0, ${XA3ESKEK2KOZUNU}.0, tsiicaSkek2 ) ) * ${XA3ESKEK2KOBE}.0;
+          // ⟨ ſɭɜ ſɭ,w ʌ j͑ʃ'ᴜ j͑ʃᴜ ſɭᴜ 📃 ⟩
+          vec2 tsiicaVasaka = texture2D( uKozuVasaka, ( uKozuVasakaQoxa * vec3( tsiicaKata.xz, 1.0 ) ).xy ).rg;
+          transformed.y *= 1.0 - tsiicaVasaka.g;
+          transformed.y -= step( ${0o3 / 0o4}, tsiicaVasaka.g ) * ${XA3ESKEK2KOBE}.0;` : ""}
           float tsiicaK6liq = clamp( transformed.y / uTsiicaL6da, 0.0, 1.0 );
+          ${kozuBando ? `#ifdef USE_INSTANCING
+            transformed.y += tsiicaVasaka.r / length( instanceMatrix[ 1 ].xyz );
+          #endif` : ""}
           #ifdef XA3ESLAFCAX2L
             transformed.y += dot( tsiicaSlafCax2l, transformed.xz );
           #endif

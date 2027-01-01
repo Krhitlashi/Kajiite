@@ -92,6 +92,7 @@ export function vepaqFe1af(qena: THREE.Scene,
 
   hafe1af.count = fe1afK2fe;
   hafe1af.instanceMatrix.needsUpdate = true;
+  hafe1af.userData.k2n2 = "pudalFe1af";
   qena.add(hafe1af);
 }
 
@@ -144,5 +145,6 @@ export function vepaqFe1afS2xuru(qena: THREE.Scene,
 
   hafe1af.count = fe1afK2fe;
   hafe1af.instanceMatrix.needsUpdate = true;
+  hafe1af.userData.k2n2 = "pudalFe1af";
   qena.add(hafe1af);
 }

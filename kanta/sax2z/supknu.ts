@@ -1,6 +1,7 @@
 // ≺⧼ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ j͑ʃw ſןƽc̗w 📃 ⧽≻
 
 import * as THREE from "three";
+import { kunOxemani } from "../gawe/baskakefani.js";
 import type { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { eniriC2h2, eliriC2h2 as kobeC2h2 } from "../../skek2/hapaq/hac2h2.js";
 import { ca3aqDePudal, type C2h2Kanta } from "../../skek2/hapaq/hac2h2/hahunaq.js";
@@ -127,7 +128,7 @@ export function kf2Supknu( hasukf2qani: SupknuHasukf2qani ): Supknu {
         masax2z.seheniY = 0o0;
         hakama.enabled = false;
         thalaKfe.classList.remove("laqazi");
-        laqaziK61e(skakef("ku3a") + " " + paqKsaka(spec.name, spec.type));
+        laqaziK61e(kunOxemani("ku3a", paqKsaka(spec.name, spec.type)));
         tlak2Qox2n2k();
         eniriKoto?.();
       } catch ( _3ohk2nik2p2 ) {

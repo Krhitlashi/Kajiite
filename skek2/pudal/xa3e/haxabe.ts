@@ -68,6 +68,7 @@ export function vepaqXabe(qena: THREE.Scene,
   }
 
   haxabe.count = xabeK2fe;
+  haxabe.userData.k2n2 = "pudalXabe";
   haxabe.instanceMatrix.needsUpdate = true;
   qena.add(haxabe);
 }

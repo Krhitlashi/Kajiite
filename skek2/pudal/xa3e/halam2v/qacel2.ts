@@ -25,7 +25,7 @@ interface Lam2vPukek {
   tok2qCecax2l: THREE.BufferGeometry;
 }
 let lam2vPukek: Lam2vPukek | null = null;
-function kf2Lam2vPukek(): Lam2vPukek {
+export function kf2Lam2vPukek(): Lam2vPukek {
   if ( lam2vPukek ) return lam2vPukek;
   const s2cel2Cac2sex = kf2SlafCac2sex();
   const s2cel2K2w2kBacac2sex = kf2S2cel2nBumpanCac2sex();
@@ -200,6 +200,7 @@ export function vepaqQacel2(qena: THREE.Scene,
     hasoza.userData.kobesaiVecax2l = maltsiikeHavecax2lani.soq;
     hasoza.userData.kobeCelo = 0o4000;
     hatSlaf.name = "lam2vSlaf";
+    hatSlaf.userData.k2n2 = "cel2Lam2v";
     hatSlaf.userData.kobesaiVecax2l = maltsiikeHavecax2lani.slafCecax2l;
     hatSlaf.userData.kobeCelo = 0o4000;
     hatok2q.name = "lam2vTok2q";

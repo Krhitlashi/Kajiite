@@ -94,6 +94,7 @@ function vepaqXabeTu5ekaniRaqa(qena: THREE.Scene,
   }
 
   xabe.count = xabeK2fe;
+  xabe.userData.k2n2 = pudal === "buk2" ? "pudalAsfaXabeBuk2" : "pudalAsfaXabeWuk2";
   xabe.instanceMatrix.needsUpdate = true;
   qena.add(xabe);
 }
@@ -163,5 +164,5 @@ export function vepaqPuf2AsfaXabe(qena: THREE.Scene,
     mesh.count = neq2qK2fe[pudalK2fe]; mesh.instanceMatrix.needsUpdate = true; mesh.castShadow = true; qena.add(mesh);
     if ( mesh.instanceColor ) mesh.instanceColor.needsUpdate = true;
   });
-  hasoza.forEach(( mesh, pudalK2fe ) => { mesh.count = neq2qK2fe[pudalK2fe]; mesh.instanceMatrix.needsUpdate = true; mesh.castShadow = true; qena.add(mesh); });
+  hasoza.forEach(( mesh, pudalK2fe ) => { mesh.userData.k2n2 = "cel2AsfaXabe"; mesh.count = neq2qK2fe[pudalK2fe]; mesh.instanceMatrix.needsUpdate = true; mesh.castShadow = true; qena.add(mesh); });
 }

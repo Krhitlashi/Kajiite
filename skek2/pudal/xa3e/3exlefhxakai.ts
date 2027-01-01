@@ -114,6 +114,7 @@ export function vepaqTlexlefhxakai(qena: THREE.Scene,
   hatSlaf.instanceMatrix.needsUpdate = true;
   if ( hatSlaf.instanceColor ) hatSlaf.instanceColor.needsUpdate = true;
   hatSlaf.castShadow = true;
+  hatSlaf.userData.k2n2 = "cel2Tlexlef";
   qena.add(...hatSost2cel2sai.filter(( sost2cel2sai ) => sost2cel2sai.count > 0o0), hatSlaf);
   return hatSost2cel2sai[0o0];
 }

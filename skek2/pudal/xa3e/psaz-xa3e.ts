@@ -78,7 +78,8 @@ function neq2qM2m2Xa3e(qena: THREE.Scene,
     cakamaha.setMatrixAt(cakamahaK2fe, raqaQoxa);
   };
 
-  const kf23akak = ( cakamaha: THREE.InstancedMesh, cakamahaVem2: number, hunanu = false ): void => {
+  const kf23akak = ( cakamaha: THREE.InstancedMesh, cakamahaVem2: number, k2n2: string, hunanu = false ): void => {
+    if ( k2n2 ) cakamaha.userData.k2n2 = k2n2;
     cakamaha.count = cakamahaVem2;
     cakamaha.instanceMatrix.needsUpdate = true;
     if ( cakamaha.instanceColor ) cakamaha.instanceColor.needsUpdate = true;
@@ -150,10 +151,10 @@ function neq2qM2m2Xa3e(qena: THREE.Scene,
     haneq2qKp6taf.neq2q(raq, kaq, [ raq, kaq ]);
   }
 
-  kf23akak(haxabe, xabeK2fe); kf23akak(psazai, psazaiK2fe); kf23akak(hasfa, asfaK2fe);
-  kf23akak(hafe1af, fe1afK2fe); kf23akak(hac6x, hac6xK2fe);
-  kf23akak(haf2maFe1af, f2maFe1afK2fe); kf23akak(haf2maSlaf, f2maSlafK2fe); kf23akak(haf2maXcabe, f2maXcabeK2fe);
-  kf23akak(l6daSost2cel2sai, l6daK2fe, true); kf23akak(l6daHasoza, l6daK2fe, true);
+  kf23akak(haxabe, xabeK2fe, "pudalXabe"); kf23akak(psazai, psazaiK2fe, "pudalAsfaXabeBuk2"); kf23akak(hasfa, asfaK2fe, "pudalAsfaXabeWuk2");
+  kf23akak(hafe1af, fe1afK2fe, "pudalFe1af"); kf23akak(hac6x, hac6xK2fe, "pudalC6x");
+  kf23akak(haf2maFe1af, f2maFe1afK2fe, "pudalF2mafe1afai"); kf23akak(haf2maSlaf, f2maSlafK2fe, "pudalF2manl'asai"); kf23akak(haf2maXcabe, f2maXcabeK2fe, "pudalF2mac6xai");
+  kf23akak(l6daSost2cel2sai, l6daK2fe, "", true); kf23akak(l6daHasoza, l6daK2fe, "cel2AsfaXabe", true);
 }
 
 export function vepaqJaqoM2m2Xa3e(qena: THREE.Scene,

@@ -32,7 +32,7 @@ function kf2S2k6h6Hasap2<T>( hasap2: readonly T[], tikRaqa: ( sap2: T ) => [ raq
 export function kf2KolizianQox2n2k(kozuiHasap2: KoliziaCirklo[], kozuiQakaj2Hasap2ni: Qakaj2Platqoxa[]) {
 
   const hasap2 = kf2S2k6h6Hasap2<KoliziaCirklo>(kozuiHasap2, ( { x, z, r } ) => [ x, z, r ],
-    ( { x, z, r }, tbo ) => { const [ raqa, kaq ] = tbo(x, z); return { x: raqa, z: kaq, r }; });
+    ( sap2, tbo ) => { const [ raqa, kaq ] = tbo(sap2.x, sap2.z); return { x: raqa, z: kaq, get r() { return sap2.r; } }; });
   const qakaj2Hasap2ni = kf2S2k6h6Hasap2(kozuiQakaj2Hasap2ni, ( { x, z, w, d } ) => [ x, z, ( w + d ) / 0o2 ],
     ( qakaj2, tbo ) => { const [ raqa, kaq ] = tbo(qakaj2.x, qakaj2.z); return { ...qakaj2, x: raqa, z: kaq }; });
   const kas2kantaHasoza = kf2S2k6h6Hasap2<Kas2kantaTikxo>(kozuiKas2kantaHasoza,
